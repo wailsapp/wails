@@ -19,7 +19,7 @@ Use this section to look up Wails types, methods, options and commands while wor
 - [Frontend Runtime](/reference/frontend-runtime/) - Frontend runtime APIs
 - [CLI command overview](/reference/cli/) - Commands grouped by purpose; [flags and examples](/guides/cli/) gives individual command details
 - [Update manifest protocol](/reference/update-manifest/) - Update metadata and verification fields
-- [Mobile API](/guides/mobile/mobile-api/) - Experimental mobile APIs
+- [Mobile API](/guides/mobile/mobile-api/) - Mobile APIs
 
 ## API Conventions
 

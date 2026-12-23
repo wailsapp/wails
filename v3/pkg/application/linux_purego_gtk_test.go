@@ -1,4 +1,4 @@
-//go:build linux && purego && !gtk3 && !android && !server
+//go:build linux && (purego || fluidui) && !gtk3 && !android && !server
 
 package application
 
@@ -279,6 +279,13 @@ func TestGTKWindowTitle(t *testing.T) {
 	if got := tGtkWindowGetTitle(uintptr(w.window)); got != "Wails coverage" {
 		t.Fatalf("frameless window title changed to %q", got)
 	}
+
+	// A frameless FluidUI window still needs one, for task switchers and accessibility.
+	w.parent.options.NativeContent = &NativeContentOptions{}
+	w.setTitle("frameless")
+	if got := tGtkWindowGetTitle(uintptr(w.window)); got != "frameless" {
+		t.Fatalf("frameless FluidUI window title = %q", got)
+	}
 }
 
 func TestGTKWindowSizeReadsBackDefaultSize(t *testing.T) {
@@ -309,6 +316,11 @@ func TestGTKWindowGeometryHints(t *testing.T) {
 
 	windowSetGeometryHints(w.window, 120, 90, 0, 0)
 	var minW, minH int32
+	// uintptr arguments do not keep these on the heap; see internal/objcblock.
+	var pinner runtime.Pinner
+	pinner.Pin(&minW)
+	pinner.Pin(&minH)
+	defer pinner.Unpin()
 	tGtkWidgetGetSizeRequest(uintptr(w.window), uintptr(unsafe.Pointer(&minW)), uintptr(unsafe.Pointer(&minH)))
 	if minW != 120 || minH != 90 {
 		t.Fatalf("min size request = %dx%d, want 120x90", minW, minH)
@@ -423,6 +435,10 @@ func TestGTKWindowBackgroundColour(t *testing.T) {
 
 	w.setBackgroundColour(NewRGBA(255, 0, 0, 255))
 	var rgba gdkRGBA
+	// uintptr arguments do not keep these on the heap; see internal/objcblock.
+	var pinner runtime.Pinner
+	pinner.Pin(&rgba)
+	defer pinner.Unpin()
 	tWebkitGetBackgroundColor(w.webKitWebView(), uintptr(unsafe.Pointer(&rgba)))
 	if rgba.red != 1 || rgba.green != 0 || rgba.blue != 0 || rgba.alpha != 1 {
 		t.Fatalf("background = %+v, want opaque red", rgba)

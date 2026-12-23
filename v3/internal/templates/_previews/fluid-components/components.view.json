@@ -1,0 +1,235 @@
+{
+  "version": 1,
+  "name": "Components",
+  "requires": [
+    "wails.native-views/1"
+  ],
+  "theme": {
+    "family": "borealis",
+    "mode": "system"
+  },
+  "windows": [
+    {
+      "id": "main",
+      "name": "Components",
+      "title": "Components",
+      "width": 1440,
+      "height": 900,
+      "root": {
+        "id": "content",
+        "type": "page",
+        "props": {
+          "gap": "14px",
+          "padding": "20px"
+        },
+        "children": [
+          {
+            "id": "top",
+            "type": "row",
+            "props": {
+              "gap": "14px"
+            },
+            "children": [
+              {
+                "id": "title",
+                "type": "heading",
+                "props": {
+                  "level": 3,
+                  "text": "Components"
+                }
+              },
+              {
+                "id": "subtitle",
+                "type": "text",
+                "props": {
+                  "muted": true,
+                  "size": "sm",
+                  "text": "Every FluidUI component, live"
+                }
+              },
+              {
+                "id": "gap",
+                "type": "spacer",
+                "props": {
+                  "grow": true
+                }
+              },
+              {
+                "id": "dark",
+                "type": "switch",
+                "props": {
+                  "checked": false,
+                  "label": "Dark"
+                }
+              }
+            ]
+          },
+          {
+            "id": "main",
+            "type": "row",
+            "props": {
+              "align": "stretch",
+              "gap": "14px"
+            },
+            "children": [
+              {
+                "id": "nav",
+                "type": "card",
+                "props": {
+                  "gap": "8px",
+                  "padding": "14px",
+                  "title": "Find a component"
+                },
+                "children": [
+                  {
+                    "id": "nav-dashboard",
+                    "type": "text",
+                    "props": {
+                      "muted": false,
+                      "text": "Dashboard"
+                    }
+                  },
+                  {
+                    "id": "nav-buttons",
+                    "type": "text",
+                    "props": {
+                      "muted": true,
+                      "text": "Buttons"
+                    }
+                  },
+                  {
+                    "id": "nav-charts",
+                    "type": "text",
+                    "props": {
+                      "muted": true,
+                      "text": "Charts"
+                    }
+                  },
+                  {
+                    "id": "nav-grid",
+                    "type": "text",
+                    "props": {
+                      "muted": true,
+                      "text": "Data grid"
+                    }
+                  },
+                  {
+                    "id": "nav-map",
+                    "type": "text",
+                    "props": {
+                      "muted": true,
+                      "text": "Map \u0026 city search"
+                    }
+                  },
+                  {
+                    "id": "nav-pdf",
+                    "type": "text",
+                    "props": {
+                      "muted": true,
+                      "text": "PDF viewer"
+                    }
+                  },
+                  {
+                    "id": "nav-rich",
+                    "type": "text",
+                    "props": {
+                      "muted": true,
+                      "text": "Rich text"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "buttons-card",
+                "type": "card",
+                "props": {
+                  "gap": "10px",
+                  "padding": "14px",
+                  "title": "Buttons"
+                },
+                "children": [
+                  {
+                    "id": "buttons",
+                    "type": "row",
+                    "props": {
+                      "gap": "8px"
+                    },
+                    "children": [
+                      {
+                        "id": "primary",
+                        "type": "button",
+                        "props": {
+                          "label": "Save"
+                        }
+                      },
+                      {
+                        "id": "secondary",
+                        "type": "button",
+                        "props": {
+                          "label": "Share",
+                          "variant": "secondary"
+                        }
+                      },
+                      {
+                        "id": "outline",
+                        "type": "button",
+                        "props": {
+                          "label": "Export",
+                          "variant": "outline"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "upload",
+                    "type": "progress",
+                    "props": {
+                      "max": 100,
+                      "value": 64
+                    }
+                  },
+                  {
+                    "id": "state",
+                    "type": "badge",
+                    "props": {
+                      "text": "Live"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "charts-card",
+                "type": "card",
+                "props": {
+                  "gap": "6px",
+                  "padding": "14px",
+                  "title": "Charts"
+                },
+                "children": [
+                  {
+                    "id": "activity",
+                    "type": "chart",
+                    "props": {
+                      "axes": true,
+                      "chartType": "bar",
+                      "height": "180px",
+                      "items": [
+                        "North: 42",
+                        "South: 18",
+                        "East: 73",
+                        "West: 51",
+                        "Central: 96"
+                      ],
+                      "legend": false,
+                      "title": "Weekly activity"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

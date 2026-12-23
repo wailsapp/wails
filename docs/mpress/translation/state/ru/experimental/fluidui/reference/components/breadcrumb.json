@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "ac3b68727eedf6e46fbd",
+  "sourceFile": "experimental/fluidui/reference/components/breadcrumb.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "ru",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "fab313a94604a96150cd1eb009b7486a12b0c9fda83de27f0d9efb61f8b955a7",
+      "machineHash": "fab313a94604a96150cd1eb009b7486a12b0c9fda83de27f0d9efb61f8b955a7",
+      "machineText": "Пример",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:56:08Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "affaab2bf2d437a5dc3d4f08b30424d826b6c21347da666d75e1b0a0ccc176f0",
+      "machineHash": "affaab2bf2d437a5dc3d4f08b30424d826b6c21347da666d75e1b0a0ccc176f0",
+      "machineText": "Это код, с помощью которого создано изображение выше. Он возвращает `Element`, который можно поместить\nв любое место дерева окна, где принимается такой элемент.",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:56:08Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:56:08Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "710084776770161388bed19af207cd946aa2e1309583352a9c54d8811bbc97a5",
+      "targetHash": "710084776770161388bed19af207cd946aa2e1309583352a9c54d8811bbc97a5",
+      "machineHash": "710084776770161388bed19af207cd946aa2e1309583352a9c54d8811bbc97a5",
+      "machineText": "NewBreadcrumb",
+      "status": "machine-translated",
+      "sourcePreview": "NewBreadcrumb",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:56:08Z"
+    },
+    "b0005-heading-01": {
+      "sourceHash": "f1890efa7a0f2c723d83d4229af5ad9c301f5d13ab7e6ed97c25a31b1a5fb933",
+      "targetHash": "f1890efa7a0f2c723d83d4229af5ad9c301f5d13ab7e6ed97c25a31b1a5fb933",
+      "machineHash": "f1890efa7a0f2c723d83d4229af5ad9c301f5d13ab7e6ed97c25a31b1a5fb933",
+      "machineText": "BreadcrumbProps",
+      "status": "machine-translated",
+      "sourcePreview": "BreadcrumbProps",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:56:08Z"
+    },
+    "b0006-heading-01": {
+      "sourceHash": "2227382049bc65a6fa4757cbe781c4a189b8c19785da88b229c7c39e3cda03d3",
+      "targetHash": "2227382049bc65a6fa4757cbe781c4a189b8c19785da88b229c7c39e3cda03d3",
+      "machineHash": "2227382049bc65a6fa4757cbe781c4a189b8c19785da88b229c7c39e3cda03d3",
+      "machineText": "BreadcrumbItem",
+      "status": "machine-translated",
+      "sourcePreview": "BreadcrumbItem",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:56:08Z"
+    },
+    "b0007-text-01": {
+      "sourceHash": "7bd8774e191ad4bb2f1a7404599f9ff1bb17f2a7b674355316943be8c72e2780",
+      "targetHash": "87e429f62e43c2f244cb88f54b264f72727877e70e12b910be9242aa0ba19c2e",
+      "machineHash": "87e429f62e43c2f244cb88f54b264f72727877e70e12b910be9242aa0ba19c2e",
+      "machineText": "Чтобы просмотреть описание этого API в терминале, выполните `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewBreadcrumb`, указав любое из приведённых выше имён.",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewBreadcrumb`,…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:56:08Z"
+    },
+    "fm-description": {
+      "sourceHash": "6688d8f918514d7b2abb798bf0f3bf7b57572d5153b59f564b9df4bb159237e7",
+      "targetHash": "828353f6379be30d4a05ac731ce6047516355c26afb8d44f5515e0f85892e48d",
+      "machineHash": "828353f6379be30d4a05ac731ce6047516355c26afb8d44f5515e0f85892e48d",
+      "machineText": "Хлебные крошки показывают положение пользователя в иерархии в виде цепочки ссылок и позволяют вернуться на вышестоящие уровни. Элемент с пометкой Current обозначает текущую страницу.",
+      "status": "machine-translated",
+      "sourcePreview": "A breadcrumb shows where the user is in a hierarchy as a trail of links, and takes them back up it. …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T10:34:10Z"
+    },
+    "fm-title": {
+      "sourceHash": "2bd873d6c734e63ea80e163a6a643f75bf87a3d24e3164987d176a2e3e5c567e",
+      "targetHash": "b84b8a3662e23b36c69bfaa08f3aacdf38a97bab490811fd02d40e60a0911da7",
+      "machineHash": "b84b8a3662e23b36c69bfaa08f3aacdf38a97bab490811fd02d40e60a0911da7",
+      "machineText": "Хлебные крошки",
+      "status": "machine-translated",
+      "sourcePreview": "Breadcrumb",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:56:08Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "aabf95049d09b5577c0fe12fbd59a5680257d7aa0f3061665688b2f283646d39",
+      "targetHash": "12c8579c8f418b7f078843f2fd6084f91a68ce74c772ae82e2c19651f3b6be98",
+      "machineHash": "12c8579c8f418b7f078843f2fd6084f91a68ce74c772ae82e2c19651f3b6be98",
+      "machineText": "Цепочка из пунктов «Главная», «Компоненты» и «Хлебные крошки», разделённых шевронами; последний пункт выделен полужирным, а ниже расположена строка с предложением нажать на элемент цепочки",
+      "status": "machine-translated",
+      "sourcePreview": "A trail reading Home, Components and Breadcrumb separated by chevrons, with the last one in strong t…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:56:08Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "aabf95049d09b5577c0fe12fbd59a5680257d7aa0f3061665688b2f283646d39",
+      "targetHash": "12c8579c8f418b7f078843f2fd6084f91a68ce74c772ae82e2c19651f3b6be98",
+      "machineHash": "12c8579c8f418b7f078843f2fd6084f91a68ce74c772ae82e2c19651f3b6be98",
+      "machineText": "Цепочка из пунктов «Главная», «Компоненты» и «Хлебные крошки», разделённых шевронами; последний пункт выделен полужирным, а ниже расположена строка с предложением нажать на элемент цепочки",
+      "status": "machine-translated",
+      "sourcePreview": "A trail reading Home, Components and Breadcrumb separated by chevrons, with the last one in strong t…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:56:08Z"
+    }
+  }
+}

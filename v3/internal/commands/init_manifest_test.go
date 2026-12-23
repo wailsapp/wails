@@ -24,6 +24,9 @@ func TestInitBuiltInTemplatesCreateOnlyWailsYAML(t *testing.T) {
 
 	templateNames := make([]string, 0, len(templates.GetDefaultTemplates()))
 	for _, template := range templates.GetDefaultTemplates() {
+		if templates.IsNative(template.Name) {
+			continue // Native templates supply their own scaffold.
+		}
 		templateNames = append(templateNames, template.Name)
 	}
 	sort.Strings(templateNames)
@@ -259,7 +262,7 @@ func TestCommunityTemplateWithFullyMigratableTaskfileActivatesYAMLAndPreservesLe
 	require.NoError(t, os.WriteFile(filepath.Join(root, "Taskfile.yml"), legacy, 0o600))
 	options := &flags.Init{ProjectDir: root, ProjectName: "Community", ProductName: "Community App", ProductIdentifier: "com.example.community", ProductVersion: "2.0.0", Quiet: true}
 
-	require.NoError(t, initialiseTemplateBuildManifest(options))
+	require.NoError(t, initialiseTemplateBuildManifest(options, false))
 	assert.FileExists(t, filepath.Join(root, manifest.Filename))
 	assert.NoFileExists(t, filepath.Join(root, manifest.MigratedFilename))
 	loaded, err := manifest.Load(root, "")
@@ -284,7 +287,7 @@ func TestCommunityTemplateWithCustomTaskWritesOnlyInactiveDraft(t *testing.T) {
 	require.NoError(t, os.WriteFile(filepath.Join(root, "Taskfile.yml"), legacy, 0o640))
 	options := &flags.Init{ProjectDir: root, ProjectName: "Community", ProductName: "Community App", ProductIdentifier: "com.example.community", ProductVersion: "2.0.0", Quiet: true}
 
-	require.NoError(t, initialiseTemplateBuildManifest(options))
+	require.NoError(t, initialiseTemplateBuildManifest(options, false))
 	assert.NoFileExists(t, filepath.Join(root, manifest.Filename))
 	assert.FileExists(t, filepath.Join(root, manifest.MigratedFilename))
 	draft, err := os.ReadFile(filepath.Join(root, manifest.MigratedFilename))
@@ -306,6 +309,9 @@ func TestInitWithoutExperimentCreatesLegacyTaskfiles(t *testing.T) {
 	require.NoError(t, os.Unsetenv("WAILS_EXP_USE_WAKE"))
 	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
 	for _, template := range templates.GetDefaultTemplates() {
+		if templates.IsNative(template.Name) {
+			continue // Native templates supply their own scaffold.
+		}
 		t.Run(template.Name, func(t *testing.T) {
 			t.Chdir(t.TempDir())
 			options := &flags.Init{

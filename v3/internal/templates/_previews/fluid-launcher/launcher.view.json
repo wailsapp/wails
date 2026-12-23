@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "name": "Launcher",
+  "requires": [
+    "wails.native-views/1"
+  ],
+  "theme": {
+    "family": "borealis",
+    "mode": "system"
+  },
+  "windows": [
+    {
+      "id": "main",
+      "name": "Launcher",
+      "title": "Launcher",
+      "width": 560,
+      "height": 360,
+      "root": {
+        "id": "root",
+        "type": "page",
+        "props": {
+          "gap": "6px",
+          "padding": "12px",
+          "scroll": false
+        },
+        "children": [
+          {
+            "id": "query",
+            "type": "search",
+            "props": {
+              "placeholder": "Type a command"
+            }
+          },
+          {
+            "id": "group1",
+            "type": "text",
+            "props": {
+              "muted": true,
+              "size": "sm",
+              "text": "Commands"
+            }
+          },
+          {
+            "id": "time",
+            "type": "button",
+            "props": {
+              "label": "What time is it?",
+              "variant": "secondary"
+            }
+          },
+          {
+            "id": "copy-date",
+            "type": "button",
+            "props": {
+              "label": "Copy today's date",
+              "variant": "ghost"
+            }
+          },
+          {
+            "id": "website",
+            "type": "button",
+            "props": {
+              "label": "Open the Wails website",
+              "variant": "ghost"
+            }
+          },
+          {
+            "id": "rule",
+            "type": "divider"
+          },
+          {
+            "id": "group2",
+            "type": "text",
+            "props": {
+              "muted": true,
+              "size": "sm",
+              "text": "Application"
+            }
+          },
+          {
+            "id": "quit",
+            "type": "button",
+            "props": {
+              "label": "Quit",
+              "variant": "ghost"
+            }
+          },
+          {
+            "id": "push",
+            "type": "spacer",
+            "props": {
+              "grow": true
+            }
+          },
+          {
+            "id": "said",
+            "type": "text",
+            "props": {
+              "muted": true,
+              "size": "xs",
+              "text": "Press Ctrl+Shift+Space to bring this back. Esc hides it."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -14,7 +14,8 @@ Kolom dicantumkan menggunakan jalur skema. Peta bernama menggunakan placeholder 
 | `android.comments` | `string` | tidak |  | `"value"` | `ios,android` | Komentar metadata paket tambahan. |
 | `android.company` | `string` | tidak |  | `"value"` | `ios,android` | Nama perusahaan atau organisasi. |
 | `android.display_name` | `string` | tidak |  | `"Example App"` | `ios,android` | Nama yang ditampilkan oleh platform seluler. |
-| `android.icon` | `string` | tidak |  | `"assets/appicon.png"` | `windows,darwin,linux,ios,android` | Berkas ikon milik pengguna dengan jalur relatif terhadap proyek. |
+| `android.formats` | `list(string)` | tidak |  | `["nsis"]` | `windows,darwin,linux,ios,android` | Format artefak yang dihasilkan untuk target profil ini, atau oleh wails3 package untuk platform ini. |
+| `android.icon` | `string` | tidak |  | `"assets/appicon.png"` | `windows,darwin,linux,ios,android` | File ikon milik pengguna yang relatif terhadap proyek. |
 | `android.manifest` | `string` | tidak |  | `"assets/manifest.xml"` | `windows,android` | Manifes platform atau paket milik pengguna dengan jalur relatif terhadap proyek. |
 | `android.minimum_sdk` | `integer` | tidak |  | `24` | `android` | Level Android SDK minimum yang didukung. |
 | `android.signing` | `object` | tidak |  | `{}` |  | Pengaturan penandatanganan platform. |
@@ -37,7 +38,7 @@ Kolom dicantumkan menggunakan jalur skema. Peta bernama menggunakan placeholder 
 | `binaries["binary"].ldflags` | `list(string)` | tidak |  | `["-X example/build.version=1.0.0"]` |  | Flag linker Go tambahan. |
 | `binaries["binary"].package` | `string` | tidak |  | `"value"` |  | Direktori dengan jalur relatif terhadap proyek yang berisi satu paket main Go. |
 | `binaries["binary"].tags` | `list(string)` | tidak |  | `["value"]` |  | Tag build Go tambahan. |
-| `binaries["binary"].upx_level` | `integer` | tidak |  | `1` |  | Tingkat kompresi UPX opsional, 0 untuk menonaktifkan atau 1 hingga 9; dilewati di macOS dan dalam pengembangan. |
+| `binaries["binary"].upx_level` | `integer` | tidak |  | `1` |  | Tingkat kompresi UPX opsional, 0 untuk dinonaktifkan atau 1 hingga 9; dilewati di macOS dan dalam pengembangan. |
 | `build` | `object` | tidak |  | `{}` |  | Pengaturan build produksi native. |
 | `build.compiler_flags` | `list(string)` | tidak | `[]` | `["all=-l"]` |  | Flag compiler Go tambahan. |
 | `build.environment` | `map(string)` | tidak | `{}` | `{RELEASE: "true"}` |  | Variabel lingkungan yang ditambahkan ke operasi ini. |
@@ -54,9 +55,10 @@ Kolom dicantumkan menggunakan jalur skema. Peta bernama menggunakan placeholder 
 | `darwin.build_number` | `integer` | tidak |  | `1` | `windows,darwin,linux,ios` | Nomor build platform. |
 | `darwin.capabilities` | `list(string)` | tidak |  | `["internetClient"]` | `windows,darwin,linux,ios` | Kapabilitas platform native yang diminta oleh aplikasi. |
 | `darwin.cf_bundle_icon_name` | `string` | tidak |  | `"AppIcon"` | `darwin,ios` | Nama set ikon katalog aset Apple. |
-| `darwin.icon` | `string` | tidak |  | `"assets/appicon.png"` | `windows,darwin,linux,ios,android` | Berkas ikon milik pengguna yang relatif terhadap proyek. |
+| `darwin.formats` | `list(string)` | tidak |  | `["nsis"]` | `windows,darwin,linux,ios,android` | Format artefak yang dihasilkan untuk target profil ini, atau oleh wails3 package untuk platform ini. |
+| `darwin.icon` | `string` | tidak |  | `"assets/appicon.png"` | `windows,darwin,linux,ios,android` | File ikon milik pengguna dengan path relatif terhadap proyek. |
 | `darwin.identifier` | `string` | tidak |  | `"com.example.app"` | `windows,darwin,linux` | Pengidentifikasi aplikasi dengan format domain terbalik. |
-| `darwin.info_plist` | `string` | tidak |  | `"assets/Info.plist"` | `darwin,ios` | Berkas Info.plist Apple milik pengguna. |
+| `darwin.info_plist` | `string` | tidak |  | `"assets/Info.plist"` | `darwin,ios` | File Info.plist Apple milik pengguna. |
 | `darwin.microphone_usage_description` | `string` | tidak |  | `"value"` | `darwin` | Teks izin mikrofon macOS; menghasilkan entitlement input audio kecuali jika berkas entitlement milik pengguna telah dikonfigurasi. |
 | `darwin.minimum_version` | `string` | tidak |  | `"12.0"` | `windows,darwin,linux,ios` | Versi minimum sistem operasi yang didukung. |
 | `darwin.notarization` | `object` | tidak |  | `{}` | `darwin` | Pengaturan notarisasi macOS. |
@@ -68,7 +70,7 @@ Kolom dicantumkan menggunakan jalur skema. Peta bernama menggunakan placeholder 
 | `darwin.signing` | `object` | tidak |  | `{}` |  | Pengaturan penandatanganan platform. |
 | `darwin.signing.certificate` | `string` | tidak |  | `"signing/developer-id.p12"` |  | Identitas PKCS#12 yang diekspor dan relatif terhadap proyek untuk penandatanganan Go portabel; hilangkan untuk menggunakan identitas keychain macOS atau penandatanganan ad hoc. |
 | `darwin.signing.credential` | `string` | tidak |  | `"APPLE_SIGNING_PASSWORD"` |  | Nama variabel lingkungan yang berisi kata sandi identitas PKCS#12 yang diekspor; bukan kata sandinya itu sendiri. |
-| `darwin.signing.entitlements` | `string` | tidak |  | `"signing/entitlements.plist"` |  | Berkas entitlement Apple yang relatif terhadap proyek. |
+| `darwin.signing.entitlements` | `string` | tidak |  | `"signing/entitlements.plist"` |  | File entitlement Apple dengan path relatif terhadap proyek. |
 | `darwin.signing.identity` | `string` | tidak |  | `"Developer ID Application: Example"` |  | Identitas penandatanganan kode macOS dari keychain; gunakan - untuk penandatanganan ad hoc portabel, atau konfigurasikan sertifikat yang diekspor. |
 | `darwin.signing.key_alias` | `string` | tidak |  | `""` |  | Tidak digunakan oleh operasi penandatanganan platform ini. |
 | `darwin.signing.provisioning_profile` | `string` | tidak |  | `""` |  | Tidak digunakan oleh operasi penandatanganan platform ini. |
@@ -86,9 +88,9 @@ Kolom dicantumkan menggunakan jalur skema. Peta bernama menggunakan placeholder 
 | `file_associations` | `map(object)` | tidak |  | `{}` |  | Pendaftaran asosiasi file bernama. |
 | `file_associations["association"].description` | `string` | tidak |  | `"value"` |  | Deskripsi yang mudah dibaca manusia. |
 | `file_associations["association"].extensions` | `list(string)` | ya |  | `["example"]` |  | Ekstensi file yang ditangani oleh aplikasi. |
-| `file_associations["association"].icon` | `string` | tidak |  | `"assets/appicon.png"` |  | File ikon milik pengguna yang relatif terhadap proyek. |
+| `file_associations["association"].icon` | `string` | tidak |  | `"assets/appicon.png"` |  | File ikon milik pengguna dengan path relatif terhadap proyek. |
 | `file_associations["association"].mime_type` | `string` | tidak |  | `"application/x-example"` |  | Tipe MIME yang didaftarkan untuk asosiasi file. |
-| `file_associations["association"].name` | `string` | tidak |  | `"value"` |  | Nama proyek atau registrasi yang stabil. |
+| `file_associations["association"].name` | `string` | tidak |  | `"value"` |  | Nama proyek atau pendaftaran yang stabil. |
 | `file_associations["association"].platforms` | `list(string)` | tidak |  | `["windows", "darwin", "linux"]` |  | Platform yang menerima pendaftaran ini. |
 | `file_associations["association"].role` | `string` | tidak |  | `"editor"` |  | Peran aplikasi untuk asosiasi file. |
 | `frontend` | `object` | tidak |  | `{}` |  | Pengaturan perintah frontend, keluaran, dan binding. |
@@ -117,18 +119,19 @@ Kolom dicantumkan menggunakan jalur skema. Peta bernama menggunakan placeholder 
 | `ios.background_modes` | `list(string)` | tidak |  | `["fetch"]` | `ios` | Mode eksekusi latar belakang iOS. |
 | `ios.build_number` | `integer` | tidak |  | `1` | `windows,darwin,linux,ios` | Nomor build platform. |
 | `ios.bundle_id` | `string` | tidak |  | `"com.example.app"` | `ios` | Pengidentifikasi bundle iOS. |
-| `ios.capabilities` | `list(string)` | tidak |  | `["internetClient"]` | `windows,darwin,linux,ios` | Kapabilitas platform native yang diminta oleh aplikasi. |
+| `ios.capabilities` | `list(string)` | tidak |  | `["internetClient"]` | `windows,darwin,linux,ios` | Kemampuan platform native yang diminta oleh aplikasi. |
 | `ios.cf_bundle_icon_name` | `string` | tidak |  | `"AppIcon"` | `darwin,ios` | Nama set ikon katalog aset Apple. |
 | `ios.comments` | `string` | tidak |  | `"value"` | `ios,android` | Komentar metadata paket tambahan. |
 | `ios.company` | `string` | tidak |  | `"value"` | `ios,android` | Nama perusahaan atau organisasi. |
 | `ios.display_name` | `string` | tidak |  | `"Example App"` | `ios,android` | Nama yang ditampilkan oleh platform seluler. |
+| `ios.formats` | `list(string)` | tidak |  | `["nsis"]` | `windows,darwin,linux,ios,android` | Format artefak yang dihasilkan untuk target profil ini, atau oleh wails3 package untuk platform ini. |
 | `ios.icon` | `string` | tidak |  | `"assets/appicon.png"` | `windows,darwin,linux,ios,android` | File ikon milik pengguna yang relatif terhadap proyek. |
-| `ios.info_plist` | `string` | tidak |  | `"assets/Info.plist"` | `darwin,ios` | File Info.plist Apple milik pengguna. |
+| `ios.info_plist` | `string` | tidak |  | `"assets/Info.plist"` | `darwin,ios` | Berkas Info.plist Apple milik pengguna. |
 | `ios.minimum_version` | `string` | tidak |  | `"12.0"` | `windows,darwin,linux,ios` | Versi minimum sistem operasi yang didukung. |
 | `ios.signing` | `object` | tidak |  | `{}` |  | Pengaturan penandatanganan platform. |
 | `ios.signing.certificate` | `string` | tidak |  | `""` |  | Tidak digunakan oleh operasi penandatanganan platform ini. |
 | `ios.signing.credential` | `string` | tidak |  | `""` |  | Tidak digunakan oleh operasi penandatanganan platform ini. |
-| `ios.signing.entitlements` | `string` | tidak |  | `"signing/entitlements.plist"` |  | File entitlement Apple dengan path relatif terhadap proyek. |
+| `ios.signing.entitlements` | `string` | tidak |  | `"signing/entitlements.plist"` |  | Berkas entitlement Apple yang relatif terhadap proyek. |
 | `ios.signing.identity` | `string` | tidak |  | `"Apple Development: Example"` |  | Identitas penandatanganan kode Apple dari keychain macOS. |
 | `ios.signing.key_alias` | `string` | tidak |  | `""` |  | Tidak digunakan oleh operasi penandatanganan platform ini. |
 | `ios.signing.provisioning_profile` | `string` | tidak |  | `"signing/app.mobileprovision"` |  | Profil penyediaan Apple dengan path relatif terhadap proyek. |
@@ -136,9 +139,10 @@ Kolom dicantumkan menggunakan jalur skema. Peta bernama menggunakan placeholder 
 | `ios.signing.timestamp_server` | `string` | tidak |  | `""` |  | Tidak digunakan oleh operasi penandatanganan platform ini. |
 | `linux` | `object` | tidak |  | `{}` |  | Pengaturan platform Linux. |
 | `linux.build_number` | `integer` | tidak |  | `1` | `windows,darwin,linux,ios` | Nomor build platform. |
-| `linux.capabilities` | `list(string)` | tidak |  | `["internetClient"]` | `windows,darwin,linux,ios` | Kemampuan platform native yang diminta oleh aplikasi. |
+| `linux.capabilities` | `list(string)` | tidak |  | `["internetClient"]` | `windows,darwin,linux,ios` | Kapabilitas platform native yang diminta oleh aplikasi. |
 | `linux.desktop_entry` | `string` | tidak |  | `"assets/app.desktop"` | `linux` | File entri desktop Linux milik pengguna. |
-| `linux.icon` | `string` | tidak |  | `"assets/appicon.png"` | `windows,darwin,linux,ios,android` | File ikon milik pengguna yang relatif terhadap proyek. |
+| `linux.formats` | `list(string)` | tidak |  | `["nsis"]` | `windows,darwin,linux,ios,android` | Format artefak yang dihasilkan untuk target profil ini, atau oleh wails3 package untuk platform ini. |
+| `linux.icon` | `string` | tidak |  | `"assets/appicon.png"` | `windows,darwin,linux,ios,android` | Berkas ikon milik pengguna dengan jalur relatif terhadap proyek. |
 | `linux.identifier` | `string` | tidak |  | `"com.example.app"` | `windows,darwin,linux` | Pengidentifikasi aplikasi dengan format domain terbalik. |
 | `linux.minimum_version` | `string` | tidak |  | `"12.0"` | `windows,darwin,linux,ios` | Versi minimum sistem operasi yang didukung. |
 | `linux.product_name` | `string` | tidak |  | `"value"` | `windows,darwin,linux` | Nama produk yang mudah dibaca manusia. |
@@ -155,14 +159,18 @@ Kolom dicantumkan menggunakan jalur skema. Peta bernama menggunakan placeholder 
 | `packages["format"].background` | `string` | tidak |  | `"assets/dmg-background.png"` | `dmg` | Gambar latar belakang DMG milik pengguna. |
 | `packages["format"].categories` | `list(string)` | tidak |  | `["Development"]` | `appimage` | Kategori menu desktop. |
 | `packages["format"].checksum` | `boolean` | tidak |  | `true` | `appimage` | Publikasikan checksum SHA-256 bersama AppImage. |
+| `packages["format"].compression` | `string` | tidak |  | `"lzma"` | `nsis` | Kompresi NSIS: zlib, bzip2, atau lzma. Nilai bawaannya adalah zlib, yang juga merupakan nilai bawaan NSIS. |
 | `packages["format"].defines` | `map(string)` | tidak |  | `{KEY: value}` | `nsis` | Definisi praprosesor NSIS kustom literal; nama yang dimiliki Wails dicadangkan. |
 | `packages["format"].dependencies` | `list(string)` | tidak |  | `["libgtk-4-1"]` | `deb,rpm,archlinux,void` | Dependensi paket native. |
 | `packages["format"].desktop_entry` | `string` | tidak |  | `"assets/app.desktop"` | `appimage` | File entri desktop Linux milik pengguna. |
 | `packages["format"].file_icon` | `string` | tidak |  | `"assets/file.icns"` | `dmg` | Ikon file DMG milik pengguna. |
 | `packages["format"].files` | `map(string)` | tidak |  | `{License.pdf: LICENSE.pdf}` | `dmg` | File milik pengguna yang disalin ke dalam DMG, dengan nama tujuan sebagai kunci. |
 | `packages["format"].gtk_version` | `integer` | tidak |  | `1` | `appimage` | Profil runtime GTK: 3 atau 4. Nilai default mengikuti tag build executable GUI, termasuk executable pendamping; pustaka CGo yang diimpor harus menggunakan profil yang sama. |
-| `packages["format"].icon` | `string` | tidak |  | `"assets/appicon.png"` | `appimage` | File ikon milik pengguna dengan path relatif terhadap proyek. |
+| `packages["format"].icon` | `string` | tidak |  | `"assets/appicon.png"` | `appimage` | File ikon milik pengguna yang relatif terhadap proyek. |
+| `packages["format"].install_directory` | `string` | tidak |  | `"Acme\\Notes"` | `nsis` | Folder instalasi bawaan NSIS, di bawah Program Files atau folder Programs milik pengguna, sesuai dengan install_scope. |
 | `packages["format"].install_scope` | `string` | tidak |  | `"user"` | `nsis` | Cakupan instalasi NSIS. |
+| `packages["format"].language` | `string` | tidak |  | `"Welsh"` | `nsis` | Bahasa penginstal NSIS: nama salah satu berkas bahasa NSIS. |
+| `packages["format"].license` | `string` | tidak |  | `"build/windows/eula.txt"` | `nsis` | Lisensi .txt atau .rtf yang jalurnya relatif terhadap proyek dan diminta oleh penginstal NSIS untuk disetujui pengguna. |
 | `packages["format"].maintainer` | `string` | tidak |  | `"Example <release@example.com>"` | `deb,rpm,archlinux,void` | Pemelihara paket native Linux. |
 | `packages["format"].manifest` | `string` | tidak |  | `"assets/manifest.xml"` | `msix` | Manifes platform atau paket milik pengguna yang relatif terhadap proyek. |
 | `packages["format"].post_install` | `string` | tidak |  | `"packaging/postinstall.sh"` | `deb,rpm,archlinux,void` | Skrip pascainstalasi Linux yang relatif terhadap proyek. |
@@ -173,15 +181,17 @@ Kolom dicantumkan menggunakan jalur skema. Peta bernama menggunakan placeholder 
 | `packages["format"].runtime_path` | `string` | tidak |  | `"value"` | `appimage` | ELF runtime AppImage tipe-2 yang relatif terhadap proyek; nilai default-nya adalah unduhan runtime target yang versinya dipatok dan checksum-nya diverifikasi. |
 | `packages["format"].runtime_root` | `string` | tidak |  | `"value"` | `appimage` | Sistem file root Linux target yang relatif terhadap proyek dan berisi pustaka GTK/WebKit serta cache sumber daya yang telah dikompilasi; nilai default-nya adalah root host Linux. |
 | `packages["format"].section` | `string` | tidak |  | `"utils"` | `deb,rpm,archlinux,void` | Bagian repositori paket Linux. |
+| `packages["format"].shortcuts` | `string` | tidak |  | `"start_menu"` | `nsis` | Pintasan NSIS: both, start_menu, desktop, atau none. Nilai bawaannya adalah both. |
 | `packages["format"].template` | `string` | tidak |  | `"packaging/package.tmpl"` | `nsis,dmg,deb,rpm,archlinux` | Pengganti lengkap untuk templat paket milik pengguna. |
 | `packages["format"].update_info` | `string` | tidak |  | `"value"` | `appimage` | String informasi pembaruan AppImage; menghasilkan file pendamping zsync yang sesuai di Go. |
 | `packages["format"].volume_icon` | `string` | tidak |  | `"assets/volume.icns"` | `dmg` | Ikon volume DMG milik pengguna. |
+| `packages["format"].webview2` | `string` | tidak |  | `"skip"` | `nsis` | Penanganan WebView2 oleh NSIS: install memasang runtime melalui bootstrap jika belum tersedia, sedangkan skip tidak menyertakannya. Nilai bawaannya adalah install. Proyek native tidak memiliki tampilan web. |
 | `packages["format"].window_height` | `integer` | tidak |  | `1` | `dmg` | Tinggi jendela Finder DMG dalam piksel. |
 | `packages["format"].window_width` | `integer` | tidak |  | `1` | `dmg` | Lebar jendela Finder DMG dalam piksel. |
 | `profiles` | `map(object)` | tidak |  | `{}` |  | Profil build produksi bernama. |
-| `profiles["profile"].targets` | `map(object)` | ya |  | `{}` |  | Penimpaan target bernama. |
+| `profiles["profile"].targets` | `map(object)` | ya |  | `{}` |  | Penggantian konfigurasi target bernama. |
 | `profiles["profile"].targets["target"].destination` | `string` | tidak |  | `"device"` |  | Tujuan build seluler. |
-| `profiles["profile"].targets["target"].formats` | `list(string)` | tidak |  | `["nsis"]` |  | Format artefak yang dihasilkan untuk target profil ini. |
+| `profiles["profile"].targets["target"].formats` | `list(string)` | tidak |  | `["nsis"]` |  | Format artefak yang dihasilkan untuk target profil ini, atau oleh wails3 package untuk platform ini. |
 | `profiles["profile"].targets["target"].notarize` | `boolean` | tidak |  | `true` |  | Notarisasikan artefak yang dihasilkan. |
 | `profiles["profile"].targets["target"].sign` | `boolean` | tidak |  | `true` |  | Tandatangani artefak yang dihasilkan. |
 | `project` | `object` | ya |  | `{}` |  | Identitas dan metadata proyek. |
@@ -192,14 +202,15 @@ Kolom dicantumkan menggunakan jalur skema. Peta bernama menggunakan placeholder 
 | `project.company` | `string` | tidak |  | `"value"` |  | Nama perusahaan atau organisasi. |
 | `project.copyright` | `string` | tidak |  | `"value"` |  | Pemberitahuan hak cipta yang disematkan dalam artefak. |
 | `project.description` | `string` | tidak |  | `"value"` |  | Deskripsi yang mudah dibaca manusia. |
-| `project.icon` | `string` | tidak |  | `"assets/appicon.png"` |  | File ikon milik pengguna yang relatif terhadap proyek. |
+| `project.icon` | `string` | tidak |  | `"assets/appicon.png"` |  | Berkas ikon milik pengguna yang relatif terhadap proyek. |
 | `project.identifier` | `string` | ya |  | `"com.example.app"` |  | Pengidentifikasi aplikasi dengan format domain terbalik. |
 | `project.kind` | `string` | tidak | `gui` | `"gui"` |  | Jenis executable: gui, cli, atau server; companion secara default menggunakan cli. |
-| `project.name` | `string` | ya |  | `"value"` |  | Nama proyek atau pendaftaran yang stabil. |
+| `project.name` | `string` | ya |  | `"value"` |  | Nama proyek atau registrasi yang stabil. |
+| `project.native` | `boolean` | tidak | `false` | `false` |  | Aplikasi digambar oleh toolkit Wails dan tidak memiliki frontend web. Karena itu, Wake tidak memerlukan persetujuan eksplisit, menghasilkan tampilan, dan menandatangani aplikasi macOS secara ad hoc. |
 | `project.package` | `string` | tidak | `.` | `"."` |  | Direktori relatif terhadap proyek yang berisi satu paket main Go. |
 | `project.product_name` | `string` | ya |  | `"value"` |  | Nama produk yang mudah dibaca manusia. |
 | `project.supported_platforms` | `list(string)` | tidak |  | `["linux"]` |  | Platform yang didukung oleh proyek ini; nilai kosong mengizinkan semua platform. |
-| `project.upx_level` | `integer` | tidak | `0` | `0` |  | Tingkat kompresi UPX opsional, 0 untuk dinonaktifkan atau 1 hingga 9; dilewati di macOS dan dalam pengembangan. |
+| `project.upx_level` | `integer` | tidak | `0` | `0` |  | Tingkat kompresi UPX opsional, 0 untuk menonaktifkan atau 1 hingga 9; dilewati di macOS dan dalam pengembangan. |
 | `project.version` | `string` | tidak |  | `"value"` |  | Versi manifes atau aplikasi. |
 | `project.version_file` | `string` | tidak |  | `"value"` |  | File sumber Go yang mendeklarasikan versi aplikasi; digunakan bersama version_symbol. |
 | `project.version_symbol` | `string` | tidak |  | `"value"` |  | Deklarasi string Go statis yang digunakan sebagai pengganti versi proyek literal. |
@@ -210,7 +221,7 @@ Kolom dicantumkan menggunakan jalur skema. Peta bernama menggunakan placeholder 
 | `run.args` | `list(string)` | tidak |  | `["value"]` |  | Argumen aplikasi yang diteruskan tanpa ekspansi shell. |
 | `run.environment` | `map(string)` | tidak |  | `{RELEASE: "true"}` |  | Variabel lingkungan yang ditambahkan ke operasi ini. |
 | `run.tags` | `list(string)` | tidak |  | `["value"]` |  | Tag build Go tambahan. |
-| `targets` | `map(object)` | tidak |  | `{}` |  | Penggantian konfigurasi target bernama. |
+| `targets` | `map(object)` | tidak |  | `{}` |  | Penimpaan target bernama. |
 | `targets["target"].build_number` | `integer` | tidak |  | `1` |  | Nomor build platform. |
 | `targets["target"].compiler_flags` | `list(string)` | tidak |  | `["all=-l"]` |  | Flag compiler Go tambahan. |
 | `targets["target"].dev` | `object` | tidak |  | `{}` |  | Pengaturan build pengembangan dan pemantau. |
@@ -230,7 +241,8 @@ Kolom dicantumkan menggunakan jalur skema. Peta bernama menggunakan placeholder 
 | `windows` | `object` | tidak |  | `{}` |  | Pengaturan platform Windows. |
 | `windows.build_number` | `integer` | tidak |  | `1` | `windows,darwin,linux,ios` | Nomor build platform. |
 | `windows.capabilities` | `list(string)` | tidak |  | `["internetClient"]` | `windows,darwin,linux,ios` | Kapabilitas platform native yang diminta oleh aplikasi. |
-| `windows.icon` | `string` | tidak |  | `"assets/appicon.png"` | `windows,darwin,linux,ios,android` | File ikon milik pengguna dengan path relatif terhadap proyek. |
+| `windows.formats` | `list(string)` | tidak |  | `["nsis"]` | `windows,darwin,linux,ios,android` | Format artefak yang dihasilkan untuk target profil ini, atau oleh wails3 package untuk platform ini. |
+| `windows.icon` | `string` | tidak |  | `"assets/appicon.png"` | `windows,darwin,linux,ios,android` | File ikon milik pengguna yang relatif terhadap proyek. |
 | `windows.identifier` | `string` | tidak |  | `"com.example.app"` | `windows,darwin,linux` | Pengidentifikasi aplikasi dengan format domain terbalik. |
 | `windows.manifest` | `string` | tidak |  | `"assets/manifest.xml"` | `windows,android` | Manifes platform atau paket milik pengguna yang relatif terhadap proyek. |
 | `windows.minimum_version` | `string` | tidak |  | `"12.0"` | `windows,darwin,linux,ios` | Versi minimum sistem operasi yang didukung. |

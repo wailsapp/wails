@@ -5,11 +5,6 @@ slug: "guides/mcp-service"
 sourcePath: "guides/mcp-service.md"
 ---
 
-@note{type="caution" title="Experimentelle Funktion"}
-Der integrierte MCP-Server ist experimentell; die API kann sich in zukünftigen Versionen ändern.
-
-@end
-
 Wails v3 verfügt über einen integrierten [Model Context Protocol](https://modelcontextprotocol.io) (MCP)-Server, über den LLM-Agenten – Claude Code, IDE-Assistenten oder beliebige MCP-Clients – eine **laufende** Wails-Anwendung untersuchen, testen und steuern können.
 
 Verwenden Sie für die Automatisierung des Projektlebenszyklus den separaten `wails3 mcp`-CLI-Server. Damit können Agenten Projekte untersuchen und initialisieren, Diagnosen ausführen, Builds und Entwicklungsaufträge starten, Bindings generieren, benannte Taskfile-Tasks ausführen und begrenzte Auftragsausgaben abrufen. Der CLI-Server ist standardmäßig auf das aktuelle Verzeichnis beschränkt und ermöglicht keine beliebige Shell-Ausführung. Details zu Transport, Authentifizierung und Werkzeugen finden Sie in der [Dokumentation zu CLI-MCP](/guides/cli/#mcp).
@@ -265,4 +260,4 @@ Verbinde anschließend Claude Code oder einen beliebigen MCP-Client mit `http://
 
 ## Feedback
 
-Der integrierte MCP-Server ist ein Experiment, und dein Feedback entscheidet über seine weitere Entwicklung. Wenn du ihn ausprobierst, möchten wir gern erfahren, welchen Client und welche Werkzeuge du verwendet hast, was du erwartet hast und was tatsächlich passiert ist und ob es hilfreich war, einen Agenten deine Anwendung steuern zu lassen — die nützlichsten Berichte beschreiben genau, was ausgeführt wurde. Teile uns deine Erfahrungen in der Diskussion [Feedback zum MCP-Server](https://github.com/wailsapp/wails/discussions/5692) mit.
+Wir freuen uns über Ihr Feedback zum integrierten MCP-Server. Wenn Sie ihn ausprobieren, teilen Sie uns bitte mit, welchen Client und welche Tools Sie verwendet haben, was Sie erwartet haben und was tatsächlich passiert ist und ob es hilfreich war, Ihre App von einem Agenten steuern zu lassen — am hilfreichsten sind Berichte, die genau angeben, was Sie ausgeführt haben. Schreiben Sie uns in der [Diskussion zum MCP-Server](https://github.com/wailsapp/wails/discussions/5692).

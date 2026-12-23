@@ -1,0 +1,13 @@
+package application
+
+// NativeContentOptions selects a native content view for a window. The host
+// callback runs on the Wails main thread after native window configuration.
+// It must return promptly: start frame execution on a worker goroutine.
+// This experimental native-content path is implemented on macOS only.
+type NativeContentOptions struct {
+ Attach func(*WebviewWindow) error
+ // Close cancels and joins rendering before calling done. It must never wait
+ // synchronously on the main thread; the renderer may still dispatch to it.
+ Close func(done func())
+ Event func(*CustomEvent)
+}

@@ -17,7 +17,7 @@ sourcePath: "tutorials/04-self-update-a-wails-app.md"
 
 @note{type="tip" title="前提条件"}
 - Go 1.26 以降
-- `wails3` CLI がインストール済みであること（`go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0`）
+- `wails3` CLI がインストール済みであること（`go install github.com/wailsapp/wails/v3/cmd/wails3@latest`）
 - リリースをプッシュできる GitHub リポジトリ
 - [QR Code Service チュートリアル](/tutorials/01-creating-a-service/)の知識があると役立ちますが、必須ではありません
 

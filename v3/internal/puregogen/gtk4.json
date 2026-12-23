@@ -1,6 +1,6 @@
 {
   "package": "application",
-  "build": "linux && purego && !gtk3 && !android && !server",
+  "build": "linux && (purego || fluidui) && !gtk3 && !android && !server",
   "headers": [
     "gtk/gtk.h",
     "webkit/webkit.h",
@@ -212,6 +212,10 @@
     },
     {
       "name": "g_object_ref_sink",
+      "library": "libGObject"
+    },
+    {
+      "name": "g_object_run_dispose",
       "library": "libGObject"
     },
     {
@@ -539,6 +543,10 @@
       "library": "libGtk"
     },
     {
+      "name": "gtk_box_remove",
+      "library": "libGtk"
+    },
+    {
       "name": "gtk_button_new_with_label",
       "library": "libGtk",
       "strings": [
@@ -859,6 +867,10 @@
       "library": "libGtk"
     },
     {
+      "name": "gtk_widget_get_parent",
+      "library": "libGtk"
+    },
+    {
       "name": "gtk_widget_get_realized",
       "library": "libGtk"
     },
@@ -1008,6 +1020,10 @@
     },
     {
       "name": "gtk_window_set_default_widget",
+      "library": "libGtk"
+    },
+    {
+      "name": "gtk_window_set_focus",
       "library": "libGtk"
     },
     {

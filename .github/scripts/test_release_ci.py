@@ -123,7 +123,7 @@ const github = {rest: {repos: {getCollaboratorPermissionLevel: async (args) => {
 
     def test_results_reject_failed_cancelled_and_skipped_full_checks(self):
         script = self.build['build_results']['steps'][0]['run']
-        checks = ['test_go', 'test_js', 'test_templates', 'test_mac_private_apis', 'cross-compile', 'gtk3-menus', 'msix']
+        checks = ['test_go', 'test_fluidui', 'test_js', 'test_templates', 'test_mac_private_apis', 'cross-compile', 'gtk3-menus', 'msix']
         values = {'needs.changes.result': 'success', 'needs.changes.outputs.v3': 'true',
                   'needs.changes.outputs.full': 'true', **{f'needs.{job}.result': 'success' for job in checks}}
 
@@ -138,7 +138,7 @@ const github = {rest: {repos: {getCollaboratorPermissionLevel: async (args) => {
                 with self.subTest(job=job, status=status):
                     self.assertNotEqual(run({f'needs.{job}.result': status}), 0)
         quick = {'needs.changes.outputs.full': 'false',
-                 **{f'needs.{job}.result': 'skipped' for job in checks[2:]}}
+                 **{f'needs.{job}.result': 'skipped' for job in checks[3:]}}
         self.assertEqual(run(quick), 0)
         self.assertNotEqual(run({**quick, 'needs.test_go.result': 'skipped'}), 0)
 

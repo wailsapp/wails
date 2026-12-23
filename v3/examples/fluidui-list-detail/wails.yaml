@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=https://v3.wails.io/schemas/wails.v3.json
+version: 3
+project:
+  name: fluidui-list-detail
+  product_name: fluidui-list-detail
+  identifier: com.wails.examples.fluiduilistdetail
+  version: 0.1.0
+frontend:
+  disabled: true

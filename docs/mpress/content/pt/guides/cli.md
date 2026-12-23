@@ -116,7 +116,7 @@ wails3 build -tags gtk3,customtag
 wails3 build -tags purego
 ```
 
-As tags são encaminhadas como `EXTRA_TAGS` para o Taskfile subjacente. Definir `WAILS_PUREGO=1` adiciona a tag `purego` a `build`, `package` e `dev` sem uma flag; consulte [compilações sem CGO](/experimental/#cgo-free-builds-purego).
+As tags são encaminhadas como `EXTRA_TAGS` para o Taskfile subjacente. Definir `WAILS_PUREGO=1` adiciona a tag `purego` a `build`, `package` e `dev` sem uma flag; consulte [Compilações sem CGO](/experimental/purego/).
 
 @note{type="info"}
 Isso equivale a executar `wails3 task build`, que executa a tarefa `build` no Taskfile principal do projeto. Todas as variáveis da CLI passadas para `build` são encaminhadas para a tarefa subjacente. Você pode personalizar o processo de compilação editando o arquivo `Taskfile.yml`.
@@ -663,11 +663,11 @@ wails3 tool has-cc
 
 ## Comandos de atualização
 
-Os comandos de atualização gerenciam a instalação da CLI e os recursos do projeto.
+Os comandos de atualização gerenciam a instalação da CLI e os ativos do projeto.
 
 ### `update`
 
-Atualiza no próprio local a CLI em execução, inclusive instalações fora do diretório padrão de binários do Go.
+Atualiza a CLI em execução no local, inclusive em instalações fora do diretório padrão de binários do Go.
 
 ```bash
 wails3 update          # Stay on the installed stable/nightly channel
@@ -675,11 +675,11 @@ wails3 update -nightly # Switch to nightly
 wails3 update -stable  # Switch to stable
 ```
 
-Versões estáveis recebem atualizações estáveis por padrão. Versões com sufixo de pré-lançamento (incluindo builds beta, RC e dev) recebem atualizações nightly por padrão, que usam a tag `vX.Y.0-nightly.DATE` mais recente. As duas flags de canal não podem ser combinadas. Trocar explicitamente de canal pode instalar uma versão inferior; as atualizações automáticas nunca fazem downgrade. Se um canal não estiver disponível, o comando retorna um erro sem alterar a CLI instalada.
+Por padrão, versões estáveis recebem atualizações estáveis. Versões com um sufixo de pré-lançamento (incluindo builds beta, RC e de desenvolvimento) recebem, por padrão, atualizações nightly, que usam a tag `vX.Y.0-nightly.DATE` mais recente. Os dois sinalizadores de canal não podem ser combinados. A troca explícita de canal pode instalar uma versão anterior; as atualizações automáticas nunca fazem downgrade. Se um canal estiver indisponível, ocorrerá um erro sem alterar a CLI instalada.
 
-O comando requer Go e acesso de gravação ao diretório de instalação da CLI. Ele compila o substituto em um diretório temporário ao lado do executável, preserva as permissões e então substitui o original. Ao iniciar por um link simbólico, o destino do link é atualizado. Se a compilação falhar, o executável original permanece intacto. No Windows, a substituição renomeia a imagem em execução e a restaura se a instalação do novo binário falhar; um backup bloqueado é removido por uma atualização posterior.
+O comando requer o Go e acesso de gravação ao diretório de instalação da CLI. Ele compila um substituto em um diretório temporário ao lado do executável, preserva as permissões e então substitui o original. Quando iniciado por meio de um link simbólico, ele atualiza o destino desse link. Em caso de falha na compilação, o executável original permanece intacto. No Windows, durante a substituição, a imagem em execução é renomeada e retirada do caminho; se a instalação do novo binário falhar, a operação é revertida. Um backup bloqueado é removido por uma atualização posterior.
 
-Este comando atualiza a instalação da CLI. Atualize separadamente a dependência do Wails do seu projeto quando necessário. Os subcomandos `update cli` e `update build-assets` continuam disponíveis.
+Isso atualiza a instalação da CLI. Atualize separadamente a dependência do Wails no seu projeto quando necessário. Os subcomandos `update cli` e `update build-assets` continuam disponíveis.
 
 ### `update cli`
 
@@ -734,7 +734,7 @@ Os comandos utilitários oferecem atalhos úteis para tarefas comuns. Use esses 
 
 ### `docs`
 
-Abre a documentação do Wails no navegador padrão.
+Abre o site da documentação no navegador padrão. Não aceita flags nem disponibiliza a documentação em seu computador.
 
 ```bash
 wails3 docs
@@ -750,7 +750,7 @@ wails3 releasenotes [flags]
 
 #### Opções
 
-| Flag | Descrição | Padrão |
+| Sinalizador | Flag | Padrão |
 | --- | --- | --- |
 | `-v` | Versão cujas notas de versão serão exibidas |  |
 | `-n` | Desativar a saída colorida | `false` |

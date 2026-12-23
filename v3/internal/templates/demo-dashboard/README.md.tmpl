@@ -1,0 +1,48 @@
+# {{.ProjectName}}
+
+A sales dashboard for a small shop. The figures, charts and recent orders change as new
+sales arrive, with no account and no network: it plays back the bundled figures in
+`views/assets/sample-sales.json`. Wails draws it with the GPU, with no web frontend.
+
+![The application](docs/preview.png)
+
+## What to look at
+
+- `run` in `views/dashboard.go` is the live data: a goroutine that calls `Set` on
+  properties, which is safe from anywhere. Replace it with your own source and the rest
+  of the project stays the same.
+- Each chart in `views/dashboard.view.json` binds `items` to a `ui.Property[[]string]`
+  holding one `Label: value, value` line a point. `show` builds those lines.
+- The recent orders are a list bound to `Recent`, and each status badge takes its look
+  from its row with `"variant": "{row.tone}"`. An order is `accent` while it is new and
+  `success` once `arrive` ships it, and its badge changes in place. A style value comes
+  from a row the same way: each amount is `"color": "{row.ink}"`, and `Ink` is a theme
+  colour, `var(--w-accent)` while the order is new and `var(--w-muted)` once it has
+  shipped, so it follows light and dark as the file's own colours do.
+- `views/components/kpi-tile.component.json` is a custom component with no compile. Its
+  `value` and `note` are bound to Go in the view. Change it while `wails3 dev` runs.
+- `pulseBars` in `views/dashboard.go` is a custom element that paints its own bars, in a
+  `go-element` slot. It is the one thing here that needed a compile.
+- The tiles come in with `motion` in the view, and lift under the pointer with `motion`
+  in the component.
+- `wails3 constructor` opens the view. The Connections graph shows what is wired to what.
+
+## Commands
+
+```sh
+wails3 dev          # run, with a change to views/ shown straight away
+wails3 constructor  # edit the interface
+wails3 build        # the application, in bin/
+wails3 package      # what you hand to someone, in bin/
+```
+
+`AGENTS.md` explains the project to AI agents.
+
+## Editors and plain go commands
+
+`wails3 build` and `wails3 dev` build this project with cgo on macOS and Linux, as a plain
+`go build` does: on Linux that needs a C compiler and the GTK 4 and WebKitGTK 6.0
+development packages, which `wails3 doctor` lists. To build without cgo, set
+`CGO_ENABLED: "0"` on each macOS and Linux target under `targets:` in `wails.yaml`, since phones build with cgo. The settings in `.vscode/`
+and `.zed/` give gopls the experimental `fluidui` tag, so the editor works without those
+packages too. For another editor, give gopls `buildFlags` of `-tags=fluidui`.

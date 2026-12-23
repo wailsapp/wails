@@ -182,6 +182,7 @@ func TestUpdateBuildAssets(t *testing.T) {
 			Copyright         string `yaml:"copyright"`
 			Comments          string `yaml:"comments"`
 			Version           string `yaml:"version"`
+			Maintainer        string `yaml:"maintainer,omitempty"`
 			CFBundleIconName  string `yaml:"cfBundleIconName,omitempty"`
 		}{
 			CompanyName:       "Config Company",
@@ -448,6 +449,7 @@ func TestCFBundleIconNameDetection(t *testing.T) {
 						Copyright         string `yaml:"copyright"`
 						Comments          string `yaml:"comments"`
 						Version           string `yaml:"version"`
+						Maintainer        string `yaml:"maintainer,omitempty"`
 						CFBundleIconName  string `yaml:"cfBundleIconName,omitempty"`
 					}{
 						CompanyName:       "Test Company",

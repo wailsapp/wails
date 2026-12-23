@@ -178,3 +178,22 @@ func TestTailKeepsTheLastBytes(t *testing.T) {
 		t.Fatal("incorrect diagnostic tail")
 	}
 }
+
+func TestClosingTheApplicationEndsTheSessionWithoutComplaint(t *testing.T) {
+	closed := make(chan struct{})
+	close(closed)
+	if err := sessionProcessExit(context.Background(), "backend", testProcess{closed}); err != nil {
+		t.Fatalf("a clean exit was reported: %v", err)
+	}
+	if err := sessionProcessExit(context.Background(), "backend", crashedProcess{testProcess{closed}}); err == nil {
+		t.Fatal("a crash went unreported")
+	}
+	if err := sessionProcessExit(context.Background(), "frontend", testProcess{closed}); err == nil {
+		t.Fatal("a frontend server stopping went unreported")
+	}
+}
+
+// crashedProcess is one that stopped with an error.
+type crashedProcess struct{ testProcess }
+
+func (crashedProcess) Err() error { return errors.New("signal: killed") }

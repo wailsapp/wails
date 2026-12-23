@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "9ff14cbdc7c04788eca6",
+  "sourceFile": "experimental/fluidui/reference/components/switch.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "zh-tw",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "38a5716e46c9a1227975a23700bd666df5311decf8c21788f5b5b3e04dadb030",
+      "machineHash": "38a5716e46c9a1227975a23700bd666df5311decf8c21788f5b5b3e04dadb030",
+      "machineText": "範例",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:26:39Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "24de373f2617142e992de9314e2f8526f97f5fe9e466afcd86fe08db10c6c78a",
+      "machineHash": "24de373f2617142e992de9314e2f8526f97f5fe9e466afcd86fe08db10c6c78a",
+      "machineText": "以下是繪製上圖的程式碼。它會傳回`Element`，你可以將其放在視窗樹中任何接受該值的位置。",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:26:39Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:26:39Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "680b22e30df1eddc9172098b91616f30ffbbfd8a7aea50614a4f55b78697c66f",
+      "targetHash": "680b22e30df1eddc9172098b91616f30ffbbfd8a7aea50614a4f55b78697c66f",
+      "machineHash": "680b22e30df1eddc9172098b91616f30ffbbfd8a7aea50614a4f55b78697c66f",
+      "machineText": "NewSwitch",
+      "status": "machine-translated",
+      "sourcePreview": "NewSwitch",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:26:39Z"
+    },
+    "b0005-heading-01": {
+      "sourceHash": "c23319f5d3abb61217f2aad4277673b5ef8082e2a875f687d87f35abaaccd405",
+      "targetHash": "c23319f5d3abb61217f2aad4277673b5ef8082e2a875f687d87f35abaaccd405",
+      "machineHash": "c23319f5d3abb61217f2aad4277673b5ef8082e2a875f687d87f35abaaccd405",
+      "machineText": "SwitchProps",
+      "status": "machine-translated",
+      "sourcePreview": "SwitchProps",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:26:39Z"
+    },
+    "b0006-text-01": {
+      "sourceHash": "f5aab51c1169db1a7b6f3d6e09219b66ef3dd775f4eccb91e35ff23df6afca56",
+      "targetHash": "7444057caf39b4aa54f4d4e41bd09f2661f4a1758886657444c7a74bc156f9f2",
+      "machineHash": "7444057caf39b4aa54f4d4e41bd09f2661f4a1758886657444c7a74bc156f9f2",
+      "machineText": "SwitchProps 是 Switch（用於設定的開啟／關閉切換開關）的屬性。它們是 CheckboxProps，因此 Checked、Disabled、Invalid 和 OnChange 的含義相同；切換開關會忽略 Indeterminate。",
+      "status": "machine-translated",
+      "sourcePreview": "SwitchProps are the props of a Switch, the on/off switch for a setting. They are CheckboxProps, so C…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:26:39Z"
+    },
+    "b0007-text-01": {
+      "sourceHash": "ed5a6dba237de94f206fca1ff98396846b72e92f4c1fd0b6fcf64e3f12750634",
+      "targetHash": "9d1dd33ee7a669b379d09e3f0ebb046faf9202ba1d4589da4919e0028de7683e",
+      "machineHash": "9d1dd33ee7a669b379d09e3f0ebb046faf9202ba1d4589da4919e0028de7683e",
+      "machineText": "若要在終端機中閱讀此 API，請執行`go doc github.com/wailsapp/wails/v3/pkg/fluidui NewSwitch`，並使用上方的任一名稱。",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewSwitch`, wit…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:26:39Z"
+    },
+    "fm-description": {
+      "sourceHash": "b670a7952b908c305c9907698674d734feb37e928364252965514e804cf5d777",
+      "targetHash": "1d170baaf35db7df207c5e451d6ef499bb278e487ce177e93b22babc24dc2964",
+      "machineHash": "1d170baaf35db7df207c5e451d6ef499bb278e487ce177e93b22babc24dc2964",
+      "machineText": "切換開關是一種會立即生效的開啟或關閉設定，就像電燈開關一樣。",
+      "status": "machine-translated",
+      "sourcePreview": "A switch is an on or off setting that takes effect right away, like a light switch.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:26:39Z"
+    },
+    "fm-title": {
+      "sourceHash": "39921a740bf2b67802a2042e1f87e9dec566131c2458aba5683e2827ced0d2c3",
+      "targetHash": "317f124dba29fecbb2356e8e4d16bbbbcaf1f0292f1620fe80cbcec629e3e3f4",
+      "machineHash": "317f124dba29fecbb2356e8e4d16bbbbcaf1f0292f1620fe80cbcec629e3e3f4",
+      "machineText": "切換開關",
+      "status": "machine-translated",
+      "sourcePreview": "Switch",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:26:39Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "fd8a98b20e70295e11e89fa6729260904aec47090fae09d72c1c49cf2d3de511",
+      "targetHash": "5f288e8ce5bcff503c00e365fb3e289d42e7484cc931dfc51976888910d7c5e6",
+      "machineHash": "5f288e8ce5bcff503c00e365fb3e289d42e7484cc931dfc51976888910d7c5e6",
+      "machineText": "一個標示為「飛航模式」且處於關閉狀態的切換開關、一行顯示「飛航模式已關閉」的文字，以及另一個標示為「Wi-Fi」且處於開啟狀態的切換開關",
+      "status": "machine-translated",
+      "sourcePreview": "A switch labelled Airplane mode that is off, the line Airplane mode is off, and a second switch labe…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:26:39Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "fd8a98b20e70295e11e89fa6729260904aec47090fae09d72c1c49cf2d3de511",
+      "targetHash": "5f288e8ce5bcff503c00e365fb3e289d42e7484cc931dfc51976888910d7c5e6",
+      "machineHash": "5f288e8ce5bcff503c00e365fb3e289d42e7484cc931dfc51976888910d7c5e6",
+      "machineText": "一個標示為「飛航模式」且處於關閉狀態的切換開關、一行顯示「飛航模式已關閉」的文字，以及另一個標示為「Wi-Fi」且處於開啟狀態的切換開關",
+      "status": "machine-translated",
+      "sourcePreview": "A switch labelled Airplane mode that is off, the line Airplane mode is off, and a second switch labe…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:26:39Z"
+    }
+  }
+}

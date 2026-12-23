@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "properties": [
+    {
+      "name": "preferences.appearance",
+      "type": "string"
+    },
+    {
+      "name": "preferences.name",
+      "type": "string"
+    },
+    {
+      "name": "preferences.status",
+      "type": "string"
+    },
+    {
+      "name": "preferences.updates",
+      "type": "bool"
+    }
+  ],
+  "actions": [
+    "preferences.open",
+    "preferences.save"
+  ]
+}

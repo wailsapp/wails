@@ -3,6 +3,8 @@
 // migration provenance stay behind this package's interface.
 package manifest
 
+import "strings"
+
 // Filename is the single opt-in marker for Wails' native build system. Its
 // presence deliberately disables legacy Taskfile routing.
 const Filename = "wails.yaml"
@@ -86,6 +88,8 @@ type OriginKind string
 const (
 	OriginDefault  OriginKind = "default"
 	OriginManifest OriginKind = "manifest"
+	// OriginGlobal is a value from the user's defaults, for a project that sets none.
+	OriginGlobal OriginKind = "global"
 )
 
 type SourceRange struct {
@@ -102,13 +106,16 @@ type Origin struct {
 }
 
 type Project struct {
-	Revision           string   `json:"revision,omitempty"`
-	Package            string   `json:"package,omitempty"`
-	Kind               string   `json:"kind,omitempty"`
-	VersionFile        string   `json:"version_file,omitempty"`
-	VersionSymbol      string   `json:"version_symbol,omitempty"`
-	CommitSymbol       string   `json:"commit_symbol,omitempty"`
-	UPXLevel           int      `json:"upx_level,omitempty"`
+	Revision      string `json:"revision,omitempty"`
+	Package       string `json:"package,omitempty"`
+	Kind          string `json:"kind,omitempty"`
+	VersionFile   string `json:"version_file,omitempty"`
+	VersionSymbol string `json:"version_symbol,omitempty"`
+	CommitSymbol  string `json:"commit_symbol,omitempty"`
+	UPXLevel      int    `json:"upx_level,omitempty"`
+	// Native is an application the toolkit draws, with no web frontend. Its wails.yaml
+	// is opt-in enough for Wake, so that such a project needs no environment variable.
+	Native             bool     `json:"native,omitempty"`
 	SupportedPlatforms []string `json:"supported_platforms,omitempty"`
 
 	Name        string `json:"name"`
@@ -301,6 +308,14 @@ type NSISPackage struct {
 	Defines      map[string]string `json:"defines,omitempty"`
 	Template     string            `json:"template,omitempty"`
 	InstallScope string            `json:"install_scope,omitempty"`
+	Language     string            `json:"language,omitempty"`
+	License      string            `json:"license,omitempty"`
+	// InstallDirectory is a folder under the scope's own place for programs.
+	InstallDirectory string   `json:"install_directory,omitempty"`
+	Shortcuts        string   `json:"shortcuts,omitempty"`
+	Compression      string   `json:"compression,omitempty"`
+	WebView2         string   `json:"webview2,omitempty"`
+	GlobalPaths      []string `json:"-"`
 }
 
 type MSIXPackage struct {
@@ -316,6 +331,7 @@ type DMGPackage struct {
 	Files        map[string]string `json:"files,omitempty"`
 	WindowWidth  int               `json:"window_width,omitempty"`
 	WindowHeight int               `json:"window_height,omitempty"`
+	GlobalPaths  []string          `json:"-"`
 }
 
 type AppImagePackage struct {
@@ -350,6 +366,12 @@ type PackageFormat struct {
 	Format       string            `manifest:",label" schema_label:"format" json:"format,omitempty"`
 	Template     string            `manifest:"template,optional" formats:"nsis,dmg,deb,rpm,archlinux" path:"true" json:"template,omitempty"`
 	InstallScope string            `manifest:"install_scope,optional" formats:"nsis" json:"install_scope,omitempty"`
+	Language     string            `manifest:"language,optional" formats:"nsis" json:"language,omitempty"`
+	License      string            `manifest:"license,optional" formats:"nsis" path:"true" json:"license,omitempty"`
+	Directory    string            `manifest:"install_directory,optional" formats:"nsis" json:"install_directory,omitempty"`
+	Shortcuts    string            `manifest:"shortcuts,optional" formats:"nsis" json:"shortcuts,omitempty"`
+	Compression  string            `manifest:"compression,optional" formats:"nsis" json:"compression,omitempty"`
+	WebView2     string            `manifest:"webview2,optional" formats:"nsis" json:"webview2,omitempty"`
 	Publisher    string            `manifest:"publisher,optional" formats:"msix" json:"publisher,omitempty"`
 	Manifest     string            `manifest:"manifest,optional" formats:"msix" path:"true" json:"manifest,omitempty"`
 	Background   string            `manifest:"background,optional" formats:"dmg" path:"true" json:"background,omitempty"`
@@ -368,6 +390,9 @@ type PackageFormat struct {
 	PostInstall  string            `manifest:"post_install,optional" formats:"deb,rpm,archlinux,void" path:"true" json:"post_install,omitempty"`
 	PreRemove    string            `manifest:"pre_remove,optional" formats:"deb,rpm,archlinux,void" path:"true" json:"pre_remove,omitempty"`
 	PostRemove   string            `manifest:"post_remove,optional" formats:"deb,rpm,archlinux,void" path:"true" json:"post_remove,omitempty"`
+	// GlobalPaths holds the paths that came from the user's own defaults: not from the
+	// manifest, and not held inside the project. Provenance, never configuration.
+	GlobalPaths []string `json:"-" yaml:"-"`
 }
 
 type Signing struct {
@@ -416,4 +441,14 @@ type Protocol struct {
 	Scheme      string   `json:"scheme"`
 	Description string   `json:"description,omitempty"`
 	Platforms   []string `json:"platforms,omitempty"`
+}
+
+// BundleName is what a native project's macOS application and disk image are called,
+// which is what people see in Finder and Applications. A product name that cannot be a
+// file's name leaves the binary's.
+func (p Project) BundleName() string {
+	if !p.Native || p.ProductName == "" || strings.ContainsAny(p.ProductName, `/\:`) || strings.HasPrefix(p.ProductName, ".") {
+		return p.BinaryName
+	}
+	return p.ProductName
 }

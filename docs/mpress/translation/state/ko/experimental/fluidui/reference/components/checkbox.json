@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "320db077ea2d50b81ce0",
+  "sourceFile": "experimental/fluidui/reference/components/checkbox.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "ko",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "dd3b8c2e64dde94041f6f3322475cdc353777edf4a908728e2b64587008168ef",
+      "machineHash": "dd3b8c2e64dde94041f6f3322475cdc353777edf4a908728e2b64587008168ef",
+      "machineText": "예제",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:02:12Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "633fd8ef9341edb661f1b62c3e823d9c3fd5f44fb1d8013a3f37d87d7a274030",
+      "machineHash": "633fd8ef9341edb661f1b62c3e823d9c3fd5f44fb1d8013a3f37d87d7a274030",
+      "machineText": "위 그림을 그린 코드입니다. 이 코드는 `Element`을 반환하며, 창의 트리에서 이를 받는 곳이라면 어디에나 배치할 수 있습니다.",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:02:12Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:02:12Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "ddc50e6a352070ab133a9cb19162dc83d250c9135702a56ae85491654642dad0",
+      "targetHash": "ddc50e6a352070ab133a9cb19162dc83d250c9135702a56ae85491654642dad0",
+      "machineHash": "ddc50e6a352070ab133a9cb19162dc83d250c9135702a56ae85491654642dad0",
+      "machineText": "NewCheckbox",
+      "status": "machine-translated",
+      "sourcePreview": "NewCheckbox",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:02:12Z"
+    },
+    "b0005-heading-01": {
+      "sourceHash": "dacfbfbe3321fd89bbcb68a0af2aac925189ddcde6c9e5c4c4f339b9edcbf04e",
+      "targetHash": "dacfbfbe3321fd89bbcb68a0af2aac925189ddcde6c9e5c4c4f339b9edcbf04e",
+      "machineHash": "dacfbfbe3321fd89bbcb68a0af2aac925189ddcde6c9e5c4c4f339b9edcbf04e",
+      "machineText": "CheckboxProps",
+      "status": "machine-translated",
+      "sourcePreview": "CheckboxProps",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:02:12Z"
+    },
+    "b0006-text-01": {
+      "sourceHash": "380108d98d9e2993e1d3c2b55567e77f6f7ac5b22d4dacbfb078d1250a40affd",
+      "targetHash": "301b12353cb7776f41ea9a64ceaaa4aade8fe121fc156bea77ebd5924a5ff40a",
+      "machineHash": "301b12353cb7776f41ea9a64ceaaa4aade8fe121fc156bea77ebd5924a5ff40a",
+      "machineText": "터미널에서 이 API를 확인하려면 위 이름 중 하나를 사용하여 `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewCheckbox`을 실행하세요.",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewCheckbox`, w…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:02:12Z"
+    },
+    "fm-description": {
+      "sourceHash": "32e82c9c50dbfd85fda8c2632201e2405ad1dd33d2943374c2eb394430687be4",
+      "targetHash": "197de9503ac2f0393a26926c3778880c9e62b7ef162437bbbc643967e4bad16f",
+      "machineHash": "197de9503ac2f0393a26926c3778880c9e62b7ef162437bbbc643967e4bad16f",
+      "machineText": "체크박스는 켜짐 또는 꺼짐을 선택하는 컨트롤입니다. 하위 항목 중 일부만 선택된 상위 항목에는 불확정 상태도 사용할 수 있습니다.",
+      "status": "machine-translated",
+      "sourcePreview": "A checkbox is an on or off choice. It can also be indeterminate, for a parent whose children are onl…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:02:12Z"
+    },
+    "fm-title": {
+      "sourceHash": "d103a1380b8c77c3335f5b246ef1716cfb0f303006739296030aeea7a9f88279",
+      "targetHash": "e28a0b7467560bbdc97d525890c7a3b8b2f128c9ef19b9144f1803e6db917f96",
+      "machineHash": "e28a0b7467560bbdc97d525890c7a3b8b2f128c9ef19b9144f1803e6db917f96",
+      "machineText": "체크박스",
+      "status": "machine-translated",
+      "sourcePreview": "Checkbox",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:02:12Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "13527b391093b3ea0c48c2063f7934acb50a4d8825764f69987668301ce55617",
+      "targetHash": "6f949dd7acc864004b934b6746d9f78a4a81ba8c67be170baff1923b64b217e8",
+      "machineHash": "6f949dd7acc864004b934b6746d9f78a4a81ba8c67be170baff1923b64b217e8",
+      "machineText": "레이블이 있는 체크박스 3개: 선택되지 않은 ‘이용 약관에 동의’, 선택된 ‘제품 소식 받기’, 불확정 상태를 나타내는 대시가 표시된 ‘모두 선택’. 그 아래에는 흐리게 표시된 ‘계속’ 버튼이 있음",
+      "status": "machine-translated",
+      "sourcePreview": "Three labelled checkboxes: Accept the terms and conditions unchecked, Send me product news checked, …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:02:12Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "13527b391093b3ea0c48c2063f7934acb50a4d8825764f69987668301ce55617",
+      "targetHash": "6f949dd7acc864004b934b6746d9f78a4a81ba8c67be170baff1923b64b217e8",
+      "machineHash": "6f949dd7acc864004b934b6746d9f78a4a81ba8c67be170baff1923b64b217e8",
+      "machineText": "레이블이 있는 체크박스 3개: 선택되지 않은 ‘이용 약관에 동의’, 선택된 ‘제품 소식 받기’, 불확정 상태를 나타내는 대시가 표시된 ‘모두 선택’. 그 아래에는 흐리게 표시된 ‘계속’ 버튼이 있음",
+      "status": "machine-translated",
+      "sourcePreview": "Three labelled checkboxes: Accept the terms and conditions unchecked, Send me product news checked, …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:02:12Z"
+    }
+  }
+}

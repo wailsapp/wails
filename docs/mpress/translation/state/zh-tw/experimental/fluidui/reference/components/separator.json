@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "985c56d560bbc1db46a9",
+  "sourceFile": "experimental/fluidui/reference/components/separator.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "zh-tw",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "38a5716e46c9a1227975a23700bd666df5311decf8c21788f5b5b3e04dadb030",
+      "machineHash": "38a5716e46c9a1227975a23700bd666df5311decf8c21788f5b5b3e04dadb030",
+      "machineText": "範例",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:24:31Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "1b410c24008f6fcaf809a47dc023c143d5b15c6deedc1c256c861db7e45530a6",
+      "machineHash": "1b410c24008f6fcaf809a47dc023c143d5b15c6deedc1c256c861db7e45530a6",
+      "machineText": "這是繪製上圖的程式碼。它會傳回`Element`，您可以將其放在視窗樹狀結構中任何接受此項目的位置。",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:24:31Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:24:31Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "f9591462ab3e49c8e7d7dd0f8ec31089b62b360e68610841f8d13d27298900cc",
+      "targetHash": "f9591462ab3e49c8e7d7dd0f8ec31089b62b360e68610841f8d13d27298900cc",
+      "machineHash": "f9591462ab3e49c8e7d7dd0f8ec31089b62b360e68610841f8d13d27298900cc",
+      "machineText": "NewSeparator",
+      "status": "machine-translated",
+      "sourcePreview": "NewSeparator",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:24:31Z"
+    },
+    "b0005-text-01": {
+      "sourceHash": "3efe40f391e755e287abe2eb8d2ed9c0975e00d5b1d6577ba9b9e8e644a03a92",
+      "targetHash": "9159cbe0b406924f19fa46ad165e7e218fba84d5373000e0338c0ca4419ad119",
+      "machineHash": "9159cbe0b406924f19fa46ad165e7e218fba84d5373000e0338c0ca4419ad119",
+      "machineText": "若要在終端機中閱讀此 API，請使用上方任一名稱執行`go doc github.com/wailsapp/wails/v3/pkg/fluidui NewSeparator`。",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewSeparator`, …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:24:31Z"
+    },
+    "fm-description": {
+      "sourceHash": "b45abeb8523c71075f783e29bf907f3e593c8e8e0474421b48ad463c3342f913",
+      "targetHash": "9a3e232bacf9f1bb5ce452bca8feb197f4070dec7a85adb71e29b5897dc0f038",
+      "machineHash": "9a3e232bacf9f1bb5ce452bca8feb197f4070dec7a85adb71e29b5897dc0f038",
+      "machineText": "分隔線是用來劃分內容的細線，可橫跨欄位，也可置於同一列的相鄰項目之間。若要橫向延伸，請將高度設為一個像素；若要直立於項目之間，請將寬度設為一個像素，並設定高度。",
+      "status": "machine-translated",
+      "sourcePreview": "A separator is a thin line that divides content, across a column or between neighbours in a row. Giv…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:24:31Z"
+    },
+    "fm-title": {
+      "sourceHash": "be237eda7fff4fd3596647c9665e5ec5f502602c74167b939b587a2abcbda156",
+      "targetHash": "0be715b32145502ef2c53dd9c9982447fc6e914758bd653fb45fc059fa491e92",
+      "machineHash": "0be715b32145502ef2c53dd9c9982447fc6e914758bd653fb45fc059fa491e92",
+      "machineText": "分隔線",
+      "status": "machine-translated",
+      "sourcePreview": "Separator",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:24:31Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "377d6cf85e5c1ad3660ccea71c3c7c473df3c2d73540f20d6ed0056000d39591",
+      "targetHash": "027c329895cd56a5efecb9a195669d54c54d393e141643746f866eb364c2b79a",
+      "machineHash": "027c329895cd56a5efecb9a195669d54c54d393e141643746f866eb364c2b79a",
+      "machineText": "標題和標語、一條水平線，以及下方由短垂直線分隔的三個連結：文件、原始碼和部落格",
+      "status": "machine-translated",
+      "sourcePreview": "A heading and tagline, a horizontal line, and below it three links, Docs, Source and Blog, divided b…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:24:31Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "377d6cf85e5c1ad3660ccea71c3c7c473df3c2d73540f20d6ed0056000d39591",
+      "targetHash": "027c329895cd56a5efecb9a195669d54c54d393e141643746f866eb364c2b79a",
+      "machineHash": "027c329895cd56a5efecb9a195669d54c54d393e141643746f866eb364c2b79a",
+      "machineText": "標題和標語、一條水平線，以及下方由短垂直線分隔的三個連結：文件、原始碼和部落格",
+      "status": "machine-translated",
+      "sourcePreview": "A heading and tagline, a horizontal line, and below it three links, Docs, Source and Blog, divided b…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:24:31Z"
+    }
+  }
+}

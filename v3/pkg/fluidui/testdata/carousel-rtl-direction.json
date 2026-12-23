@@ -1,0 +1,14 @@
+{
+  "composition": "Resolve actual inherited CSS direction into Embla's required direction option; logical keyboard is an explicit public-prop override, raw mode retains pinned Australis behavior.",
+  "configurations": [
+    {"name":"explicit-rtl","case":"rtl-fractional-loop","ancestor":"ltr","local":"rtl","effective":"rtl"},
+    {"name":"inherited-rtl","case":"rtl-fractional-loop","ancestor":"rtl","local":"inherit","effective":"rtl"},
+    {"name":"ltr-override","case":"rtl-fractional-loop","ancestor":"rtl","local":"ltr","effective":"ltr"},
+    {"name":"vertical-inherited-rtl","case":"rtl-vertical-loop","ancestor":"rtl","local":"inherit","effective":"rtl","vertical":true}
+  ],
+  "lifecycles": [
+    {"name":"held-direction-flip","case":"rtl-minimal-loop","kind":"drag","from":"rtl","to":"ltr"},
+    {"name":"navigation-direction-flip","case":"rtl-half-loop","kind":"navigation","from":"rtl","to":"ltr"},
+    {"name":"vertical-direction-flip","case":"rtl-vertical-loop","kind":"navigation","from":"rtl","to":"ltr","vertical":true}
+  ]
+}

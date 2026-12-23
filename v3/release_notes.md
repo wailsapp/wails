@@ -48,7 +48,7 @@ Wails v3 requires **Go 1.26 or newer**. We recommend Go 1.26.10 or 1.27.3 (or la
   - a per-window **permissions** map for the camera, microphone, geolocation and notifications.
 
 ### Platforms
-- **Windows** (amd64 and arm64), **macOS** (Intel and Apple Silicon) and **Linux** (amd64 and arm64).
+- **Windows** (amd64 and arm64), **macOS** (Intel and Apple Silicon) and **Linux** (amd64 and arm64). Screen readers do not reach a GPU window on Windows arm64 yet.
 - **Linux uses GTK4 and WebKitGTK 6.0 by default.** The legacy GTK3 stack is still available with `-tags gtk3` until v3.1.
 - **iOS and Android (experimental).** The same `main.go` and frontend can run on mobile. Try it and tell us what you find; it isn't yet covered by the stability promise.
 - **Server builds.** Run the same application and services as an HTTP server, with no native window.

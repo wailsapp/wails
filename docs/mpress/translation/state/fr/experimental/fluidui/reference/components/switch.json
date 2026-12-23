@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "9ff14cbdc7c04788eca6",
+  "sourceFile": "experimental/fluidui/reference/components/switch.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "fr",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "732831dee7586347aa8c7b2861b27f0f369783ee8cda63c1cfe215be8cd31b2d",
+      "machineHash": "732831dee7586347aa8c7b2861b27f0f369783ee8cda63c1cfe215be8cd31b2d",
+      "machineText": "Exemple",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:22:56Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "cef1b66c4320739fe49d93887bbc136215c51d5b6dab909d4e39e02c03bb2671",
+      "machineHash": "cef1b66c4320739fe49d93887bbc136215c51d5b6dab909d4e39e02c03bb2671",
+      "machineText": "Voici le code qui a généré l’image ci-dessus. Il renvoie un `Element`, que vous pouvez placer partout où l’arborescence d’une fenêtre en accepte un.",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:22:56Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:22:56Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "680b22e30df1eddc9172098b91616f30ffbbfd8a7aea50614a4f55b78697c66f",
+      "targetHash": "680b22e30df1eddc9172098b91616f30ffbbfd8a7aea50614a4f55b78697c66f",
+      "machineHash": "680b22e30df1eddc9172098b91616f30ffbbfd8a7aea50614a4f55b78697c66f",
+      "machineText": "NewSwitch",
+      "status": "machine-translated",
+      "sourcePreview": "NewSwitch",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:22:56Z"
+    },
+    "b0005-heading-01": {
+      "sourceHash": "c23319f5d3abb61217f2aad4277673b5ef8082e2a875f687d87f35abaaccd405",
+      "targetHash": "c23319f5d3abb61217f2aad4277673b5ef8082e2a875f687d87f35abaaccd405",
+      "machineHash": "c23319f5d3abb61217f2aad4277673b5ef8082e2a875f687d87f35abaaccd405",
+      "machineText": "SwitchProps",
+      "status": "machine-translated",
+      "sourcePreview": "SwitchProps",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:22:56Z"
+    },
+    "b0006-text-01": {
+      "sourceHash": "f5aab51c1169db1a7b6f3d6e09219b66ef3dd775f4eccb91e35ff23df6afca56",
+      "targetHash": "dfe2499dccfa29034e9534eef43609bb2f175acabffa084e8a0797ffbadaa976",
+      "machineHash": "dfe2499dccfa29034e9534eef43609bb2f175acabffa084e8a0797ffbadaa976",
+      "machineText": "SwitchProps représente les propriétés d’un Switch, l’interrupteur d’activation ou de désactivation d’un réglage. Il s’agit de CheckboxProps ; Checked, Disabled, Invalid et OnChange ont donc la même signification. Un interrupteur ignore Indeterminate.",
+      "status": "machine-translated",
+      "sourcePreview": "SwitchProps are the props of a Switch, the on/off switch for a setting. They are CheckboxProps, so C…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:22:56Z"
+    },
+    "b0007-text-01": {
+      "sourceHash": "ed5a6dba237de94f206fca1ff98396846b72e92f4c1fd0b6fcf64e3f12750634",
+      "targetHash": "07faadc67892bce54b5a25489c4a26631401892c3079ba7ad35fe403795beeee",
+      "machineHash": "07faadc67892bce54b5a25489c4a26631401892c3079ba7ad35fe403795beeee",
+      "machineText": "Pour consulter cette API dans un terminal, exécutez `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewSwitch` avec l’un des noms ci-dessus.",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewSwitch`, wit…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:22:56Z"
+    },
+    "fm-description": {
+      "sourceHash": "b670a7952b908c305c9907698674d734feb37e928364252965514e804cf5d777",
+      "targetHash": "5b748f9575b4e98c452f641f51e734162c045d19cabe86de535a5b19fa654b84",
+      "machineHash": "5b748f9575b4e98c452f641f51e734162c045d19cabe86de535a5b19fa654b84",
+      "machineText": "Un interrupteur est un réglage activé ou désactivé qui prend effet immédiatement, comme un interrupteur d’éclairage.",
+      "status": "machine-translated",
+      "sourcePreview": "A switch is an on or off setting that takes effect right away, like a light switch.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:22:56Z"
+    },
+    "fm-title": {
+      "sourceHash": "39921a740bf2b67802a2042e1f87e9dec566131c2458aba5683e2827ced0d2c3",
+      "targetHash": "cda02dcd7a953d3f0d2ebd9569c5cdcd51ec828abe4b98ff688cd7d5dff066f8",
+      "machineHash": "cda02dcd7a953d3f0d2ebd9569c5cdcd51ec828abe4b98ff688cd7d5dff066f8",
+      "machineText": "Interrupteur",
+      "status": "machine-translated",
+      "sourcePreview": "Switch",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:22:56Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "fd8a98b20e70295e11e89fa6729260904aec47090fae09d72c1c49cf2d3de511",
+      "targetHash": "676f75da7a63cea77dfcb2b06fc1bd34b179367691a366f7fb4276902eb0ce31",
+      "machineHash": "676f75da7a63cea77dfcb2b06fc1bd34b179367691a366f7fb4276902eb0ce31",
+      "machineText": "Un interrupteur intitulé Mode avion qui est désactivé, la ligne Le mode avion est désactivé et un deuxième interrupteur intitulé Wi-Fi qui est activé",
+      "status": "machine-translated",
+      "sourcePreview": "A switch labelled Airplane mode that is off, the line Airplane mode is off, and a second switch labe…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:22:56Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "fd8a98b20e70295e11e89fa6729260904aec47090fae09d72c1c49cf2d3de511",
+      "targetHash": "676f75da7a63cea77dfcb2b06fc1bd34b179367691a366f7fb4276902eb0ce31",
+      "machineHash": "676f75da7a63cea77dfcb2b06fc1bd34b179367691a366f7fb4276902eb0ce31",
+      "machineText": "Un interrupteur intitulé Mode avion qui est désactivé, la ligne Le mode avion est désactivé et un deuxième interrupteur intitulé Wi-Fi qui est activé",
+      "status": "machine-translated",
+      "sourcePreview": "A switch labelled Airplane mode that is off, the line Airplane mode is off, and a second switch labe…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:22:56Z"
+    }
+  }
+}

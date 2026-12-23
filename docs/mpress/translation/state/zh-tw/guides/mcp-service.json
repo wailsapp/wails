@@ -6,31 +6,7 @@
   "sourceLanguage": "en",
   "targetLanguage": "zh-tw",
   "segments": {
-    "a0001-title-01": {
-      "sourceHash": "05cb8356ed20106729705523b2b2e84e310c8f400a2759593093589c15e9b0d3",
-      "targetHash": "5b00b4a97282b8b8c3cd1dc82069ceb4de88206277b38ca2a0dadaf7d5d8765d",
-      "machineHash": "5b00b4a97282b8b8c3cd1dc82069ceb4de88206277b38ca2a0dadaf7d5d8765d",
-      "machineText": "實驗性功能",
-      "status": "machine-translated",
-      "sourcePreview": "Experimental Feature",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-03T00:32:39Z"
-    },
     "b0001-text-01": {
-      "sourceHash": "9fb6cc3b4a34c84cb85f9aa13dcb668a1cad837c6d940ddf7af054afb49102d9",
-      "targetHash": "e2e506d319e65b28bf351b79bde67f604884b18b9a4738574443e75fc8c49fda",
-      "machineHash": "e2e506d319e65b28bf351b79bde67f604884b18b9a4738574443e75fc8c49fda",
-      "machineText": "內建 MCP 伺服器仍屬實驗性質，API 可能會在未來版本中變更。",
-      "status": "machine-translated",
-      "sourcePreview": "The built-in MCP server is experimental and the API may change in future releases.",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-03T00:32:39Z"
-    },
-    "b0002-text-01": {
       "sourceHash": "547bcb744b10277f22e4c2092a60e43393318734d8d076a8e77dfe5acb10bc69",
       "targetHash": "d1d935168e2300e546d14fd3f082eeda10c62697db1e48e5e0db4e95809fa99a",
       "machineHash": "d1d935168e2300e546d14fd3f082eeda10c62697db1e48e5e0db4e95809fa99a",
@@ -42,7 +18,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0003-text-01": {
+    "b0002-text-01": {
       "sourceHash": "6c6107860ab72f09d4ab688903ec1128d867c75bb476f315fdc0e58fee478467",
       "targetHash": "866fcc1d99dad387da7ac402d274327dc127182435cfab1cfda2ed42505e8951",
       "machineHash": "866fcc1d99dad387da7ac402d274327dc127182435cfab1cfda2ed42505e8951",
@@ -54,7 +30,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0004-text-01": {
+    "b0003-text-01": {
       "sourceHash": "e2cb4c291cf26cbaa70ff4e24b1f9800a9b7664b8bdeac018a5b79b160616657",
       "targetHash": "e6799b1715baa31b44d3ae8470e3d4acce062448b3819823f053319cb049976e",
       "machineHash": "e6799b1715baa31b44d3ae8470e3d4acce062448b3819823f053319cb049976e",
@@ -66,7 +42,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0005-text-01": {
+    "b0004-text-01": {
       "sourceHash": "05daa57177b63b54fbe7824eaeabb6af912a677da22f981a50f43b5220435620",
       "targetHash": "0e7ef99f377a61e40d1e438a96862048e42e1b4a0533deaf9b6913bcdee9bfb6",
       "machineHash": "0e7ef99f377a61e40d1e438a96862048e42e1b4a0533deaf9b6913bcdee9bfb6",
@@ -78,7 +54,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0006-text-01": {
+    "b0005-text-01": {
       "sourceHash": "96fc950a68fb26a0997bf5f65f14fc7499bb68629b0c0b72bdbb0f8553e88036",
       "targetHash": "997f9a011ea10c782bcdb3fa8a30ea09148e4ecac5c18349ff8029f99242be5d",
       "machineHash": "997f9a011ea10c782bcdb3fa8a30ea09148e4ecac5c18349ff8029f99242be5d",
@@ -90,7 +66,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0007-text-01": {
+    "b0006-text-01": {
       "sourceHash": "7b7d312bf7c3b7dcb401e4bfd5cb5d340cff123ed112b073cca33c7df4edd759",
       "targetHash": "54f5f2f12c70f97654ae41ff605f831bd09775ba1d695fb9556df953880c4b4f",
       "machineHash": "54f5f2f12c70f97654ae41ff605f831bd09775ba1d695fb9556df953880c4b4f",
@@ -102,7 +78,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0008-text-01": {
+    "b0007-text-01": {
       "sourceHash": "492071200df1ee7c2f98f24acfe519ed70d4c808eb34f1ceccd835d733a77ac9",
       "targetHash": "afe2b755c6ef8eb8ca5ffefcfd3c01d541608cb1e737ecef9342501f099c80ef",
       "machineHash": "afe2b755c6ef8eb8ca5ffefcfd3c01d541608cb1e737ecef9342501f099c80ef",
@@ -114,7 +90,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0009-text-01": {
+    "b0008-text-01": {
       "sourceHash": "73997b32d2a16ed9da66e1610856f23862a67a3e1035ce1c4264c87c3380c930",
       "targetHash": "65c4511e7b18f0d32c0abcb703714393b699b3977c192f93bf64b701642ece0c",
       "machineHash": "65c4511e7b18f0d32c0abcb703714393b699b3977c192f93bf64b701642ece0c",
@@ -126,7 +102,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0010-text-01": {
+    "b0009-text-01": {
       "sourceHash": "ee1fa595f73485ac4d5ad28b77e30393d3b894b8a48fdeddb9bd250b605b77d7",
       "targetHash": "6b4b5d80ccd0f8774a9175a133b98e0916e956d3e13d80754dee729cd80d484d",
       "machineHash": "6b4b5d80ccd0f8774a9175a133b98e0916e956d3e13d80754dee729cd80d484d",
@@ -138,7 +114,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0011-heading-01": {
+    "b0010-heading-01": {
       "sourceHash": "9c870aa6e5e93270170d5a81277ad3e623afe8d4efd186d3e28f3d2b646d52e6",
       "targetHash": "1af1db99223c59eac4ab5c27944b8e925b8515b8bf86e13bb665d573829ab419",
       "machineHash": "1af1db99223c59eac4ab5c27944b8e925b8515b8bf86e13bb665d573829ab419",
@@ -150,7 +126,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0012-text-01": {
+    "b0011-text-01": {
       "sourceHash": "bd87b1b1044ed24a38d7731732a0ab63e0e42b36cda43dd468b3f9d19d20181d",
       "targetHash": "da27488ebe624876f9338e39e40e8c642f52b76dbb3e1dda7b9f4dd4653abf88",
       "machineHash": "da27488ebe624876f9338e39e40e8c642f52b76dbb3e1dda7b9f4dd4653abf88",
@@ -162,7 +138,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0013-text-01": {
+    "b0012-text-01": {
       "sourceHash": "be3026e6fcef2322a3221db1e2c8590a577bd57d3cb30fa6ba9becbc4210d8de",
       "targetHash": "62eef7223a9eb43aac7774fbf4ab2d1e1a16765d64c2d2540890a4fc34855e60",
       "machineHash": "62eef7223a9eb43aac7774fbf4ab2d1e1a16765d64c2d2540890a4fc34855e60",
@@ -174,7 +150,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0014-heading-01": {
+    "b0013-heading-01": {
       "sourceHash": "c26982b1425da26a9637dd69da684a036c8b67a1ddf2c3d09b915a96e4b58037",
       "targetHash": "3e7487f085dc07624077c054e78558747270374f2a3ae9b3ade0b3af2e9727c8",
       "machineHash": "3e7487f085dc07624077c054e78558747270374f2a3ae9b3ade0b3af2e9727c8",
@@ -186,7 +162,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0015-heading-01": {
+    "b0014-heading-01": {
       "sourceHash": "5db79a39059003fb6f3c0bcef5eed94cc51cee1722f49da8a6df3522cca91d48",
       "targetHash": "4f9b67f22d8fc97eeea275f7bdc503c9b8ac9542dc41acaf0d5cda225eed9001",
       "machineHash": "4f9b67f22d8fc97eeea275f7bdc503c9b8ac9542dc41acaf0d5cda225eed9001",
@@ -198,7 +174,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0016-text-01": {
+    "b0015-text-01": {
       "sourceHash": "349981af4444c7162198f958d77c53d9b84ae199ae850e2e5edcc5767f5547df",
       "targetHash": "9b5c6756f3cca687e6666e07d5e5a2847c20fef4a857b13a3fbb51c319e24ae2",
       "machineHash": "9b5c6756f3cca687e6666e07d5e5a2847c20fef4a857b13a3fbb51c319e24ae2",
@@ -210,7 +186,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0017-heading-01": {
+    "b0016-heading-01": {
       "sourceHash": "d5de9b433e46039779e67f89900e5910b62145d44a783188dfd4d8deaf8039a5",
       "targetHash": "57023a563748822ca79a8074af92143014452e5e32c436769fc9daddaa0d74e3",
       "machineHash": "57023a563748822ca79a8074af92143014452e5e32c436769fc9daddaa0d74e3",
@@ -222,7 +198,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0018-text-01": {
+    "b0017-text-01": {
       "sourceHash": "b7f6f024657e80857fa0c91b09b0dda4f36b03f306781fb5a78a8ea45bf301c7",
       "targetHash": "adecfdf034d11c7dfe0da558210934f4b2c4f388f84168365536f8385a370dbd",
       "machineHash": "adecfdf034d11c7dfe0da558210934f4b2c4f388f84168365536f8385a370dbd",
@@ -234,7 +210,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0019-text-01": {
+    "b0018-text-01": {
       "sourceHash": "b66c92cbae24cc62d3adc9b73a76629003c7d16f324e791535b1e40516491a2a",
       "targetHash": "1c5cd69524943f9790e769b93d8dfa0c56b27595c83ee8230de3cfed392596f2",
       "machineHash": "1c5cd69524943f9790e769b93d8dfa0c56b27595c83ee8230de3cfed392596f2",
@@ -246,7 +222,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0020-text-01": {
+    "b0019-text-01": {
       "sourceHash": "cc171ad93bc4ba273c68902b35ffb5c7dcb8eb7555826fed694f85fc02a601cf",
       "targetHash": "5ac40efd3ce4bf7c469ea1e33a271448a599f908395c656796ba7901f83fc0ae",
       "machineHash": "5ac40efd3ce4bf7c469ea1e33a271448a599f908395c656796ba7901f83fc0ae",
@@ -258,7 +234,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0021-heading-01": {
+    "b0020-heading-01": {
       "sourceHash": "faf1dc77294139002a29a37560d48c0034def8c950b43ac809511c1215ff67a1",
       "targetHash": "bb5706348b73cd014b36483c6d0058e9e19c420a8035efdc5694bdc11f049311",
       "machineHash": "bb5706348b73cd014b36483c6d0058e9e19c420a8035efdc5694bdc11f049311",
@@ -270,7 +246,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0022-text-01": {
+    "b0021-text-01": {
       "sourceHash": "f05b7c8166d5d952d7ee98cc038bc3a0b0da0c643b8c0d58145b6230d46875a0",
       "targetHash": "f44c55e0fb8d5121a80431066ecdb8df5af29962c7204b1ed0f372fd4276784c",
       "machineHash": "f44c55e0fb8d5121a80431066ecdb8df5af29962c7204b1ed0f372fd4276784c",
@@ -282,7 +258,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0023-text-01": {
+    "b0022-text-01": {
       "sourceHash": "f22e19dc39ad7e1f9a911d014be0275a72b9569a93df0714efb4eae093022dd8",
       "targetHash": "ec842d896826d639c1dac4e111697c863fba1983e5c2704fe7581442181aa311",
       "machineHash": "ec842d896826d639c1dac4e111697c863fba1983e5c2704fe7581442181aa311",
@@ -294,7 +270,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0024-text-01": {
+    "b0023-text-01": {
       "sourceHash": "c20566b691aa519d10e7ea77fce9f1d77dbaf14714028fd019a9f72055cf3f00",
       "targetHash": "5fccffbf0d98d363f03a464a6f25c366881d9c17e1b655fcaf294af96278074f",
       "machineHash": "5fccffbf0d98d363f03a464a6f25c366881d9c17e1b655fcaf294af96278074f",
@@ -306,7 +282,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0025-text-01": {
+    "b0024-text-01": {
       "sourceHash": "195484f22461aebd0cb8cc39191b6399963bc059851b622eadccb1e3bf560dc8",
       "targetHash": "bec3cafcde12770e05ee93fbe2c5b4ef0e054518d941a5a56b9b7978e9330af2",
       "machineHash": "bec3cafcde12770e05ee93fbe2c5b4ef0e054518d941a5a56b9b7978e9330af2",
@@ -318,7 +294,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0026-heading-01": {
+    "b0025-heading-01": {
       "sourceHash": "c086d48f880ebc131221ceef6bf43a62e2a5e2001bb496fc3fa4012eb1a85f42",
       "targetHash": "3cf6dce4c463c4172a32f6114fee7c992e36186879d2051cc78b13217796efea",
       "machineHash": "3cf6dce4c463c4172a32f6114fee7c992e36186879d2051cc78b13217796efea",
@@ -330,7 +306,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0027-text-01": {
+    "b0026-text-01": {
       "sourceHash": "15074c634f390b25fb49b135a6be2a54045d5db21cd8004ef11e6446d0002a21",
       "targetHash": "bac3a6d9657a09fddde8f6f64636a57ecfd7fc467ed59e334d467482bc4e579e",
       "machineHash": "bac3a6d9657a09fddde8f6f64636a57ecfd7fc467ed59e334d467482bc4e579e",
@@ -342,7 +318,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0028-heading-01": {
+    "b0027-heading-01": {
       "sourceHash": "b332c3492d5eb10a118eb6d8b0dcd689bc2477ce2ae16b303753b942b54377bc",
       "targetHash": "0d8619aae051ae343ea983e969d29b7bd7a618eb1b25a6c87c133c5e3ee25264",
       "machineHash": "0d8619aae051ae343ea983e969d29b7bd7a618eb1b25a6c87c133c5e3ee25264",
@@ -354,7 +330,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0029-text-01": {
+    "b0028-text-01": {
       "sourceHash": "29c1b02882e5e8a95795c1065526d8fc40336f6a1f00c1c972ba0f75548c0b23",
       "targetHash": "8d7317d9bbab171ac8e6034adb37e73e674cb5e56982404e8f50ff0a26557a69",
       "machineHash": "8d7317d9bbab171ac8e6034adb37e73e674cb5e56982404e8f50ff0a26557a69",
@@ -366,7 +342,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0030-cell-01": {
+    "b0029-cell-01": {
       "sourceHash": "b86ad17151ebe2720e161baf3a6bd542e98d6c0ae60e3e0168c27f2f8a1d62ca",
       "targetHash": "b9441d095cef5439027f1569912f0c6e3071e1c852229b0c47da6b117a7afa36",
       "machineHash": "b9441d095cef5439027f1569912f0c6e3071e1c852229b0c47da6b117a7afa36",
@@ -378,7 +354,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0031-cell-01": {
+    "b0030-cell-01": {
       "sourceHash": "21b111cbfe6e8fca2d181c43f53ad548b22e38aca955b9824706a504b0a07a2d",
       "targetHash": "576a77a40390fe82c1ad905af9fab84a202b8200fa5a5f29580c596303b7cd3c",
       "machineHash": "576a77a40390fe82c1ad905af9fab84a202b8200fa5a5f29580c596303b7cd3c",
@@ -390,7 +366,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0032-cell-01": {
+    "b0031-cell-01": {
       "sourceHash": "526e0087cc3f254d9f86f6c7d8e23d954c4dfda2b312efc29194ae8a860106ba",
       "targetHash": "6d3c9336bf4ca6ef1b3e76af9493ba892eb3adf93cae8792ee3d8bea93447e92",
       "machineHash": "6d3c9336bf4ca6ef1b3e76af9493ba892eb3adf93cae8792ee3d8bea93447e92",
@@ -402,19 +378,19 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0033-cell-01": {
+    "b0032-cell-01": {
       "sourceHash": "1c3ffba81d771b8eecda554687b76dc636f8d96575dad6c52fda6dd5dd6635ca",
       "targetHash": "1c3ffba81d771b8eecda554687b76dc636f8d96575dad6c52fda6dd5dd6635ca",
       "machineHash": "1c3ffba81d771b8eecda554687b76dc636f8d96575dad6c52fda6dd5dd6635ca",
       "machineText": "`WAILS_MCP`",
-      "status": "machine-translated",
+      "status": "protected",
       "sourcePreview": "`WAILS_MCP`",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0034-cell-01": {
+    "b0033-cell-01": {
       "sourceHash": "4d993827d064c5caeffa781f62bf1bdd765dfcb53d763412aeb23f5ad3ad5811",
       "targetHash": "f0f8e880cec03d7b9e337dbec158bcb4711bdb2470cea120e65a29cf6f0d48f3",
       "machineHash": "f0f8e880cec03d7b9e337dbec158bcb4711bdb2470cea120e65a29cf6f0d48f3",
@@ -426,7 +402,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0035-cell-01": {
+    "b0034-cell-01": {
       "sourceHash": "30f17fcb79e52338967344951ddde3daf0c719363bc314bae38062d795e95d0a",
       "targetHash": "91c815b7f1e011e04125e8f5f5dbe9548caf0a6287c52f41676b2d30adc9d393",
       "machineHash": "91c815b7f1e011e04125e8f5f5dbe9548caf0a6287c52f41676b2d30adc9d393",
@@ -438,19 +414,19 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0036-cell-01": {
+    "b0035-cell-01": {
       "sourceHash": "f3b2b5416b6ee5139353565fd80e575105fb6abc0a55525218a0ff8fd7d8cbe8",
       "targetHash": "f3b2b5416b6ee5139353565fd80e575105fb6abc0a55525218a0ff8fd7d8cbe8",
       "machineHash": "f3b2b5416b6ee5139353565fd80e575105fb6abc0a55525218a0ff8fd7d8cbe8",
       "machineText": "`WAILS_MCP_HOST`",
-      "status": "machine-translated",
+      "status": "protected",
       "sourcePreview": "`WAILS_MCP_HOST`",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0038-cell-01": {
+    "b0037-cell-01": {
       "sourceHash": "5a2207f47df5f25189572d5efbb4ae6824432f483c6a8bb9a46481335cbfdbd6",
       "targetHash": "01527e69ed74a776a9a5257f396c1bc4bcecd2b009d68b018a46a42453a202ef",
       "machineHash": "01527e69ed74a776a9a5257f396c1bc4bcecd2b009d68b018a46a42453a202ef",
@@ -462,19 +438,19 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0039-cell-01": {
+    "b0038-cell-01": {
       "sourceHash": "4258856784c8e6170787a932203268364fd6c6885b72170b55e9da476647b294",
       "targetHash": "4258856784c8e6170787a932203268364fd6c6885b72170b55e9da476647b294",
       "machineHash": "4258856784c8e6170787a932203268364fd6c6885b72170b55e9da476647b294",
       "machineText": "`WAILS_MCP_TOKEN`",
-      "status": "machine-translated",
+      "status": "protected",
       "sourcePreview": "`WAILS_MCP_TOKEN`",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0040-cell-01": {
+    "b0039-cell-01": {
       "sourceHash": "6cbf83e080936a8f15fc9acf8777b21dd8ed68c88be41e29f33ed5b5e1adbe52",
       "targetHash": "6213305916949e4cb658c65cce44c82b2db645dce0b3d4a4e8dc6783abc4ba9a",
       "machineHash": "6213305916949e4cb658c65cce44c82b2db645dce0b3d4a4e8dc6783abc4ba9a",
@@ -486,7 +462,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0041-cell-01": {
+    "b0040-cell-01": {
       "sourceHash": "8269fad430753df38821577a6c6eb1cb3bd1109b32148377bd220180019bdc60",
       "targetHash": "1da028570ef28a81a4bbdb71aeae5214b31aad66b4e0ada1c04b3254cc4cf97c",
       "machineHash": "1da028570ef28a81a4bbdb71aeae5214b31aad66b4e0ada1c04b3254cc4cf97c",
@@ -498,19 +474,19 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0042-cell-01": {
+    "b0041-cell-01": {
       "sourceHash": "adc840395be1cc033b6fcc6bd70376ac9483b10eba738289fd5680719863d5ad",
       "targetHash": "adc840395be1cc033b6fcc6bd70376ac9483b10eba738289fd5680719863d5ad",
       "machineHash": "adc840395be1cc033b6fcc6bd70376ac9483b10eba738289fd5680719863d5ad",
       "machineText": "`WAILS_MCP_PORT`",
-      "status": "machine-translated",
+      "status": "protected",
       "sourcePreview": "`WAILS_MCP_PORT`",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0044-cell-01": {
+    "b0043-cell-01": {
       "sourceHash": "c65a7d98db1f2163bf9cade3428f95d0ff6b361c891ba4c54356ed50a268001b",
       "targetHash": "7fe47a5e288af94a34c5fe5768ee4d5dd71830cf4d5c2ae47f252d9374e9922e",
       "machineHash": "7fe47a5e288af94a34c5fe5768ee4d5dd71830cf4d5c2ae47f252d9374e9922e",
@@ -522,19 +498,19 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0045-cell-01": {
+    "b0044-cell-01": {
       "sourceHash": "7322f70c2b0afae83e317d3f8909de4bdfa539c6b18bb40d146d9b6540f40bd5",
       "targetHash": "7322f70c2b0afae83e317d3f8909de4bdfa539c6b18bb40d146d9b6540f40bd5",
       "machineHash": "7322f70c2b0afae83e317d3f8909de4bdfa539c6b18bb40d146d9b6540f40bd5",
       "machineText": "`WAILS_MCP_TIMEOUT`",
-      "status": "machine-translated",
+      "status": "protected",
       "sourcePreview": "`WAILS_MCP_TIMEOUT`",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0047-cell-01": {
+    "b0046-cell-01": {
       "sourceHash": "ffa758f6654e7679bf0e25c4c9ed1d30bf7f5b758291b694cb0ea246eafbfd6c",
       "targetHash": "7a38ff678b6966fddfb4801ccdd5564490264d084d3b683d7a85b15af03ab782",
       "machineHash": "7a38ff678b6966fddfb4801ccdd5564490264d084d3b683d7a85b15af03ab782",
@@ -546,19 +522,19 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0048-cell-01": {
+    "b0047-cell-01": {
       "sourceHash": "13c487e6877d8b7484d53b02b16ac7d983650c3d8ba122286c1da464aaa78ddd",
       "targetHash": "13c487e6877d8b7484d53b02b16ac7d983650c3d8ba122286c1da464aaa78ddd",
       "machineHash": "13c487e6877d8b7484d53b02b16ac7d983650c3d8ba122286c1da464aaa78ddd",
       "machineText": "`WAILS_MCP_HIDE_CURSOR`",
-      "status": "machine-translated",
+      "status": "protected",
       "sourcePreview": "`WAILS_MCP_HIDE_CURSOR`",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0049-cell-01": {
+    "b0048-cell-01": {
       "sourceHash": "4d993827d064c5caeffa781f62bf1bdd765dfcb53d763412aeb23f5ad3ad5811",
       "targetHash": "f0f8e880cec03d7b9e337dbec158bcb4711bdb2470cea120e65a29cf6f0d48f3",
       "machineHash": "f0f8e880cec03d7b9e337dbec158bcb4711bdb2470cea120e65a29cf6f0d48f3",
@@ -570,7 +546,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0050-cell-01": {
+    "b0049-cell-01": {
       "sourceHash": "46dbb3255e92f3f70abc5f7afd0dbc0f3b1ee0941e3adb0a6aee6ff3edc85396",
       "targetHash": "ef04425c191e4f5640ce4579cded2f2b5769c53de6a03703068996fa1771a6c2",
       "machineHash": "ef04425c191e4f5640ce4579cded2f2b5769c53de6a03703068996fa1771a6c2",
@@ -582,7 +558,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0051-text-01": {
+    "b0050-text-01": {
       "sourceHash": "c58b6a547532a133ccc2f2f958d922ebfe2aaecb85355e4947b8cf33f777811e",
       "targetHash": "635d1a82b090625bfb55a2a07dd3179d2342d8dd433ce3d75391ff5d2ac27e7f",
       "machineHash": "635d1a82b090625bfb55a2a07dd3179d2342d8dd433ce3d75391ff5d2ac27e7f",
@@ -594,7 +570,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0052-heading-01": {
+    "b0051-heading-01": {
       "sourceHash": "6eb7a22c74299471e9adf03c095787f4bdc08bc0187754b072583cf85e3bbd3f",
       "targetHash": "d249cdf8bc64649b0a698c98ba6985d00e43be33edc95fb79dddff04f04c5cff",
       "machineHash": "d249cdf8bc64649b0a698c98ba6985d00e43be33edc95fb79dddff04f04c5cff",
@@ -606,7 +582,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0053-cell-01": {
+    "b0052-cell-01": {
       "sourceHash": "2e53bdcd0740867b597599e733c04a994f55fb17c89a61595183a001742e5705",
       "targetHash": "5ca6730d441522017552bf309fcddbed161b77440dc3a11d9945788d802afdb3",
       "machineHash": "5ca6730d441522017552bf309fcddbed161b77440dc3a11d9945788d802afdb3",
@@ -618,7 +594,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0054-cell-01": {
+    "b0053-cell-01": {
       "sourceHash": "d4e8830a71c73edffe0115b8abad16b0b5cb2e121047c64cd01995203cfad062",
       "targetHash": "05b36669c4ad9a73e6a79e10ae97bdec1a313ea498fcac491e3c0fd3a1c1ab13",
       "machineHash": "05b36669c4ad9a73e6a79e10ae97bdec1a313ea498fcac491e3c0fd3a1c1ab13",
@@ -630,19 +606,19 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0055-cell-01": {
+    "b0054-cell-01": {
       "sourceHash": "fe48fb17a59c5c8df330dadf4024233caa4cd165e9d9a8e70e053b74f14df725",
       "targetHash": "fe48fb17a59c5c8df330dadf4024233caa4cd165e9d9a8e70e053b74f14df725",
       "machineHash": "fe48fb17a59c5c8df330dadf4024233caa4cd165e9d9a8e70e053b74f14df725",
       "machineText": "`app_info`",
-      "status": "machine-translated",
+      "status": "protected",
       "sourcePreview": "`app_info`",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0056-cell-01": {
+    "b0055-cell-01": {
       "sourceHash": "48ede3fc2b35aca5336f4dea17bcae9f92d4fe4292f4d16cf1fccc98ef180d76",
       "targetHash": "69bd08ad0f0954370382fecdd514a5a8de8557ab841d1f91907559bc455c8a09",
       "machineHash": "69bd08ad0f0954370382fecdd514a5a8de8557ab841d1f91907559bc455c8a09",
@@ -654,19 +630,19 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0057-cell-01": {
+    "b0056-cell-01": {
       "sourceHash": "68d9201ca3338fd3e76e42162dd79503f033a562312c3fb1b5eb58610826e740",
       "targetHash": "68d9201ca3338fd3e76e42162dd79503f033a562312c3fb1b5eb58610826e740",
       "machineHash": "68d9201ca3338fd3e76e42162dd79503f033a562312c3fb1b5eb58610826e740",
       "machineText": "`windows_list`",
-      "status": "machine-translated",
+      "status": "protected",
       "sourcePreview": "`windows_list`",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0058-cell-01": {
+    "b0057-cell-01": {
       "sourceHash": "a467411268be8e567cef9d293ecc7f1f65e998e4543c191953fece4a35d23538",
       "targetHash": "7218afe75a2a4de8d15db0de3249ab0bc9cef2f510600a90ddcd9bc1e01da0b4",
       "machineHash": "7218afe75a2a4de8d15db0de3249ab0bc9cef2f510600a90ddcd9bc1e01da0b4",
@@ -678,19 +654,19 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0059-cell-01": {
+    "b0058-cell-01": {
       "sourceHash": "ca3796a58fc7698fc20ba57e12cba2d6b036b5606f898586add8f1caf7fcf574",
       "targetHash": "ca3796a58fc7698fc20ba57e12cba2d6b036b5606f898586add8f1caf7fcf574",
       "machineHash": "ca3796a58fc7698fc20ba57e12cba2d6b036b5606f898586add8f1caf7fcf574",
       "machineText": "`window_control`",
-      "status": "machine-translated",
+      "status": "protected",
       "sourcePreview": "`window_control`",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0060-cell-01": {
+    "b0059-cell-01": {
       "sourceHash": "57f01ab02df8380fb9fa0b448d4116c6fa460aef80fcf951cec4e3a95becfc03",
       "targetHash": "3935399d81e3f82853dfa783b3656bfa4d0fd77108fc6c114e9a3ec3a8d32cf7",
       "machineHash": "3935399d81e3f82853dfa783b3656bfa4d0fd77108fc6c114e9a3ec3a8d32cf7",
@@ -702,19 +678,19 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0061-cell-01": {
+    "b0060-cell-01": {
       "sourceHash": "9d6c958bfb20f1763265d5d4b75cbea86a79e6e64930e31ee7883b2240836efe",
       "targetHash": "9d6c958bfb20f1763265d5d4b75cbea86a79e6e64930e31ee7883b2240836efe",
       "machineHash": "9d6c958bfb20f1763265d5d4b75cbea86a79e6e64930e31ee7883b2240836efe",
       "machineText": "`js_eval`",
-      "status": "machine-translated",
+      "status": "protected",
       "sourcePreview": "`js_eval`",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0062-cell-01": {
+    "b0061-cell-01": {
       "sourceHash": "d3ace8b68d66fed6f1ed4135d1f3b12e3c205499e01792a1ba0eb9c1a5613958",
       "targetHash": "4372c834e5e8851314837ea6bec135d8f9023cb3fd3998b31ac8d279ff28ba95",
       "machineHash": "4372c834e5e8851314837ea6bec135d8f9023cb3fd3998b31ac8d279ff28ba95",
@@ -726,19 +702,19 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0063-cell-01": {
+    "b0062-cell-01": {
       "sourceHash": "30e6655e616062f9034d1545a0a77cede362df9844afd4d2a58f4885546c0ced",
       "targetHash": "30e6655e616062f9034d1545a0a77cede362df9844afd4d2a58f4885546c0ced",
       "machineHash": "30e6655e616062f9034d1545a0a77cede362df9844afd4d2a58f4885546c0ced",
       "machineText": "`dom_html`",
-      "status": "machine-translated",
+      "status": "protected",
       "sourcePreview": "`dom_html`",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0064-cell-01": {
+    "b0063-cell-01": {
       "sourceHash": "99ff9536f527794942fbe4d6ac4496b064d0458f6a22a0b3dd23af19332c5b4f",
       "targetHash": "b843d22111ca181542b8470d211bcb50267bb4caeb63aae4f2e15262bc188016",
       "machineHash": "b843d22111ca181542b8470d211bcb50267bb4caeb63aae4f2e15262bc188016",
@@ -750,19 +726,19 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0065-cell-01": {
+    "b0064-cell-01": {
       "sourceHash": "30e8fa1c24c766c0978f81d0fdd7ec272db43434cf554cfd8f8c02d73124e9bb",
       "targetHash": "30e8fa1c24c766c0978f81d0fdd7ec272db43434cf554cfd8f8c02d73124e9bb",
       "machineHash": "30e8fa1c24c766c0978f81d0fdd7ec272db43434cf554cfd8f8c02d73124e9bb",
       "machineText": "`dom_query`",
-      "status": "machine-translated",
+      "status": "protected",
       "sourcePreview": "`dom_query`",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0066-cell-01": {
+    "b0065-cell-01": {
       "sourceHash": "d7df1b93ae28ebf88d16d196e3e7cc3344c7405717268123af3e7ec2418cefdd",
       "targetHash": "f42fbe3ce0836d06eb1da18aeff1172195753d82bac865323320c6f053c18b87",
       "machineHash": "f42fbe3ce0836d06eb1da18aeff1172195753d82bac865323320c6f053c18b87",
@@ -774,19 +750,19 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0067-cell-01": {
+    "b0066-cell-01": {
       "sourceHash": "9377d1f417b8ca488719fdce875db1f3cda7ef67f3966fd157707bab0bfb59d1",
       "targetHash": "9377d1f417b8ca488719fdce875db1f3cda7ef67f3966fd157707bab0bfb59d1",
       "machineHash": "9377d1f417b8ca488719fdce875db1f3cda7ef67f3966fd157707bab0bfb59d1",
       "machineText": "`screenshot_dom`",
-      "status": "machine-translated",
+      "status": "protected",
       "sourcePreview": "`screenshot_dom`",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0068-cell-01": {
+    "b0067-cell-01": {
       "sourceHash": "6825b01557a3ed7bb40a5310b3cdf2e29d7fd1b307fcec1e3a1020f61b114cb5",
       "targetHash": "cb3daba573f8ccac816fab4d22b8ecae64bee53d47d91bb52d68da4e0807040f",
       "machineHash": "cb3daba573f8ccac816fab4d22b8ecae64bee53d47d91bb52d68da4e0807040f",
@@ -798,19 +774,19 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0069-cell-01": {
+    "b0068-cell-01": {
       "sourceHash": "45e7abc8184f49956543f8eb4224ab321593bb05a01e51f0efd12977e6af16dc",
       "targetHash": "45e7abc8184f49956543f8eb4224ab321593bb05a01e51f0efd12977e6af16dc",
       "machineHash": "45e7abc8184f49956543f8eb4224ab321593bb05a01e51f0efd12977e6af16dc",
       "machineText": "`mouse_move`",
-      "status": "machine-translated",
+      "status": "protected",
       "sourcePreview": "`mouse_move`",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0070-cell-01": {
+    "b0069-cell-01": {
       "sourceHash": "8955088edfc74acceeac9a005773387e386da18947bb3eab0e285810ee53f9e9",
       "targetHash": "004fa8cdc9b69d34846997ef6cbea7126a573ff34fe299cb6ccd82d6605c6ca3",
       "machineHash": "004fa8cdc9b69d34846997ef6cbea7126a573ff34fe299cb6ccd82d6605c6ca3",
@@ -822,19 +798,19 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0071-cell-01": {
+    "b0070-cell-01": {
       "sourceHash": "efc0b7cc196e307cd11f15bcca68f879ba4918f636f242c12822ee563d55eb90",
       "targetHash": "efc0b7cc196e307cd11f15bcca68f879ba4918f636f242c12822ee563d55eb90",
       "machineHash": "efc0b7cc196e307cd11f15bcca68f879ba4918f636f242c12822ee563d55eb90",
       "machineText": "`mouse_click`",
-      "status": "machine-translated",
+      "status": "protected",
       "sourcePreview": "`mouse_click`",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0072-cell-01": {
+    "b0071-cell-01": {
       "sourceHash": "5f8e3ff72cde259a5b370ba26ef273b84d277bb18a220bd2777e4490f4644db3",
       "targetHash": "ea39fe97c944c36edb92577a34dc073abd2799bc7ca0033609f42c1b3d7bc298",
       "machineHash": "ea39fe97c944c36edb92577a34dc073abd2799bc7ca0033609f42c1b3d7bc298",
@@ -846,19 +822,19 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0073-cell-01": {
+    "b0072-cell-01": {
       "sourceHash": "750939e4f4ba0a6bac8d49f391d0def74715028d635c31511f8d9c5e5391ead1",
       "targetHash": "750939e4f4ba0a6bac8d49f391d0def74715028d635c31511f8d9c5e5391ead1",
       "machineHash": "750939e4f4ba0a6bac8d49f391d0def74715028d635c31511f8d9c5e5391ead1",
       "machineText": "`mouse_drag`",
-      "status": "machine-translated",
+      "status": "protected",
       "sourcePreview": "`mouse_drag`",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0074-cell-01": {
+    "b0073-cell-01": {
       "sourceHash": "8aa5e46b097afe220eba7482e4eea3c6b3a0053847ac80907a3dcf5dbb835d1c",
       "targetHash": "39403710db134176277e4e79444764806aebf112c226cb006c42f71cf256575c",
       "machineHash": "39403710db134176277e4e79444764806aebf112c226cb006c42f71cf256575c",
@@ -870,19 +846,19 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0075-cell-01": {
+    "b0074-cell-01": {
       "sourceHash": "857277a487c1a05ec2c92e75763bb0bc03681ecec760eb6f8626a0effce3fde8",
       "targetHash": "857277a487c1a05ec2c92e75763bb0bc03681ecec760eb6f8626a0effce3fde8",
       "machineHash": "857277a487c1a05ec2c92e75763bb0bc03681ecec760eb6f8626a0effce3fde8",
       "machineText": "`mouse_scroll`",
-      "status": "machine-translated",
+      "status": "protected",
       "sourcePreview": "`mouse_scroll`",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0076-cell-01": {
+    "b0075-cell-01": {
       "sourceHash": "315871401c27f3e4b051a90c1f125f43f25ce99caebc5a8dce7d5b98a0d33a4b",
       "targetHash": "073d1b4951a9064ce5f0bd92e6706e97f6fd78182f91540e8630e82dd37c3101",
       "machineHash": "073d1b4951a9064ce5f0bd92e6706e97f6fd78182f91540e8630e82dd37c3101",
@@ -894,19 +870,19 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0077-cell-01": {
+    "b0076-cell-01": {
       "sourceHash": "c50f0d659839ade19c6162a5983426e1a5ea5b6acf71962744c3de081b2c4445",
       "targetHash": "c50f0d659839ade19c6162a5983426e1a5ea5b6acf71962744c3de081b2c4445",
       "machineHash": "c50f0d659839ade19c6162a5983426e1a5ea5b6acf71962744c3de081b2c4445",
       "machineText": "`keyboard_type`",
-      "status": "machine-translated",
+      "status": "protected",
       "sourcePreview": "`keyboard_type`",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0078-cell-01": {
+    "b0077-cell-01": {
       "sourceHash": "46c241fef4de0056004ce43b93b9dcdb789e81e34007ad14ed53d49e323045d2",
       "targetHash": "53135d897f593ddb48a08797152aa1dd0cff705450f9e6c2cdea368ca9879898",
       "machineHash": "53135d897f593ddb48a08797152aa1dd0cff705450f9e6c2cdea368ca9879898",
@@ -918,19 +894,19 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0079-cell-01": {
+    "b0078-cell-01": {
       "sourceHash": "fc212c7d6f2e436617100d271ca2bbaea1d8f1a9fd3e6405da630ee52717cd42",
       "targetHash": "fc212c7d6f2e436617100d271ca2bbaea1d8f1a9fd3e6405da630ee52717cd42",
       "machineHash": "fc212c7d6f2e436617100d271ca2bbaea1d8f1a9fd3e6405da630ee52717cd42",
       "machineText": "`keyboard_press`",
-      "status": "machine-translated",
+      "status": "protected",
       "sourcePreview": "`keyboard_press`",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0080-cell-01": {
+    "b0079-cell-01": {
       "sourceHash": "3b4711aaf9420217fd76551402b1e1f2250a6fb8a4f46e74296ad4f412e077f6",
       "targetHash": "d5642d150c3651501ccaac84a7370a6182bd9b418e2b0da8040c48b2f680d93b",
       "machineHash": "d5642d150c3651501ccaac84a7370a6182bd9b418e2b0da8040c48b2f680d93b",
@@ -942,19 +918,19 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0081-cell-01": {
+    "b0080-cell-01": {
       "sourceHash": "d845fdb8c3f1134fff8f04989b9304327dee49c6244660cf7c8d110a4b554d56",
       "targetHash": "d845fdb8c3f1134fff8f04989b9304327dee49c6244660cf7c8d110a4b554d56",
       "machineHash": "d845fdb8c3f1134fff8f04989b9304327dee49c6244660cf7c8d110a4b554d56",
       "machineText": "`call_bound_method`",
-      "status": "machine-translated",
+      "status": "protected",
       "sourcePreview": "`call_bound_method`",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0082-cell-01": {
+    "b0081-cell-01": {
       "sourceHash": "0a58c37d1867e8aaedf3d67ce0cc9f0bd71d85ee3a170694de7b484f43d21eca",
       "targetHash": "2b40e8c5c1c21c2540799f20e182d1172f23dba021ef7599e6f35e5ff1988a77",
       "machineHash": "2b40e8c5c1c21c2540799f20e182d1172f23dba021ef7599e6f35e5ff1988a77",
@@ -966,19 +942,19 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0083-cell-01": {
+    "b0082-cell-01": {
       "sourceHash": "65213ae5126f45a363b0d77ecae549b2caf46ddb32bb65f46b8f4800fdf5ebf6",
       "targetHash": "65213ae5126f45a363b0d77ecae549b2caf46ddb32bb65f46b8f4800fdf5ebf6",
       "machineHash": "65213ae5126f45a363b0d77ecae549b2caf46ddb32bb65f46b8f4800fdf5ebf6",
       "machineText": "`emit_event`",
-      "status": "machine-translated",
+      "status": "protected",
       "sourcePreview": "`emit_event`",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0084-cell-01": {
+    "b0083-cell-01": {
       "sourceHash": "5fbccb52a53adc55dcc2978c996cf127e9a75b70c33a536080bf5e672ba43f58",
       "targetHash": "4e6c3e942e46fbce4d44d035fa2e67de710ee574982be20d3253ef010fd6f751",
       "machineHash": "4e6c3e942e46fbce4d44d035fa2e67de710ee574982be20d3253ef010fd6f751",
@@ -990,19 +966,19 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0085-cell-01": {
+    "b0084-cell-01": {
       "sourceHash": "b22968f136bf49063d9f4646b1b6896a31a110baac1484083975f1e6b7e2c12f",
       "targetHash": "b22968f136bf49063d9f4646b1b6896a31a110baac1484083975f1e6b7e2c12f",
       "machineHash": "b22968f136bf49063d9f4646b1b6896a31a110baac1484083975f1e6b7e2c12f",
       "machineText": "`wait_for_event`",
-      "status": "machine-translated",
+      "status": "protected",
       "sourcePreview": "`wait_for_event`",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0086-cell-01": {
+    "b0085-cell-01": {
       "sourceHash": "421042ac42b156aba1b66e03b2867ece96e1ee05039fa0da2c171224bf97cf28",
       "targetHash": "5d33977d009c8ec1ce8c57b9cb7d7f95092a649e450404661d953d7de924ba02",
       "machineHash": "5d33977d009c8ec1ce8c57b9cb7d7f95092a649e450404661d953d7de924ba02",
@@ -1014,7 +990,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0087-heading-01": {
+    "b0086-heading-01": {
       "sourceHash": "35b19dcb015d7e1509301c8df13f01aca19d9c8513f3d609c75b854ce1a47293",
       "targetHash": "6de4d856bbe44b58d02e4a71525c550c274b1bf5ce0073263fa628a2df19ce78",
       "machineHash": "6de4d856bbe44b58d02e4a71525c550c274b1bf5ce0073263fa628a2df19ce78",
@@ -1026,7 +1002,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0088-text-01": {
+    "b0087-text-01": {
       "sourceHash": "7d3182a8ae5ad0ab0f2a4bd92f23e87d3689fe04d5eea91ad484b5f80f228279",
       "targetHash": "f86073037b7f87df55c5c66d58e84e87ff299fa5a6da733ec90f6d68bcd56a87",
       "machineHash": "f86073037b7f87df55c5c66d58e84e87ff299fa5a6da733ec90f6d68bcd56a87",
@@ -1038,7 +1014,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0089-heading-01": {
+    "b0088-heading-01": {
       "sourceHash": "ba96ac9f234de05fc92af98a79b88af0ea7f51d34f77d8dc910fef124626f249",
       "targetHash": "88c9b3a872a19ba940c98b5bfb2c420e7e4e983c8308634a55789f30ee698564",
       "machineHash": "88c9b3a872a19ba940c98b5bfb2c420e7e4e983c8308634a55789f30ee698564",
@@ -1050,7 +1026,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0090-text-01": {
+    "b0089-text-01": {
       "sourceHash": "e0b6cdcd0663810f2bf8e2ce8f76eca088acd955a29f9501e6284657c3c9cbf8",
       "targetHash": "3d87a367a47e654ed74000045c49a218aacd9f15f065c3881298ee81a28cc32b",
       "machineHash": "3d87a367a47e654ed74000045c49a218aacd9f15f065c3881298ee81a28cc32b",
@@ -1062,7 +1038,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0091-text-01": {
+    "b0090-text-01": {
       "sourceHash": "98928d7fb2cd7f5a4ab013ed9aeb0a5770920b7f3b2d7be09d990a423d498f80",
       "targetHash": "8d1bcec7ea778903508192eeda908d661b1e6134a2515bed5de816bc712a8a3a",
       "machineHash": "8d1bcec7ea778903508192eeda908d661b1e6134a2515bed5de816bc712a8a3a",
@@ -1074,7 +1050,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0092-text-01": {
+    "b0091-text-01": {
       "sourceHash": "34b8514281d99ed929f2c4ab3b5cb010473e2e972ed241eb70eb09d9aae5ab6e",
       "targetHash": "9429b13eb9e7b42e6d3b3da165eec873997933b0e4b6bb05ee092a275b1aa62a",
       "machineHash": "9429b13eb9e7b42e6d3b3da165eec873997933b0e4b6bb05ee092a275b1aa62a",
@@ -1086,7 +1062,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0093-text-01": {
+    "b0092-text-01": {
       "sourceHash": "8758737c9ae6a7c1ca9c7183d89ec62f7c9e10956726111d714587dd093f2564",
       "targetHash": "3e782e85300513f055e531dc1adf4d16168294f43bdd81b30fcad5d0fd9324f0",
       "machineHash": "3e782e85300513f055e531dc1adf4d16168294f43bdd81b30fcad5d0fd9324f0",
@@ -1098,7 +1074,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0094-heading-01": {
+    "b0093-heading-01": {
       "sourceHash": "8f6fb4eb7f42c0e245e29e63f5b82cc3ba19852681d1ed9aed291f59cf75ec0e",
       "targetHash": "c1920ea23cdcbefb254714b79d898dc730af151e7214787c8c35a6fe21550870",
       "machineHash": "c1920ea23cdcbefb254714b79d898dc730af151e7214787c8c35a6fe21550870",
@@ -1110,7 +1086,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0095-text-01": {
+    "b0094-text-01": {
       "sourceHash": "ea89baf4b77a35684a7b8853fecbf1777126ecaf03fc9ffbe2a3127085e2a64c",
       "targetHash": "91db357cf4f92560bda22c36e5e7f42d2049797d6fdc377e93140dfb686603ff",
       "machineHash": "91db357cf4f92560bda22c36e5e7f42d2049797d6fdc377e93140dfb686603ff",
@@ -1122,7 +1098,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0096-text-01": {
+    "b0095-text-01": {
       "sourceHash": "3aa3d1d5056402fe7ea0dbcc34896184cf814a8915032be7511314fdf6047ea8",
       "targetHash": "0061f2a16c61b0632f6d86185adf8d6d5df53ed4f03af9ad5bffa7e0d17167d7",
       "machineHash": "0061f2a16c61b0632f6d86185adf8d6d5df53ed4f03af9ad5bffa7e0d17167d7",
@@ -1134,7 +1110,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0097-text-01": {
+    "b0096-text-01": {
       "sourceHash": "4f9cc372affd0fbd24f45468801524c90b6429be5d2d62c442279ef5e93438b1",
       "targetHash": "711f22e07021b8504893381f8a7d62d9053e08914b2eee34151da635406465e8",
       "machineHash": "711f22e07021b8504893381f8a7d62d9053e08914b2eee34151da635406465e8",
@@ -1146,7 +1122,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0098-text-01": {
+    "b0097-text-01": {
       "sourceHash": "3697fd25f5b06b1a985cdb96fd6bbee1d21fb9f9d479b44fc63518b120510728",
       "targetHash": "979bdea7befeaaa7238f085cd305767ccef71b7af0e044be066e2eee88823aa9",
       "machineHash": "979bdea7befeaaa7238f085cd305767ccef71b7af0e044be066e2eee88823aa9",
@@ -1158,7 +1134,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0099-text-01": {
+    "b0098-text-01": {
       "sourceHash": "179758596a7165b72becf92bf66bee24740fd6382934031c583b1314c8164450",
       "targetHash": "c8763550fc0c20635680cd336f63da00b103ab01ab4fbe11a805732083de251b",
       "machineHash": "c8763550fc0c20635680cd336f63da00b103ab01ab4fbe11a805732083de251b",
@@ -1170,7 +1146,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0100-text-01": {
+    "b0099-text-01": {
       "sourceHash": "aaa464b7eb8da0526819ef4e76b8a913ae13d51806125db69e6d860330205848",
       "targetHash": "ce1a4985dacfabbfeb05a1e92580a0d5a115906c6bc5fe3f2a7beb7f7aa479c5",
       "machineHash": "ce1a4985dacfabbfeb05a1e92580a0d5a115906c6bc5fe3f2a7beb7f7aa479c5",
@@ -1182,7 +1158,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0101-heading-01": {
+    "b0100-heading-01": {
       "sourceHash": "c6090f7e4b7f5fa31cd5a688e6dc15bf66817a134c550ca888a20926703dd513",
       "targetHash": "cc768fb8209ddb95f0d8598c734fe5ef028c31585191f206f0cf8fcb7c77f9f8",
       "machineHash": "cc768fb8209ddb95f0d8598c734fe5ef028c31585191f206f0cf8fcb7c77f9f8",
@@ -1194,7 +1170,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0102-text-01": {
+    "b0101-text-01": {
       "sourceHash": "b0cfbbf4e4b1c30ef7b2d399b8f7f420ea4c2ef1df59c5c6c95d56bf3daac8eb",
       "targetHash": "2b18d3539cedbd3625e64f350eecc664947b2876aad845b3915a85650520e0b4",
       "machineHash": "2b18d3539cedbd3625e64f350eecc664947b2876aad845b3915a85650520e0b4",
@@ -1206,7 +1182,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0103-text-01": {
+    "b0102-text-01": {
       "sourceHash": "dd96e8c1dcc43abad0cdea36ff632468a68675b917d2581e8d3ee897f32f4caa",
       "targetHash": "8b578c1b358a7572893a420326f75b6936dbe4422cb7d94712af64becfd98ef1",
       "machineHash": "8b578c1b358a7572893a420326f75b6936dbe4422cb7d94712af64becfd98ef1",
@@ -1218,7 +1194,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0104-text-01": {
+    "b0103-text-01": {
       "sourceHash": "ed3d2fd84e2d4e2e1fc37b416662dfe508d8b2b23fad21aa3a349fa45701ebc3",
       "targetHash": "cb8006220a8c7d3d10fe29c62f3a31a3895a81795783ac91d8f01cbb6b89d1aa",
       "machineHash": "cb8006220a8c7d3d10fe29c62f3a31a3895a81795783ac91d8f01cbb6b89d1aa",
@@ -1230,7 +1206,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0105-text-01": {
+    "b0104-text-01": {
       "sourceHash": "0918101b5a7f3a8efbd1c4ca60747fea26f4bc7f32c01d85ac1c79ac648695d9",
       "targetHash": "96e6e04d1e98b248c0ba5411c3d0b0fb400c4ddef2eab44ee0a49e87a8e3c92d",
       "machineHash": "96e6e04d1e98b248c0ba5411c3d0b0fb400c4ddef2eab44ee0a49e87a8e3c92d",
@@ -1242,7 +1218,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0106-text-01": {
+    "b0105-text-01": {
       "sourceHash": "a73854ffb511edc332e91c60a987ac10666c805ddd3620e6f625b739a0c27786",
       "targetHash": "ab37e44a8f25a07ace53e1468dd119185005029cf5dabf48775dac5705ac5fa5",
       "machineHash": "ab37e44a8f25a07ace53e1468dd119185005029cf5dabf48775dac5705ac5fa5",
@@ -1254,7 +1230,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0107-text-01": {
+    "b0106-text-01": {
       "sourceHash": "7b7a677926b494d6f9241be78bd1d7968fea22ac8b08b058d1376c034a3c18f6",
       "targetHash": "b5f09aeb319a9acda89e65cece3df214f9cc30c5d5f1b9f5cc4a7b4cd599a772",
       "machineHash": "b5f09aeb319a9acda89e65cece3df214f9cc30c5d5f1b9f5cc4a7b4cd599a772",
@@ -1266,7 +1242,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0108-text-01": {
+    "b0107-text-01": {
       "sourceHash": "25d55e8a09df657e5e73acf506ab1dd68d5f2b8c0ffa2ca094aa8609b9409fc7",
       "targetHash": "b64663549ce16201f3f92e1d4472590eb1758f044608f5538f0323c918afc786",
       "machineHash": "b64663549ce16201f3f92e1d4472590eb1758f044608f5538f0323c918afc786",
@@ -1278,7 +1254,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0109-text-01": {
+    "b0108-text-01": {
       "sourceHash": "799ccb80b1f1397d7f2b26feb37c3071691604812a1f012247c08e762e1aee39",
       "targetHash": "21303f8fe24a703003b077a84407948e2b059f759f075df39d971bb7a01dcf46",
       "machineHash": "21303f8fe24a703003b077a84407948e2b059f759f075df39d971bb7a01dcf46",
@@ -1290,7 +1266,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0110-heading-01": {
+    "b0109-heading-01": {
       "sourceHash": "aac77df347205252b074d45aff7891debdba0ff1466cc0c351416d1662bb71ab",
       "targetHash": "d5fc85f3a28f075fb8f4135d6cf78f8ca2f9627877c015e15f7f6f02feac1458",
       "machineHash": "d5fc85f3a28f075fb8f4135d6cf78f8ca2f9627877c015e15f7f6f02feac1458",
@@ -1302,17 +1278,17 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "b0111-text-01": {
-      "sourceHash": "1f663c7494ba00fe32a88360b75dd2ee44b54ea61194c4061212ddbecb72412a",
-      "targetHash": "4cbe9a7235189ca1894bf667def3713e6c32125f0a3615de87d6ed5db789a9fa",
-      "machineHash": "4cbe9a7235189ca1894bf667def3713e6c32125f0a3615de87d6ed5db789a9fa",
-      "machineText": "內建 MCP 伺服器是一項實驗，其未來方向取決於您的回饋。如果您嘗試使用，我們很想知道您使用了哪些用戶端和工具、您的預期與實際發生的情況，以及讓代理程式操作您的應用程式是否有幫助——最有用的回報會明確說明實際執行了什麼。請前往[MCP 伺服器意見回饋討論](https://github.com/wailsapp/wails/discussions/5692)告訴我們。",
+    "b0110-text-01": {
+      "sourceHash": "c50ae923e8d1da166473c93100b5f06f4d9b6259bab0c21a2958da9d1e7ee392",
+      "targetHash": "97eedd00c0780363b2bf8a8b0b831ca882828e3893c2db6072dcfdefefa7f814",
+      "machineHash": "97eedd00c0780363b2bf8a8b0b831ca882828e3893c2db6072dcfdefefa7f814",
+      "machineText": "我們很期待收到您對內建 MCP 伺服器的意見回饋。如果您試用了它，請告訴我們您使用了哪些用戶端與工具、您的預期以及實際發生的情況，還有讓代理程式操作您的應用程式是否有幫助——最有價值的回報會明確說明您執行了哪些內容。請在[MCP 伺服器意見回饋討論](https://github.com/wailsapp/wails/discussions/5692)中告訴我們。",
       "status": "machine-translated",
-      "sourcePreview": "The built-in MCP server is an experiment, and your feedback decides where it goes. If you try it, we…",
+      "sourcePreview": "We'd love your feedback on the built-in MCP server. If you try it, we'd love to hear which client an…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-03T00:32:39Z"
+      "updatedAt": "2026-12-22T09:02:07Z"
     },
     "fm-description": {
       "sourceHash": "960ddfd459faf89e72593ffe7466583e10c3705c56dd995385d157df09299127",
@@ -1338,7 +1314,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "tab0002-label-002": {
+    "tab0001-label-001": {
       "sourceHash": "6af256658be52e1849a2a94a044a5c5452dc58e5aeb6a9c1cc086a7d2486a60a",
       "targetHash": "8c00aa9756d9612b0369c17fece97673096e7c843df0edc736f827dd9f83275a",
       "machineHash": "8c00aa9756d9612b0369c17fece97673096e7c843df0edc736f827dd9f83275a",
@@ -1350,7 +1326,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "tab0002-label-003": {
+    "tab0001-label-002": {
       "sourceHash": "f868c52ac2634af22810bd2bb7e8b090b10cf827cfce048e03c226a492a93321",
       "targetHash": "f1e39ccb51cc4074215edb17c24c6d2330eab810a22411ebf8348c56737a2025",
       "machineHash": "f1e39ccb51cc4074215edb17c24c6d2330eab810a22411ebf8348c56737a2025",
@@ -1362,7 +1338,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "tab0002-label-004": {
+    "tab0001-label-003": {
       "sourceHash": "2f0e3188b97d0b271920bd7a6550ae76e99f47153fbb334e7a02243fae505df1",
       "targetHash": "cee939d6fe26966665192399781a5cd405f1c5ef046b508cbea4b43d5d22cf2f",
       "machineHash": "cee939d6fe26966665192399781a5cd405f1c5ef046b508cbea4b43d5d22cf2f",
@@ -1374,7 +1350,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "tab0003-label-005": {
+    "tab0002-label-004": {
       "sourceHash": "246ef8c1130d56f5d9df740a4b26c033a8b9c064daba9bb0a052d18993e87373",
       "targetHash": "246ef8c1130d56f5d9df740a4b26c033a8b9c064daba9bb0a052d18993e87373",
       "machineHash": "246ef8c1130d56f5d9df740a4b26c033a8b9c064daba9bb0a052d18993e87373",
@@ -1386,7 +1362,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "tab0003-label-006": {
+    "tab0002-label-005": {
       "sourceHash": "ac16d01417d4f01224848b8b1aca0ccab5d2ee3986756a7cd22e33baedd6441d",
       "targetHash": "4ccc91458b617b950f869707c3806e220d8b35f1a24fea3774645e0b17da3eca",
       "machineHash": "4ccc91458b617b950f869707c3806e220d8b35f1a24fea3774645e0b17da3eca",
@@ -1398,7 +1374,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-11-03T00:32:39Z"
     },
-    "tab0003-label-007": {
+    "tab0002-label-006": {
       "sourceHash": "eef6d1ab74b3c80858343b741207642d21c909b1df77ee2afe84399f2710efe7",
       "targetHash": "dc907bbd78b051233944a57636f708d5dd68179578399870dccbd354ee6bacef",
       "machineHash": "dc907bbd78b051233944a57636f708d5dd68179578399870dccbd354ee6bacef",

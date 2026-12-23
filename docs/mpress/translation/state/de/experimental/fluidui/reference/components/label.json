@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "ab2b1700a4fb81fbd719",
+  "sourceFile": "experimental/fluidui/reference/components/label.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "de",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "2071c7736acd16f6cea3727d3b7ecde53f4c2e97b421f3550248e19d7309c636",
+      "machineHash": "2071c7736acd16f6cea3727d3b7ecde53f4c2e97b421f3550248e19d7309c636",
+      "machineText": "Beispiel",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:11:20Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "c79986af8073b5361fccdc483b4e0e88651558140be321c35ea2434b2a3b6fee",
+      "machineHash": "c79986af8073b5361fccdc483b4e0e88651558140be321c35ea2434b2a3b6fee",
+      "machineText": "Dies ist der Code, mit dem die obige Abbildung erstellt wurde. Er gibt ein `Element` zurück, das Sie überall dort einsetzen können, wo der Baum eines Fensters ein solches Element akzeptiert.",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:11:20Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:11:20Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "7183f31246d9beaf3fac56fd8bae4d502532c483870ec6936955e410de014058",
+      "targetHash": "7183f31246d9beaf3fac56fd8bae4d502532c483870ec6936955e410de014058",
+      "machineHash": "7183f31246d9beaf3fac56fd8bae4d502532c483870ec6936955e410de014058",
+      "machineText": "NewLabel",
+      "status": "machine-translated",
+      "sourcePreview": "NewLabel",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:11:20Z"
+    },
+    "b0005-heading-01": {
+      "sourceHash": "d141b551814ce467d631823c77a57cb691b4d59fbbe11236cbcc7e89254f3a8e",
+      "targetHash": "d141b551814ce467d631823c77a57cb691b4d59fbbe11236cbcc7e89254f3a8e",
+      "machineHash": "d141b551814ce467d631823c77a57cb691b4d59fbbe11236cbcc7e89254f3a8e",
+      "machineText": "Element.For",
+      "status": "machine-translated",
+      "sourcePreview": "Element.For",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:11:20Z"
+    },
+    "b0006-text-01": {
+      "sourceHash": "74164e8ea205b70e011bc80e23111219773b104c6013ee11a97d2eb5da82fbf0",
+      "targetHash": "79cd079b6a08be0ae121a062cdb663ef5cb37c4a3d3514e39f5c2211a35af8a3",
+      "machineHash": "79cd079b6a08be0ae121a062cdb663ef5cb37c4a3d3514e39f5c2211a35af8a3",
+      "machineText": "For sorgt dafür, dass ein Label als Beschriftung des Steuerelements mit der angegebenen ID fungiert: Durch Betätigen der Beschriftung wird das Steuerelement fokussiert und bei einer Checkbox, einem Switch, einem Radio oder einem Toggle wie bei einem Klick auf das Steuerelement selbst aktiviert.",
+      "status": "machine-translated",
+      "sourcePreview": "For makes a Label act as the caption of the control with the given ID: pressing the label focuses th…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:11:20Z"
+    },
+    "b0007-text-01": {
+      "sourceHash": "ca8bfb94027d7f9c1730ff43d7147a15cb7a5fe5682c76456e7ac212887b388f",
+      "targetHash": "0c488aec808969efdb9bd518d7c38a1f59fb163b21733c0fd4c19b6633c8d1bd",
+      "machineHash": "0c488aec808969efdb9bd518d7c38a1f59fb163b21733c0fd4c19b6633c8d1bd",
+      "machineText": "Um diese API in einem Terminal anzuzeigen, führen Sie `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewLabel` mit einem der obigen Namen aus.",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewLabel`, with…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:11:20Z"
+    },
+    "fm-description": {
+      "sourceHash": "b7802a0593783e302aabd222ab3abd283cd966c299da1577da52f8749b14125f",
+      "targetHash": "d5ce93afd2cc3f45db882d62251549d9df8f5aef37c4c637230db7ec0519fd1e",
+      "machineHash": "d5ce93afd2cc3f45db882d62251549d9df8f5aef37c4c637230db7ec0519fd1e",
+      "machineText": "Eine Beschriftung ist der sichtbare Name eines Steuerelements. Wird sie mit For verknüpft, fokussiert ein Klick auf die Beschriftung das Steuerelement und weist ihm seinen barrierefreien Namen zu.",
+      "status": "machine-translated",
+      "sourcePreview": "A label is the visible name of a control. Linking it with For makes a click on the label focus the c…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:11:20Z"
+    },
+    "fm-title": {
+      "sourceHash": "0e66373f45dcf3dd656151e519f7ee5e3d558d9c22cb87df339bbdd2b6c6a3c1",
+      "targetHash": "30988b745948dbb9a2bfe310c1b6949c79c0990e4449ed5a9e3f10d5f007e0e9",
+      "machineHash": "30988b745948dbb9a2bfe310c1b6949c79c0990e4449ed5a9e3f10d5f007e0e9",
+      "machineText": "Beschriftung",
+      "status": "machine-translated",
+      "sourcePreview": "Label",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:11:20Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "b235b2309b806b874c8b09b2b5a0fe892f912407c2ee8a69f2dfa82fd24c0379",
+      "targetHash": "7779b2d431b8293e584547f7f52db855b5647a93e4ef2db5e1db6070b31bfbe9",
+      "machineHash": "7779b2d431b8293e584547f7f52db855b5647a93e4ef2db5e1db6070b31bfbe9",
+      "machineText": "Die Beschriftung E-Mail-Adresse über einem leeren Texteingabefeld mit dem Platzhalter name@example.com",
+      "status": "machine-translated",
+      "sourcePreview": "The label Email address above an empty text input with the placeholder name@example.com",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:11:20Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "b235b2309b806b874c8b09b2b5a0fe892f912407c2ee8a69f2dfa82fd24c0379",
+      "targetHash": "7779b2d431b8293e584547f7f52db855b5647a93e4ef2db5e1db6070b31bfbe9",
+      "machineHash": "7779b2d431b8293e584547f7f52db855b5647a93e4ef2db5e1db6070b31bfbe9",
+      "machineText": "Die Beschriftung E-Mail-Adresse über einem leeren Texteingabefeld mit dem Platzhalter name@example.com",
+      "status": "machine-translated",
+      "sourcePreview": "The label Email address above an empty text input with the placeholder name@example.com",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:11:20Z"
+    }
+  }
+}

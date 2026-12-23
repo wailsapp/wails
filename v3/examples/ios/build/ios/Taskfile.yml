@@ -133,7 +133,10 @@ tasks:
       - |
         # Compile asset catalog and embed icons in the app bundle
         APP_BUNDLE="{{.BIN_DIR}}/{{.APP_NAME}}.app"
-        AC_IN="build/ios/xcode/main/Assets.xcassets"
+        # actool hands the work to an agent that resolves relative paths against its own
+        # folder, so it is given absolute ones.
+        case "$APP_BUNDLE" in /*) ;; *) APP_BUNDLE="$(pwd)/$APP_BUNDLE" ;; esac
+        AC_IN="$(pwd)/build/ios/xcode/main/Assets.xcassets"
         if [ -d "$AC_IN" ]; then
           TMP_AC=$(mktemp -d)
           xcrun actool \
@@ -180,7 +183,38 @@ tasks:
       - |
         DEVICE="{{.DEVICE_ID}}"
         if [ -z "$DEVICE" ]; then
-          DEVICE=$(xcrun devicectl list devices --hide-headers 2>/dev/null | awk 'NR==1 {print $3}')
+          # The list has watches, devices that are away and, from Xcode 27, simulators.
+          # Their names can have spaces, so what each is comes from the JSON.
+          LIST=$(mktemp)
+          if ! xcrun devicectl list devices --json-output "$LIST" >/dev/null; then
+            rm -f "$LIST"
+            echo "Cannot list devices. Pass DEVICE_ID=<identifier> (see: xcrun devicectl list devices)"
+            exit 1
+          fi
+          COUNT=0
+          FOUND=""
+          INDEX=0
+          while plutil -extract "result.devices.$INDEX" json -o /dev/null "$LIST" >/dev/null 2>&1; do
+            AT="result.devices.$INDEX"
+            INDEX=$((INDEX + 1))
+            PLATFORM=$(plutil -extract "$AT.hardwareProperties.platform" raw -o - "$LIST" 2>/dev/null || true)
+            REALITY=$(plutil -extract "$AT.hardwareProperties.reality" raw -o - "$LIST" 2>/dev/null || true)
+            PAIRING=$(plutil -extract "$AT.connectionProperties.pairingState" raw -o - "$LIST" 2>/dev/null || true)
+            TUNNEL=$(plutil -extract "$AT.connectionProperties.tunnelState" raw -o - "$LIST" 2>/dev/null || true)
+            UDID=$(plutil -extract "$AT.hardwareProperties.udid" raw -o - "$LIST" 2>/dev/null || true)
+            NAME=$(plutil -extract "$AT.deviceProperties.name" raw -o - "$LIST" 2>/dev/null || true)
+            if [ "$PLATFORM" != "iOS" ] && [ "$PLATFORM" != "iPadOS" ]; then continue; fi
+            if [ "$REALITY" = "simulated" ] || [ "$PAIRING" != "paired" ] || [ "$TUNNEL" = "unavailable" ] || [ -z "$UDID" ]; then continue; fi
+            COUNT=$((COUNT + 1))
+            DEVICE="$UDID"
+            FOUND="$FOUND  $UDID  $NAME\n"
+          done
+          rm -f "$LIST"
+          if [ "$COUNT" -gt 1 ]; then
+            echo "More than one device is connected. Pass DEVICE_ID=<identifier>:"
+            printf '%b' "$FOUND"
+            exit 1
+          fi
         fi
         if [ -z "$DEVICE" ]; then
           echo "No connected device found. Pass DEVICE_ID=<identifier> (see: xcrun devicectl list devices)"
@@ -294,7 +328,10 @@ tasks:
       - |
         # Compile asset catalog and embed icons for dev bundle
         APP_BUNDLE="{{.BIN_DIR}}/{{.APP_NAME}}.dev.app"
-        AC_IN="build/ios/xcode/main/Assets.xcassets"
+        # actool hands the work to an agent that resolves relative paths against its own
+        # folder, so it is given absolute ones.
+        case "$APP_BUNDLE" in /*) ;; *) APP_BUNDLE="$(pwd)/$APP_BUNDLE" ;; esac
+        AC_IN="$(pwd)/build/ios/xcode/main/Assets.xcassets"
         if [ -d "$AC_IN" ]; then
           TMP_AC=$(mktemp -d)
           xcrun actool \

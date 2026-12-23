@@ -1,0 +1,5118 @@
+[
+  {
+    "type": "page",
+    "label": "Page",
+    "category": "layout",
+    "icon": "layout-dashboard",
+    "description": "The root of a window. Holds the whole interface; exactly one per window.",
+    "container": true,
+    "rootOnly": true,
+    "singleton": true,
+    "props": [
+      {
+        "name": "padding",
+        "label": "Padding",
+        "type": "css",
+        "group": "Layout",
+        "default": "16px"
+      },
+      {
+        "name": "gap",
+        "label": "Gap",
+        "type": "css",
+        "group": "Layout",
+        "default": "12px"
+      },
+      {
+        "name": "maxWidth",
+        "label": "Max content width",
+        "type": "css",
+        "group": "Layout",
+        "default": "",
+        "help": "Limit the content width (e.g. 720px). Empty = full width."
+      },
+      {
+        "name": "center",
+        "label": "Centre content",
+        "type": "bool",
+        "group": "Layout",
+        "default": false,
+        "help": "Centre the content horizontally and vertically (useful for login screens)."
+      },
+      {
+        "name": "scroll",
+        "label": "Scrollable",
+        "type": "bool",
+        "group": "Behaviour",
+        "default": true,
+        "help": "Scroll the page when content overflows."
+      }
+    ],
+    "defaults": {
+      "center": false,
+      "gap": "12px",
+      "padding": "16px",
+      "scroll": true
+    },
+    "defaultName": "Page",
+    "domEvents": [
+      "click"
+    ]
+  },
+  {
+    "type": "row",
+    "label": "Row",
+    "category": "layout",
+    "icon": "columns-3",
+    "description": "Lay children out horizontally.",
+    "keywords": [
+      "horizontal",
+      "flex",
+      "stack",
+      "hstack"
+    ],
+    "container": true,
+    "props": [
+      {
+        "name": "gap",
+        "label": "Gap",
+        "type": "css",
+        "group": "Layout",
+        "default": "12px",
+        "help": "Space between children, any CSS length (e.g. 12px, 1rem)."
+      },
+      {
+        "name": "padding",
+        "label": "Padding",
+        "type": "css",
+        "group": "Layout",
+        "default": "0"
+      },
+      {
+        "name": "align",
+        "label": "Align items",
+        "type": "select",
+        "group": "Layout",
+        "options": [
+          {
+            "value": "start",
+            "label": "Start"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          },
+          {
+            "value": "end",
+            "label": "End"
+          },
+          {
+            "value": "stretch",
+            "label": "Stretch"
+          },
+          {
+            "value": "baseline",
+            "label": "Baseline"
+          }
+        ],
+        "default": "stretch"
+      },
+      {
+        "name": "justify",
+        "label": "Justify",
+        "type": "select",
+        "group": "Layout",
+        "options": [
+          {
+            "value": "start",
+            "label": "Start"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          },
+          {
+            "value": "end",
+            "label": "End"
+          },
+          {
+            "value": "between",
+            "label": "Space between"
+          },
+          {
+            "value": "around",
+            "label": "Space around"
+          },
+          {
+            "value": "evenly",
+            "label": "Space evenly"
+          }
+        ],
+        "default": "start"
+      },
+      {
+        "name": "wrap",
+        "label": "Wrap",
+        "type": "bool",
+        "group": "Layout",
+        "default": false
+      }
+    ],
+    "defaults": {
+      "align": "center",
+      "gap": "12px",
+      "justify": "start",
+      "padding": "0",
+      "wrap": false
+    },
+    "defaultName": "Row",
+    "domEvents": [
+      "click",
+      "dblclick",
+      "hover"
+    ]
+  },
+  {
+    "type": "column",
+    "label": "Column",
+    "category": "layout",
+    "icon": "rows-3",
+    "description": "Stack children vertically.",
+    "keywords": [
+      "vertical",
+      "flex",
+      "stack",
+      "vstack"
+    ],
+    "container": true,
+    "props": [
+      {
+        "name": "gap",
+        "label": "Gap",
+        "type": "css",
+        "group": "Layout",
+        "default": "12px",
+        "help": "Space between children, any CSS length (e.g. 12px, 1rem)."
+      },
+      {
+        "name": "padding",
+        "label": "Padding",
+        "type": "css",
+        "group": "Layout",
+        "default": "0"
+      },
+      {
+        "name": "align",
+        "label": "Align items",
+        "type": "select",
+        "group": "Layout",
+        "options": [
+          {
+            "value": "start",
+            "label": "Start"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          },
+          {
+            "value": "end",
+            "label": "End"
+          },
+          {
+            "value": "stretch",
+            "label": "Stretch"
+          },
+          {
+            "value": "baseline",
+            "label": "Baseline"
+          }
+        ],
+        "default": "stretch"
+      },
+      {
+        "name": "justify",
+        "label": "Justify",
+        "type": "select",
+        "group": "Layout",
+        "options": [
+          {
+            "value": "start",
+            "label": "Start"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          },
+          {
+            "value": "end",
+            "label": "End"
+          },
+          {
+            "value": "between",
+            "label": "Space between"
+          },
+          {
+            "value": "around",
+            "label": "Space around"
+          },
+          {
+            "value": "evenly",
+            "label": "Space evenly"
+          }
+        ],
+        "default": "start"
+      },
+      {
+        "name": "wrap",
+        "label": "Wrap",
+        "type": "bool",
+        "group": "Layout",
+        "default": false
+      }
+    ],
+    "defaults": {
+      "align": "stretch",
+      "gap": "12px",
+      "justify": "start",
+      "padding": "0",
+      "wrap": false
+    },
+    "defaultName": "Column",
+    "domEvents": [
+      "click",
+      "dblclick",
+      "hover"
+    ]
+  },
+  {
+    "type": "grid",
+    "label": "Grid",
+    "category": "layout",
+    "icon": "layout-grid",
+    "description": "Arrange children in an even grid of columns.",
+    "keywords": [
+      "columns",
+      "tiles",
+      "layout"
+    ],
+    "container": true,
+    "props": [
+      {
+        "name": "columns",
+        "label": "Columns",
+        "type": "number",
+        "group": "Layout",
+        "default": 2,
+        "min": 1,
+        "max": 12,
+        "step": 1,
+        "help": "Number of equal columns."
+      },
+      {
+        "name": "minColumnWidth",
+        "label": "Min column width",
+        "type": "css",
+        "group": "Layout",
+        "default": "",
+        "help": "When set (e.g. 180px) the grid auto-fits as many columns as fit, and `columns` is ignored."
+      },
+      {
+        "name": "gap",
+        "label": "Gap",
+        "type": "css",
+        "group": "Layout",
+        "default": "12px"
+      },
+      {
+        "name": "padding",
+        "label": "Padding",
+        "type": "css",
+        "group": "Layout",
+        "default": "0"
+      },
+      {
+        "name": "align",
+        "label": "Align items",
+        "type": "select",
+        "group": "Layout",
+        "options": [
+          {
+            "value": "start",
+            "label": "Start"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          },
+          {
+            "value": "end",
+            "label": "End"
+          },
+          {
+            "value": "stretch",
+            "label": "Stretch"
+          },
+          {
+            "value": "baseline",
+            "label": "Baseline"
+          }
+        ],
+        "default": "stretch"
+      }
+    ],
+    "defaults": {
+      "align": "stretch",
+      "columns": 2,
+      "gap": "12px",
+      "padding": "0"
+    },
+    "defaultName": "Grid",
+    "domEvents": [
+      "click",
+      "dblclick",
+      "hover"
+    ]
+  },
+  {
+    "type": "card",
+    "label": "Card",
+    "category": "layout",
+    "icon": "id-card",
+    "description": "A raised surface with an optional title that groups related content.",
+    "keywords": [
+      "panel",
+      "box",
+      "surface",
+      "group"
+    ],
+    "container": true,
+    "props": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string",
+        "group": "Content",
+        "default": "",
+        "help": "Optional header text. Leave empty when the card contains its own heading."
+      },
+      {
+        "name": "padding",
+        "label": "Padding",
+        "type": "css",
+        "group": "Layout",
+        "default": "16px"
+      },
+      {
+        "name": "gap",
+        "label": "Gap",
+        "type": "css",
+        "group": "Layout",
+        "default": "10px"
+      },
+      {
+        "name": "elevated",
+        "label": "Shadow",
+        "type": "bool",
+        "group": "Appearance",
+        "default": false
+      },
+      {
+        "name": "bordered",
+        "label": "Border",
+        "type": "bool",
+        "group": "Appearance",
+        "default": true
+      }
+    ],
+    "defaults": {
+      "bordered": true,
+      "elevated": false,
+      "gap": "10px",
+      "padding": "16px"
+    },
+    "defaultName": "Card",
+    "children": [
+      {
+        "id": "",
+        "type": "heading",
+        "props": {
+          "level": 3,
+          "text": "Card title"
+        }
+      },
+      {
+        "id": "",
+        "type": "text",
+        "props": {
+          "text": "Card content goes here."
+        }
+      }
+    ],
+    "domEvents": [
+      "click",
+      "dblclick",
+      "hover"
+    ]
+  },
+  {
+    "type": "tabs",
+    "label": "Tabs",
+    "category": "layout",
+    "icon": "folders",
+    "description": "Switch between several panels. Each child is a tab.",
+    "keywords": [
+      "tabbed",
+      "pages",
+      "panels"
+    ],
+    "container": true,
+    "allowedChildren": [
+      "tab",
+      "toolbar"
+    ],
+    "props": [
+      {
+        "name": "variant",
+        "label": "Style",
+        "type": "select",
+        "group": "Appearance",
+        "options": [
+          {
+            "value": "underline",
+            "label": "Underline"
+          },
+          {
+            "value": "pills",
+            "label": "Pills"
+          },
+          {
+            "value": "segmented",
+            "label": "Segmented"
+          }
+        ],
+        "default": "underline"
+      },
+      {
+        "name": "active",
+        "label": "Active tab",
+        "type": "number",
+        "group": "Behaviour",
+        "default": 0,
+        "min": 0,
+        "max": 50,
+        "step": 1,
+        "help": "Zero-based index of the tab shown first."
+      },
+      {
+        "name": "align",
+        "label": "Tab alignment",
+        "type": "select",
+        "group": "Layout",
+        "options": [
+          {
+            "value": "start",
+            "label": "Start"
+          },
+          {
+            "value": "center",
+            "label": "Centre"
+          },
+          {
+            "value": "end",
+            "label": "End"
+          },
+          {
+            "value": "stretch",
+            "label": "Fill"
+          }
+        ],
+        "default": "start"
+      }
+    ],
+    "defaults": {
+      "active": 0,
+      "align": "start",
+      "variant": "underline"
+    },
+    "defaultName": "Tabs",
+    "children": [
+      {
+        "id": "",
+        "type": "tab",
+        "name": "Tab General",
+        "props": {
+          "label": "General"
+        },
+        "children": [
+          {
+            "id": "",
+            "type": "text",
+            "props": {
+              "text": "First tab content."
+            }
+          }
+        ]
+      },
+      {
+        "id": "",
+        "type": "tab",
+        "name": "Tab Advanced",
+        "props": {
+          "label": "Advanced"
+        },
+        "children": [
+          {
+            "id": "",
+            "type": "text",
+            "props": {
+              "text": "Second tab content."
+            }
+          }
+        ]
+      }
+    ],
+    "domEvents": [
+      "change"
+    ],
+    "valueKind": "number",
+    "settable": [
+      "show",
+      "hide",
+      "toggle"
+    ]
+  },
+  {
+    "type": "tab",
+    "label": "Tab",
+    "category": "layout",
+    "icon": "folder",
+    "description": "One panel of a Tabs component.",
+    "container": true,
+    "allowedParents": [
+      "tabs"
+    ],
+    "props": [
+      {
+        "name": "label",
+        "label": "Label",
+        "type": "string",
+        "group": "Content",
+        "default": "Tab",
+        "required": true
+      },
+      {
+        "name": "icon",
+        "label": "Icon",
+        "type": "icon",
+        "group": "Content",
+        "default": ""
+      },
+      {
+        "name": "padding",
+        "label": "Padding",
+        "type": "css",
+        "group": "Layout",
+        "default": "12px 0"
+      },
+      {
+        "name": "gap",
+        "label": "Gap",
+        "type": "css",
+        "group": "Layout",
+        "default": "10px"
+      }
+    ],
+    "defaults": {
+      "gap": "10px",
+      "label": "Tab",
+      "padding": "12px 0"
+    },
+    "defaultName": "Tab",
+    "children": [
+      {
+        "id": "",
+        "type": "text",
+        "props": {
+          "text": "Tab content."
+        }
+      }
+    ]
+  },
+  {
+    "type": "scroll",
+    "label": "Scroll area",
+    "category": "layout",
+    "icon": "unfold-vertical",
+    "description": "A region that scrolls when its content is larger than the space it is given.",
+    "keywords": [
+      "overflow",
+      "scrollable"
+    ],
+    "container": true,
+    "props": [
+      {
+        "name": "direction",
+        "label": "Direction",
+        "type": "select",
+        "group": "Behaviour",
+        "options": [
+          {
+            "value": "vertical",
+            "label": "Vertical"
+          },
+          {
+            "value": "horizontal",
+            "label": "Horizontal"
+          },
+          {
+            "value": "both",
+            "label": "Both"
+          }
+        ],
+        "default": "vertical"
+      },
+      {
+        "name": "maxHeight",
+        "label": "Max height",
+        "type": "css",
+        "group": "Layout",
+        "default": "",
+        "help": "Cap the height (e.g. 240px). Empty = fill the available space."
+      },
+      {
+        "name": "padding",
+        "label": "Padding",
+        "type": "css",
+        "group": "Layout",
+        "default": "0"
+      },
+      {
+        "name": "gap",
+        "label": "Gap",
+        "type": "css",
+        "group": "Layout",
+        "default": "8px"
+      }
+    ],
+    "defaults": {
+      "direction": "vertical",
+      "gap": "8px",
+      "padding": "0"
+    },
+    "defaultName": "Scroll"
+  },
+  {
+    "type": "divider",
+    "label": "Divider",
+    "category": "layout",
+    "icon": "separator-horizontal",
+    "description": "A thin line separating content.",
+    "keywords": [
+      "separator",
+      "hr",
+      "rule",
+      "line"
+    ],
+    "container": false,
+    "props": [
+      {
+        "name": "orientation",
+        "label": "Orientation",
+        "type": "select",
+        "group": "Appearance",
+        "options": [
+          {
+            "value": "horizontal",
+            "label": "Horizontal"
+          },
+          {
+            "value": "vertical",
+            "label": "Vertical"
+          }
+        ],
+        "default": "horizontal"
+      },
+      {
+        "name": "label",
+        "label": "Label",
+        "type": "string",
+        "group": "Content",
+        "default": "",
+        "help": "Optional text centred on the line."
+      }
+    ],
+    "defaults": {
+      "orientation": "horizontal"
+    },
+    "defaultName": "Divider"
+  },
+  {
+    "type": "spacer",
+    "label": "Spacer",
+    "category": "layout",
+    "icon": "space",
+    "description": "Empty space. In a row or column it can grow to push siblings apart.",
+    "keywords": [
+      "gap",
+      "space",
+      "flex"
+    ],
+    "container": false,
+    "props": [
+      {
+        "name": "grow",
+        "label": "Fill remaining space",
+        "type": "bool",
+        "group": "Layout",
+        "default": true,
+        "help": "Expand to take all free space in the parent row/column."
+      },
+      {
+        "name": "size",
+        "label": "Fixed size",
+        "type": "css",
+        "group": "Layout",
+        "default": "",
+        "help": "Fixed length (e.g. 24px) used when `grow` is off."
+      }
+    ],
+    "defaults": {
+      "grow": true
+    },
+    "defaultName": "Spacer"
+  },
+  {
+    "type": "toolbar",
+    "label": "Toolbar",
+    "category": "layout",
+    "icon": "panel-top",
+    "description": "A horizontal bar of actions, usually at the top of a panel.",
+    "keywords": [
+      "actions",
+      "buttons",
+      "bar"
+    ],
+    "container": true,
+    "props": [
+      {
+        "name": "gap",
+        "label": "Gap",
+        "type": "css",
+        "group": "Layout",
+        "default": "8px"
+      },
+      {
+        "name": "padding",
+        "label": "Padding",
+        "type": "css",
+        "group": "Layout",
+        "default": "8px 12px"
+      },
+      {
+        "name": "justify",
+        "label": "Justify",
+        "type": "select",
+        "group": "Layout",
+        "options": [
+          {
+            "value": "start",
+            "label": "Start"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          },
+          {
+            "value": "end",
+            "label": "End"
+          },
+          {
+            "value": "between",
+            "label": "Space between"
+          },
+          {
+            "value": "around",
+            "label": "Space around"
+          },
+          {
+            "value": "evenly",
+            "label": "Space evenly"
+          }
+        ],
+        "default": "start"
+      },
+      {
+        "name": "bordered",
+        "label": "Bottom border",
+        "type": "bool",
+        "group": "Appearance",
+        "default": true
+      },
+      {
+        "name": "sticky",
+        "label": "Stick to top",
+        "type": "bool",
+        "group": "Behaviour",
+        "default": false
+      }
+    ],
+    "defaults": {
+      "bordered": true,
+      "gap": "8px",
+      "justify": "start",
+      "padding": "8px 12px",
+      "sticky": false
+    },
+    "defaultName": "Toolbar",
+    "children": [
+      {
+        "id": "",
+        "type": "iconbutton",
+        "name": "New",
+        "props": {
+          "icon": "plus",
+          "title": "New"
+        }
+      },
+      {
+        "id": "",
+        "type": "iconbutton",
+        "name": "Save",
+        "props": {
+          "icon": "save",
+          "title": "Save"
+        }
+      },
+      {
+        "id": "",
+        "type": "spacer",
+        "props": {
+          "grow": true
+        }
+      },
+      {
+        "id": "",
+        "type": "iconbutton",
+        "name": "Settings",
+        "props": {
+          "icon": "settings",
+          "title": "Settings"
+        }
+      }
+    ]
+  },
+  {
+    "type": "titlebar",
+    "label": "Title bar",
+    "category": "layout",
+    "icon": "app-window",
+    "description": "A custom window title bar for frameless windows: draggable, with the window controls.",
+    "keywords": [
+      "frameless",
+      "drag",
+      "header",
+      "chrome"
+    ],
+    "container": true,
+    "allowedParents": [
+      "page"
+    ],
+    "singleton": true,
+    "props": [
+      {
+        "name": "draggable",
+        "label": "Drag to move window",
+        "type": "bool",
+        "group": "Behaviour",
+        "default": true,
+        "help": "Uses the Wails --wails-draggable: drag region; controls inside are no-drag."
+      },
+      {
+        "name": "height",
+        "label": "Height",
+        "type": "css",
+        "group": "Layout",
+        "default": "40px"
+      },
+      {
+        "name": "bordered",
+        "label": "Bottom border",
+        "type": "bool",
+        "group": "Appearance",
+        "default": true
+      },
+      {
+        "name": "macInset",
+        "label": "Leave room for macOS traffic lights",
+        "type": "bool",
+        "group": "Layout",
+        "default": false,
+        "help": "Adds left padding so content does not sit under the native macOS window buttons (use with a hidden/inset macOS title bar)."
+      }
+    ],
+    "defaults": {
+      "bordered": true,
+      "draggable": true,
+      "height": "40px",
+      "macInset": false
+    },
+    "defaultName": "Title bar",
+    "children": [
+      {
+        "id": "",
+        "type": "text",
+        "name": "Window title",
+        "props": {
+          "text": "My App",
+          "weight": "semibold"
+        }
+      },
+      {
+        "id": "",
+        "type": "spacer",
+        "props": {
+          "grow": true
+        }
+      },
+      {
+        "id": "",
+        "type": "window-controls"
+      }
+    ],
+    "domEvents": [
+      "dblclick"
+    ]
+  },
+  {
+    "type": "sidebar",
+    "label": "Sidebar",
+    "category": "layout",
+    "icon": "panel-left",
+    "description": "A fixed-width column at the side of the window, for navigation or tools.",
+    "keywords": [
+      "nav",
+      "navigation",
+      "menu",
+      "drawer"
+    ],
+    "container": true,
+    "props": [
+      {
+        "name": "width",
+        "label": "Width",
+        "type": "css",
+        "group": "Layout",
+        "default": "220px"
+      },
+      {
+        "name": "side",
+        "label": "Side",
+        "type": "select",
+        "group": "Layout",
+        "options": [
+          {
+            "value": "left",
+            "label": "Left"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          }
+        ],
+        "default": "left"
+      },
+      {
+        "name": "padding",
+        "label": "Padding",
+        "type": "css",
+        "group": "Layout",
+        "default": "12px"
+      },
+      {
+        "name": "gap",
+        "label": "Gap",
+        "type": "css",
+        "group": "Layout",
+        "default": "6px"
+      },
+      {
+        "name": "bordered",
+        "label": "Border",
+        "type": "bool",
+        "group": "Appearance",
+        "default": true
+      },
+      {
+        "name": "collapsible",
+        "label": "Collapsible",
+        "type": "bool",
+        "group": "Behaviour",
+        "default": false,
+        "help": "Show a button that collapses the sidebar to icons."
+      }
+    ],
+    "defaults": {
+      "bordered": true,
+      "collapsible": false,
+      "gap": "6px",
+      "padding": "12px",
+      "side": "left",
+      "width": "220px"
+    },
+    "defaultName": "Sidebar",
+    "children": [
+      {
+        "id": "",
+        "type": "heading",
+        "props": {
+          "level": 4,
+          "text": "Menu"
+        }
+      },
+      {
+        "id": "",
+        "type": "button",
+        "props": {
+          "icon": "home",
+          "label": "Home",
+          "variant": "ghost"
+        }
+      },
+      {
+        "id": "",
+        "type": "button",
+        "props": {
+          "icon": "settings",
+          "label": "Settings",
+          "variant": "ghost"
+        }
+      }
+    ]
+  },
+  {
+    "type": "statusbar",
+    "label": "Status bar",
+    "category": "layout",
+    "icon": "panel-bottom",
+    "description": "A slim bar at the bottom of the window for status text and indicators.",
+    "keywords": [
+      "footer",
+      "bottom"
+    ],
+    "container": true,
+    "allowedParents": [
+      "page"
+    ],
+    "singleton": true,
+    "props": [
+      {
+        "name": "gap",
+        "label": "Gap",
+        "type": "css",
+        "group": "Layout",
+        "default": "12px"
+      },
+      {
+        "name": "padding",
+        "label": "Padding",
+        "type": "css",
+        "group": "Layout",
+        "default": "4px 12px"
+      },
+      {
+        "name": "bordered",
+        "label": "Top border",
+        "type": "bool",
+        "group": "Appearance",
+        "default": true
+      }
+    ],
+    "defaults": {
+      "bordered": true,
+      "gap": "12px",
+      "padding": "4px 12px"
+    },
+    "defaultName": "Status bar",
+    "children": [
+      {
+        "id": "",
+        "type": "text",
+        "name": "Status text",
+        "props": {
+          "muted": true,
+          "size": "sm",
+          "text": "Ready"
+        }
+      },
+      {
+        "id": "",
+        "type": "spacer",
+        "props": {
+          "grow": true
+        }
+      },
+      {
+        "id": "",
+        "type": "clock",
+        "props": {
+          "format": "24h"
+        }
+      }
+    ]
+  },
+  {
+    "type": "form",
+    "label": "Form",
+    "category": "layout",
+    "icon": "clipboard-list",
+    "description": "Groups inputs; pressing Enter in a field or clicking a submit button fires its submit event.",
+    "keywords": [
+      "fields",
+      "submit",
+      "inputs"
+    ],
+    "container": true,
+    "props": [
+      {
+        "name": "gap",
+        "label": "Gap",
+        "type": "css",
+        "group": "Layout",
+        "default": "12px"
+      },
+      {
+        "name": "padding",
+        "label": "Padding",
+        "type": "css",
+        "group": "Layout",
+        "default": "0"
+      },
+      {
+        "name": "preventDefault",
+        "label": "Handle submit in-app",
+        "type": "bool",
+        "group": "Behaviour",
+        "default": true,
+        "help": "Stops the browser from navigating on submit; keep on and use a Submit rule."
+      }
+    ],
+    "defaults": {
+      "gap": "12px",
+      "padding": "0",
+      "preventDefault": true
+    },
+    "defaultName": "Form",
+    "domEvents": [
+      "submit"
+    ]
+  },
+  {
+    "type": "heading",
+    "label": "Heading",
+    "category": "text",
+    "icon": "heading",
+    "description": "A title or section heading.",
+    "keywords": [
+      "title",
+      "h1",
+      "header"
+    ],
+    "container": false,
+    "props": [
+      {
+        "name": "text",
+        "label": "Text",
+        "type": "string",
+        "group": "Content",
+        "default": "Heading",
+        "required": true
+      },
+      {
+        "name": "level",
+        "label": "Level",
+        "type": "number",
+        "group": "Appearance",
+        "default": 2,
+        "min": 1,
+        "max": 6,
+        "step": 1,
+        "help": "1 = largest (h1) … 6 = smallest (h6)."
+      },
+      {
+        "name": "align",
+        "label": "Align",
+        "type": "select",
+        "group": "Appearance",
+        "options": [
+          {
+            "value": "left",
+            "label": "Left"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          }
+        ],
+        "default": "left"
+      }
+    ],
+    "defaults": {
+      "align": "left",
+      "level": 2,
+      "text": "Heading"
+    },
+    "defaultName": "Heading",
+    "domEvents": [
+      "click",
+      "dblclick",
+      "hover"
+    ],
+    "valueKind": "text-content",
+    "settable": [
+      "setText",
+      "setHtml",
+      "show",
+      "hide",
+      "toggle",
+      "addClass",
+      "removeClass",
+      "toggleClass",
+      "setStyle"
+    ]
+  },
+  {
+    "type": "text",
+    "label": "Text",
+    "category": "text",
+    "icon": "type",
+    "description": "A paragraph of body text.",
+    "keywords": [
+      "paragraph",
+      "p",
+      "span",
+      "copy"
+    ],
+    "container": false,
+    "props": [
+      {
+        "name": "text",
+        "label": "Text",
+        "type": "text",
+        "group": "Content",
+        "default": "Some text",
+        "required": true
+      },
+      {
+        "name": "size",
+        "label": "Size",
+        "type": "select",
+        "group": "Appearance",
+        "options": [
+          {
+            "value": "sm",
+            "label": "Small"
+          },
+          {
+            "value": "md",
+            "label": "Medium"
+          },
+          {
+            "value": "lg",
+            "label": "Large"
+          }
+        ],
+        "default": "md"
+      },
+      {
+        "name": "weight",
+        "label": "Weight",
+        "type": "select",
+        "group": "Appearance",
+        "options": [
+          {
+            "value": "normal",
+            "label": "Normal"
+          },
+          {
+            "value": "medium",
+            "label": "Medium"
+          },
+          {
+            "value": "semibold",
+            "label": "Semibold"
+          },
+          {
+            "value": "bold",
+            "label": "Bold"
+          }
+        ],
+        "default": "normal"
+      },
+      {
+        "name": "muted",
+        "label": "Muted colour",
+        "type": "bool",
+        "group": "Appearance",
+        "default": false,
+        "help": "Use the secondary text colour."
+      },
+      {
+        "name": "align",
+        "label": "Align",
+        "type": "select",
+        "group": "Appearance",
+        "options": [
+          {
+            "value": "left",
+            "label": "Left"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          }
+        ],
+        "default": "left"
+      }
+    ],
+    "defaults": {
+      "align": "left",
+      "muted": false,
+      "size": "md",
+      "text": "Some text",
+      "weight": "normal"
+    },
+    "defaultName": "Text",
+    "domEvents": [
+      "click",
+      "dblclick",
+      "hover"
+    ],
+    "valueKind": "text-content",
+    "settable": [
+      "setText",
+      "setHtml",
+      "append",
+      "clear",
+      "show",
+      "hide",
+      "toggle",
+      "addClass",
+      "removeClass",
+      "toggleClass",
+      "setStyle"
+    ]
+  },
+  {
+    "type": "label",
+    "label": "Label",
+    "category": "text",
+    "icon": "tag",
+    "description": "A small caption, optionally bound to a form control.",
+    "keywords": [
+      "caption",
+      "field label"
+    ],
+    "container": false,
+    "props": [
+      {
+        "name": "text",
+        "label": "Text",
+        "type": "string",
+        "group": "Content",
+        "default": "Label",
+        "required": true
+      },
+      {
+        "name": "for",
+        "label": "For control",
+        "type": "string",
+        "group": "Behaviour",
+        "default": "",
+        "help": "Node ID or Name of the input this label describes; clicking the label focuses it."
+      }
+    ],
+    "defaults": {
+      "text": "Label"
+    },
+    "defaultName": "Label",
+    "domEvents": [
+      "click",
+      "dblclick",
+      "hover"
+    ],
+    "valueKind": "text-content",
+    "settable": [
+      "setText",
+      "show",
+      "hide",
+      "toggle",
+      "addClass",
+      "removeClass",
+      "toggleClass",
+      "setStyle"
+    ]
+  },
+  {
+    "type": "link",
+    "label": "Link",
+    "category": "text",
+    "icon": "link",
+    "description": "A hyperlink. External links open in the system browser.",
+    "keywords": [
+      "anchor",
+      "href",
+      "url"
+    ],
+    "container": false,
+    "props": [
+      {
+        "name": "text",
+        "label": "Text",
+        "type": "string",
+        "group": "Content",
+        "default": "Learn more",
+        "required": true
+      },
+      {
+        "name": "href",
+        "label": "URL",
+        "type": "url",
+        "group": "Behaviour",
+        "help": "http(s) URL, or a page like `/settings.html`."
+      },
+      {
+        "name": "external",
+        "label": "Open in system browser",
+        "type": "bool",
+        "group": "Behaviour",
+        "default": true,
+        "help": "Open the URL with the OS default browser instead of navigating the window."
+      }
+    ],
+    "defaults": {
+      "external": true,
+      "text": "Learn more"
+    },
+    "defaultName": "Link",
+    "domEvents": [
+      "click",
+      "hover"
+    ],
+    "valueKind": "text-content",
+    "settable": [
+      "setText",
+      "show",
+      "hide",
+      "toggle",
+      "addClass",
+      "removeClass",
+      "toggleClass",
+      "setStyle"
+    ]
+  },
+  {
+    "type": "code",
+    "label": "Code",
+    "category": "text",
+    "icon": "code-xml",
+    "description": "Monospaced text, inline or as a block.",
+    "keywords": [
+      "mono",
+      "pre",
+      "snippet"
+    ],
+    "container": false,
+    "props": [
+      {
+        "name": "text",
+        "label": "Code",
+        "type": "text",
+        "group": "Content",
+        "default": "go run .",
+        "required": true
+      },
+      {
+        "name": "block",
+        "label": "Block",
+        "type": "bool",
+        "group": "Appearance",
+        "default": false
+      },
+      {
+        "name": "copyable",
+        "label": "Copy button",
+        "type": "bool",
+        "group": "Behaviour",
+        "default": false,
+        "help": "Show a button that copies the code to the clipboard."
+      }
+    ],
+    "defaults": {
+      "block": false,
+      "copyable": false,
+      "text": "go run ."
+    },
+    "defaultName": "Code",
+    "domEvents": [
+      "click",
+      "dblclick",
+      "hover"
+    ],
+    "valueKind": "text-content",
+    "settable": [
+      "setText",
+      "append",
+      "clear",
+      "show",
+      "hide",
+      "toggle",
+      "addClass",
+      "removeClass",
+      "toggleClass",
+      "setStyle"
+    ]
+  },
+  {
+    "type": "badge",
+    "label": "Badge",
+    "category": "text",
+    "icon": "badge",
+    "description": "A small pill used for status, counts and tags.",
+    "keywords": [
+      "pill",
+      "tag",
+      "chip",
+      "status"
+    ],
+    "container": false,
+    "props": [
+      {
+        "name": "text",
+        "label": "Text",
+        "type": "string",
+        "group": "Content",
+        "default": "New",
+        "required": true
+      },
+      {
+        "name": "variant",
+        "label": "Variant",
+        "type": "select",
+        "group": "Appearance",
+        "options": [
+          {
+            "value": "neutral",
+            "label": "Neutral"
+          },
+          {
+            "value": "accent",
+            "label": "Accent"
+          },
+          {
+            "value": "success",
+            "label": "Success"
+          },
+          {
+            "value": "warning",
+            "label": "Warning"
+          },
+          {
+            "value": "danger",
+            "label": "Danger"
+          },
+          {
+            "value": "outline",
+            "label": "Outline"
+          }
+        ],
+        "default": "neutral"
+      },
+      {
+        "name": "size",
+        "label": "Size",
+        "type": "select",
+        "group": "Appearance",
+        "options": [
+          {
+            "value": "sm",
+            "label": "Small"
+          },
+          {
+            "value": "md",
+            "label": "Medium"
+          }
+        ],
+        "default": "md"
+      }
+    ],
+    "defaults": {
+      "size": "md",
+      "text": "New",
+      "variant": "neutral"
+    },
+    "defaultName": "Badge",
+    "domEvents": [
+      "click",
+      "dblclick",
+      "hover"
+    ],
+    "valueKind": "text-content",
+    "settable": [
+      "setText",
+      "show",
+      "hide",
+      "toggle",
+      "addClass",
+      "removeClass",
+      "toggleClass",
+      "setStyle"
+    ]
+  },
+  {
+    "type": "button",
+    "label": "Button",
+    "category": "inputs",
+    "icon": "mouse-pointer-click",
+    "description": "A clickable button with a label and optional icon.",
+    "keywords": [
+      "action",
+      "submit",
+      "cta"
+    ],
+    "container": false,
+    "props": [
+      {
+        "name": "label",
+        "label": "Label",
+        "type": "string",
+        "group": "Content",
+        "default": "Button",
+        "required": true
+      },
+      {
+        "name": "icon",
+        "label": "Icon",
+        "type": "icon",
+        "group": "Content",
+        "default": ""
+      },
+      {
+        "name": "variant",
+        "label": "Variant",
+        "type": "select",
+        "group": "Appearance",
+        "options": [
+          {
+            "value": "primary",
+            "label": "Primary"
+          },
+          {
+            "value": "secondary",
+            "label": "Secondary"
+          },
+          {
+            "value": "outline",
+            "label": "Outline"
+          },
+          {
+            "value": "ghost",
+            "label": "Ghost"
+          },
+          {
+            "value": "danger",
+            "label": "Danger"
+          },
+          {
+            "value": "link",
+            "label": "Link"
+          }
+        ],
+        "default": "primary"
+      },
+      {
+        "name": "size",
+        "label": "Size",
+        "type": "select",
+        "group": "Appearance",
+        "options": [
+          {
+            "value": "sm",
+            "label": "Small"
+          },
+          {
+            "value": "md",
+            "label": "Medium"
+          },
+          {
+            "value": "lg",
+            "label": "Large"
+          }
+        ],
+        "default": "md"
+      },
+      {
+        "name": "fullWidth",
+        "label": "Full width",
+        "type": "bool",
+        "group": "Appearance",
+        "default": false
+      },
+      {
+        "name": "disabled",
+        "label": "Disabled",
+        "type": "bool",
+        "group": "Behaviour",
+        "default": false
+      },
+      {
+        "name": "buttonType",
+        "label": "Type",
+        "type": "select",
+        "group": "Behaviour",
+        "options": [
+          {
+            "value": "button",
+            "label": "Button"
+          },
+          {
+            "value": "submit",
+            "label": "Submit form"
+          }
+        ],
+        "default": "button",
+        "help": "Set to Submit to trigger the surrounding form's submit event."
+      }
+    ],
+    "defaults": {
+      "buttonType": "button",
+      "disabled": false,
+      "fullWidth": false,
+      "label": "Button",
+      "size": "md",
+      "variant": "primary"
+    },
+    "defaultName": "Button",
+    "domEvents": [
+      "click",
+      "dblclick",
+      "hover",
+      "focus",
+      "blur"
+    ],
+    "valueKind": "text-content",
+    "settable": [
+      "setText",
+      "enable",
+      "disable",
+      "focus",
+      "show",
+      "hide",
+      "toggle",
+      "addClass",
+      "removeClass",
+      "toggleClass",
+      "setStyle"
+    ]
+  },
+  {
+    "type": "iconbutton",
+    "label": "Icon button",
+    "category": "inputs",
+    "icon": "square-mouse-pointer",
+    "description": "A compact button that shows only an icon.",
+    "keywords": [
+      "toolbar",
+      "action",
+      "glyph"
+    ],
+    "container": false,
+    "props": [
+      {
+        "name": "icon",
+        "label": "Icon",
+        "type": "icon",
+        "group": "Content",
+        "default": "plus",
+        "required": true
+      },
+      {
+        "name": "title",
+        "label": "Tooltip / accessible name",
+        "type": "string",
+        "group": "Content",
+        "default": "",
+        "help": "Shown as a tooltip and read by screen readers. Always set it."
+      },
+      {
+        "name": "variant",
+        "label": "Variant",
+        "type": "select",
+        "group": "Appearance",
+        "options": [
+          {
+            "value": "primary",
+            "label": "Primary"
+          },
+          {
+            "value": "secondary",
+            "label": "Secondary"
+          },
+          {
+            "value": "outline",
+            "label": "Outline"
+          },
+          {
+            "value": "ghost",
+            "label": "Ghost"
+          },
+          {
+            "value": "danger",
+            "label": "Danger"
+          }
+        ],
+        "default": "ghost"
+      },
+      {
+        "name": "size",
+        "label": "Size",
+        "type": "select",
+        "group": "Appearance",
+        "options": [
+          {
+            "value": "sm",
+            "label": "Small"
+          },
+          {
+            "value": "md",
+            "label": "Medium"
+          },
+          {
+            "value": "lg",
+            "label": "Large"
+          }
+        ],
+        "default": "md"
+      },
+      {
+        "name": "disabled",
+        "label": "Disabled",
+        "type": "bool",
+        "group": "Behaviour",
+        "default": false
+      }
+    ],
+    "defaults": {
+      "disabled": false,
+      "icon": "plus",
+      "size": "md",
+      "variant": "ghost"
+    },
+    "defaultName": "Icon button",
+    "domEvents": [
+      "click",
+      "dblclick",
+      "hover",
+      "focus",
+      "blur"
+    ],
+    "settable": [
+      "enable",
+      "disable",
+      "focus",
+      "show",
+      "hide",
+      "toggle",
+      "addClass",
+      "removeClass",
+      "toggleClass",
+      "setStyle"
+    ]
+  },
+  {
+    "type": "input",
+    "label": "Text input",
+    "category": "inputs",
+    "icon": "text-cursor-input",
+    "description": "A single-line text field.",
+    "keywords": [
+      "field",
+      "textbox",
+      "text field",
+      "password",
+      "email"
+    ],
+    "container": false,
+    "props": [
+      {
+        "name": "label",
+        "label": "Label",
+        "type": "string",
+        "group": "Content",
+        "default": ""
+      },
+      {
+        "name": "placeholder",
+        "label": "Placeholder",
+        "type": "string",
+        "group": "Content",
+        "default": ""
+      },
+      {
+        "name": "value",
+        "label": "Initial value",
+        "type": "string",
+        "group": "Content",
+        "default": "",
+        "help": "Starting content of the field."
+      },
+      {
+        "name": "inputType",
+        "label": "Input type",
+        "type": "select",
+        "group": "Behaviour",
+        "options": [
+          {
+            "value": "text",
+            "label": "Text"
+          },
+          {
+            "value": "password",
+            "label": "Password"
+          },
+          {
+            "value": "email",
+            "label": "Email"
+          },
+          {
+            "value": "number",
+            "label": "Number"
+          },
+          {
+            "value": "url",
+            "label": "Url"
+          },
+          {
+            "value": "tel",
+            "label": "Tel"
+          }
+        ],
+        "default": "text",
+        "help": "Controls the keyboard and validation."
+      },
+      {
+        "name": "step",
+        "label": "Number step",
+        "type": "string",
+        "group": "Behaviour",
+        "default": "",
+        "help": "For the input type number: the steps a value may take. Empty allows whole numbers, any allows decimals, 0.01 two decimal places."
+      },
+      {
+        "name": "helpText",
+        "label": "Help text",
+        "type": "string",
+        "group": "Content",
+        "default": ""
+      },
+      {
+        "name": "required",
+        "label": "Required",
+        "type": "bool",
+        "group": "Behaviour",
+        "default": false
+      },
+      {
+        "name": "readonly",
+        "label": "Read only",
+        "type": "bool",
+        "group": "Behaviour",
+        "default": false
+      },
+      {
+        "name": "disabled",
+        "label": "Disabled",
+        "type": "bool",
+        "group": "Behaviour",
+        "default": false
+      }
+    ],
+    "defaults": {
+      "disabled": false,
+      "inputType": "text",
+      "readonly": false,
+      "required": false
+    },
+    "defaultName": "Input",
+    "domEvents": [
+      "input",
+      "change",
+      "focus",
+      "blur",
+      "keydown"
+    ],
+    "valueKind": "text",
+    "settable": [
+      "setValue",
+      "clear",
+      "focus",
+      "enable",
+      "disable",
+      "show",
+      "hide",
+      "toggle",
+      "addClass",
+      "removeClass",
+      "toggleClass",
+      "setStyle"
+    ]
+  },
+  {
+    "type": "textarea",
+    "label": "Text area",
+    "category": "inputs",
+    "icon": "notebook-pen",
+    "description": "A multi-line text field.",
+    "keywords": [
+      "multiline",
+      "notes",
+      "editor",
+      "message"
+    ],
+    "container": false,
+    "props": [
+      {
+        "name": "label",
+        "label": "Label",
+        "type": "string",
+        "group": "Content",
+        "default": ""
+      },
+      {
+        "name": "placeholder",
+        "label": "Placeholder",
+        "type": "string",
+        "group": "Content",
+        "default": ""
+      },
+      {
+        "name": "value",
+        "label": "Initial value",
+        "type": "text",
+        "group": "Content",
+        "default": ""
+      },
+      {
+        "name": "rows",
+        "label": "Rows",
+        "type": "number",
+        "group": "Appearance",
+        "default": 4,
+        "min": 1,
+        "max": 40,
+        "step": 1
+      },
+      {
+        "name": "monospace",
+        "label": "Monospace",
+        "type": "bool",
+        "group": "Appearance",
+        "default": false
+      },
+      {
+        "name": "readonly",
+        "label": "Read only",
+        "type": "bool",
+        "group": "Behaviour",
+        "default": false
+      },
+      {
+        "name": "disabled",
+        "label": "Disabled",
+        "type": "bool",
+        "group": "Behaviour",
+        "default": false
+      }
+    ],
+    "defaults": {
+      "disabled": false,
+      "monospace": false,
+      "readonly": false,
+      "rows": 4
+    },
+    "defaultName": "Text area",
+    "domEvents": [
+      "input",
+      "change",
+      "focus",
+      "blur",
+      "keydown"
+    ],
+    "valueKind": "text",
+    "settable": [
+      "setValue",
+      "append",
+      "clear",
+      "focus",
+      "enable",
+      "disable",
+      "show",
+      "hide",
+      "toggle",
+      "addClass",
+      "removeClass",
+      "toggleClass",
+      "setStyle"
+    ]
+  },
+  {
+    "type": "checkbox",
+    "label": "Checkbox",
+    "category": "inputs",
+    "icon": "square-check",
+    "description": "A tick box for a yes/no choice.",
+    "keywords": [
+      "tick",
+      "toggle",
+      "option"
+    ],
+    "container": false,
+    "props": [
+      {
+        "name": "label",
+        "label": "Label",
+        "type": "string",
+        "group": "Content",
+        "default": "Checkbox",
+        "required": true
+      },
+      {
+        "name": "checked",
+        "label": "Checked",
+        "type": "bool",
+        "group": "Behaviour",
+        "default": false
+      },
+      {
+        "name": "disabled",
+        "label": "Disabled",
+        "type": "bool",
+        "group": "Behaviour",
+        "default": false
+      }
+    ],
+    "defaults": {
+      "checked": false,
+      "disabled": false,
+      "label": "Checkbox"
+    },
+    "defaultName": "Checkbox",
+    "domEvents": [
+      "change",
+      "focus",
+      "blur"
+    ],
+    "valueKind": "bool",
+    "settable": [
+      "setValue",
+      "enable",
+      "disable",
+      "focus",
+      "show",
+      "hide",
+      "toggle",
+      "addClass",
+      "removeClass",
+      "toggleClass",
+      "setStyle"
+    ]
+  },
+  {
+    "type": "switch",
+    "label": "Switch",
+    "category": "inputs",
+    "icon": "toggle-right",
+    "description": "An on/off toggle switch.",
+    "keywords": [
+      "toggle",
+      "on off",
+      "setting"
+    ],
+    "container": false,
+    "props": [
+      {
+        "name": "label",
+        "label": "Label",
+        "type": "string",
+        "group": "Content",
+        "default": "Enabled",
+        "required": true
+      },
+      {
+        "name": "checked",
+        "label": "On",
+        "type": "bool",
+        "group": "Behaviour",
+        "default": false
+      },
+      {
+        "name": "disabled",
+        "label": "Disabled",
+        "type": "bool",
+        "group": "Behaviour",
+        "default": false
+      }
+    ],
+    "defaults": {
+      "checked": false,
+      "disabled": false,
+      "label": "Enabled"
+    },
+    "defaultName": "Switch",
+    "domEvents": [
+      "change",
+      "focus",
+      "blur"
+    ],
+    "valueKind": "bool",
+    "settable": [
+      "setValue",
+      "enable",
+      "disable",
+      "focus",
+      "show",
+      "hide",
+      "toggle",
+      "addClass",
+      "removeClass",
+      "toggleClass",
+      "setStyle"
+    ]
+  },
+  {
+    "type": "select",
+    "label": "Select",
+    "category": "inputs",
+    "icon": "list-collapse",
+    "description": "A drop-down to pick one option.",
+    "keywords": [
+      "dropdown",
+      "combo",
+      "picker",
+      "choice"
+    ],
+    "container": false,
+    "props": [
+      {
+        "name": "label",
+        "label": "Label",
+        "type": "string",
+        "group": "Content",
+        "default": ""
+      },
+      {
+        "name": "options",
+        "label": "Options",
+        "type": "list",
+        "group": "Content",
+        "default": [
+          "Option 1",
+          "Option 2",
+          "Option 3"
+        ],
+        "help": "One option per line. Use `value|Label` to show a label that differs from the value."
+      },
+      {
+        "name": "value",
+        "label": "Selected value",
+        "type": "string",
+        "group": "Content",
+        "default": "",
+        "help": "Value of the initially selected option; empty = first option (or the placeholder)."
+      },
+      {
+        "name": "placeholder",
+        "label": "Placeholder",
+        "type": "string",
+        "group": "Content",
+        "default": ""
+      },
+      {
+        "name": "disabled",
+        "label": "Disabled",
+        "type": "bool",
+        "group": "Behaviour",
+        "default": false
+      }
+    ],
+    "defaults": {
+      "disabled": false,
+      "options": [
+        "Option 1",
+        "Option 2",
+        "Option 3"
+      ]
+    },
+    "defaultName": "Select",
+    "domEvents": [
+      "change",
+      "focus",
+      "blur"
+    ],
+    "valueKind": "text",
+    "settable": [
+      "setValue",
+      "enable",
+      "disable",
+      "focus",
+      "show",
+      "hide",
+      "toggle",
+      "addClass",
+      "removeClass",
+      "toggleClass",
+      "setStyle"
+    ]
+  },
+  {
+    "type": "slider",
+    "label": "Slider",
+    "category": "inputs",
+    "icon": "sliders-horizontal",
+    "description": "Choose a number by dragging a handle.",
+    "keywords": [
+      "range",
+      "volume",
+      "level"
+    ],
+    "container": false,
+    "props": [
+      {
+        "name": "label",
+        "label": "Label",
+        "type": "string",
+        "group": "Content",
+        "default": ""
+      },
+      {
+        "name": "min",
+        "label": "Minimum",
+        "type": "number",
+        "group": "Behaviour",
+        "default": 0,
+        "min": -1000000,
+        "max": 1000000,
+        "step": 1
+      },
+      {
+        "name": "max",
+        "label": "Maximum",
+        "type": "number",
+        "group": "Behaviour",
+        "default": 100,
+        "min": -1000000,
+        "max": 1000000,
+        "step": 1
+      },
+      {
+        "name": "step",
+        "label": "Step",
+        "type": "number",
+        "group": "Behaviour",
+        "default": 1,
+        "min": 0.001,
+        "max": 1000000,
+        "step": 0.1
+      },
+      {
+        "name": "value",
+        "label": "Value",
+        "type": "number",
+        "group": "Behaviour",
+        "default": 50,
+        "min": -1000000,
+        "max": 1000000,
+        "step": 1
+      },
+      {
+        "name": "showValue",
+        "label": "Show value",
+        "type": "bool",
+        "group": "Appearance",
+        "default": true
+      },
+      {
+        "name": "disabled",
+        "label": "Disabled",
+        "type": "bool",
+        "group": "Behaviour",
+        "default": false
+      }
+    ],
+    "defaults": {
+      "disabled": false,
+      "max": 100,
+      "min": 0,
+      "showValue": true,
+      "step": 1,
+      "value": 50
+    },
+    "defaultName": "Slider",
+    "domEvents": [
+      "input",
+      "change"
+    ],
+    "valueKind": "number",
+    "settable": [
+      "setValue",
+      "enable",
+      "disable",
+      "show",
+      "hide",
+      "toggle",
+      "addClass",
+      "removeClass",
+      "toggleClass",
+      "setStyle"
+    ]
+  },
+  {
+    "type": "radio-group",
+    "label": "Radio group",
+    "category": "inputs",
+    "icon": "circle-dot",
+    "description": "Pick exactly one option from a short list.",
+    "keywords": [
+      "radio",
+      "choice",
+      "options"
+    ],
+    "container": false,
+    "props": [
+      {
+        "name": "label",
+        "label": "Label",
+        "type": "string",
+        "group": "Content",
+        "default": ""
+      },
+      {
+        "name": "options",
+        "label": "Options",
+        "type": "list",
+        "group": "Content",
+        "default": [
+          "Option 1",
+          "Option 2",
+          "Option 3"
+        ],
+        "help": "One option per line. Use `value|Label` to show a label that differs from the value."
+      },
+      {
+        "name": "value",
+        "label": "Selected value",
+        "type": "string",
+        "group": "Content",
+        "default": "",
+        "help": "Value of the initially selected option; empty = first option."
+      },
+      {
+        "name": "direction",
+        "label": "Direction",
+        "type": "select",
+        "group": "Layout",
+        "options": [
+          {
+            "value": "vertical",
+            "label": "Vertical"
+          },
+          {
+            "value": "horizontal",
+            "label": "Horizontal"
+          }
+        ],
+        "default": "vertical"
+      },
+      {
+        "name": "disabled",
+        "label": "Disabled",
+        "type": "bool",
+        "group": "Behaviour",
+        "default": false
+      }
+    ],
+    "defaults": {
+      "direction": "vertical",
+      "disabled": false,
+      "options": [
+        "Option 1",
+        "Option 2",
+        "Option 3"
+      ]
+    },
+    "defaultName": "Radio group",
+    "domEvents": [
+      "change"
+    ],
+    "valueKind": "text",
+    "settable": [
+      "setValue",
+      "enable",
+      "disable",
+      "show",
+      "hide",
+      "toggle",
+      "addClass",
+      "removeClass",
+      "toggleClass",
+      "setStyle"
+    ]
+  },
+  {
+    "type": "date",
+    "label": "Date picker",
+    "category": "inputs",
+    "icon": "calendar",
+    "description": "Pick a date and/or time.",
+    "keywords": [
+      "calendar",
+      "time",
+      "datetime"
+    ],
+    "container": false,
+    "props": [
+      {
+        "name": "label",
+        "label": "Label",
+        "type": "string",
+        "group": "Content",
+        "default": ""
+      },
+      {
+        "name": "mode",
+        "label": "Mode",
+        "type": "select",
+        "group": "Behaviour",
+        "options": [
+          {
+            "value": "date",
+            "label": "Date"
+          },
+          {
+            "value": "time",
+            "label": "Time"
+          },
+          {
+            "value": "datetime-local",
+            "label": "Date and time"
+          }
+        ],
+        "default": "date"
+      },
+      {
+        "name": "value",
+        "label": "Initial value",
+        "type": "string",
+        "group": "Content",
+        "default": "",
+        "help": "ISO format: 2026-01-31, 14:30 or 2026-01-31T14:30."
+      },
+      {
+        "name": "min",
+        "label": "Earliest",
+        "type": "string",
+        "group": "Behaviour",
+        "default": ""
+      },
+      {
+        "name": "max",
+        "label": "Latest",
+        "type": "string",
+        "group": "Behaviour",
+        "default": ""
+      },
+      {
+        "name": "required",
+        "label": "Required",
+        "type": "bool",
+        "group": "Behaviour",
+        "default": false
+      },
+      {
+        "name": "disabled",
+        "label": "Disabled",
+        "type": "bool",
+        "group": "Behaviour",
+        "default": false
+      }
+    ],
+    "defaults": {
+      "disabled": false,
+      "mode": "date",
+      "required": false
+    },
+    "defaultName": "Date",
+    "domEvents": [
+      "change",
+      "input",
+      "focus",
+      "blur"
+    ],
+    "valueKind": "text",
+    "settable": [
+      "setValue",
+      "clear",
+      "enable",
+      "disable",
+      "show",
+      "hide",
+      "toggle",
+      "addClass",
+      "removeClass",
+      "toggleClass",
+      "setStyle"
+    ]
+  },
+  {
+    "type": "search",
+    "label": "Search field",
+    "category": "inputs",
+    "icon": "search",
+    "description": "A text field styled for searching, with a clear button.",
+    "keywords": [
+      "find",
+      "filter",
+      "query"
+    ],
+    "container": false,
+    "props": [
+      {
+        "name": "placeholder",
+        "label": "Placeholder",
+        "type": "string",
+        "group": "Content",
+        "default": "Search…"
+      },
+      {
+        "name": "value",
+        "label": "Initial value",
+        "type": "string",
+        "group": "Content",
+        "default": ""
+      },
+      {
+        "name": "clearable",
+        "label": "Clear button",
+        "type": "bool",
+        "group": "Appearance",
+        "default": true
+      },
+      {
+        "name": "autofocus",
+        "label": "Focus on load",
+        "type": "bool",
+        "group": "Behaviour",
+        "default": false,
+        "help": "Focus the field when the page loads."
+      },
+      {
+        "name": "disabled",
+        "label": "Disabled",
+        "type": "bool",
+        "group": "Behaviour",
+        "default": false
+      }
+    ],
+    "defaults": {
+      "autofocus": false,
+      "clearable": true,
+      "disabled": false,
+      "placeholder": "Search…"
+    },
+    "defaultName": "Search",
+    "domEvents": [
+      "input",
+      "change",
+      "keydown",
+      "focus",
+      "blur"
+    ],
+    "valueKind": "text",
+    "settable": [
+      "setValue",
+      "clear",
+      "focus",
+      "enable",
+      "disable",
+      "show",
+      "hide",
+      "toggle",
+      "addClass",
+      "removeClass",
+      "toggleClass",
+      "setStyle"
+    ]
+  },
+  {
+    "type": "image",
+    "label": "Image",
+    "category": "display",
+    "icon": "image",
+    "description": "Show a picture from a file in the project or a URL.",
+    "keywords": [
+      "picture",
+      "photo",
+      "img",
+      "logo"
+    ],
+    "container": false,
+    "props": [
+      {
+        "name": "src",
+        "label": "Source",
+        "type": "url",
+        "group": "Content",
+        "help": "Path relative to the frontend folder (e.g. `logo.png`) or an http(s)/data URL.",
+        "required": true
+      },
+      {
+        "name": "alt",
+        "label": "Alt text",
+        "type": "string",
+        "group": "Content",
+        "default": "",
+        "help": "Describes the image for screen readers."
+      },
+      {
+        "name": "fit",
+        "label": "Fit",
+        "type": "select",
+        "group": "Appearance",
+        "options": [
+          {
+            "value": "cover",
+            "label": "Cover"
+          },
+          {
+            "value": "contain",
+            "label": "Contain"
+          },
+          {
+            "value": "fill",
+            "label": "Stretch"
+          },
+          {
+            "value": "none",
+            "label": "Original size"
+          }
+        ],
+        "default": "cover"
+      },
+      {
+        "name": "width",
+        "label": "Width",
+        "type": "css",
+        "group": "Layout",
+        "default": "100%"
+      },
+      {
+        "name": "height",
+        "label": "Height",
+        "type": "css",
+        "group": "Layout",
+        "default": "auto"
+      },
+      {
+        "name": "rounded",
+        "label": "Rounded corners",
+        "type": "bool",
+        "group": "Appearance",
+        "default": false
+      }
+    ],
+    "defaults": {
+      "fit": "cover",
+      "height": "auto",
+      "rounded": false,
+      "width": "100%"
+    },
+    "defaultName": "Image",
+    "domEvents": [
+      "click",
+      "dblclick",
+      "hover"
+    ],
+    "settable": [
+      "setValue",
+      "show",
+      "hide",
+      "toggle",
+      "addClass",
+      "removeClass",
+      "toggleClass",
+      "setStyle"
+    ]
+  },
+  {
+    "type": "icon",
+    "label": "Icon",
+    "category": "display",
+    "icon": "star",
+    "description": "A built-in glyph.",
+    "keywords": [
+      "glyph",
+      "symbol",
+      "svg"
+    ],
+    "container": false,
+    "props": [
+      {
+        "name": "name",
+        "label": "Icon",
+        "type": "icon",
+        "group": "Content",
+        "default": "star",
+        "required": true
+      },
+      {
+        "name": "size",
+        "label": "Size (px)",
+        "type": "number",
+        "group": "Appearance",
+        "default": 20,
+        "min": 8,
+        "max": 128,
+        "step": 1
+      },
+      {
+        "name": "color",
+        "label": "Colour",
+        "type": "color",
+        "group": "Appearance",
+        "help": "CSS colour; empty = current text colour."
+      }
+    ],
+    "defaults": {
+      "name": "star",
+      "size": 20
+    },
+    "defaultName": "Icon",
+    "domEvents": [
+      "click",
+      "dblclick",
+      "hover"
+    ],
+    "settable": [
+      "setValue",
+      "show",
+      "hide",
+      "toggle",
+      "addClass",
+      "removeClass",
+      "toggleClass",
+      "setStyle"
+    ]
+  },
+  {
+    "type": "avatar",
+    "label": "Avatar",
+    "category": "display",
+    "icon": "circle-user-round",
+    "description": "A round user picture, or initials when no image is set.",
+    "keywords": [
+      "profile",
+      "user",
+      "initials"
+    ],
+    "container": false,
+    "props": [
+      {
+        "name": "src",
+        "label": "Image",
+        "type": "url",
+        "group": "Content"
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "group": "Content",
+        "default": "Ada Lovelace",
+        "help": "Used for the initials fallback and the accessible name."
+      },
+      {
+        "name": "size",
+        "label": "Size (px)",
+        "type": "number",
+        "group": "Appearance",
+        "default": 40,
+        "min": 16,
+        "max": 160,
+        "step": 1
+      },
+      {
+        "name": "shape",
+        "label": "Shape",
+        "type": "select",
+        "group": "Appearance",
+        "options": [
+          {
+            "value": "circle",
+            "label": "Circle"
+          },
+          {
+            "value": "square",
+            "label": "Rounded square"
+          }
+        ],
+        "default": "circle"
+      }
+    ],
+    "defaults": {
+      "name": "Ada Lovelace",
+      "shape": "circle",
+      "size": 40
+    },
+    "defaultName": "Avatar",
+    "domEvents": [
+      "click",
+      "dblclick",
+      "hover"
+    ],
+    "settable": [
+      "setValue",
+      "setText",
+      "show",
+      "hide",
+      "toggle",
+      "addClass",
+      "removeClass",
+      "toggleClass",
+      "setStyle"
+    ]
+  },
+  {
+    "type": "progress",
+    "label": "Progress",
+    "category": "display",
+    "icon": "gauge",
+    "description": "A progress bar.",
+    "keywords": [
+      "bar",
+      "loading",
+      "percent"
+    ],
+    "container": false,
+    "props": [
+      {
+        "name": "value",
+        "label": "Value",
+        "type": "number",
+        "group": "Content",
+        "default": 40,
+        "min": 0,
+        "max": 1000000,
+        "step": 1,
+        "help": "Current value between 0 and `max`."
+      },
+      {
+        "name": "max",
+        "label": "Maximum",
+        "type": "number",
+        "group": "Content",
+        "default": 100,
+        "min": 1,
+        "max": 1000000,
+        "step": 1
+      },
+      {
+        "name": "indeterminate",
+        "label": "Indeterminate",
+        "type": "bool",
+        "group": "Behaviour",
+        "default": false,
+        "help": "Show an animated bar when the amount of work is unknown."
+      },
+      {
+        "name": "label",
+        "label": "Label",
+        "type": "string",
+        "group": "Content",
+        "default": ""
+      },
+      {
+        "name": "showValue",
+        "label": "Show percentage",
+        "type": "bool",
+        "group": "Appearance",
+        "default": false
+      }
+    ],
+    "defaults": {
+      "indeterminate": false,
+      "max": 100,
+      "showValue": false,
+      "value": 40
+    },
+    "defaultName": "Progress",
+    "domEvents": [
+      "click",
+      "dblclick",
+      "hover"
+    ],
+    "valueKind": "number",
+    "settable": [
+      "setValue",
+      "show",
+      "hide",
+      "toggle",
+      "addClass",
+      "removeClass",
+      "toggleClass",
+      "setStyle"
+    ]
+  },
+  {
+    "type": "spinner",
+    "label": "Spinner",
+    "category": "display",
+    "icon": "loader-circle",
+    "description": "A small animated activity indicator.",
+    "keywords": [
+      "loading",
+      "busy",
+      "wait"
+    ],
+    "container": false,
+    "props": [
+      {
+        "name": "size",
+        "label": "Size (px)",
+        "type": "number",
+        "group": "Appearance",
+        "default": 24,
+        "min": 8,
+        "max": 96,
+        "step": 1
+      },
+      {
+        "name": "label",
+        "label": "Label",
+        "type": "string",
+        "group": "Content",
+        "default": ""
+      }
+    ],
+    "defaults": {
+      "size": 24
+    },
+    "defaultName": "Spinner",
+    "settable": [
+      "show",
+      "hide",
+      "toggle",
+      "addClass",
+      "removeClass",
+      "toggleClass",
+      "setStyle"
+    ]
+  },
+  {
+    "type": "list",
+    "label": "List",
+    "category": "display",
+    "icon": "list",
+    "description": "A vertical list of items. Rules can append items at runtime; it can also show the rows of a database table.",
+    "keywords": [
+      "items",
+      "menu",
+      "results",
+      "ul"
+    ],
+    "container": false,
+    "props": [
+      {
+        "name": "source",
+        "label": "Rows from",
+        "type": "dbtable",
+        "group": "Content",
+        "help": "A database table: the list shows one item per row and follows every change. Leave empty to type the items."
+      },
+      {
+        "name": "itemColumn",
+        "label": "Column to show",
+        "type": "string",
+        "group": "Content",
+        "default": "",
+        "help": "The column shown for each row. Empty: the first text column."
+      },
+      {
+        "name": "filterBy",
+        "label": "Only rows where",
+        "type": "string",
+        "group": "Content",
+        "default": "",
+        "help": "Show only the rows whose column passes the comparison below. Empty: every row."
+      },
+      {
+        "name": "filterOp",
+        "label": "Comparison",
+        "type": "select",
+        "group": "Content",
+        "options": [
+          {
+            "value": "equals",
+            "label": "is"
+          },
+          {
+            "value": "notEquals",
+            "label": "is not"
+          },
+          {
+            "value": "contains",
+            "label": "contains"
+          },
+          {
+            "value": "greater",
+            "label": "is more than"
+          },
+          {
+            "value": "less",
+            "label": "is less than"
+          },
+          {
+            "value": "atLeast",
+            "label": "is at least"
+          },
+          {
+            "value": "atMost",
+            "label": "is at most"
+          },
+          {
+            "value": "empty",
+            "label": "is empty"
+          },
+          {
+            "value": "filled",
+            "label": "is not empty"
+          }
+        ],
+        "default": "equals"
+      },
+      {
+        "name": "filterValue",
+        "label": "Value",
+        "type": "string",
+        "group": "Content",
+        "default": "",
+        "help": "What the column is compared with. Text ignores case; write a date as 2026-01-31 (more / less is after / before)."
+      },
+      {
+        "name": "searchBox",
+        "label": "Search box",
+        "type": "string",
+        "group": "Content",
+        "default": "",
+        "help": "A Search or Input of this window: what the user types there narrows the rows to those that contain it, as they type."
+      },
+      {
+        "name": "sortBy",
+        "label": "Sort by",
+        "type": "string",
+        "group": "Content",
+        "default": "",
+        "help": "The column the rows are sorted by. Empty: the order they were added in."
+      },
+      {
+        "name": "sortDesc",
+        "label": "Reversed",
+        "type": "bool",
+        "group": "Content",
+        "default": false,
+        "help": "Newest first — or, with a Sort by column, Z to A and largest first."
+      },
+      {
+        "name": "rowLimit",
+        "label": "Show at most",
+        "type": "number",
+        "group": "Content",
+        "default": 0,
+        "min": 0,
+        "max": 10000,
+        "step": 1,
+        "help": "How many rows are shown, counted after sorting. 0 shows every row."
+      },
+      {
+        "name": "items",
+        "label": "Items",
+        "type": "list",
+        "group": "Content",
+        "default": [
+          "First item",
+          "Second item",
+          "Third item"
+        ],
+        "help": "One item per line."
+      },
+      {
+        "name": "selectable",
+        "label": "Selectable",
+        "type": "bool",
+        "group": "Behaviour",
+        "default": false,
+        "help": "Clicking an item highlights it and fires `change`; its text becomes the list's value."
+      },
+      {
+        "name": "ordered",
+        "label": "Numbered",
+        "type": "bool",
+        "group": "Appearance",
+        "default": false
+      },
+      {
+        "name": "dividers",
+        "label": "Dividers",
+        "type": "bool",
+        "group": "Appearance",
+        "default": true
+      },
+      {
+        "name": "emptyText",
+        "label": "Text when empty",
+        "type": "string",
+        "group": "Content",
+        "default": "Nothing here yet"
+      }
+    ],
+    "defaults": {
+      "dividers": true,
+      "emptyText": "Nothing here yet",
+      "filterOp": "equals",
+      "items": [
+        "First item",
+        "Second item",
+        "Third item"
+      ],
+      "ordered": false,
+      "rowLimit": 0,
+      "selectable": false,
+      "sortDesc": false
+    },
+    "defaultName": "List",
+    "domEvents": [
+      "click",
+      "change"
+    ],
+    "valueKind": "text",
+    "settable": [
+      "append",
+      "clear",
+      "setValue",
+      "show",
+      "hide",
+      "toggle",
+      "addClass",
+      "removeClass",
+      "toggleClass",
+      "setStyle"
+    ]
+  },
+  {
+    "type": "table",
+    "label": "Table",
+    "category": "display",
+    "icon": "table",
+    "description": "A table of data: typed rows, or the rows of a database table.",
+    "keywords": [
+      "grid",
+      "rows",
+      "data",
+      "spreadsheet",
+      "database"
+    ],
+    "container": false,
+    "props": [
+      {
+        "name": "source",
+        "label": "Rows from",
+        "type": "dbtable",
+        "group": "Content",
+        "help": "A database table: the table shows its rows and follows every change. Leave empty to type the rows."
+      },
+      {
+        "name": "columns",
+        "label": "Columns",
+        "type": "list",
+        "group": "Content",
+        "default": [
+          "Name",
+          "Role",
+          "Status"
+        ],
+        "help": "Column headings, one per line. With rows from a database table: the columns to show (\"Due date\" finds due_date, \"Due = due_date\" shows due_date under the heading Due); empty shows every column."
+      },
+      {
+        "name": "filterBy",
+        "label": "Only rows where",
+        "type": "string",
+        "group": "Content",
+        "default": "",
+        "help": "Show only the rows whose column passes the comparison below. Empty: every row."
+      },
+      {
+        "name": "filterOp",
+        "label": "Comparison",
+        "type": "select",
+        "group": "Content",
+        "options": [
+          {
+            "value": "equals",
+            "label": "is"
+          },
+          {
+            "value": "notEquals",
+            "label": "is not"
+          },
+          {
+            "value": "contains",
+            "label": "contains"
+          },
+          {
+            "value": "greater",
+            "label": "is more than"
+          },
+          {
+            "value": "less",
+            "label": "is less than"
+          },
+          {
+            "value": "atLeast",
+            "label": "is at least"
+          },
+          {
+            "value": "atMost",
+            "label": "is at most"
+          },
+          {
+            "value": "empty",
+            "label": "is empty"
+          },
+          {
+            "value": "filled",
+            "label": "is not empty"
+          }
+        ],
+        "default": "equals"
+      },
+      {
+        "name": "filterValue",
+        "label": "Value",
+        "type": "string",
+        "group": "Content",
+        "default": "",
+        "help": "What the column is compared with. Text ignores case; write a date as 2026-01-31 (more / less is after / before)."
+      },
+      {
+        "name": "searchBox",
+        "label": "Search box",
+        "type": "string",
+        "group": "Content",
+        "default": "",
+        "help": "A Search or Input of this window: what the user types there narrows the rows to those that contain it, as they type."
+      },
+      {
+        "name": "sortBy",
+        "label": "Sort by",
+        "type": "string",
+        "group": "Content",
+        "default": "",
+        "help": "The column the rows are sorted by. Empty: the order they were added in."
+      },
+      {
+        "name": "sortDesc",
+        "label": "Reversed",
+        "type": "bool",
+        "group": "Content",
+        "default": false,
+        "help": "Newest first — or, with a Sort by column, Z to A and largest first."
+      },
+      {
+        "name": "rowLimit",
+        "label": "Show at most",
+        "type": "number",
+        "group": "Content",
+        "default": 0,
+        "min": 0,
+        "max": 10000,
+        "step": 1,
+        "help": "How many rows are shown, counted after sorting. 0 shows every row."
+      },
+      {
+        "name": "rows",
+        "label": "Rows",
+        "type": "json",
+        "group": "Content",
+        "default": [
+          [
+            "Ada",
+            "Engineer",
+            "Active"
+          ],
+          [
+            "Grace",
+            "Admiral",
+            "Away"
+          ]
+        ],
+        "help": "JSON array of rows; each row is an array of cell strings, in column order."
+      },
+      {
+        "name": "rowDelete",
+        "label": "Delete button",
+        "type": "bool",
+        "group": "Behaviour",
+        "default": false,
+        "help": "Every row ends with a Delete button that removes it from the database table. It asks once more (\"Delete?\") before it deletes."
+      },
+      {
+        "name": "rowToggle",
+        "label": "Tick boxes",
+        "type": "bool",
+        "group": "Behaviour",
+        "default": false,
+        "help": "A Yes / No column is shown as a tick box. A click on it writes the row to the database table at once, without starting the row's click rules."
+      },
+      {
+        "name": "striped",
+        "label": "Striped rows",
+        "type": "bool",
+        "group": "Appearance",
+        "default": false
+      },
+      {
+        "name": "compact",
+        "label": "Compact",
+        "type": "bool",
+        "group": "Appearance",
+        "default": false
+      },
+      {
+        "name": "emptyText",
+        "label": "Text when empty",
+        "type": "string",
+        "group": "Content",
+        "default": "No data"
+      }
+    ],
+    "defaults": {
+      "columns": [
+        "Name",
+        "Role",
+        "Status"
+      ],
+      "compact": false,
+      "emptyText": "No data",
+      "filterOp": "equals",
+      "rowDelete": false,
+      "rowLimit": 0,
+      "rowToggle": false,
+      "rows": [
+        [
+          "Ada",
+          "Engineer",
+          "Active"
+        ],
+        [
+          "Grace",
+          "Admiral",
+          "Away"
+        ]
+      ],
+      "sortDesc": false,
+      "striped": false
+    },
+    "defaultName": "Table",
+    "domEvents": [
+      "click"
+    ],
+    "settable": [
+      "append",
+      "clear",
+      "show",
+      "hide",
+      "toggle",
+      "addClass",
+      "removeClass",
+      "toggleClass",
+      "setStyle"
+    ]
+  },
+  {
+    "type": "stat",
+    "label": "Stat",
+    "category": "display",
+    "icon": "trending-up",
+    "description": "A big number with a caption and optional trend.",
+    "keywords": [
+      "metric",
+      "kpi",
+      "number",
+      "counter"
+    ],
+    "container": false,
+    "props": [
+      {
+        "name": "label",
+        "label": "Label",
+        "type": "string",
+        "group": "Content",
+        "default": "Users",
+        "required": true
+      },
+      {
+        "name": "value",
+        "label": "Value",
+        "type": "string",
+        "group": "Content",
+        "default": "1,284",
+        "required": true
+      },
+      {
+        "name": "delta",
+        "label": "Change",
+        "type": "string",
+        "group": "Content",
+        "default": "",
+        "help": "Short change text such as +12% (shown next to the trend arrow)."
+      },
+      {
+        "name": "trend",
+        "label": "Trend",
+        "type": "select",
+        "group": "Appearance",
+        "options": [
+          {
+            "value": "none",
+            "label": "None"
+          },
+          {
+            "value": "up",
+            "label": "Up"
+          },
+          {
+            "value": "down",
+            "label": "Down"
+          }
+        ],
+        "default": "none"
+      },
+      {
+        "name": "icon",
+        "label": "Icon",
+        "type": "icon",
+        "group": "Content",
+        "default": ""
+      }
+    ],
+    "defaults": {
+      "label": "Users",
+      "trend": "none",
+      "value": "1,284"
+    },
+    "defaultName": "Stat",
+    "domEvents": [
+      "click",
+      "dblclick",
+      "hover"
+    ],
+    "valueKind": "text-content",
+    "settable": [
+      "setText",
+      "setValue",
+      "show",
+      "hide",
+      "toggle",
+      "addClass",
+      "removeClass",
+      "toggleClass",
+      "setStyle"
+    ]
+  },
+  {
+    "type": "alert",
+    "label": "Alert",
+    "category": "display",
+    "icon": "triangle-alert",
+    "description": "A highlighted message box for info, success, warnings and errors.",
+    "keywords": [
+      "banner",
+      "notice",
+      "message",
+      "callout"
+    ],
+    "container": false,
+    "props": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string",
+        "group": "Content",
+        "default": "Heads up"
+      },
+      {
+        "name": "message",
+        "label": "Message",
+        "type": "text",
+        "group": "Content",
+        "default": "Something you should know.",
+        "required": true
+      },
+      {
+        "name": "variant",
+        "label": "Variant",
+        "type": "select",
+        "group": "Appearance",
+        "options": [
+          {
+            "value": "info",
+            "label": "Info"
+          },
+          {
+            "value": "success",
+            "label": "Success"
+          },
+          {
+            "value": "warning",
+            "label": "Warning"
+          },
+          {
+            "value": "danger",
+            "label": "Danger"
+          }
+        ],
+        "default": "info"
+      },
+      {
+        "name": "dismissible",
+        "label": "Dismissible",
+        "type": "bool",
+        "group": "Behaviour",
+        "default": false
+      }
+    ],
+    "defaults": {
+      "dismissible": false,
+      "message": "Something you should know.",
+      "title": "Heads up",
+      "variant": "info"
+    },
+    "defaultName": "Alert",
+    "domEvents": [
+      "click"
+    ],
+    "valueKind": "text-content",
+    "settable": [
+      "setText",
+      "show",
+      "hide",
+      "toggle",
+      "addClass",
+      "removeClass",
+      "toggleClass",
+      "setStyle"
+    ]
+  },
+  {
+    "type": "empty-state",
+    "label": "Empty state",
+    "category": "display",
+    "icon": "inbox",
+    "description": "A friendly placeholder shown when there is nothing to display; can hold an action button.",
+    "keywords": [
+      "placeholder",
+      "blank",
+      "zero state",
+      "no data"
+    ],
+    "container": true,
+    "props": [
+      {
+        "name": "icon",
+        "label": "Icon",
+        "type": "icon",
+        "group": "Content",
+        "default": "inbox"
+      },
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string",
+        "group": "Content",
+        "default": "Nothing here yet",
+        "required": true
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "text",
+        "group": "Content",
+        "default": "Create your first item to get started."
+      }
+    ],
+    "defaults": {
+      "description": "Create your first item to get started.",
+      "icon": "inbox",
+      "title": "Nothing here yet"
+    },
+    "defaultName": "Empty state",
+    "children": [
+      {
+        "id": "",
+        "type": "button",
+        "props": {
+          "icon": "plus",
+          "label": "Create",
+          "variant": "primary"
+        }
+      }
+    ]
+  },
+  {
+    "type": "accordion",
+    "label": "Accordion",
+    "category": "layout",
+    "icon": "chevrons-down-up",
+    "description": "A section that folds away under its heading. Stack several to build an accordion.",
+    "keywords": [
+      "collapsible",
+      "details",
+      "disclosure",
+      "faq",
+      "expand",
+      "fold"
+    ],
+    "container": true,
+    "props": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string",
+        "group": "Content",
+        "default": "Section",
+        "required": true
+      },
+      {
+        "name": "open",
+        "label": "Open at start",
+        "type": "bool",
+        "group": "Behaviour",
+        "default": false,
+        "help": "The canvas always shows the content, so it can be edited."
+      },
+      {
+        "name": "group",
+        "label": "Group",
+        "type": "string",
+        "group": "Behaviour",
+        "default": "",
+        "help": "Sections with the same group name close each other: opening one folds the rest."
+      },
+      {
+        "name": "gap",
+        "label": "Gap",
+        "type": "css",
+        "group": "Layout",
+        "default": "8px"
+      }
+    ],
+    "defaults": {
+      "gap": "8px",
+      "open": false,
+      "title": "Section"
+    },
+    "defaultName": "Accordion",
+    "children": [
+      {
+        "id": "",
+        "type": "text",
+        "props": {
+          "text": "Section content."
+        }
+      }
+    ],
+    "domEvents": [
+      "click",
+      "dblclick",
+      "hover"
+    ],
+    "valueKind": "text-content",
+    "settable": [
+      "setText",
+      "show",
+      "hide",
+      "toggle",
+      "addClass",
+      "removeClass",
+      "toggleClass",
+      "setStyle"
+    ]
+  },
+  {
+    "type": "skeleton",
+    "label": "Skeleton",
+    "category": "display",
+    "icon": "square-dashed",
+    "description": "A grey placeholder shown while content loads.",
+    "keywords": [
+      "loading",
+      "placeholder",
+      "shimmer",
+      "ghost"
+    ],
+    "container": false,
+    "props": [
+      {
+        "name": "shape",
+        "label": "Shape",
+        "type": "select",
+        "group": "Appearance",
+        "options": [
+          {
+            "value": "text",
+            "label": "Text lines"
+          },
+          {
+            "value": "block",
+            "label": "Block"
+          },
+          {
+            "value": "circle",
+            "label": "Circle"
+          }
+        ],
+        "default": "text"
+      },
+      {
+        "name": "lines",
+        "label": "Lines",
+        "type": "number",
+        "group": "Appearance",
+        "default": 3,
+        "min": 1,
+        "max": 12,
+        "step": 1,
+        "help": "Number of text lines; the last one is shorter."
+      },
+      {
+        "name": "width",
+        "label": "Width",
+        "type": "css",
+        "group": "Layout",
+        "default": "100%"
+      },
+      {
+        "name": "size",
+        "label": "Height",
+        "type": "css",
+        "group": "Layout",
+        "default": "",
+        "help": "Height of a line or block, diameter of a circle. Empty = 14px, 96px and 40px."
+      },
+      {
+        "name": "animated",
+        "label": "Animated",
+        "type": "bool",
+        "group": "Appearance",
+        "default": true,
+        "help": "Pulse gently. Turned off for people who ask for reduced motion."
+      }
+    ],
+    "defaults": {
+      "animated": true,
+      "lines": 3,
+      "shape": "text",
+      "width": "100%"
+    },
+    "defaultName": "Skeleton",
+    "settable": [
+      "show",
+      "hide",
+      "toggle",
+      "addClass",
+      "removeClass",
+      "toggleClass",
+      "setStyle"
+    ]
+  },
+  {
+    "type": "breadcrumb",
+    "label": "Breadcrumb",
+    "category": "display",
+    "icon": "chevron-right",
+    "description": "The path to the current page. Clicking an earlier step fires `click` with its text as `${event.value}`.",
+    "keywords": [
+      "path",
+      "trail",
+      "navigation",
+      "crumbs"
+    ],
+    "container": false,
+    "props": [
+      {
+        "name": "items",
+        "label": "Steps",
+        "type": "list",
+        "group": "Content",
+        "default": [
+          "Home",
+          "Projects",
+          "Wails"
+        ],
+        "help": "One step per line; the last one is the current page."
+      },
+      {
+        "name": "separator",
+        "label": "Separator",
+        "type": "select",
+        "group": "Appearance",
+        "options": [
+          {
+            "value": "chevron",
+            "label": "Chevron"
+          },
+          {
+            "value": "slash",
+            "label": "Slash"
+          }
+        ],
+        "default": "chevron"
+      }
+    ],
+    "defaults": {
+      "items": [
+        "Home",
+        "Projects",
+        "Wails"
+      ],
+      "separator": "chevron"
+    },
+    "defaultName": "Breadcrumb",
+    "domEvents": [
+      "click"
+    ],
+    "valueKind": "text-content",
+    "settable": [
+      "setText",
+      "show",
+      "hide",
+      "toggle",
+      "addClass",
+      "removeClass",
+      "toggleClass",
+      "setStyle"
+    ]
+  },
+  {
+    "type": "pagination",
+    "label": "Pagination",
+    "category": "display",
+    "icon": "ellipsis",
+    "description": "Previous / next and page numbers. Its value is the current page; picking one fires `change`.",
+    "keywords": [
+      "pages",
+      "pager",
+      "next",
+      "previous",
+      "paging"
+    ],
+    "container": false,
+    "props": [
+      {
+        "name": "pages",
+        "label": "Pages",
+        "type": "number",
+        "group": "Content",
+        "default": 10,
+        "min": 1,
+        "max": 100000,
+        "step": 1,
+        "help": "How many pages there are."
+      },
+      {
+        "name": "page",
+        "label": "Current page",
+        "type": "number",
+        "group": "Content",
+        "default": 1,
+        "min": 1,
+        "max": 100000,
+        "step": 1,
+        "help": "The page selected at start, counted from 1."
+      },
+      {
+        "name": "labels",
+        "label": "Previous / Next text",
+        "type": "bool",
+        "group": "Appearance",
+        "default": true
+      }
+    ],
+    "defaults": {
+      "labels": true,
+      "page": 1,
+      "pages": 10
+    },
+    "defaultName": "Pagination",
+    "domEvents": [
+      "change"
+    ],
+    "valueKind": "number",
+    "settable": [
+      "setValue",
+      "show",
+      "hide",
+      "toggle",
+      "addClass",
+      "removeClass",
+      "toggleClass",
+      "setStyle"
+    ]
+  },
+  {
+    "type": "toggle-group",
+    "label": "Toggle group",
+    "category": "inputs",
+    "icon": "square-split-horizontal",
+    "description": "Buttons that stay pressed: pick one, or several. Its value is the pressed option; pressing one fires `change`.",
+    "keywords": [
+      "segmented",
+      "toggle",
+      "pressed",
+      "choice",
+      "options",
+      "switcher"
+    ],
+    "container": false,
+    "props": [
+      {
+        "name": "label",
+        "label": "Label",
+        "type": "string",
+        "group": "Content",
+        "default": "",
+        "help": "Not shown; tells screen readers what the group is for."
+      },
+      {
+        "name": "options",
+        "label": "Options",
+        "type": "list",
+        "group": "Content",
+        "default": [
+          "Left",
+          "Center",
+          "Right"
+        ],
+        "help": "One option per line."
+      },
+      {
+        "name": "value",
+        "label": "Pressed",
+        "type": "string",
+        "group": "Content",
+        "default": "Left",
+        "help": "The option pressed at start; empty = none. With \"Several at once\", separate them with commas."
+      },
+      {
+        "name": "multiple",
+        "label": "Several at once",
+        "type": "bool",
+        "group": "Behaviour",
+        "default": false,
+        "help": "Off: pressing an option releases the other. On: the value lists the pressed options, separated by commas."
+      },
+      {
+        "name": "variant",
+        "label": "Variant",
+        "type": "select",
+        "group": "Appearance",
+        "options": [
+          {
+            "value": "default",
+            "label": "Default"
+          },
+          {
+            "value": "outline",
+            "label": "Outline"
+          }
+        ],
+        "default": "default"
+      },
+      {
+        "name": "size",
+        "label": "Size",
+        "type": "select",
+        "group": "Appearance",
+        "options": [
+          {
+            "value": "sm",
+            "label": "Small"
+          },
+          {
+            "value": "md",
+            "label": "Medium"
+          },
+          {
+            "value": "lg",
+            "label": "Large"
+          }
+        ],
+        "default": "md"
+      },
+      {
+        "name": "disabled",
+        "label": "Disabled",
+        "type": "bool",
+        "group": "Behaviour",
+        "default": false
+      }
+    ],
+    "defaults": {
+      "disabled": false,
+      "multiple": false,
+      "options": [
+        "Left",
+        "Center",
+        "Right"
+      ],
+      "size": "md",
+      "value": "Left",
+      "variant": "default"
+    },
+    "defaultName": "Toggle group",
+    "domEvents": [
+      "change"
+    ],
+    "valueKind": "text",
+    "settable": [
+      "setValue",
+      "enable",
+      "disable",
+      "show",
+      "hide",
+      "toggle",
+      "addClass",
+      "removeClass",
+      "toggleClass",
+      "setStyle"
+    ]
+  },
+  {
+    "type": "dropdown",
+    "label": "Dropdown menu",
+    "category": "inputs",
+    "icon": "square-chevron-down",
+    "description": "A button that opens a menu. Picking an item fires `click` with its text as `${event.value}`.",
+    "keywords": [
+      "menu",
+      "popup",
+      "actions",
+      "more",
+      "context",
+      "options"
+    ],
+    "container": false,
+    "props": [
+      {
+        "name": "label",
+        "label": "Label",
+        "type": "string",
+        "group": "Content",
+        "default": "Options",
+        "help": "Text of the button. Leave it empty for an icon-only button."
+      },
+      {
+        "name": "icon",
+        "label": "Icon",
+        "type": "icon",
+        "group": "Content",
+        "default": ""
+      },
+      {
+        "name": "items",
+        "label": "Menu items",
+        "type": "list",
+        "group": "Content",
+        "default": [
+          "Profile",
+          "Settings",
+          "-",
+          "Sign out"
+        ],
+        "help": "One item per line; a line with only `-` draws a separator."
+      },
+      {
+        "name": "variant",
+        "label": "Variant",
+        "type": "select",
+        "group": "Appearance",
+        "options": [
+          {
+            "value": "primary",
+            "label": "Primary"
+          },
+          {
+            "value": "secondary",
+            "label": "Secondary"
+          },
+          {
+            "value": "outline",
+            "label": "Outline"
+          },
+          {
+            "value": "ghost",
+            "label": "Ghost"
+          },
+          {
+            "value": "danger",
+            "label": "Danger"
+          },
+          {
+            "value": "link",
+            "label": "Link"
+          }
+        ],
+        "default": "outline"
+      },
+      {
+        "name": "size",
+        "label": "Size",
+        "type": "select",
+        "group": "Appearance",
+        "options": [
+          {
+            "value": "sm",
+            "label": "Small"
+          },
+          {
+            "value": "md",
+            "label": "Medium"
+          },
+          {
+            "value": "lg",
+            "label": "Large"
+          }
+        ],
+        "default": "md"
+      },
+      {
+        "name": "align",
+        "label": "Menu opens",
+        "type": "select",
+        "group": "Layout",
+        "options": [
+          {
+            "value": "start",
+            "label": "From the left edge"
+          },
+          {
+            "value": "end",
+            "label": "From the right edge"
+          }
+        ],
+        "default": "start",
+        "help": "Which edge of the button the menu lines up with."
+      },
+      {
+        "name": "disabled",
+        "label": "Disabled",
+        "type": "bool",
+        "group": "Behaviour",
+        "default": false
+      }
+    ],
+    "defaults": {
+      "align": "start",
+      "disabled": false,
+      "items": [
+        "Profile",
+        "Settings",
+        "-",
+        "Sign out"
+      ],
+      "label": "Options",
+      "size": "md",
+      "variant": "outline"
+    },
+    "defaultName": "Dropdown menu",
+    "domEvents": [
+      "click"
+    ],
+    "valueKind": "text-content",
+    "settable": [
+      "setText",
+      "enable",
+      "disable",
+      "show",
+      "hide",
+      "toggle",
+      "addClass",
+      "removeClass",
+      "toggleClass",
+      "setStyle"
+    ]
+  },
+  {
+    "type": "dialog",
+    "label": "Dialog",
+    "category": "layout",
+    "icon": "picture-in-picture-2",
+    "description": "A window over the page that waits for an answer. A rule opens it with \"Show element\" and closes it with \"Hide element\"; Escape closes it too.",
+    "keywords": [
+      "modal",
+      "popup",
+      "overlay",
+      "confirm",
+      "alert",
+      "prompt",
+      "lightbox"
+    ],
+    "container": true,
+    "props": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string",
+        "group": "Content",
+        "default": "Are you sure?",
+        "help": "Leave it empty for a dialog without a heading."
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "group": "Content",
+        "default": "This cannot be undone."
+      },
+      {
+        "name": "size",
+        "label": "Size",
+        "type": "select",
+        "group": "Appearance",
+        "options": [
+          {
+            "value": "sm",
+            "label": "Small"
+          },
+          {
+            "value": "md",
+            "label": "Medium"
+          },
+          {
+            "value": "lg",
+            "label": "Large"
+          }
+        ],
+        "default": "md"
+      },
+      {
+        "name": "closeButton",
+        "label": "Close button",
+        "type": "bool",
+        "group": "Appearance",
+        "default": true
+      },
+      {
+        "name": "outsideClose",
+        "label": "Close on outside click",
+        "type": "bool",
+        "group": "Behaviour",
+        "default": true,
+        "help": "Off: only Escape, the close button or a rule closes it."
+      },
+      {
+        "name": "open",
+        "label": "Open at start",
+        "type": "bool",
+        "group": "Behaviour",
+        "default": false,
+        "help": "Open it when the window loads, without a rule."
+      },
+      {
+        "name": "gap",
+        "label": "Gap",
+        "type": "css",
+        "group": "Layout",
+        "default": "12px"
+      }
+    ],
+    "defaults": {
+      "closeButton": true,
+      "description": "This cannot be undone.",
+      "gap": "12px",
+      "open": false,
+      "outsideClose": true,
+      "size": "md",
+      "title": "Are you sure?"
+    },
+    "defaultName": "Dialog",
+    "children": [
+      {
+        "id": "",
+        "type": "text",
+        "props": {
+          "text": "Dialog content."
+        }
+      }
+    ],
+    "valueKind": "text-content",
+    "settable": [
+      "show",
+      "hide",
+      "toggle",
+      "setText",
+      "addClass",
+      "removeClass",
+      "toggleClass",
+      "setStyle"
+    ]
+  },
+  {
+    "type": "sheet",
+    "label": "Sheet",
+    "category": "layout",
+    "icon": "panel-right-open",
+    "description": "A panel that slides in from an edge of the window — details, filters, a form. A rule opens it with \"Show element\" and closes it with \"Hide element\"; Escape closes it too.",
+    "keywords": [
+      "drawer",
+      "side panel",
+      "slide",
+      "overlay",
+      "modal",
+      "offcanvas"
+    ],
+    "container": true,
+    "props": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string",
+        "group": "Content",
+        "default": "Details",
+        "help": "Leave it empty for a dialog without a heading."
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "group": "Content",
+        "default": ""
+      },
+      {
+        "name": "side",
+        "label": "Side",
+        "type": "select",
+        "group": "Layout",
+        "options": [
+          {
+            "value": "right",
+            "label": "Right"
+          },
+          {
+            "value": "left",
+            "label": "Left"
+          },
+          {
+            "value": "top",
+            "label": "Top"
+          },
+          {
+            "value": "bottom",
+            "label": "Bottom"
+          }
+        ],
+        "default": "right"
+      },
+      {
+        "name": "size",
+        "label": "Size",
+        "type": "select",
+        "group": "Appearance",
+        "options": [
+          {
+            "value": "sm",
+            "label": "Small"
+          },
+          {
+            "value": "md",
+            "label": "Medium"
+          },
+          {
+            "value": "lg",
+            "label": "Large"
+          }
+        ],
+        "default": "md"
+      },
+      {
+        "name": "closeButton",
+        "label": "Close button",
+        "type": "bool",
+        "group": "Appearance",
+        "default": true
+      },
+      {
+        "name": "outsideClose",
+        "label": "Close on outside click",
+        "type": "bool",
+        "group": "Behaviour",
+        "default": true,
+        "help": "Off: only Escape, the close button or a rule closes it."
+      },
+      {
+        "name": "open",
+        "label": "Open at start",
+        "type": "bool",
+        "group": "Behaviour",
+        "default": false,
+        "help": "Open it when the window loads, without a rule."
+      },
+      {
+        "name": "gap",
+        "label": "Gap",
+        "type": "css",
+        "group": "Layout",
+        "default": "12px"
+      }
+    ],
+    "defaults": {
+      "closeButton": true,
+      "gap": "12px",
+      "open": false,
+      "outsideClose": true,
+      "side": "right",
+      "size": "md",
+      "title": "Details"
+    },
+    "defaultName": "Sheet",
+    "children": [
+      {
+        "id": "",
+        "type": "text",
+        "props": {
+          "text": "Sheet content."
+        }
+      }
+    ],
+    "valueKind": "text-content",
+    "settable": [
+      "show",
+      "hide",
+      "toggle",
+      "setText",
+      "addClass",
+      "removeClass",
+      "toggleClass",
+      "setStyle"
+    ]
+  },
+  {
+    "type": "event-log",
+    "label": "Event log",
+    "category": "wails",
+    "icon": "logs",
+    "description": "A live, scrolling log of Wails events received by the window.",
+    "keywords": [
+      "events",
+      "console",
+      "debug",
+      "log viewer"
+    ],
+    "container": false,
+    "props": [
+      {
+        "name": "event",
+        "label": "Event filter",
+        "type": "string",
+        "group": "Behaviour",
+        "default": "",
+        "help": "Wails event name to log (e.g. `common:ThemeChanged`). Empty = log every event the window receives. Supports a trailing `*` wildcard."
+      },
+      {
+        "name": "maxItems",
+        "label": "Keep last",
+        "type": "number",
+        "group": "Behaviour",
+        "default": 200,
+        "min": 10,
+        "max": 5000,
+        "step": 10
+      },
+      {
+        "name": "timestamps",
+        "label": "Timestamps",
+        "type": "bool",
+        "group": "Appearance",
+        "default": true
+      },
+      {
+        "name": "showData",
+        "label": "Show payload",
+        "type": "bool",
+        "group": "Appearance",
+        "default": true
+      },
+      {
+        "name": "minHeight",
+        "label": "Min height (px)",
+        "type": "number",
+        "group": "Layout",
+        "default": 160,
+        "min": 0,
+        "max": 2000,
+        "step": 10
+      },
+      {
+        "name": "emptyText",
+        "label": "Text when empty",
+        "type": "string",
+        "group": "Content",
+        "default": "Waiting for events…"
+      }
+    ],
+    "defaults": {
+      "emptyText": "Waiting for events…",
+      "maxItems": 200,
+      "minHeight": 160,
+      "showData": true,
+      "timestamps": true
+    },
+    "defaultName": "Event log",
+    "domEvents": [
+      "click"
+    ],
+    "settable": [
+      "append",
+      "clear",
+      "show",
+      "hide",
+      "toggle",
+      "addClass",
+      "removeClass",
+      "toggleClass",
+      "setStyle"
+    ]
+  },
+  {
+    "type": "output",
+    "label": "Output",
+    "category": "wails",
+    "icon": "square-terminal",
+    "description": "A read-only text area that rules write to: results of service calls, dialog paths, notes.",
+    "keywords": [
+      "result",
+      "console",
+      "readout",
+      "display"
+    ],
+    "container": false,
+    "props": [
+      {
+        "name": "placeholder",
+        "label": "Placeholder",
+        "type": "text",
+        "group": "Content",
+        "default": "Output appears here"
+      },
+      {
+        "name": "monospace",
+        "label": "Monospace",
+        "type": "bool",
+        "group": "Appearance",
+        "default": true
+      },
+      {
+        "name": "wrap",
+        "label": "Wrap long lines",
+        "type": "bool",
+        "group": "Appearance",
+        "default": true
+      },
+      {
+        "name": "minHeight",
+        "label": "Min height (px)",
+        "type": "number",
+        "group": "Layout",
+        "default": 80,
+        "min": 0,
+        "max": 2000,
+        "step": 10
+      }
+    ],
+    "defaults": {
+      "minHeight": 80,
+      "monospace": true,
+      "placeholder": "Output appears here",
+      "wrap": true
+    },
+    "defaultName": "Output",
+    "domEvents": [
+      "click"
+    ],
+    "valueKind": "text-content",
+    "settable": [
+      "setText",
+      "setHtml",
+      "append",
+      "clear",
+      "show",
+      "hide",
+      "toggle",
+      "addClass",
+      "removeClass",
+      "toggleClass",
+      "setStyle"
+    ]
+  },
+  {
+    "type": "window-controls",
+    "label": "Window controls",
+    "category": "wails",
+    "icon": "app-window-mac",
+    "description": "Minimise, maximise and close buttons for frameless windows.",
+    "keywords": [
+      "close",
+      "traffic lights",
+      "frameless",
+      "chrome"
+    ],
+    "container": false,
+    "props": [
+      {
+        "name": "style",
+        "label": "Style",
+        "type": "select",
+        "group": "Appearance",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Match platform"
+          },
+          {
+            "value": "mac",
+            "label": "macOS traffic lights"
+          },
+          {
+            "value": "windows",
+            "label": "Windows"
+          }
+        ],
+        "default": "auto"
+      },
+      {
+        "name": "showMinimise",
+        "label": "Minimise",
+        "type": "bool",
+        "group": "Behaviour",
+        "default": true
+      },
+      {
+        "name": "showMaximise",
+        "label": "Maximise",
+        "type": "bool",
+        "group": "Behaviour",
+        "default": true
+      },
+      {
+        "name": "showClose",
+        "label": "Close",
+        "type": "bool",
+        "group": "Behaviour",
+        "default": true
+      }
+    ],
+    "defaults": {
+      "showClose": true,
+      "showMaximise": true,
+      "showMinimise": true,
+      "style": "auto"
+    },
+    "defaultName": "Window controls"
+  },
+  {
+    "type": "theme-toggle",
+    "label": "Theme toggle",
+    "category": "wails",
+    "icon": "sun-moon",
+    "description": "Switch between light, dark and system appearance.",
+    "keywords": [
+      "dark mode",
+      "light mode",
+      "appearance"
+    ],
+    "container": false,
+    "props": [
+      {
+        "name": "variant",
+        "label": "Style",
+        "type": "select",
+        "group": "Appearance",
+        "options": [
+          {
+            "value": "icon",
+            "label": "Icon button"
+          },
+          {
+            "value": "switch",
+            "label": "Switch"
+          },
+          {
+            "value": "segmented",
+            "label": "Light / Dark / System"
+          }
+        ],
+        "default": "icon"
+      },
+      {
+        "name": "remember",
+        "label": "Remember choice",
+        "type": "bool",
+        "group": "Behaviour",
+        "default": true,
+        "help": "Store the choice in localStorage so it persists between launches."
+      }
+    ],
+    "defaults": {
+      "remember": true,
+      "variant": "icon"
+    },
+    "defaultName": "Theme toggle",
+    "domEvents": [
+      "click",
+      "change"
+    ]
+  },
+  {
+    "type": "system-info",
+    "label": "System info",
+    "category": "wails",
+    "icon": "cpu",
+    "description": "Shows details about the operating system and environment.",
+    "keywords": [
+      "os",
+      "platform",
+      "environment",
+      "about"
+    ],
+    "container": false,
+    "props": [
+      {
+        "name": "fields",
+        "label": "Fields",
+        "type": "list",
+        "group": "Content",
+        "default": [
+          "os",
+          "arch",
+          "theme"
+        ],
+        "help": "Which facts to show, one per line: `os`, `arch`, `version`, `theme`, `debug`."
+      },
+      {
+        "name": "layout",
+        "label": "Layout",
+        "type": "select",
+        "group": "Appearance",
+        "options": [
+          {
+            "value": "list",
+            "label": "List"
+          },
+          {
+            "value": "inline",
+            "label": "Inline"
+          }
+        ],
+        "default": "list"
+      }
+    ],
+    "defaults": {
+      "fields": [
+        "os",
+        "arch",
+        "theme"
+      ],
+      "layout": "list"
+    },
+    "defaultName": "System info"
+  },
+  {
+    "type": "clock",
+    "label": "Clock",
+    "category": "wails",
+    "icon": "clock",
+    "description": "A live clock.",
+    "keywords": [
+      "time",
+      "date",
+      "watch"
+    ],
+    "container": false,
+    "props": [
+      {
+        "name": "format",
+        "label": "Format",
+        "type": "select",
+        "group": "Content",
+        "options": [
+          {
+            "value": "24h",
+            "label": "24-hour"
+          },
+          {
+            "value": "12h",
+            "label": "12-hour"
+          }
+        ],
+        "default": "24h"
+      },
+      {
+        "name": "showSeconds",
+        "label": "Show seconds",
+        "type": "bool",
+        "group": "Content",
+        "default": true
+      },
+      {
+        "name": "showDate",
+        "label": "Show date",
+        "type": "bool",
+        "group": "Content",
+        "default": false
+      },
+      {
+        "name": "size",
+        "label": "Size",
+        "type": "select",
+        "group": "Appearance",
+        "options": [
+          {
+            "value": "sm",
+            "label": "Small"
+          },
+          {
+            "value": "md",
+            "label": "Medium"
+          },
+          {
+            "value": "lg",
+            "label": "Large"
+          },
+          {
+            "value": "xl",
+            "label": "Huge"
+          }
+        ],
+        "default": "md"
+      }
+    ],
+    "defaults": {
+      "format": "24h",
+      "showDate": false,
+      "showSeconds": true,
+      "size": "md"
+    },
+    "defaultName": "Clock",
+    "valueKind": "text-content",
+    "settable": [
+      "show",
+      "hide",
+      "toggle",
+      "addClass",
+      "removeClass",
+      "toggleClass",
+      "setStyle"
+    ]
+  },
+  {
+    "type": "dropzone",
+    "label": "Drop zone",
+    "category": "wails",
+    "icon": "cloud-upload",
+    "description": "An area that accepts files dragged from the desktop. Pair it with a File drop rule.",
+    "keywords": [
+      "drag and drop",
+      "upload",
+      "files",
+      "drop"
+    ],
+    "container": false,
+    "props": [
+      {
+        "name": "label",
+        "label": "Label",
+        "type": "string",
+        "group": "Content",
+        "default": "Drop files here",
+        "required": true
+      },
+      {
+        "name": "hint",
+        "label": "Hint",
+        "type": "string",
+        "group": "Content",
+        "default": "or click to browse"
+      },
+      {
+        "name": "icon",
+        "label": "Icon",
+        "type": "icon",
+        "group": "Content",
+        "default": "upload"
+      },
+      {
+        "name": "accept",
+        "label": "Accepted types",
+        "type": "string",
+        "group": "Behaviour",
+        "default": "",
+        "help": "Comma-separated extensions, e.g. `.png,.jpg`. Empty = any file."
+      },
+      {
+        "name": "multiple",
+        "label": "Allow several files",
+        "type": "bool",
+        "group": "Behaviour",
+        "default": true
+      }
+    ],
+    "defaults": {
+      "hint": "or click to browse",
+      "icon": "upload",
+      "label": "Drop files here",
+      "multiple": true
+    },
+    "defaultName": "Drop zone",
+    "domEvents": [
+      "click"
+    ],
+    "valueKind": "text-content",
+    "settable": [
+      "setText",
+      "show",
+      "hide",
+      "toggle",
+      "addClass",
+      "removeClass",
+      "toggleClass",
+      "setStyle"
+    ]
+  }
+]

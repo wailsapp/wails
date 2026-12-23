@@ -57,6 +57,12 @@ type windowsApp struct {
 	// Restart taskbar flag
 	restartingTaskbar atomic.Bool
 
+	// Set once the quit has been accepted. Main thread only.
+	quitting bool
+
+	// Set while ShouldQuit runs. Main thread only.
+	askingToQuit bool
+
 	// Last used icon from SetIcon, if any
 	currentIcon w32.HICON
 }
@@ -241,9 +247,14 @@ func (m *windowsApp) run() error {
 }
 
 func (m *windowsApp) destroy() {
-	if !globalApplication.shouldQuit() {
+	// Closing the last window and destroying the main thread window both quit
+	// the application, so this is called again while it is running.
+	// ShouldQuit may show a dialog, which handles messages, so it can also be
+	// called again while it is still asking.
+	if m.quitting || m.askingToQuit || !m.askToQuit() {
 		return
 	}
+	m.quitting = true
 	globalApplication.cleanup()
 
 	// Release icons, if any
@@ -256,6 +267,12 @@ func (m *windowsApp) destroy() {
 	w32.DestroyWindow(m.mainThreadWindowHWND)
 	// Post a quit message to the main thread
 	w32.PostQuitMessage(0)
+}
+
+func (m *windowsApp) askToQuit() bool {
+	m.askingToQuit = true
+	defer func() { m.askingToQuit = false }()
+	return globalApplication.shouldQuit()
 }
 
 func (m *windowsApp) init() {
@@ -401,16 +418,44 @@ func (m *windowsApp) unregisterSystemTray(result *windowsSystemTray) {
 	delete(m.systrayMap, result.hwnd)
 }
 
+// hasOpenWindow reports whether the application has a window that is not closed.
+// Unlike windowMap, that includes windows that have not finished starting. It
+// does not include windows that were added but never run.
+func (m *windowsApp) hasOpenWindow() bool {
+	m.parent.windowsLock.RLock()
+	defer m.parent.windowsLock.RUnlock()
+	for _, window := range m.parent.windows {
+		if w, ok := window.(*WebviewWindow); ok && w.runRequested.Load() && !w.isDestroyed() {
+			return true
+		}
+	}
+	return false
+}
+
 func (m *windowsApp) unregisterWindow(w *windowsWebviewWindow) {
 	m.windowMapLock.Lock()
 	delete(m.windowMap, w.hwnd)
 	m.windowMapLock.Unlock()
 
-	// If this was the last window...
-	if len(m.windowMap) == 0 && !m.parent.options.Windows.DisableQuitOnLastWindowClosed {
-		// Quit through destroy so the shutdown hooks run, matching Linux.
-		m.destroy()
+	// Keep running while another window is registered or still starting, or when
+	// closing the last window should not quit.
+	if len(m.windowMap) != 0 || m.hasOpenWindow() || m.parent.options.Windows.DisableQuitOnLastWindowClosed {
+		return
 	}
+	// A window whose content never attached leaves the quitting to QuitWithError, which
+	// has the failure to exit with: ending the message loop or cleaning up first would
+	// lose it, and the process would exit with status 0. Should nothing call
+	// QuitWithError, the application still ends with its last window, a little later.
+	if w.contentFailed && w.parent.options.NativeContent != nil {
+		time.AfterFunc(quitWithErrorTimeout, func() {
+			if globalApplication.exitError.Load() == nil {
+				InvokeAsync(m.destroy)
+			}
+		})
+		return
+	}
+	// This was the last window. Quit through destroy so the shutdown hooks run, matching Linux.
+	m.destroy()
 }
 
 func (m *windowsApp) reshowSystrays() {

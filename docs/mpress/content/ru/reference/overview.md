@@ -19,7 +19,7 @@ sourcePath: "reference/overview.md"
 - [Среда выполнения фронтенда](/reference/frontend-runtime/) — API среды выполнения фронтенда
 - [Обзор команд CLI](/reference/cli/) — команды, сгруппированные по назначению; сведения об отдельных командах приведены в разделе [«Флаги и примеры»](/guides/cli/)
 - [Протокол манифеста обновлений](/reference/update-manifest/) — метаданные обновлений и поля проверки
-- [Мобильный API](/guides/mobile/mobile-api/) — экспериментальные мобильные API
+- [Мобильный API](/guides/mobile/mobile-api/) — мобильные API
 
 ## Соглашения API
 

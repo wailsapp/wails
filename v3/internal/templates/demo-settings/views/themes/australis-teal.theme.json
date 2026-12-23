@@ -1,0 +1,16 @@
+{
+  "dark": {
+    "accent": "#134e4a",
+    "accentForeground": "#ccfbf1",
+    "primary": "#2dd4bf"
+  },
+  "extends": "australis",
+  "light": {
+    "accent": "#ccfbf1",
+    "accentForeground": "#115e59",
+    "primary": "#0f766e"
+  },
+  "tokens": {
+    "ring": "{primary}"
+  }
+}

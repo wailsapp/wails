@@ -185,6 +185,7 @@ func TestPlanDocumentIsDerivedEntirelyFromTheResolvedImmutablePlan(t *testing.T)
 }
 
 func TestManifestHandlerCollectVerifiesEveryFinalArtifact(t *testing.T) {
+	needSymlinks(t)
 	root := t.TempDir()
 	require.NoError(t, os.MkdirAll(filepath.Join(root, "bin", "App.app"), 0o755))
 	require.NoError(t, os.MkdirAll(filepath.Join(root, ".wails", "dev"), 0o755))
@@ -245,6 +246,7 @@ func TestManifestHandlerPublishesFilesAndDirectoriesWithoutMutatingStagedSources
 }
 
 func TestManifestHandlerPublishEnforcesGeneratedSourceAndUserDestinationBoundaries(t *testing.T) {
+	needSymlinks(t)
 	root := t.TempDir()
 	handler := &manifestHandler{root: root}
 	require.NoError(t, os.MkdirAll(filepath.Join(root, ".wails", "stage"), 0o755))
@@ -546,6 +548,7 @@ func TestPrintManifestPlanReturnsResolutionErrors(t *testing.T) {
 }
 
 func TestExecutionPathGuardRejectsCrossHostEscapesAndWailsState(t *testing.T) {
+	needSymlinks(t)
 	root := t.TempDir()
 	for _, value := range []string{"../secret", `..\\secret`, "/tmp/secret", `C:\\temp\\secret`, `\\\\server\\share\\secret`, ".wails/cache/secret", `safe\\.WAILS\\secret`} {
 		_, err := pathInsideProject(root, value)
@@ -618,6 +621,7 @@ func TestReplacePlistStringFillsSelfClosingValue(t *testing.T) {
 }
 
 func TestCopyManifestPathPreservesSymlink(t *testing.T) {
+	needSymlinks(t)
 	root := t.TempDir()
 	source := filepath.Join(root, "source")
 	destination := filepath.Join(root, "destination")

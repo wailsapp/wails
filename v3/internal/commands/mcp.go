@@ -27,6 +27,9 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/auth"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
+	"github.com/wailsapp/wails/v3/internal/features"
+	"github.com/wailsapp/wails/v3/internal/templates"
+	"github.com/wailsapp/wails/v3/internal/wake/manifest"
 )
 
 const (
@@ -52,6 +55,11 @@ type mcpServer struct {
 	token string
 	jobs  *mcpJobs
 	ctx   context.Context
+	// editCheck stands in for running wails3 edit check, which only a real CLI can
+	// do: a test's executable is the test.
+	editCheck func(ctx context.Context, path string) (string, error)
+	// run stands in for running this wails3 synchronously, for the same reason.
+	run func(ctx context.Context, dir string, args ...string) (string, error)
 }
 
 // MCP starts a local MCP server. Transport is selected automatically: stdio
@@ -118,6 +126,9 @@ func (s *mcpServer) protocolServer() *mcp.Server {
 		impl.Version = "development"
 	}
 	instructions := fmt.Sprintf("Wails project MCP session. Allowed root: %s. Session token: %s. Include the token in mutating and process-control tool arguments as `token`. The token is scoped to this server process and is not a substitute for user approval.", s.root, s.token)
+	if features.FluidUIEnabled() {
+		instructions += " To make an application, call wails_project_templates, then wails_project_init: fluid-starter (or a layout such as fluid-sidebar) is a FluidUI application written in Go, in one main.go; views-blank is one made of JSON views that Constructor edits. Then read the project's AGENTS.md, which says how to work on that kind of project. In a native project, edit main.go with your own file tools and call wails_project_shot to see it. In a views project, the wails_view_* tools edit views and components, and wails_view_shot draws them."
+	}
 	server := mcp.NewServer(impl, &mcp.ServerOptions{Instructions: instructions})
 	s.registerTools(server)
 	return server
@@ -290,7 +301,13 @@ type mcpJobReadInput struct {
 
 func (s *mcpServer) registerTools(server *mcp.Server) {
 	mcp.AddTool(server, &mcp.Tool{Name: "wails_project_inspect", Description: "Inspect a Wails project within the allowed root without modifying it.", Annotations: &mcp.ToolAnnotations{ReadOnlyHint: true, OpenWorldHint: boolPtr(false)}}, s.inspect)
-	mcp.AddTool(server, &mcp.Tool{Name: "wails_project_init", Description: "Initialize a new Wails project within the allowed root. Remote templates and Git URLs are external inputs and should be explicitly approved.", Annotations: &mcp.ToolAnnotations{OpenWorldHint: boolPtr(true), DestructiveHint: boolPtr(false)}}, s.init)
+	if features.FluidUIEnabled() {
+		mcp.AddTool(server, &mcp.Tool{Name: "wails_project_templates", Description: "List the built-in templates wails_project_init takes: name, title, description, and whether each is FluidUI (drawn on the GPU, no web frontend), a layout or an example.", Annotations: &mcp.ToolAnnotations{ReadOnlyHint: true, OpenWorldHint: boolPtr(false)}}, s.templates)
+	}
+	mcp.AddTool(server, &mcp.Tool{Name: "wails_project_init", Description: initDescription(), Annotations: &mcp.ToolAnnotations{OpenWorldHint: boolPtr(true), DestructiveHint: boolPtr(false)}}, s.init)
+	if features.FluidUIEnabled() {
+		mcp.AddTool(server, &mcp.Tool{Name: "wails_project_shot", Description: "Build and run a FluidUI project with no window on screen, draw its first window, and return it as a PNG. It shows the first frame, with properties as main set them. A build error comes back as the error. Use it after each change to main.go.", Annotations: &mcp.ToolAnnotations{ReadOnlyHint: true, OpenWorldHint: boolPtr(false)}}, s.projectShot)
+	}
 	mcp.AddTool(server, &mcp.Tool{Name: "wails_project_doctor", Description: "Run Wails environment diagnostics and return machine-readable JSON.", Annotations: &mcp.ToolAnnotations{ReadOnlyHint: true, OpenWorldHint: boolPtr(false)}}, s.doctor)
 	mcp.AddTool(server, &mcp.Tool{Name: "wails_project_task_list", Description: "List the Taskfile tasks available in a project without running them.", Annotations: &mcp.ToolAnnotations{ReadOnlyHint: true, OpenWorldHint: boolPtr(false)}}, s.taskList)
 	mcp.AddTool(server, &mcp.Tool{Name: "wails_project_build", Description: "Start a Wails build job inside the allowed root.", Annotations: &mcp.ToolAnnotations{OpenWorldHint: boolPtr(false), DestructiveHint: boolPtr(false)}}, s.build)
@@ -299,6 +316,9 @@ func (s *mcpServer) registerTools(server *mcp.Server) {
 	mcp.AddTool(server, &mcp.Tool{Name: "wails_project_task_run", Description: "Start a named Taskfile task inside the allowed root. Arbitrary shell commands are not accepted as tool input.", Annotations: &mcp.ToolAnnotations{OpenWorldHint: boolPtr(false), DestructiveHint: boolPtr(false)}}, s.task)
 	mcp.AddTool(server, &mcp.Tool{Name: "wails_job_status", Description: "Read status and bounded initial output for a Wails MCP job.", Annotations: &mcp.ToolAnnotations{ReadOnlyHint: true, OpenWorldHint: boolPtr(false)}}, s.status)
 	mcp.AddTool(server, &mcp.Tool{Name: "wails_job_stop", Description: "Stop a Wails MCP job started by this server.", Annotations: &mcp.ToolAnnotations{OpenWorldHint: boolPtr(false), DestructiveHint: boolPtr(false)}}, s.stop)
+	if features.FluidUIEnabled() {
+		s.addViewTools(server)
+	}
 }
 
 func boolPtr(v bool) *bool { return &v }
@@ -370,11 +390,15 @@ func (s *mcpServer) inspect(ctx context.Context, _ *mcp.CallToolRequest, in mcpR
 	if !info.IsDir() {
 		return nil, out, errors.New("project path is not a directory")
 	}
+	// FluidUI projects are built by Wake: a manifest in place of a Taskfile, and a .wails
+	// folder of its state that holds no project files.
+	fluidui := features.FluidUIEnabled()
+	wake := false
 	err = filepath.WalkDir(path, func(p string, d os.DirEntry, walkErr error) error {
 		if walkErr != nil {
 			return walkErr
 		}
-		if d.IsDir() && (d.Name() == ".git" || d.Name() == "node_modules" || d.Name() == "bin") {
+		if d.IsDir() && (d.Name() == ".git" || (fluidui && d.Name() == ".wails") || d.Name() == "node_modules" || d.Name() == "bin") {
 			return filepath.SkipDir
 		}
 		if d.IsDir() {
@@ -394,8 +418,11 @@ func (s *mcpServer) inspect(ctx context.Context, _ *mcp.CallToolRequest, in mcpR
 		if slashRel == "Taskfile.yml" || slashRel == "Taskfile.yaml" {
 			out.Taskfile = true
 		}
-		if slashRel == "build/config.yml" {
+		if slashRel == "build/config.yml" || (fluidui && slashRel == manifest.Filename) {
 			out.Config = true
+		}
+		if fluidui && slashRel == manifest.Filename {
+			wake = true
 		}
 		if slashRel == "go.mod" {
 			out.GoModule = true
@@ -408,7 +435,8 @@ func (s *mcpServer) inspect(ctx context.Context, _ *mcp.CallToolRequest, in mcpR
 	if err != nil {
 		return nil, out, err
 	}
-	out.IsProject = out.Taskfile && out.Config && out.GoModule
+	// A project built by Wake has a manifest instead of a Taskfile.
+	out.IsProject = (out.Taskfile || wake) && out.Config && out.GoModule
 	return nil, out, nil
 }
 
@@ -442,7 +470,74 @@ func (s *mcpServer) init(ctx context.Context, _ *mcp.CallToolRequest, in mcpInit
 	if err != nil {
 		return nil, mcpInspectOutput{}, fmt.Errorf("initialize project: %w: %s", err, result)
 	}
-	return nil, mcpInspectOutput{Root: s.root, Path: dir, Exists: true}, nil
+	if !features.FluidUIEnabled() {
+		return nil, mcpInspectOutput{Root: s.root, Path: dir, Exists: true}, nil
+	}
+	// init makes the project in a folder named after it, inside the directory given.
+	made, err := filepath.Rel(s.root, filepath.Join(dir, in.Name))
+	if err != nil {
+		return nil, mcpInspectOutput{}, err
+	}
+	return s.inspect(ctx, nil, mcpReadPathInput{Path: made})
+}
+
+func (s *mcpServer) templates(context.Context, *mcp.CallToolRequest, mcpReadInput) (*mcp.CallToolResult, map[string]any, error) {
+	var listing []templateListing
+	for _, template := range templates.GetDefaultTemplates() {
+		listing = append(listing, templateListing{Name: template.Name, Title: template.Title, Description: template.Description, Native: template.Native, Example: template.Example, Layout: template.Layout})
+	}
+	return nil, map[string]any{"templates": listing}, nil
+}
+
+type mcpProjectShotInput struct {
+	Path   string `json:"path,omitempty" jsonschema:"project directory within the allowed root"`
+	Dark   bool   `json:"dark,omitempty" jsonschema:"draw in dark mode"`
+	Width  int    `json:"width,omitempty" jsonschema:"window width in pixels; defaults to the window's own"`
+	Height int    `json:"height,omitempty" jsonschema:"window height in pixels; defaults to the window's own"`
+}
+
+func (s *mcpServer) projectShot(ctx context.Context, _ *mcp.CallToolRequest, in mcpProjectShotInput) (*mcp.CallToolResult, map[string]any, error) {
+	path, err := s.projectPath(in.Path)
+	if err != nil {
+		return nil, nil, err
+	}
+	file, err := os.CreateTemp("", "shot-*.png")
+	if err != nil {
+		return nil, nil, err
+	}
+	file.Close()
+	defer os.Remove(file.Name())
+	args := []string{"shot", "--out", file.Name()}
+	if in.Dark {
+		args = append(args, "--dark")
+	}
+	if in.Width > 0 {
+		args = append(args, "--width", fmt.Sprint(in.Width))
+	}
+	if in.Height > 0 {
+		args = append(args, "--height", fmt.Sprint(in.Height))
+	}
+	if result, err := s.runSync(ctx, path, args...); err != nil {
+		return nil, nil, projectShotFailure(result, err)
+	}
+	image, err := os.ReadFile(file.Name())
+	if err != nil {
+		return nil, nil, err
+	}
+	return &mcp.CallToolResult{Content: []mcp.Content{&mcp.ImageContent{Data: image, MIMEType: "image/png"}}}, nil, nil
+}
+
+// projectShotFailure keeps the end of what wails3 shot printed, which for a build error is
+// the compiler's messages, each naming a file and line.
+func projectShotFailure(output string, err error) error {
+	lines := strings.Split(strings.TrimSpace(output), "\n")
+	if len(lines) > 40 {
+		lines = lines[len(lines)-40:]
+	}
+	if text := strings.TrimSpace(strings.Join(lines, "\n")); text != "" {
+		return errors.New(text)
+	}
+	return fmt.Errorf("shot: %w", err)
 }
 
 func (s *mcpServer) doctor(ctx context.Context, _ *mcp.CallToolRequest, in mcpReadInput) (*mcp.CallToolResult, map[string]any, error) {
@@ -534,6 +629,9 @@ func (s *mcpServer) stop(ctx context.Context, _ *mcp.CallToolRequest, in mcpJobI
 }
 
 func (s *mcpServer) runSync(ctx context.Context, dir string, args ...string) (string, error) {
+	if s.run != nil {
+		return s.run(ctx, dir, args...)
+	}
 	executable, err := os.Executable()
 	if err != nil {
 		return "", err
@@ -772,4 +870,12 @@ func (s *mcpServer) validateMCPArgs(base string, args []string) error {
 		}
 	}
 	return nil
+}
+
+// initDescription describes wails_project_init. With FluidUI on it says where the project is made.
+func initDescription() string {
+	if features.FluidUIEnabled() {
+		return "Initialize a new Wails project in <directory>/<name> within the allowed root, and return what was made. Remote templates and Git URLs are external inputs and should be explicitly approved."
+	}
+	return "Initialize a new Wails project within the allowed root. Remote templates and Git URLs are external inputs and should be explicitly approved."
 }

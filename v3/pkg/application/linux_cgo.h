@@ -59,6 +59,7 @@ extern void emit(WindowEvent* data);
 extern gboolean handleCloseRequest(GtkWindow*, uintptr_t);
 extern void handleSurfaceSizeChanged(GObject*, GParamSpec*, uintptr_t);
 extern void handleSurfaceStateChanged(GObject*, GParamSpec*, uintptr_t);
+extern void handleWindowFramed(uintptr_t);
 extern gboolean handleFocusEnter(GtkEventController*, uintptr_t);
 extern gboolean handleFocusLeave(GtkEventController*, uintptr_t);
 extern void handleLoadChanged(WebKitWebView*, WebKitLoadEvent, uintptr_t);
@@ -160,9 +161,14 @@ void beginWindowResize(GtkWindow *window, GdkSurfaceEdge edge, int button, doubl
 // Window position (X11 only)
 // ============================================================================
 
+void window_show_inactive(GtkWindow *window);
+void window_clear_background(GtkWindow *window);
+void dispatchOnMainThreadAtDefaultPriority(void);
 void window_move_x11(GtkWindow *window, int x, int y);
 GdkMonitor *primary_monitor_x11(GdkDisplay *display);
 void window_get_position_x11(GtkWindow *window, int *x, int *y);
+gboolean window_x11_frame(GtkWindow *window, int *width, int *height, int *frame_width, int *frame_height, GdkRectangle *area);
+void window_notify_framed(GtkWindow *window, uintptr_t winID);
 void window_set_always_on_top(GtkWindow *window, gboolean always_on_top);
 void window_apply_pending_always_on_top(GtkWindow *window);
 

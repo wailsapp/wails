@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "properties": [
+    {
+      "name": "dashboard.average",
+      "type": "string"
+    },
+    {
+      "name": "dashboard.averageNote",
+      "type": "string"
+    },
+    {
+      "name": "dashboard.channels",
+      "type": "[]string"
+    },
+    {
+      "name": "dashboard.live",
+      "type": "bool"
+    },
+    {
+      "name": "dashboard.orders",
+      "type": "string"
+    },
+    {
+      "name": "dashboard.ordersChange",
+      "type": "string"
+    },
+    {
+      "name": "dashboard.range",
+      "type": "string"
+    },
+    {
+      "name": "dashboard.recent",
+      "type": "[]Order",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "go": "ID"
+        },
+        {
+          "name": "customer",
+          "type": "string"
+        },
+        {
+          "name": "item",
+          "type": "string"
+        },
+        {
+          "name": "amount",
+          "type": "string"
+        },
+        {
+          "name": "status",
+          "type": "string"
+        },
+        {
+          "name": "tone",
+          "type": "string"
+        },
+        {
+          "name": "ink",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "dashboard.regions",
+      "type": "[]string"
+    },
+    {
+      "name": "dashboard.revenue",
+      "type": "string"
+    },
+    {
+      "name": "dashboard.revenueChange",
+      "type": "string"
+    },
+    {
+      "name": "dashboard.trend",
+      "type": "[]string"
+    },
+    {
+      "name": "dashboard.updated",
+      "type": "string"
+    },
+    {
+      "name": "dashboard.visitors",
+      "type": "string"
+    },
+    {
+      "name": "dashboard.visitorsNote",
+      "type": "string"
+    }
+  ],
+  "actions": [
+    "dashboard.changed",
+    "dashboard.load"
+  ],
+  "slots": [
+    "dashboard.pulse"
+  ],
+  "structs": [
+    {
+      "name": "Order",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "go": "ID"
+        },
+        {
+          "name": "customer",
+          "type": "string"
+        },
+        {
+          "name": "item",
+          "type": "string"
+        },
+        {
+          "name": "amount",
+          "type": "string"
+        },
+        {
+          "name": "status",
+          "type": "string"
+        },
+        {
+          "name": "tone",
+          "type": "string"
+        },
+        {
+          "name": "ink",
+          "type": "string"
+        }
+      ]
+    }
+  ]
+}

@@ -296,6 +296,9 @@ func TestHostResolutionRejectsUnavailablePackageOperations(t *testing.T) {
 	require.NoError(t, err, "the DMG writer supports all desktop hosts")
 
 	_, err = PlanBuildForHost(config, Request{Verb: "build", TargetOS: "windows", TargetArch: "amd64", Formats: []string{"nsis"}}, testHost("windows", "amd64"))
+	require.NoError(t, err, "the stock installer is made in Go")
+	config.Package.Windows.NSIS.Language = "Welsh" // which only NSIS makes
+	_, err = PlanBuildForHost(config, Request{Verb: "build", TargetOS: "windows", TargetArch: "amd64", Formats: []string{"nsis"}}, testHost("windows", "amd64"))
 	assert.ErrorContains(t, err, `nsis packaging for windows/amd64 requires tool "makensis"`)
 }
 
@@ -303,6 +306,7 @@ func TestHostResolutionDoesNotBlameManifestForAnonymousPackageSelection(t *testi
 	config := testConfig(t)
 	field := `targets["windows/amd64"]`
 	config.Origins[field] = manifest.Origin{Kind: manifest.OriginManifest, Range: manifest.SourceRange{Filename: "/project/wails.yaml", StartLine: 20}}
+	config.Package.Windows.NSIS.Defines = map[string]string{"EXTRA": "1"} // an installer only NSIS makes
 
 	_, err := PlanBuildForHost(config, Request{Verb: "build", TargetOS: "windows", TargetArch: "amd64", Formats: []string{"nsis"}}, testHost("windows", "amd64"))
 	require.Error(t, err)
