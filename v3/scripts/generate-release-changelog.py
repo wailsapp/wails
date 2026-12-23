@@ -80,17 +80,36 @@ def resolve(root, ref):
 
 
 def baseline(root, target, stable):
-    """Use the nearest reachable v3 tag; stable releases include all nightlies."""
+    """Use the nearest reachable v3 tag; stable releases include all nightlies.
+
+    A tag-only release tags its own bump commit, cut from the tested commit, and
+    master gets a separate sync commit, so that tag is never reachable. The
+    commit it was cut from is, and stands in for it.
+    """
     tags = [tag for tag in git(root, 'tag', '--list', 'v3.*').splitlines()
             if VERSION.fullmatch(tag) and (not stable or '-' not in tag)]
     if not tags:
         raise ValueError('No eligible v3 release tag; use --since for an explicit bootstrap baseline')
     # Exact tag patterns avoid treating unrelated v3.* tags as release boundaries.
+    candidates = [f'{tag}^' for tag in tags if cut_from(root, tag, target)]
     try:
-        return git(root, 'describe', '--tags', '--abbrev=0',
-                   *[arg for tag in tags for arg in ('--match', tag)], target)
+        candidates.append(git(root, 'describe', '--tags', '--abbrev=0',
+                              *[arg for tag in tags for arg in ('--match', tag)], target))
     except subprocess.CalledProcessError as error:
-        raise ValueError('No reachable v3 release tag; use --since to bootstrap explicitly') from error
+        if not candidates:
+            raise ValueError('No reachable v3 release tag; use --since to bootstrap explicitly') from error
+    # Every candidate is an ancestor of target: the nearest has the fewest commits since.
+    return min(candidates, key=lambda ref: int(git(root, 'rev-list', '--count', f'{ref}..{target}')))
+
+
+def cut_from(root, tag, target):
+    """Whether tag is a release script's bump commit on a commit that target has."""
+    def ancestor(ref):
+        return subprocess.run(['git', '-C', str(root), 'merge-base', '--is-ancestor', ref, target],
+                              capture_output=True).returncode == 0
+    parents = git(root, 'rev-list', '--parents', '-n', '1', f'{tag}^{{commit}}').split()[1:]
+    return (len(parents) == 1 and not ancestor(tag) and ancestor(parents[0])
+            and git(root, 'log', '-1', '--format=%s', f'{tag}^{{commit}}') == f'chore(v3): bump to {tag} and update changelog')
 
 
 def plain_body(body, fences=True):
@@ -214,11 +233,12 @@ def collect(root, repo, start, target, api=github_pages):
             skipped.append(number)
             continue
         files = api(f'repos/{repo}/pulls/{number}/files?per_page=100')
-        # GitHub caps this API at 3,000 files. Do not silently process a truncation.
-        if len(files) >= 3000:
-            raise ValueError(f'PR #{number} reaches the GitHub changed-files limit')
         if not any(item.get(key, '').startswith(('v3/', 'docs/mpress/'))
                    for item in files for key in ('filename', 'previous_filename')):
+            # GitHub caps this API at 3,000 files. A cut-off list can hide a v3 file,
+            # never invent one, so only a list with none is undecided.
+            if len(files) >= 3000:
+                raise ValueError(f'PR #{number} reaches the GitHub changed-files limit')
             skipped.append(number)
             continue
         author = pr['user']['login']
