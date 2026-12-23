@@ -429,6 +429,8 @@ func runShot(files fs.FS, file, out string, dark bool, width, height int) error 
 	} else {
 		page.SetAppearance(appearance)
 	}
+	// A picture for a developer, as wails3 shot draws: it works with no GPU.
+	uihost.AcceptSoftwareDevice()
 	app := application.New(application.Options{
 		Name: "View preview",
 		Mac:  application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: true},

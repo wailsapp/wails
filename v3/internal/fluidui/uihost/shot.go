@@ -3,6 +3,7 @@ package uihost
 import (
 	"os"
 	"strconv"
+	"sync/atomic"
 )
 
 // A running application reads a shot request from these. wails3 shot sets them,
@@ -47,3 +48,14 @@ func RequestedShot() (Shot, bool) {
 	height, _ := strconv.Atoi(os.Getenv(ShotHeightEnv))
 	return Shot{Path: path, Dark: os.Getenv(ShotDarkEnv) != "", Width: width, Height: height}, true
 }
+
+// softwareAccepted is set by a tool that draws a picture in a window of its own.
+var softwareAccepted atomic.Bool
+
+// AcceptSoftwareDevice is for a tool that draws a picture for a developer in a window
+// of its own, as wails3 edit shot does. Like a picture wails3 shot asks for, it then
+// works with no GPU: a software device is accepted when it is all there is (#6778).
+func AcceptSoftwareDevice() { softwareAccepted.Store(true) }
+
+// SoftwareDeviceAccepted reports whether AcceptSoftwareDevice was called.
+func SoftwareDeviceAccepted() bool { return softwareAccepted.Load() }
