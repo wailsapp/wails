@@ -986,6 +986,12 @@ static void windowShow(void *window, bool animated, double animationDuration) {
 	[nsWindow makeKeyAndOrderFront:nil];
 }
 
+// windowShowInactive leaves the key window and the active application alone: for
+// an application that is not active, this goes behind that application's windows.
+static void windowShowInactive(void *window) {
+	[nativeWindow(window) orderFront:nil];
+}
+
 static void windowHide(void *window, bool animated, double animationDuration) {
 	NSWindow* nsWindow = nativeWindow(window);
 	if ([nsWindow isKindOfClass:[WebviewNotchWindow class]]) {
@@ -1263,8 +1269,12 @@ func (w *macosWebviewWindow) getScreen() (*Screen, error) {
 
 func (w *macosWebviewWindow) show() {
 	animated, duration := w.notchAnimation()
-	C.windowShow(w.nsWindow, C.bool(animated), C.double(duration))
 	w.setHasShadow(!w.parent.options.Mac.DisableShadow)
+	if w.parent.options.ShowInactive {
+		C.windowShowInactive(w.nsWindow)
+	} else {
+		C.windowShow(w.nsWindow, C.bool(animated), C.double(duration))
+	}
 }
 
 func (w *macosWebviewWindow) hide() {
@@ -1629,34 +1639,13 @@ func (w *macosWebviewWindow) run() {
 		options := w.parent.options
 		macOptions := options.Mac
 
-		var appName *C.char
-		if s := macOptions.WebviewPreferences.ApplicationNameForUserAgent; s != "" {
-			appName = C.CString(s)
-			defer C.free(unsafe.Pointer(appName))
+		w.nsWindow = w.createContentWindow(options)
+		if options.NativeContent == nil {
+			// Native content has no WKWebView to receive this script.
+			bodyShim := C.CString(darwinBodyFetchShimJS)
+			C.windowAddDocumentStartScript(w.nsWindow, bodyShim)
+			C.free(unsafe.Pointer(bodyShim))
 		}
-		notchContentWidth, notchContentHeight, notchScreenID := w.notchConfiguration()
-		cNotchScreenID := C.CString(notchScreenID)
-		defer C.free(unsafe.Pointer(cNotchScreenID))
-		w.nsWindow = C.windowNew(C.uint(w.parent.id),
-			C.int(options.Width),
-			C.int(options.Height),
-			C.bool(macOptions.EnableFraudulentWebsiteWarnings),
-			C.bool(options.Frameless),
-			C.bool(macOptions.CornerType == MacWindowCornerTypeSquare),
-			C.double(macOptions.CornerRadius),
-			C.bool(options.EnableFileDrop),
-			w.getWebviewPreferences(),
-			appName,
-			C.bool(macOptions.WindowClass == MacWindowClassPanel),
-			w.getPanelPreferences(),
-			C.bool(w.parent.notchWindow != nil),
-			C.int(notchContentWidth),
-			C.int(notchContentHeight),
-			cNotchScreenID,
-		)
-		bodyShim := C.CString(darwinBodyFetchShimJS)
-		C.windowAddDocumentStartScript(w.nsWindow, bodyShim)
-		C.free(unsafe.Pointer(bodyShim))
 		if macOptions.DisableEscapeExitsFullscreen {
 			C.windowSetDisableEscapeExitsFullscreen(w.nsWindow, C.bool(true))
 		}
@@ -1669,7 +1658,9 @@ func (w *macosWebviewWindow) run() {
 			w.setMaxSize(options.MaxWidth, options.MaxHeight)
 		}
 		//w.setZoom(options.Zoom)
-		w.enableDevTools()
+		if options.NativeContent == nil {
+			w.enableDevTools()
+		}
 
 		// Content Protection
 		w.setContentProtection(options.ContentProtectionEnabled)
@@ -1755,6 +1746,9 @@ func (w *macosWebviewWindow) run() {
 			}
 		}
 
+		if w.attachNativeContent() {
+			return
+		}
 		startURL, err := assetserver.GetStartURL(options.URL)
 		if err != nil {
 			globalApplication.handleFatalError(err)
@@ -1983,4 +1977,36 @@ func (w *macosWebviewWindow) redo() {
 // setNativeZoom sets the WKWebView magnification.
 func (w *macosWebviewWindow) setNativeZoom(zoom float64) {
 	C.windowZoomSet(w.nsWindow, C.double(zoom))
+}
+
+func (w *macosWebviewWindow) createContentWindow(options WebviewWindowOptions) unsafe.Pointer {
+	if options.NativeContent != nil {
+		return makeNativeContentWindow(w.parent.id, options)
+	}
+	macOptions := options.Mac
+	var appName *C.char
+	if s := macOptions.WebviewPreferences.ApplicationNameForUserAgent; s != "" {
+		appName = C.CString(s)
+		defer C.free(unsafe.Pointer(appName))
+	}
+	notchContentWidth, notchContentHeight, notchScreenID := w.notchConfiguration()
+	cNotchScreenID := C.CString(notchScreenID)
+	defer C.free(unsafe.Pointer(cNotchScreenID))
+	return C.windowNew(C.uint(w.parent.id),
+		C.int(options.Width),
+		C.int(options.Height),
+		C.bool(macOptions.EnableFraudulentWebsiteWarnings),
+		C.bool(options.Frameless),
+		C.bool(macOptions.CornerType == MacWindowCornerTypeSquare),
+		C.double(macOptions.CornerRadius),
+		C.bool(options.EnableFileDrop),
+		w.getWebviewPreferences(),
+		appName,
+		C.bool(macOptions.WindowClass == MacWindowClassPanel),
+		w.getPanelPreferences(),
+		C.bool(w.parent.notchWindow != nil),
+		C.int(notchContentWidth),
+		C.int(notchContentHeight),
+		cNotchScreenID,
+	)
 }

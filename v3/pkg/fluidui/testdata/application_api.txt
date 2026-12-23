@@ -1,0 +1,1736 @@
+pkg/application AndroidOptions.BackgroundColour RGBA
+pkg/application AndroidOptions.DisableHardwareAcceleration bool
+pkg/application AndroidOptions.DisableOverscroll bool
+pkg/application AndroidOptions.DisableScroll bool
+pkg/application AndroidOptions.EnableZoom bool
+pkg/application AndroidOptions.UserAgent string
+pkg/application App.Autostart *AutostartManager
+pkg/application App.Browser *BrowserManager
+pkg/application App.Clipboard *ClipboardManager
+pkg/application App.ContextMenu *ContextMenuManager
+pkg/application App.Dialog *DialogManager
+pkg/application App.Env *EnvironmentManager
+pkg/application App.Event *EventManager
+pkg/application App.GlobalShortcut *GlobalShortcutManager
+pkg/application App.KeyBinding *KeyBindingManager
+pkg/application App.Logger *slog.Logger
+pkg/application App.Menu *MenuManager
+pkg/application App.Screen *ScreenManager
+pkg/application App.SystemTray *SystemTrayManager
+pkg/application App.Updater *updater.Updater
+pkg/application App.Window *WindowManager
+pkg/application ApplicationEvent.Id uint
+pkg/application AssetOptions.DisableLogging bool
+pkg/application AssetOptions.Handler http.Handler
+pkg/application AssetOptions.Middleware Middleware
+pkg/application AssetServerTransport embeds Transport
+pkg/application AssetServerTransport.ServeAssets(assetHandler http.Handler) error
+pkg/application AutostartOptions.Arguments []string
+pkg/application AutostartOptions.Identifier string
+pkg/application AutostartStatus.Enabled bool
+pkg/application AutostartStatus.Path string
+pkg/application AutostartStatus.Strategy AutostartStrategy
+pkg/application BoundMethod.Comments string
+pkg/application BoundMethod.FQN string
+pkg/application BoundMethod.ID uint32
+pkg/application BoundMethod.Inputs []*Parameter
+pkg/application BoundMethod.Method reflect.Value
+pkg/application BoundMethod.Name string
+pkg/application BoundMethod.Outputs []*Parameter
+pkg/application Button.Callback func()
+pkg/application Button.IsCancel bool
+pkg/application Button.IsDefault bool
+pkg/application Button.Label string
+pkg/application CGPoint.X CGFloat
+pkg/application CGPoint.Y CGFloat
+pkg/application CGRect.Origin CGPoint
+pkg/application CGRect.Size CGSize
+pkg/application CGSize.Height CGFloat
+pkg/application CGSize.Width CGFloat
+pkg/application CallError.Cause any
+pkg/application CallError.Kind ErrorKind
+pkg/application CallError.Message string
+pkg/application CallOptions.Args []json.RawMessage
+pkg/application CallOptions.MethodID uint32
+pkg/application CallOptions.MethodName string
+pkg/application Content.NewWindow(app *App, options WebviewWindowOptions) (*WebviewWindow, error)
+pkg/application ContextMenu embeds *Menu
+pkg/application ContextMenuData.Data string
+pkg/application ContextMenuData.Id string
+pkg/application ContextMenuData.X int
+pkg/application ContextMenuData.Y int
+pkg/application CustomEvent.Data any
+pkg/application CustomEvent.Name string
+pkg/application CustomEvent.Sender string
+pkg/application DropTargetDetails.Attributes map[string]string
+pkg/application DropTargetDetails.ClassList []string
+pkg/application DropTargetDetails.ElementID string
+pkg/application DropTargetDetails.X int
+pkg/application DropTargetDetails.Y int
+pkg/application ElementDetailsPayload.Attributes map[string]string
+pkg/application ElementDetailsPayload.ClassList []string
+pkg/application ElementDetailsPayload.ID string
+pkg/application EmbeddedWebViewOptions.AllowedOrigins []string
+pkg/application EmbeddedWebViewOptions.HTML string
+pkg/application EmbeddedWebViewOptions.JavaScript bool
+pkg/application EmbeddedWebViewOptions.OnLoad func(error)
+pkg/application EmbeddedWebViewOptions.URL string
+pkg/application EnvironmentInfo.Arch string
+pkg/application EnvironmentInfo.Debug bool
+pkg/application EnvironmentInfo.OS string
+pkg/application EnvironmentInfo.OSInfo *operatingsystem.OS
+pkg/application EnvironmentInfo.PlatformInfo map[string]any
+pkg/application FileFilter.DisplayName string
+pkg/application FileFilter.Pattern string
+pkg/application FluidUIWindowOptions.AlwaysOnTop bool
+pkg/application FluidUIWindowOptions.BackgroundColour RGBA
+pkg/application FluidUIWindowOptions.BackgroundType BackgroundType
+pkg/application FluidUIWindowOptions.CloseButtonState ButtonState
+pkg/application FluidUIWindowOptions.Content Content
+pkg/application FluidUIWindowOptions.ContentProtectionEnabled bool
+pkg/application FluidUIWindowOptions.DisableResize bool
+pkg/application FluidUIWindowOptions.EnableFileDrop bool
+pkg/application FluidUIWindowOptions.Frameless bool
+pkg/application FluidUIWindowOptions.FullscreenButtonState ButtonState
+pkg/application FluidUIWindowOptions.Height int
+pkg/application FluidUIWindowOptions.Hidden bool
+pkg/application FluidUIWindowOptions.HideOnEscape bool
+pkg/application FluidUIWindowOptions.HideOnFocusLost bool
+pkg/application FluidUIWindowOptions.IgnoreMouseEvents bool
+pkg/application FluidUIWindowOptions.InitialPosition WindowStartPosition
+pkg/application FluidUIWindowOptions.KeyBindings map[string]func(window Window)
+pkg/application FluidUIWindowOptions.Linux LinuxWindow
+pkg/application FluidUIWindowOptions.Mac MacWindow
+pkg/application FluidUIWindowOptions.MaxHeight int
+pkg/application FluidUIWindowOptions.MaxWidth int
+pkg/application FluidUIWindowOptions.MaximiseButtonState ButtonState
+pkg/application FluidUIWindowOptions.MinHeight int
+pkg/application FluidUIWindowOptions.MinWidth int
+pkg/application FluidUIWindowOptions.MinimiseButtonState ButtonState
+pkg/application FluidUIWindowOptions.Name string
+pkg/application FluidUIWindowOptions.Screen *Screen
+pkg/application FluidUIWindowOptions.ShowInactive bool
+pkg/application FluidUIWindowOptions.SizeToContent bool
+pkg/application FluidUIWindowOptions.StartState WindowState
+pkg/application FluidUIWindowOptions.Title string
+pkg/application FluidUIWindowOptions.UseApplicationMenu bool
+pkg/application FluidUIWindowOptions.Width int
+pkg/application FluidUIWindowOptions.Windows WindowsWindow
+pkg/application FluidUIWindowOptions.X int
+pkg/application FluidUIWindowOptions.Y int
+pkg/application IOSOptions.ApplicationNameForUserAgent string
+pkg/application IOSOptions.BackgroundColour RGBA
+pkg/application IOSOptions.DisableBounce bool
+pkg/application IOSOptions.DisableInputAccessoryView bool
+pkg/application IOSOptions.DisableInspectable bool
+pkg/application IOSOptions.DisableLinkPreview bool
+pkg/application IOSOptions.DisableScroll bool
+pkg/application IOSOptions.DisableScrollIndicators bool
+pkg/application IOSOptions.EnableAutoplayWithoutUserAction bool
+pkg/application IOSOptions.EnableBackForwardNavigationGestures bool
+pkg/application IOSOptions.EnableInlineMediaPlayback bool
+pkg/application IOSOptions.EnableNativeTabs bool
+pkg/application IOSOptions.NativeTabsItems []NativeTabItem
+pkg/application IOSOptions.UserAgent string
+pkg/application KeyBinding.Accelerator string
+pkg/application KeyBinding.Callback func(window Window)
+pkg/application LRTB.Bottom int
+pkg/application LRTB.Left int
+pkg/application LRTB.Right int
+pkg/application LRTB.Top int
+pkg/application LinuxOptions.ApplicationID string
+pkg/application LinuxOptions.DisableQuitOnLastWindowClosed bool
+pkg/application LinuxOptions.ProgramName string
+pkg/application LinuxWindow.Icon []byte
+pkg/application LinuxWindow.Menu *Menu
+pkg/application LinuxWindow.MenuStyle LinuxMenuStyle
+pkg/application LinuxWindow.WebviewGpuPolicy WebviewGpuPolicy
+pkg/application LinuxWindow.WindowDidMoveDebounceMS uint16
+pkg/application LinuxWindow.WindowIsTranslucent bool
+pkg/application MacLiquidGlass.CornerRadius float64
+pkg/application MacLiquidGlass.GroupID string
+pkg/application MacLiquidGlass.GroupSpacing float64
+pkg/application MacLiquidGlass.Material NSVisualEffectMaterial
+pkg/application MacLiquidGlass.Style MacLiquidGlassStyle
+pkg/application MacLiquidGlass.TintColor *RGBA
+pkg/application MacOptions.ActivationPolicy ActivationPolicy
+pkg/application MacOptions.ApplicationShouldTerminateAfterLastWindowClosed bool
+pkg/application MacPanelPreferences.BecomesKeyOnlyIfNeeded bool
+pkg/application MacPanelPreferences.FloatingPanel bool
+pkg/application MacPanelPreferences.NonActivating bool
+pkg/application MacPanelPreferences.UtilityWindow bool
+pkg/application MacTitleBar.AppearsTransparent bool
+pkg/application MacTitleBar.FullSizeContent bool
+pkg/application MacTitleBar.Hide bool
+pkg/application MacTitleBar.HideTitle bool
+pkg/application MacTitleBar.HideToolbarSeparator bool
+pkg/application MacTitleBar.ShowToolbarWhenFullscreen bool
+pkg/application MacTitleBar.ToolbarStyle MacToolbarStyle
+pkg/application MacTitleBar.UseToolbar bool
+pkg/application MacWebviewPreferences.AllowsAirPlayForMediaPlayback optional.Bool
+pkg/application MacWebviewPreferences.AllowsBackForwardNavigationGestures optional.Bool
+pkg/application MacWebviewPreferences.AllowsMagnification optional.Bool
+pkg/application MacWebviewPreferences.ApplicationNameForUserAgent string
+pkg/application MacWebviewPreferences.EnableAutoplayWithoutUserAction optional.Bool
+pkg/application MacWebviewPreferences.FullscreenEnabled optional.Bool
+pkg/application MacWebviewPreferences.JavaScriptCanOpenWindowsAutomatically optional.Bool
+pkg/application MacWebviewPreferences.MinimumFontSize optional.Var[float64]
+pkg/application MacWebviewPreferences.TabFocusesLinks optional.Bool
+pkg/application MacWebviewPreferences.TextInteractionEnabled optional.Bool
+pkg/application MacWindow.Appearance MacAppearanceType
+pkg/application MacWindow.Backdrop MacBackdrop
+pkg/application MacWindow.CollectionBehavior MacWindowCollectionBehavior
+pkg/application MacWindow.CornerRadius float64
+pkg/application MacWindow.CornerType MacWindowCornerType
+pkg/application MacWindow.DisableEscapeExitsFullscreen bool
+pkg/application MacWindow.DisableShadow bool
+pkg/application MacWindow.EnableFraudulentWebsiteWarnings bool
+pkg/application MacWindow.EventMapping map[events.WindowEventType]events.WindowEventType
+pkg/application MacWindow.InvisibleTitleBarHeight int
+pkg/application MacWindow.LiquidGlass MacLiquidGlass
+pkg/application MacWindow.PanelPreferences MacPanelPreferences
+pkg/application MacWindow.TabbingMode MacWindowTabbingMode
+pkg/application MacWindow.TitleBar MacTitleBar
+pkg/application MacWindow.WebviewPreferences MacWebviewPreferences
+pkg/application MacWindow.WindowClass MacWindowClass
+pkg/application MacWindow.WindowLevel MacWindowLevel
+pkg/application MenuBarTheme.Default *TextTheme
+pkg/application MenuBarTheme.Hover *TextTheme
+pkg/application MenuBarTheme.Selected *TextTheme
+pkg/application MessageDialog embeds MessageDialogOptions
+pkg/application MessageDialogOptions.Buttons []*Button
+pkg/application MessageDialogOptions.DialogType DialogType
+pkg/application MessageDialogOptions.Icon []byte
+pkg/application MessageDialogOptions.Message string
+pkg/application MessageDialogOptions.Title string
+pkg/application MobileManager.AppInfoJSON() string
+pkg/application MobileManager.BiometricAuthenticate(reason string)
+pkg/application MobileManager.CapturePhoto()
+pkg/application MobileManager.CaptureVideo()
+pkg/application MobileManager.GetLocation()
+pkg/application MobileManager.Haptic(hapticType string)
+pkg/application MobileManager.NetworkJSON() string
+pkg/application MobileManager.OpenURL(url string)
+pkg/application MobileManager.PowerJSON() string
+pkg/application MobileManager.SafeAreaJSON() string
+pkg/application MobileManager.SecureDelete(key string) error
+pkg/application MobileManager.SecureGet(key string) (value string, found bool, err error)
+pkg/application MobileManager.SecureSet(key, value string) error
+pkg/application MobileManager.SetKeepAwake(enabled bool)
+pkg/application MobileManager.SetKeyboardWatch(enabled bool)
+pkg/application MobileManager.SetMotion(enabled bool)
+pkg/application MobileManager.SetOrientation(mode string)
+pkg/application MobileManager.SetProximity(enabled bool)
+pkg/application MobileManager.SetScreenProtect(enabled bool)
+pkg/application MobileManager.SetStatusBar(jsonPayload string)
+pkg/application MobileManager.SetTorch(enabled bool)
+pkg/application MobileManager.Share(jsonPayload string)
+pkg/application MobileManager.Speak(text string)
+pkg/application MobileManager.StopSpeak()
+pkg/application MobileManager.StorageJSON() string
+pkg/application MobileManager.StoragePath() string
+pkg/application NSEdgeInsets.Bottom CGFloat
+pkg/application NSEdgeInsets.Left CGFloat
+pkg/application NSEdgeInsets.Right CGFloat
+pkg/application NSEdgeInsets.Top CGFloat
+pkg/application NSRange.Length uint
+pkg/application NSRange.Location uint
+pkg/application NativeContentOptions.Attach func(*WebviewWindow) error
+pkg/application NativeContentOptions.BeforeShow func()
+pkg/application NativeContentOptions.Close func(done func())
+pkg/application NativeContentOptions.ContentSize func(width, height int) (int, int)
+pkg/application NativeContentOptions.Edit func(EditAction) bool
+pkg/application NativeContentOptions.Event func(*CustomEvent)
+pkg/application NativeContentOptions.Sized func(width, height int)
+pkg/application NativeTabItem.SystemImage NativeTabIcon
+pkg/application NativeTabItem.Title string
+pkg/application NotchWindowOptions.Animated bool
+pkg/application NotchWindowOptions.AnimationSpeed time.Duration
+pkg/application NotchWindowOptions.Height int
+pkg/application NotchWindowOptions.Screen *Screen
+pkg/application NotchWindowOptions.Width int
+pkg/application NotchWindowOptions.WindowOptions WebviewWindowOptions
+pkg/application OpenFileDialogOptions.AllowsMultipleSelection bool
+pkg/application OpenFileDialogOptions.AllowsOtherFileTypes bool
+pkg/application OpenFileDialogOptions.ButtonText string
+pkg/application OpenFileDialogOptions.CanChooseDirectories bool
+pkg/application OpenFileDialogOptions.CanChooseFiles bool
+pkg/application OpenFileDialogOptions.CanCreateDirectories bool
+pkg/application OpenFileDialogOptions.CanSelectHiddenExtension bool
+pkg/application OpenFileDialogOptions.Directory string
+pkg/application OpenFileDialogOptions.Filters []FileFilter
+pkg/application OpenFileDialogOptions.HideExtension bool
+pkg/application OpenFileDialogOptions.Message string
+pkg/application OpenFileDialogOptions.ResolvesAliases bool
+pkg/application OpenFileDialogOptions.ShowHiddenFiles bool
+pkg/application OpenFileDialogOptions.Title string
+pkg/application OpenFileDialogOptions.TreatsFilePackagesAsDirectories bool
+pkg/application OpenFileDialogOptions.Window Window
+pkg/application Options.Android AndroidOptions
+pkg/application Options.Assets AssetOptions
+pkg/application Options.BindAliases map[uint32]uint32
+pkg/application Options.Description string
+pkg/application Options.DisableDefaultSignalHandler bool
+pkg/application Options.ErrorHandler func(err error)
+pkg/application Options.FileAssociations []string
+pkg/application Options.Flags map[string]any
+pkg/application Options.IOS IOSOptions
+pkg/application Options.Icon []byte
+pkg/application Options.KeyBindings map[string]func(window Window)
+pkg/application Options.Linux LinuxOptions
+pkg/application Options.LogLevel slog.Level
+pkg/application Options.Logger *slog.Logger
+pkg/application Options.Mac MacOptions
+pkg/application Options.MarshalError func(error) []byte
+pkg/application Options.Name string
+pkg/application Options.OnShutdown func()
+pkg/application Options.PanicHandler func(*PanicDetails)
+pkg/application Options.PostShutdown func()
+pkg/application Options.RawMessageHandler func(window Window, message string, originInfo *OriginInfo)
+pkg/application Options.Server ServerOptions
+pkg/application Options.Services []Service
+pkg/application Options.ShouldQuit func() bool
+pkg/application Options.SingleInstance *SingleInstanceOptions
+pkg/application Options.Transport Transport
+pkg/application Options.WarningHandler func(string)
+pkg/application Options.Windows WindowsOptions
+pkg/application OriginInfo.IsMainFrame bool
+pkg/application OriginInfo.Origin string
+pkg/application OriginInfo.TopOrigin string
+pkg/application PX.H int
+pkg/application PX.Pix []byte
+pkg/application PX.W int
+pkg/application PanicDetails.Error error
+pkg/application PanicDetails.FullStackTrace string
+pkg/application PanicDetails.StackTrace string
+pkg/application PanicDetails.Time time.Time
+pkg/application Parameter.Name string
+pkg/application Parameter.ReflectType reflect.Type
+pkg/application Parameter.TypeName string
+pkg/application Point.X int
+pkg/application Point.Y int
+pkg/application RGBA.Alpha uint8
+pkg/application RGBA.Blue uint8
+pkg/application RGBA.Green uint8
+pkg/application RGBA.Red uint8
+pkg/application RadioGroupMember.ID int
+pkg/application RadioGroupMember.MenuItem *MenuItem
+pkg/application Rect.Height int
+pkg/application Rect.Width int
+pkg/application Rect.X int
+pkg/application Rect.Y int
+pkg/application RuntimeRequest.Args *Args
+pkg/application RuntimeRequest.ClientID string
+pkg/application RuntimeRequest.Method int
+pkg/application RuntimeRequest.Object int
+pkg/application RuntimeRequest.WebviewWindowID uint32
+pkg/application RuntimeRequest.WebviewWindowName string
+pkg/application SaveFileDialogOptions.AllowOtherFileTypes bool
+pkg/application SaveFileDialogOptions.ButtonText string
+pkg/application SaveFileDialogOptions.CanCreateDirectories bool
+pkg/application SaveFileDialogOptions.CanSelectHiddenExtension bool
+pkg/application SaveFileDialogOptions.Directory string
+pkg/application SaveFileDialogOptions.Filename string
+pkg/application SaveFileDialogOptions.Filters []FileFilter
+pkg/application SaveFileDialogOptions.HideExtension bool
+pkg/application SaveFileDialogOptions.Message string
+pkg/application SaveFileDialogOptions.ShowHiddenFiles bool
+pkg/application SaveFileDialogOptions.Title string
+pkg/application SaveFileDialogOptions.TreatsFilePackagesAsDirectories bool
+pkg/application SaveFileDialogOptions.Window Window
+pkg/application Screen.Bounds Rect
+pkg/application Screen.ID string
+pkg/application Screen.IsPrimary bool
+pkg/application Screen.Name string
+pkg/application Screen.PhysicalBounds Rect
+pkg/application Screen.PhysicalWorkArea Rect
+pkg/application Screen.Rotation float32
+pkg/application Screen.ScaleFactor float32
+pkg/application Screen.Size Size
+pkg/application Screen.WorkArea Rect
+pkg/application Screen.X int
+pkg/application Screen.Y int
+pkg/application SecondInstanceData.AdditionalData map[string]string
+pkg/application SecondInstanceData.Args []string
+pkg/application SecondInstanceData.WorkingDir string
+pkg/application ServerOptions.Host string
+pkg/application ServerOptions.IdleTimeout time.Duration
+pkg/application ServerOptions.Port int
+pkg/application ServerOptions.ReadTimeout time.Duration
+pkg/application ServerOptions.ShutdownTimeout time.Duration
+pkg/application ServerOptions.TLS *TLSOptions
+pkg/application ServerOptions.WebSocketAllowAllOrigins bool
+pkg/application ServerOptions.WebSocketOriginPatterns []string
+pkg/application ServerOptions.WriteTimeout time.Duration
+pkg/application ServiceName.ServiceName() string
+pkg/application ServiceOptions.MarshalError func(error) []byte
+pkg/application ServiceOptions.Name string
+pkg/application ServiceOptions.Route string
+pkg/application ServiceShutdown.ServiceShutdown() error
+pkg/application ServiceStartup.ServiceStartup(ctx context.Context, options ServiceOptions) error
+pkg/application SingleInstanceOptions.AdditionalData map[string]string
+pkg/application SingleInstanceOptions.EncryptionKey [32]byte
+pkg/application SingleInstanceOptions.ExitCode int
+pkg/application SingleInstanceOptions.OnSecondInstanceLaunch func(data SecondInstanceData)
+pkg/application SingleInstanceOptions.UniqueID string
+pkg/application Size.Height int
+pkg/application Size.Width int
+pkg/application SystemTrayLabelPart.BgColor string
+pkg/application SystemTrayLabelPart.FgColor string
+pkg/application SystemTrayLabelPart.Text string
+pkg/application TLSOptions.CertFile string
+pkg/application TLSOptions.KeyFile string
+pkg/application TextTheme.Background *uint32
+pkg/application TextTheme.Text *uint32
+pkg/application ThemeSettings.DarkModeActive *WindowTheme
+pkg/application ThemeSettings.DarkModeInactive *WindowTheme
+pkg/application ThemeSettings.DarkModeMenuBar *MenuBarTheme
+pkg/application ThemeSettings.LightModeActive *WindowTheme
+pkg/application ThemeSettings.LightModeInactive *WindowTheme
+pkg/application ThemeSettings.LightModeMenuBar *MenuBarTheme
+pkg/application Transport.JSClient() []byte
+pkg/application Transport.Start(ctx context.Context, messageProcessor *MessageProcessor) error
+pkg/application Transport.Stop() error
+pkg/application TransportHTTPHandler.Handler() func(next http.Handler) http.Handler
+pkg/application WailsEventListener.DispatchWailsEvent(event *CustomEvent)
+pkg/application WebviewWindowOptions.AllowSimpleEventEmit bool
+pkg/application WebviewWindowOptions.AlwaysOnTop bool
+pkg/application WebviewWindowOptions.BackgroundColour RGBA
+pkg/application WebviewWindowOptions.BackgroundType BackgroundType
+pkg/application WebviewWindowOptions.CSS string
+pkg/application WebviewWindowOptions.CloseButtonState ButtonState
+pkg/application WebviewWindowOptions.ContentProtectionEnabled bool
+pkg/application WebviewWindowOptions.DefaultContextMenuDisabled bool
+pkg/application WebviewWindowOptions.DevToolsEnabled bool
+pkg/application WebviewWindowOptions.DisableResize bool
+pkg/application WebviewWindowOptions.EnableFileDrop bool
+pkg/application WebviewWindowOptions.Frameless bool
+pkg/application WebviewWindowOptions.FullscreenButtonState ButtonState
+pkg/application WebviewWindowOptions.HTML string
+pkg/application WebviewWindowOptions.Height int
+pkg/application WebviewWindowOptions.Hidden bool
+pkg/application WebviewWindowOptions.HideOnEscape bool
+pkg/application WebviewWindowOptions.HideOnFocusLost bool
+pkg/application WebviewWindowOptions.IgnoreMouseEvents bool
+pkg/application WebviewWindowOptions.InitialPosition WindowStartPosition
+pkg/application WebviewWindowOptions.JS string
+pkg/application WebviewWindowOptions.KeyBindings map[string]func(window Window)
+pkg/application WebviewWindowOptions.Linux LinuxWindow
+pkg/application WebviewWindowOptions.Mac MacWindow
+pkg/application WebviewWindowOptions.MaxHeight int
+pkg/application WebviewWindowOptions.MaxWidth int
+pkg/application WebviewWindowOptions.MaximiseButtonState ButtonState
+pkg/application WebviewWindowOptions.MinHeight int
+pkg/application WebviewWindowOptions.MinWidth int
+pkg/application WebviewWindowOptions.MinimiseButtonState ButtonState
+pkg/application WebviewWindowOptions.Name string
+pkg/application WebviewWindowOptions.NativeContent *NativeContentOptions
+pkg/application WebviewWindowOptions.OpenInspectorOnStartup bool
+pkg/application WebviewWindowOptions.Permissions map[PermissionType]Permission
+pkg/application WebviewWindowOptions.Screen *Screen
+pkg/application WebviewWindowOptions.ShowInactive bool
+pkg/application WebviewWindowOptions.StartState WindowState
+pkg/application WebviewWindowOptions.Title string
+pkg/application WebviewWindowOptions.URL string
+pkg/application WebviewWindowOptions.UseApplicationMenu bool
+pkg/application WebviewWindowOptions.Width int
+pkg/application WebviewWindowOptions.Windows WindowsWindow
+pkg/application WebviewWindowOptions.X int
+pkg/application WebviewWindowOptions.Y int
+pkg/application WebviewWindowOptions.Zoom float64
+pkg/application WebviewWindowOptions.ZoomControlEnabled bool
+pkg/application Window.AttachModal(modalWindow Window)
+pkg/application Window.Bounds() Rect
+pkg/application Window.Center()
+pkg/application Window.Close()
+pkg/application Window.DisableSizeConstraints()
+pkg/application Window.DispatchWailsEvent(event *CustomEvent)
+pkg/application Window.EmitEvent(name string, data ...any) bool
+pkg/application Window.EnableSizeConstraints()
+pkg/application Window.Error(message string, args ...any)
+pkg/application Window.ExecJS(js string)
+pkg/application Window.Flash(enabled bool)
+pkg/application Window.Focus()
+pkg/application Window.ForceReload()
+pkg/application Window.Fullscreen() Window
+pkg/application Window.GetBorderSizes() *LRTB
+pkg/application Window.GetScreen() (*Screen, error)
+pkg/application Window.GetZoom() float64
+pkg/application Window.HandleKeyEvent(acceleratorString string)
+pkg/application Window.HandleMessage(message string)
+pkg/application Window.HandleWindowEvent(id uint)
+pkg/application Window.Height() int
+pkg/application Window.Hide() Window
+pkg/application Window.HideMenuBar()
+pkg/application Window.ID() uint
+pkg/application Window.Info(message string, args ...any)
+pkg/application Window.InitiateFrontendDropProcessing(filenames []string, x int, y int)
+pkg/application Window.IsFocused() bool
+pkg/application Window.IsFullscreen() bool
+pkg/application Window.IsIgnoreMouseEvents() bool
+pkg/application Window.IsMaximised() bool
+pkg/application Window.IsMinimised() bool
+pkg/application Window.IsVisible() bool
+pkg/application Window.Maximise() Window
+pkg/application Window.Minimise() Window
+pkg/application Window.Name() string
+pkg/application Window.NativeWindow() unsafe.Pointer
+pkg/application Window.OnWindowEvent(eventType events.WindowEventType, callback func(event *WindowEvent)) func()
+pkg/application Window.OpenContextMenu(data *ContextMenuData)
+pkg/application Window.OpenDevTools()
+pkg/application Window.Position() (int, int)
+pkg/application Window.Print() error
+pkg/application Window.RegisterHook(eventType events.WindowEventType, callback func(event *WindowEvent)) func()
+pkg/application Window.RelativePosition() (int, int)
+pkg/application Window.Reload()
+pkg/application Window.Resizable() bool
+pkg/application Window.Restore()
+pkg/application Window.Run()
+pkg/application Window.SetAlwaysOnTop(b bool) Window
+pkg/application Window.SetBackgroundColour(colour RGBA) Window
+pkg/application Window.SetBounds(bounds Rect)
+pkg/application Window.SetCloseButtonState(state ButtonState) Window
+pkg/application Window.SetContentProtection(protection bool) Window
+pkg/application Window.SetEnabled(enabled bool)
+pkg/application Window.SetFrameless(frameless bool) Window
+pkg/application Window.SetFullscreenButtonState(state ButtonState) Window
+pkg/application Window.SetHTML(html string) Window
+pkg/application Window.SetIgnoreMouseEvents(ignore bool) Window
+pkg/application Window.SetMaxSize(maxWidth, maxHeight int) Window
+pkg/application Window.SetMaximiseButtonState(state ButtonState) Window
+pkg/application Window.SetMenu(menu *Menu)
+pkg/application Window.SetMinSize(minWidth, minHeight int) Window
+pkg/application Window.SetMinimiseButtonState(state ButtonState) Window
+pkg/application Window.SetPosition(x, y int)
+pkg/application Window.SetRelativePosition(x, y int) Window
+pkg/application Window.SetResizable(b bool) Window
+pkg/application Window.SetScreen(screen *Screen) Window
+pkg/application Window.SetSize(width, height int) Window
+pkg/application Window.SetTitle(title string) Window
+pkg/application Window.SetURL(s string) Window
+pkg/application Window.SetZoom(magnification float64) Window
+pkg/application Window.Show() Window
+pkg/application Window.ShowMenuBar()
+pkg/application Window.Size() (width int, height int)
+pkg/application Window.SnapAssist()
+pkg/application Window.ToggleFrameless()
+pkg/application Window.ToggleFullscreen()
+pkg/application Window.ToggleMaximise()
+pkg/application Window.ToggleMenuBar()
+pkg/application Window.UnFullscreen()
+pkg/application Window.UnMaximise()
+pkg/application Window.UnMinimise()
+pkg/application Window.Width() int
+pkg/application Window.Zoom()
+pkg/application Window.ZoomIn()
+pkg/application Window.ZoomOut()
+pkg/application Window.ZoomReset() Window
+pkg/application WindowAttachConfig.Debounce time.Duration
+pkg/application WindowAttachConfig.Offset int
+pkg/application WindowAttachConfig.Window Window
+pkg/application WindowTheme.BorderColour *uint32
+pkg/application WindowTheme.TitleBarColour *uint32
+pkg/application WindowTheme.TitleTextColour *uint32
+pkg/application WindowsOptions.AdditionalBrowserArgs []string
+pkg/application WindowsOptions.DisableQuitOnLastWindowClosed bool
+pkg/application WindowsOptions.DisabledFeatures []string
+pkg/application WindowsOptions.EnabledFeatures []string
+pkg/application WindowsOptions.UseVisualHosting bool
+pkg/application WindowsOptions.WebviewBrowserPath string
+pkg/application WindowsOptions.WebviewUserDataPath string
+pkg/application WindowsOptions.WndClass string
+pkg/application WindowsOptions.WndProcInterceptor func(hwnd uintptr, msg uint32, wParam, lParam uintptr) (returnCode uintptr, shouldReturn bool)
+pkg/application WindowsWindow.BackdropType BackdropType
+pkg/application WindowsWindow.CustomTheme ThemeSettings
+pkg/application WindowsWindow.DisableFramelessWindowDecorations bool
+pkg/application WindowsWindow.DisableIcon bool
+pkg/application WindowsWindow.DisableMenu bool
+pkg/application WindowsWindow.EnableSwipeGestures bool
+pkg/application WindowsWindow.EventMapping map[events.WindowEventType]events.WindowEventType
+pkg/application WindowsWindow.ExStyle int
+pkg/application WindowsWindow.GeneralAutofillEnabled bool
+pkg/application WindowsWindow.HiddenOnTaskbar bool
+pkg/application WindowsWindow.Menu *Menu
+pkg/application WindowsWindow.NonClientRegionSupport bool
+pkg/application WindowsWindow.PasswordAutosaveEnabled bool
+pkg/application WindowsWindow.Permissions map[CoreWebView2PermissionKind]CoreWebView2PermissionState
+pkg/application WindowsWindow.Theme Theme
+pkg/application WindowsWindow.WebView2CompositionHosting bool
+pkg/application WindowsWindow.WindowDidMoveDebounceMS uint16
+pkg/application WindowsWindow.WindowMask []byte
+pkg/application WindowsWindow.WindowMaskDraggable bool
+pkg/application const About Role
+pkg/application const Acrylic BackdropType
+pkg/application const ActivationPolicyAccessory
+pkg/application const ActivationPolicyProhibited
+pkg/application const ActivationPolicyRegular ActivationPolicy
+pkg/application const AndroidDeviceInfo
+pkg/application const AndroidHapticsVibrate
+pkg/application const AndroidToast
+pkg/application const AppMenu Role
+pkg/application const ApplicationHide
+pkg/application const ApplicationQuit
+pkg/application const ApplicationShow
+pkg/application const Auto BackdropType
+pkg/application const AutostartStrategyLaunchAgent AutostartStrategy
+pkg/application const AutostartStrategyNone AutostartStrategy
+pkg/application const AutostartStrategyRegistryRun AutostartStrategy
+pkg/application const AutostartStrategySMAppService AutostartStrategy
+pkg/application const AutostartStrategyXDGAutostart AutostartStrategy
+pkg/application const BEGIN OffsetReference
+pkg/application const BOTTOM
+pkg/application const BackgroundTypeSolid BackgroundType
+pkg/application const BackgroundTypeTranslucent
+pkg/application const BackgroundTypeTransparent
+pkg/application const BringAllToFront Role
+pkg/application const BrowserOpenURL
+pkg/application const ButtonDisabled ButtonState
+pkg/application const ButtonEnabled ButtonState
+pkg/application const ButtonHidden ButtonState
+pkg/application const CONTEXT_FILENAME
+pkg/application const CONTEXT_OPENED_FILES
+pkg/application const CONTEXT_URL
+pkg/application const CallBinding
+pkg/application const Capabilities
+pkg/application const ClipboardSetText
+pkg/application const ClipboardText
+pkg/application const CloseWindow Role
+pkg/application const CmdOrCtrlKey modifier
+pkg/application const ContextMenuOpen
+pkg/application const ControlKey modifier
+pkg/application const Copy Role
+pkg/application const CoreWebView2PermissionKindCamera
+pkg/application const CoreWebView2PermissionKindClipboardRead
+pkg/application const CoreWebView2PermissionKindGeolocation
+pkg/application const CoreWebView2PermissionKindMicrophone
+pkg/application const CoreWebView2PermissionKindNotifications
+pkg/application const CoreWebView2PermissionKindOtherSensors
+pkg/application const CoreWebView2PermissionKindUnknownPermission CoreWebView2PermissionKind
+pkg/application const CoreWebView2PermissionStateAllow
+pkg/application const CoreWebView2PermissionStateDefault CoreWebView2PermissionState
+pkg/application const CoreWebView2PermissionStateDeny
+pkg/application const Cut Role
+pkg/application const Dark Theme
+pkg/application const DefaultAppearance MacAppearanceType
+pkg/application const Delete Role
+pkg/application const DialogError
+pkg/application const DialogInfo
+pkg/application const DialogOpenFile
+pkg/application const DialogQuestion
+pkg/application const DialogSaveFile
+pkg/application const DialogWarning
+pkg/application const END
+pkg/application const EditCopy
+pkg/application const EditCut EditAction
+pkg/application const EditDelete
+pkg/application const EditMenu Role
+pkg/application const EditPaste
+pkg/application const EditRedo
+pkg/application const EditSelectAll
+pkg/application const EditUndo
+pkg/application const Environment
+pkg/application const ErrorDialogType
+pkg/application const EventsEmit
+pkg/application const FileMenu Role
+pkg/application const Find Role
+pkg/application const FindAndReplace Role
+pkg/application const FindNext Role
+pkg/application const FindPrevious Role
+pkg/application const Flags
+pkg/application const ForceReload Role
+pkg/application const Front Role
+pkg/application const FullScreen Role
+pkg/application const Help Role
+pkg/application const HelpMenu Role
+pkg/application const Hide Role
+pkg/application const HideOthers Role
+pkg/application const IOSDebugSetInspectableEnabled
+pkg/application const IOSDeviceInfo
+pkg/application const IOSHapticsImpact
+pkg/application const IOSLinksSetPreviewEnabled
+pkg/application const IOSNavigationSetBackForwardGestures
+pkg/application const IOSScrollSetBounceEnabled
+pkg/application const IOSScrollSetEnabled
+pkg/application const IOSScrollSetIndicatorsEnabled
+pkg/application const IOSUserAgentSet
+pkg/application const InfoDialogType DialogType
+pkg/application const KeyDelete
+pkg/application const KeyDown
+pkg/application const KeyEnd
+pkg/application const KeyEscape
+pkg/application const KeyHome
+pkg/application const KeyLeft
+pkg/application const KeyPageDown
+pkg/application const KeyPageUp
+pkg/application const KeyReturn
+pkg/application const KeyRight
+pkg/application const KeySpace
+pkg/application const KeyTab
+pkg/application const KeyUp
+pkg/application const LEFT
+pkg/application const Light Theme
+pkg/application const LinuxMenuStyleMenuBar LinuxMenuStyle
+pkg/application const LinuxMenuStylePrimaryMenu
+pkg/application const LiquidGlassStyleAutomatic MacLiquidGlassStyle
+pkg/application const LiquidGlassStyleDark
+pkg/application const LiquidGlassStyleLight
+pkg/application const LiquidGlassStyleVibrant
+pkg/application const MacBackdropLiquidGlass
+pkg/application const MacBackdropNormal MacBackdrop
+pkg/application const MacBackdropTranslucent
+pkg/application const MacBackdropTransparent
+pkg/application const MacToolbarStyleAutomatic MacToolbarStyle
+pkg/application const MacToolbarStyleExpanded
+pkg/application const MacToolbarStylePreference
+pkg/application const MacToolbarStyleUnified
+pkg/application const MacToolbarStyleUnifiedCompact
+pkg/application const MacWindowClassPanel
+pkg/application const MacWindowClassWindow MacWindowClass
+pkg/application const MacWindowCollectionBehaviorCanJoinAllSpaces MacWindowCollectionBehavior
+pkg/application const MacWindowCollectionBehaviorDefault MacWindowCollectionBehavior
+pkg/application const MacWindowCollectionBehaviorFullScreenAllowsTiling MacWindowCollectionBehavior
+pkg/application const MacWindowCollectionBehaviorFullScreenAuxiliary MacWindowCollectionBehavior
+pkg/application const MacWindowCollectionBehaviorFullScreenDisallowsTiling MacWindowCollectionBehavior
+pkg/application const MacWindowCollectionBehaviorFullScreenNone MacWindowCollectionBehavior
+pkg/application const MacWindowCollectionBehaviorFullScreenPrimary MacWindowCollectionBehavior
+pkg/application const MacWindowCollectionBehaviorIgnoresCycle MacWindowCollectionBehavior
+pkg/application const MacWindowCollectionBehaviorManaged MacWindowCollectionBehavior
+pkg/application const MacWindowCollectionBehaviorMoveToActiveSpace MacWindowCollectionBehavior
+pkg/application const MacWindowCollectionBehaviorParticipatesInCycle MacWindowCollectionBehavior
+pkg/application const MacWindowCollectionBehaviorStationary MacWindowCollectionBehavior
+pkg/application const MacWindowCollectionBehaviorTransient MacWindowCollectionBehavior
+pkg/application const MacWindowCornerTypeRounded MacWindowCornerType
+pkg/application const MacWindowCornerTypeSquare
+pkg/application const MacWindowLevelFloating MacWindowLevel
+pkg/application const MacWindowLevelMainMenu MacWindowLevel
+pkg/application const MacWindowLevelModalPanel MacWindowLevel
+pkg/application const MacWindowLevelNormal MacWindowLevel
+pkg/application const MacWindowLevelPopUpMenu MacWindowLevel
+pkg/application const MacWindowLevelScreenSaver MacWindowLevel
+pkg/application const MacWindowLevelStatus MacWindowLevel
+pkg/application const MacWindowLevelTornOffMenu MacWindowLevel
+pkg/application const MacWindowTabbingModeAutomatic
+pkg/application const MacWindowTabbingModeDefault MacWindowTabbingMode
+pkg/application const MacWindowTabbingModeDisallowed
+pkg/application const MacWindowTabbingModePreferred
+pkg/application const MenuItemMsgID
+pkg/application const Mica BackdropType
+pkg/application const Minimise Role
+pkg/application const NSAlertStyleCritical
+pkg/application const NSAlertStyleInformational
+pkg/application const NSAlertStyleWarning
+pkg/application const NSAppearanceNameAccessibilityHighContrastAqua MacAppearanceType
+pkg/application const NSAppearanceNameAccessibilityHighContrastDarkAqua MacAppearanceType
+pkg/application const NSAppearanceNameAccessibilityHighContrastVibrantDark MacAppearanceType
+pkg/application const NSAppearanceNameAccessibilityHighContrastVibrantLight MacAppearanceType
+pkg/application const NSAppearanceNameAqua MacAppearanceType
+pkg/application const NSAppearanceNameDarkAqua MacAppearanceType
+pkg/application const NSAppearanceNameVibrantLight MacAppearanceType
+pkg/application const NSEventModifierFlagCommand
+pkg/application const NSEventModifierFlagControl
+pkg/application const NSEventModifierFlagOption
+pkg/application const NSEventModifierFlagShift
+pkg/application const NSImageAbove
+pkg/application const NSImageBelow
+pkg/application const NSImageLeading
+pkg/application const NSImageLeft
+pkg/application const NSImageNone
+pkg/application const NSImageOnly
+pkg/application const NSImageOverlaps
+pkg/application const NSImageRight
+pkg/application const NSImageTrailing
+pkg/application const NSVisualEffectMaterialAppearanceBased NSVisualEffectMaterial
+pkg/application const NSVisualEffectMaterialAuto NSVisualEffectMaterial
+pkg/application const NSVisualEffectMaterialContentBackground NSVisualEffectMaterial
+pkg/application const NSVisualEffectMaterialDark NSVisualEffectMaterial
+pkg/application const NSVisualEffectMaterialFullScreenUI NSVisualEffectMaterial
+pkg/application const NSVisualEffectMaterialHUDWindow NSVisualEffectMaterial
+pkg/application const NSVisualEffectMaterialHeaderView NSVisualEffectMaterial
+pkg/application const NSVisualEffectMaterialLight NSVisualEffectMaterial
+pkg/application const NSVisualEffectMaterialMenu NSVisualEffectMaterial
+pkg/application const NSVisualEffectMaterialPopover NSVisualEffectMaterial
+pkg/application const NSVisualEffectMaterialSelection NSVisualEffectMaterial
+pkg/application const NSVisualEffectMaterialSheet NSVisualEffectMaterial
+pkg/application const NSVisualEffectMaterialSidebar NSVisualEffectMaterial
+pkg/application const NSVisualEffectMaterialTitlebar NSVisualEffectMaterial
+pkg/application const NSVisualEffectMaterialToolTip NSVisualEffectMaterial
+pkg/application const NSVisualEffectMaterialUnderPageBackground NSVisualEffectMaterial
+pkg/application const NSVisualEffectMaterialUnderWindowBackground NSVisualEffectMaterial
+pkg/application const NSVisualEffectMaterialWindowBackground NSVisualEffectMaterial
+pkg/application const NativeTabIconBell NativeTabIcon
+pkg/application const NativeTabIconFolder NativeTabIcon
+pkg/application const NativeTabIconGear NativeTabIcon
+pkg/application const NativeTabIconHouse NativeTabIcon
+pkg/application const NativeTabIconList NativeTabIcon
+pkg/application const NativeTabIconMagnify NativeTabIcon
+pkg/application const NativeTabIconNone NativeTabIcon
+pkg/application const NativeTabIconPerson NativeTabIcon
+pkg/application const NativeTabIconStar NativeTabIcon
+pkg/application const NewFile Role
+pkg/application const NoRole Role
+pkg/application const None BackdropType
+pkg/application const Open Role
+pkg/application const OpenDevTools Role
+pkg/application const OptionOrAltKey modifier
+pkg/application const PageLayout Role
+pkg/application const Paste Role
+pkg/application const PasteAndMatchStyle Role
+pkg/application const PathCacheHome
+pkg/application const PathConfigHome
+pkg/application const PathDataHome
+pkg/application const PathDesktop
+pkg/application const PathDocuments
+pkg/application const PathDownload
+pkg/application const PathHome PathType
+pkg/application const PathMusic
+pkg/application const PathPictures
+pkg/application const PathPublicShare
+pkg/application const PathRuntimeDir
+pkg/application const PathStateHome
+pkg/application const PathTemplates
+pkg/application const PathVideos
+pkg/application const PathsApplicationDirs
+pkg/application const PathsConfigDirs
+pkg/application const PathsDataDirs PathTypes
+pkg/application const PathsFontDirs
+pkg/application const PermissionAllow
+pkg/application const PermissionCamera
+pkg/application const PermissionClipboardRead
+pkg/application const PermissionDefault Permission
+pkg/application const PermissionDeny
+pkg/application const PermissionGeolocation
+pkg/application const PermissionMicrophone PermissionType
+pkg/application const PermissionNotifications
+pkg/application const PlatformAndroid
+pkg/application const PlatformIOS
+pkg/application const PlatformLinux
+pkg/application const PlatformMacOS Platform
+pkg/application const PlatformServer
+pkg/application const PlatformWindows
+pkg/application const Print Role
+pkg/application const QuestionDialogType
+pkg/application const Quit Role
+pkg/application const RIGHT
+pkg/application const Redo Role
+pkg/application const ReferenceError ErrorKind
+pkg/application const Reload Role
+pkg/application const ResetZoom Role
+pkg/application const Revert Role
+pkg/application const RuntimeError ErrorKind
+pkg/application const Save Role
+pkg/application const SaveAs Role
+pkg/application const ScreensGetAll
+pkg/application const ScreensGetByID
+pkg/application const ScreensGetByIndex
+pkg/application const ScreensGetCurrent
+pkg/application const ScreensGetPrimary
+pkg/application const SelectAll Role
+pkg/application const ServicesMenu Role
+pkg/application const ShiftKey modifier
+pkg/application const ShowAll Role
+pkg/application const SpeechMenu Role
+pkg/application const StartSpeaking Role
+pkg/application const StopSpeaking Role
+pkg/application const SuperKey modifier
+pkg/application const SystemDefault Theme
+pkg/application const SystemIsDarkMode
+pkg/application const TOP Alignment
+pkg/application const Tabbed BackdropType
+pkg/application const ToggleFullscreen Role
+pkg/application const TypeError ErrorKind
+pkg/application const UnHide Role
+pkg/application const Undo Role
+pkg/application const ViewMenu Role
+pkg/application const WarningDialogType
+pkg/application const WebviewGpuPolicyAlways WebviewGpuPolicy
+pkg/application const WebviewGpuPolicyNever
+pkg/application const WebviewGpuPolicyOnDemand
+pkg/application const WindowCenter
+pkg/application const WindowCentered WindowStartPosition
+pkg/application const WindowClose
+pkg/application const WindowDisableSizeConstraints
+pkg/application const WindowEnableSizeConstraints
+pkg/application const WindowFilesDropped
+pkg/application const WindowFocus
+pkg/application const WindowForceReload
+pkg/application const WindowFullscreen
+pkg/application const WindowGetScreen
+pkg/application const WindowGetZoom
+pkg/application const WindowHeight
+pkg/application const WindowHide
+pkg/application const WindowIsFocused
+pkg/application const WindowIsFullscreen
+pkg/application const WindowIsMaximised
+pkg/application const WindowIsMinimised
+pkg/application const WindowKey contextKey
+pkg/application const WindowMaximise
+pkg/application const WindowMenu Role
+pkg/application const WindowMinimise
+pkg/application const WindowName
+pkg/application const WindowOpenDevTools
+pkg/application const WindowPosition
+pkg/application const WindowPrint
+pkg/application const WindowRelativePosition
+pkg/application const WindowReload
+pkg/application const WindowResizable
+pkg/application const WindowRestore
+pkg/application const WindowSetAlwaysOnTop
+pkg/application const WindowSetBackgroundColour
+pkg/application const WindowSetFrameless
+pkg/application const WindowSetFullscreenButtonEnabled
+pkg/application const WindowSetMaxSize
+pkg/application const WindowSetMinSize
+pkg/application const WindowSetPosition
+pkg/application const WindowSetRelativePosition
+pkg/application const WindowSetResizable
+pkg/application const WindowSetScreen
+pkg/application const WindowSetSize
+pkg/application const WindowSetTitle
+pkg/application const WindowSetZoom
+pkg/application const WindowShow
+pkg/application const WindowSize
+pkg/application const WindowSnapAssist
+pkg/application const WindowStateFullscreen
+pkg/application const WindowStateMaximised
+pkg/application const WindowStateMinimised
+pkg/application const WindowStateNormal WindowState
+pkg/application const WindowToggleFrameless
+pkg/application const WindowToggleFullscreen
+pkg/application const WindowToggleMaximise
+pkg/application const WindowUnFullscreen
+pkg/application const WindowUnMaximise
+pkg/application const WindowUnMinimise
+pkg/application const WindowWidth
+pkg/application const WindowXY WindowStartPosition
+pkg/application const WindowZoom
+pkg/application const WindowZoomIn
+pkg/application const WindowZoomOut
+pkg/application const WindowZoomReset
+pkg/application const Zoom Role
+pkg/application const ZoomIn Role
+pkg/application const ZoomOut Role
+pkg/application func (*App) Capabilities() capabilities.Capabilities
+pkg/application func (*App) Config() Options
+pkg/application func (*App) Context() context.Context
+pkg/application func (*App) ExecuteJavaScript(windowID uint, js string)
+pkg/application func (*App) GetPID() int
+pkg/application func (*App) HandleStream(name string, handler StreamHandler)
+pkg/application func (*App) Hide()
+pkg/application func (*App) NewMenu() *Menu
+pkg/application func (*App) OnShutdown(f func())
+pkg/application func (*App) Quit()
+pkg/application func (*App) QuitWithError(err error)
+pkg/application func (*App) RegisterService(service Service)
+pkg/application func (*App) Run() error
+pkg/application func (*App) SetIcon(icon []byte)
+pkg/application func (*App) Show()
+pkg/application func (*ApplicationEvent) Cancel()
+pkg/application func (*ApplicationEvent) Context() *ApplicationEventContext
+pkg/application func (*ApplicationEvent) IsCancelled() bool
+pkg/application func (*Args) AsMap() *MapArgs
+pkg/application func (*Args) String() string
+pkg/application func (*Args) ToStruct(str any) error
+pkg/application func (*Args) UnmarshalJSON(data []byte) error
+pkg/application func (*AutostartManager) Disable() error
+pkg/application func (*AutostartManager) Enable() error
+pkg/application func (*AutostartManager) EnableWithOptions(opts AutostartOptions) error
+pkg/application func (*AutostartManager) IsEnabled() (bool, error)
+pkg/application func (*AutostartManager) Status() (AutostartStatus, error)
+pkg/application func (*Bindings) Add(service Service) error
+pkg/application func (*Bindings) Get(options *CallOptions) *BoundMethod
+pkg/application func (*Bindings) GetByID(id uint32) *BoundMethod
+pkg/application func (*BoundMethod) Call(ctx context.Context, args []json.RawMessage) (result any, err error)
+pkg/application func (*BoundMethod) String() string
+pkg/application func (*BrowserManager) OpenFile(path string) error
+pkg/application func (*BrowserManager) OpenURL(url string) error
+pkg/application func (*BrowserWindow) AttachModal(modalWindow Window)
+pkg/application func (*BrowserWindow) Bounds() Rect
+pkg/application func (*BrowserWindow) Center()
+pkg/application func (*BrowserWindow) ClientID() string
+pkg/application func (*BrowserWindow) Close()
+pkg/application func (*BrowserWindow) DisableSizeConstraints()
+pkg/application func (*BrowserWindow) DispatchWailsEvent(event *CustomEvent)
+pkg/application func (*BrowserWindow) EmitEvent(name string, data ...any) bool
+pkg/application func (*BrowserWindow) EnableSizeConstraints()
+pkg/application func (*BrowserWindow) Error(message string, args ...any)
+pkg/application func (*BrowserWindow) ExecJS(js string)
+pkg/application func (*BrowserWindow) Flash(enabled bool)
+pkg/application func (*BrowserWindow) Focus()
+pkg/application func (*BrowserWindow) ForceReload()
+pkg/application func (*BrowserWindow) Fullscreen() Window
+pkg/application func (*BrowserWindow) GetBorderSizes() *LRTB
+pkg/application func (*BrowserWindow) GetScreen() (*Screen, error)
+pkg/application func (*BrowserWindow) GetZoom() float64
+pkg/application func (*BrowserWindow) HandleKeyEvent(acceleratorString string)
+pkg/application func (*BrowserWindow) HandleMessage(message string)
+pkg/application func (*BrowserWindow) HandleWindowEvent(id uint)
+pkg/application func (*BrowserWindow) Height() int
+pkg/application func (*BrowserWindow) Hide() Window
+pkg/application func (*BrowserWindow) HideMenuBar()
+pkg/application func (*BrowserWindow) ID() uint
+pkg/application func (*BrowserWindow) Info(message string, args ...any)
+pkg/application func (*BrowserWindow) InitiateFrontendDropProcessing(filenames []string, x int, y int)
+pkg/application func (*BrowserWindow) IsFocused() bool
+pkg/application func (*BrowserWindow) IsFullscreen() bool
+pkg/application func (*BrowserWindow) IsIgnoreMouseEvents() bool
+pkg/application func (*BrowserWindow) IsMaximised() bool
+pkg/application func (*BrowserWindow) IsMinimised() bool
+pkg/application func (*BrowserWindow) IsVisible() bool
+pkg/application func (*BrowserWindow) Maximise() Window
+pkg/application func (*BrowserWindow) Minimise() Window
+pkg/application func (*BrowserWindow) Name() string
+pkg/application func (*BrowserWindow) NativeWindow() unsafe.Pointer
+pkg/application func (*BrowserWindow) OnWindowEvent(eventType events.WindowEventType, callback func(event *WindowEvent)) func()
+pkg/application func (*BrowserWindow) OpenContextMenu(data *ContextMenuData)
+pkg/application func (*BrowserWindow) OpenDevTools()
+pkg/application func (*BrowserWindow) Position() (int, int)
+pkg/application func (*BrowserWindow) Print() error
+pkg/application func (*BrowserWindow) RegisterHook(eventType events.WindowEventType, callback func(event *WindowEvent)) func()
+pkg/application func (*BrowserWindow) RelativePosition() (int, int)
+pkg/application func (*BrowserWindow) Reload()
+pkg/application func (*BrowserWindow) Resizable() bool
+pkg/application func (*BrowserWindow) Restore()
+pkg/application func (*BrowserWindow) Run()
+pkg/application func (*BrowserWindow) SetAlwaysOnTop(b2 bool) Window
+pkg/application func (*BrowserWindow) SetBackgroundColour(colour RGBA) Window
+pkg/application func (*BrowserWindow) SetBounds(bounds Rect)
+pkg/application func (*BrowserWindow) SetCloseButtonState(state ButtonState) Window
+pkg/application func (*BrowserWindow) SetContentProtection(protection bool) Window
+pkg/application func (*BrowserWindow) SetEnabled(enabled bool)
+pkg/application func (*BrowserWindow) SetFrameless(frameless bool) Window
+pkg/application func (*BrowserWindow) SetFullscreenButtonState(state ButtonState) Window
+pkg/application func (*BrowserWindow) SetHTML(html string) Window
+pkg/application func (*BrowserWindow) SetIgnoreMouseEvents(ignore bool) Window
+pkg/application func (*BrowserWindow) SetMaxSize(maxWidth, maxHeight int) Window
+pkg/application func (*BrowserWindow) SetMaximiseButtonState(state ButtonState) Window
+pkg/application func (*BrowserWindow) SetMenu(menu *Menu)
+pkg/application func (*BrowserWindow) SetMinSize(minWidth, minHeight int) Window
+pkg/application func (*BrowserWindow) SetMinimiseButtonState(state ButtonState) Window
+pkg/application func (*BrowserWindow) SetPosition(x, y int)
+pkg/application func (*BrowserWindow) SetRelativePosition(x, y int) Window
+pkg/application func (*BrowserWindow) SetResizable(b2 bool) Window
+pkg/application func (*BrowserWindow) SetScreen(screen *Screen) Window
+pkg/application func (*BrowserWindow) SetSize(width, height int) Window
+pkg/application func (*BrowserWindow) SetTitle(title string) Window
+pkg/application func (*BrowserWindow) SetURL(s string) Window
+pkg/application func (*BrowserWindow) SetZoom(magnification float64) Window
+pkg/application func (*BrowserWindow) Show() Window
+pkg/application func (*BrowserWindow) ShowMenuBar()
+pkg/application func (*BrowserWindow) Size() (width int, height int)
+pkg/application func (*BrowserWindow) SnapAssist()
+pkg/application func (*BrowserWindow) ToggleFrameless()
+pkg/application func (*BrowserWindow) ToggleFullscreen()
+pkg/application func (*BrowserWindow) ToggleMaximise()
+pkg/application func (*BrowserWindow) ToggleMenuBar()
+pkg/application func (*BrowserWindow) UnFullscreen()
+pkg/application func (*BrowserWindow) UnMaximise()
+pkg/application func (*BrowserWindow) UnMinimise()
+pkg/application func (*BrowserWindow) Width() int
+pkg/application func (*BrowserWindow) Zoom()
+pkg/application func (*BrowserWindow) ZoomIn()
+pkg/application func (*BrowserWindow) ZoomOut()
+pkg/application func (*BrowserWindow) ZoomReset() Window
+pkg/application func (*Button) OnClick(callback func()) *Button
+pkg/application func (*Button) SetAsCancel() *Button
+pkg/application func (*Button) SetAsDefault() *Button
+pkg/application func (*CallError) Error() string
+pkg/application func (*Calloc) Free()
+pkg/application func (*Calloc) String(in string) *C.char
+pkg/application func (*Calloc) String(in string) *_Ctype_char
+pkg/application func (*Calloc) String(value string) *int8
+pkg/application func (*Clipboard) SetText(text string) bool
+pkg/application func (*Clipboard) Text() (string, bool)
+pkg/application func (*ClipboardManager) SetText(text string) bool
+pkg/application func (*ClipboardManager) Text() (string, bool)
+pkg/application func (*Context) ClickedMenuItem() *MenuItem
+pkg/application func (*Context) ContextMenuData() string
+pkg/application func (*Context) IsChecked() bool
+pkg/application func (*ContextMenu) Destroy()
+pkg/application func (*ContextMenu) Update()
+pkg/application func (*ContextMenuManager) Add(name string, menu *ContextMenu)
+pkg/application func (*ContextMenuManager) Get(name string) (*ContextMenu, bool)
+pkg/application func (*ContextMenuManager) GetAll() []*ContextMenu
+pkg/application func (*ContextMenuManager) New() *ContextMenu
+pkg/application func (*ContextMenuManager) Remove(name string)
+pkg/application func (*CustomEvent) Cancel()
+pkg/application func (*CustomEvent) IsCancelled() bool
+pkg/application func (*CustomEvent) ToJSON() string
+pkg/application func (*DialogManager) Error() *MessageDialog
+pkg/application func (*DialogManager) Info() *MessageDialog
+pkg/application func (*DialogManager) OpenFile() *OpenFileDialogStruct
+pkg/application func (*DialogManager) OpenFileWithOptions(options *OpenFileDialogOptions) *OpenFileDialogStruct
+pkg/application func (*DialogManager) Question() *MessageDialog
+pkg/application func (*DialogManager) SaveFile() *SaveFileDialogStruct
+pkg/application func (*DialogManager) SaveFileWithOptions(options *SaveFileDialogOptions) *SaveFileDialogStruct
+pkg/application func (*DialogManager) Warning() *MessageDialog
+pkg/application func (*EmbeddedWebView) Close()
+pkg/application func (*EmbeddedWebView) EvaluateJavaScript(script string, result func(string, error)) error
+pkg/application func (*EmbeddedWebView) Focus() error
+pkg/application func (*EmbeddedWebView) Navigate(raw string) error
+pkg/application func (*EmbeddedWebView) SetHTML(html string) error
+pkg/application func (*EmbeddedWebView) SetLayout(bounds Rect, visible []Rect, radius float64) error
+pkg/application func (*EnvironmentManager) GetAccentColor() string
+pkg/application func (*EnvironmentManager) HasFocusFollowsMouse() bool
+pkg/application func (*EnvironmentManager) Info() EnvironmentInfo
+pkg/application func (*EnvironmentManager) IsDarkMode() bool
+pkg/application func (*EnvironmentManager) OpenFileManager(path string, selectFile bool) error
+pkg/application func (*EventIPCTransport) DispatchWailsEvent(event *CustomEvent)
+pkg/application func (*EventManager) Emit(name string, data ...any) bool
+pkg/application func (*EventManager) EmitEvent(event *CustomEvent) bool
+pkg/application func (*EventManager) Off(name string)
+pkg/application func (*EventManager) On(name string, callback func(event *CustomEvent)) func()
+pkg/application func (*EventManager) OnApplicationEvent(eventType events.ApplicationEventType, callback func(event *ApplicationEvent)) func()
+pkg/application func (*EventManager) OnMultiple(name string, callback func(event *CustomEvent), counter int)
+pkg/application func (*EventManager) RegisterApplicationEventHook(eventType events.ApplicationEventType, callback func(event *ApplicationEvent)) func()
+pkg/application func (*EventManager) Reset()
+pkg/application func (*EventProcessor) Emit(thisEvent *CustomEvent) error
+pkg/application func (*EventProcessor) Off(eventName string)
+pkg/application func (*EventProcessor) OffAll()
+pkg/application func (*EventProcessor) On(eventName string, callback func(event *CustomEvent)) func()
+pkg/application func (*EventProcessor) OnMultiple(eventName string, callback func(event *CustomEvent), counter int) func()
+pkg/application func (*EventProcessor) Once(eventName string, callback func(event *CustomEvent)) func()
+pkg/application func (*EventProcessor) RegisterHook(eventName string, callback func(*CustomEvent)) func()
+pkg/application func (*FatalError) Error() string
+pkg/application func (*FatalError) Internal() bool
+pkg/application func (*FatalError) Unwrap() error
+pkg/application func (*GlobalShortcutManager) GetAll() []string
+pkg/application func (*GlobalShortcutManager) IsRegistered(accelerator string) bool
+pkg/application func (*GlobalShortcutManager) Register(accelerator string, callback func()) error
+pkg/application func (*GlobalShortcutManager) Unregister(accelerator string) error
+pkg/application func (*GlobalShortcutManager) UnregisterAll() error
+pkg/application func (*HTTPTransport) Handler() func(next http.Handler) http.Handler
+pkg/application func (*HTTPTransport) JSClient() []byte
+pkg/application func (*HTTPTransport) Start(ctx context.Context, processor *MessageProcessor) error
+pkg/application func (*HTTPTransport) Stop() error
+pkg/application func (*KeyBindingManager) Add(accelerator string, callback func(window Window))
+pkg/application func (*KeyBindingManager) GetAll() []*KeyBinding
+pkg/application func (*KeyBindingManager) Process(accelerator string, window Window) bool
+pkg/application func (*KeyBindingManager) Remove(accelerator string)
+pkg/application func (*MapArgs) Bool(s string) *bool
+pkg/application func (*MapArgs) Float64(s string) *float64
+pkg/application func (*MapArgs) Int(s string) *int
+pkg/application func (*MapArgs) String(key string) *string
+pkg/application func (*MapArgs) UInt(s string) *uint
+pkg/application func (*MapArgs) UInt8(s string) *uint8
+pkg/application func (*Menu) Add(label string) *MenuItem
+pkg/application func (*Menu) AddCheckbox(label string, enabled bool) *MenuItem
+pkg/application func (*Menu) AddRadio(label string, enabled bool) *MenuItem
+pkg/application func (*Menu) AddRole(role Role) *Menu
+pkg/application func (*Menu) AddSectionHeader(label string)
+pkg/application func (*Menu) AddSeparator()
+pkg/application func (*Menu) AddSubmenu(s string) *Menu
+pkg/application func (*Menu) Append(in *Menu)
+pkg/application func (*Menu) Clear()
+pkg/application func (*Menu) Clone() *Menu
+pkg/application func (*Menu) Destroy()
+pkg/application func (*Menu) FindByLabel(label string) *MenuItem
+pkg/application func (*Menu) FindByRole(role Role) *MenuItem
+pkg/application func (*Menu) ItemAt(index int) *MenuItem
+pkg/application func (*Menu) Prepend(in *Menu)
+pkg/application func (*Menu) RemoveMenuItem(target *MenuItem)
+pkg/application func (*Menu) SetLabel(label string)
+pkg/application func (*Menu) Update()
+pkg/application func (*MenuItem) Checked() bool
+pkg/application func (*MenuItem) Clone() *MenuItem
+pkg/application func (*MenuItem) Destroy()
+pkg/application func (*MenuItem) Enabled() bool
+pkg/application func (*MenuItem) GetAccelerator() string
+pkg/application func (*MenuItem) GetSubmenu() *Menu
+pkg/application func (*MenuItem) Hidden() bool
+pkg/application func (*MenuItem) IsCheckbox() bool
+pkg/application func (*MenuItem) IsRadio() bool
+pkg/application func (*MenuItem) IsSeparator() bool
+pkg/application func (*MenuItem) IsSubmenu() bool
+pkg/application func (*MenuItem) Label() string
+pkg/application func (*MenuItem) OnClick(f func(*Context)) *MenuItem
+pkg/application func (*MenuItem) RemoveAccelerator()
+pkg/application func (*MenuItem) SetAccelerator(shortcut string) *MenuItem
+pkg/application func (*MenuItem) SetBitmap(bitmap []byte) *MenuItem
+pkg/application func (*MenuItem) SetChecked(checked bool) *MenuItem
+pkg/application func (*MenuItem) SetEnabled(enabled bool) *MenuItem
+pkg/application func (*MenuItem) SetHidden(hidden bool) *MenuItem
+pkg/application func (*MenuItem) SetLabel(s string) *MenuItem
+pkg/application func (*MenuItem) SetRole(role Role) *MenuItem
+pkg/application func (*MenuItem) SetTooltip(s string) *MenuItem
+pkg/application func (*MenuItem) Tooltip() string
+pkg/application func (*MenuManager) GetApplicationMenu() *Menu
+pkg/application func (*MenuManager) New() *Menu
+pkg/application func (*MenuManager) Set(menu *Menu)
+pkg/application func (*MenuManager) SetApplicationMenu(menu *Menu)
+pkg/application func (*MenuManager) ShowAbout()
+pkg/application func (*MessageDialog) AddButton(s string) *Button
+pkg/application func (*MessageDialog) AddButtons(buttons []*Button) *MessageDialog
+pkg/application func (*MessageDialog) AttachToWindow(window Window) *MessageDialog
+pkg/application func (*MessageDialog) SetCancelButton(button *Button) *MessageDialog
+pkg/application func (*MessageDialog) SetDefaultButton(button *Button) *MessageDialog
+pkg/application func (*MessageDialog) SetIcon(icon []byte) *MessageDialog
+pkg/application func (*MessageDialog) SetMessage(message string) *MessageDialog
+pkg/application func (*MessageDialog) SetTitle(title string) *MessageDialog
+pkg/application func (*MessageDialog) Show()
+pkg/application func (*MessageProcessor) CancelWindowCalls(windowID uint)
+pkg/application func (*MessageProcessor) Debug(message string, args ...any)
+pkg/application func (*MessageProcessor) Error(message string, args ...any)
+pkg/application func (*MessageProcessor) HandleRuntimeCallWithIDs(ctx context.Context, req *RuntimeRequest) (resp any, err error)
+pkg/application func (*NotchWindow) Close()
+pkg/application func (*NotchWindow) Hide() *NotchWindow
+pkg/application func (*NotchWindow) Show() *NotchWindow
+pkg/application func (*NotchWindow) Visibility() bool
+pkg/application func (*OpenFileDialogStruct) AddFilter(displayName, pattern string) *OpenFileDialogStruct
+pkg/application func (*OpenFileDialogStruct) AllowsOtherFileTypes(allowsOtherFileTypes bool) *OpenFileDialogStruct
+pkg/application func (*OpenFileDialogStruct) AttachToWindow(window Window) *OpenFileDialogStruct
+pkg/application func (*OpenFileDialogStruct) CanChooseDirectories(canChooseDirectories bool) *OpenFileDialogStruct
+pkg/application func (*OpenFileDialogStruct) CanChooseFiles(canChooseFiles bool) *OpenFileDialogStruct
+pkg/application func (*OpenFileDialogStruct) CanCreateDirectories(canCreateDirectories bool) *OpenFileDialogStruct
+pkg/application func (*OpenFileDialogStruct) CanSelectHiddenExtension(canSelectHiddenExtension bool) *OpenFileDialogStruct
+pkg/application func (*OpenFileDialogStruct) HideExtension(hideExtension bool) *OpenFileDialogStruct
+pkg/application func (*OpenFileDialogStruct) PromptForMultipleSelection() ([]string, error)
+pkg/application func (*OpenFileDialogStruct) PromptForSingleSelection() (string, error)
+pkg/application func (*OpenFileDialogStruct) ResolvesAliases(resolvesAliases bool) *OpenFileDialogStruct
+pkg/application func (*OpenFileDialogStruct) SetButtonText(text string) *OpenFileDialogStruct
+pkg/application func (*OpenFileDialogStruct) SetDirectory(directory string) *OpenFileDialogStruct
+pkg/application func (*OpenFileDialogStruct) SetMessage(message string) *OpenFileDialogStruct
+pkg/application func (*OpenFileDialogStruct) SetOptions(options *OpenFileDialogOptions)
+pkg/application func (*OpenFileDialogStruct) SetTitle(title string) *OpenFileDialogStruct
+pkg/application func (*OpenFileDialogStruct) ShowHiddenFiles(showHiddenFiles bool) *OpenFileDialogStruct
+pkg/application func (*OpenFileDialogStruct) TreatsFilePackagesAsDirectories(treatsFilePackagesAsDirectories bool) *OpenFileDialogStruct
+pkg/application func (*Parameter) IsError() bool
+pkg/application func (*Parameter) IsType(typename string) bool
+pkg/application func (*RadioGroup) Add(id int, item *MenuItem)
+pkg/application func (*RadioGroup) Bounds() (int, int)
+pkg/application func (*RadioGroup) MenuID(item *MenuItem) int
+pkg/application func (*SaveFileDialogStruct) AddFilter(displayName, pattern string) *SaveFileDialogStruct
+pkg/application func (*SaveFileDialogStruct) AllowsOtherFileTypes(allowOtherFileTypes bool) *SaveFileDialogStruct
+pkg/application func (*SaveFileDialogStruct) AttachToWindow(window Window) *SaveFileDialogStruct
+pkg/application func (*SaveFileDialogStruct) CanCreateDirectories(canCreateDirectories bool) *SaveFileDialogStruct
+pkg/application func (*SaveFileDialogStruct) CanSelectHiddenExtension(canSelectHiddenExtension bool) *SaveFileDialogStruct
+pkg/application func (*SaveFileDialogStruct) HideExtension(hideExtension bool) *SaveFileDialogStruct
+pkg/application func (*SaveFileDialogStruct) PromptForSingleSelection() (string, error)
+pkg/application func (*SaveFileDialogStruct) SetButtonText(text string) *SaveFileDialogStruct
+pkg/application func (*SaveFileDialogStruct) SetDirectory(directory string) *SaveFileDialogStruct
+pkg/application func (*SaveFileDialogStruct) SetFilename(filename string) *SaveFileDialogStruct
+pkg/application func (*SaveFileDialogStruct) SetMessage(message string) *SaveFileDialogStruct
+pkg/application func (*SaveFileDialogStruct) SetOptions(options *SaveFileDialogOptions)
+pkg/application func (*SaveFileDialogStruct) ShowHiddenFiles(showHiddenFiles bool) *SaveFileDialogStruct
+pkg/application func (*SaveFileDialogStruct) TreatsFilePackagesAsDirectories(treatsFilePackagesAsDirectories bool) *SaveFileDialogStruct
+pkg/application func (*ScreenManager) DipToPhysicalPoint(dipPoint Point) Point
+pkg/application func (*ScreenManager) DipToPhysicalRect(dipRect Rect) Rect
+pkg/application func (*ScreenManager) GetAll() []*Screen
+pkg/application func (*ScreenManager) GetByID(id string) *Screen
+pkg/application func (*ScreenManager) GetByIndex(index int) *Screen
+pkg/application func (*ScreenManager) GetPrimary() *Screen
+pkg/application func (*ScreenManager) LayoutScreens(screens []*Screen) error
+pkg/application func (*ScreenManager) PhysicalToDipPoint(physicalPoint Point) Point
+pkg/application func (*ScreenManager) PhysicalToDipRect(physicalRect Rect) Rect
+pkg/application func (*ScreenManager) ScreenNearestDipPoint(dipPoint Point) *Screen
+pkg/application func (*ScreenManager) ScreenNearestDipRect(dipRect Rect) *Screen
+pkg/application func (*ScreenManager) ScreenNearestPhysicalPoint(physicalPoint Point) *Screen
+pkg/application func (*ScreenManager) ScreenNearestPhysicalRect(physicalRect Rect) *Screen
+pkg/application func (*StreamConn) Close() error
+pkg/application func (*StreamConn) Context() context.Context
+pkg/application func (*StreamConn) Name() string
+pkg/application func (*StreamConn) Receive() ([]byte, error)
+pkg/application func (*StreamConn) ReceiveJSON(v any) error
+pkg/application func (*StreamConn) Send(data []byte) error
+pkg/application func (*StreamConn) SendJSON(v any) error
+pkg/application func (*StreamConn) TrySend(data []byte) error
+pkg/application func (*StreamConn) Window() Window
+pkg/application func (*SystemTray) AttachWindow(window Window) *SystemTray
+pkg/application func (*SystemTray) Destroy()
+pkg/application func (*SystemTray) Hide()
+pkg/application func (*SystemTray) HideWindow()
+pkg/application func (*SystemTray) Label() string
+pkg/application func (*SystemTray) OnClick(handler func()) *SystemTray
+pkg/application func (*SystemTray) OnDoubleClick(handler func()) *SystemTray
+pkg/application func (*SystemTray) OnMouseEnter(handler func()) *SystemTray
+pkg/application func (*SystemTray) OnMouseLeave(handler func()) *SystemTray
+pkg/application func (*SystemTray) OnRightClick(handler func()) *SystemTray
+pkg/application func (*SystemTray) OnRightDoubleClick(handler func()) *SystemTray
+pkg/application func (*SystemTray) OpenMenu()
+pkg/application func (*SystemTray) PositionWindow(window Window, offset int) error
+pkg/application func (*SystemTray) Run()
+pkg/application func (*SystemTray) SetDarkModeIcon(icon []byte) *SystemTray
+pkg/application func (*SystemTray) SetIcon(icon []byte) *SystemTray
+pkg/application func (*SystemTray) SetIconPosition(iconPosition IconPosition) *SystemTray
+pkg/application func (*SystemTray) SetLabel(label string)
+pkg/application func (*SystemTray) SetMenu(menu *Menu) *SystemTray
+pkg/application func (*SystemTray) SetTemplateIcon(icon []byte) *SystemTray
+pkg/application func (*SystemTray) SetTooltip(tooltip string)
+pkg/application func (*SystemTray) Show()
+pkg/application func (*SystemTray) ShowMenu()
+pkg/application func (*SystemTray) ShowWindow()
+pkg/application func (*SystemTray) ToggleWindow()
+pkg/application func (*SystemTray) WindowDebounce(debounce time.Duration) *SystemTray
+pkg/application func (*SystemTray) WindowOffset(offset int) *SystemTray
+pkg/application func (*SystemTrayManager) New() *SystemTray
+pkg/application func (*WebSocketBroadcaster) DispatchWailsEvent(event *CustomEvent)
+pkg/application func (*WebSocketBroadcaster) GetBrowserWindow(clientId string) *BrowserWindow
+pkg/application func (*WebSocketBroadcaster) ServeHTTP(w http.ResponseWriter, r *http.Request)
+pkg/application func (*WebviewWindow) AsUpdaterWindow() updater.WindowHandle
+pkg/application func (*WebviewWindow) AttachModal(modalWindow Window)
+pkg/application func (*WebviewWindow) Bounds() Rect
+pkg/application func (*WebviewWindow) Center()
+pkg/application func (*WebviewWindow) Close()
+pkg/application func (*WebviewWindow) DisableSizeConstraints()
+pkg/application func (*WebviewWindow) DispatchWailsEvent(event *CustomEvent)
+pkg/application func (*WebviewWindow) EmitEvent(name string, data ...any) bool
+pkg/application func (*WebviewWindow) EnableSizeConstraints()
+pkg/application func (*WebviewWindow) Error(message string, args ...any)
+pkg/application func (*WebviewWindow) ExecJS(js string)
+pkg/application func (*WebviewWindow) FilesDropped(paths []string, x, y int, elementID string)
+pkg/application func (*WebviewWindow) Flash(enabled bool)
+pkg/application func (*WebviewWindow) Focus()
+pkg/application func (*WebviewWindow) ForceReload()
+pkg/application func (*WebviewWindow) Fullscreen() Window
+pkg/application func (*WebviewWindow) GetBorderSizes() *LRTB
+pkg/application func (*WebviewWindow) GetScreen() (*Screen, error)
+pkg/application func (*WebviewWindow) GetZoom() float64
+pkg/application func (*WebviewWindow) HandleDragEnter()
+pkg/application func (*WebviewWindow) HandleDragLeave()
+pkg/application func (*WebviewWindow) HandleDragOver(x int, y int)
+pkg/application func (*WebviewWindow) HandleKeyEvent(acceleratorString string)
+pkg/application func (*WebviewWindow) HandleMessage(message string)
+pkg/application func (*WebviewWindow) HandleWindowEvent(id uint)
+pkg/application func (*WebviewWindow) Height() int
+pkg/application func (*WebviewWindow) Hide() Window
+pkg/application func (*WebviewWindow) HideMenuBar()
+pkg/application func (*WebviewWindow) ID() uint
+pkg/application func (*WebviewWindow) Info(message string, args ...any)
+pkg/application func (*WebviewWindow) InitiateFrontendDropProcessing(filenames []string, x int, y int)
+pkg/application func (*WebviewWindow) IsFocused() bool
+pkg/application func (*WebviewWindow) IsFullscreen() bool
+pkg/application func (*WebviewWindow) IsIgnoreMouseEvents() bool
+pkg/application func (*WebviewWindow) IsMaximised() bool
+pkg/application func (*WebviewWindow) IsMinimised() bool
+pkg/application func (*WebviewWindow) IsVisible() bool
+pkg/application func (*WebviewWindow) Maximise() Window
+pkg/application func (*WebviewWindow) Minimise() Window
+pkg/application func (*WebviewWindow) Name() string
+pkg/application func (*WebviewWindow) NativeWindow() unsafe.Pointer
+pkg/application func (*WebviewWindow) OnWindowEvent( eventType events.WindowEventType, callback func(event *WindowEvent), ) func()
+pkg/application func (*WebviewWindow) OpenContextMenu(data *ContextMenuData)
+pkg/application func (*WebviewWindow) OpenDevTools()
+pkg/application func (*WebviewWindow) PhysicalBounds() Rect
+pkg/application func (*WebviewWindow) Position() (int, int)
+pkg/application func (*WebviewWindow) Print() error
+pkg/application func (*WebviewWindow) ProcessKeyBinding(accelerator string) bool
+pkg/application func (*WebviewWindow) RegisterHook( eventType events.WindowEventType, callback func(event *WindowEvent), ) func()
+pkg/application func (*WebviewWindow) RegisterKeyBinding(binding string, callback func(window Window)) *WebviewWindow
+pkg/application func (*WebviewWindow) RelativePosition() (int, int)
+pkg/application func (*WebviewWindow) Reload()
+pkg/application func (*WebviewWindow) Resizable() bool
+pkg/application func (*WebviewWindow) Restore()
+pkg/application func (*WebviewWindow) Run()
+pkg/application func (*WebviewWindow) SetAlwaysOnTop(b bool) Window
+pkg/application func (*WebviewWindow) SetBackgroundColour(colour RGBA) Window
+pkg/application func (*WebviewWindow) SetBounds(bounds Rect)
+pkg/application func (*WebviewWindow) SetCloseButtonState(state ButtonState) Window
+pkg/application func (*WebviewWindow) SetContentProtection(b bool) Window
+pkg/application func (*WebviewWindow) SetEnabled(enabled bool)
+pkg/application func (*WebviewWindow) SetFrameless(frameless bool) Window
+pkg/application func (*WebviewWindow) SetFullscreenButtonState(state ButtonState) Window
+pkg/application func (*WebviewWindow) SetHTML(html string) Window
+pkg/application func (*WebviewWindow) SetIgnoreMouseEvents(ignore bool) Window
+pkg/application func (*WebviewWindow) SetMaxSize(maxWidth, maxHeight int) Window
+pkg/application func (*WebviewWindow) SetMaximiseButtonState(state ButtonState) Window
+pkg/application func (*WebviewWindow) SetMenu(menu *Menu)
+pkg/application func (*WebviewWindow) SetMinSize(minWidth, minHeight int) Window
+pkg/application func (*WebviewWindow) SetMinimiseButtonState(state ButtonState) Window
+pkg/application func (*WebviewWindow) SetPhysicalBounds(physicalBounds Rect)
+pkg/application func (*WebviewWindow) SetPosition(x int, y int)
+pkg/application func (*WebviewWindow) SetRelativePosition(x, y int) Window
+pkg/application func (*WebviewWindow) SetResizable(b bool) Window
+pkg/application func (*WebviewWindow) SetScreen(screen *Screen) Window
+pkg/application func (*WebviewWindow) SetSize(width, height int) Window
+pkg/application func (*WebviewWindow) SetTitle(title string) Window
+pkg/application func (*WebviewWindow) SetURL(s string) Window
+pkg/application func (*WebviewWindow) SetZoom(magnification float64) Window
+pkg/application func (*WebviewWindow) Show() Window
+pkg/application func (*WebviewWindow) ShowMenuBar()
+pkg/application func (*WebviewWindow) Size() (int, int)
+pkg/application func (*WebviewWindow) SnapAssist()
+pkg/application func (*WebviewWindow) ToggleFrameless()
+pkg/application func (*WebviewWindow) ToggleFullscreen()
+pkg/application func (*WebviewWindow) ToggleMaximise()
+pkg/application func (*WebviewWindow) ToggleMenuBar()
+pkg/application func (*WebviewWindow) UnFullscreen()
+pkg/application func (*WebviewWindow) UnMaximise()
+pkg/application func (*WebviewWindow) UnMinimise()
+pkg/application func (*WebviewWindow) Width() int
+pkg/application func (*WebviewWindow) Zoom()
+pkg/application func (*WebviewWindow) ZoomIn()
+pkg/application func (*WebviewWindow) ZoomOut()
+pkg/application func (*WebviewWindow) ZoomReset() Window
+pkg/application func (*Win32Menu) Destroy()
+pkg/application func (*Win32Menu) OnMenuClose(fn func())
+pkg/application func (*Win32Menu) OnMenuOpen(fn func())
+pkg/application func (*Win32Menu) ProcessCommand(cmdMsgID int) bool
+pkg/application func (*Win32Menu) ShowAt(x int, y int)
+pkg/application func (*Win32Menu) ShowAtCursor()
+pkg/application func (*Win32Menu) Update()
+pkg/application func (*Win32Menu) UpdateMenuItem(item *MenuItem)
+pkg/application func (*WindowEvent) Cancel()
+pkg/application func (*WindowEvent) Context() *WindowEventContext
+pkg/application func (*WindowEvent) IsCancelled() bool
+pkg/application func (*WindowManager) Add(window Window)
+pkg/application func (*WindowManager) Current() Window
+pkg/application func (*WindowManager) Get(name string) (Window, bool)
+pkg/application func (*WindowManager) GetAll() []Window
+pkg/application func (*WindowManager) GetByID(id uint) (Window, bool)
+pkg/application func (*WindowManager) GetByName(name string) (Window, bool)
+pkg/application func (*WindowManager) New() *WebviewWindow
+pkg/application func (*WindowManager) NewFluidUIWindow(options FluidUIWindowOptions) *WebviewWindow
+pkg/application func (*WindowManager) NewNotchWindow(options NotchWindowOptions) *NotchWindow
+pkg/application func (*WindowManager) NewWithOptions(windowOptions WebviewWindowOptions) *WebviewWindow
+pkg/application func (*WindowManager) OnCreate(callback func(Window))
+pkg/application func (*WindowManager) Remove(windowID uint)
+pkg/application func (*WindowManager) RemoveByName(name string) bool
+pkg/application func (ApplicationEventContext) Data() map[string]any
+pkg/application func (ApplicationEventContext) Filename() string
+pkg/application func (ApplicationEventContext) HasVisibleWindows() bool
+pkg/application func (ApplicationEventContext) IsDarkMode() bool
+pkg/application func (ApplicationEventContext) OpenedFiles() []string
+pkg/application func (ApplicationEventContext) URL() string
+pkg/application func (Platform) String() string
+pkg/application func (Rect) Contains(pt Point) bool
+pkg/application func (Rect) Corner() Point
+pkg/application func (Rect) InsideCorner() Point
+pkg/application func (Rect) Intersect(otherRect Rect) Rect
+pkg/application func (Rect) IsEmpty() bool
+pkg/application func (Rect) Origin() Point
+pkg/application func (Rect) Size() Size
+pkg/application func (Screen) Origin() Point
+pkg/application func (Service) Instance() any
+pkg/application func (WebviewWindowOptions) FitContent(area Rect, measure func(width, height int) (int, int)) (int, int)
+pkg/application func (WebviewWindowOptions) SizesToContent() (width, height bool)
+pkg/application func (WindowEventContext) DropTargetDetails() *DropTargetDetails
+pkg/application func (WindowEventContext) DroppedFiles() []string
+pkg/application func AssetFileServerFS(assets fs.FS) http.Handler
+pkg/application func BundledAssetFileServer(assets fs.FS) http.Handler
+pkg/application func ChainMiddleware(middleware ...Middleware) Middleware
+pkg/application func DefaultApplicationMenu() *Menu
+pkg/application func DefaultLogger(level slog.Leveler) *slog.Logger
+pkg/application func DipToPhysicalPoint(dipPoint Point) Point
+pkg/application func DipToPhysicalRect(dipRect Rect) Rect
+pkg/application func Fatal(message string, args ...any)
+pkg/application func Get() *App
+pkg/application func GetBrowserWindow(clientId string) *BrowserWindow
+pkg/application func GetBrowserWindow(clientId string) Window
+pkg/application func GetScreenByID(id string) *Screen
+pkg/application func GetScreenByIndex(index int) *Screen
+pkg/application func HTTPTransportWithLogger(logger *slog.Logger) HTTPTransportOption
+pkg/application func HandleJSMessage(windowID C.uint, message *C.char, isMainFrame C.bool)
+pkg/application func HandleOpenFile(filePath *C.char)
+pkg/application func HandleOpenFile(goFilepath string)
+pkg/application func HandleOpenURL(urlCString *C.char)
+pkg/application func HandleOpenURL(urlString string)
+pkg/application func InvokeAsync(fn func())
+pkg/application func InvokeSync(fn func())
+pkg/application func InvokeSyncWithError(fn func() error) (err error)
+pkg/application func InvokeSyncWithResultAndError[T any](fn func() (T, error)) (res T, err error)
+pkg/application func InvokeSyncWithResultAndOther[T any, U any](fn func() (T, U)) (res T, other U)
+pkg/application func InvokeSyncWithResult[T any](fn func() T) (res T)
+pkg/application func Java_com_wails_app_WailsBridge_nativeConfigureDev(env *C.JNIEnv, obj C.jobject, url, ready, token C.jstring)
+pkg/application func Java_com_wails_app_WailsBridge_nativeDialogCallback(env *C.JNIEnv, obj C.jobject, callbackID C.jint, buttonIndex C.jint)
+pkg/application func Java_com_wails_app_WailsBridge_nativeEmitEvent(env *C.JNIEnv, obj C.jobject, jname C.jstring, jjson C.jstring)
+pkg/application func Java_com_wails_app_WailsBridge_nativeEmitSystemEvent(env *C.JNIEnv, obj C.jobject, jname C.jstring, jjson C.jstring)
+pkg/application func Java_com_wails_app_WailsBridge_nativeFilePickerDone(env *C.JNIEnv, obj C.jobject, callbackID C.jint)
+pkg/application func Java_com_wails_app_WailsBridge_nativeFilePickerResult(env *C.JNIEnv, obj C.jobject, callbackID C.jint, jpath C.jstring)
+pkg/application func Java_com_wails_app_WailsBridge_nativeGetAssetMimeType(env *C.JNIEnv, obj C.jobject, jpath C.jstring) C.jstring
+pkg/application func Java_com_wails_app_WailsBridge_nativeHandleMessage(env *C.JNIEnv, obj C.jobject, jmessage C.jstring) C.jstring
+pkg/application func Java_com_wails_app_WailsBridge_nativeHandleRuntimeCall(env *C.JNIEnv, obj C.jobject, jpayload C.jstring) C.jstring
+pkg/application func Java_com_wails_app_WailsBridge_nativeInit(env *C.JNIEnv, obj C.jobject, bridge C.jobject)
+pkg/application func Java_com_wails_app_WailsBridge_nativeMainThreadCallback(env *C.JNIEnv, obj C.jobject, callbackID C.jint)
+pkg/application func Java_com_wails_app_WailsBridge_nativeOnLowMemory(env *C.JNIEnv, obj C.jobject)
+pkg/application func Java_com_wails_app_WailsBridge_nativeOnPageFinished(env *C.JNIEnv, obj C.jobject, jurl C.jstring)
+pkg/application func Java_com_wails_app_WailsBridge_nativeOnPause(env *C.JNIEnv, obj C.jobject)
+pkg/application func Java_com_wails_app_WailsBridge_nativeOnResume(env *C.JNIEnv, obj C.jobject)
+pkg/application func Java_com_wails_app_WailsBridge_nativeOnStart(env *C.JNIEnv, obj C.jobject)
+pkg/application func Java_com_wails_app_WailsBridge_nativeOnStop(env *C.JNIEnv, obj C.jobject)
+pkg/application func Java_com_wails_app_WailsBridge_nativeServeAsset(env *C.JNIEnv, obj C.jobject, jpath C.jstring, jmethod C.jstring, jheaders C.jstring) C.jbyteArray
+pkg/application func Java_com_wails_app_WailsBridge_nativeShutdown(env *C.JNIEnv, obj C.jobject)
+pkg/application func LogInfo(source *C.char, message *C.char)
+pkg/application func New(appOptions Options) *App
+pkg/application func NewAboutMenuItem() *MenuItem
+pkg/application func NewAppMenu() *MenuItem
+pkg/application func NewApplicationMenu(parent *windowsWebviewWindow, inputMenu *Menu) *Win32Menu
+pkg/application func NewBindings(marshalError func(error) []byte, aliases map[uint32]uint32) *Bindings
+pkg/application func NewBringAllToFrontMenuItem() *MenuItem
+pkg/application func NewBrowserWindow(id uint, clientID string) *BrowserWindow
+pkg/application func NewCalloc() *Calloc
+pkg/application func NewCloseMenuItem() *MenuItem
+pkg/application func NewContextMenu(name string) *ContextMenu
+pkg/application func NewCopyMenuItem() *MenuItem
+pkg/application func NewCutMenuItem() *MenuItem
+pkg/application func NewDeleteMenuItem() *MenuItem
+pkg/application func NewEditMenu() *MenuItem
+pkg/application func NewEmbeddedWebView(parent *WebviewWindow, options EmbeddedWebViewOptions) (*EmbeddedWebView, error)
+pkg/application func NewFileMenu() *MenuItem
+pkg/application func NewFindAndReplaceMenuItem() *MenuItem
+pkg/application func NewFindMenuItem() *MenuItem
+pkg/application func NewFindNextMenuItem() *MenuItem
+pkg/application func NewFindPreviousMenuItem() *MenuItem
+pkg/application func NewForceReloadMenuItem() *MenuItem
+pkg/application func NewFrontMenuItem() *MenuItem
+pkg/application func NewFullScreenMenuItem() *MenuItem
+pkg/application func NewHTTPTransport(opts ...HTTPTransportOption) *HTTPTransport
+pkg/application func NewHelpMenu() *MenuItem
+pkg/application func NewHelpMenuItem() *MenuItem
+pkg/application func NewHideMenuItem() *MenuItem
+pkg/application func NewHideOthersMenuItem() *MenuItem
+pkg/application func NewIconFromResource(instance w32.HINSTANCE, resId uint16) (w32.HICON, error)
+pkg/application func NewMenu() *Menu
+pkg/application func NewMenuFromItems(item *MenuItem, items ...*MenuItem) *Menu
+pkg/application func NewMenuItem(label string) *MenuItem
+pkg/application func NewMenuItemCheckbox(label string, checked bool) *MenuItem
+pkg/application func NewMenuItemRadio(label string, checked bool) *MenuItem
+pkg/application func NewMenuItemSeparator() *MenuItem
+pkg/application func NewMessageProcessor(logger *slog.Logger) *MessageProcessor
+pkg/application func NewMinimiseMenuItem() *MenuItem
+pkg/application func NewNewFileMenuItem() *MenuItem
+pkg/application func NewOpenDevToolsMenuItem() *MenuItem
+pkg/application func NewOpenMenuItem() *MenuItem
+pkg/application func NewPageLayoutMenuItem() *MenuItem
+pkg/application func NewPasteAndMatchStyleMenuItem() *MenuItem
+pkg/application func NewPasteMenuItem() *MenuItem
+pkg/application func NewPopupMenu(parent w32.HWND, inputMenu *Menu) *Win32Menu
+pkg/application func NewPrintMenuItem() *MenuItem
+pkg/application func NewQuitMenuItem() *MenuItem
+pkg/application func NewRGB(red, green, blue uint8) RGBA
+pkg/application func NewRGBA(red, green, blue, alpha uint8) RGBA
+pkg/application func NewRGBPtr(red, green, blue uint8) *uint32
+pkg/application func NewRedoMenuItem() *MenuItem
+pkg/application func NewReloadMenuItem() *MenuItem
+pkg/application func NewRevertMenuItem() *MenuItem
+pkg/application func NewRole(role Role) *MenuItem
+pkg/application func NewSaveAsMenuItem() *MenuItem
+pkg/application func NewSaveMenuItem() *MenuItem
+pkg/application func NewSelectAllMenuItem() *MenuItem
+pkg/application func NewServiceWithOptions[T any](instance *T, options ServiceOptions) Service
+pkg/application func NewService[T any](instance *T) Service
+pkg/application func NewServicesMenu() *MenuItem
+pkg/application func NewShowAllMenuItem() *MenuItem
+pkg/application func NewSpeechMenu() *MenuItem
+pkg/application func NewStartSpeakingMenuItem() *MenuItem
+pkg/application func NewStopSpeakingMenuItem() *MenuItem
+pkg/application func NewSubMenuItem(label string) *MenuItem
+pkg/application func NewSubmenu(s string, items *Menu) *MenuItem
+pkg/application func NewToggleFullscreenMenuItem() *MenuItem
+pkg/application func NewUndoMenuItem() *MenuItem
+pkg/application func NewUnhideMenuItem() *MenuItem
+pkg/application func NewViewMenu() *MenuItem
+pkg/application func NewWailsEventProcessor(dispatchEventToWindows func(*CustomEvent)) *EventProcessor
+pkg/application func NewWebSocketBroadcaster(app *App) *WebSocketBroadcaster
+pkg/application func NewWindow(options WebviewWindowOptions) *WebviewWindow
+pkg/application func NewWindowEvent() *WindowEvent
+pkg/application func NewWindowMenu() *MenuItem
+pkg/application func NewZoomInMenuItem() *MenuItem
+pkg/application func NewZoomMenuItem() *MenuItem
+pkg/application func NewZoomOutMenuItem() *MenuItem
+pkg/application func NewZoomResetMenuItem() *MenuItem
+pkg/application func Path(selector PathType) string
+pkg/application func Paths(selector PathTypes) []string
+pkg/application func PhysicalToDipPoint(physicalPoint Point) Point
+pkg/application func PhysicalToDipRect(physicalRect Rect) Rect
+pkg/application func RegisterAndroidMain(mainFunc func())
+pkg/application func RegisterBindingMethodID(method any, id uint32)
+pkg/application func RegisterEvent[Data any](name string)
+pkg/application func ScaleWithDPI(pixels int, dpi uint) int
+pkg/application func ScreenNearestDipPoint(dipPoint Point) *Screen
+pkg/application func ScreenNearestDipRect(dipRect Rect) *Screen
+pkg/application func ScreenNearestPhysicalPoint(physicalPoint Point) *Screen
+pkg/application func ScreenNearestPhysicalRect(physicalRect Rect) *Screen
+pkg/application func ServeAssetRequest(windowID C.uint, urlSchemeTask unsafe.Pointer)
+pkg/application func ToARGB(img *image.RGBA) (int, int, []byte)
+pkg/application func UnregisterBindingMethodID(method any)
+pkg/application func ValidateAndSanitizeURL(rawURL string) (string, error)
+pkg/application type ActivationPolicy int
+pkg/application type Alignment int
+pkg/application type AndroidOptions struct
+pkg/application type App struct
+pkg/application type ApplicationEvent struct
+pkg/application type ApplicationEventContext struct
+pkg/application type Args struct
+pkg/application type AssetOptions struct
+pkg/application type AssetServerTransport interface
+pkg/application type AutostartManager struct
+pkg/application type AutostartOptions struct
+pkg/application type AutostartStatus struct
+pkg/application type AutostartStrategy string
+pkg/application type BackdropType int32
+pkg/application type BackgroundType int
+pkg/application type Bindings struct
+pkg/application type BoundMethod struct
+pkg/application type BrowserManager struct
+pkg/application type BrowserWindow struct
+pkg/application type Button struct
+pkg/application type ButtonState int
+pkg/application type CGFloat = float64
+pkg/application type CGPoint struct
+pkg/application type CGRect struct
+pkg/application type CGSize struct
+pkg/application type CallError struct
+pkg/application type CallOptions struct
+pkg/application type Calloc struct
+pkg/application type Clipboard struct
+pkg/application type ClipboardManager struct
+pkg/application type Content interface
+pkg/application type Context struct
+pkg/application type ContextMenu struct
+pkg/application type ContextMenuData struct
+pkg/application type ContextMenuManager struct
+pkg/application type CoreWebView2PermissionKind uint32
+pkg/application type CoreWebView2PermissionState uint32
+pkg/application type CustomEvent struct
+pkg/application type DialogManager struct
+pkg/application type DialogType int
+pkg/application type DropTargetDetails struct
+pkg/application type EditAction int
+pkg/application type ElementDetailsPayload struct
+pkg/application type EmbeddedWebView struct
+pkg/application type EmbeddedWebViewOptions struct
+pkg/application type EnvironmentInfo struct
+pkg/application type EnvironmentManager struct
+pkg/application type ErrorKind string
+pkg/application type EventIPCTransport struct
+pkg/application type EventListener struct
+pkg/application type EventManager struct
+pkg/application type EventProcessor struct
+pkg/application type FatalError struct
+pkg/application type FileFilter struct
+pkg/application type FluidUIWindowOptions struct
+pkg/application type GSList C.GSList
+pkg/application type GSList _Ctype_GSList
+pkg/application type GSList struct
+pkg/application type GSListPointer *GSList
+pkg/application type GlobalShortcutManager struct
+pkg/application type HTTPTransport struct
+pkg/application type HTTPTransportOption func(*HTTPTransport)
+pkg/application type IOSOptions struct
+pkg/application type IconPosition int
+pkg/application type KeyBinding struct
+pkg/application type KeyBindingManager struct
+pkg/application type LRTB struct
+pkg/application type LinuxMenuStyle int
+pkg/application type LinuxOptions struct
+pkg/application type LinuxWindow struct
+pkg/application type MacAppearanceType string
+pkg/application type MacBackdrop int
+pkg/application type MacLiquidGlass struct
+pkg/application type MacLiquidGlassStyle int
+pkg/application type MacOptions struct
+pkg/application type MacPanelPreferences struct
+pkg/application type MacTitleBar struct
+pkg/application type MacToolbarStyle int
+pkg/application type MacWebviewPreferences struct
+pkg/application type MacWindow struct
+pkg/application type MacWindowClass int
+pkg/application type MacWindowCollectionBehavior int
+pkg/application type MacWindowCornerType int
+pkg/application type MacWindowLevel string
+pkg/application type MacWindowTabbingMode int
+pkg/application type MapArgs struct
+pkg/application type Menu struct
+pkg/application type MenuBarTheme struct
+pkg/application type MenuItem struct
+pkg/application type MenuManager struct
+pkg/application type MessageDialog struct
+pkg/application type MessageDialogOptions struct
+pkg/application type MessageProcessor struct
+pkg/application type Middleware func(next http.Handler) http.Handler
+pkg/application type MobileManager interface
+pkg/application type NSEdgeInsets struct
+pkg/application type NSPoint = CGPoint
+pkg/application type NSRange struct
+pkg/application type NSRect = CGRect
+pkg/application type NSSize = CGSize
+pkg/application type NSVisualEffectMaterial int
+pkg/application type NativeContentOptions struct
+pkg/application type NativeTabIcon string
+pkg/application type NativeTabItem struct
+pkg/application type NotchWindow struct
+pkg/application type NotchWindowOptions struct
+pkg/application type OffsetReference int
+pkg/application type OpenFileDialogOptions struct
+pkg/application type OpenFileDialogStruct struct
+pkg/application type Options struct
+pkg/application type OriginInfo struct
+pkg/application type PX struct
+pkg/application type PanicDetails struct
+pkg/application type Parameter struct
+pkg/application type PathType int
+pkg/application type PathTypes int
+pkg/application type Permission uint8
+pkg/application type PermissionType uint8
+pkg/application type Platform int
+pkg/application type Point struct
+pkg/application type RGBA struct
+pkg/application type RadioGroup []*RadioGroupMember
+pkg/application type RadioGroupMember struct
+pkg/application type Rect struct
+pkg/application type Role uint
+pkg/application type RuntimeRequest struct
+pkg/application type SaveFileDialogOptions struct
+pkg/application type SaveFileDialogStruct struct
+pkg/application type Screen struct
+pkg/application type ScreenManager struct
+pkg/application type ScreenPlacement struct
+pkg/application type SecondInstanceData struct
+pkg/application type ServerOptions struct
+pkg/application type Service struct
+pkg/application type ServiceName interface
+pkg/application type ServiceOptions struct
+pkg/application type ServiceShutdown interface
+pkg/application type ServiceStartup interface
+pkg/application type SingleInstanceOptions struct
+pkg/application type Size struct
+pkg/application type StreamConn struct
+pkg/application type StreamHandler func(*StreamConn)
+pkg/application type SystemTray struct
+pkg/application type SystemTrayLabelPart struct
+pkg/application type SystemTrayManager struct
+pkg/application type TLSOptions struct
+pkg/application type TextTheme struct
+pkg/application type Theme int
+pkg/application type ThemeSettings struct
+pkg/application type Transport interface
+pkg/application type TransportHTTPHandler interface
+pkg/application type Void interface
+pkg/application type WailsEventListener interface
+pkg/application type WebSocketBroadcaster struct
+pkg/application type WebviewGpuPolicy int
+pkg/application type WebviewWindow struct
+pkg/application type WebviewWindowOptions struct
+pkg/application type Win32Menu struct
+pkg/application type Window interface
+pkg/application type WindowAttachConfig struct
+pkg/application type WindowEvent struct
+pkg/application type WindowEventContext struct
+pkg/application type WindowEventListener struct
+pkg/application type WindowManager struct
+pkg/application type WindowStartPosition int
+pkg/application type WindowState int
+pkg/application type WindowTheme struct
+pkg/application type WindowsOptions struct
+pkg/application type WindowsWindow struct
+pkg/application var AlphaAssets
+pkg/application var Android androidManager
+pkg/application var BuildInfo *debug.BuildInfo
+pkg/application var BuildSettings map[string]string
+pkg/application var DefaultServiceOptions
+pkg/application var Disabled
+pkg/application var Enabled
+pkg/application var ErrAutostartNotSupported
+pkg/application var ErrNoWebContent
+pkg/application var ErrSecureStorageUnsupported
+pkg/application var ErrStreamClosed
+pkg/application var ErrStreamFull
+pkg/application var ErrStreamTooLarge
+pkg/application var IOS iosManager
+pkg/application var MacTitleBarDefault
+pkg/application var MacTitleBarHidden
+pkg/application var MacTitleBarHiddenInset
+pkg/application var MacTitleBarHiddenInsetUnified
+pkg/application var Mobile MobileManager
+pkg/application var System systemManager
+pkg/application var SystemTrayLabelParser func(label string) ([]SystemTrayLabelPart, error)
+pkg/application var VirtualKeyCodes

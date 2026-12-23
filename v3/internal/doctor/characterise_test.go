@@ -99,7 +99,7 @@ esac`
 			t.Setenv("HOME", root)
 			c.setup(t, bin, root)
 			result, ok := map[string]string{}, true
-			checkCommonDependencies(result, &ok)
+			checkCommonDependencies(result, &ok, false)
 			fmt.Fprintf(&out, "[%s] ok=%t\n%s", c.name, ok, dumpMap(result, root))
 		})
 	}
@@ -150,7 +150,7 @@ func TestPlatformDependenciesGolden(t *testing.T) {
 	bin := newPath(t)
 	stub(t, bin, "apt", aptStub)
 	result, ok := map[string]string{}, true
-	checkPlatformDependencies(result, &ok)
+	checkPlatformDependencies(result, &ok, false)
 	golden(t, "platform-dependencies", fmt.Sprintf("ok=%t\n%s", ok, dumpMap(result, "")))
 }
 
@@ -161,7 +161,7 @@ func TestModernNpmKeepsMissingDependencies(t *testing.T) {
 	stub(t, bin, "apt", aptStub)
 	stub(t, bin, "npm", "echo 10.0.0")
 	result, ok := map[string]string{}, true
-	checkPlatformDependencies(result, &ok)
+	checkPlatformDependencies(result, &ok, false)
 	if !strings.HasPrefix(result["gtk4"], "not installed.") {
 		t.Fatalf("gtk4 = %q", result["gtk4"])
 	}
@@ -178,7 +178,7 @@ func TestPlatformDependenciesWithoutPackageManagerPanics(t *testing.T) {
 		}
 	}()
 	ok := true
-	checkPlatformDependencies(map[string]string{}, &ok)
+	checkPlatformDependencies(map[string]string{}, &ok, false)
 }
 
 func TestLinuxInfo(t *testing.T) {

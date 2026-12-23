@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "name": "Home",
+  "requires": [
+    "wails.native-views/1"
+  ],
+  "theme": {
+    "family": "borealis",
+    "mode": "system"
+  },
+  "windows": [
+    {
+      "id": "main",
+      "name": "Home",
+      "title": "Home",
+      "width": 560,
+      "height": 360,
+      "root": {
+        "id": "content",
+        "type": "page",
+        "props": {
+          "gap": "16px",
+          "padding": "32px"
+        },
+        "children": [
+          {
+            "id": "title",
+            "type": "heading",
+            "props": {
+              "level": 2,
+              "text": "Counter"
+            }
+          },
+          {
+            "id": "total",
+            "type": "text",
+            "props": {
+              "text": "Pressed 0 times"
+            },
+            "bindings": {
+              "text": {
+                "source": "home.total",
+                "mode": "oneWay"
+              }
+            }
+          },
+          {
+            "id": "count",
+            "type": "button",
+            "props": {
+              "label": "Count"
+            },
+            "events": {
+              "click": "home.count"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+[
+ {
+  "id": "first-light",
+  "file": "assets/gallery/first-light.jpg",
+  "title": "First light",
+  "album": "Mountains",
+  "place": "The Long Ridge",
+  "taken": "2 Mar 2026"
+ },
+ {
+  "id": "high-pass",
+  "file": "assets/gallery/high-pass.jpg",
+  "title": "High pass",
+  "album": "Mountains",
+  "place": "Col of Winds",
+  "taken": "16 Apr 2026"
+ },
+ {
+  "id": "ember-range",
+  "file": "assets/gallery/ember-range.jpg",
+  "title": "Ember range",
+  "album": "Mountains",
+  "place": "Red Hills",
+  "taken": "29 Aug 2026"
+ },
+ {
+  "id": "green-valley",
+  "file": "assets/gallery/green-valley.jpg",
+  "title": "Green valley",
+  "album": "Mountains",
+  "place": "Vale of Ash",
+  "taken": "11 Jun 2026"
+ },
+ {
+  "id": "slack-tide",
+  "file": "assets/gallery/slack-tide.jpg",
+  "title": "Slack tide",
+  "album": "Coast",
+  "place": "Ness Point",
+  "taken": "3 Jul 2026"
+ },
+ {
+  "id": "harbour-dusk",
+  "file": "assets/gallery/harbour-dusk.jpg",
+  "title": "Harbour at dusk",
+  "album": "Coast",
+  "place": "Port Ellis",
+  "taken": "21 Sep 2026"
+ },
+ {
+  "id": "long-dunes",
+  "file": "assets/gallery/long-dunes.jpg",
+  "title": "Long dunes",
+  "album": "Coast",
+  "place": "Whitesands",
+  "taken": "14 May 2026"
+ },
+ {
+  "id": "sea-fret",
+  "file": "assets/gallery/sea-fret.jpg",
+  "title": "Sea fret",
+  "album": "Coast",
+  "place": "Cape Grey",
+  "taken": "8 Feb 2026"
+ },
+ {
+  "id": "green-curtain",
+  "file": "assets/gallery/green-curtain.jpg",
+  "title": "Green curtain",
+  "album": "Night",
+  "place": "North Fell",
+  "taken": "19 Jan 2026"
+ },
+ {
+  "id": "violet-shore",
+  "file": "assets/gallery/violet-shore.jpg",
+  "title": "Violet shore",
+  "album": "Night",
+  "place": "Skerry Bay",
+  "taken": "6 Oct 2026"
+ },
+ {
+  "id": "hunters-moon",
+  "file": "assets/gallery/hunters-moon.jpg",
+  "title": "Hunter's moon",
+  "album": "Night",
+  "place": "Black Moor",
+  "taken": "14 Oct 2026"
+ },
+ {
+  "id": "still-water",
+  "file": "assets/gallery/still-water.jpg",
+  "title": "Still water",
+  "album": "Night",
+  "place": "Loch Ard",
+  "taken": "27 Nov 2025"
+ }
+]

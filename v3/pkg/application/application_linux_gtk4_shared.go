@@ -163,8 +163,7 @@ func (a *App) logPlatformInfo() {
 	platformInfo := info.AsLogSlice()
 	gtkMajor, gtkMinor, gtkMicro := gtkVersion()
 	platformInfo = append(platformInfo, "GTK", fmt.Sprintf("%d.%d.%d", gtkMajor, gtkMinor, gtkMicro))
-	webkitMajor, webkitMinor, webkitMicro := webkitVersion()
-	platformInfo = append(platformInfo, "WebKitGTK", fmt.Sprintf("%d.%d.%d", webkitMajor, webkitMinor, webkitMicro))
+	platformInfo = append(platformInfo, "WebKitGTK", webkitVersionText())
 
 	a.info("Platform Info:", platformInfo...)
 }

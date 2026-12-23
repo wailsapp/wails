@@ -22,7 +22,7 @@ func TestCommonDependenciesPreserveFailures(t *testing.T) {
 			t.Setenv("HOME", dir)
 			ready := initiallyReady
 			result := map[string]string{}
-			checkCommonDependencies(result, &ready)
+			checkCommonDependencies(result, &ready, false)
 			want := initiallyReady && version == "11.0.0"
 			if ready != want {
 				t.Errorf("npm=%s initiallyReady=%v: ready=%v, want %v", version, initiallyReady, ready, want)

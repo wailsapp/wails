@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "properties": [
+    {
+      "name": "home.message",
+      "type": "string"
+    }
+  ],
+  "actions": []
+}

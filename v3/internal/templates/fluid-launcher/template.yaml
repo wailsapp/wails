@@ -1,0 +1,11 @@
+name: Launcher
+shortname: fluid-launcher
+title: Launcher
+author: Wails
+description: "A frameless command launcher in the middle of the screen: type to find a command and press Enter to run it. A global shortcut brings it back from anywhere."
+helpurl: https://v3.wails.io/experimental/fluidui/
+version: v0.0.1
+wailsVersion: 3
+native: true
+layout: true
+preview: ../_previews/fluid-launcher/launcher.view.json

@@ -437,11 +437,25 @@ func (m *windowsApp) unregisterWindow(w *windowsWebviewWindow) {
 	delete(m.windowMap, w.hwnd)
 	m.windowMapLock.Unlock()
 
-	// If this was the last window...
-	if len(m.windowMap) == 0 && !m.hasOpenWindow() && !m.parent.options.Windows.DisableQuitOnLastWindowClosed {
-		// Quit through destroy so the shutdown hooks run, matching Linux.
-		m.destroy()
+	// Keep running while another window is registered or still starting, or when
+	// closing the last window should not quit.
+	if len(m.windowMap) != 0 || m.hasOpenWindow() || m.parent.options.Windows.DisableQuitOnLastWindowClosed {
+		return
 	}
+	// A window whose content never attached leaves the quitting to QuitWithError, which
+	// has the failure to exit with: ending the message loop or cleaning up first would
+	// lose it, and the process would exit with status 0. Should nothing call
+	// QuitWithError, the application still ends with its last window, a little later.
+	if w.contentFailed && w.parent.options.NativeContent != nil {
+		time.AfterFunc(quitWithErrorTimeout, func() {
+			if globalApplication.exitError.Load() == nil {
+				InvokeAsync(m.destroy)
+			}
+		})
+		return
+	}
+	// This was the last window. Quit through destroy so the shutdown hooks run, matching Linux.
+	m.destroy()
 }
 
 func (m *windowsApp) reshowSystrays() {

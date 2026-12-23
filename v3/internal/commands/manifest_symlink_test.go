@@ -10,6 +10,7 @@ import (
 )
 
 func TestBuildDoesNotRunTaskfileForDanglingManifest(t *testing.T) {
+	needSymlinks(t)
 	t.Setenv("WAILS_EXP_USE_WAKE", "1")
 	root := t.TempDir()
 	t.Chdir(root)

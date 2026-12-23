@@ -653,6 +653,14 @@ func TestPlannerPrivateHelpersCoverDefensiveAndFormatSpecificPaths(t *testing.T)
 		{"linux", "rpm", manifest.PackageFormat{Template: "template"}, []InputSpec{{Label: "package-template", Root: "template", IncludeAll: true}}},
 		{"linux", "archlinux", manifest.PackageFormat{Template: "template.file"}, []InputSpec{{Label: "package-template", Files: []string{"template.file"}}}},
 	}
+	// A disk image's template names its own pictures, which change without it.
+	require.NoError(t, os.WriteFile(filepath.Join(root, "dmg.json"), []byte(`{"background": "art/back.png", "volume_icon": "art/volume.icns"}`), 0o644))
+	tests = append(tests, struct {
+		platform string
+		format   string
+		config   manifest.PackageFormat
+		want     []InputSpec
+	}{"darwin", "dmg", manifest.PackageFormat{Template: "dmg.json"}, []InputSpec{{Label: "package-template", Files: []string{"dmg.json"}}, {Label: "package-resources", Files: []string{"art/back.png", "art/volume.icns"}}}})
 	for _, test := range tests {
 		t.Run(test.platform+"/"+test.format, func(t *testing.T) {
 			assert.Equal(t, test.want, packageInputs(root, test.platform, test.format, test.config))

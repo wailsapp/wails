@@ -58,13 +58,19 @@ func getNvidiaDriverInfo() string {
 	return versionStr + " (" + strings.TrimSpace(string(srcVersion)) + ")"
 }
 
-func checkPlatformDependencies(result map[string]string, ok *bool) {
+func checkPlatformDependencies(result map[string]string, ok *bool, native bool) {
 	info, _ := operatingsystem.Info()
 
 	pm := packagemanager.Find(info.ID)
 	deps, _ := packagemanager.Dependencies(pm)
 	for _, dep := range deps {
 		var status string
+
+		// A native project has no web frontend: checkCommonDependencies looks for
+		// the npm command itself, and says so when it is not needed.
+		if native && dep.Name == "npm" {
+			continue
+		}
 
 		switch true {
 		case !dep.Installed:
@@ -84,9 +90,12 @@ func checkPlatformDependencies(result map[string]string, ok *bool) {
 		result[dep.Name] = status
 	}
 
-	checkWebKitSandbox(result, ok)
+	if !native {
+		// A native project draws without WebKit, unless it opens a webview.
+		checkWebKitSandbox(result, ok)
+	}
 
-	checkCommonDependencies(result, ok)
+	checkCommonDependencies(result, ok, native)
 }
 
 // webKitSandbox is replaced in tests: the answer depends on the machine.

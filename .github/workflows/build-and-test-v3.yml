@@ -275,7 +275,8 @@ jobs:
         env:
           CGO_LDFLAGS: -framework UniformTypeIdentifiers -mmacosx-version-min=10.13
         working-directory: v3
-        run: go test -v -timeout 10m ./...
+        # FluidUI's packages have their own job (test_fluidui): their tests alone take minutes.
+        run: go test -v -timeout 10m $(go list ./... | grep -Ev '/fluidui(/|$)')
 
       - name: Run tests (mac, purego)
         if: matrix.os == 'macos-latest'
@@ -292,21 +293,22 @@ jobs:
 
       - name: Run tests (windows)
         if: matrix.os == 'windows-latest'
+        shell: bash
         working-directory: v3
-        run: go test -v -timeout 10m ./...
+        run: go test -v -timeout 10m $(go list ./... | grep -Ev '/fluidui(/|$)')
 
       - name: Run tests (ubuntu) - GTK4 default
         if: matrix.os == 'ubuntu-latest'
         working-directory: v3
         # Skip service tests that hang in CI due to GTK4 display requirements
-        run: dbus-run-session -- xvfb-run --auto-servernum --server-args="-screen 0 1024x768x24" go test -v -timeout 10m -skip "TestService" ./...
+        run: dbus-run-session -- xvfb-run --auto-servernum --server-args="-screen 0 1024x768x24" go test -v -timeout 10m -skip "TestService" $(go list ./... | grep -Ev '/fluidui(/|$)')
 
       - name: Run tests (ubuntu) - GTK3 legacy
         if: needs.changes.outputs.full == 'true' && matrix.os == 'ubuntu-latest' && matrix.go-version == '1.27'
         working-directory: v3
         # Service lifecycle tests require a stable live GTK window/display and
         # are already covered by the platform-specific test suites.
-        run: dbus-run-session -- xvfb-run --auto-servernum --server-args="-screen 0 1024x768x24" go test -tags gtk3 -v -timeout 10m -skip "TestService" ./...
+        run: dbus-run-session -- xvfb-run --auto-servernum --server-args="-screen 0 1024x768x24" go test -tags gtk3 -v -timeout 10m -skip "TestService" $(go list ./... | grep -Ev '/fluidui(/|$)')
 
       - name: Build server mode for every target
         if: needs.changes.outputs.full == 'true' && matrix.os == 'ubuntu-latest' && matrix.go-version == '1.27'
@@ -331,10 +333,76 @@ jobs:
         working-directory: v3
         run: task generator:test:check
 
+  # FluidUI is an opt-in experiment with a large test suite of its own, so it runs apart from
+  # the general Go tests above (which leave /fluidui packages out). The GPU is Mesa's llvmpipe
+  # software renderer on a virtual display; FLUIDUI_NATIVE_TESTS turns on the tests that draw
+  # on a real device, and WAILS_FLUIDUI_SOFTWARE allows the software device for them.
+  #
+  # The suite is too long for one runner, so it runs in shards (see fluidui-tests.sh).
+  test_fluidui:
+    name: Run FluidUI Tests (${{ matrix.shard }})
+    needs: [changes, test_js]
+    if: needs.changes.outputs.v3 == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [constructor, gpu, stage-1, stage-2, rest]
+    env:
+      GOTOOLCHAIN: local
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+
+      - name: Install linux dependencies
+        run: |
+          ./.github/scripts/prune-runner-apt-sources.sh
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libgtk-4-dev libwebkitgtk-6.0-dev libwayland-dev build-essential pkg-config xvfb x11-xserver-utils at-spi2-core xdg-desktop-portal-gtk mesa-utils libgl1-mesa-dri libegl1 libgles2 libxkbcommon-dev libxcursor-dev libxrandr-dev libxinerama-dev libxi-dev
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.27'
+          cache: true
+          cache-dependency-path: |
+            v3/go.sum
+
+      - name: Retrieve runtime build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: runtime-build-artifacts
+          path: v3/internal/runtime/desktop/@wailsio/runtime/
+
+      - name: Build the FluidUI browser demo (js/wasm)
+        if: matrix.shard == 'rest'
+        working-directory: v3
+        env:
+          GOOS: js
+          GOARCH: wasm
+          CGO_ENABLED: "0"
+        run: go build -o /dev/null ./internal/fluidui/cmd/fluidui-web
+
+      - name: Run FluidUI tests (Xvfb, Mesa llvmpipe)
+        working-directory: v3
+        env:
+          # The CJK fallback font is downloaded and verified on first use.
+          FLUIDUI_FETCH_FONTS: "1"
+          FLUIDUI_NATIVE_TESTS: "1"
+          WAILS_FLUIDUI_SOFTWARE: "1"
+          LIBGL_ALWAYS_SOFTWARE: "1"
+          GALLIUM_DRIVER: llvmpipe
+        # internal/fluidui/stage's native tests each run in a GPU frame of their own (see its
+        # TestMain), which keeps the package's peak memory well under a runner's 16 GB.
+        run: dbus-run-session -- xvfb-run --auto-servernum --server-args="-screen 0 1280x1024x24" ../.github/scripts/fluidui-tests.sh ${{ matrix.shard }} -timeout 30m
+
   cleanup:
     name: Cleanup build artifacts
     if: always()
-    needs: [test_js, test_go, test_templates]
+    needs: [test_js, test_go, test_fluidui, test_templates]
     runs-on: ubuntu-latest
     permissions:
       actions: write
@@ -470,7 +538,7 @@ jobs:
     runs-on: ubuntu-latest
     name: v3 Build Results
     permissions: {}
-    needs: [changes, test_go, test_js, test_templates, test_mac_private_apis, cross-compile, gtk3-menus, msix]
+    needs: [changes, test_go, test_fluidui, test_js, test_templates, test_mac_private_apis, cross-compile, gtk3-menus, msix]
     steps:
       - run: |
           # A failed change check would skip every test job, so it must pass.
@@ -482,7 +550,7 @@ jobs:
             echo "No v3 changes"
             exit 0
           fi
-          for result in "${{ needs.test_go.result }}" "${{ needs.test_js.result }}"; do
+          for result in "${{ needs.test_go.result }}" "${{ needs.test_fluidui.result }}" "${{ needs.test_js.result }}"; do
             [[ "$result" == success ]] || exit 1
           done
           for result in "${{ needs.test_templates.result }}" "${{ needs.test_mac_private_apis.result }}" "${{ needs.cross-compile.result }}" "${{ needs.gtk3-menus.result }}" "${{ needs.msix.result }}"; do

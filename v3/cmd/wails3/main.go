@@ -33,15 +33,116 @@ func init() {
 	}
 }
 
+// nestedEnv tells a wails3 that another wails3 started it.
+const nestedEnv = "WAILS3_NESTED"
+
+// enableWakeFor opts a FluidUI project in, to FluidUI and to Wake, whose wails.yaml is
+// all the asking it does: native: true. It comes before anything else, because the
+// commands themselves depend on it. A web project is opted in by the environment, as
+// before.
+func enableWakeFor(directory string) {
+	if manifest.NativeProject(directory) && !features.FluidUIDisabled() {
+		features.EnableFluidUI()
+		features.EnableWake()
+		nativeHere = true
+	}
+}
+
+// enableFluidUIFor opts in the commands that are FluidUI's own. Constructor is
+// experimental, not opt-in: asking for it is all the asking it needs. The MCP server
+// is how an agent makes and looks at a FluidUI application, so it offers those tools
+// unless WAILS_EXP_FLUIDUI=0 turns FluidUI off. The environment carries the choice to
+// the wails3 init and builds they start.
+func enableFluidUIFor(command string) {
+	switch {
+	case command == "constructor":
+		features.EnableFluidUI()
+	case command == "mcp" && !features.FluidUIDisabled():
+		features.EnableFluidUI()
+	}
+}
+
+// nativeHere is a FluidUI project, whose packages are made by wails3 package and
+// signed by wails3 sign: for it they are not the deprecated aliases they are for
+// a web project under Wake.
+var nativeHere bool
+
 func main() {
+	if directory, err := os.Getwd(); err == nil {
+		enableWakeFor(directory)
+	}
+	if len(os.Args) > 1 {
+		enableFluidUIFor(os.Args[1])
+	}
 	var applicationArgs []string
 	os.Args, applicationArgs = detachApplicationArguments(os.Args)
 	if os.Getenv("WAILS_MCP_CHILD") == "1" {
 		commands.DisableFooter = true
 	}
+	// With FluidUI on, a task runs wails3 again for each step: only the command someone
+	// typed signs off.
+	if features.FluidUIEnabled() {
+		if os.Getenv(nestedEnv) != "" {
+			commands.DisableFooter = true
+		}
+		_ = os.Setenv(nestedEnv, "1")
+	}
 	app := clir.NewCli("wails", "The Wails3 CLI", "v3")
 	app.NewSubCommand("docs", "Open the docs").Action(openDocs)
 	app.NewSubCommandFunction("init", "Initialise a new project", commands.Init)
+	constructor := app.NewSubCommand("constructor", "Create, open and edit FluidUI projects (experimental): wails3 constructor [path] [--start]. With --start, the path is where New Project begins. Arguments after -- go to Constructor itself: wails3 constructor -- -help lists them")
+	var constructorOptions commands.ConstructorOptions
+	constructor.AddFlags(&constructorOptions)
+	constructor.Action(func() error {
+		return commands.Constructor(&constructorOptions, constructor.OtherArgs(), applicationArgs)
+	})
+	if features.FluidUIEnabled() {
+		edit := app.NewSubCommand("edit", "Edit the project's FluidUI views in Constructor")
+		var editOptions commands.EditOptions
+		edit.AddFlags(&editOptions)
+		edit.Action(func() error { return commands.Edit(&editOptions) })
+		edit.NewSubCommandFunction("sync", "Regenerate views_gen.go and the manifest from Go source", commands.EditSync)
+		edit.NewSubCommandFunction("toolkit", "Point go.mod's replace line at the toolkit this wails3 came from, after moving a project", commands.EditToolkit)
+		edit.NewSubCommandFunction("check", "Validate the views, components and themes", commands.EditCheck)
+		edit.NewSubCommandFunction("list", "List every component, property and theme token as JSON", commands.EditList)
+		edit.NewSubCommandFunction("shot", "Draw a view to a PNG file", commands.EditShot)
+		edit.NewSubCommandFunction("eject", "Write a view as Go Element code, one way, for leaving JSON", commands.EditEject)
+		app.NewSubCommandFunction("shot", "Draw the application's first window to a PNG file, with no window on screen and no GPU", commands.Shot)
+		convert := edit.NewSubCommand("import", "Bring a shadcn/ui frontend's theme and work list into the project")
+		importTheme := convert.NewSubCommand("theme", "Convert a stylesheet: wails3 edit import theme <file.css> <name>")
+		importTheme.Action(func() error {
+			args := importTheme.OtherArgs()
+			if len(args) != 2 {
+				return fmt.Errorf("usage: wails3 edit import theme <file.css> <name>")
+			}
+			return commands.EditImportTheme(args[0], args[1])
+		})
+		importShadcn := convert.NewSubCommand("shadcn", "List what converting a frontend involves, as JSON: wails3 edit import shadcn <directory>")
+		importShadcn.Action(func() error {
+			args := importShadcn.OtherArgs()
+			if len(args) != 1 {
+				return fmt.Errorf("usage: wails3 edit import shadcn <directory>")
+			}
+			return commands.EditImportShadcn(args[0])
+		})
+		addEditCodeCommands(edit)
+		addEditDataCommands(edit)
+		add := edit.NewSubCommand("new", "Add a view, component or theme file to the project")
+		for kind, create := range map[string]func(string) error{
+			"view":      commands.EditNewView,
+			"component": commands.EditNewComponent,
+			"theme":     commands.EditNewTheme,
+		} {
+			command := add.NewSubCommand(kind, "Add a "+kind+": wails3 edit new "+kind+" <name>")
+			command.Action(func() error {
+				args := command.OtherArgs()
+				if len(args) != 1 {
+					return fmt.Errorf("usage: wails3 edit new %s <name>", kind)
+				}
+				return create(args[0])
+			})
+		}
+	}
 
 	run := app.NewSubCommand("run", "Build and run the application; use go run . when no wails.yaml exists")
 	var runOptions commands.RunOptions
@@ -79,6 +180,12 @@ func main() {
 	})
 	app.NewSubCommandFunction("mcp", "Run the Wails project MCP server", commands.MCP)
 	if features.WakeEnabled() {
+		migrate := app.NewSubCommand("migrate", "Create or activate a reviewed wails.yaml migration draft")
+		var migrateOptions commands.MigrateOptions
+		migrate.AddFlags(&migrateOptions)
+		migrate.Action(func() error { return commands.Migrate(&migrateOptions) })
+	}
+	if features.WakeEnabled() {
 		config := app.NewSubCommand("config", "Validate Wails configuration")
 		configCheck := config.NewSubCommand("check", "Validate wails.yaml and its profiles without building")
 		var configCheckOptions commands.ConfigCheckOptions
@@ -90,17 +197,12 @@ func main() {
 		eject.AddFlags(&ejectOptions)
 		eject.Action(func() error { return commands.Eject(&ejectOptions, eject.OtherArgs()) })
 
-		migrate := app.NewSubCommand("migrate", "Create or activate a reviewed wails.yaml migration draft")
-		var migrateOptions commands.MigrateOptions
-		migrate.AddFlags(&migrateOptions)
-		migrate.Action(func() error { return commands.Migrate(&migrateOptions) })
-
 		clean := app.NewSubCommand("clean", "Remove disposable Wails-generated build state")
 		clean.Action(func() error { return commands.Clean(clean.OtherArgs()) })
 	}
 
 	packageDescription := "Package the project"
-	if features.WakeEnabled() {
+	if features.WakeEnabled() && !nativeHere {
 		packageDescription = "Deprecated: use build with a profile or --formats"
 	}
 	pkg := app.NewSubCommand("package", packageDescription)
@@ -109,6 +211,9 @@ func main() {
 		pkg.AddFlags(&pkgFlags)
 	} else {
 		pkg.AddFlags(&pkgFlags.Common)
+		if features.FluidUIEnabled() {
+			pkg.StringFlag("tags", "Additional build tags to pass to the Go compiler (comma-separated)", &pkgFlags.Tags)
+		}
 	}
 	pkg.Action(func() error {
 		return commands.Package(&pkgFlags, pkg.OtherArgs())
@@ -177,6 +282,7 @@ func main() {
 	tool.NewSubCommandFunction("capabilities", "Check system build capabilities (GTK4/GTK3 availability)", commands.ToolCapabilities)
 	tool.NewSubCommandFunction("docker-mounts", "Generate Docker volume mount flags for cross-compilation", commands.ToolDockerMounts)
 	tool.NewSubCommandFunction("prepare-macos-output", "Keep macOS app bundles signable in file-provider-backed projects", commands.ToolPrepareMacOSOutput)
+	tool.NewSubCommandFunction("package-formats", "Print the package formats build/config.yml asks for", commands.ToolPackageFormats)
 	tool.NewSubCommandFunction("has", "Check if a tool is available in PATH (e.g. wails3 tool has git, wails3 tool has gcc|clang)", commands.ToolHas)
 	tool.NewSubCommandFunction("has-cc", "Deprecated: use 'wails3 tool has gcc|clang' instead", commands.ToolHasCC)
 
@@ -206,7 +312,7 @@ func main() {
 
 	// Sign command (wrapper that calls platform-specific tasks)
 	signDescription := "Sign the project"
-	if features.WakeEnabled() {
+	if features.WakeEnabled() && !nativeHere {
 		signDescription = "Deprecated: select signing in a profile and use build"
 	}
 	sign := app.NewSubCommand("sign", signDescription)
@@ -279,6 +385,11 @@ func main() {
 }
 
 func printFooter() {
+	defer func() {
+		if commands.FooterNotice != "" {
+			term.Warning(commands.FooterNotice)
+		}
+	}()
 	if !commands.DisableFooter {
 		docsLink := term.Hyperlink("https://v3.wails.io/getting-started/your-first-app/", "wails3 docs")
 
@@ -310,7 +421,7 @@ func openSponsor() error {
 // clir reparses arguments after --. Remove application arguments before giving
 // it the command line so application flags can never be interpreted as CLI flags.
 func detachApplicationArguments(args []string) ([]string, []string) {
-	if len(args) < 2 || (args[1] != "run" && args[1] != "dev") {
+	if len(args) < 2 || (args[1] != "run" && args[1] != "dev" && args[1] != "constructor") {
 		return args, nil
 	}
 	for i := 2; i < len(args); i++ {

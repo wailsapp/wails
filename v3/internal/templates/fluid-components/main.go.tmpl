@@ -1,0 +1,38 @@
+package main
+
+import (
+	"log"
+
+	"{{.ModulePath}}/gallery"
+	"github.com/wailsapp/wails/v3/pkg/application"
+	"github.com/wailsapp/wails/v3/pkg/fluidui"
+	"github.com/wailsapp/wails/v3/pkg/fluidui/window"
+)
+
+func main() {
+	app := application.New(application.Options{
+		Name: "{{.ProjectName}}",
+		Mac:  application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: true},
+	})
+	app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
+		Title: "{{.ProjectName}}", Width: 1440, Height: 900,
+		Content: window.Retained(newView),
+	})
+	if err := app.Run(); err != nil {
+		log.Fatal(err)
+	}
+}
+
+// newView builds the gallery as the window opens. It is light or dark as the desktop is,
+// and the switch in its header shows the other until the desktop changes.
+func newView() (*window.View, error) {
+	d, err := gallery.New(false)
+	if err != nil {
+		return nil, err
+	}
+	shown := &window.View{UI: d.UI, Update: d.Tick, Close: d.Close}
+	shown.FollowSystemTheme(gallery.Theme(false), gallery.Theme(true))
+	shown.OnThemeFrame = func(theme fluidui.Theme) { d.SetThemeState(theme.Dark) }
+	d.SetOnTheme(func(dark bool) { shown.Theme = gallery.Theme(dark) })
+	return shown, nil
+}

@@ -7,9 +7,9 @@ name: "{{.BinaryName}}"
 arch: ${GOARCH}
 platform: "linux"
 version: "{{.ProductVersion}}"
-section: "default"
+section: "{{if .Native}}utils{{else}}default{{end}}"
 priority: "extra"
-maintainer: ${GIT_COMMITTER_NAME} <${GIT_COMMITTER_EMAIL}>
+{{if and .Native .Maintainer}}maintainer: {{printf "%q" .Maintainer}}{{else}}maintainer: ${GIT_COMMITTER_NAME} <${GIT_COMMITTER_EMAIL}>{{end}}
 description: "{{.ProductDescription}}"
 vendor: "{{.ProductCompany}}"
 homepage: "https://wails.io"

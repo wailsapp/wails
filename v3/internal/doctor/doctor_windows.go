@@ -74,8 +74,8 @@ func getSignToolVersion() string {
 	return "Installed"
 }
 
-func checkPlatformDependencies(result map[string]string, ok *bool) {
-	checkCommonDependencies(result, ok)
+func checkPlatformDependencies(result map[string]string, ok *bool, native bool) {
+	checkCommonDependencies(result, ok, native)
 	// add nsis
 	result["NSIS"] = getNSISVersion()
 

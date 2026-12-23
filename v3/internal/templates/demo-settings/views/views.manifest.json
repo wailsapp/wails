@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "properties": [
+    {
+      "name": "settings.accent",
+      "type": "string"
+    },
+    {
+      "name": "settings.changed",
+      "type": "bool"
+    },
+    {
+      "name": "settings.digest",
+      "type": "bool"
+    },
+    {
+      "name": "settings.email",
+      "type": "string"
+    },
+    {
+      "name": "settings.family",
+      "type": "string"
+    },
+    {
+      "name": "settings.language",
+      "type": "string"
+    },
+    {
+      "name": "settings.mode",
+      "type": "string"
+    },
+    {
+      "name": "settings.name",
+      "type": "string"
+    },
+    {
+      "name": "settings.quiet",
+      "type": "float64"
+    },
+    {
+      "name": "settings.quietText",
+      "type": "string"
+    },
+    {
+      "name": "settings.section",
+      "type": "string"
+    },
+    {
+      "name": "settings.skin",
+      "type": "string"
+    },
+    {
+      "name": "settings.sounds",
+      "type": "bool"
+    },
+    {
+      "name": "settings.status",
+      "type": "string"
+    },
+    {
+      "name": "settings.updates",
+      "type": "bool"
+    }
+  ],
+  "actions": [
+    "settings.defaults",
+    "settings.open",
+    "settings.restyle",
+    "settings.save",
+    "settings.touched"
+  ],
+  "structs": [
+    {
+      "name": "Choices",
+      "fields": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "email",
+          "type": "string"
+        },
+        {
+          "name": "language",
+          "type": "string"
+        },
+        {
+          "name": "skin",
+          "type": "string"
+        },
+        {
+          "name": "mode",
+          "type": "string"
+        },
+        {
+          "name": "accent",
+          "type": "string"
+        },
+        {
+          "name": "updates",
+          "type": "bool"
+        },
+        {
+          "name": "sounds",
+          "type": "bool"
+        },
+        {
+          "name": "digest",
+          "type": "bool"
+        },
+        {
+          "name": "quiet",
+          "type": "float64"
+        }
+      ]
+    }
+  ]
+}

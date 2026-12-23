@@ -93,6 +93,7 @@ type Chromium struct {
 	globalPermission *CoreWebView2PermissionState
 
 	// Callbacks
+	NavigationPolicy                         func(string) bool
 	MessageCallback                          func(message string, sender *ICoreWebView2, args *ICoreWebView2WebMessageReceivedEventArgs)
 	MessageWithAdditionalObjectsCallback     func(message string, sender *ICoreWebView2, args *ICoreWebView2WebMessageReceivedEventArgs)
 	WebResourceRequestedCallback             func(request *ICoreWebView2WebResourceRequest, args *ICoreWebView2WebResourceRequestedEventArgs)
@@ -991,7 +992,10 @@ func boolToInt(input bool) int {
 	return 0
 }
 
-func (e *Chromium) NavigationStarting(sender *ICoreWebView2, _ *IUnknown) uintptr {
+func (e *Chromium) NavigationStarting(sender *ICoreWebView2, args *IUnknown) uintptr {
+	if !e.shuttingDown && !e.allowEmbeddedNavigation(args) {
+		return 0
+	}
 	if !e.shuttingDown && e.NavigationStartingCallback != nil {
 		e.NavigationStartingCallback(sender)
 	}

@@ -236,17 +236,31 @@ func SetMenuTheme(hwnd uintptr, useDarkMode bool) {
 
 func SetTheme(hwnd uintptr, useDarkMode bool) {
 	if SupportsThemes() {
-		attr := DwmwaUseImmersiveDarkModeBefore20h1
-		if SupportsImmersiveDarkMode() {
-			attr = DwmwaUseImmersiveDarkMode
-		}
-		var winDark int32
-		if useDarkMode {
-			winDark = 1
-		}
-		dwmSetWindowAttribute(hwnd, attr, unsafe.Pointer(&winDark), unsafe.Sizeof(winDark))
+		setImmersiveDark(hwnd, useDarkMode)
 		SetMenuTheme(hwnd, useDarkMode)
 	}
+}
+
+// SetTitleBarDark gives a window a dark or light title bar and leaves its menu alone,
+// for a window whose appearance differs from the desktop's. Windows does not repaint a
+// title bar for this by itself, so the frame is asked to change.
+func SetTitleBarDark(hwnd uintptr, dark bool) {
+	if SupportsThemes() {
+		setImmersiveDark(hwnd, dark)
+		SetWindowPos(HWND(hwnd), 0, 0, 0, 0, 0, SWP_NOMOVE|SWP_NOSIZE|SWP_NOZORDER|SWP_NOACTIVATE|SWP_FRAMECHANGED)
+	}
+}
+
+func setImmersiveDark(hwnd uintptr, dark bool) {
+	attr := DwmwaUseImmersiveDarkModeBefore20h1
+	if SupportsImmersiveDarkMode() {
+		attr = DwmwaUseImmersiveDarkMode
+	}
+	var winDark int32
+	if dark {
+		winDark = 1
+	}
+	dwmSetWindowAttribute(hwnd, attr, unsafe.Pointer(&winDark), unsafe.Sizeof(winDark))
 }
 
 func EnableTranslucency(hwnd uintptr, backdrop uint32) {

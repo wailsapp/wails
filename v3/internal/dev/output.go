@@ -229,13 +229,23 @@ func (r *buildReporter) StepEnd(id report.StepID, s report.Status, d time.Durati
 	r.StepInfo(id, fmt.Sprintf("%s (%s)", status, d.Round(time.Millisecond)))
 }
 func (r *buildReporter) StepFailed(id report.StepID, f report.Failure) {
-	d := &Diagnostic{Generation: r.generation, Component: r.name(id), Phase: "build", Command: []string{f.Command}, ExitCode: f.ExitCode, Output: f.Output, Err: f.Err}
+	var command []string
+	if f.Command != "" {
+		command = []string{f.Command}
+	}
+	d := &Diagnostic{Generation: r.generation, Component: r.name(id), Phase: "build", Command: command, ExitCode: f.ExitCode, Output: f.Output, Err: f.Err}
 	r.output.mu.Lock()
 	defer r.output.mu.Unlock()
 	if r.output.observer != nil {
 		r.output.observer(Event{Generation: r.generation, Component: d.Component, Phase: d.Phase, Diagnostic: d})
 	}
-	fmt.Fprintf(r.output.writer, "[%s] %v\n$ %s\n%s\n", d.Component, f.Err, f.Command, f.Output)
+	// The executor does not always know the command line, so print the "$ "
+	// line only when there is one.
+	fmt.Fprintf(r.output.writer, "[%s] %v\n", d.Component, f.Err)
+	if f.Command != "" {
+		fmt.Fprintf(r.output.writer, "$ %s\n", f.Command)
+	}
+	fmt.Fprintf(r.output.writer, "%s\n", f.Output)
 }
 func (r *buildReporter) BuildEnd(d time.Duration, ok bool) {
 	message := "Build complete"

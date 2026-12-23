@@ -355,12 +355,9 @@ func (m *macosApp) run() error {
 				C.bool(m.parent.options.Mac.ApplicationShouldTerminateAfterLastWindowClosed),
 			)
 			C.setActivationPolicy(C.int(m.parent.options.Mac.ActivationPolicy))
-			// Only bring the app to the foreground for a regular (UI) app.
-			// Accessory and Prohibited apps are background/agent processes;
-			// force-activating them steals focus from whatever the user was
-			// using (e.g. the terminal that launched a headless server), which a
-			// background app should never do.
-			if m.parent.options.Mac.ActivationPolicy == ActivationPolicyRegular {
+			// Only a regular (UI) app comes to the foreground, and not when its
+			// windows asked to open behind: see activateAtLaunch.
+			if m.parent.activateAtLaunch() {
 				C.activateIgnoringOtherApps()
 			}
 			if err := m.processAndCacheScreens(); err != nil {

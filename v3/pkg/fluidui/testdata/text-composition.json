@@ -1,0 +1,10 @@
+[
+  {"name":"insert-japanese","text":"hello ","anchor":6,"caret":6,"updates":[{"text":"に","selectionStart":1,"selectionEnd":1},{"text":"日本","selectionStart":0,"selectionEnd":2}],"commit":"日本"},
+  {"name":"replace-selection","text":"hello world","anchor":6,"caret":11,"updates":[{"text":"にほん","selectionStart":0,"selectionEnd":3},{"text":"日本","selectionStart":2,"selectionEnd":2}],"commit":"日本"},
+  {"name":"reverse-selection","text":"a😀b","anchor":2,"caret":1,"updates":[{"text":"雪","selectionStart":1,"selectionEnd":1}],"commit":"雪"},
+  {"name":"cancel-at-caret","text":"hello world","anchor":6,"caret":6,"updates":[{"text":"日本","selectionStart":2,"selectionEnd":2}],"cancel":true},
+  {"name":"cancel-selection","text":"hello world","anchor":11,"caret":6,"updates":[{"text":"日本","selectionStart":2,"selectionEnd":2}],"cancel":true},
+  {"name":"emoji-preedit","text":"ab","anchor":1,"caret":1,"updates":[{"text":"👩🏽‍💻","selectionStart":0,"selectionEnd":4}],"commit":"👩🏽‍💻"},
+  {"name":"combining-preedit","text":"abc","anchor":1,"caret":2,"updates":[{"text":"é","selectionStart":2,"selectionEnd":2}],"commit":"é"},
+  {"name":"chinese-candidates","text":"中国","anchor":0,"caret":2,"updates":[{"text":"zhong","selectionStart":5,"selectionEnd":5},{"text":"中文","selectionStart":0,"selectionEnd":2}],"commit":"中文"}
+]

@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "name": "Home",
+  "requires": [
+    "wails.native-views/1"
+  ],
+  "theme": {
+    "family": "borealis",
+    "mode": "system"
+  },
+  "windows": [
+    {
+      "id": "main",
+      "name": "Home",
+      "title": "Home",
+      "width": 560,
+      "height": 360,
+      "root": {
+        "id": "content",
+        "type": "page",
+        "props": {
+          "gap": "16px",
+          "padding": "32px"
+        },
+        "children": [
+          {
+            "id": "title",
+            "type": "heading",
+            "props": {
+              "level": 2,
+              "text": "Why FluidUI"
+            }
+          },
+          {
+            "id": "card-fast",
+            "type": "card",
+            "props": {
+              "gap": "8px",
+              "padding": "16px"
+            },
+            "children": [
+              {
+                "id": "fast-title",
+                "type": "heading",
+                "props": {
+                  "level": 3,
+                  "text": "Fast"
+                }
+              },
+              {
+                "id": "fast-text",
+                "type": "text",
+                "props": {
+                  "text": "Drawn on the GPU, at the speed of your screen."
+                }
+              }
+            ]
+          },
+          {
+            "id": "card-native",
+            "type": "card",
+            "props": {
+              "gap": "8px",
+              "padding": "16px"
+            },
+            "children": [
+              {
+                "id": "native-title",
+                "type": "heading",
+                "props": {
+                  "level": 3,
+                  "text": "Native"
+                }
+              },
+              {
+                "id": "native-text",
+                "type": "text",
+                "props": {
+                  "text": "A real window, with no browser inside it."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

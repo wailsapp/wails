@@ -169,6 +169,12 @@ static NSMutableArray<NSString *> *pendingConsoleJS;
 }
 - (void)viewDidLoad {
     [super viewDidLoad];
+    if (self.nativeContent) {
+        self.contentView = [[UIView alloc] initWithFrame:self.view.bounds];
+        self.contentView.multipleTouchEnabled = YES;
+        [self.view addSubview:self.contentView];
+        return;
+    }
     WKWebViewConfiguration *config = [[WKWebViewConfiguration alloc] init];
     config.suppressesIncrementalRendering = YES;
     // Application name for UA (default to "wails.io" if not set)
@@ -274,6 +280,10 @@ static NSMutableArray<NSString *> *pendingConsoleJS;
         self.tabBar.frame = CGRectMake(0, webHeight, width, size.height);
     }
     self.webView.frame = CGRectMake(0, 0, width, webHeight);
+    // GPU-drawn content has no viewport-fit, so it keeps clear of the notch, the
+    // home indicator and the tab bar.
+    CGFloat contentBottom = webHeight < height ? height - webHeight : safe.bottom;
+    self.contentView.frame = UIEdgeInsetsInsetRect(self.view.bounds, UIEdgeInsetsMake(safe.top, safe.left, contentBottom, safe.right));
 }
 // Orientation lock and status-bar appearance are driven by global state set
 // from Go (see mobile_features_ios.m). These overrides feed UIKit the current
@@ -281,8 +291,23 @@ static NSMutableArray<NSString *> *pendingConsoleJS;
 - (UIInterfaceOrientationMask)supportedInterfaceOrientations {
     return mfSupportedOrientations();
 }
+// A GPU window's page need not follow the system's appearance, so unless the
+// application chose a style, its status bar is dark or light to show on the page.
 - (UIStatusBarStyle)preferredStatusBarStyle {
-    return mfStatusBarStyle();
+    UIStatusBarStyle chosen = mfStatusBarStyle();
+    if (!self.nativeContent || chosen != UIStatusBarStyleDefault) {
+        return chosen;
+    }
+    CGFloat r, g, b, a;
+    if (![self.view.backgroundColor getRed:&r green:&g blue:&b alpha:&a] || a < 1) {
+        return chosen;
+    }
+    // As FluidUIView.isLight chooses on Android.
+    BOOL light = 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.5;
+    if (@available(iOS 13.0, *)) {
+        return light ? UIStatusBarStyleDarkContent : UIStatusBarStyleLightContent;
+    }
+    return light ? UIStatusBarStyleDefault : UIStatusBarStyleLightContent;
 }
 - (BOOL)prefersStatusBarHidden {
     return mfStatusBarHidden();
@@ -449,13 +474,14 @@ unsigned int ios_create_webview(void) {
     });
     return windowID;
 }
-void* ios_create_webview_with_id(unsigned int wailsID) {
+static void* ios_create_window(unsigned int wailsID, BOOL nativeContent) {
     __block WailsViewController *viewController = nil;
     if (!appDelegate || !appDelegate.window) {
         return NULL;
     }
     void (^createBlock)(void) = ^{
         viewController = [[WailsViewController alloc] initWithWindowID:wailsID];
+        viewController.nativeContent = nativeContent;
         if (!appDelegate.viewControllers) appDelegate.viewControllers = [NSMutableArray array];
         [appDelegate.viewControllers addObject:viewController];
         if (appDelegate.viewControllers.count == 1) {
@@ -474,6 +500,12 @@ void* ios_create_webview_with_id(unsigned int wailsID) {
         dispatch_sync(dispatch_get_main_queue(), createBlock);
     }
     return (__bridge_retained void*)viewController;
+}
+void* ios_create_webview_with_id(unsigned int wailsID) {
+    return ios_create_window(wailsID, NO);
+}
+void* ios_create_native_content_with_id(unsigned int wailsID) {
+    return ios_create_window(wailsID, YES);
 }
 void ios_execute_javascript(unsigned int windowID, const char* js) {
     if (!js) return;
@@ -569,7 +601,7 @@ void ios_window_set_background_color(void* viewController, unsigned char r, unsi
     CGFloat fb = ((CGFloat)b) / 255.0;
     CGFloat fa = ((CGFloat)a) / 255.0;
     UIColor *color = [UIColor colorWithRed:fr green:fg blue:fb alpha:fa];
-    dispatch_async(dispatch_get_main_queue(), ^{
+    void (^apply)(void) = ^{
         vc.view.backgroundColor = color;
         if (vc.webView) {
             vc.webView.opaque = (a == 255);
@@ -579,5 +611,12 @@ void ios_window_set_background_color(void* viewController, unsigned char r, unsi
         if (appDelegate && appDelegate.window) {
             appDelegate.window.backgroundColor = color;
         }
-    });
+    };
+    // On the main thread it applies now, so that what is set next, such as native
+    // content colouring its own margins, comes after it.
+    if (vc.nativeContent && [NSThread isMainThread]) {
+        apply();
+    } else {
+        dispatch_async(dispatch_get_main_queue(), apply);
+    }
 }

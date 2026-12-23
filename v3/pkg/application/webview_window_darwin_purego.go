@@ -465,7 +465,9 @@ func (w *macosWebviewWindow) run() {
 		if options.MaxWidth != 0 || options.MaxHeight != 0 {
 			w.setMaxSize(options.MaxWidth, options.MaxHeight)
 		}
-		w.enableDevTools()
+		if options.NativeContent == nil {
+			w.enableDevTools()
+		}
 		w.setContentProtection(options.ContentProtectionEnabled)
 		w.setBackgroundColour(options.BackgroundColour)
 		w.applyMacOptions(options)
@@ -496,6 +498,9 @@ func (w *macosWebviewWindow) run() {
 			}
 		}
 
+		if w.attachNativeContent() {
+			return
+		}
 		startURL, err := assetserver.GetStartURL(options.URL)
 		if err != nil {
 			globalApplication.handleFatalError(err)
@@ -660,6 +665,11 @@ func (w *macosWebviewWindow) createWindow(options WebviewWindowOptions) {
 	if macCreationHidesNativeTitlebar(options.Frameless, cornerSquare, options.Mac.CornerRadius) {
 		w.setTitleBarAppearsTransparent(true)
 		w.setTitleVisibility(true)
+	}
+
+	if options.NativeContent != nil {
+		// Native content draws in the content view itself: no WKWebView is made.
+		return
 	}
 
 	// WebView configuration.
@@ -1702,6 +1712,9 @@ func (w *macosWebviewWindow) setTransparentBackdrop() {
 }
 
 func (w *macosWebviewWindow) setWebviewTransparent() {
+	if w.wkWebView == nil {
+		return // native content has no webview
+	}
 	wailsPrivateSetWebviewTransparent(w.webview())
 }
 

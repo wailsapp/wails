@@ -80,8 +80,12 @@ func GenerateIcons(options *IconsOptions) error {
 		}
 	}
 
-	// Generate Icons from Icon Composer input
+	// Generate Icons from Icon Composer input. With an image to go on it is optional, and
+	// a project that has no .icon file gets its Mac icon from the image.
 	macIconsGenerated := false
+	if _, err := os.Stat(options.IconComposerInput); options.Input != "" && os.IsNotExist(err) && nativeProject(defaultProjectConfig) {
+		options.IconComposerInput = ""
+	}
 	if options.IconComposerInput != "" {
 		if options.MacAssetDir != "" {
 			err := generateMacAsset(options)

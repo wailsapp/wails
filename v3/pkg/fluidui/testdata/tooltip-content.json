@@ -1,0 +1,326 @@
+[
+  {
+    "name": "short",
+    "text": "Save changes",
+    "width": 400,
+    "maxWidth": 220,
+    "want": {
+      "X": 18,
+      "Y": 162,
+      "W": 103.625,
+      "H": 28
+    },
+    "lines": [
+      "Save changes"
+    ]
+  },
+  {
+    "name": "wrapped",
+    "text": "Native text wraps to keep every word readable when the available width changes.",
+    "width": 400,
+    "maxWidth": 220,
+    "want": {
+      "X": 8,
+      "Y": 130,
+      "W": 220,
+      "H": 60
+    },
+    "lines": [
+      "Native text wraps to keep",
+      "every word readable when",
+      "the available width changes."
+    ]
+  },
+  {
+    "name": "narrow",
+    "text": "Native text wraps to keep every word readable when the available width changes.",
+    "width": 160,
+    "maxWidth": 220,
+    "want": {
+      "X": 8,
+      "Y": 98,
+      "W": 144,
+      "H": 92
+    },
+    "lines": [
+      "Native text wraps",
+      "to keep every",
+      "word readable",
+      "when the available",
+      "width changes."
+    ]
+  },
+  {
+    "name": "rtl",
+    "text": "שמור את השינויים וחזור למסך הקודם כדי להמשיך לעבוד",
+    "direction": "rtl",
+    "width": 320,
+    "maxWidth": 220,
+    "want": {
+      "X": 8,
+      "Y": 146,
+      "W": 220,
+      "H": 44
+    },
+    "lines": [
+      "שמור את השינויים וחזור למסך",
+      "הקודם כדי להמשיך לעבוד"
+    ]
+  },
+  {
+    "name": "spaces",
+    "text": "  Save\t changes\nwithout\r\nlosing   your place  ",
+    "width": 400,
+    "maxWidth": 180,
+    "want": {
+      "X": 8,
+      "Y": 146,
+      "W": 180,
+      "H": 44
+    },
+    "lines": [
+      "Save changes without",
+      "losing your place"
+    ]
+  },
+  {
+    "name": "nonbreaking",
+    "text": "Keep this pair together when wrapping the tooltip.",
+    "width": 400,
+    "maxWidth": 180,
+    "want": {
+      "X": 8,
+      "Y": 146,
+      "W": 180,
+      "H": 44
+    },
+    "lines": [
+      "Keep this pair together",
+      "when wrapping the tooltip."
+    ]
+  },
+  {
+    "name": "rich",
+    "rich": true,
+    "width": 400,
+    "maxWidth": 220,
+    "want": {
+      "X": 8,
+      "Y": 94,
+      "W": 220,
+      "H": 96
+    },
+    "children": {
+      "title": {
+        "X": 20,
+        "Y": 100,
+        "W": 196,
+        "H": 16
+      },
+      "body": {
+        "X": 20,
+        "Y": 120,
+        "W": 196,
+        "H": 40
+      },
+      "shortcut": {
+        "X": 20,
+        "Y": 164,
+        "W": 196,
+        "H": 20
+      },
+      "label": {
+        "X": 20,
+        "Y": 166,
+        "W": 48.390625,
+        "H": 16
+      },
+      "key": {
+        "X": 76.390625,
+        "Y": 164,
+        "W": 44.5,
+        "H": 20
+      }
+    }
+  },
+  {
+    "name": "rich-narrow",
+    "rich": true,
+    "width": 160,
+    "maxWidth": 220,
+    "want": {
+      "X": 8,
+      "Y": 54,
+      "W": 144,
+      "H": 136
+    },
+    "children": {
+      "title": {
+        "X": 20,
+        "Y": 60,
+        "W": 120,
+        "H": 16
+      },
+      "body": {
+        "X": 20,
+        "Y": 80,
+        "W": 120,
+        "H": 80
+      },
+      "shortcut": {
+        "X": 20,
+        "Y": 164,
+        "W": 120,
+        "H": 20
+      },
+      "label": {
+        "X": 20,
+        "Y": 166,
+        "W": 48.390625,
+        "H": 16
+      },
+      "key": {
+        "X": 76.390625,
+        "Y": 164,
+        "W": 44.5,
+        "H": 20
+      }
+    }
+  },
+  {
+    "name": "rich-short",
+    "rich": true,
+    "body": "Saved",
+    "width": 400,
+    "maxWidth": 220,
+    "want": {
+      "X": 8,
+      "Y": 114,
+      "W": 124.890625,
+      "H": 76
+    },
+    "children": {
+      "title": {
+        "X": 20,
+        "Y": 120,
+        "W": 100.890625,
+        "H": 16
+      },
+      "body": {
+        "X": 20,
+        "Y": 140,
+        "W": 100.890625,
+        "H": 20
+      },
+      "shortcut": {
+        "X": 20,
+        "Y": 164,
+        "W": 100.890625,
+        "H": 20
+      },
+      "label": {
+        "X": 20,
+        "Y": 166,
+        "W": 48.390625,
+        "H": 16
+      },
+      "key": {
+        "X": 76.390625,
+        "Y": 164,
+        "W": 44.5,
+        "H": 20
+      }
+    }
+  },
+  {
+    "name": "rich-growing-short",
+    "rich": true,
+    "body": "Saved",
+    "width": 400,
+    "maxWidth": 220,
+    "want": {
+      "X": 8,
+      "Y": 114,
+      "W": 124.890625,
+      "H": 76
+    },
+    "children": {
+      "title": {
+        "X": 20,
+        "Y": 120,
+        "W": 100.890625,
+        "H": 16
+      },
+      "body": {
+        "X": 20,
+        "Y": 140,
+        "W": 100.890625,
+        "H": 20
+      },
+      "shortcut": {
+        "X": 20,
+        "Y": 164,
+        "W": 100.890625,
+        "H": 20
+      },
+      "label": {
+        "X": 20,
+        "Y": 166,
+        "W": 48.390625,
+        "H": 16
+      },
+      "key": {
+        "X": 76.390625,
+        "Y": 164,
+        "W": 44.5,
+        "H": 20
+      }
+    },
+    "grow": true
+  },
+  {
+    "name": "rich-natural-short",
+    "rich": true,
+    "body": "Saved",
+    "width": 400,
+    "maxWidth": 0,
+    "want": {
+      "X": 8,
+      "Y": 114,
+      "W": 124.890625,
+      "H": 76
+    },
+    "children": {
+      "title": {
+        "X": 20,
+        "Y": 120,
+        "W": 100.890625,
+        "H": 16
+      },
+      "body": {
+        "X": 20,
+        "Y": 140,
+        "W": 100.890625,
+        "H": 20
+      },
+      "shortcut": {
+        "X": 20,
+        "Y": 164,
+        "W": 100.890625,
+        "H": 20
+      },
+      "label": {
+        "X": 20,
+        "Y": 166,
+        "W": 48.390625,
+        "H": 16
+      },
+      "key": {
+        "X": 76.390625,
+        "Y": 164,
+        "W": 44.5,
+        "H": 20
+      }
+    }
+  }
+]

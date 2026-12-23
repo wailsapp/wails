@@ -1,4 +1,4 @@
-//go:build linux && purego && !gtk3 && !android && !server
+//go:build linux && (purego || fluidui) && !gtk3 && !android && !server
 
 package application
 
@@ -624,6 +624,9 @@ func (w *linuxWebviewWindow) disableDND() {
 }
 
 func (w *linuxWebviewWindow) execJS(js string) {
+	if w.webview == nilPointer {
+		return
+	}
 	InvokeAsync(func() {
 		script := cString(js)
 		defer g_free(script)
@@ -812,12 +815,20 @@ func setWindowMenuActions(window pointer, enabled bool) {
 }
 
 func windowNew(application pointer, menu pointer, menuStyle LinuxMenuStyle, windowId uint, gpuPolicy WebviewGpuPolicy) (window, webview, vbox, menubar pointer) {
+	return windowNewContent(application, menu, menuStyle, windowId, gpuPolicy, false)
+}
+
+func windowNewContent(application pointer, menu pointer, menuStyle LinuxMenuStyle, windowId uint, gpuPolicy WebviewGpuPolicy, native bool) (window, webview, vbox, menubar pointer) {
 	window = pointer(gtk_application_window_new(uintptr(application)))
 	g_object_ref_sink(uintptr(window))
 
 	attachActionGroupToWidget(uintptr(window))
 
-	webview = windowNewWebview(windowId, gpuPolicy)
+	if !native {
+		webview = windowNewWebview(windowId, gpuPolicy)
+	} else {
+		dispatchPriority.Store(gPriorityDefault)
+	}
 	vbox = pointer(gtk_box_new(gtkOrientationVertical, 0))
 	gtk_widget_set_name(uintptr(vbox), "webview-box")
 
@@ -827,9 +838,11 @@ func windowNew(application pointer, menu pointer, menuStyle LinuxMenuStyle, wind
 		menubar = windowAttachMenuBar(window, vbox, menu, menuStyle)
 	}
 
-	gtk_box_append(uintptr(vbox), uintptr(webview))
-	gtk_widget_set_vexpand(uintptr(webview), 1)
-	gtk_widget_set_hexpand(uintptr(webview), 1)
+	if webview != nilPointer {
+		gtk_box_append(uintptr(vbox), uintptr(webview))
+		gtk_widget_set_vexpand(uintptr(webview), 1)
+		gtk_widget_set_hexpand(uintptr(webview), 1)
+	}
 	return
 }
 
@@ -865,6 +878,7 @@ func unregisterMenuItemAccelerator(itemId uint) {
 }
 
 func windowNewWebview(parentId uint, gpuPolicy WebviewGpuPolicy) pointer {
+	requireWebKit()
 	manager := webkit_user_content_manager_new()
 	shim := webkit_user_script_new(linuxBlobBodyFetchShimJS, 0, 0, 0, 0)
 	webkit_user_content_manager_add_script(manager, shim)
@@ -933,7 +947,8 @@ func (w *linuxWebviewWindow) present() {
 }
 
 func (w *linuxWebviewWindow) setTitle(title string) {
-	if !w.parent.options.Frameless {
+	// Frameless native windows still need a title for task switchers and accessibility.
+	if !w.parent.options.Frameless || w.parent.options.NativeContent != nil {
 		gtk_window_set_title(uintptr(w.window), title)
 	}
 }
@@ -1142,6 +1157,9 @@ func (w *linuxWebviewWindow) setupSignalHandlers(emit func(e events.WindowEventT
 	winID := uintptr(w.parent.ID())
 
 	setupWindowEventControllers(uintptr(w.window), uintptr(w.webview), winID)
+	if w.webview == nilPointer {
+		return
+	}
 
 	signalConnect(uintptr(w.webview), "load-changed", handleLoadChangedPtr, winID)
 	signalConnect(uintptr(w.webview), "permission-request", handlePermissionRequestPtr, winID)

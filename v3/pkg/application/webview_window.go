@@ -177,6 +177,10 @@ type WebviewWindow struct {
 	// a partially configured notch window.
 	notchWindow *notchWindowConfig
 
+	// neverRun is set on what NewFluidUIWindow returns for a window that could not open,
+	// so that nothing can bring it up as an empty webview.
+	neverRun bool
+
 	eventListeners     map[uint][]*WindowEventListener
 	eventListenersLock sync.RWMutex
 	eventHooks         map[uint][]*WindowEventListener
@@ -222,6 +226,7 @@ type WebviewWindow struct {
 
 	// unconditionallyClose marks the window to be unconditionally closed (atomic)
 	unconditionallyClose uint32
+	nativeClosing        atomic.Bool
 
 	// resizableLock guards options.DisableResize. SetResizable is called from
 	// the runtime message goroutine while window event hooks read the option.
@@ -309,10 +314,7 @@ func (w *WebviewWindow) closeNow() {
 	if !w.closeStarted.CompareAndSwap(false, true) {
 		return
 	}
-	atomic.StoreUint32(&w.unconditionallyClose, 1)
-	InvokeSync(w.markAsDestroyed)
-	InvokeSync(w.closeNative)
-	globalApplication.Window.Remove(w.id)
+	w.closeAfterNativeContent()
 }
 
 // finishCloseOnMainThread is closeNow for App.cleanup, which already holds the
@@ -539,6 +541,10 @@ func (w *WebviewWindow) SetSize(width, height int) Window {
 }
 
 func (w *WebviewWindow) Run() {
+	// A FluidUI window that could not open never runs, nor counts as open.
+	if w.neverRun {
+		return
+	}
 	w.runRequested.Store(true)
 	if w.impl != nil {
 		return
@@ -591,6 +597,9 @@ func (w *WebviewWindow) Hide() Window {
 }
 
 func (w *WebviewWindow) SetURL(s string) Window {
+	if w.webOnly("SetURL") {
+		return w
+	}
 	url, _ := assetserver.GetStartURL(s)
 	w.options.URL = url
 	if w.impl != nil {
@@ -610,6 +619,9 @@ func (w *WebviewWindow) GetBorderSizes() *LRTB {
 
 // SetZoom sets the zoom level of the window.
 func (w *WebviewWindow) SetZoom(magnification float64) Window {
+	if w.webOnly("SetZoom") {
+		return w
+	}
 	w.options.Zoom = magnification
 	if w.impl != nil {
 		InvokeSync(func() {
@@ -621,6 +633,9 @@ func (w *WebviewWindow) SetZoom(magnification float64) Window {
 
 // GetZoom returns the current zoom level of the window.
 func (w *WebviewWindow) GetZoom() float64 {
+	if w.webOnly("GetZoom") {
+		return 1
+	}
 	if w.impl != nil {
 		return InvokeSyncWithResult(w.impl.getZoom)
 	}
@@ -744,6 +759,9 @@ func (w *WebviewWindow) SetMaxSize(maxWidth, maxHeight int) Window {
 
 // ExecJS executes the given javascript in the context of the window.
 func (w *WebviewWindow) ExecJS(js string) {
+	if w.webOnly("ExecJS") {
+		return
+	}
 	if w.impl == nil || w.isDestroyed() {
 		return
 	}
@@ -878,6 +896,10 @@ func (w *WebviewWindow) IsFullscreen() bool {
 
 // SetBackgroundColour sets the background colour of the window
 func (w *WebviewWindow) SetBackgroundColour(colour RGBA) Window {
+	if w.options.NativeContent != nil && colour.Alpha == 255 {
+		// The page is drawn over it, so only a see-through page lets it show.
+		w.webOnlyNote("SetBackgroundColour")
+	}
 	w.options.BackgroundColour = colour
 	if w.impl != nil {
 		InvokeSync(func() {
@@ -1248,6 +1270,9 @@ func (w *WebviewWindow) destroy() {
 
 // Reload reloads the page assets
 func (w *WebviewWindow) Reload() {
+	if w.webOnly("Reload") {
+		return
+	}
 	if w.impl == nil || w.isDestroyed() {
 		return
 	}
@@ -1256,6 +1281,9 @@ func (w *WebviewWindow) Reload() {
 
 // ForceReload forces the window to reload the page assets
 func (w *WebviewWindow) ForceReload() {
+	if w.webOnly("ForceReload") {
+		return
+	}
 	if w.impl == nil || w.isDestroyed() {
 		return
 	}
@@ -1301,6 +1329,9 @@ func (w *WebviewWindow) ToggleFrameless() {
 }
 
 func (w *WebviewWindow) OpenDevTools() {
+	if w.webOnly("OpenDevTools") {
+		return
+	}
 	if w.impl == nil || w.isDestroyed() {
 		return
 	}
@@ -1309,6 +1340,9 @@ func (w *WebviewWindow) OpenDevTools() {
 
 // ZoomReset resets the zoom level of the webview content to 100%
 func (w *WebviewWindow) ZoomReset() Window {
+	if w.webOnly("ZoomReset") {
+		return w
+	}
 	if w.impl != nil {
 		InvokeSync(w.impl.zoomReset)
 	}
@@ -1317,6 +1351,9 @@ func (w *WebviewWindow) ZoomReset() Window {
 
 // ZoomIn increases the zoom level of the webview content
 func (w *WebviewWindow) ZoomIn() {
+	if w.webOnly("ZoomIn") {
+		return
+	}
 	if w.impl == nil || w.isDestroyed() {
 		return
 	}
@@ -1325,6 +1362,9 @@ func (w *WebviewWindow) ZoomIn() {
 
 // ZoomOut decreases the zoom level of the webview content
 func (w *WebviewWindow) ZoomOut() {
+	if w.webOnly("ZoomOut") {
+		return
+	}
 	if w.impl == nil || w.isDestroyed() {
 		return
 	}
@@ -1350,6 +1390,9 @@ func (w *WebviewWindow) Zoom() {
 
 // SetHTML sets the HTML of the window to the given html string.
 func (w *WebviewWindow) SetHTML(html string) Window {
+	if w.webOnly("SetHTML") {
+		return w
+	}
 	w.options.HTML = html
 	if w.impl != nil {
 		InvokeSync(func() {
@@ -1561,6 +1604,13 @@ func (w *WebviewWindow) releaseStalePayloads() {
 }
 
 func (w *WebviewWindow) DispatchWailsEvent(event *CustomEvent) {
+	if native := w.options.NativeContent; native != nil {
+		if native.Event != nil {
+			native.Event(event)
+		}
+		return
+	}
+
 	if w.impl == nil || w.isDestroyed() {
 		return
 	}
@@ -1831,6 +1881,9 @@ func (w *WebviewWindow) startDrag() error {
 }
 
 func (w *WebviewWindow) Print() error {
+	if w.webOnly("Print") {
+		return ErrNoWebContent
+	}
 	if w.impl == nil || w.isDestroyed() {
 		return nil
 	}
@@ -1872,6 +1925,44 @@ func (w *WebviewWindow) processKeyBinding(acceleratorString string) bool {
 	}
 
 	return globalApplication.KeyBinding.Process(acceleratorString, w)
+}
+
+// ProcessKeyBinding runs what accelerator is bound to in this window, if anything, and
+// reports whether it is. It is for a window whose NativeContent hears the keyboard
+// itself, so its keys never reach the webview's handlers. The binding runs on a
+// goroutine of its own, so a dialog it opens cannot hold up the caller's frame.
+//
+// Experimental: part of FluidUI (WAILS_EXP_FLUIDUI); it may change.
+func (w *WebviewWindow) ProcessKeyBinding(accelerator string) bool {
+	parsed, err := parseAccelerator(accelerator)
+	if err != nil {
+		return false
+	}
+	key := parsed.String()
+	stored := globalApplication.KeyBinding.stored(key)
+	ownBound := w.boundOwnKey(key)
+	if !ownBound && !globalApplication.KeyBinding.bound(stored, w) {
+		return false
+	}
+	go func() {
+		defer handlePanic()
+		if ownBound {
+			w.processKeyBinding(key)
+		} else {
+			globalApplication.KeyBinding.Process(stored, w)
+		}
+	}()
+	return true
+}
+
+func (w *WebviewWindow) boundOwnKey(accelerator string) bool {
+	w.menuBindingsLock.RLock()
+	menu := w.menuBindings[accelerator] != nil
+	w.menuBindingsLock.RUnlock()
+	w.keyBindingsLock.RLock()
+	own := w.keyBindings[accelerator] != nil
+	w.keyBindingsLock.RUnlock()
+	return menu || own
 }
 
 func (w *WebviewWindow) HandleKeyEvent(acceleratorString string) {
@@ -1949,50 +2040,63 @@ func (w *WebviewWindow) SetIgnoreMouseEvents(ignore bool) Window {
 	return w
 }
 
+// editContent gives an Edit menu's command to the content of a window that has its own,
+// and reports whether the window has. Such a window has no web page to run it in.
+func (w *WebviewWindow) editContent(action EditAction) bool {
+	native := w.options.NativeContent
+	if native == nil {
+		return false
+	}
+	if native.Edit != nil {
+		native.Edit(action)
+	}
+	return true
+}
+
 func (w *WebviewWindow) cut() {
-	if w.impl == nil || w.isDestroyed() {
+	if w.impl == nil || w.isDestroyed() || w.editContent(EditCut) {
 		return
 	}
 	w.impl.cut()
 }
 
 func (w *WebviewWindow) copy() {
-	if w.impl == nil || w.isDestroyed() {
+	if w.impl == nil || w.isDestroyed() || w.editContent(EditCopy) {
 		return
 	}
 	w.impl.copy()
 }
 
 func (w *WebviewWindow) paste() {
-	if w.impl == nil || w.isDestroyed() {
+	if w.impl == nil || w.isDestroyed() || w.editContent(EditPaste) {
 		return
 	}
 	w.impl.paste()
 }
 
 func (w *WebviewWindow) selectAll() {
-	if w.impl == nil || w.isDestroyed() {
+	if w.impl == nil || w.isDestroyed() || w.editContent(EditSelectAll) {
 		return
 	}
 	w.impl.selectAll()
 }
 
 func (w *WebviewWindow) undo() {
-	if w.impl == nil || w.isDestroyed() {
+	if w.impl == nil || w.isDestroyed() || w.editContent(EditUndo) {
 		return
 	}
 	w.impl.undo()
 }
 
 func (w *WebviewWindow) delete() {
-	if w.impl == nil || w.isDestroyed() {
+	if w.impl == nil || w.isDestroyed() || w.editContent(EditDelete) {
 		return
 	}
 	w.impl.delete()
 }
 
 func (w *WebviewWindow) redo() {
-	if w.impl == nil || w.isDestroyed() {
+	if w.impl == nil || w.isDestroyed() || w.editContent(EditRedo) {
 		return
 	}
 	w.impl.redo()
@@ -2119,4 +2223,22 @@ func (w *WebviewWindow) SnapAssist() {
 		return
 	}
 	InvokeSync(w.impl.snapAssist)
+}
+
+// closeAfterNativeContent keeps the platform window alive until GPU work joins.
+func (w *WebviewWindow) closeAfterNativeContent() {
+	finish := func() {
+		atomic.StoreUint32(&w.unconditionallyClose, 1)
+		InvokeSync(w.markAsDestroyed)
+		InvokeSync(w.closeNative)
+		globalApplication.Window.Remove(w.id)
+	}
+	if native := w.options.NativeContent; native != nil && native.Close != nil {
+		if w.nativeClosing.Swap(true) {
+			return
+		}
+		native.Close(finish)
+		return
+	}
+	finish()
 }

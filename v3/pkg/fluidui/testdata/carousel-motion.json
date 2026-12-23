@@ -1,0 +1,800 @@
+[
+  {
+    "name": "full",
+    "frames": 320,
+    "actions": [
+      {
+        "frame": 0,
+        "kind": "next"
+      },
+      {
+        "frame": 12,
+        "kind": "next"
+      },
+      {
+        "frame": 28,
+        "kind": "previous"
+      },
+      {
+        "frame": 85,
+        "kind": "scroll",
+        "index": 0
+      },
+      {
+        "frame": 160,
+        "kind": "previous"
+      },
+      {
+        "frame": 175,
+        "kind": "next"
+      }
+    ],
+    "samples": [
+      0,
+      1,
+      2,
+      5,
+      8,
+      12,
+      13,
+      28,
+      29,
+      50,
+      84,
+      85,
+      86,
+      100,
+      140,
+      160,
+      161,
+      175,
+      176,
+      180,
+      190,
+      240,
+      280,
+      320
+    ]
+  },
+  {
+    "name": "half-start",
+    "frames": 320,
+    "actions": [
+      {
+        "frame": 0,
+        "kind": "next"
+      },
+      {
+        "frame": 12,
+        "kind": "next"
+      },
+      {
+        "frame": 28,
+        "kind": "previous"
+      },
+      {
+        "frame": 85,
+        "kind": "scroll",
+        "index": 0
+      },
+      {
+        "frame": 160,
+        "kind": "previous"
+      },
+      {
+        "frame": 175,
+        "kind": "next"
+      }
+    ],
+    "samples": [
+      0,
+      1,
+      2,
+      5,
+      8,
+      12,
+      13,
+      28,
+      29,
+      50,
+      84,
+      85,
+      86,
+      100,
+      140,
+      160,
+      161,
+      175,
+      176,
+      180,
+      190,
+      240,
+      280,
+      320
+    ]
+  },
+  {
+    "name": "half-center",
+    "frames": 320,
+    "actions": [
+      {
+        "frame": 0,
+        "kind": "next"
+      },
+      {
+        "frame": 12,
+        "kind": "next"
+      },
+      {
+        "frame": 28,
+        "kind": "previous"
+      },
+      {
+        "frame": 85,
+        "kind": "scroll",
+        "index": 0
+      },
+      {
+        "frame": 160,
+        "kind": "previous"
+      },
+      {
+        "frame": 175,
+        "kind": "next"
+      }
+    ],
+    "samples": [
+      0,
+      1,
+      2,
+      5,
+      8,
+      12,
+      13,
+      28,
+      29,
+      50,
+      84,
+      85,
+      86,
+      100,
+      140,
+      160,
+      161,
+      175,
+      176,
+      180,
+      190,
+      240,
+      280,
+      320
+    ]
+  },
+  {
+    "name": "half-end",
+    "frames": 320,
+    "actions": [
+      {
+        "frame": 0,
+        "kind": "next"
+      },
+      {
+        "frame": 12,
+        "kind": "next"
+      },
+      {
+        "frame": 28,
+        "kind": "previous"
+      },
+      {
+        "frame": 85,
+        "kind": "scroll",
+        "index": 0
+      },
+      {
+        "frame": 160,
+        "kind": "previous"
+      },
+      {
+        "frame": 175,
+        "kind": "next"
+      }
+    ],
+    "samples": [
+      0,
+      1,
+      2,
+      5,
+      8,
+      12,
+      13,
+      28,
+      29,
+      50,
+      84,
+      85,
+      86,
+      100,
+      140,
+      160,
+      161,
+      175,
+      176,
+      180,
+      190,
+      240,
+      280,
+      320
+    ]
+  },
+  {
+    "name": "thirds",
+    "frames": 320,
+    "actions": [
+      {
+        "frame": 0,
+        "kind": "next"
+      },
+      {
+        "frame": 12,
+        "kind": "next"
+      },
+      {
+        "frame": 28,
+        "kind": "previous"
+      },
+      {
+        "frame": 85,
+        "kind": "scroll",
+        "index": 0
+      },
+      {
+        "frame": 160,
+        "kind": "previous"
+      },
+      {
+        "frame": 175,
+        "kind": "next"
+      }
+    ],
+    "samples": [
+      0,
+      1,
+      2,
+      5,
+      8,
+      12,
+      13,
+      28,
+      29,
+      50,
+      84,
+      85,
+      86,
+      100,
+      140,
+      160,
+      161,
+      175,
+      176,
+      180,
+      190,
+      240,
+      280,
+      320
+    ]
+  },
+  {
+    "name": "variable",
+    "frames": 320,
+    "actions": [
+      {
+        "frame": 0,
+        "kind": "next"
+      },
+      {
+        "frame": 12,
+        "kind": "next"
+      },
+      {
+        "frame": 28,
+        "kind": "previous"
+      },
+      {
+        "frame": 85,
+        "kind": "scroll",
+        "index": 0
+      },
+      {
+        "frame": 160,
+        "kind": "previous"
+      },
+      {
+        "frame": 175,
+        "kind": "next"
+      }
+    ],
+    "samples": [
+      0,
+      1,
+      2,
+      5,
+      8,
+      12,
+      13,
+      28,
+      29,
+      50,
+      84,
+      85,
+      86,
+      100,
+      140,
+      160,
+      161,
+      175,
+      176,
+      180,
+      190,
+      240,
+      280,
+      320
+    ]
+  },
+  {
+    "name": "oversize",
+    "frames": 320,
+    "actions": [
+      {
+        "frame": 0,
+        "kind": "next"
+      },
+      {
+        "frame": 12,
+        "kind": "next"
+      },
+      {
+        "frame": 28,
+        "kind": "previous"
+      },
+      {
+        "frame": 85,
+        "kind": "scroll",
+        "index": 0
+      },
+      {
+        "frame": 160,
+        "kind": "previous"
+      },
+      {
+        "frame": 175,
+        "kind": "next"
+      }
+    ],
+    "samples": [
+      0,
+      1,
+      2,
+      5,
+      8,
+      12,
+      13,
+      28,
+      29,
+      50,
+      84,
+      85,
+      86,
+      100,
+      140,
+      160,
+      161,
+      175,
+      176,
+      180,
+      190,
+      240,
+      280,
+      320
+    ]
+  },
+  {
+    "name": "short-loop",
+    "frames": 320,
+    "actions": [
+      {
+        "frame": 0,
+        "kind": "next"
+      },
+      {
+        "frame": 12,
+        "kind": "next"
+      },
+      {
+        "frame": 28,
+        "kind": "previous"
+      },
+      {
+        "frame": 85,
+        "kind": "scroll",
+        "index": 0
+      },
+      {
+        "frame": 160,
+        "kind": "previous"
+      },
+      {
+        "frame": 175,
+        "kind": "next"
+      }
+    ],
+    "samples": [
+      0,
+      1,
+      2,
+      5,
+      8,
+      12,
+      13,
+      28,
+      29,
+      50,
+      84,
+      85,
+      86,
+      100,
+      140,
+      160,
+      161,
+      175,
+      176,
+      180,
+      190,
+      240,
+      280,
+      320
+    ]
+  },
+  {
+    "name": "exact-loop",
+    "frames": 320,
+    "actions": [
+      {
+        "frame": 0,
+        "kind": "next"
+      },
+      {
+        "frame": 12,
+        "kind": "next"
+      },
+      {
+        "frame": 28,
+        "kind": "previous"
+      },
+      {
+        "frame": 85,
+        "kind": "scroll",
+        "index": 0
+      },
+      {
+        "frame": 160,
+        "kind": "previous"
+      },
+      {
+        "frame": 175,
+        "kind": "next"
+      }
+    ],
+    "samples": [
+      0,
+      1,
+      2,
+      5,
+      8,
+      12,
+      13,
+      28,
+      29,
+      50,
+      84,
+      85,
+      86,
+      100,
+      140,
+      160,
+      161,
+      175,
+      176,
+      180,
+      190,
+      240,
+      280,
+      320
+    ]
+  },
+  {
+    "name": "half-loop",
+    "frames": 320,
+    "actions": [
+      {
+        "frame": 0,
+        "kind": "next"
+      },
+      {
+        "frame": 12,
+        "kind": "next"
+      },
+      {
+        "frame": 28,
+        "kind": "previous"
+      },
+      {
+        "frame": 85,
+        "kind": "scroll",
+        "index": 0
+      },
+      {
+        "frame": 160,
+        "kind": "previous"
+      },
+      {
+        "frame": 175,
+        "kind": "next"
+      }
+    ],
+    "samples": [
+      0,
+      1,
+      2,
+      5,
+      8,
+      12,
+      13,
+      28,
+      29,
+      50,
+      84,
+      85,
+      86,
+      100,
+      140,
+      160,
+      161,
+      175,
+      176,
+      180,
+      190,
+      240,
+      280,
+      320
+    ]
+  },
+  {
+    "name": "variable-loop",
+    "frames": 320,
+    "actions": [
+      {
+        "frame": 0,
+        "kind": "next"
+      },
+      {
+        "frame": 12,
+        "kind": "next"
+      },
+      {
+        "frame": 28,
+        "kind": "previous"
+      },
+      {
+        "frame": 85,
+        "kind": "scroll",
+        "index": 0
+      },
+      {
+        "frame": 160,
+        "kind": "previous"
+      },
+      {
+        "frame": 175,
+        "kind": "next"
+      }
+    ],
+    "samples": [
+      0,
+      1,
+      2,
+      5,
+      8,
+      12,
+      13,
+      28,
+      29,
+      50,
+      84,
+      85,
+      86,
+      100,
+      140,
+      160,
+      161,
+      175,
+      176,
+      180,
+      190,
+      240,
+      280,
+      320
+    ]
+  },
+  {
+    "name": "vertical",
+    "frames": 320,
+    "actions": [
+      {
+        "frame": 0,
+        "kind": "next"
+      },
+      {
+        "frame": 12,
+        "kind": "next"
+      },
+      {
+        "frame": 28,
+        "kind": "previous"
+      },
+      {
+        "frame": 85,
+        "kind": "scroll",
+        "index": 0
+      },
+      {
+        "frame": 160,
+        "kind": "previous"
+      },
+      {
+        "frame": 175,
+        "kind": "next"
+      }
+    ],
+    "samples": [
+      0,
+      1,
+      2,
+      5,
+      8,
+      12,
+      13,
+      28,
+      29,
+      50,
+      84,
+      85,
+      86,
+      100,
+      140,
+      160,
+      161,
+      175,
+      176,
+      180,
+      190,
+      240,
+      280,
+      320
+    ]
+  },
+  {
+    "name": "vertical-loop",
+    "frames": 320,
+    "actions": [
+      {
+        "frame": 0,
+        "kind": "next"
+      },
+      {
+        "frame": 12,
+        "kind": "next"
+      },
+      {
+        "frame": 28,
+        "kind": "previous"
+      },
+      {
+        "frame": 85,
+        "kind": "scroll",
+        "index": 0
+      },
+      {
+        "frame": 160,
+        "kind": "previous"
+      },
+      {
+        "frame": 175,
+        "kind": "next"
+      }
+    ],
+    "samples": [
+      0,
+      1,
+      2,
+      5,
+      8,
+      12,
+      13,
+      28,
+      29,
+      50,
+      84,
+      85,
+      86,
+      100,
+      140,
+      160,
+      161,
+      175,
+      176,
+      180,
+      190,
+      240,
+      280,
+      320
+    ]
+  },
+  {
+    "name": "resizing",
+    "frames": 320,
+    "actions": [
+      {
+        "frame": 0,
+        "kind": "next"
+      },
+      {
+        "frame": 12,
+        "kind": "next"
+      },
+      {
+        "frame": 28,
+        "kind": "previous"
+      },
+      {
+        "frame": 85,
+        "kind": "scroll",
+        "index": 0
+      },
+      {
+        "frame": 160,
+        "kind": "previous"
+      },
+      {
+        "frame": 175,
+        "kind": "next"
+      }
+    ],
+    "samples": [
+      0,
+      1,
+      2,
+      5,
+      8,
+      12,
+      13,
+      28,
+      29,
+      50,
+      84,
+      85,
+      86,
+      100,
+      140,
+      160,
+      161,
+      175,
+      176,
+      180,
+      190,
+      240,
+      280,
+      320
+    ]
+  }
+]

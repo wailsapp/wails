@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "name": "Preferences",
+  "requires": [
+    "wails.native-views/1"
+  ],
+  "theme": {
+    "family": "borealis",
+    "mode": "system"
+  },
+  "windows": [
+    {
+      "id": "main",
+      "name": "Preferences",
+      "title": "Preferences",
+      "width": 560,
+      "height": 480,
+      "root": {
+        "id": "content",
+        "type": "page",
+        "props": {
+          "gap": "16px",
+          "padding": "32px",
+          "scroll": true
+        },
+        "children": [
+          {
+            "id": "title",
+            "type": "heading",
+            "props": {
+              "level": 2,
+              "text": "Preferences"
+            }
+          },
+          {
+            "id": "name",
+            "type": "input",
+            "props": {
+              "label": "Display name",
+              "placeholder": "Your name",
+              "value": "Ada Lovelace"
+            },
+            "bindings": {
+              "value": {
+                "source": "preferences.name",
+                "mode": "twoWay"
+              }
+            }
+          },
+          {
+            "id": "updates",
+            "type": "checkbox",
+            "props": {
+              "checked": true,
+              "label": "Email me product updates"
+            },
+            "bindings": {
+              "checked": {
+                "source": "preferences.updates",
+                "mode": "twoWay"
+              }
+            }
+          },
+          {
+            "id": "appearance",
+            "type": "radio-group",
+            "props": {
+              "direction": "horizontal",
+              "label": "Appearance",
+              "options": [
+                "system|System",
+                "light|Light",
+                "dark|Dark"
+              ]
+            },
+            "bindings": {
+              "value": {
+                "source": "preferences.appearance",
+                "mode": "twoWay"
+              }
+            }
+          },
+          {
+            "id": "save",
+            "type": "button",
+            "props": {
+              "label": "Save"
+            },
+            "events": {
+              "click": "preferences.save"
+            }
+          },
+          {
+            "id": "status",
+            "type": "text",
+            "props": {
+              "muted": true,
+              "size": "sm",
+              "text": "Not saved yet"
+            },
+            "bindings": {
+              "text": {
+                "source": "preferences.status",
+                "mode": "oneWay"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

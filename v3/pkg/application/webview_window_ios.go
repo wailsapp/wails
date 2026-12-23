@@ -7,6 +7,7 @@ package application
 
 // Forward declarations of C functions for window management
 void* ios_create_webview_with_id(unsigned int wailsID);
+void* ios_create_native_content_with_id(unsigned int wailsID);
 void ios_window_exec_js(void* viewController, const char* js);
 unsigned int ios_window_get_id(void* viewController);
 void ios_window_release_handle(void* viewController);
@@ -17,6 +18,7 @@ void ios_window_set_background_color(void* viewController, unsigned char r, unsi
 */
 import "C"
 import (
+	"fmt"
 	"unsafe"
 
 	"github.com/wailsapp/wails/v3/internal/assetserver"
@@ -215,6 +217,10 @@ func (w *iosWebviewWindow) run() {
 		<-iosLaunched
 		// Get the Wails window ID from the parent
 		wailsID := w.parent.ID()
+		if w.parent.options.NativeContent != nil {
+			w.runNativeContent(wailsID)
+			return
+		}
 		// Create the native WebView with the Wails window ID
 		w.nativeHandle = C.ios_create_webview_with_id(C.uint(wailsID))
 		if w.nativeHandle != nil {
@@ -245,6 +251,34 @@ func (w *iosWebviewWindow) run() {
 			}
 		}
 	}
+}
+
+// runNativeContent shows a window drawn by native content instead of a web page. Its
+// view controller has no WKWebView: the content attaches to the view controller's
+// content view, on the main thread, as a desktop window's content attaches to it.
+func (w *iosWebviewWindow) runNativeContent(wailsID uint) {
+	native := w.parent.options.NativeContent
+	if native.Attach == nil {
+		globalApplication.handleFatalError(fmt.Errorf("native content requires Attach"))
+		return
+	}
+	w.nativeHandle = C.ios_create_native_content_with_id(C.uint(wailsID))
+	if w.nativeHandle == nil {
+		globalApplication.handleError(fmt.Errorf("iOS: window %q could not be created", w.parent.Name()))
+		return
+	}
+	w.windowID = uint32(wailsID)
+	InvokeSync(func() {
+		rgba := w.parent.options.BackgroundColour
+		C.ios_window_set_background_color(w.nativeHandle, C.uchar(rgba.Red), C.uchar(rgba.Green), C.uchar(rgba.Blue), C.uchar(rgba.Alpha))
+		if err := native.Attach(w.parent); err != nil {
+			globalApplication.handleError(err)
+			return
+		}
+		if native.BeforeShow != nil {
+			native.BeforeShow()
+		}
+	})
 }
 
 func (w *iosWebviewWindow) setIgnoreMouseEvents(_ bool) {}

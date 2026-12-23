@@ -62,6 +62,31 @@ func (kbm *KeyBindingManager) Process(accelerator string, window Window) bool {
 	return false
 }
 
+// stored returns the spelling a binding for canonical was added under: Add keeps what it
+// is given, and a person may have written "ctrl+k" for what a platform reports as "Ctrl+K".
+func (kbm *KeyBindingManager) stored(canonical string) string {
+	kbm.app.keyBindingsLock.RLock()
+	defer kbm.app.keyBindingsLock.RUnlock()
+	if _, exact := kbm.app.keyBindings[canonical]; exact {
+		return canonical
+	}
+	for accelerator := range kbm.app.keyBindings {
+		if parsed, err := parseAccelerator(accelerator); err == nil && parsed.String() == canonical {
+			return accelerator
+		}
+	}
+	return canonical
+}
+
+// bound reports whether Process would do anything with accelerator in window.
+func (kbm *KeyBindingManager) bound(accelerator string, window Window) bool {
+	kbm.app.keyBindingsLock.RLock()
+	callback := kbm.app.keyBindings[accelerator]
+	item := kbm.menuBindings[accelerator]
+	kbm.app.keyBindingsLock.RUnlock()
+	return callback != nil || item != nil && !suppressesApplicationMenuItem(window, kbm.app.applicationMenu, item)
+}
+
 // KeyBinding represents a key binding with its accelerator and callback
 type KeyBinding struct {
 	Accelerator string
