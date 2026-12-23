@@ -10,7 +10,7 @@ sourcePath: "quick-start/installation.md"
 @note{type="tip" title="Ringkasnya - Pengembang Berpengalaman"}
 ```bash
 # Install Go 1.26+, then:
-go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0
+go install github.com/wailsapp/wails/v3/cmd/wails3@latest
 wails3 setup   # Interactive setup wizard (experimental)
 ```
 
@@ -197,7 +197,7 @@ Jika distribusi target Anda belum menyediakan WebKitGTK 6.0 (misalnya Ubuntu 22.
 
 ### Instal Wails CLI
 ```bash
-go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0
+go install github.com/wailsapp/wails/v3/cmd/wails3@latest
 ```
 
 Tindakan ini menginstal perintah `wails3` ke `~/go/bin` (atau `%USERPROFILE%\go\bin` di Windows).

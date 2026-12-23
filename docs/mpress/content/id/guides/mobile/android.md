@@ -5,11 +5,6 @@ slug: "guides/mobile/android"
 sourcePath: "guides/mobile/android.md"
 ---
 
-@note{type="caution" title="Fitur Eksperimental"}
-Dukungan Android bersifat eksperimental dan dapat berubah pada rilis mendatang.
-
-@end
-
 @note{type="tip"}
 Baru menggunakan Wails untuk perangkat seluler? Mulailah dengan [Aplikasi Seluler Pertama Anda →](/guides/mobile/first-mobile-app/) untuk mengikuti panduan langkah demi langkah, lalu kembali ke sini untuk melihat referensi lengkap.
 

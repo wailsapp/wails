@@ -19,12 +19,12 @@
       "updatedAt": "2026-12-02T11:24:31Z"
     },
     "a0002-alt-01": {
-      "sourceHash": "10194f4657dce902cc03f62ffabdcbd60ee15705876bd93149f8bf9f9c791740",
+      "sourceHash": "f823bd26ab0dfddedd2eea8a7da85176970ccda2f0ad3dc43ed15e12995bf7e8",
       "targetHash": "6a907c86a79f791b65146d9e38c292bf5cdc98c9c8e05922b9d4cf6f48cd8c5f",
       "machineHash": "6a907c86a79f791b65146d9e38c292bf5cdc98c9c8e05922b9d4cf6f48cd8c5f",
       "machineText": "A etapa Welcome do assistente de configuração do wails3 desenhada pelo kit de ferramentas de UI para GPU, com o logotipo do Wails, um botão Let's Start e uma barra lateral que lista as sete etapas da configuração.",
       "status": "machine-translated",
-      "sourcePreview": "The Welcome step of the wails3 setup wizard drawn by the GPU UI toolkit, with the Wails logo, a Let'…",
+      "sourcePreview": "The Welcome step of the wails3 setup wizard drawn by the FluidUI toolkit, with the Wails logo, a Let…",
       "provider": "claude",
       "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",

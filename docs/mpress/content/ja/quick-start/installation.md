@@ -10,7 +10,7 @@ sourcePath: "quick-start/installation.md"
 @note{type="tip" title="要点のみ — 経験豊富な開発者向け"}
 ```bash
 # Install Go 1.26+, then:
-go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0
+go install github.com/wailsapp/wails/v3/cmd/wails3@latest
 wails3 setup   # Interactive setup wizard (experimental)
 ```
 
@@ -197,7 +197,7 @@ Wails のインストール後に `wails3 doctor` を実行すると、使用し
 
 ### Wails CLI のインストール
 ```bash
-go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0
+go install github.com/wailsapp/wails/v3/cmd/wails3@latest
 ```
 
 これにより、`wails3` コマンドが `~/go/bin`（Windows では `%USERPROFILE%\go\bin`）にインストールされます。

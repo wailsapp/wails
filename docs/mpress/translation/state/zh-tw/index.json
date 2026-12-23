@@ -439,16 +439,16 @@
       "updatedAt": "2026-11-03T00:34:41Z"
     },
     "b0036-text-01": {
-      "sourceHash": "e71c5003918d5eed1a1279b95c4db66b7729caedb58db6e6720671487865f072",
-      "targetHash": "f5dba515dfcf0d20f101ae69cbb80672341995ce21510ae3afe86ebdc60037e8",
-      "machineHash": "f5dba515dfcf0d20f101ae69cbb80672341995ce21510ae3afe86ebdc60037e8",
-      "machineText": "Wails v3.0.0 是適用於 Windows、macOS 與 Linux 桌面應用程式的穩定版本。Android 與 iOS 支援仍處於實驗階段，不在穩定桌面版的相容性承諾範圍內。",
+      "sourceHash": "d5756d90d94733a490f389153f740b279ba9895a3cee7c7199d2577653c54f13",
+      "targetHash": "c3cae1226e555e552aa72e9ef7146823c8c410ca6ce9ce4142fc3d989523139c",
+      "machineHash": "c3cae1226e555e552aa72e9ef7146823c8c410ca6ce9ce4142fc3d989523139c",
+      "machineText": "Wails v3.0.0 是適用於 Windows、macOS 和 Linux 桌面應用程式的穩定版本。自 v3.2.0 起支援 Android 和 iOS。",
       "status": "machine-translated",
       "sourcePreview": "Wails v3.0.0 is the stable release for desktop applications on Windows, macOS and Linux. Android and…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-03T00:34:41Z"
+      "updatedAt": "2026-12-22T09:02:12Z"
     },
     "b0037-text-01": {
       "sourceHash": "b5a3d9e461c3f6459dfa58742dc2bfc15fbd9cb8fb663eb060e255b209ea70ae",

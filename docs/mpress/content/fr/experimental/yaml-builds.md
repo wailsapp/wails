@@ -1,11 +1,8 @@
 ---
-title: "Builds YAML"
+title: "Configurer les builds avec wails.yaml"
 description: "Configurez et exécutez le système expérimental de build natif de Wails v3 avec un seul fichier wails.yaml."
-sidebar:
-  order: 2
-  badge:
-    text: "Expérimental"
-    variant: caution
+slug: "experimental/yaml-builds"
+sourcePath: "experimental/yaml-builds.md"
 ---
 
 @note{type="caution" title="Aperçu expérimental"}
@@ -30,6 +27,8 @@ $env:WAILS_EXP_USE_WAKE = '1'
 ```
 
 L’activation dépend de la présence de la variable : même une valeur vide ou `false` l’active. Supprimez-la (avec `unset WAILS_EXP_USE_WAKE` dans Bash/Zsh ou `Remove-Item Env:WAILS_EXP_USE_WAKE` dans PowerShell) pour désactiver l’expérimentation. Une fois `wails.yaml` actif, les commandes exigent de réactiver Wake et ne reviennent jamais aux Taskfiles. Sans cette variable, le routage des builds et du développement via YAML ainsi que la génération de projets YAML sont désactivés, et les commandes `migrate`, `config` et `eject` sont indisponibles. Les projets qui n’ont pas migré continuent d’utiliser le runtime Task intégré distinct.
+
+Un projet [FluidUI](/experimental/fluidui/) dont le `wails.yaml` contient `native: true` s’active de lui-même et ne nécessite aucune variable. Son programme d’installation Windows standard est écrit en Go et ne nécessite donc pas `makensis`. NSIS n’est nécessaire que si vous utilisez votre propre script d’installation, des définitions NSIS ou une langue d’installation autre que l’anglais.
 
 ## Configurer un projet
 
@@ -99,6 +98,11 @@ wails3 build --targets darwin/universal --formats dmg
 
 La deuxième commande combine les deux architectures macOS et crée avec Go une image DMG non signée. Elle peut s’exécuter sur tout hôte de bureau pris en charge.
 
+iOS et Android utilisent toujours cgo pour les builds. Par conséquent, un projet qui cible également les téléphones définit plutôt
+`CGO_ENABLED: "0"` dans le `environment` de chaque cible de bureau sous `targets:`,
+par exemple `targets: { linux/amd64: { environment: { CGO_ENABLED: "0" } } }`.
+L’environnement d’une cible remplace l’environnement de build.
+
 Le mode résolu est sélectionné indépendamment pour chaque exécutable. Une valeur `build.environment.CGO_ENABLED` déclarée, un environnement cible ou l’environnement du binaire remplace la valeur du terminal appelant. Sinon, un tag `purego` explicitement sélectionné, un programme CLI/serveur ou une cible Windows utilise par défaut `0` ; les programmes à interface graphique macOS et Linux utilisent par défaut `1`. `--plan --json` indique pour chaque exécutable le compilateur, le mode CGo et les tags résolus. La compilation croisée crée des fichiers pour la cible ; l’exécution d’une cible de bureau incompatible nécessite toujours l’hôte approprié.
 
 Avec `CGO_ENABLED=1`, Wake utilise d’abord une chaîne d’outils native compatible ou le compilateur croisé `CC` configuré, puis Zig pour une compilation croisée Windows lorsqu’il est disponible, et enfin son mécanisme de repli Docker/Podman existant lorsque celui-ci est pris en charge. Une valeur `CC` explicite doit fournir le compilateur, les bibliothèques et le sysroot de la cible ; Zig seul ne fournit pas de sysroot GTK/WebKit pour Linux. La création et la signature des paquets peuvent nécessiter des outils supplémentaires, comme indiqué ci-dessous. Les cibles mobiles nécessitent CGo et les SDK de leur plateforme.
@@ -164,7 +168,7 @@ Ce mode ignore l’installation et les builds frontend, les bindings, la compila
 
 La création d’un paquet non signé présente des exigences d’hôte et d’outils différentes de celles de la signature :
 
-Les charges utiles IPA et les archives ZIP de notarisation macOS sont écrites en Go, tout en conservant les chemins des bundles, les autorisations d’exécution et les liens symboliques relatifs. Aucune de ces opérations ne nécessite d’exécutable `zip` ou `ditto` externe. Ces archives contiennent les fichiers de l’application, et non les métadonnées du Finder ni les fourches de ressources ; la signature macOS supprime déjà ces métadonnées, car elles invalident les bundles signés.
+Les charges utiles IPA et les archives ZIP de notarisation macOS sont créées en Go, tout en conservant les chemins des bundles, les autorisations d’exécution et les liens symboliques relatifs. Aucune de ces opérations ne nécessite d’exécutable `zip` ou `ditto` externe. Ces archives contiennent les fichiers de l’application, et non les métadonnées du Finder ni les fourches de ressources ; la signature macOS supprime déjà ces métadonnées, car elles invalident les bundles signés.
 
 | Sortie | Hôtes et outils de création | Signature |
 | --- | --- | --- |
@@ -178,7 +182,7 @@ Pour les DMG signés, Wake signe normalement une copie privée de l’applicatio
 
 Pour une signature Apple portable, définissez `darwin.signing.identity: "-"` afin d’utiliser une signature ad hoc, ou utilisez `darwin.signing.certificate` avec une identité RSA PKCS#12 exportée. `darwin.signing.credential` indique le nom de la variable d’environnement contenant son mot de passe. Les signatures par certificat utilisent l’implémentation Go partagée de PFX/CMS ; aucune clé privée n’est exportée automatiquement depuis un trousseau. Les exécutables monolithiques et universels, les bundles d’application imbriqués, les frameworks et les DMG ont réussi les contrôles natifs stricts d’Apple sur les signatures, notamment le rejet après altération, avec des identités de test générées.
 
-Pour la notarisation, une identité Developer ID exportée nécessite également un service `darwin.signing.timestamp_server` RFC 3161 compatible. Le vérificateur partagé accepte les profils d’horodatage SHA-2 qu’il prend en charge et rejette les anciens algorithmes non pris en charge. Une signature ad hoc ne peut pas être notariée. La validation native du format du certificat est distincte de la confiance réelle accordée au Developer ID et de l’acceptation d’une soumission par Apple.
+Pour la notarisation, une identité Developer ID exportée nécessite également un service d’horodatage RFC 3161 `darwin.signing.timestamp_server` compatible. Le vérificateur partagé accepte les profils d’horodatage SHA-2 pris en charge et rejette les anciens algorithmes non pris en charge. Une signature ad hoc ne peut pas être notariée. La validation du format natif du certificat est distincte de la confiance réellement accordée au Developer ID et de l’acceptation d’une soumission par Apple.
 
 L’outil d’agrafage en Go authentifie la signature du ticket d’Apple et vérifie qu’il couvre chaque architecture avant de le joindre à une copie privée. Il utilise le protocole de remise des tickets observé, qu’Apple ne publie pas comme API prise en charge. Il ne remplace pas les contrôles de révocation actuels de Gatekeeper. Les sorties d’application et de DMG signé ont réussi les contrôles natifs `stapler validate` et les contrôles stricts des signatures.
 
@@ -195,11 +199,11 @@ Définissez `packages.appimage.update_info` pour demander un fichier zsync et `p
 
 Les paquets Arch préservent les préversions dans les métadonnées natives du paquet. Par exemple, `1.2.3-beta.2` devient `1.2.3beta.2-1`, qui est classé avant la version finale. Les dépendances Void acceptent des noms de paquets seuls, tels que `gtk4`, normalisés en `gtk4>=0` ; les comparaisons de versions explicites et les valeurs `name-version_revision` complètes sont préservées. Utilisez les noms de paquets Void plutôt que les noms de fichiers des bibliothèques.
 
-La signature DEB, RPM et Arch peut utiliser des clés privées OpenPGP exportées, au format ASCII armor ou binaire, sur tout hôte de bureau pris en charge, sans GnuPG, `dpkg-sig` ni `rpmsign`. Configurez `linux.signing.certificate` avec le fichier de clé et `credential` avec le nom de la variable d’environnement contenant sa phrase secrète. DEB et RPM incorporent les signatures ; Arch publie une signature détachée. Les clés privées sont lues uniquement lors de l’étape de signature et ne sont copiées ni dans les ressources du paquet ni dans les artefacts de cache réutilisables.
+La signature des paquets DEB, RPM et Arch peut utiliser des clés privées OpenPGP exportées, au format ASCII avec armure ou binaire, sur tout hôte de bureau pris en charge, sans GnuPG, `dpkg-sig` ni `rpmsign`. Configurez `linux.signing.certificate` avec le fichier de clé et `credential` avec le nom de la variable d’environnement contenant sa phrase secrète. Les paquets DEB et RPM incorporent les signatures ; Arch publie une signature détachée. Les clés privées sont lues uniquement lors de l’étape de signature et ne sont copiées ni dans les ressources du paquet ni dans les artefacts de cache réutilisables.
 
 Les configurations DEB/RPM existantes contenant un simple identifiant de clé GnuPG continuent d’utiliser leur signataire externe. Pour supprimer cette dépendance, exportez la clé secrète et configurez plutôt son chemin. Utilisez un chemin tel que `./signing/release.asc` ; si le fichier de clé est absent, illisible ou non valide, l’opération échoue au lieu de se rabattre sur un trousseau de clés. Les signatures DEB conservent le format de signature de paquet `dpkg-sig` ; cela ne remplace pas la signature des métadonnées de publication d’un dépôt apt.
 
-Pour créer un paquet Arch et une signature détachée, utilisez un fichier exporté contenant une clé privée PGP au format ASCII armor et, si nécessaire, indiquez le nom d’une variable d’environnement contenant la phrase secrète :
+Pour créer un paquet Arch et une signature détachée, utilisez un fichier de clé privée PGP exportée au format ASCII avec armure et indiquez éventuellement le nom d’une variable d’environnement contenant la phrase secrète :
 
 ```yaml
 version: 3
@@ -225,7 +229,7 @@ profiles:
 
 Définissez la variable d’environnement indiquée dans votre environnement local ou votre gestionnaire de secrets CI, puis exécutez `wails3 build release`. Omettez `credential` pour une clé non chiffrée. Le module de signature Go fonctionne sur tous les hôtes de bureau pris en charge et ne nécessite pas GPG. Il publie le fichier `.pkg.tar.zst` d’origine et un fichier `.pkg.tar.zst.sig` adjacent ; tous deux sont consignés séparément dans le reçu des artefacts. Le contenu de la clé n’est ni placé dans la zone intermédiaire ni stocké dans le cache de compilation. Les signatures et leur publication ne sont jamais réutilisées depuis le cache. En cas d’échec de la signature, la paire précédemment publiée est préservée ; si l’installation de l’un des fichiers échoue, la publication rétablit les deux fichiers. Cela ne rend pas deux renommages de fichiers atomiques pour les lecteurs concurrents.
 
-Les bundles d’application macOS incluent les programmes compagnons. Définissez `darwin.microphone_usage_description` pour ajouter le texte décrivant l’utilisation ainsi que, lorsqu’aucun fichier de droits personnalisé n’est fourni, le droit d’accès à l’entrée audio. Les sources plist et de droits personnalisées restent inchangées. Une identité RSA PKCS#12 exportée utilise la signature en Go sur tout hôte de bureau ; `identity: "-"` sélectionne la signature ad hoc portable. Les identités du trousseau continuent d’utiliser `codesign` sous macOS. L’agrafage du ticket s’exécute en Go. La soumission pour notarisation peut utiliser un profil de trousseau notarial macOS existant ou les identifiants d’API d’équipe App Store Connect :
+Les bundles d’applications macOS incluent les programmes auxiliaires. Définissez `darwin.microphone_usage_description` pour ajouter le texte d’utilisation et, lorsqu’aucun fichier de droits personnalisé n’est fourni, le droit d’accès à l’entrée audio. Les sources plist et de droits personnalisées restent inchangées. Une identité RSA PKCS#12 exportée utilise la signature en Go sur chaque hôte de bureau ; `identity: "-"` sélectionne la signature ad hoc portable. Les identités du trousseau continuent d’utiliser `codesign` sous macOS. L’agrafage du ticket s’exécute en Go. La soumission pour notarisation peut utiliser soit un profil de trousseau notarial macOS existant, soit les identifiants d’API d’équipe App Store Connect :
 
 ```yaml
 version: 3
@@ -247,7 +251,7 @@ darwin:
 
 Le mode API effectue la soumission, le téléversement et l’interrogation depuis Go sans `notarytool`. Définissez les trois champs et omettez `credential` ; ne placez pas la clé privée sous gestion de versions. La clé est lue uniquement au moment de la signature et n’est copiée ni dans les ressources générées ni dans le cache. Ce mode prend en charge les clés d’API d’équipe et les archives allant jusqu’à 5 Gio ; les téléversements multiparties et les clés d’API individuelles ne sont pas implémentés. En cas de rejet, l’identifiant de soumission est conservé et le journal de diagnostic d’Apple est enregistré dans un fichier temporaire privé dont le chemin est indiqué dans l’erreur. Une soumission annulée ou rejetée ne remplace pas la sortie publiée précédemment. Après acceptation, Wake récupère et vérifie le ticket d’Apple, puis l’agrafe en Go. Avec une identité exportée et des identifiants d’API d’équipe, la signature, la soumission et l’agrafage peuvent s’exécuter sous Linux, Windows ou macOS. Les profils de trousseau nécessitent toujours macOS et `notarytool`.
 
-La signature portable par certificat prend en charge les identités RSA dans des fichiers PKCS#12 utilisant AES/PBKDF2 ou l’ancien chiffrement 3DES. Les exportations chiffrées avec RC2 doivent être réexportées avec un algorithme de chiffrement pris en charge. Les signatures portables notariées nécessitent un service d’horodatage RFC 3161 SHA-2 explicite ; le vérificateur Go rejette les anciennes signatures d’horodatage SHA-1. Le service de tickets suit le protocole observé d’Apple et épingle Apple Root G3 ; Gatekeeper reste l’autorité en matière de confiance pour la distribution et de révocation.
+La signature portable par certificat prend en charge les identités RSA contenues dans des fichiers PKCS#12 chiffrés avec AES/PBKDF2 ou l’ancien algorithme 3DES. Les exportations chiffrées avec RC2 doivent être réexportées avec un algorithme de chiffrement pris en charge. Les signatures portables notariées nécessitent un service d’horodatage RFC 3161 SHA-2 explicite ; le vérificateur Go rejette les signatures d’horodatage utilisant l’ancien algorithme SHA-1. Le service de tickets suit le protocole observé d’Apple et épingle Apple Root G3 ; Gatekeeper reste l’autorité compétente en matière de confiance pour la distribution et de révocation.
 
 Les sorties signées conservent leur extension propre à la plateforme, par exemple `notes.signed.app` et `notes.signed.dmg`.
 
@@ -258,6 +262,7 @@ Pendant `wails3 dev`, saisissez une commande, puis appuyez sur Entrée :
 | Commande | Action |
 | --- | --- |
 | `r` | Forcer une recompilation et un redémarrage, même si le back-end n’a pas changé. |
+| `n` | Reconstruire et redémarrer sans conserver l’état de l’application. Pour les projets FluidUI ciblant les plateformes de bureau. |
 | `b` | Régénérer les liaisons et recompiler. |
 | `f` | Redémarrer le front-end. |
 | `c` | Effacer le terminal. |
@@ -409,7 +414,14 @@ Cette opération crée `wails.ejected.yaml`. Elle ne réécrit jamais la configu
 
 ## Fenêtre de compatibilité
 
-`wails3 package` et `wails3 sign` sont des alias obsolètes du même planificateur ; les nouvelles automatisations doivent utiliser `wails3 build` avec un profil ou des formats. Le déploiement est conditionné par les versions : la première version fait de YAML le mécanisme utilisé pour les nouveaux projets, la version suivante émet un avertissement lors du routage par l’ancien Taskfile, puis la version d’après supprime l’exécution du Taskfile ainsi que les alias. Pour chaque transition, la matrice de tests d’acceptation sur les hôtes natifs de cette version doit être entièrement validée.
+`wails3 package` et `wails3 sign` sont des alias obsolètes du même planificateur ;
+les nouvelles automatisations doivent utiliser `wails3 build` avec un profil ou des formats. Un projet
+[FluidUI](/experimental/fluidui/) constitue l’exception : dans ce cas, `wails3 package`
+produit, parmi les formats répertoriés par `wails.yaml`, ceux qui conviennent à cet ordinateur, et `wails3 sign` les signe. Le déploiement est
+conditionné par les versions : la première version fait de YAML la voie utilisée pour les nouveaux projets, la version suivante
+émet un avertissement en cas de routage par l’ancien Taskfile, et la version d’après supprime l’exécution du Taskfile
+ainsi que les alias. À chaque transition, la matrice de tests d’acceptation des hôtes natifs
+de la version concernée doit être entièrement au vert.
 
 Consultez la référence générée des champs [`wails.yaml`](/reference/wails-yaml-fields/) pour connaître chaque champ, son type, sa valeur par défaut et ses règles d’applicabilité.
 

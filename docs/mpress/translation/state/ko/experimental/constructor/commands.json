@@ -1,0 +1,784 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "4131d3e204991c9a5b65",
+  "sourceFile": "experimental/constructor/commands.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "ko",
+  "segments": {
+    "b0001-text-01": {
+      "sourceHash": "94367a74e17eb9c00d814dbd25348d46da6e39bbedc35a506eaee22db64af6bd",
+      "targetHash": "f195c346635092521c5ae813033047cea137094df4c655a3a758d1c5da069b4e",
+      "machineHash": "f195c346635092521c5ae813033047cea137094df4c655a3a758d1c5da069b4e",
+      "machineText": "다음은 Constructor용 명령어와 이 명령어로 편집하는 뷰입니다. 모든 FluidUI 프로젝트에서 사용하는 `wails3 dev` 및 `wails3 build` 같은 명령어는 [명령어 참조](/experimental/fluidui/reference/)에서 확인할 수 있습니다.",
+      "status": "machine-translated",
+      "sourcePreview": "These are the commands for Constructor and the views it edits. The ones every FluidUI project uses, …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    },
+    "b0002-heading-01": {
+      "sourceHash": "bc0cb5cd68a47b12fd3e46e8131081831defbb1d229e7dab755c8870f7ef72ca",
+      "targetHash": "364c0eca0dc3478d27c3b122182298e2470c7b9973a570c4761fd6a9631cfc6b",
+      "machineHash": "364c0eca0dc3478d27c3b122182298e2470c7b9973a570c4761fd6a9631cfc6b",
+      "machineText": "Constructor 열기",
+      "status": "machine-translated",
+      "sourcePreview": "Open Constructor",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    },
+    "b0003-cell-01": {
+      "sourceHash": "713166971d730f81fcf8b757f2ea239d1a0360d9f74e8f5afe60fba97105879c",
+      "targetHash": "4c26ea1b171fe73d7130629fd3326f350324136c103a358612a68d1bea05f971",
+      "machineHash": "4c26ea1b171fe73d7130629fd3326f350324136c103a358612a68d1bea05f971",
+      "machineText": "명령어",
+      "status": "machine-translated",
+      "sourcePreview": "Command",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    },
+    "b0004-cell-01": {
+      "sourceHash": "c74ea9dc9cd25b589a92e54a735d3900245dc7b30676952d536612677550ce36",
+      "targetHash": "0e09e85c99c11646eebb37a7a5ae9e6ecdf7fde36b68870e4dce1d8ab5d2d039",
+      "machineHash": "0e09e85c99c11646eebb37a7a5ae9e6ecdf7fde36b68870e4dce1d8ab5d2d039",
+      "machineText": "기능",
+      "status": "machine-translated",
+      "sourcePreview": "What it does",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    },
+    "b0005-cell-01": {
+      "sourceHash": "139d6d4dcf892f4002dc6d4a2db9a4fe067306823831a2fb54d0efb1d2c0c6bd",
+      "targetHash": "139d6d4dcf892f4002dc6d4a2db9a4fe067306823831a2fb54d0efb1d2c0c6bd",
+      "status": "protected",
+      "sourcePreview": "`wails3 constructor [path] [--start]`"
+    },
+    "b0006-cell-01": {
+      "sourceHash": "c541c1b691460fc510d4a767b46da763472750a77bc8a142b7bb47ff71ac9591",
+      "targetHash": "8338f79440e32957f8a64ca80cc18d97d81862c9c07f1e702067d5bdbe0fbffa",
+      "machineHash": "8338f79440e32957f8a64ca80cc18d97d81862c9c07f1e702067d5bdbe0fbffa",
+      "machineText": "현재 위치의 프로젝트를 열거나, 프로젝트를 만들 수 있는 시작 화면을 엽니다. `--start`을 사용하면 해당 경로가 새 프로젝트의 시작 위치가 됩니다",
+      "status": "machine-translated",
+      "sourcePreview": "Open the project here, or the Start screen to create one. With `--start`, the path is where New Proj…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    },
+    "b0007-cell-01": {
+      "sourceHash": "934376bb63fc6825523164b0c824413323cc3410812730d50459543055bfb86d",
+      "targetHash": "934376bb63fc6825523164b0c824413323cc3410812730d50459543055bfb86d",
+      "status": "protected",
+      "sourcePreview": "`wails3 init -n \u003cname\u003e -t fluid-views`"
+    },
+    "b0008-cell-01": {
+      "sourceHash": "b36ea21b7c30d4a51a02cec8a389348edc78608e7f0143b5c2aa62b3938a354b",
+      "targetHash": "62cf6cb15eb7633a3c52b872fdbdab323ae1d3135d751b310b501ea8eeb11085",
+      "machineHash": "62cf6cb15eb7633a3c52b872fdbdab323ae1d3135d751b310b501ea8eeb11085",
+      "machineText": "프로젝트를 만듭니다. 다른 모양을 사용하려면 `--look australis`을 추가하고, 저장소를 제외하려면 `--no-git`을 추가합니다",
+      "status": "machine-translated",
+      "sourcePreview": "Create a project. Add `--look australis` for the other look, or `--no-git` to leave out the reposito…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    },
+    "b0009-cell-01": {
+      "sourceHash": "be56806960948356b7c68c5a111978c5490fdba0245138f61bc865e7d7709569",
+      "targetHash": "be56806960948356b7c68c5a111978c5490fdba0245138f61bc865e7d7709569",
+      "status": "protected",
+      "sourcePreview": "`wails3 edit`"
+    },
+    "b0010-cell-01": {
+      "sourceHash": "d7e289205c32c892c57c68a209c71aab477bced3ab6cdef31778743314d41f02",
+      "targetHash": "de476fe3d6e9db2e6979ad2e094d0357f4901ecdf13e34292e9aead7334ed285",
+      "machineHash": "de476fe3d6e9db2e6979ad2e094d0357f4901ecdf13e34292e9aead7334ed285",
+      "machineText": "Constructor를 엽니다. 뷰를 선택하려면 `--view \u003cfile\u003e`을 추가합니다",
+      "status": "machine-translated",
+      "sourcePreview": "Open Constructor. Add `--view \u003cfile\u003e` to choose a view",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    },
+    "b0011-heading-01": {
+      "sourceHash": "36cb5299911574e7ad966b631a0fe71c859bdc3874a7e35d4db582e3980493cc",
+      "targetHash": "79ff7cebece64428856e8aab262055c17235611be2c42fd77817f46ab073c9bb",
+      "machineHash": "79ff7cebece64428856e8aab262055c17235611be2c42fd77817f46ab073c9bb",
+      "machineText": "뷰 및 속성 추가",
+      "status": "machine-translated",
+      "sourcePreview": "Add views and properties",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    },
+    "b0012-cell-01": {
+      "sourceHash": "713166971d730f81fcf8b757f2ea239d1a0360d9f74e8f5afe60fba97105879c",
+      "targetHash": "4c26ea1b171fe73d7130629fd3326f350324136c103a358612a68d1bea05f971",
+      "machineHash": "4c26ea1b171fe73d7130629fd3326f350324136c103a358612a68d1bea05f971",
+      "machineText": "명령어",
+      "status": "machine-translated",
+      "sourcePreview": "Command",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    },
+    "b0013-cell-01": {
+      "sourceHash": "c74ea9dc9cd25b589a92e54a735d3900245dc7b30676952d536612677550ce36",
+      "targetHash": "0e09e85c99c11646eebb37a7a5ae9e6ecdf7fde36b68870e4dce1d8ab5d2d039",
+      "machineHash": "0e09e85c99c11646eebb37a7a5ae9e6ecdf7fde36b68870e4dce1d8ab5d2d039",
+      "machineText": "기능",
+      "status": "machine-translated",
+      "sourcePreview": "What it does",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    },
+    "b0014-cell-01": {
+      "sourceHash": "40b46b7a1dfd2b4004f6225333c8478b5ddbbe1a8e7f048af166d1343860fb51",
+      "targetHash": "40b46b7a1dfd2b4004f6225333c8478b5ddbbe1a8e7f048af166d1343860fb51",
+      "status": "protected",
+      "sourcePreview": "`wails3 edit sync`"
+    },
+    "b0015-cell-01": {
+      "sourceHash": "5c561d452274f2bf10187958f2f18481173c4ed18979fbeae671ad44b87b8732",
+      "targetHash": "c0d5b7b1167f73e23d445cbc443389c2cded214243fc41dd5c7cfcde44a86e09",
+      "machineHash": "c0d5b7b1167f73e23d445cbc443389c2cded214243fc41dd5c7cfcde44a86e09",
+      "machineText": "Go를 변경한 후 바인딩을 다시 생성합니다. `wails3 dev`을 사용하면 이 작업이 자동으로 수행됩니다",
+      "status": "machine-translated",
+      "sourcePreview": "Regenerate bindings after changing Go, which `wails3 dev` does for you",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    },
+    "b0016-cell-01": {
+      "sourceHash": "e1f6fa04c69dc39c09cf1d8d2009e61975ffd2fd04529394c21454e7c8e33449",
+      "targetHash": "e1f6fa04c69dc39c09cf1d8d2009e61975ffd2fd04529394c21454e7c8e33449",
+      "status": "protected",
+      "sourcePreview": "`wails3 edit new view\\|component\\|theme \u003cname\u003e`"
+    },
+    "b0017-cell-01": {
+      "sourceHash": "460a3d9c6f0c41abcb8bad746815472dbd304966c5dc1f10ab4fc2b96aae4244",
+      "targetHash": "f9a46dc9cdf4eec998be418bba038362e958d1513a9bf3854decede9bbfea1d6",
+      "machineHash": "f9a46dc9cdf4eec998be418bba038362e958d1513a9bf3854decede9bbfea1d6",
+      "machineText": "시작 파일을 추가합니다",
+      "status": "machine-translated",
+      "sourcePreview": "Add a starting file",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    },
+    "b0018-cell-01": {
+      "sourceHash": "e36b77bb49fdda92ce94da9c614a189a903202117ee33043430fe9781385ca12",
+      "targetHash": "e36b77bb49fdda92ce94da9c614a189a903202117ee33043430fe9781385ca12",
+      "status": "protected",
+      "sourcePreview": "`wails3 edit add property \u003cmodel\u003e.\u003cName\u003e \u003ctype\u003e`"
+    },
+    "b0019-cell-01": {
+      "sourceHash": "2a4601fd14faeb492522b9b925a69695984185b71b15f9bd5148f386279ac4d1",
+      "targetHash": "568d2778156c0c1317e92c52bcf3716d20761d5839bc0be145c330f37ce84403",
+      "machineHash": "568d2778156c0c1317e92c52bcf3716d20761d5839bc0be145c330f37ce84403",
+      "machineText": "뷰의 Go 코드에 속성을 추가하고 동기화합니다. `\u003ctype\u003e`에는 `string`, `bool`, `float64`, `[]string` 또는 `Note`나 `[]Note` 형식의 구조체를 사용할 수 있습니다. 구조체가 없으면 `ID` 및 `Title`과 함께 작성됩니다",
+      "status": "machine-translated",
+      "sourcePreview": "Add a property to a view's Go, and sync. `\u003ctype\u003e` is `string`, `bool`, `float64`, `[]string`, or a s…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    },
+    "b0020-cell-01": {
+      "sourceHash": "5d39d7d65e1d55b046b8884875799711e58e60e81337554d899975be40455151",
+      "targetHash": "5d39d7d65e1d55b046b8884875799711e58e60e81337554d899975be40455151",
+      "status": "protected",
+      "sourcePreview": "`wails3 edit add action [--trigger \u003ctext\u003e] [--takes \u003cStruct\u003e] \u003cmodel\u003e.\u003cName\u003e`"
+    },
+    "b0021-cell-01": {
+      "sourceHash": "d5eff968e59abbd430da37c14093a95e01865a292928e8c5803c0da3074a4c7f",
+      "targetHash": "fa1888ff71428fe0a11a4d356be36884c59776a771c05efdf2f325d562bbf1c2",
+      "machineHash": "fa1888ff71428fe0a11a4d356be36884c59776a771c05efdf2f325d562bbf1c2",
+      "machineText": "`func() error` 메서드를 추가하고 동기화합니다. `--trigger`은 해당 메서드의 주석을 완성합니다. `--takes Note`을 사용하면 목록의 각 행이 해당 행을 인수로 호출하는 `func(row Note) error` 메서드가 됩니다",
+      "status": "machine-translated",
+      "sourcePreview": "Add a `func() error` method, and sync. `--trigger` finishes its comment. `--takes Note` makes it `fu…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    },
+    "b0022-heading-01": {
+      "sourceHash": "44d7f7a46201fa94390181dee4ffa39d7978f8e1e5109d13fb3b82295c1ce59a",
+      "targetHash": "60a5f1b31b4736099086c00739e5fd61f0868c42e684af07c644166436b148f9",
+      "machineHash": "60a5f1b31b4736099086c00739e5fd61f0868c42e684af07c644166436b148f9",
+      "machineText": "Go 코드 읽기 및 변경",
+      "status": "machine-translated",
+      "sourcePreview": "Read and change Go code",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    },
+    "b0023-cell-01": {
+      "sourceHash": "713166971d730f81fcf8b757f2ea239d1a0360d9f74e8f5afe60fba97105879c",
+      "targetHash": "4c26ea1b171fe73d7130629fd3326f350324136c103a358612a68d1bea05f971",
+      "machineHash": "4c26ea1b171fe73d7130629fd3326f350324136c103a358612a68d1bea05f971",
+      "machineText": "명령어",
+      "status": "machine-translated",
+      "sourcePreview": "Command",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    },
+    "b0024-cell-01": {
+      "sourceHash": "c74ea9dc9cd25b589a92e54a735d3900245dc7b30676952d536612677550ce36",
+      "targetHash": "0e09e85c99c11646eebb37a7a5ae9e6ecdf7fde36b68870e4dce1d8ab5d2d039",
+      "machineHash": "0e09e85c99c11646eebb37a7a5ae9e6ecdf7fde36b68870e4dce1d8ab5d2d039",
+      "machineText": "기능",
+      "status": "machine-translated",
+      "sourcePreview": "What it does",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    },
+    "b0025-cell-01": {
+      "sourceHash": "5752f29ed9c93fdbbad8accbd6830ee78ea196f24207b2ac609a5359ff86f5db",
+      "targetHash": "5752f29ed9c93fdbbad8accbd6830ee78ea196f24207b2ac609a5359ff86f5db",
+      "status": "protected",
+      "sourcePreview": "`wails3 edit code get \u003cmodel\u003e.\u003cName\u003e`"
+    },
+    "b0026-cell-01": {
+      "sourceHash": "611d2f09a89aad43cd02177d5779e7a483368be407c8487cbe1a71203d09e6b4",
+      "targetHash": "8b5993e81bb595c0266126eab44a90ddd3f30826f150419e35625f387e8e7df4",
+      "machineHash": "8b5993e81bb595c0266126eab44a90ddd3f30826f150419e35625f387e8e7df4",
+      "machineText": "액션의 Go 코드를 `set`에 필요한 해시와 함께 JSON으로 출력합니다",
+      "status": "machine-translated",
+      "sourcePreview": "Print an action's Go as JSON, with the hash that `set` needs",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    },
+    "b0027-cell-01": {
+      "sourceHash": "12a68aeb53b83bb9f99c9024f02ed204b38fe4113493f6f98ce30663997e5b27",
+      "targetHash": "12a68aeb53b83bb9f99c9024f02ed204b38fe4113493f6f98ce30663997e5b27",
+      "status": "protected",
+      "sourcePreview": "`wails3 edit code set --hash \u003chash\u003e \u003cmodel\u003e.\u003cName\u003e`"
+    },
+    "b0028-cell-01": {
+      "sourceHash": "ea5b0c6215d0a8d61ebef1d34d8bc744e1435c07e8b04af51dda22067c696a46",
+      "targetHash": "cbe7e22008c28523b17e0217397801a6b7b963a7322722609b5b8206df435262",
+      "machineHash": "cbe7e22008c28523b17e0217397801a6b7b963a7322722609b5b8206df435262",
+      "machineText": "stdin에서 읽은 내용으로 액션의 Go 코드를 바꿉니다. `get` 이후 파일이 변경되었다면 작업을 거부합니다",
+      "status": "machine-translated",
+      "sourcePreview": "Replace an action's Go from stdin. Refused if the file changed since `get`",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    },
+    "b0029-cell-01": {
+      "sourceHash": "a886f2bb62412b72fb70d6a1742b9caed577e0c407f2f5ae0c04120e0c12b044",
+      "targetHash": "a886f2bb62412b72fb70d6a1742b9caed577e0c407f2f5ae0c04120e0c12b044",
+      "status": "protected",
+      "sourcePreview": "`wails3 edit code get-file \u003cfile.go\\|model\\|model.Name\u003e`"
+    },
+    "b0030-cell-01": {
+      "sourceHash": "9f76b8a1b5baf0801334e590d5c8a5e8f553629582563db7b5710302c0278044",
+      "targetHash": "8d1c135420c424b4227e9f1ca34d0f0bda40b751d549ab4df44979610d67068e",
+      "machineHash": "8d1c135420c424b4227e9f1ca34d0f0bda40b751d549ab4df44979610d67068e",
+      "machineText": "파싱할 수 없는 파일도 포함하여 Go 파일 전체를 JSON으로 출력합니다",
+      "status": "machine-translated",
+      "sourcePreview": "Print a whole Go file as JSON, even one that does not parse",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    },
+    "b0031-cell-01": {
+      "sourceHash": "9eaef71900242094a318aeef5b757121919be4e051a6b1fecc40142c6f9d0c70",
+      "targetHash": "9eaef71900242094a318aeef5b757121919be4e051a6b1fecc40142c6f9d0c70",
+      "status": "protected",
+      "sourcePreview": "`wails3 edit code set-file --hash \u003chash\u003e \u003cfile.go\\|model\\|model.Name\u003e`"
+    },
+    "b0032-cell-01": {
+      "sourceHash": "87beedaffad39677784862ffeb09da4476905810e69ce809016e0683161874b0",
+      "targetHash": "d361e432e6b9d996ecc7c93dc2302e3f25643eedfcac6099846bc180d0e07d7c",
+      "machineHash": "d361e432e6b9d996ecc7c93dc2302e3f25643eedfcac6099846bc180d0e07d7c",
+      "machineText": "stdin에서 읽은 내용으로 Go 파일 전체를 바꿉니다. 파싱할 수 없는 텍스트도 기록하며, 결과에 잘못된 부분이 표시됩니다",
+      "status": "machine-translated",
+      "sourcePreview": "Replace a whole Go file from stdin. Text that does not parse is written, and the result says what is…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    },
+    "b0033-cell-01": {
+      "sourceHash": "53170910569daf343389e1f61d58ac479e51d80e4b1579b7cdccc52b5fde507c",
+      "targetHash": "53170910569daf343389e1f61d58ac479e51d80e4b1579b7cdccc52b5fde507c",
+      "status": "protected",
+      "sourcePreview": "`wails3 edit code where \u003cmodel\u003e.\u003cName\u003e`"
+    },
+    "b0034-cell-01": {
+      "sourceHash": "5ac422a828ee5e3bef19603f266bff0886fd6dd282b7ca8aff8d8d6f7556de87",
+      "targetHash": "b61776b37d40f1441b74efb14a34ce9d471b5d2c496ffb923e78c0b18881a16e",
+      "machineHash": "b61776b37d40f1441b74efb14a34ce9d471b5d2c496ffb923e78c0b18881a16e",
+      "machineText": "속성 또는 액션이 선언된 위치를 출력합니다",
+      "status": "machine-translated",
+      "sourcePreview": "Print where a property or action is declared",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    },
+    "b0035-cell-01": {
+      "sourceHash": "20e150b204e030c17d93f1cfad98597fb0c138896ee76d6f749716607a116f99",
+      "targetHash": "20e150b204e030c17d93f1cfad98597fb0c138896ee76d6f749716607a116f99",
+      "status": "protected",
+      "sourcePreview": "`wails3 edit code uses \u003cname.view.json\u003e`"
+    },
+    "b0036-cell-01": {
+      "sourceHash": "7192e2d967f66b977d2513afb045bb9736f4d7adcfa839f3c4764002a2af8b8c",
+      "targetHash": "8745031d8c62c42614196120a1202aa5be183f3aefd5ec6ecbdce3df2a6acb0c",
+      "machineHash": "8745031d8c62c42614196120a1202aa5be183f3aefd5ec6ecbdce3df2a6acb0c",
+      "machineText": "뷰 모델의 각 멤버를 제거할 수 있는지 출력하고, 제거할 수 없다면 그 이유도 출력합니다",
+      "status": "machine-translated",
+      "sourcePreview": "Print whether each member of a view's model could be removed, and why not",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    },
+    "b0037-cell-01": {
+      "sourceHash": "87fb403b7842c0fa00f7d415efea3db8a117dbf28f4a42a37ad7735da3d34546",
+      "targetHash": "87fb403b7842c0fa00f7d415efea3db8a117dbf28f4a42a37ad7735da3d34546",
+      "status": "protected",
+      "sourcePreview": "`wails3 edit remove property [--type \u003ctype\u003e] \u003cmodel\u003e.\u003cName\u003e`"
+    },
+    "b0038-cell-01": {
+      "sourceHash": "d365c63ad01f911ec534e82df4cdbdcb3cc3d7578af7d70962635c07b46e3d96",
+      "targetHash": "aceb1ea91ea8d3fad0caf0da6eb3ad7ac05e672427d1b944e2eb6b05578fb741",
+      "machineHash": "aceb1ea91ea8d3fad0caf0da6eb3ad7ac05e672427d1b944e2eb6b05578fb741",
+      "machineText": "프로젝트에서 아무것도 사용하지 않는 속성을 제거하고 동기화합니다. 뷰 또는 Go 코드에서 해당 속성을 사용하거나 속성에 주석이 있으면 이유와 함께 작업을 거부합니다",
+      "status": "machine-translated",
+      "sourcePreview": "Remove a property nothing in the project uses, and sync. Refused, with the reason, if a view or any …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    },
+    "b0039-cell-01": {
+      "sourceHash": "f07243b70be5a5d607efad1d64a98c389aea895da2b5b766c46c71d2d3ef972a",
+      "targetHash": "f07243b70be5a5d607efad1d64a98c389aea895da2b5b766c46c71d2d3ef972a",
+      "status": "protected",
+      "sourcePreview": "`wails3 edit remove action \u003cmodel\u003e.\u003cName\u003e`"
+    },
+    "b0040-cell-01": {
+      "sourceHash": "ec8c41461c140b958e20436a5069f10bf30b1ffd369745cf37b256b2d0b7c324",
+      "targetHash": "e288a7e00d69b0bc7b17bb942355841e98d68a29c9f4bc822131c1e17b84547f",
+      "machineHash": "e288a7e00d69b0bc7b17bb942355841e98d68a29c9f4bc822131c1e17b84547f",
+      "machineText": "아직 `add action`에서 작성한 스텁 상태인 액션을 제거하고 동기화합니다. 코드가 들어 있는 액션은 그대로 유지됩니다",
+      "status": "machine-translated",
+      "sourcePreview": "Remove an action that is still the stub `add action` wrote, and sync. One with code in it stays",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    },
+    "b0041-heading-01": {
+      "sourceHash": "2d4c68bb9192f570b666bc5ddfd32afc5fe55365a63e9cf87ad2b6dc13d585ad",
+      "targetHash": "cc97f458a93e371c81c3d4177b131e3cd97495af61834ff30f9ccb2af0df254c",
+      "machineHash": "cc97f458a93e371c81c3d4177b131e3cd97495af61834ff30f9ccb2af0df254c",
+      "machineText": "데이터 객체 작업",
+      "status": "machine-translated",
+      "sourcePreview": "Work with data objects",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    },
+    "b0042-cell-01": {
+      "sourceHash": "713166971d730f81fcf8b757f2ea239d1a0360d9f74e8f5afe60fba97105879c",
+      "targetHash": "4c26ea1b171fe73d7130629fd3326f350324136c103a358612a68d1bea05f971",
+      "machineHash": "4c26ea1b171fe73d7130629fd3326f350324136c103a358612a68d1bea05f971",
+      "machineText": "명령어",
+      "status": "machine-translated",
+      "sourcePreview": "Command",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    },
+    "b0043-cell-01": {
+      "sourceHash": "c74ea9dc9cd25b589a92e54a735d3900245dc7b30676952d536612677550ce36",
+      "targetHash": "0e09e85c99c11646eebb37a7a5ae9e6ecdf7fde36b68870e4dce1d8ab5d2d039",
+      "machineHash": "0e09e85c99c11646eebb37a7a5ae9e6ecdf7fde36b68870e4dce1d8ab5d2d039",
+      "machineText": "기능",
+      "status": "machine-translated",
+      "sourcePreview": "What it does",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    },
+    "b0044-cell-01": {
+      "sourceHash": "fe8c77198c4c953a09ac72e4ce5e2d4ed70de6bcf378029aa68858d67c682455",
+      "targetHash": "fe8c77198c4c953a09ac72e4ce5e2d4ed70de6bcf378029aa68858d67c682455",
+      "status": "protected",
+      "sourcePreview": "`wails3 edit data new [--fields \u003cfields\u003e] \u003cobject\u003e`"
+    },
+    "b0045-cell-01": {
+      "sourceHash": "1222ff7edf5e7631fc0826817d5d16e8361e9dc5cce051a117c6f937c21a6af4",
+      "targetHash": "9da38ecfc97bfd35d496c8ab3c94a916574119fd96ed3f18e597772ec6f021dc",
+      "machineHash": "9da38ecfc97bfd35d496c8ab3c94a916574119fd96ed3f18e597772ec6f021dc",
+      "machineText": "데이터 객체와 생성된 구조체를 만듭니다. 필드는 `title!,body:text,done:bool` 형식이며, `!`을 사용하면 필수 필드가 됩니다. 사용할 수 있는 형식은 `string`, `text`, `bool`, `int`, `float64`, `time` 및 `[]string`입니다. 결과는 JSON입니다",
+      "status": "machine-translated",
+      "sourcePreview": "Make a data object and its generated struct. Fields are `title!,body:text,done:bool`, where `!` make…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    },
+    "b0046-cell-01": {
+      "sourceHash": "a8edf354820f4b573b621a00d66508d8f3a7dfcd7bbfc62b51bc7046ac356e42",
+      "targetHash": "a8edf354820f4b573b621a00d66508d8f3a7dfcd7bbfc62b51bc7046ac356e42",
+      "status": "protected",
+      "sourcePreview": "`wails3 edit data list\\|show`"
+    },
+    "b0047-cell-01": {
+      "sourceHash": "cbdf8057219c98d1d7fbbd18facc440a7fa4c960cf936ae8a5ea195fc3d1cd23",
+      "targetHash": "18fc51a469a1d9c626973d857b7c7f0e5322ae7fca05e6a2be8c07e3620b957f",
+      "machineHash": "18fc51a469a1d9c626973d857b7c7f0e5322ae7fca05e6a2be8c07e3620b957f",
+      "machineText": "객체 목록을 표시하거나 데이터 파일 하나를 출력합니다",
+      "status": "machine-translated",
+      "sourcePreview": "List the objects, or print one data file",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    },
+    "b0048-cell-01": {
+      "sourceHash": "7e79bc994244e42a19ca6c82cbcbda9ee5b5fe04fde77c7778b41ba93d313efb",
+      "targetHash": "7e79bc994244e42a19ca6c82cbcbda9ee5b5fe04fde77c7778b41ba93d313efb",
+      "status": "protected",
+      "sourcePreview": "`wails3 edit data add-field [--required] \u003cobject\u003e \u003cname[:type]\u003e`"
+    },
+    "b0049-cell-01": {
+      "sourceHash": "abd5adebd0acc9ae005bafc14b4a435c9b73f0b8991d1fac420a682e9937b11d",
+      "targetHash": "6b503b9c440c8289f35998f19597a927547e57f391a4e405a1c2cb29cf0e03dc",
+      "machineHash": "6b503b9c440c8289f35998f19597a927547e57f391a4e405a1c2cb29cf0e03dc",
+      "machineText": "필드를 추가하거나 제거했던 필드를 복원합니다",
+      "status": "machine-translated",
+      "sourcePreview": "Add a field, or bring back one that was removed",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    },
+    "b0050-cell-01": {
+      "sourceHash": "8ec4bb302c6f6ac663b7376b4e0958d69f90b19dfb911b9456d564db299017fa",
+      "targetHash": "8ec4bb302c6f6ac663b7376b4e0958d69f90b19dfb911b9456d564db299017fa",
+      "status": "protected",
+      "sourcePreview": "`wails3 edit data rename-field \u003cobject\u003e \u003cfield\u003e \u003cname\u003e`"
+    },
+    "b0051-cell-01": {
+      "sourceHash": "819037d87a5fc3f3e974c2be11e88a834ac35caf66acf0d19dd698098efbbd20",
+      "targetHash": "109909e13c92aa8dc20425bb7e517537a9981cd2dbacbc2ff98af1e8cbfc0c6f",
+      "machineHash": "109909e13c92aa8dc20425bb7e517537a9981cd2dbacbc2ff98af1e8cbfc0c6f",
+      "machineText": "필드의 ID와 값을 유지하면서 이름을 바꾸고, 해당 필드를 사용하는 뷰도 변경합니다",
+      "status": "machine-translated",
+      "sourcePreview": "Rename a field and keep its ID and values, and change the views that use it",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    },
+    "b0052-cell-01": {
+      "sourceHash": "6fd935c2c803a553ea3f7ff5adfc3b2a24988c2969cb407db6684840805e2593",
+      "targetHash": "6fd935c2c803a553ea3f7ff5adfc3b2a24988c2969cb407db6684840805e2593",
+      "status": "protected",
+      "sourcePreview": "`wails3 edit data remove-field [--force] \u003cobject\u003e \u003cfield\u003e`"
+    },
+    "b0053-cell-01": {
+      "sourceHash": "910ef24f8974a24740c8754fbc3a04b5bf7d670c0caf4d13ed5aa07e31d979bc",
+      "targetHash": "61a3d35ed03403036312529b47bd6e45739e40119058af9745e441b3f5a98c42",
+      "machineHash": "61a3d35ed03403036312529b47bd6e45739e40119058af9745e441b3f5a98c42",
+      "machineText": "필드를 제거합니다. 뷰에서 해당 필드를 사용하거나 레코드에 값이 저장되어 있으면 작업을 거부합니다. 해당 열은 그대로 유지됩니다",
+      "status": "machine-translated",
+      "sourcePreview": "Remove a field. Refused if a view uses it or records hold a value. Its column stays",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    },
+    "b0054-cell-01": {
+      "sourceHash": "c17130fd9a2a021bbe8da22a714a77ff7d1914cb7efbc4f4a991d444fa005963",
+      "targetHash": "c17130fd9a2a021bbe8da22a714a77ff7d1914cb7efbc4f4a991d444fa005963",
+      "status": "protected",
+      "sourcePreview": "`wails3 edit data scaffold [--view \u003cname\u003e] [--replace] \u003cobject\u003e`"
+    },
+    "b0055-cell-01": {
+      "sourceHash": "988afea789ba26f5faf79b96e2609f1fc87b59f65aacad23bd678d24ed48064e",
+      "targetHash": "8af2ded0c98f8dff9ed9758fb2d5c0f96d3fdf354ea64041db7c2fa76a030249",
+      "machineHash": "8af2ded0c98f8dff9ed9758fb2d5c0f96d3fdf354ea64041db7c2fa76a030249",
+      "machineText": "목록, 양식, 새로 만들기, 저장 및 삭제 기능이 있는 뷰를 작성합니다",
+      "status": "machine-translated",
+      "sourcePreview": "Write a view with a list, a form, New, Save and Delete",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    },
+    "b0056-cell-01": {
+      "sourceHash": "01fbc4831bf878ff70dde86300067f5b830a17911a0f7808eeb617bb4f2c77eb",
+      "targetHash": "01fbc4831bf878ff70dde86300067f5b830a17911a0f7808eeb617bb4f2c77eb",
+      "status": "protected",
+      "sourcePreview": "`wails3 edit data hook \u003cobject\u003e \u003cBeforeSave\\|BeforeDelete\u003e`"
+    },
+    "b0057-cell-01": {
+      "sourceHash": "5d71d55f8d96e0d4e9d484d78d5b914f508cb24cb40fe23a64710b904ec2ea0b",
+      "targetHash": "8dfc87e2eab5daa0c6385603ab17f595ed58e3d258aad46ea3b935fe508bc38e",
+      "machineHash": "8dfc87e2eab5daa0c6385603ab17f595ed58e3d258aad46ea3b935fe508bc38e",
+      "machineText": "직접 작성한 Go 코드에 훅용 스텁을 추가합니다",
+      "status": "machine-translated",
+      "sourcePreview": "Add a stub for a hook in handwritten Go",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    },
+    "b0058-heading-01": {
+      "sourceHash": "ccb99c708690532390f124814c7847156f66dedd590b3c03c43104008bc44c6e",
+      "targetHash": "35063dd742a08b39e6cc5f71934bc4ecfe11d5caeb82bc5204d8f132a677f39b",
+      "machineHash": "35063dd742a08b39e6cc5f71934bc4ecfe11d5caeb82bc5204d8f132a677f39b",
+      "machineText": "프로젝트 검사 및 미리 보기",
+      "status": "machine-translated",
+      "sourcePreview": "Check and preview a project",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    },
+    "b0059-cell-01": {
+      "sourceHash": "713166971d730f81fcf8b757f2ea239d1a0360d9f74e8f5afe60fba97105879c",
+      "targetHash": "4c26ea1b171fe73d7130629fd3326f350324136c103a358612a68d1bea05f971",
+      "machineHash": "4c26ea1b171fe73d7130629fd3326f350324136c103a358612a68d1bea05f971",
+      "machineText": "명령어",
+      "status": "machine-translated",
+      "sourcePreview": "Command",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    },
+    "b0060-cell-01": {
+      "sourceHash": "c74ea9dc9cd25b589a92e54a735d3900245dc7b30676952d536612677550ce36",
+      "targetHash": "0e09e85c99c11646eebb37a7a5ae9e6ecdf7fde36b68870e4dce1d8ab5d2d039",
+      "machineHash": "0e09e85c99c11646eebb37a7a5ae9e6ecdf7fde36b68870e4dce1d8ab5d2d039",
+      "machineText": "기능",
+      "status": "machine-translated",
+      "sourcePreview": "What it does",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    },
+    "b0061-cell-01": {
+      "sourceHash": "9f5d1424fa280601cd1074d01c1f971bb61fd658e5c45454eb96e9772db1727b",
+      "targetHash": "9f5d1424fa280601cd1074d01c1f971bb61fd658e5c45454eb96e9772db1727b",
+      "status": "protected",
+      "sourcePreview": "`wails3 edit toolkit`"
+    },
+    "b0062-cell-01": {
+      "sourceHash": "712efc12a1e8f08458e56c96c895d2d1b787d1e29793042aaf77a90ea865de3d",
+      "targetHash": "f82a992ea8cb18eecc727885d95608b46355b9bae84fbf6c60b1dae26d25a1a4",
+      "machineHash": "f82a992ea8cb18eecc727885d95608b46355b9bae84fbf6c60b1dae26d25a1a4",
+      "machineText": "프로젝트를 이동한 후 FluidUI와 연결된 프로젝트 링크를 복구합니다",
+      "status": "machine-translated",
+      "sourcePreview": "Repair the project's link to FluidUI after you move the project",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    },
+    "b0063-cell-01": {
+      "sourceHash": "9f787f77e9857f0fd8b7f2edd5e9e6b5f694720a1c69998351a51f72b34d302e",
+      "targetHash": "9f787f77e9857f0fd8b7f2edd5e9e6b5f694720a1c69998351a51f72b34d302e",
+      "status": "protected",
+      "sourcePreview": "`wails3 edit eject [--view \u003cfile\u003e]`"
+    },
+    "b0064-cell-01": {
+      "sourceHash": "188b91be5159246c0eea3aee6854ae014c6018162335cda211a52ba9a51c02b6",
+      "targetHash": "2c87c846f754b37ceec1d29884890b208d9938d7982d44b648035e95d35f5cd5",
+      "machineHash": "2c87c846f754b37ceec1d29884890b208d9938d7982d44b648035e95d35f5cd5",
+      "machineText": "뷰를 `views/\u003cname\u003e_view.go`에 Go 코드로 작성합니다. 이는 뷰를 작성하는 한 가지 방법입니다",
+      "status": "machine-translated",
+      "sourcePreview": "Write a view as Go in `views/\u003cname\u003e_view.go`, one way",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    },
+    "b0065-cell-01": {
+      "sourceHash": "c6db1626beeba1663cacc6dfdaa403b8ba757972d1497ec75010c8af138a99fd",
+      "targetHash": "c6db1626beeba1663cacc6dfdaa403b8ba757972d1497ec75010c8af138a99fd",
+      "status": "protected",
+      "sourcePreview": "`wails3 edit check --json`"
+    },
+    "b0066-cell-01": {
+      "sourceHash": "fc92989a10c54f2560126c38c9f0b788a22bf9959ed03df74b81f3402589368a",
+      "targetHash": "e7d02d2649dda2c1482840254060bc2c5f4082325f63bdb0ccba4b3bb915608e",
+      "machineHash": "e7d02d2649dda2c1482840254060bc2c5f4082325f63bdb0ccba4b3bb915608e",
+      "machineText": "뷰, 컴포넌트 및 테마의 유효성을 검사합니다",
+      "status": "machine-translated",
+      "sourcePreview": "Validate views, components and themes",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    },
+    "b0067-cell-01": {
+      "sourceHash": "2a444367e2b30824d7aade1b978529907951033eaad792580b54e0305e6f4131",
+      "targetHash": "2a444367e2b30824d7aade1b978529907951033eaad792580b54e0305e6f4131",
+      "status": "protected",
+      "sourcePreview": "`wails3 edit list --json`"
+    },
+    "b0068-cell-01": {
+      "sourceHash": "e33e4635c38961652ae5a79cdb7c40ef943978198df6e9338d84d3d4537e62e2",
+      "targetHash": "fcd760ce4826419ad880dd26212790a0ce60ff50db07cebea84cc12001abc4db",
+      "machineHash": "fcd760ce4826419ad880dd26212790a0ce60ff50db07cebea84cc12001abc4db",
+      "machineText": "컴포넌트, 속성 및 테마 토큰 목록을 표시합니다",
+      "status": "machine-translated",
+      "sourcePreview": "List components, properties and theme tokens",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    },
+    "b0069-cell-01": {
+      "sourceHash": "075683dcc4841c851582959c505691773134e1bff63dfaaf0babc33ef44d150c",
+      "targetHash": "075683dcc4841c851582959c505691773134e1bff63dfaaf0babc33ef44d150c",
+      "status": "protected",
+      "sourcePreview": "`wails3 edit shot --out \u003cfile\u003e`"
+    },
+    "b0070-cell-01": {
+      "sourceHash": "c8f9e12d13d4a117b7db3f1cc95d620b02cc9d97425161d4aad53d50fa280ba0",
+      "targetHash": "4f6e3e404d3035ee4671ce9636021559735a576fe2283372d6232c67a522b132",
+      "machineHash": "4f6e3e404d3035ee4671ce9636021559735a576fe2283372d6232c67a522b132",
+      "machineText": "뷰를 PNG로 렌더링합니다. 바인딩된 텍스트에는 속성 이름이 표시됩니다. `--view`, `--dark`, `--width` 및 `--height`은 선택 사항입니다",
+      "status": "machine-translated",
+      "sourcePreview": "Draw a view to a PNG. Bound text shows its property name. `--view`, `--dark`, `--width` and `--heigh…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    },
+    "b0071-heading-01": {
+      "sourceHash": "81e1f83bc231d4dd83cf570ae6e4248924dbf4e8177259a814231385f3484fee",
+      "targetHash": "17245cee8c66a5a829d8c36f6393d909e4836dbc289e726315c02c589f55b76a",
+      "machineHash": "17245cee8c66a5a829d8c36f6393d909e4836dbc289e726315c02c589f55b76a",
+      "machineText": "테마 가져오기",
+      "status": "machine-translated",
+      "sourcePreview": "Import themes",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    },
+    "b0072-cell-01": {
+      "sourceHash": "713166971d730f81fcf8b757f2ea239d1a0360d9f74e8f5afe60fba97105879c",
+      "targetHash": "4c26ea1b171fe73d7130629fd3326f350324136c103a358612a68d1bea05f971",
+      "machineHash": "4c26ea1b171fe73d7130629fd3326f350324136c103a358612a68d1bea05f971",
+      "machineText": "명령어",
+      "status": "machine-translated",
+      "sourcePreview": "Command",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    },
+    "b0073-cell-01": {
+      "sourceHash": "c74ea9dc9cd25b589a92e54a735d3900245dc7b30676952d536612677550ce36",
+      "targetHash": "0e09e85c99c11646eebb37a7a5ae9e6ecdf7fde36b68870e4dce1d8ab5d2d039",
+      "machineHash": "0e09e85c99c11646eebb37a7a5ae9e6ecdf7fde36b68870e4dce1d8ab5d2d039",
+      "machineText": "기능",
+      "status": "machine-translated",
+      "sourcePreview": "What it does",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    },
+    "b0074-cell-01": {
+      "sourceHash": "d1d46200ab82239e0e6f1ac1e020dd408e752e726f0e685b6b4128d359803fa3",
+      "targetHash": "d1d46200ab82239e0e6f1ac1e020dd408e752e726f0e685b6b4128d359803fa3",
+      "status": "protected",
+      "sourcePreview": "`wails3 edit import theme \u003ccss\u003e \u003cname\u003e`"
+    },
+    "b0075-cell-01": {
+      "sourceHash": "52c0003d80336e3e9d126ffcb5eb6d9f5205457fcc12bc5366a85b1e91b73ca4",
+      "targetHash": "75c54e058f2226c3a93cc7508b184e6a27b18cb760f55ba6088b7ba93d09b955",
+      "machineHash": "75c54e058f2226c3a93cc7508b184e6a27b18cb760f55ba6088b7ba93d09b955",
+      "machineText": "shadcn 스타일시트를 변환합니다",
+      "status": "machine-translated",
+      "sourcePreview": "Convert a shadcn stylesheet",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    },
+    "b0076-cell-01": {
+      "sourceHash": "eddf96980498769d80cb76e71e4ba46b3d7e8211afd97428554f234e7987e2fc",
+      "targetHash": "eddf96980498769d80cb76e71e4ba46b3d7e8211afd97428554f234e7987e2fc",
+      "status": "protected",
+      "sourcePreview": "`wails3 edit import shadcn \u003cdirectory\u003e`"
+    },
+    "b0077-cell-01": {
+      "sourceHash": "832833df37a47ae70a1d3cc37febfbd27b6c192e0fac5409cffaabe26faf4576",
+      "targetHash": "c0441a19e14e47f22fc23f9527e1d1087dbc27697b9b0b61baf631c71e572dcd",
+      "machineHash": "c0441a19e14e47f22fc23f9527e1d1087dbc27697b9b0b61baf631c71e572dcd",
+      "machineText": "변환 작업 목록을 생성합니다",
+      "status": "machine-translated",
+      "sourcePreview": "Produce a conversion work list",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    },
+    "fm-description": {
+      "sourceHash": "4b21e54cc0acf925aedfd6ab845086e1baa1eb83093ce7e3d3e3cd6a16e660cc",
+      "targetHash": "30e09afc85921bb3710f06f530c8cad6212774bbda3dbe9d641bb87fb1a68c8c",
+      "machineHash": "30e09afc85921bb3710f06f530c8cad6212774bbda3dbe9d641bb87fb1a68c8c",
+      "machineText": "Constructor용 wails3 명령어와 이 명령어로 편집하는 JSON 뷰입니다.",
+      "status": "machine-translated",
+      "sourcePreview": "The wails3 commands for Constructor and the JSON views it edits.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    },
+    "fm-title": {
+      "sourceHash": "fd4386b7e255ce057e107e2ce87830ca61e62bb891d48b4eb871ea18e10ed923",
+      "targetHash": "45cc5805bee18c2f7f3377f2fee8acd0cee831d0d3e97329b75be70a1092766c",
+      "machineHash": "45cc5805bee18c2f7f3377f2fee8acd0cee831d0d3e97329b75be70a1092766c",
+      "machineText": "Constructor 명령어",
+      "status": "machine-translated",
+      "sourcePreview": "Constructor commands",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:29:18Z"
+    }
+  }
+}

@@ -17,7 +17,7 @@ sourcePath: "tutorials/04-self-update-a-wails-app.md"
 
 @note{type="tip" title="사전 요구 사항"}
 - Go 1.26 이상
-- `wails3` CLI 설치(`go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0`)
+- `wails3` CLI 설치 완료(`go install github.com/wailsapp/wails/v3/cmd/wails3@latest`)
 - 릴리스를 푸시할 수 있는 GitHub 저장소
 - [QR Code Service 튜토리얼](/tutorials/01-creating-a-service/)에 익숙하면 도움이 되지만 필수는 아닙니다.
 

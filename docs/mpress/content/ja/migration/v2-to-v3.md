@@ -25,7 +25,7 @@ v2 では、アプリケーションのセットアップ、ウィンドウの�
 
 v3 では、これらの関心事がアプリケーションの作成、ウィンドウの作成、実行という個別の段階に分離されています。この分離により、アプリケーションのライフサイクルの各段階を明示的に制御でき、コードのモジュール性とテスト容易性が向上します。
 
-**v2：**
+**v2:**
 
 ```go
 err := wails.Run(&options.App{
@@ -38,7 +38,7 @@ err := wails.Run(&options.App{
 })
 ```
 
-**v3：**
+**v3:**
 
 ```go
 app := application.New(application.Options{
@@ -71,7 +71,7 @@ v2 では、バインドされたすべての構造体にコンテキストフ�
 
 v3 ではサービスパターンが導入され、構造体は完全に独立し、ランタイムコンテキストを保持する必要がなくなりました。サービスがアプリケーションインスタンスにアクセスする必要がある場合は、暗黙的にコンテキストを引き回すのではなく、依存性注入を通じて明示的に受け取ります。
 
-**v2：**
+**v2:**
 
 ```go
 type App struct {
@@ -87,7 +87,7 @@ func (a *App) Greet(name string) string {
 }
 ```
 
-**v3：**
+**v3:**
 
 ```go
 type GreetService struct{}
@@ -118,7 +118,7 @@ v2 では、すべてのランタイム操作で、`runtime` パッケージの�
 
 v3 では、コンテキストベースのランタイムが、アプリケーションオブジェクトとウィンドウオブジェクトに対する直接のメソッド呼び出しに置き換えられています。操作の対象となるオブジェクト上でメソッドを直接呼び出すため、コードがより直感的でオブジェクト指向になります。
 
-**v2：**
+**v2:**
 
 ```go
 import "github.com/wailsapp/wails/v2/pkg/runtime"
@@ -127,7 +127,7 @@ runtime.WindowSetTitle(a.ctx, "New Title")
 runtime.EventsEmit(a.ctx, "event-name", data)
 ```
 
-**v3：**
+**v3:**
 
 ```go
 // Store app reference
@@ -159,7 +159,7 @@ v2 では、バインディングは Go パッケージ名と構造体名に基�
 
 v3 では、バインディングがサービス名とアプリケーションモジュール別に整理され、より明確で論理的な構造になります。バインディングは、アプリケーション名とサービス名で構成された `bindings` ディレクトリに生成されるため、利用可能な機能を把握しやすくなります。
 
-**v2：**
+**v2:**
 
 ```javascript
 import { Greet } from '../wailsjs/go/main/App'
@@ -167,7 +167,7 @@ import { Greet } from '../wailsjs/go/main/App'
 const result = await Greet("World")
 ```
 
-**v3：**
+**v3:**
 
 ```javascript
 import { Greet } from './bindings/changeme/greetservice'
@@ -189,7 +189,7 @@ v2 では、イベントに可変長の `interface{}` パラメーターが使�
 
 v3 では、型付きイベントオブジェクトが導入され、コンテキストが不要になります。イベントハンドラーは型付きデータを含む適切なイベントオブジェクトを受け取るため、イベントシステムの信頼性と使いやすさが向上します。
 
-**v2：**
+**v2:**
 
 ```go
 runtime.EventsOn(ctx, "event-name", func(data ...interface{}) {
@@ -199,7 +199,7 @@ runtime.EventsOn(ctx, "event-name", func(data ...interface{}) {
 runtime.EventsEmit(ctx, "event-name", data)
 ```
 
-**v3：**
+**v3:**
 
 ```go
 app.Event.On("event-name", func(e *application.CustomEvent) {
@@ -224,14 +224,14 @@ v2では、アプリケーションごとにウィンドウを 1 つだけ使用
 
 v3では、ネイティブのマルチウィンドウ対応が中核機能として導入されています。各ウィンドウは、固有のメソッドとライフサイクルを持つ第一級オブジェクトです。アプリケーションの実行中、複数のウィンドウを動的に作成、管理、破棄できます。
 
-**v2：**
+**v2:**
 
 ```go
 // Single window only
 runtime.WindowSetSize(ctx, 800, 600)
 ```
 
-**v3：**
+**v3:**
 
 ```go
 // Multiple windows supported
@@ -269,13 +269,13 @@ require (
 **更新後：**
 
 ```bash
-go get github.com/wailsapp/wails/v3@v3.0.0
+go get github.com/wailsapp/wails/v3@latest
 go mod tidy
 ```
 
 ### ステップ 2：main.go を更新する
 
-**v2：**
+**v2:**
 
 ```go
 package main
@@ -314,7 +314,7 @@ func main() {
 }
 ```
 
-**v3：**
+**v3:**
 
 ```go
 package main
@@ -353,7 +353,7 @@ func main() {
 
 ### ステップ 3：App 構造体をサービスに変換する
 
-**v2：**
+**v2:**
 
 ```go
 type App struct {
@@ -374,7 +374,7 @@ func (a *App) Greet(name string) string {
 }
 ```
 
-**v3：**
+**v3:**
 
 ```go
 type MyService struct {
@@ -401,7 +401,7 @@ app.RegisterService(application.NewService(NewMyService(app)))
 
 ### ステップ 4：Runtime 呼び出しを更新する
 
-**v2：**
+**v2:**
 
 ```go
 func (a *App) DoSomething() {
@@ -411,7 +411,7 @@ func (a *App) DoSomething() {
 }
 ```
 
-**v3：**
+**v3:**
 
 ```go
 func (s *MyService) DoSomething() {
@@ -498,7 +498,7 @@ Events.Emit("action", data)
 
 ### ダイアログ
 
-**v2：**
+**v2:**
 
 ```go
 selection, err := runtime.OpenFileDialog(ctx, runtime.OpenDialogOptions{
@@ -506,7 +506,7 @@ selection, err := runtime.OpenFileDialog(ctx, runtime.OpenDialogOptions{
 })
 ```
 
-**v3：**
+**v3:**
 
 ```go
 selection, err := app.Dialog.OpenFileWithOptions(&application.OpenFileDialogOptions{
@@ -516,7 +516,7 @@ selection, err := app.Dialog.OpenFileWithOptions(&application.OpenFileDialogOpti
 
 ### メニュー
 
-**v2：**
+**v2:**
 
 ```go
 menu := menu.NewMenu()
@@ -527,7 +527,7 @@ menu.Append(menu.Text("File", nil, []*menu.MenuItem{
 }))
 ```
 
-**v3：**
+**v3:**
 
 ```go
 menu := app.NewMenu()
@@ -539,13 +539,13 @@ fileMenu.Add("Quit").OnClick(func(ctx *application.Context) {
 
 ### システムトレイ
 
-**v2：**
+**v2:**
 
 ```go
 // Not available in v2
 ```
 
-**v3：**
+**v3:**
 
 ```go
 systray := app.SystemTray.New()
@@ -683,7 +683,7 @@ wails3 generate bindings
 
 **Q: v2 と v3を併用できますか？** A: はい。異なるインポートパスを使用するため、併用できます。
 
-**Q: v3は本番環境で使用できますか？** Wails v3.0.0は、Windows、macOS、Linux 向けデスクトップアプリケーションの安定版です。Android と iOS のサポートは引き続き実験的であり、安定版デスクトップの互換性保証の対象外です。
+**Q: v3 は本番環境で使用できますか？** Wails v3.0.0 は、Windows、macOS、Linux 向けデスクトップアプリケーション用の安定版リリースです。Android と iOS は v3.2.0 以降でサポートされています。
 
 **Q: v2のメンテナンスは継続されますか？** A: はい。v2には重要なアップデートが提供されます。
 

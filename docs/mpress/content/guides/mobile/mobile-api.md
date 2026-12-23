@@ -5,11 +5,6 @@ slug: "guides/mobile/mobile-api"
 sourcePath: "guides/mobile/mobile-api.md"
 ---
 
-@note{type="caution" title="Experimental Feature"}
-Mobile support is experimental and may change in future releases.
-
-@end
-
 Native mobile capabilities are exposed two ways:
 
 - **Per-platform managers** — `application.IOS` (in `//go:build ios` files) and `application.Android` (in `//go:build android` files). Use these for anything platform-specific. See the [iOS](/guides/mobile/ios/) and [Android](/guides/mobile/android/) references for the full per-platform surface.

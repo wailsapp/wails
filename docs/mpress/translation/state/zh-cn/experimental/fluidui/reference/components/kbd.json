@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "76cce232a8f56ee3bead",
+  "sourceFile": "experimental/fluidui/reference/components/kbd.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "zh-cn",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "0d53f08678d8101b0c7e5053b30224fc671c55051770ba18207435ead7ad37bd",
+      "machineHash": "0d53f08678d8101b0c7e5053b30224fc671c55051770ba18207435ead7ad37bd",
+      "machineText": "示例",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:11:14Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "6db25fb5feb7a87a9a254fe8779e90b5c5112582d4fd7e05bffa8e8a90af7217",
+      "machineHash": "6db25fb5feb7a87a9a254fe8779e90b5c5112582d4fd7e05bffa8e8a90af7217",
+      "machineText": "以下代码绘制了上图。它返回一个`Element`，你可以将其放在窗口树中任何接受该类型的位置。",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:11:14Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:11:14Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "fb9986daa38bbdebacfe5624b78d67c92d8434555f0d9a6bd21715c09b904b8d",
+      "targetHash": "fb9986daa38bbdebacfe5624b78d67c92d8434555f0d9a6bd21715c09b904b8d",
+      "machineHash": "fb9986daa38bbdebacfe5624b78d67c92d8434555f0d9a6bd21715c09b904b8d",
+      "machineText": "NewKbd",
+      "status": "machine-translated",
+      "sourcePreview": "NewKbd",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:11:14Z"
+    },
+    "b0005-text-01": {
+      "sourceHash": "988ba664d2e342d17c68af32e3dc4b218d59f616a29cb1869bb9aa23c800d42d",
+      "targetHash": "a449cd4306230d5e9104edfc7647a4419d97fca8338ff812744729625fd37dde",
+      "machineHash": "a449cd4306230d5e9104edfc7647a4419d97fca8338ff812744729625fd37dde",
+      "machineText": "要在终端中阅读此 API，请使用上面的任意名称运行`go doc github.com/wailsapp/wails/v3/pkg/fluidui NewKbd`。",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewKbd`, with a…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:11:14Z"
+    },
+    "fm-description": {
+      "sourceHash": "0ebf35b9e4c9f25467ee8d27f7af0a5f37eabd99762e8bb16e546458b52aa9a6",
+      "targetHash": "67fe5b64fa3fe04bc8768ef763fb471117dad6c787a02576cf748065f5dd7115",
+      "machineHash": "67fe5b64fa3fe04bc8768ef763fb471117dad6c787a02576cf748065f5dd7115",
+      "machineText": "Kbd 用于绘制键帽，让帮助文本和菜单能以用户实际按下的按键形式显示快捷键。每个按键使用一个 Kbd。",
+      "status": "machine-translated",
+      "sourcePreview": "Kbd draws a key cap, so help text and menus can show a shortcut as the keys a person presses. Use on…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:11:14Z"
+    },
+    "fm-title": {
+      "sourceHash": "0d2f7adba7f944b701a335cbc3546aa33d5ab9cffe47552d64f674e5922b6488",
+      "targetHash": "7e5d74ee7ca30b4e0146a4b866eb472a7492d3c40175bce3966383d3fef6e4e7",
+      "machineHash": "7e5d74ee7ca30b4e0146a4b866eb472a7492d3c40175bce3966383d3fef6e4e7",
+      "machineText": "键盘按键",
+      "status": "machine-translated",
+      "sourcePreview": "Keyboard key",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:11:14Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "fb8a2bbc29d548f9a64ed30108fdf9afb21bb3d0f4828ba54b8cc6ae82c3163a",
+      "targetHash": "6b8cbc359c1ab5050bc8894cd75fe0733339c64496d645475c6d43a9b403cce4",
+      "machineHash": "6b8cbc359c1ab5050bc8894cd75fe0733339c64496d645475c6d43a9b403cce4",
+      "machineText": "两行文本，每行后面都有键帽：使用 Ctrl 和 S 保存，以及使用 Command、Shift 和 P 打开命令面板",
+      "status": "machine-translated",
+      "sourcePreview": "Two lines of text each followed by key caps: Save with Ctrl and S, and Command palette with the comm…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:11:14Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "fb8a2bbc29d548f9a64ed30108fdf9afb21bb3d0f4828ba54b8cc6ae82c3163a",
+      "targetHash": "6b8cbc359c1ab5050bc8894cd75fe0733339c64496d645475c6d43a9b403cce4",
+      "machineHash": "6b8cbc359c1ab5050bc8894cd75fe0733339c64496d645475c6d43a9b403cce4",
+      "machineText": "两行文本，每行后面都有键帽：使用 Ctrl 和 S 保存，以及使用 Command、Shift 和 P 打开命令面板",
+      "status": "machine-translated",
+      "sourcePreview": "Two lines of text each followed by key caps: Save with Ctrl and S, and Command palette with the comm…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:11:14Z"
+    }
+  }
+}

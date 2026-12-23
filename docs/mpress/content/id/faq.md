@@ -18,7 +18,7 @@ Wails adalah framework untuk membuat aplikasi desktop dengan Go dan teknologi we
 | Windows | AMD64 dan ARM64. Menggunakan runtime [WebView2](https://developer.microsoft.com/microsoft-edge/webview2/). |
 | macOS | 10.15+ pada Intel (aplikasi dapat menargetkan 10.13+), 11.0+ pada Apple Silicon. Biner universal didukung. |
 | Linux | AMD64 dan ARM64. Stack default adalah GTK4 dengan WebKitGTK 6.0 (Ubuntu 24.04+, Debian 13+, Fedora 40+, dan distribusi serupa). Distribusi yang hanya menyediakan WebKit2GTK 4.1, seperti Ubuntu 22.04, Debian 12, dan RHEL 9, didukung melalui build lama `-tags gtk3` (tersedia hingga v3.1). Distribusi yang hanya menyediakan WebKit2GTK 4.0 tidak didukung. Lihat [panduan build Linux](/guides/build/linux/). |
-| iOS dan Android | Eksperimental. Lihat [panduan perangkat seluler](/guides/mobile/). |
+| iOS dan Android | Didukung mulai v3.2.0. Lihat [panduan perangkat seluler](/guides/mobile/). |
 
 Anda juga dapat menyajikan aplikasi sebagai aplikasi web biasa menggunakan [build server](/guides/server-build/).
 
@@ -34,7 +34,7 @@ Jalankan `wails3 doctor` kapan saja untuk memeriksa sistem Anda dan mendapatkan 
 
 ### Apakah Wails v3 siap digunakan dalam produksi?
 
-Wails v3.0.0 adalah rilis stabil untuk aplikasi desktop pada Windows, macOS, dan Linux. Dukungan Android dan iOS masih bersifat eksperimental dan tidak termasuk dalam kontrak kompatibilitas desktop stabil. Lihat [halaman status proyek](/status/).
+Wails v3.0.0 adalah rilis stabil untuk aplikasi desktop di Windows, macOS, dan Linux. Android dan iOS didukung mulai v3.2.0. Lihat [halaman status proyek](/status/).
 
 ## Pengembangan
 
@@ -187,7 +187,7 @@ Cobalah solusi umum berikut secara berurutan:
 
 1. `go mod tidy`
 2. `cd frontend && npm install` (`node_modules` yang tidak tersedia adalah penyebab paling umum)
-3. Perbarui CLI: `go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0`
+3. Perbarui CLI: `go install github.com/wailsapp/wails/v3/cmd/wails3@latest`
 4. Pada Linux, periksa paket GTK/WebKit yang belum tersedia dengan `wails3 doctor`
 
 ### Binding saya hilang atau kedaluwarsa

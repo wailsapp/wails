@@ -19,7 +19,7 @@ Use esta seção para consultar tipos, métodos, opções e comandos do Wails en
 - [Runtime do frontend](/reference/frontend-runtime/) — APIs do runtime do frontend
 - [Visão geral dos comandos da CLI](/reference/cli/) — Comandos agrupados por finalidade; [opções e exemplos](/guides/cli/) apresenta detalhes de cada comando
 - [Protocolo de manifesto de atualização](/reference/update-manifest/) — Metadados de atualização e campos de verificação
-- [API para dispositivos móveis](/guides/mobile/mobile-api/) — APIs experimentais para dispositivos móveis
+- [API para dispositivos móveis](/guides/mobile/mobile-api/) - APIs para dispositivos móveis
 
 ## Convenções da API
 

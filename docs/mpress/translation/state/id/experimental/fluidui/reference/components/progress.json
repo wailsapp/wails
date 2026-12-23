@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "d89e6be143b7552ad068",
+  "sourceFile": "experimental/fluidui/reference/components/progress.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "id",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "2fd3eecb763018d3572d6126a34f9e21e27126a14c38fb23f4cdc4976b0b56c4",
+      "machineHash": "2fd3eecb763018d3572d6126a34f9e21e27126a14c38fb23f4cdc4976b0b56c4",
+      "machineText": "Contoh",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:14:47Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "5360207c19a311b4a6d306e31fd7ffc43e905461451df7b2e6f3c0768bd3d9af",
+      "machineHash": "5360207c19a311b4a6d306e31fd7ffc43e905461451df7b2e6f3c0768bd3d9af",
+      "machineText": "Berikut adalah kode yang menggambar ilustrasi di atas. Kode ini mengembalikan `Element`, yang dapat Anda tempatkan di bagian mana pun pada struktur pohon jendela yang menerima nilai tersebut.",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:14:47Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:14:47Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "2fbff00dca4ad4a8e7383428f594a81af5d4a3b59113a3dbf3b11809d42436ef",
+      "targetHash": "2fbff00dca4ad4a8e7383428f594a81af5d4a3b59113a3dbf3b11809d42436ef",
+      "machineHash": "2fbff00dca4ad4a8e7383428f594a81af5d4a3b59113a3dbf3b11809d42436ef",
+      "machineText": "NewProgress",
+      "status": "machine-translated",
+      "sourcePreview": "NewProgress",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:14:47Z"
+    },
+    "b0005-text-01": {
+      "sourceHash": "93fde6a9438651227c3e558c3ef192d0f1384958f08453c7027d6c8f43d0fab0",
+      "targetHash": "daa5ffd78c163057f126e14516cc14d1b6c7043f8cede0ffd3413aca94359193",
+      "machineHash": "daa5ffd78c163057f126e14516cc14d1b6c7043f8cede0ffd3413aca94359193",
+      "machineText": "NewProgress menunjukkan sejauh mana suatu tugas telah berjalan, sebagai nilai dari 0 (belum dimulai) hingga 1 (selesai). Ubah Widget.Value seiring kemajuan pekerjaan, atau ikat dengan BindNumber.",
+      "status": "machine-translated",
+      "sourcePreview": "NewProgress shows how far a task has got, as value from 0 (nothing) to 1 (done). Change Widget.Value…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:14:47Z"
+    },
+    "b0006-text-01": {
+      "sourceHash": "c7248fcb6570880b8979224da63936cb41cdd33598d746be4089b113daa5173e",
+      "targetHash": "68fe6b57ed64fddadf9f2aa8164c79058a4c956abfbb091cce081a892a4aebfa",
+      "machineHash": "68fe6b57ed64fddadf9f2aa8164c79058a4c956abfbb091cce081a892a4aebfa",
+      "machineText": "Untuk membaca API ini di terminal, jalankan `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewProgress` dengan salah satu nama di atas.",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewProgress`, w…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:14:47Z"
+    },
+    "fm-description": {
+      "sourceHash": "0150124638e90507155a6a0725b5d7593c58b954381a7883134f7a38cf1c26f7",
+      "targetHash": "7754ebbb3376190db35c1035f9b405562278cb3fe749ab7f6347fa92f5a8ba0f",
+      "machineHash": "7754ebbb3376190db35c1035f9b405562278cb3fe749ab7f6347fa92f5a8ba0f",
+      "machineText": "Bilah progres menunjukkan sejauh mana suatu tugas telah berjalan, sebagai pecahan dari 0 hingga 1. Ubah Widget.Value seiring kemajuan pekerjaan, atau ikat ke sebuah angka.",
+      "status": "machine-translated",
+      "sourcePreview": "A progress bar shows how far along a task is, as a fraction from 0 to 1. Change its Widget.Value as …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:14:47Z"
+    },
+    "fm-title": {
+      "sourceHash": "4664827f8e89019280ba99cd889f9ea31eaeecf6fc1bb7541c4a0e546685599f",
+      "targetHash": "9f6063632d1ede2af2bdbaa31ff0bc7b6cfced14a4a7c31672dc0f5dc7565f53",
+      "machineHash": "9f6063632d1ede2af2bdbaa31ff0bc7b6cfced14a4a7c31672dc0f5dc7565f53",
+      "machineText": "Progres",
+      "status": "machine-translated",
+      "sourcePreview": "Progress",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:14:47Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "3af7a6b086087df457fe4afcd676e3ba242679d72c01280bab346b35b5dadc2a",
+      "targetHash": "db8b3cba32423ea89a566251f4739a8c71e115e37bc6cb2ac17810b117cc9a66",
+      "machineHash": "db8b3cba32423ea89a566251f4739a8c71e115e37bc6cb2ac17810b117cc9a66",
+      "machineText": "Dua bilah progres dengan keterangan: Mengunggah foto pada 60 persen, terisi sebagian, dan Pencadangan selesai, terisi hingga ujung",
+      "status": "machine-translated",
+      "sourcePreview": "Two progress bars with captions: Uploading photos at 60 percent, partly filled, and Backup complete,…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:14:47Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "3af7a6b086087df457fe4afcd676e3ba242679d72c01280bab346b35b5dadc2a",
+      "targetHash": "db8b3cba32423ea89a566251f4739a8c71e115e37bc6cb2ac17810b117cc9a66",
+      "machineHash": "db8b3cba32423ea89a566251f4739a8c71e115e37bc6cb2ac17810b117cc9a66",
+      "machineText": "Dua bilah progres dengan keterangan: Mengunggah foto pada 60 persen, terisi sebagian, dan Pencadangan selesai, terisi hingga ujung",
+      "status": "machine-translated",
+      "sourcePreview": "Two progress bars with captions: Uploading photos at 60 percent, partly filled, and Backup complete,…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:14:47Z"
+    }
+  }
+}

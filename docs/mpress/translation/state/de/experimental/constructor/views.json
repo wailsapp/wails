@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "c9f6632b6ac02c805aa7",
+  "sourceFile": "experimental/constructor/views.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "de",
+  "segments": {
+    "a0001-alt-01": {
+      "sourceHash": "3a9efa62c2a1f9c91974f8676855835c2b4128433dd48e8e0d162520fcf751e2",
+      "targetHash": "fac24dd27e13e3e065e4d591747d1ff23f947f3d88676477bd19f7cf6121069a",
+      "machineHash": "fac24dd27e13e3e065e4d591747d1ff23f947f3d88676477bd19f7cf6121069a",
+      "machineText": "preferences.view.json in der Code-Phase von Constructor geöffnet: der JSON-Inhalt der View, daneben die Dateien des Projekts",
+      "status": "machine-translated",
+      "sourcePreview": "preferences.view.json open in Constructor's Code stage: the view's JSON, with the project's files be…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:36:44Z"
+    },
+    "b0001-text-01": {
+      "sourceHash": "91145d93b1d2b98b1751c2a4901483b324c14dc9f4a689b39da7f09303d83d50",
+      "targetHash": "90b39916476b573eacb2f271f20c720c3caab5b8768061366d605b2c6e5def2f",
+      "machineHash": "90b39916476b573eacb2f271f20c720c3caab5b8768061366d605b2c6e5def2f",
+      "machineText": "Eine View ist eine einfache Datei, die eine Ansicht beschreibt. Sie wird in dieselben Widgets wie Ihr Go-Code kompiliert. Wenn Sie sie speichern, zeichnet die laufende Anwendung sie ohne Kompilierung neu. In diesem Abschnitt verwenden Sie das Projekt, das Sie mit Constructor erstellt haben.",
+      "status": "machine-translated",
+      "sourcePreview": "A view is a plain file that describes a screen. It compiles to the same widgets as your Go, and the …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:36:44Z"
+    },
+    "b0002-heading-01": {
+      "sourceHash": "4ba0797e80a7cf918bd2b51d3fb4f27f60fb52781933b0dd1e2683c0dc853a53",
+      "targetHash": "ce2527505ed9cd47e33d5da665ad6e3cf0d40c03546147e85ac271edaf0a1cca",
+      "machineHash": "ce2527505ed9cd47e33d5da665ad6e3cf0d40c03546147e85ac271edaf0a1cca",
+      "machineText": "Die Dateien in einem Projekt",
+      "status": "machine-translated",
+      "sourcePreview": "The files in a project",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:36:44Z"
+    },
+    "b0003-text-01": {
+      "sourceHash": "96bac971c87402619ab6aa55ccb82bd97e49f42a043930b648c4eef4a0c2b931",
+      "targetHash": "0931b27229bcd5dfb0f2ad78fcbc1c8a425e85d5d38b2002b64b29051c72cdf9",
+      "machineHash": "0931b27229bcd5dfb0f2ad78fcbc1c8a425e85d5d38b2002b64b29051c72cdf9",
+      "machineText": "Sehen Sie sich im Projekt um. Mit diesen Dateien werden Sie arbeiten:",
+      "status": "machine-translated",
+      "sourcePreview": "Have a look around the project. These are the files you will work with:",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:36:44Z"
+    },
+    "b0004-cell-01": {
+      "sourceHash": "50009ce1da4d15e1c4a04024df691eed5f0d598e2c4c67092f205366d0adf99e",
+      "targetHash": "e9028a569297f9f3f12231cea5ab723631acc83b7d0b52fdd9079ba5c3ee3143",
+      "machineHash": "e9028a569297f9f3f12231cea5ab723631acc83b7d0b52fdd9079ba5c3ee3143",
+      "machineText": "Datei",
+      "status": "machine-translated",
+      "sourcePreview": "File",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:36:44Z"
+    },
+    "b0005-cell-01": {
+      "sourceHash": "1f36becc3aa7c8a8893bc0688d52b8bef91dae5528528706003bc4f45e409f96",
+      "targetHash": "e9262f007dfbc513350f9396ca3ebf7aec9535551e4f9d3bbd54ac5bd57bb71c",
+      "machineHash": "e9262f007dfbc513350f9396ca3ebf7aec9535551e4f9d3bbd54ac5bd57bb71c",
+      "machineText": "Beschreibung",
+      "status": "machine-translated",
+      "sourcePreview": "What it is",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:36:44Z"
+    },
+    "b0006-cell-01": {
+      "sourceHash": "c63c94799cb13e3ff1c988ab479a712f663cd8b8ea6d071b0d67978fe0983223",
+      "targetHash": "c63c94799cb13e3ff1c988ab479a712f663cd8b8ea6d071b0d67978fe0983223",
+      "status": "protected",
+      "sourcePreview": "`views/preferences.view.json`"
+    },
+    "b0007-cell-01": {
+      "sourceHash": "8a92b2601fb0c3adbcfff3279211f9004a0b62010b822d589da71d3eaf4b89ac",
+      "targetHash": "0ff79a22cb23fec0adcfacc756a0a17089125ea6e6583f9657d273896cfe3ec7",
+      "machineHash": "0ff79a22cb23fec0adcfacc756a0a17089125ea6e6583f9657d273896cfe3ec7",
+      "machineText": "Die Benutzeroberfläche",
+      "status": "machine-translated",
+      "sourcePreview": "The interface",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:36:44Z"
+    },
+    "b0008-cell-01": {
+      "sourceHash": "a8a66fcfdd98371adf409d2f325c1e9dfd42d2730399168acd6b3a704e9f55eb",
+      "targetHash": "a8a66fcfdd98371adf409d2f325c1e9dfd42d2730399168acd6b3a704e9f55eb",
+      "status": "protected",
+      "sourcePreview": "`views/preferences.go`"
+    },
+    "b0009-cell-01": {
+      "sourceHash": "288d8f2f42e65862dbf45bb1b15a03b096f2b3a82ab047df696b8991e99627be",
+      "targetHash": "d010dced5a959927af8cfd55a962da2acbcebc21bad2c03d72a2c273df3619ec",
+      "machineHash": "d010dced5a959927af8cfd55a962da2acbcebc21bad2c03d72a2c273df3619ec",
+      "machineText": "Der zugrunde liegende Zustand und die zugehörigen Aktionen",
+      "status": "machine-translated",
+      "sourcePreview": "The state and actions behind it",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:36:44Z"
+    },
+    "b0010-cell-01": {
+      "sourceHash": "9c1a2970d7b3b3fb26d9ea3bf0c73fd1bf4276d03be42aa8a4c785904b268e62",
+      "targetHash": "9c1a2970d7b3b3fb26d9ea3bf0c73fd1bf4276d03be42aa8a4c785904b268e62",
+      "status": "protected",
+      "sourcePreview": "`main.go`"
+    },
+    "b0011-cell-01": {
+      "sourceHash": "276d63bf4a7b7a727c03e4f321f6d3a9ac84b884399d594f65af106d78f9f66b",
+      "targetHash": "f191a4d1430bbb055c73e3da75bfaf28f1ae73ee75d41aaf19be79d1c5164185",
+      "machineHash": "f191a4d1430bbb055c73e3da75bfaf28f1ae73ee75d41aaf19be79d1c5164185",
+      "machineText": "Startet die Anwendung und öffnet das Fenster",
+      "status": "machine-translated",
+      "sourcePreview": "Starts the application and opens the window",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:36:44Z"
+    },
+    "b0012-cell-01": {
+      "sourceHash": "72a31fcc6e032214471df410a401eae8d81ced65bb1689ba636d76706026d0e6",
+      "targetHash": "72a31fcc6e032214471df410a401eae8d81ced65bb1689ba636d76706026d0e6",
+      "status": "protected",
+      "sourcePreview": "`AGENTS.md`"
+    },
+    "b0013-cell-01": {
+      "sourceHash": "8fbc4a04607c7b40ee5f593604cae8685c4cccfd59e6782b867162529203ba2f",
+      "targetHash": "12a0154fa686ff39a306c8f50dcfd508fc5fbfde48c4422b38f142db89d6ab9c",
+      "machineHash": "12a0154fa686ff39a306c8f50dcfd508fc5fbfde48c4422b38f142db89d6ab9c",
+      "machineText": "Anweisungen für KI-Agenten, die am Projekt arbeiten",
+      "status": "machine-translated",
+      "sourcePreview": "Instructions for AI agents working on the project",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:36:44Z"
+    },
+    "b0014-text-01": {
+      "sourceHash": "eb6afdba4deea9b52fd4466e03611ec86bc338787537c2a3f4a361b821c98285",
+      "targetHash": "c3655c13a90e7911a5ea123275e797e64f907d6c7ae994a56cf915032f1ce6a6",
+      "machineHash": "c3655c13a90e7911a5ea123275e797e64f907d6c7ae994a56cf915032f1ce6a6",
+      "machineText": "Alles andere in `views/` wird generiert.",
+      "status": "machine-translated",
+      "sourcePreview": "Everything else in `views/` is generated.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:36:44Z"
+    },
+    "b0015-heading-01": {
+      "sourceHash": "f79d106a72f264b48ead21a58f38071528436212a5ad241f17aa3b943c9486d6",
+      "targetHash": "7f0bce0ad57d51307572c0098dd8f0b546881b03b157baa6ce0dea35af43aafa",
+      "machineHash": "7f0bce0ad57d51307572c0098dd8f0b546881b03b157baa6ce0dea35af43aafa",
+      "machineText": "Bei laufender Anwendung ändern",
+      "status": "machine-translated",
+      "sourcePreview": "Change it while it runs",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:36:44Z"
+    },
+    "b0016-text-01": {
+      "sourceHash": "31a5a0c2af46380530db67e01cdb5978e810d714ee954bf628a87fcd9694ec7e",
+      "targetHash": "9dfd18a5ab3a9292d9ba85d8e49c5bfba53c883a5f4d0b75f975d2d4ae21a5ab",
+      "machineHash": "9dfd18a5ab3a9292d9ba85d8e49c5bfba53c883a5f4d0b75f975d2d4ae21a5ab",
+      "machineText": "Lassen Sie die Anwendung laufen. Öffnen Sie `views/preferences.view.json` in Ihrem Editor, suchen Sie die Überschrift und ändern Sie ihren Text:",
+      "status": "machine-translated",
+      "sourcePreview": "Leave the application running. Open `views/preferences.view.json` in your editor, find the heading a…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:36:44Z"
+    },
+    "b0017-text-01": {
+      "sourceHash": "a072a3342e8d46784ec100500cb16529d30a4f447e706d0aab093ddf07a893e0",
+      "targetHash": "0a4179a032e6c97cc66238bca2ae3de6c26189cf79b01a4fad7ff8954221d259",
+      "machineHash": "0a4179a032e6c97cc66238bca2ae3de6c26189cf79b01a4fad7ff8954221d259",
+      "machineText": "Speichern Sie die Datei. Das Fenster wird sofort und ohne Kompilierung aktualisiert. Ihre Eingaben im Formular bleiben erhalten, weil der Zustand in Go gespeichert ist und nur die View neu gezeichnet wurde. Eine Änderung am Go-Code startet die Anwendung neu. Dabei wird der Großteil des zuvor gespeicherten Zustands wiederhergestellt, wie unter [Zustand über einen erneuten Build hinweg erhalten](/experimental/fluidui/rebuild-state/) beschrieben.",
+      "status": "machine-translated",
+      "sourcePreview": "Save. The window updates straight away, with no compile, and what you typed into the form stays ther…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:36:44Z"
+    },
+    "b0018-heading-01": {
+      "sourceHash": "104ee10b8c620dd1ffab3b2af7bc99c370fa86543c91fd769a99ddc1a10bc1d5",
+      "targetHash": "890ae05ef6866054dbea48975716d73599bebe2770ebd5103b7dc95aef3b3d32",
+      "machineHash": "890ae05ef6866054dbea48975716d73599bebe2770ebd5103b7dc95aef3b3d32",
+      "machineText": "Einen Fehler machen",
+      "status": "machine-translated",
+      "sourcePreview": "Make a mistake",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:36:44Z"
+    },
+    "b0019-text-01": {
+      "sourceHash": "f77adeb83b6657a772ae8f4f5f5016621da614bbc96ab9ed0fd21809f2cec17a",
+      "targetHash": "611a34de57edf3cd8b3757fe388f7b0df65feb4ea913dcd22f6f80ab8384f992",
+      "machineHash": "611a34de57edf3cd8b3757fe388f7b0df65feb4ea913dcd22f6f80ab8384f992",
+      "machineText": "Machen Sie nun einen Fehler: Ändern Sie `\"heading\"` in `\"headng\"` und speichern Sie die Datei. Das Fenster behält die letzte fehlerfreie Version bei und zeigt an, was schiefgegangen ist. Beheben Sie den Fehler und speichern Sie erneut.",
+      "status": "machine-translated",
+      "sourcePreview": "Now make a mistake: change `\"heading\"` to `\"headng\"` and save. The window keeps the last good versio…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:36:44Z"
+    },
+    "b0020-text-01": {
+      "sourceHash": "a0d7468fb585f61ea12e6ff37d04248c4744c02c8180c2b2c256f25ded48e745",
+      "targetHash": "338060e42fc7b74e23ae094e3153fc9ebb4511834ca7ee3405d4691666e48c9f",
+      "machineHash": "338060e42fc7b74e23ae094e3153fc9ebb4511834ca7ee3405d4691666e48c9f",
+      "machineText": "Als Nächstes: [Views mit Go verbinden](/experimental/constructor/go/).",
+      "status": "machine-translated",
+      "sourcePreview": "Next: [Connect views to Go](/experimental/constructor/go/).",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:36:44Z"
+    },
+    "fm-description": {
+      "sourceHash": "94e7e27fa9a42145cbb9cdb4ed0ea2f500e68e987f292d033190aa470a5c26d0",
+      "targetHash": "13b153973830339d728fd98a1a13e96951501c6d70b44992b0a84f7aed85dffd",
+      "machineHash": "13b153973830339d728fd98a1a13e96951501c6d70b44992b0a84f7aed85dffd",
+      "machineText": "Views sind in einfachen JSON-Dateien beschriebene Ansichten. Sie bestehen aus denselben Widgets wie FluidUI in Go und lassen sich bei laufender Anwendung ändern.",
+      "status": "machine-translated",
+      "sourcePreview": "Views are screens described in plain JSON files, made of the same widgets as FluidUI in Go, and chan…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:36:44Z"
+    },
+    "fm-title": {
+      "sourceHash": "d0984c675df9b32305f7832c830f3a9b3de0abdb32c2af05835d20103faf3605",
+      "targetHash": "2bd6da12cee488327aa4de5f58bf94b53feae28832bfc5fc2263ffb0c76308a7",
+      "machineHash": "2bd6da12cee488327aa4de5f58bf94b53feae28832bfc5fc2263ffb0c76308a7",
+      "machineText": "Dateien anzeigen",
+      "status": "machine-translated",
+      "sourcePreview": "View files",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:36:44Z"
+    }
+  }
+}

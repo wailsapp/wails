@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "84574d42822ae8ce59fc",
+  "sourceFile": "experimental/fluidui/reference/components/slider.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "fr",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "732831dee7586347aa8c7b2861b27f0f369783ee8cda63c1cfe215be8cd31b2d",
+      "machineHash": "732831dee7586347aa8c7b2861b27f0f369783ee8cda63c1cfe215be8cd31b2d",
+      "machineText": "Exemple",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:22:04Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "cef1b66c4320739fe49d93887bbc136215c51d5b6dab909d4e39e02c03bb2671",
+      "machineHash": "cef1b66c4320739fe49d93887bbc136215c51d5b6dab909d4e39e02c03bb2671",
+      "machineText": "Voici le code qui a généré l’image ci-dessus. Il renvoie un `Element`, que vous pouvez placer partout où l’arborescence d’une fenêtre en accepte un.",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:22:04Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:22:04Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "7020ac88d889ead91690da2f396e43ecd0c4f4a81aee35828f6fee38499e322d",
+      "targetHash": "7020ac88d889ead91690da2f396e43ecd0c4f4a81aee35828f6fee38499e322d",
+      "machineHash": "7020ac88d889ead91690da2f396e43ecd0c4f4a81aee35828f6fee38499e322d",
+      "machineText": "NewSlider",
+      "status": "machine-translated",
+      "sourcePreview": "NewSlider",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:22:04Z"
+    },
+    "b0005-heading-01": {
+      "sourceHash": "9b7c44a9fd671edf248de3f1f3f82e493c5540b3ceec8c094b991ebf70b5627d",
+      "targetHash": "9b7c44a9fd671edf248de3f1f3f82e493c5540b3ceec8c094b991ebf70b5627d",
+      "machineHash": "9b7c44a9fd671edf248de3f1f3f82e493c5540b3ceec8c094b991ebf70b5627d",
+      "machineText": "SliderProps",
+      "status": "machine-translated",
+      "sourcePreview": "SliderProps",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:22:04Z"
+    },
+    "b0006-text-01": {
+      "sourceHash": "bb8d9a9cc8eabc5c72d16c9a6ac9408240021479ca2f3613dacc5c57be41a304",
+      "targetHash": "02eb1827300d5931a1504dea11c74965ad59006783f8729c5ec5c995f5dd2d68",
+      "machineHash": "02eb1827300d5931a1504dea11c74965ad59006783f8729c5ec5c995f5dd2d68",
+      "machineText": "SliderProps utilise une plage 0..100 lorsque les deux limites sont égales à zéro. La valeur par défaut de Step est 1.",
+      "status": "machine-translated",
+      "sourcePreview": "SliderProps uses a 0..100 range when both bounds are zero. Step defaults to 1.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:22:04Z"
+    },
+    "b0007-text-01": {
+      "sourceHash": "b6c0fe605769984c1c2949a3dd9f350863b9d1b5590fe307da0b50d9217474d0",
+      "targetHash": "8d11a23b3cc01ba0c143ed0d7fb4038a1e495225062d2dc7b449df3ce5cc4983",
+      "machineHash": "8d11a23b3cc01ba0c143ed0d7fb4038a1e495225062d2dc7b449df3ce5cc4983",
+      "machineText": "Pour consulter cette API dans un terminal, exécutez `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewSlider` avec l’un des noms ci-dessus.",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewSlider`, wit…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:22:04Z"
+    },
+    "fm-description": {
+      "sourceHash": "ab97dd5b45f3b44c63817c619f9520191abf79af4f9ee67b452348fdacc23521",
+      "targetHash": "359c64dc8ba93f2e024c9dd98ae37583a28b4ee00e00f1cd11a1fdb858c6e6cb",
+      "machineHash": "359c64dc8ba93f2e024c9dd98ae37583a28b4ee00e00f1cd11a1fdb858c6e6cb",
+      "machineText": "Un curseur permet de choisir un nombre dans une plage en faisant glisser son bouton ou à l’aide des touches fléchées. Il peut s’aligner sur un pas.",
+      "status": "machine-translated",
+      "sourcePreview": "A slider picks a number in a range by dragging a thumb or with the arrow keys. It can snap to a step…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:22:04Z"
+    },
+    "fm-title": {
+      "sourceHash": "14f34284b05437cd1539814a91cab6305cfe6b78f93f5a3e59c74dcdd8e3c695",
+      "targetHash": "3f3fda3df00c1edc46c5d1629ec7e89fb9f12ffc81fb04f8a8f06e34d54fdf44",
+      "machineHash": "3f3fda3df00c1edc46c5d1629ec7e89fb9f12ffc81fb04f8a8f06e34d54fdf44",
+      "machineText": "Curseur",
+      "status": "machine-translated",
+      "sourcePreview": "Slider",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:22:04Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "bc53958e5e54a1c6ea28d3a62f37d35d8894217701b195ead0707ac165458e9c",
+      "targetHash": "dbc2c98ed602e1a8061d7ab72860233c3764df2bee9715455aae47b2bcf0a537",
+      "machineHash": "dbc2c98ed602e1a8061d7ab72860233c3764df2bee9715455aae47b2bcf0a537",
+      "machineText": "Deux curseurs horizontaux, le premier à 40 sur 100, avec la ligne Volume : 40 en dessous, et le second légèrement avant le premier tiers de sa piste",
+      "status": "machine-translated",
+      "sourcePreview": "Two horizontal sliders, the first at 40 of 100 with the line Volume: 40 under it, the second a littl…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:22:04Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "bc53958e5e54a1c6ea28d3a62f37d35d8894217701b195ead0707ac165458e9c",
+      "targetHash": "dbc2c98ed602e1a8061d7ab72860233c3764df2bee9715455aae47b2bcf0a537",
+      "machineHash": "dbc2c98ed602e1a8061d7ab72860233c3764df2bee9715455aae47b2bcf0a537",
+      "machineText": "Deux curseurs horizontaux, le premier à 40 sur 100, avec la ligne Volume : 40 en dessous, et le second légèrement avant le premier tiers de sa piste",
+      "status": "machine-translated",
+      "sourcePreview": "Two horizontal sliders, the first at 40 of 100 with the line Volume: 40 under it, the second a littl…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:22:04Z"
+    }
+  }
+}

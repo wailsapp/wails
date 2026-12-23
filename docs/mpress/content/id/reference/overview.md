@@ -19,7 +19,7 @@ Gunakan bagian ini untuk mencari tipe, metode, opsi, dan perintah Wails saat men
 - [Runtime Frontend](/reference/frontend-runtime/) - API runtime frontend
 - [Ikhtisar perintah CLI](/reference/cli/) - Perintah yang dikelompokkan berdasarkan tujuan; [flag dan contoh](/guides/cli/) memberikan detail setiap perintah
 - [Protokol manifes pembaruan](/reference/update-manifest/) - Metadata pembaruan dan kolom verifikasi
-- [API Seluler](/guides/mobile/mobile-api/) - API seluler eksperimental
+- [API Seluler](/guides/mobile/mobile-api/) - API seluler
 
 ## Konvensi API
 

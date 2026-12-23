@@ -43,16 +43,16 @@
       "updatedAt": "2026-10-26T00:55:55Z"
     },
     "b0003-heading-01": {
-      "sourceHash": "b890073369bf78bcd7b48b8ee10fcc97d2cb821d7cde464bc738963f89a38fb9",
+      "sourceHash": "151e424c8d5852b488eb760ba228be9d90611cf73a83fe99dac56fdbc0f3316e",
       "targetHash": "99c39412fa1c76f60efd2f0bde0ad63065c8bab0366844279f1671167d2330d2",
       "machineHash": "99c39412fa1c76f60efd2f0bde0ad63065c8bab0366844279f1671167d2330d2",
       "machineText": "选择教程",
       "status": "machine-translated",
-      "sourcePreview": "Choose a Tutorial",
+      "sourcePreview": "Choose a tutorial",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-26T00:55:55Z"
+      "updatedAt": "2026-12-22T09:27:58Z"
     },
     "b0004-text-01": {
       "sourceHash": "33e7c189c9ae0c519bcb795c6d8c81c5668a2a2a43bcb2f6e04df8f1b99e02c9",
@@ -186,19 +186,43 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-26T00:55:55Z"
     },
-    "b0015-text-01": {
-      "sourceHash": "48ef7a6792bc70c94d51a50c5d0fd77552f5fdcdb1d6289fa26182488f6f687c",
-      "targetHash": "96eafed7eb645daaf57a13ba38108ce3e7fcd58db97849c4a457141ea2d53e44",
-      "machineHash": "96eafed7eb645daaf57a13ba38108ce3e7fcd58db97849c4a457141ea2d53e44",
-      "machineText": "如需学习可选的移动端教程，请参阅[你的第一个移动应用](/guides/mobile/first-mobile-app/)。移动端支持仍处于实验阶段。",
+    "b0015-cell-01": {
+      "sourceHash": "f7601f0720f2a359856cebb69c0736266f12c4d5a3410976c142cd89e71becfe",
+      "targetHash": "bb28e0b19db1dee909150097a07c97006bdb18dae292d3b281f7436f01f2119e",
+      "machineHash": "bb28e0b19db1dee909150097a07c97006bdb18dae292d3b281f7436f01f2119e",
+      "machineText": "[使用 Go 和 FluidUI 开发笔记应用](/tutorials/05-notes-fluidui/)",
       "status": "machine-translated",
-      "sourcePreview": "For an optional mobile lesson, follow [Your First Mobile App](/guides/mobile/first-mobile-app/). Mob…",
+      "sourcePreview": "[Notes in Go with FluidUI](/tutorials/05-notes-fluidui/)",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-26T00:55:55Z"
+      "updatedAt": "2026-12-21T23:37:04Z"
     },
-    "b0016-text-01": {
+    "b0016-cell-01": {
+      "sourceHash": "2d10f64673d06d7f3b273457dbc9d797fd1505b467ac547e92740ee4bd614be8",
+      "targetHash": "70295cf1d57c66aa851b9ee11d54f272af5c3e06e78655e630222a85382c9dc8",
+      "machineHash": "70295cf1d57c66aa851b9ee11d54f272af5c3e06e78655e630222a85382c9dc8",
+      "machineText": "完全使用 Go 编写应用程序，无需 Web 前端，由 GPU 绘制并将数据存储在 SQLite 中（实验性）",
+      "status": "machine-translated",
+      "sourcePreview": "Writing a whole application in Go with no web frontend, drawn by the GPU and stored in SQLite (exper…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T23:37:04Z"
+    },
+    "b0017-text-01": {
+      "sourceHash": "0e173b583c4247808dbf0d3efda5d5a1bdcde0690b3028f23f3182e2b18fdd11",
+      "targetHash": "925e35119753228c9ed8160c0acf1698b1c15002290fb4cfec635fa22802966d",
+      "machineHash": "925e35119753228c9ed8160c0acf1698b1c15002290fb4cfec635fa22802966d",
+      "machineText": "如需学习可选的移动端课程，请参阅[你的第一个移动应用](/guides/mobile/first-mobile-app/)。",
+      "status": "machine-translated",
+      "sourcePreview": "For an optional mobile lesson, follow [Your First Mobile App](/guides/mobile/first-mobile-app/).",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T09:02:39Z"
+    },
+    "b0018-text-01": {
       "sourceHash": "67f04a2f487875940766c51bcbd719a11f04ae6a55ed1c020e3f77a128537994",
       "targetHash": "b34929de21cc58b7ef06768465ad1148f1f0af23b3a5e26e23e395b6de8c2dc2",
       "machineHash": "b34929de21cc58b7ef06768465ad1148f1f0af23b3a5e26e23e395b6de8c2dc2",
@@ -210,7 +234,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-26T00:55:55Z"
     },
-    "b0017-text-01": {
+    "b0019-text-01": {
       "sourceHash": "1696909fadc60b411a3b0ea768871fbaa9140f29bd1d653d55534b52d5f7f133",
       "targetHash": "054611062966cb34d474d878ab2683b761d241be874be2f9178303883dbce92e",
       "machineHash": "054611062966cb34d474d878ab2683b761d241be874be2f9178303883dbce92e",
@@ -222,19 +246,19 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-26T00:55:55Z"
     },
-    "b0018-heading-01": {
-      "sourceHash": "fc74d619e575a0c09150578fdd93f597471579bb6fc8944b9bc49ab7915e18d0",
+    "b0020-heading-01": {
+      "sourceHash": "c9c73f89e904a12fdbd2cc4979528cb92e75435813996b84168b0bc874a642c5",
       "targetHash": "0c48a092965088dde226e499ffb8f8a6adbe6d18a5abde47ddccadb2b68fe15c",
       "machineHash": "0c48a092965088dde226e499ffb8f8a6adbe6d18a5abde47ddccadb2b68fe15c",
       "machineText": "二维码服务",
       "status": "machine-translated",
-      "sourcePreview": "QR Code Service",
+      "sourcePreview": "QR code service",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-26T00:55:55Z"
+      "updatedAt": "2026-12-22T09:27:58Z"
     },
-    "b0019-text-01": {
+    "b0021-text-01": {
       "sourceHash": "1210e44b556496d6ca36d2858c6bf1fb65da764aae438694002519f689150a6e",
       "targetHash": "720b46d67e147da0652c03afc29c5f5853b9eca2e05cc3782dda74c9f9659025",
       "machineHash": "720b46d67e147da0652c03afc29c5f5853b9eca2e05cc3782dda74c9f9659025",
@@ -246,19 +270,19 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-26T00:55:55Z"
     },
-    "b0020-text-01": {
-      "sourceHash": "a40d43e3dee12461e162f15eac7d463e40eeb40d19ea4a37b0a1676df5df2fb1",
-      "targetHash": "8b861d26d3523c5ffd44dd7e236f5ae7135e646da67c79ec98d28cff67bae24d",
-      "machineHash": "8b861d26d3523c5ffd44dd7e236f5ae7135e646da67c79ec98d28cff67bae24d",
-      "machineText": "通过构建二维码生成器，学习 Wails 服务的基础知识。本教程将介绍如何把应用程序逻辑组织成可复用服务这一核心概念。",
+    "b0022-text-01": {
+      "sourceHash": "46281748dbdce661c1c8cfa20c00349e178f249633fb15b48c8285648dc25375",
+      "targetHash": "6772253303c3eb07a866449c757d8e55053e89ee422ec7b6f8ec3ba60b8e9ec0",
+      "machineHash": "6772253303c3eb07a866449c757d8e55053e89ee422ec7b6f8ec3ba60b8e9ec0",
+      "machineText": "通过构建二维码生成器来学习 Wails 服务的基础知识。本教程将介绍如何将应用程序逻辑组织成可复用服务的核心概念。",
       "status": "machine-translated",
       "sourcePreview": "Learn the fundamentals of Wails services by building a QR code generator. This tutorial introduces y…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-26T00:55:55Z"
+      "updatedAt": "2026-12-22T09:27:58Z"
     },
-    "b0021-text-01": {
+    "b0023-text-01": {
       "sourceHash": "e03ab1f0e062992b9ccf5daac55a89c3572257541fb7e013ff95973213b7fbab",
       "targetHash": "06192d783709b69eed5599995c673ab1d8d0a89c76410796803d41d15e2b1b12",
       "machineHash": "06192d783709b69eed5599995c673ab1d8d0a89c76410796803d41d15e2b1b12",
@@ -270,7 +294,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-26T00:55:55Z"
     },
-    "b0022-text-01": {
+    "b0024-text-01": {
       "sourceHash": "7c16e8824a41215bc3309ef64e1f95dd9b5388b672197a0df47db6d916ab2e05",
       "targetHash": "aa752431b3c86b4e5b2b0896920e5566b8f45d9fa01b9229bbaa107cdd5fcd57",
       "machineHash": "aa752431b3c86b4e5b2b0896920e5566b8f45d9fa01b9229bbaa107cdd5fcd57",
@@ -282,7 +306,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-26T00:55:55Z"
     },
-    "b0023-text-01": {
+    "b0025-text-01": {
       "sourceHash": "8eb7d839fa425ef7925c64d37481ad02ed9af51c6574e422d8e27cbc71124123",
       "targetHash": "9aed1fa21cc442b7084debc2af3bb4bcae2ff38497e859e235bbad8cdbc9a408",
       "machineHash": "9aed1fa21cc442b7084debc2af3bb4bcae2ff38497e859e235bbad8cdbc9a408",
@@ -294,7 +318,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-26T00:55:55Z"
     },
-    "b0024-text-01": {
+    "b0026-text-01": {
       "sourceHash": "3572d612dea7575379cc28c59491901f3362ba1022bfd1eee4186f07e12c6629",
       "targetHash": "8b40e63f67c9aa46aff840e3d0c8d40f82ba1fe47794404e4190ef13246f0946",
       "machineHash": "8b40e63f67c9aa46aff840e3d0c8d40f82ba1fe47794404e4190ef13246f0946",
@@ -306,7 +330,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-26T00:55:55Z"
     },
-    "b0025-text-01": {
+    "b0027-text-01": {
       "sourceHash": "7b2bdeb0986ce28d22bbcb781fe2f604613f9d71b6fe16585e04d19438f42e16",
       "targetHash": "8b76465a122480c053bc9b358695e75ab110f8d78984952af8aa8158595c3086",
       "machineHash": "8b76465a122480c053bc9b358695e75ab110f8d78984952af8aa8158595c3086",
@@ -318,19 +342,19 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-26T00:55:55Z"
     },
-    "b0026-text-01": {
-      "sourceHash": "88f2a40f92ba599e2f689966403a1fd0917b7b202dcafb3bc523f6335f2ad89d",
+    "b0028-text-01": {
+      "sourceHash": "77bc18995551c215475347fb334d56f246542e8bdf6390204c2f6cca7f5dbf0d",
       "targetHash": "e6ea8b69ec6c076cdb6bd7a49c32af3c19f0b3b056b59826b7888b572995be0b",
       "machineHash": "e6ea8b69ec6c076cdb6bd7a49c32af3c19f0b3b056b59826b7888b572995be0b",
       "machineText": "组织代码以提高可维护性",
       "status": "machine-translated",
-      "sourcePreview": "Organizing code for maintainability",
+      "sourcePreview": "Organising code for maintainability",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-26T00:55:55Z"
+      "updatedAt": "2026-12-22T09:27:58Z"
     },
-    "b0027-text-01": {
+    "b0029-text-01": {
       "sourceHash": "c75ca524caae3afcf0abb8acdb4d537da77f86e0d3cc4093bb829c02bf6d4395",
       "targetHash": "add922d1c5cf86f748f07d49e10a5f367d0013ea0774fe8b6789cea55136ac43",
       "machineHash": "add922d1c5cf86f748f07d49e10a5f367d0013ea0774fe8b6789cea55136ac43",
@@ -342,19 +366,19 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-26T00:55:55Z"
     },
-    "b0028-heading-01": {
-      "sourceHash": "1271e04b378be9c762fd564435abaed4af2ca64e9d33ff2ae4141bec3d1fe7d8",
-      "targetHash": "b7b704d129bc4d526c9070fe6c352b8125285b076533f8160981092bc9ff1049",
-      "machineHash": "b7b704d129bc4d526c9070fe6c352b8125285b076533f8160981092bc9ff1049",
-      "machineText": "TODO 列表",
+    "b0030-heading-01": {
+      "sourceHash": "d4739446b9f88ad74b5bdabe3950cb228ade639604dee9030a65ab9cb62660e3",
+      "targetHash": "cf230063849daf53ecfa3e6b141cce9bfcb211becf477001e602afa429b13dee",
+      "machineHash": "cf230063849daf53ecfa3e6b141cce9bfcb211becf477001e602afa429b13dee",
+      "machineText": "待办事项列表",
       "status": "machine-translated",
-      "sourcePreview": "TODO List",
+      "sourcePreview": "TODO list",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-26T00:55:55Z"
+      "updatedAt": "2026-12-22T09:27:58Z"
     },
-    "b0029-text-01": {
+    "b0031-text-01": {
       "sourceHash": "3732ee15574164790be071e8756ceee29bef82ee64cfd6240ec62e0d3ba80d9b",
       "targetHash": "e4d038afe166984051c8ae612fdaf6262b4a7973df3a63ead168e67163d6d83a",
       "machineHash": "e4d038afe166984051c8ae612fdaf6262b4a7973df3a63ead168e67163d6d83a",
@@ -366,7 +390,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-26T00:55:55Z"
     },
-    "b0030-text-01": {
+    "b0032-text-01": {
       "sourceHash": "fb040d8d5b108b124f7efaced9a63df1db8b1e95df1cbf88c6082bbd14fcb2ae",
       "targetHash": "536506b7f5469d9d65db4d0382ca02dff78f1a3daa67d97ff777a25904c52950",
       "machineHash": "536506b7f5469d9d65db4d0382ca02dff78f1a3daa67d97ff777a25904c52950",
@@ -378,7 +402,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-26T00:55:55Z"
     },
-    "b0031-text-01": {
+    "b0033-text-01": {
       "sourceHash": "e03ab1f0e062992b9ccf5daac55a89c3572257541fb7e013ff95973213b7fbab",
       "targetHash": "06192d783709b69eed5599995c673ab1d8d0a89c76410796803d41d15e2b1b12",
       "machineHash": "06192d783709b69eed5599995c673ab1d8d0a89c76410796803d41d15e2b1b12",
@@ -390,7 +414,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-26T00:55:55Z"
     },
-    "b0032-text-01": {
+    "b0034-text-01": {
       "sourceHash": "5627a3ad82cb4cd892c9b98c2cdc65b8359c4c41a282f491ffb5b818fc1fc9f0",
       "targetHash": "cd63b7e7dcc62107222de69c87b2a2825e145a549948dfc3d39ef35f1e5e9255",
       "machineHash": "cd63b7e7dcc62107222de69c87b2a2825e145a549948dfc3d39ef35f1e5e9255",
@@ -402,7 +426,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-26T00:55:55Z"
     },
-    "b0033-text-01": {
+    "b0035-text-01": {
       "sourceHash": "8a1db555da54c7c5fd03449aa4c7ac3a0dab3ae12a043168fe763884bf7a2a91",
       "targetHash": "5a3d6959951b033e98d1273e8d357f23d671fe46834dea51f41daae1a6d160eb",
       "machineHash": "5a3d6959951b033e98d1273e8d357f23d671fe46834dea51f41daae1a6d160eb",
@@ -414,7 +438,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-26T00:55:55Z"
     },
-    "b0034-text-01": {
+    "b0036-text-01": {
       "sourceHash": "460b51a30e07edfc68020bb97fef4a8a1cb0fbf933946e96dbde40144ce33acc",
       "targetHash": "c744f906f622857da6602937949a0bb5f4b4010efccc1c95592f89569c2ded7b",
       "machineHash": "c744f906f622857da6602937949a0bb5f4b4010efccc1c95592f89569c2ded7b",
@@ -426,7 +450,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-26T00:55:55Z"
     },
-    "b0035-text-01": {
+    "b0037-text-01": {
       "sourceHash": "2b6fff550aec4ad6f16be054c45b13ad5484262fdd67312d9697758017bb4041",
       "targetHash": "ffb43707fcfe07b1249da78983be6f3b7e3dc29c5335203fb8ba1fc981f51af4",
       "machineHash": "ffb43707fcfe07b1249da78983be6f3b7e3dc29c5335203fb8ba1fc981f51af4",
@@ -438,7 +462,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-26T00:55:55Z"
     },
-    "b0036-text-01": {
+    "b0038-text-01": {
       "sourceHash": "611ecbdbd4dd042caf41d83c329d95de8f005b648fd52db1bdea96ef0e81af27",
       "targetHash": "9cd6642d246e39a2f77d7b16964b2b20af96e54807b038cffb3ff3ce41f542eb",
       "machineHash": "9cd6642d246e39a2f77d7b16964b2b20af96e54807b038cffb3ff3ce41f542eb",
@@ -450,7 +474,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-26T00:55:55Z"
     },
-    "b0037-text-01": {
+    "b0039-text-01": {
       "sourceHash": "c5e9766ba75819a26249c6ebb75cae867afd09c3c0d844d5fb301189d84fec33",
       "targetHash": "7c26263cf708e2604f4d4a41b48a522555afd4fbb258817146b26c6e4be1e4a0",
       "machineHash": "7c26263cf708e2604f4d4a41b48a522555afd4fbb258817146b26c6e4be1e4a0",
@@ -462,7 +486,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-26T00:55:55Z"
     },
-    "b0038-text-01": {
+    "b0040-text-01": {
       "sourceHash": "baf88f76e0cdfde1bddb15358235f47671486f5526ae3dfe14ad0eb132d3bd80",
       "targetHash": "e6701dbd7c8f604c0a9181c959d6d01601c749ca9fb1d5670f066aff2bee7f9a",
       "machineHash": "e6701dbd7c8f604c0a9181c959d6d01601c749ca9fb1d5670f066aff2bee7f9a",
@@ -474,7 +498,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-26T00:55:55Z"
     },
-    "b0039-heading-01": {
+    "b0041-heading-01": {
       "sourceHash": "8a7525b1492fb84833f5c4a69b30f4bfbb134f9b666b61a2c1872d63d234c085",
       "targetHash": "b778e307964fb978f7deb01a76dcfb63f3c97b8ee695d9804e278dfc1dd4f016",
       "machineHash": "b778e307964fb978f7deb01a76dcfb63f3c97b8ee695d9804e278dfc1dd4f016",
@@ -486,7 +510,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-26T00:55:55Z"
     },
-    "b0040-text-01": {
+    "b0042-text-01": {
       "sourceHash": "5821b2b7606acf7052dd3731838ceed9b668b832786dface0aefa176f1cfd95d",
       "targetHash": "c835e5a3c0bd9caf8192c4e911c80a7bd2393ab131d45aa96596052487229ac0",
       "machineHash": "c835e5a3c0bd9caf8192c4e911c80a7bd2393ab131d45aa96596052487229ac0",
@@ -498,7 +522,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-26T00:55:55Z"
     },
-    "b0041-text-01": {
+    "b0043-text-01": {
       "sourceHash": "51402fbd4d5d04cd153d52fb3b9f4576899a6e899899f3f0fc39b725875b3c6e",
       "targetHash": "5a8d0d92635e39b3f9ec8365856fd17a5a8ac4922e48a125cd28c218da6e985d",
       "machineHash": "5a8d0d92635e39b3f9ec8365856fd17a5a8ac4922e48a125cd28c218da6e985d",
@@ -510,7 +534,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-26T00:55:55Z"
     },
-    "b0042-text-01": {
+    "b0044-text-01": {
       "sourceHash": "e03ab1f0e062992b9ccf5daac55a89c3572257541fb7e013ff95973213b7fbab",
       "targetHash": "06192d783709b69eed5599995c673ab1d8d0a89c76410796803d41d15e2b1b12",
       "machineHash": "06192d783709b69eed5599995c673ab1d8d0a89c76410796803d41d15e2b1b12",
@@ -522,7 +546,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-26T00:55:55Z"
     },
-    "b0043-text-01": {
+    "b0045-text-01": {
       "sourceHash": "b1ceaa304a6e1c046f38776a73c8d3a5ee50ae589438348f73a596459def164c",
       "targetHash": "71f0151920cd81f8e017191c7c1652da656f186299685117bba6e6caf5ce2099",
       "machineHash": "71f0151920cd81f8e017191c7c1652da656f186299685117bba6e6caf5ce2099",
@@ -534,7 +558,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-26T00:55:55Z"
     },
-    "b0044-text-01": {
+    "b0046-text-01": {
       "sourceHash": "cbdcf0e020cd686ffdcece64b84e845d8c435e5dee6e93dc2e56a8ef686edd84",
       "targetHash": "ba2b3fc767285003c0fb636f5cfa89876b0dbf6fbb4283feac47b46278c9a4d7",
       "machineHash": "ba2b3fc767285003c0fb636f5cfa89876b0dbf6fbb4283feac47b46278c9a4d7",
@@ -546,7 +570,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-26T00:55:55Z"
     },
-    "b0045-text-01": {
+    "b0047-text-01": {
       "sourceHash": "31e0514bed6e96e08259921ee51f83cb6017a7d2597387cb37b82e152d1e9962",
       "targetHash": "4085eab8090506b1dc5f7ae426e585cba25e68f949145852f2ed5533767aa693",
       "machineHash": "4085eab8090506b1dc5f7ae426e585cba25e68f949145852f2ed5533767aa693",
@@ -558,7 +582,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-26T00:55:55Z"
     },
-    "b0046-text-01": {
+    "b0048-text-01": {
       "sourceHash": "1b5b7c23037915f385ea73fc3881c9520b40b6db8091fc48861aa81bd8ac55b1",
       "targetHash": "da50ec8fd4564e2632a0f4b0cc164c72bdcad12148ef61fe2071e5a526043374",
       "machineHash": "da50ec8fd4564e2632a0f4b0cc164c72bdcad12148ef61fe2071e5a526043374",
@@ -570,7 +594,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-26T00:55:55Z"
     },
-    "b0047-text-01": {
+    "b0049-text-01": {
       "sourceHash": "1006210335ba915c1e641118b0d20d5d51cd9dc1d45d85741cdabe4d19e87178",
       "targetHash": "71d5416185dc70b27fb1966f4d36820078defe01362de540f9e0392fba2064e9",
       "machineHash": "71d5416185dc70b27fb1966f4d36820078defe01362de540f9e0392fba2064e9",
@@ -582,7 +606,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-26T00:55:55Z"
     },
-    "b0048-text-01": {
+    "b0050-text-01": {
       "sourceHash": "597435c299f4f51558745a2bc126af1d8761f643f5419544ae4b29fdff9f66bc",
       "targetHash": "4f28ad080bd5ee2fcb5fff84a1808c01f3936489272e9ed18626ec69cc368d9a",
       "machineHash": "4f28ad080bd5ee2fcb5fff84a1808c01f3936489272e9ed18626ec69cc368d9a",
@@ -594,7 +618,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-26T00:55:55Z"
     },
-    "b0049-text-01": {
+    "b0051-text-01": {
       "sourceHash": "f576b997546c68e85ec9c55dea9c7029b9583ddfd2c8567bc9de8db154c23b7a",
       "targetHash": "e881c7376ca88af930e850536dc38124c5a4c602091502fa1d51696dc0ed263b",
       "machineHash": "e881c7376ca88af930e850536dc38124c5a4c602091502fa1d51696dc0ed263b",
@@ -606,19 +630,19 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-26T00:55:55Z"
     },
-    "b0050-heading-01": {
-      "sourceHash": "c2c94159b4e50441dcacd96d22303d133dee92eb41289df5c2cf5f97e11ca90f",
-      "targetHash": "1364e3036d50f9b5ae13b83ba142ed901b2d39d86e0843eb6718550b2ab5de68",
-      "machineHash": "1364e3036d50f9b5ae13b83ba142ed901b2d39d86e0843eb6718550b2ab5de68",
-      "machineText": "自更新 Wails 应用",
+    "b0052-heading-01": {
+      "sourceHash": "fed55c37bec1794d575da5ede9ccf71305dc61b9015c464a24e9e5eb748ef43f",
+      "targetHash": "26e0735d661c6b96a9cb0da670cf2af9dcea98be4fbd27fb6414eafd723d6bf7",
+      "machineHash": "26e0735d661c6b96a9cb0da670cf2af9dcea98be4fbd27fb6414eafd723d6bf7",
+      "machineText": "可自我更新的 Wails 应用",
       "status": "machine-translated",
-      "sourcePreview": "Self-Updating Wails App",
+      "sourcePreview": "Self-updating Wails app",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-26T00:55:55Z"
+      "updatedAt": "2026-12-22T09:27:58Z"
     },
-    "b0051-text-01": {
+    "b0053-text-01": {
       "sourceHash": "cc6b8a6e15bf0992d9dae6b5537ddf9ac940e8cd448c50cec8c7b628440a2a83",
       "targetHash": "243e3b508ae6ecce3c2c76380983f2b442f1d679bd1b1d1e4118899f60b14f02",
       "machineHash": "243e3b508ae6ecce3c2c76380983f2b442f1d679bd1b1d1e4118899f60b14f02",
@@ -630,7 +654,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-26T00:55:55Z"
     },
-    "b0052-text-01": {
+    "b0054-text-01": {
       "sourceHash": "e03ab1f0e062992b9ccf5daac55a89c3572257541fb7e013ff95973213b7fbab",
       "targetHash": "06192d783709b69eed5599995c673ab1d8d0a89c76410796803d41d15e2b1b12",
       "machineHash": "06192d783709b69eed5599995c673ab1d8d0a89c76410796803d41d15e2b1b12",
@@ -642,7 +666,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-26T00:55:55Z"
     },
-    "b0053-text-01": {
+    "b0055-text-01": {
       "sourceHash": "82d3c0f37a1146f7ffa1bc823999013fab864e37c64352a1c8568d1fd9542e4f",
       "targetHash": "b667e00f7f24880516caa80f58b389d2e8cd42a2e05404ff102078f47b1ba6d2",
       "machineHash": "b667e00f7f24880516caa80f58b389d2e8cd42a2e05404ff102078f47b1ba6d2",
@@ -654,7 +678,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-26T00:55:55Z"
     },
-    "b0054-text-01": {
+    "b0056-text-01": {
       "sourceHash": "efcfb6ec33a13b52fb43cb2add80564bfc3cbdceddfa4bdedc03d0947e6f7ad0",
       "targetHash": "f26787746f8dd4a75310f3957f04aa6c58bc95debcb91ec8302bda9231545f30",
       "machineHash": "f26787746f8dd4a75310f3957f04aa6c58bc95debcb91ec8302bda9231545f30",
@@ -666,7 +690,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-26T00:55:55Z"
     },
-    "b0055-text-01": {
+    "b0057-text-01": {
       "sourceHash": "bfd0d7d8ebf9b61e2dafce0c8e0c26e3bfd4ab779c806fdc0df20c8fecc74b89",
       "targetHash": "e886dec8cc3cb69272d4aad177dedef9cadbd3840b7a81055b858ea7b9592a90",
       "machineHash": "e886dec8cc3cb69272d4aad177dedef9cadbd3840b7a81055b858ea7b9592a90",
@@ -678,7 +702,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-26T00:55:55Z"
     },
-    "b0056-text-01": {
+    "b0058-text-01": {
       "sourceHash": "373a1f4f1747af940d5a578e5fd8eee1a9ff65c323889f49353719f64a8941aa",
       "targetHash": "df3067f23dfbf1470d56b2fa53374f7ac7e7ad544554c2212501984567b0c993",
       "machineHash": "df3067f23dfbf1470d56b2fa53374f7ac7e7ad544554c2212501984567b0c993",
@@ -690,7 +714,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-26T00:55:55Z"
     },
-    "b0057-text-01": {
+    "b0059-text-01": {
       "sourceHash": "31b5a0051acc3e557a40ce8fc3d7a786347ca27e4cd6d5d6691b186717698a22",
       "targetHash": "4d8ff48604619af874e244a7ed5e220e74fd96065f66df5edbdaac76a29151f5",
       "machineHash": "4d8ff48604619af874e244a7ed5e220e74fd96065f66df5edbdaac76a29151f5",
@@ -702,7 +726,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-26T00:55:55Z"
     },
-    "b0058-text-01": {
+    "b0060-text-01": {
       "sourceHash": "1167a8bdeedd4b6285cb8e3ecd2856fa76e34f28160a1109b19d082117b23735",
       "targetHash": "5deb04959e6a5a0a3b2ef02b0b7a3387d3de6379de3b8c60baf79dc83847095a",
       "machineHash": "5deb04959e6a5a0a3b2ef02b0b7a3387d3de6379de3b8c60baf79dc83847095a",
@@ -714,7 +738,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-26T00:55:55Z"
     },
-    "b0059-text-01": {
+    "b0061-text-01": {
       "sourceHash": "463ca8f243d4e512e321b6a3fd64e8984321faed1e4575933aef68ef36a4d92e",
       "targetHash": "37d05cbd26d22dcb0a874022f60ee2418423ab38e9235d4b65d90cd26d009dbc",
       "machineHash": "37d05cbd26d22dcb0a874022f60ee2418423ab38e9235d4b65d90cd26d009dbc",
@@ -726,7 +750,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-26T00:55:55Z"
     },
-    "b0060-text-01": {
+    "b0062-text-01": {
       "sourceHash": "f5aa45e810a4230b0a9afe4194fe566f6dda6f2a076baef81e1dfc8eb539496e",
       "targetHash": "4dddfd291c4174f370960be8b92159722e2489b9ea150cefa2da3c0af4729d60",
       "machineHash": "4dddfd291c4174f370960be8b92159722e2489b9ea150cefa2da3c0af4729d60",

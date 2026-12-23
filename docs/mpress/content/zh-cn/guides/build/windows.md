@@ -36,6 +36,39 @@ MSIX 需要`makeappx.exe`（Windows SDK）或独立的 MSIX 工具。Windows Tas
 
 @end
 
+## 安装程序选项
+
+Wake 项目在`wails.yaml`中设置安装程序选项，也可以在 Constructor 的 Deploy 阶段进行设置：
+
+```yaml
+packages:
+  nsis:
+    install_scope: user        # machine or user
+    language: Welsh            # one of NSIS's language files
+    license: build/eula.txt    # a .txt or .rtf that has to be accepted
+    install_directory: Acme\Notes # under Program Files, or the user's Programs folder
+    shortcuts: start_menu      # both, start_menu, desktop or none
+    compression: lzma          # zlib, bzip2 or lzma
+    webview2: skip             # install or skip
+```
+
+## 所有项目的默认值
+
+项目未指定的值来自`~/.config/wails/defaults.yaml`；项目自行设置的值优先，即使是空值也不例外。该文件的`targets`部分针对每种格式各有一个配置块，并使用`linux`定义所有 Linux 软件包的共用设置：
+
+```yaml
+targets:
+  nsis:
+    install_scope: user
+    language: Welsh
+  dmg:
+    window_width: 640
+  linux:
+    maintainer: Ada <ada@example.com>
+```
+
+`wails3 build --plan --json`会显示每个值的来源：如果某个值取自默认值文件，对应操作的`origins`会注明该文件。默认值中的路径必须是完整路径。此处不保存机密信息。签名密码保留在钥匙串或环境变量中。
+
 ## 自定义安装程序
 
 NSIS 配置位于`build/windows/nsis/project.nsi`中。编辑此文件可自定义：
@@ -117,7 +150,7 @@ winget install NSIS.NSIS
 
 ### SmartScreen 警告
 
-你的可执行文件未签名。请参阅上面的[代码签名](#heading-1)。
+你的可执行文件未签名。请参阅上面的[代码签名](#heading-3)。
 
 ### 缺少 WebView2
 

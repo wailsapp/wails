@@ -9,7 +9,7 @@ Choisissez un tutoriel guidé pour apprendre Wails en réalisant un projet. Chaq
 
 S’il s’agit de votre première visite, commencez par suivre [Installation](/quick-start/installation/) et [Votre première application](/quick-start/first-app/).
 
-## Choisir un tutoriel
+## Choisissez un tutoriel
 
 Après votre première application, suivez les tutoriels pour ordinateur dans cet ordre :
 
@@ -19,8 +19,9 @@ Après votre première application, suivez les tutoriels pour ordinateur dans ce
 | [Liste de tâches](/tutorials/02-todo-vanilla/) | Créer, mettre à jour et supprimer les données de l’application |
 | [Application de notes](/tutorials/03-notes-vanilla/) | Utiliser des boîtes de dialogue natives et enregistrer des données dans des fichiers |
 | [Application avec mise à jour automatique](/tutorials/04-self-update-a-wails-app/) | Rechercher et appliquer des mises à jour depuis GitHub Releases |
+| [Notes en Go avec FluidUI](/tutorials/05-notes-fluidui/) | Développement d’une application entière en Go, sans interface web, avec un rendu assuré par le GPU et un stockage dans SQLite (expérimental) |
 
-Pour suivre un tutoriel mobile facultatif, consultez [Votre première application mobile](/guides/mobile/first-mobile-app/). La prise en charge des plateformes mobiles est expérimentale.
+Pour suivre une leçon facultative sur le développement mobile, consultez [Votre première application mobile](/guides/mobile/first-mobile-app/).
 
 Si vous travaillez sur une application existante et devez accomplir une tâche particulière, choisissez plutôt un [guide pratique](/quick-start/next-steps/#features). Pour comprendre les principes de conception, consultez les [Concepts fondamentaux](/concepts/architecture/).
 
@@ -33,7 +34,7 @@ Suivez le [Tour de Go](https://go.dev/tour/) avant de commencer les tutoriels.
 
 ![Exemple de code QR](/assets/qr1.png)
 
-Apprenez les principes fondamentaux des services Wails en créant un générateur de codes QR. Ce tutoriel vous présente les concepts essentiels pour organiser la logique de votre application en services réutilisables.
+Découvrez les principes fondamentaux des services Wails en créant un générateur de codes QR. Ce tutoriel vous présente les concepts clés pour organiser la logique de votre application en services réutilisables.
 
 **Ce que vous apprendrez :**
 

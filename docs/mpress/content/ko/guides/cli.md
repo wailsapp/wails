@@ -116,7 +116,7 @@ wails3 build -tags gtk3,customtag
 wails3 build -tags purego
 ```
 
-태그는 기본 Taskfile에 `EXTRA_TAGS`로 전달됩니다. `WAILS_PUREGO=1`을 설정하면 플래그 없이 `build`, `package` 및 `dev`에 `purego` 태그가 추가됩니다. 자세한 내용은 [CGO 없는 빌드](/experimental/#cgo-free-builds-purego)를 참조하세요.
+태그는 기본 Taskfile에 `EXTRA_TAGS`로 전달됩니다. `WAILS_PUREGO=1`을 설정하면 별도의 플래그 없이 `build`, `package` 및 `dev`에 `purego` 태그가 추가됩니다. 자세한 내용은 [CGO를 사용하지 않는 빌드](/experimental/purego/)를 참조하세요.
 
 @note{type="info"}
 이는 `build` 태스크를 프로젝트의 기본 Taskfile에서 실행하는 `wails3 task build` 명령과 동일합니다. `build`에 전달한 모든 CLI 변수는 기본 태스크로 전달됩니다. `Taskfile.yml` 파일을 편집하여 빌드 프로세스를 사용자 지정할 수 있습니다.
@@ -509,7 +509,7 @@ wails3 tool checkport [flags]
 | --- | --- | --- |
 | `-u` | 확인할 URL |  |
 | `-h` | 확인할 호스트 | `localhost` |
-| `-p` | 확인할 포트(`-u`가 없으면 필수) |  |
+| `-p` | 확인할 포트(`-u`을 지정하지 않은 경우 필수) |  |
 
 ### `tool watcher`
 
@@ -665,11 +665,11 @@ wails3 tool has-cc
 
 ## 업데이트 명령
 
-업데이트 명령은 CLI 설치와 프로젝트 에셋을 관리합니다.
+업데이트 명령은 CLI 설치와 프로젝트 자산을 관리합니다.
 
 ### `update`
 
-실행 중인 CLI를 그 자리에서 업데이트합니다. 기본 Go 바이너리 디렉터리 밖에 설치된 CLI도 포함됩니다.
+기본 Go 바이너리 디렉터리 외부의 설치를 포함하여 현재 실행 중인 CLI를 그 자리에서 업데이트합니다.
 
 ```bash
 wails3 update          # Stay on the installed stable/nightly channel
@@ -677,11 +677,11 @@ wails3 update -nightly # Switch to nightly
 wails3 update -stable  # Switch to stable
 ```
 
-안정 버전은 기본적으로 안정 버전으로 업데이트됩니다. 시험판 접미사가 있는 버전(beta, RC, dev 빌드 포함)은 기본적으로 nightly로 업데이트되며, 최신 `vX.Y.0-nightly.DATE` 태그를 사용합니다. 두 채널 플래그는 함께 사용할 수 없습니다. 채널을 명시적으로 전환하면 더 낮은 버전이 설치될 수 있지만, 자동 업데이트는 절대 다운그레이드하지 않습니다. 채널을 사용할 수 없으면 오류가 발생하며 설치된 CLI는 변경되지 않습니다.
+안정 버전은 기본적으로 안정 업데이트를 사용합니다. 시험판 접미사가 있는 버전(베타, RC 및 개발 빌드 포함)은 기본적으로 최신 `vX.Y.0-nightly.DATE` 태그를 사용하는 나이틀리 업데이트를 사용합니다. 두 채널 플래그는 함께 사용할 수 없습니다. 채널을 명시적으로 전환하면 더 낮은 버전이 설치될 수 있지만, 자동 업데이트는 절대로 다운그레이드하지 않습니다. 사용할 수 없는 채널을 지정하면 설치된 CLI를 변경하지 않고 오류가 발생합니다.
 
-이 명령에는 Go와 CLI 설치 디렉터리에 대한 쓰기 권한이 필요합니다. 실행 파일 옆의 임시 디렉터리에서 교체할 파일을 빌드하고, 권한을 유지한 채 원본을 교체합니다. 심볼릭 링크로 실행하면 링크의 대상이 업데이트됩니다. 빌드에 실패하면 원본 실행 파일은 그대로 유지됩니다. Windows에서는 실행 중인 이미지의 이름을 바꾼 뒤 교체하며, 새 바이너리 설치에 실패하면 되돌립니다. 잠긴 백업은 이후 업데이트에서 정리됩니다.
+이 명령을 사용하려면 Go가 설치되어 있어야 하며 CLI 설치 디렉터리에 대한 쓰기 권한이 필요합니다. 실행 파일 옆의 임시 디렉터리에서 대체 파일을 빌드하고 권한을 보존한 다음 원본을 교체합니다. 심볼릭 링크를 통해 실행하면 해당 링크의 대상을 업데이트합니다. 빌드에 실패해도 원본 실행 파일은 그대로 유지됩니다. Windows에서는 실행 중인 이미지를 다른 이름으로 변경한 후 교체하며, 새 바이너리 설치에 실패하면 롤백합니다. 잠겨 있는 백업은 이후 업데이트에서 정리됩니다.
 
-이 명령은 CLI 설치를 업데이트합니다. 필요하면 프로젝트의 Wails 종속성을 별도로 업데이트하세요. `update cli` 및 `update build-assets` 하위 명령은 계속 사용할 수 있습니다.
+이 명령은 CLI 설치를 업데이트합니다. 필요한 경우 프로젝트의 Wails 종속성은 별도로 업데이트하세요. `update cli` 및 `update build-assets` 하위 명령은 계속 사용할 수 있습니다.
 
 ### `update cli`
 
@@ -736,7 +736,7 @@ wails3 update build-assets [flags]
 
 ### `docs`
 
-기본 브라우저에서 Wails 문서를 엽니다.
+기본 브라우저에서 문서 웹사이트를 엽니다. 이 명령은 플래그를 받지 않으며 컴퓨터에서 문서를 제공하지 않습니다.
 
 ```bash
 wails3 docs

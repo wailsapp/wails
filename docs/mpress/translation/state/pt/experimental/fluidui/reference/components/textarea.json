@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "812f1fb1945807f5bbe0",
+  "sourceFile": "experimental/fluidui/reference/components/textarea.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "pt",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "6af3ef6ba0a16ed4ddc4ee69436b2029ac0ed2cf60d054bcbcda3cd46eea4016",
+      "machineHash": "6af3ef6ba0a16ed4ddc4ee69436b2029ac0ed2cf60d054bcbcda3cd46eea4016",
+      "machineText": "Exemplo",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:21:17Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "edc7b0add21fd7bad12e1742523794a59240d75372e636272bb7f2f1a34708fe",
+      "machineHash": "edc7b0add21fd7bad12e1742523794a59240d75372e636272bb7f2f1a34708fe",
+      "machineText": "Este é o código que desenhou a imagem acima. Ele retorna um `Element`, que você pode inserir em qualquer lugar da árvore de uma janela que aceite esse elemento.",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:21:17Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:21:17Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "6f01589997bab650326315f9df176cd8b5729873f0e4c74d53cb36fe332240c3",
+      "targetHash": "6f01589997bab650326315f9df176cd8b5729873f0e4c74d53cb36fe332240c3",
+      "machineHash": "6f01589997bab650326315f9df176cd8b5729873f0e4c74d53cb36fe332240c3",
+      "machineText": "NewTextarea",
+      "status": "machine-translated",
+      "sourcePreview": "NewTextarea",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:21:17Z"
+    },
+    "b0005-heading-01": {
+      "sourceHash": "ba412bf529f12b908960fc9402c7d38db556a3972fa69b64c3edf1542786b924",
+      "targetHash": "ba412bf529f12b908960fc9402c7d38db556a3972fa69b64c3edf1542786b924",
+      "machineHash": "ba412bf529f12b908960fc9402c7d38db556a3972fa69b64c3edf1542786b924",
+      "machineText": "TextareaProps",
+      "status": "machine-translated",
+      "sourcePreview": "TextareaProps",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:21:17Z"
+    },
+    "b0006-text-01": {
+      "sourceHash": "a4dbcb877f66cd5ea986c6a5268092ead90379b1f8ba4d68cf60120e25261250",
+      "targetHash": "1720f68555bd2be3a70e6242c16043260fdd0e294a29c635ae46bc15a4f85958",
+      "machineHash": "1720f68555bd2be3a70e6242c16043260fdd0e294a29c635ae46bc15a4f85958",
+      "machineText": "Para consultar esta API em um terminal, execute `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewTextarea` com qualquer um dos nomes acima.",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewTextarea`, w…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:21:17Z"
+    },
+    "fm-description": {
+      "sourceHash": "71e98bf6685e9506ac78769d4b574981a0172012bccd3c7e0d146e3f890d7991",
+      "targetHash": "542885e2f38aa9b601c40b1292327bb9e382826eea35ad7ba83f8d9801d26d29",
+      "machineHash": "542885e2f38aa9b601c40b1292327bb9e382826eea35ad7ba83f8d9801d26d29",
+      "machineText": "Uma área de texto é um campo de texto com várias linhas. Ela permite rolagem quando o texto ultrapassa seu tamanho e pode permitir que o usuário arraste seu canto para redimensioná-la.",
+      "status": "machine-translated",
+      "sourcePreview": "A textarea is a multi-line text field. It scrolls when the text outgrows it and can let the user dra…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:21:17Z"
+    },
+    "fm-title": {
+      "sourceHash": "467065a16a2e9fc802b582315334e2e47a1ce2454f070f61dd0257d25bb0a8b7",
+      "targetHash": "791aa187b5e24543cd2293b9eee099e6be2f73d7fb901b676f44d26968b73011",
+      "machineHash": "791aa187b5e24543cd2293b9eee099e6be2f73d7fb901b676f44d26968b73011",
+      "machineText": "Área de texto",
+      "status": "machine-translated",
+      "sourcePreview": "Textarea",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:21:17Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "8ae3298e03ec2570db2d6ce6323b83f3351183e3c98c1b83ad7214f48fecb7cf",
+      "targetHash": "2f4929ffbf16da2eb4c9f469dd8b858a97398d6074ad3995b02276f7c3d2088e",
+      "machineHash": "2f4929ffbf16da2eb4c9f469dd8b858a97398d6074ad3995b02276f7c3d2088e",
+      "machineText": "Uma área de texto com o rótulo Mensagem, texto de espaço reservado e um canto de redimensionamento, com uma linha abaixo indicando 0 caracteres",
+      "status": "machine-translated",
+      "sourcePreview": "A labelled Message textarea with placeholder text and a resize corner, and a line saying 0 character…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:21:17Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "8ae3298e03ec2570db2d6ce6323b83f3351183e3c98c1b83ad7214f48fecb7cf",
+      "targetHash": "2f4929ffbf16da2eb4c9f469dd8b858a97398d6074ad3995b02276f7c3d2088e",
+      "machineHash": "2f4929ffbf16da2eb4c9f469dd8b858a97398d6074ad3995b02276f7c3d2088e",
+      "machineText": "Uma área de texto com o rótulo Mensagem, texto de espaço reservado e um canto de redimensionamento, com uma linha abaixo indicando 0 caracteres",
+      "status": "machine-translated",
+      "sourcePreview": "A labelled Message textarea with placeholder text and a resize corner, and a line saying 0 character…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:21:17Z"
+    }
+  }
+}

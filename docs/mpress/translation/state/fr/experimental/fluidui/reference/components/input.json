@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "8297bea57320700e0e91",
+  "sourceFile": "experimental/fluidui/reference/components/input.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "fr",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "732831dee7586347aa8c7b2861b27f0f369783ee8cda63c1cfe215be8cd31b2d",
+      "machineHash": "732831dee7586347aa8c7b2861b27f0f369783ee8cda63c1cfe215be8cd31b2d",
+      "machineText": "Exemple",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:11:25Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "ba57feb9062da208252408e65aac255e920955984f2cd0cb1252b3007e9b825a",
+      "machineHash": "ba57feb9062da208252408e65aac255e920955984f2cd0cb1252b3007e9b825a",
+      "machineText": "Voici le code qui a produit l’image ci-dessus. Il renvoie un `Element`, que vous pouvez placer partout où l’arborescence d’une fenêtre accepte ce type d’élément.",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:11:25Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:11:25Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "4df200cde6adcd55690a33b95269782eaced0ae6bd4c937e2438b4d97d4c7954",
+      "targetHash": "4df200cde6adcd55690a33b95269782eaced0ae6bd4c937e2438b4d97d4c7954",
+      "machineHash": "4df200cde6adcd55690a33b95269782eaced0ae6bd4c937e2438b4d97d4c7954",
+      "machineText": "NewInput",
+      "status": "machine-translated",
+      "sourcePreview": "NewInput",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:11:25Z"
+    },
+    "b0005-heading-01": {
+      "sourceHash": "6e71fc6f841d7ed2afdd2a54f1deb6e170740d2aeafbd7adb77d88b511c85e61",
+      "targetHash": "6e71fc6f841d7ed2afdd2a54f1deb6e170740d2aeafbd7adb77d88b511c85e61",
+      "machineHash": "6e71fc6f841d7ed2afdd2a54f1deb6e170740d2aeafbd7adb77d88b511c85e61",
+      "machineText": "InputProps",
+      "status": "machine-translated",
+      "sourcePreview": "InputProps",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:11:25Z"
+    },
+    "b0006-text-01": {
+      "sourceHash": "d0659dc4eb18580f6d3f3c8f649252ada5f6680b6c9fcb063aa5b2a1fc4764d0",
+      "targetHash": "a61436eeb4a06c5bc29828f90198af8f2df23afdc7eaae38b42cc5cd036c26e4",
+      "machineHash": "a61436eeb4a06c5bc29828f90198af8f2df23afdc7eaae38b42cc5cd036c26e4",
+      "machineText": "Pour consulter cette API dans un terminal, exécutez `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewInput` avec l’un des noms ci-dessus.",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewInput`, with…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:11:25Z"
+    },
+    "fm-description": {
+      "sourceHash": "2222f745b51ab30b51432b1f2bc8544478c5f1c089f7a4f2dc295eda7c796a1e",
+      "targetHash": "7a1747c3570423823df8d15612a342256298357e5137929eb6b38e5256e4135c",
+      "machineHash": "7a1747c3570423823df8d15612a342256298357e5137929eb6b38e5256e4135c",
+      "machineText": "Un champ de saisie est un champ de texte sur une seule ligne. Il signale chaque modification, peut afficher un texte indicatif et peut être marqué comme non valide.",
+      "status": "machine-translated",
+      "sourcePreview": "An input is a single-line text field. It reports every change, can show a placeholder, and can be ma…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:11:25Z"
+    },
+    "fm-title": {
+      "sourceHash": "36ecb4f8669133ce744c21982ba4abe2ecd7086e1dc2226ccd6f266f3a5005f8",
+      "targetHash": "2b19cb27106601f6242e84632c23cd0d082506834fe833cfe82167f51f7b4c61",
+      "machineHash": "2b19cb27106601f6242e84632c23cd0d082506834fe833cfe82167f51f7b4c61",
+      "machineText": "Champ de saisie",
+      "status": "machine-translated",
+      "sourcePreview": "Input",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:11:25Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "57bf802106a3a5581b204edbb2dbd1ac9a0186d1df01bffe3d1c8ffa8e0a99d1",
+      "targetHash": "821b368dcb4b94d15dc27b0516248797de51a66156753e7dbe118a1a0efca2c6",
+      "machineHash": "821b368dcb4b94d15dc27b0516248797de51a66156753e7dbe118a1a0efca2c6",
+      "machineText": "Un champ de saisie de texte intitulé Votre nom, avec le texte indicatif Ada Lovelace, une ligne de salutation en dessous et un champ de saisie intitulé E-mail contenant ada@example, encadré en rouge pour indiquer qu’il n’est pas valide",
+      "status": "machine-translated",
+      "sourcePreview": "A text input labelled Your name with the placeholder Ada Lovelace, a greeting line under it, and a l…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:11:25Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "57bf802106a3a5581b204edbb2dbd1ac9a0186d1df01bffe3d1c8ffa8e0a99d1",
+      "targetHash": "821b368dcb4b94d15dc27b0516248797de51a66156753e7dbe118a1a0efca2c6",
+      "machineHash": "821b368dcb4b94d15dc27b0516248797de51a66156753e7dbe118a1a0efca2c6",
+      "machineText": "Un champ de saisie de texte intitulé Votre nom, avec le texte indicatif Ada Lovelace, une ligne de salutation en dessous et un champ de saisie intitulé E-mail contenant ada@example, encadré en rouge pour indiquer qu’il n’est pas valide",
+      "status": "machine-translated",
+      "sourcePreview": "A text input labelled Your name with the placeholder Ada Lovelace, a greeting line under it, and a l…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:11:25Z"
+    }
+  }
+}
