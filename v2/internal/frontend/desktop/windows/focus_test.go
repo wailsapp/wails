@@ -258,19 +258,47 @@ func TestFocusDeferralStaleRechecksAreIgnored(t *testing.T) {
 }
 
 func TestHandleRetryDeferredFocusIgnoresStaleGeneration(t *testing.T) {
+	runtime.LockOSThread()
+	defer runtime.UnlockOSThread()
+
+	className, err := syscall.UTF16PtrFromString("STATIC")
+	if err != nil {
+		t.Fatal(err)
+	}
+	// Hidden so the test never takes keyboard focus from the user.
+	hwnd := w32.CreateWindowEx(0, className, nil, w32.WS_POPUP, 0, 0, 10, 10, 0, 0, 0, nil)
+	if hwnd == 0 {
+		t.Fatal("failed to create test window")
+	}
+	defer w32.DestroyWindow(hwnd)
+
 	w := &Window{}
+	w.SetHandle(hwnd)
+
 	if w.deferredFocus.request(false) {
 		t.Fatal("focus request for a disabled window was forwarded")
 	}
 	stale := w.deferredFocus.generation
 	w.deferredFocus.cancel()
 
-	// The fake window has no HWND, so a message that reached
-	// restoreDeferredFocus would call into the Win32 checks. The stale
-	// generation must be rejected before that.
+	// Start a newer pending request. The enabled hidden window does not hold
+	// focus, so a stale message that reached restoreDeferredFocus would clear
+	// this newer request.
+	if w.deferredFocus.request(false) {
+		t.Fatal("focus request for a disabled window was forwarded")
+	}
+	want := focusDeferral{pending: true, rechecks: 0, generation: w.deferredFocus.generation}
+
 	w.handleRetryDeferredFocus(uintptr(stale))
+	if w.deferredFocus != want {
+		t.Fatalf("stale re-check message changed the deferred request: got %+v, want %+v", w.deferredFocus, want)
+	}
+
+	// A message for the current generation is processed: the hidden window is
+	// not focused, so the request is dropped.
+	w.handleRetryDeferredFocus(uintptr(want.generation))
 	if w.deferredFocus.pending {
-		t.Fatal("stale re-check message changed the deferred request")
+		t.Fatal("current re-check message did not process the deferred request")
 	}
 }
 
