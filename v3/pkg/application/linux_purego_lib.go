@@ -179,9 +179,9 @@ func haveSymbol(lib uintptr, name string) bool {
 }
 
 // loadLinuxLibraries dlopens everything and registers every function variable.
-// Called from init() so that mainThreadId can be captured on the startup
-// thread; a failure is recorded in linuxLibsErr and reported from appNew with
-// an actionable message instead of panicking at import time.
+// Called once, on first use (ensureLinuxLibraries, from New); a failure is
+// recorded in linuxLibsErr and reported with an actionable message instead of
+// panicking.
 func loadLinuxLibraries() error {
 	if missingLibs := openLibraries(linuxLibCandidates); len(missingLibs) > 0 {
 		return fmt.Errorf("this application requires GTK4 at runtime, "+
