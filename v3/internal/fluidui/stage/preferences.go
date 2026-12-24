@@ -59,68 +59,78 @@ func (b *PreferenceBinding) start() {
 	if interval < 250*time.Millisecond {
 		interval = time.Second
 	}
-	go func() {
-		ticker := time.NewTicker(interval)
-		defer ticker.Stop()
-		var last, failedWith fluidui.SystemPreferences
-		var lastFailure string
-		published := false
-		for {
-			select {
-			case <-b.stop:
-				return
-			default:
-			}
-			value, err := read()
-			failure := ""
-			if err != nil {
-				failure = err.Error()
-			}
-			// Settings that are as they were have nothing to apply, and waking an
-			// idle window for them would draw it once an interval. That goes for a
-			// desktop that has no settings to read, which fails alike each time.
-			unchanged := published && value == last
-			if err != nil {
-				unchanged = failure == lastFailure && value == failedWith
-			}
-			lastFailure = failure
-			if unchanged {
-				select {
-				case <-ticker.C:
-				case <-b.stop:
-					return
-				}
-				continue
-			}
-			if err == nil {
-				last, published = value, true
-			} else {
-				failedWith = value
-			}
-			result := preferenceResult{value, err}
-			select {
-			case b.updates <- result:
-			default:
-				select {
-				case <-b.updates:
-				default:
-				}
-				select {
-				case b.updates <- result:
-				case <-b.stop:
-					return
-				}
-			}
-			if b.Wake != nil {
-				b.Wake()
-			}
-			select {
-			case <-ticker.C:
-			case <-b.stop:
-				return
-			}
+	var changes func() <-chan struct{}
+	if b.Read == nil && b.Interval == 0 {
+		changes = systemprefs.Changes
+	}
+	go b.watch(read, changes, interval)
+}
+
+func (b *PreferenceBinding) watch(read func() (fluidui.SystemPreferences, error), changes func() <-chan struct{}, interval time.Duration) {
+	period := interval
+	ticker := time.NewTicker(period)
+	defer ticker.Stop()
+	var last, failedWith fluidui.SystemPreferences
+	var lastFailure string
+	published := false
+	for {
+		select {
+		case <-b.stop:
+			return
+		default:
 		}
-	}()
+		// Subscribe before reading so a change during the read cannot be lost.
+		var changed <-chan struct{}
+		if changes != nil {
+			changed = changes()
+		}
+		value, err := read()
+		failure := ""
+		unchanged := published && value == last
+		if err != nil {
+			failure = err.Error()
+			unchanged = failure == lastFailure && value == failedWith
+			failedWith = value
+		} else {
+			last, published = value, true
+		}
+		lastFailure = failure
+		if !unchanged {
+			b.publish(preferenceResult{value, err})
+		}
+
+		// Keep a slow refresh for desktops that miss notifications. An absent
+		// service or a failed read retries at the normal polling interval.
+		delay := interval
+		if changed != nil && err == nil {
+			delay = time.Minute
+		}
+		if delay != period {
+			ticker.Reset(delay)
+			period = delay
+		}
+		select {
+		case <-changed:
+		case <-ticker.C:
+		case <-b.stop:
+			return
+		}
+	}
+}
+
+func (b *PreferenceBinding) publish(result preferenceResult) {
+	select {
+	case b.updates <- result:
+	default:
+		select {
+		case <-b.updates:
+		default:
+		}
+		b.updates <- result // this worker is the only writer
+	}
+	if b.Wake != nil {
+		b.Wake()
+	}
 }
 
 func (b *PreferenceBinding) close() {

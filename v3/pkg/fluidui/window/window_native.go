@@ -168,8 +168,13 @@ func newSession(m wailsui.Metrics, factory func() (*View, error), options applic
 	view.applyDefaults()
 	view.UI.SetHostKeys(uihost.Key{}, keys)
 	stopAutomation = view.startAutomation(options.Title, closeWindow)
-	if reduced, e := stage.SystemReducedMotion(); e == nil {
-		view.UI.ReducedMotion = reduced
+	// Linux reads motion with the other portal settings before the first update.
+	// Keep the separate initial value for a view with its own preference source.
+	prefs := view.host.Preferences
+	if runtime.GOOS != "linux" || prefs != nil && (prefs.Read != nil || prefs.Fields&fluidui.PreferenceReducedMotion == 0) {
+		if reduced, e := stage.SystemReducedMotion(); e == nil {
+			view.UI.ReducedMotion = reduced
+		}
 	}
 	var backend *gpudraw.Backend
 	var activeRenderer *fluidui.Renderer
@@ -211,14 +216,11 @@ func newSession(m wailsui.Metrics, factory func() (*View, error), options applic
 		fields := fluidui.PreferenceHighContrast | fluidui.PreferenceReducedMotion | fluidui.PreferenceTextScale | fluidui.PreferenceLocale | fluidui.PreferenceWeekStart | fluidui.PreferenceHourCycle
 		game.Preferences = stage.FollowSystemPreferences(view.Theme, view.Theme, fields)
 	}
-	if game.Preferences.Read == nil {
+	if game.Preferences.Read == nil && (runtime.GOOS == "darwin" || runtime.GOOS == "ios") {
+		// AppKit and UIKit are read on the main thread.
 		game.Preferences.Read = func() (p fluidui.SystemPreferences, err error) {
-			// AppKit and UIKit are read on the main thread.
-			if runtime.GOOS == "darwin" || runtime.GOOS == "ios" {
-				application.InvokeSync(func() { p, err = systemprefs.Read() })
-				return
-			}
-			return systemprefs.Read()
+			application.InvokeSync(func() { p, err = systemprefs.Read() })
+			return
 		}
 	}
 	previousChange := game.Preferences.OnChange

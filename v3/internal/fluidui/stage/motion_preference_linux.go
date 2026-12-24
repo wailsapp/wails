@@ -3,22 +3,17 @@
 package stage
 
 import (
-	"context"
-	"fmt"
-	"os/exec"
-	"time"
+	"github.com/wailsapp/wails/v3/internal/fluidui/systemprefs"
+	"github.com/wailsapp/wails/v3/pkg/fluidui"
 )
 
 func readReducedMotion() (bool, error) {
-	ctx, cancel := context.WithTimeout(context.Background(), 500*time.Millisecond)
-	defer cancel()
-	cmd := exec.CommandContext(ctx, "gdbus", "call", "--session", "--dest", "org.freedesktop.portal.Desktop",
-		"--object-path", "/org/freedesktop/portal/desktop", "--method", "org.freedesktop.portal.Settings.ReadOne",
-		"org.freedesktop.appearance", "reduced-motion")
-	cmd.WaitDelay = 50 * time.Millisecond
-	output, err := cmd.Output()
+	p, err := systemprefs.Read()
 	if err != nil {
-		return false, fmt.Errorf("read portal motion preference: %w", err)
+		return false, err
 	}
-	return parsePortalMotion(string(output))
+	if p.Known&fluidui.PreferenceReducedMotion == 0 {
+		return false, ErrMotionPreferenceUnavailable
+	}
+	return p.ReducedMotion, nil
 }
