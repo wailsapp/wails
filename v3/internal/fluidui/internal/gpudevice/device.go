@@ -195,6 +195,9 @@ func validateMesaVendor(path string) error {
 // selection cannot silently fall back to another API if initialisation fails.
 func (p *Policy) GraphicsLibrary() gpu.GraphicsLibrary { return p.library }
 
+// RequiresHardware reports whether a software device would be rejected.
+func (p *Policy) RequiresHardware() bool { return !p.testOnlySoftware && !p.acceptSoftware }
+
 // Verify reads actual driver evidence. It never substitutes a requested driver
 // name, OS display-adapter listing, or environment variable for the live device.
 func (p *Policy) Verify() (Info, error) {

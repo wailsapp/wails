@@ -184,6 +184,9 @@ func (s *surface) render() {
 			pending.release()
 		}
 	}()
+	if s.renderer == nil && linuxPolicy.restoreEGL != nil {
+		linuxPolicy.restoreEGL()
+	}
 	if message, failed := s.native.glError(); failed {
 		s.fail(fmt.Errorf("create GTK OpenGL context: %s", message))
 		return
@@ -204,6 +207,11 @@ func (s *surface) render() {
 		if s.session.Game == nil {
 			s.fail(fmt.Errorf("wailsui session returned no game"))
 			return
+		}
+		// DISPLAY is usually set on Wayland too. Only the GTK backend
+		// that owns this window knows whether X11 can ever find it.
+		if game, ok := s.session.Game.(interface{ SkipX11Anchor() }); ok && !s.native.usesX11() {
+			game.SkipX11Anchor()
 		}
 		if provider, ok := s.session.Accessibility.(*fluidui.UI); ok {
 			provider.Clipboard = s
@@ -276,6 +284,10 @@ func (s *surface) stop(done func()) {
 	}
 }
 func (s *surface) release() {
+	// A window can be closed without ever getting a render callback.
+	if linuxPolicy.restoreEGL != nil {
+		linuxPolicy.restoreEGL()
+	}
 	s.schedule.close()
 	if s.closed {
 		return

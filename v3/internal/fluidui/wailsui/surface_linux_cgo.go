@@ -57,6 +57,14 @@ func (n *nativeSurface) glError() (string, bool) {
 	return C.GoString(message), message != nil
 }
 
+func (n *nativeSurface) usesX11() bool {
+	name := C.CString("GdkX11Display")
+	defer C.free(unsafe.Pointer(name))
+	x11 := C.g_type_from_name(name)
+	display := C.gtk_widget_get_display(n.widget())
+	return x11 != 0 && C.g_type_check_instance_is_a((*C.GTypeInstance)(unsafe.Pointer(display)), x11) != 0
+}
+
 func (n *nativeSurface) usesES() bool {
 	context := C.gtk_gl_area_get_context((*C.GtkGLArea)(unsafe.Pointer(n.widget())))
 	return C.gdk_gl_context_get_use_es(context) != 0

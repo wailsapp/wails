@@ -31,6 +31,11 @@ type nativeSurface struct {
 	lastPressX, lastPressY float64
 }
 
+func (n *nativeSurface) usesX11() bool {
+	x11 := g_type_from_name("GdkX11Display")
+	return x11 != 0 && isA(gtk_widget_get_display(n.area), x11)
+}
+
 // Ebitengine owns one atlas/device per process. All areas reuse this exact
 // context so textures, framebuffer objects and vertex arrays remain valid when
 // switching windows. A display context outlives any individual native window.

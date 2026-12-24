@@ -12,8 +12,17 @@ import "os"
 // FluidUI programs ask GTK for its OpenGL renderer, before GTK starts. GSK_RENDERER set
 // by the person running the program is kept.
 func init() {
-	if renderer := gskRenderer(os.Getenv("GSK_RENDERER"), nvidiaDriver()); renderer != "" {
+	configureGTKRenderer(nvidiaDriver())
+}
+
+func configureGTKRenderer(nvidia bool) {
+	if renderer := gskRenderer(os.Getenv("GSK_RENDERER"), nvidia); renderer != "" {
 		_ = os.Setenv("GSK_RENDERER", renderer)
+		// Even with the GL renderer GDK can initialise a second graphics
+		// stack for Vulkan interop. Both sides of this window use GL.
+		if _, set := os.LookupEnv("GDK_DISABLE"); !set {
+			_ = os.Setenv("GDK_DISABLE", "vulkan")
+		}
 	}
 }
 

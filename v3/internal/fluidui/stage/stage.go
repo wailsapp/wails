@@ -586,6 +586,10 @@ func (g *Stage) noteInput(x, y int, down, changed bool) {
 	g.pointerX, g.pointerY, g.pointerKnown, g.pointerInside = x, y, true, inside
 }
 
+// SkipX11Anchor lets a native host that knows it is not using X11 opt out
+// even when an X server is also available (Xwayland).
+func (g *Stage) SkipX11Anchor() { g.windowAnchored = true }
+
 func (g *Stage) Layout(outsideWidth, outsideHeight int) (int, int) {
 	if g.touchSync.busy {
 		return g.Width, g.Height
@@ -593,11 +597,14 @@ func (g *Stage) Layout(outsideWidth, outsideHeight int) (int, int) {
 	g.touchSync.busy = true
 	defer g.leaveTouchOperation()
 
-	// Anchoring only keeps resized pixels from jumping, so a failure (such as a busy
-	// X server refusing the connection) is retried on the next layout, not fatal.
-	if !g.windowAnchored {
+	// Layout runs every frame. A window not yet listed or a busy X server
+	// should not cost a fresh XCB connection and window scan on every frame.
+	if !g.windowAnchored && !time.Now().Before(g.retryAnchorAt) {
 		anchored, err := windowpolicy.AnchorTopLeft(os.Getpid())
 		g.windowAnchored = err == nil && anchored
+		if !g.windowAnchored {
+			g.retryAnchorAt = time.Now().Add(time.Second)
+		}
 	}
 	return g.layout(outsideWidth, outsideHeight)
 }
