@@ -145,7 +145,7 @@ func New(options Options) (*Adapter, error) {
 		desktop: nullReference, pending: make(chan request, 128)}
 	a.entries, a.order, _ = buildSnapshot(nil, options)
 	for _, path := range a.order {
-		if err = a.export(path); err != nil {
+		if err = a.export(path, a.entries[path]); err != nil {
 			conn.Close()
 			return nil, err
 		}
@@ -192,18 +192,23 @@ func (a *Adapter) Publish(nodes []fluidui.AccessibilityNode) error {
 	var added []dbus.ObjectPath
 	for _, path := range order {
 		current := next[path]
-		if previous, exists := old[path]; exists {
+		previous, exists := old[path]
+		if exists {
 			current.presence = previous.presence
 		} else {
 			a.nextPresence++
 			current.presence = a.nextPresence
-			if err := a.export(path); err != nil {
+			added = append(added, path)
+		}
+		// Bind new methods before publishing changed capabilities. Existing
+		// methods validate against the current snapshot on every call.
+		if !exists || capabilities(path, previous) != capabilities(path, current) {
+			if err := a.export(path, current); err != nil {
 				for _, exported := range added {
 					a.unexport(exported)
 				}
 				return err
 			}
-			added = append(added, path)
 		}
 		next[path] = current
 	}

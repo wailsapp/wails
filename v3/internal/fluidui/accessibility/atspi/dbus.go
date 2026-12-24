@@ -34,22 +34,49 @@ type introspection struct {
 	path dbus.ObjectPath
 }
 
-func (a *Adapter) export(path dbus.ObjectPath) error {
-	objects := map[string]any{
-		accessibleInterface: &accessible{a, path}, componentInterface: &component{a, path},
-		selectionInterface: &selectionObject{a, path}, tableInterface: &tableObject{a, path}, tableCellInterface: &tableCellObject{a, path},
-		textInterface: &textObject{a, path}, editableTextInterface: &editableTextObject{a, path},
-		actionInterface: &actionObject{a, path}, propertiesInterface: &properties{a, path},
-		"org.freedesktop.DBus.Introspectable": &introspection{a, path},
-	}
-	if path == rootPath {
-		objects[applicationInterface] = &application{a}
-	}
-	for name, object := range objects {
-		if err := a.conn.Export(object, path, name); err != nil {
-			a.unexport(path)
-			return err
+// Export only the interfaces this node advertises. Scrolling through a
+// virtual list can replace every visible row in one update. Reflecting all
+// the table, text and selection methods for each row dominated publication.
+func (a *Adapter) export(path dbus.ObjectPath, e entry) error {
+	for _, name := range append(interfaces(path, e), propertiesInterface, "org.freedesktop.DBus.Introspectable") {
+		if object := a.implementation(path, name); object != nil {
+			if err := a.conn.Export(object, path, name); err != nil {
+				return err
+			}
 		}
+	}
+	return nil
+}
+
+func (a *Adapter) implementation(path dbus.ObjectPath, name string) any {
+	switch name {
+	case accessibleInterface:
+		return &accessible{a, path}
+	case componentInterface:
+		return &component{a, path}
+	case selectionInterface:
+		return &selectionObject{a, path}
+	case tableInterface:
+		return &tableObject{a, path}
+	case tableCellInterface:
+		return &tableCellObject{a, path}
+	case textInterface:
+		return &textObject{a, path}
+	case editableTextInterface:
+		return &editableTextObject{a, path}
+	case actionInterface:
+		return &actionObject{a, path}
+	case applicationInterface:
+		return &application{a}
+	case propertiesInterface:
+		return &properties{a, path}
+	case "org.freedesktop.DBus.Introspectable":
+		return &introspection{a, path}
+	case cacheInterface:
+		return &cache{a}
+	case valueInterface:
+		// Value is exposed through Properties.
+		return nil
 	}
 	return nil
 }
@@ -600,17 +627,9 @@ func (o *introspection) Introspect() (string, *dbus.Error) {
 		names = interfaces(o.path, e)
 	}
 	node := introspect.Node{Name: string(o.path)}
-	implementations := map[string]any{
-		accessibleInterface: &accessible{o.a, o.path}, componentInterface: &component{o.a, o.path},
-		selectionInterface: &selectionObject{o.a, o.path}, tableInterface: &tableObject{o.a, o.path}, tableCellInterface: &tableCellObject{o.a, o.path},
-		textInterface: &textObject{o.a, o.path}, editableTextInterface: &editableTextObject{o.a, o.path},
-		actionInterface: &actionObject{o.a, o.path}, applicationInterface: &application{o.a},
-		cacheInterface: &cache{o.a}, propertiesInterface: &properties{o.a, o.path},
-		"org.freedesktop.DBus.Introspectable": o,
-	}
 	for _, name := range append(names, propertiesInterface, "org.freedesktop.DBus.Introspectable") {
 		iface := introspect.Interface{Name: name}
-		if implementation := implementations[name]; implementation != nil {
+		if implementation := o.a.implementation(o.path, name); implementation != nil {
 			iface.Methods = introspect.Methods(implementation)
 		}
 		if values, err := (&properties{o.a, o.path}).values(name); err == nil {
