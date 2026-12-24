@@ -1751,6 +1751,10 @@ func rebaseGeneratedOverlay(overlayPath, stagedRoot, publishedRoot string) error
 	return os.WriteFile(overlayPath, data, 0o644)
 }
 
+// associationIconStem names the staged icon of the association at index, without its
+// extension. Installers take the icon in by this name, not by the project's own.
+func associationIconStem(index int) string { return fmt.Sprintf("association-%03d", index) }
+
 func (h *manifestHandler) stageAssociationIcons(generatedRoot, targetOS string, associations []manifest.Association) ([]manifest.Association, error) {
 	result := append([]manifest.Association(nil), associations...)
 	for index := range result {
@@ -1761,7 +1765,7 @@ func (h *manifestHandler) stageAssociationIcons(generatedRoot, targetOS string, 
 		if err != nil {
 			return nil, fmt.Errorf("file_associations[%q].icon: %w", result[index].Name, err)
 		}
-		stem := fmt.Sprintf("association-%03d", index)
+		stem := associationIconStem(index)
 		switch targetOS {
 		case "windows":
 			destination := filepath.Join(generatedRoot, "windows", stem+".ico")
