@@ -45,6 +45,9 @@ file_associations:
     extensions: [sketch]
     icon: icons/sketch.ico
     platforms: [windows]
+  e-shared:
+    extensions: [shared]
+    icon: icons/note.png
 `), 0o644))
 	loaded, err := manifest.Load(root, "")
 	require.NoError(t, err)
@@ -68,12 +71,13 @@ file_associations:
 	for _, association := range options.Config.Associations {
 		icons[association.Ext] = association.Icon
 	}
-	assert.Len(t, installed, 2, "one icon for each association that has one")
-	assert.Equal(t, []string{"note", "notes", "plain", "sketch"}, slices.Sorted(maps.Keys(icons)), "the macOS association is left out")
+	assert.Len(t, installed, 3, "one icon for each association that has one, also when two share a picture")
+	assert.Equal(t, []string{"note", "notes", "plain", "shared", "sketch"}, slices.Sorted(maps.Keys(icons)), "the macOS association is left out")
 	assert.Empty(t, icons["plain"], "the application's own icon")
 	assert.Equal(t, icons["note"], icons["notes"])
 	assert.NotEqual(t, icons["note"], icons["sketch"])
-	for _, ext := range []string{"note", "sketch"} {
+	assert.NotEqual(t, icons["note"], icons["shared"])
+	for _, ext := range []string{"note", "sketch", "shared"} {
 		assert.Contains(t, installed, icons[ext])
 		_, ok := winsetup.PayloadTarget(`C:\app`, icons[ext])
 		assert.True(t, ok, "%q goes in the install folder", icons[ext])
