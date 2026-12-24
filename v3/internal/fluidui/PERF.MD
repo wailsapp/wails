@@ -18,7 +18,7 @@ llvmpipe, 540 fonts installed. There is no GPU, so drawing and its textures are 
 the process. Read total CPU and RSS here as comparisons, not as what a desktop shows.
 The figures in sections 1 and 2 are from this Linux software renderer. Sections 3–7
 cover hardware GPUs on separate Linux, Windows and macOS machines. Section 8 is the
-software renderer again. Section 9 returns to Linux and Windows hardware GPUs.
+software renderer again. Sections 9 and 10 return to Linux and Windows hardware GPUs.
 
 ## 1. Fonts (done)
 
@@ -773,7 +773,103 @@ its first frame, and called `Preferences.Read`, which following the portal had l
 Linux and Windows. It now reads the system directly there. A production build discards the
 log, so this showed only as an exit with status 1. With the fix it reads 0% and 31 MB.
 
-## 10. CPU still to look at
+## 10. Startup, scrolling CPU and peak memory
+
+### What changed
+
+- **First frame.** On Windows, compiling the transition shader alone took
+  354–366 ms in instrumented Direct3D 11 runs. Even a simple fade used it.
+  An opacity-only group now draws its captured texture at the original pixel
+  positions with premultiplied alpha. Filters and transforms still use the
+  transition shader. Framebuffer tests compare the two paths at 1×, 1.25×,
+  1.5× and 2×, including nested groups and rounded clips.
+- **Text.** Alternating regular, medium and bold text used to discard glyph
+  measurements on every weight change. Each face now keeps the two previous
+  sets of measurements, limited to 16 populated pages each. Changing the
+  bitmap size drops both. Cached runs reference their original shaped glyphs
+  and copy font variations only on a render cache miss.
+- **Accessibility.** Linux registers the AT-SPI methods once for the whole
+  subtree. Each call checks the current object's path and interfaces.
+  Virtualized rows can change without registering the methods again. Native
+  windows also reuse cleared snapshot storage for up to 2,048 nodes after the
+  bridge copies them. Public snapshots remain independently owned.
+
+### Million-row table
+
+Section 7's unmodified FluidUI app, Go 1.27.5, production builds of
+`d846c8df2` and `23d2fc8a4`. Each process started with fresh preferences.
+After one warm-up per build, five measured pairs alternated launch order.
+The table gives medians. Both GPUs reported hardware rendering. Linux used
+GTK4 on Wayland with an RTX 4070 SUPER and Windows 11 used Direct3D 11 with
+AMD Radeon Graphics.
+
+| Metric | Linux before | Linux after | Windows before | Windows after |
+| --- | ---: | ---: | ---: | ---: |
+| Ready (ms) | 568.1 | 537.2 | 1,332.2 | 384.3 |
+| Jump (ms) | 55.5 | 55.5 | 59.7 | 60.9 |
+| 95th percentile table UI delay (ms) | 17.0 | 19.3 | 7.0 | 7.0 |
+| Steps with loading rows / 200 | 31 | 31 | 25 | 25 |
+| Switch to cards (ms) | 122.8 | 117.9 | 103.4 | 105.4 |
+| Sort (ms) | 417.7 | 614.2 | 287.7 | 294.7 |
+| Search (ms) | 54.7 | 60.3 | 54.3 | 54.5 |
+| CPU during both scrolls and card switch (s) | 5.63 | 4.87 | 3.36 | 3.45 |
+| Whole run CPU (s) | 7.67 | 7.29 | 5.469 | 4.266 |
+| Peak memory (MiB) | 290.54 | 285.89 | 156.64 | 157.96 |
+
+Sample the application process every 25 ms. Peak memory is the highest
+observed RSS on Linux and working set on Windows. Whole run CPU includes
+startup through the last sample. Scrolling CPU spans the end of the jump
+through the end of card scrolling. Windows used a separate five-pair pass
+to record CPU at those events. Table scrolling alone went from 1.89 to
+1.75 CPU seconds on Windows. Including cards, the ranges overlapped
+(3.22–3.69 and 3.00–3.47 s), with no clear improvement in active CPU.
+
+Windows ready times ranged from 704–1,341 ms before and 331–393 ms after.
+On the shared Linux machine the ranges overlapped (479–953 and 437–679 ms).
+Linux used 13.5% less CPU during scrolling, but table delay, sorting and
+search took longer. Other builds were active and much of the sort ran in
+the application's name comparison. Peak memory ranges overlapped on both
+desktops.
+
+The small `examples/fluidui-starter` window showed little change in memory.
+In three measured pairs after warm-up, median RSS at three seconds went
+from 143.65 to 144.36 MiB on Linux and working set from 61.44 to 61.70 MiB
+on Windows. CPU through that sample went from 460 to 390 ms on Linux and
+328 to 312 ms on Windows.
+
+### Where the memory goes
+
+One Linux allocation profile per build showed 884.47 → 646.25 MiB allocated
+over the full run. Glyph outline evaluation accounted for 130.58 → 7.50 MiB
+of that total. These figures count short-lived allocations too. In the
+updated build, the application's million rows and ordering index accounted
+for about 28 MiB of the 38 MiB live Go heap sampled after collection.
+
+`BenchmarkAlternatingExtents` measures 62 alphanumeric glyphs at weights
+400, 600 and 700. The median of three 3,000-iteration runs dropped from
+726 to 2.68 µs per iteration and from 1,011 allocations (436,217 bytes) to
+three (246 bytes). This isolated comparison used the font code at
+`18e6125a8` and the changes in `d694a9a7c`.
+
+The app's CSV helper created a new writer and a 4 KiB buffer per row,
+about 195 MiB of buffers for 49,898 rows. Two separate experiments tested
+reusing that encoder in the app and setting `GOGC=50` for only the app
+process. Each used the updated framework and a fresh control series with
+one warm-up and three measured pairs per platform.
+
+| Experiment | Linux peak (MiB) | Linux CPU (s) | Windows peak (MiB) | Windows CPU (s) |
+| --- | ---: | ---: | ---: | ---: |
+| Reuse CSV writer | 292.86 → 271.71 | 7.30 → 7.47 | 159.22 → 146.12 | 4.297 → 4.484 |
+| `GOGC=50` | 285.68 → 262.27 | 7.38 → 6.99 | 158.94 → 134.91 | 4.141 → 4.375 |
+
+All exports had the same SHA-256 digest across builds and operating systems.
+A separate Linux profile with the CSV change recorded 399.17 MiB of total
+allocations. The lower GC target saved about 24 MiB per machine and cost 6%
+more CPU on Windows. Wails leaves the process GC settings alone. The CSV
+experiment belongs to the benchmark app. Neither experiment is included
+in the framework results above.
+
+## 11. CPU still to look at
 
 - **Moving the pointer** repaints on every event: about 25% for the starter and 120% for
   list-detail and the sidebar here, unchanged. Under 6% of the CPU samples there were
@@ -782,7 +878,7 @@ log, so this showed only as an exit with status 1. With the fix it reads 0% and 
 - Windows and macOS still poll settings every second per window. On macOS this runs
   on the main thread. Both could use system notifications.
 
-## 11. Memory still to look at
+## 12. Memory still to look at
 
 - `fluid-components` has 38 MB live on the Go heap at rest, and its pictures share a
   2048x2048 atlas.
