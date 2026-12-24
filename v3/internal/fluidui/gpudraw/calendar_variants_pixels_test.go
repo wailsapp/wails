@@ -33,8 +33,8 @@ func TestCalendarVariantsGPU(t *testing.T) {
 				defer r.Close()
 				app := fluidui.NewUI()
 				date := time.Date(2026, 10, 1, 0, 0, 0, 0, time.UTC)
-				calendar := fluidui.NewCalendar("calendar", fluidui.CalendarProps{Options: fluidui.CalendarOptions{Month: date, Today: date.AddDate(0, 0, 3), Selected: []time.Time{date.AddDate(0, 0, 14)}, CellSize: 40, ShowWeekNumbers: true}}).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(344), NoShrink: true})
-				root := fluidui.NewDirection("dir", fluidui.RightToLeft, calendar).WithBounds(fluidui.Rect{X: 20, Y: 30}).WithFlex(fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Px(344), Height: fluidui.Px(500)})
+				calendar := fluidui.NewCalendar(fluidui.CalendarProps{Options: fluidui.CalendarOptions{Month: date, Today: date.AddDate(0, 0, 3), Selected: []time.Time{date.AddDate(0, 0, 14)}, CellSize: 40, ShowWeekNumbers: true}}).ID("calendar").WithFlex(fluidui.FlexStyle{Width: fluidui.Px(344), NoShrink: true})
+				root := fluidui.NewDirection(fluidui.RightToLeft, calendar).ID("dir").WithBounds(fluidui.Rect{X: 20, Y: 30}).WithFlex(fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Px(344), Height: fluidui.Px(500)})
 				if err := app.AddTree(root); err != nil {
 					t.Fatal(err)
 				}
@@ -138,7 +138,7 @@ func TestCalendarControlsGPU(t *testing.T) {
 				app := fluidui.NewUI()
 				app.MeasureWidget = r.MeasureWidget
 				date := time.Date(2026, 10, 15, 0, 0, 0, 0, time.UTC)
-				controls := fluidui.NewCalendarControls("date", fluidui.CalendarControlsProps{StartYear: 2025, EndYear: 2027, CalendarProps: fluidui.CalendarProps{Options: fluidui.CalendarOptions{Today: date, Selected: []time.Time{date}, ShowWeekNumbers: true, ISOWeek: true}}}).WithBounds(fluidui.Rect{X: 20, Y: 20}).WithFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8, Width: fluidui.Px(320), Height: fluidui.Px(490)})
+				controls := fluidui.NewCalendarControls(fluidui.CalendarControlsProps{StartYear: 2025, EndYear: 2027, CalendarProps: fluidui.CalendarProps{Options: fluidui.CalendarOptions{Today: date, Selected: []time.Time{date}, ShowWeekNumbers: true, ISOWeek: true}}}).ID("date").WithBounds(fluidui.Rect{X: 20, Y: 20}).WithFlex(fluidui.FlexStyle{Direction: fluidui.Column, Gap: 8, Width: fluidui.Px(320), Height: fluidui.Px(490)})
 				if err := app.AddTree(controls); err != nil {
 					t.Fatal(err)
 				}

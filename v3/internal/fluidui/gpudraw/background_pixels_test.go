@@ -128,8 +128,8 @@ func TestViewMissingBackgroundImageStillPaintsItsColor(t *testing.T) {
 // Everything a backend can reuse from the last frame has to notice a new image.
 func TestChangingAnImageRepaintsARetainedFrame(t *testing.T) {
 	red, blue := solidBitmap(t, 4, 4, pureRed), solidBitmap(t, 4, 4, pureBlue)
-	panel := fluidui.FlexColumn("panel").WithWidth(fluidui.Px(32)).WithHeight(fluidui.Px(32)).Background(fluidui.BitmapFill(red))
-	app := newBackgroundApp(t, 48, 1, fluidui.FlexColumn("root", panel))
+	panel := fluidui.FlexColumn().ID("panel").WithWidth(fluidui.Px(32)).WithHeight(fluidui.Px(32)).Background(fluidui.BitmapFill(red))
+	app := newBackgroundApp(t, 48, 1, fluidui.FlexColumn(panel).ID("root"))
 	app.frame()
 	if p := app.canvas.at(16, 16); p != rgba(pureRed) {
 		t.Fatalf("first frame: %v", p)
@@ -152,8 +152,8 @@ func TestChangingAnImageRepaintsARetainedFrame(t *testing.T) {
 }
 
 func TestIdleImageFramesUploadNothing(t *testing.T) {
-	panel := fluidui.FlexColumn("panel").WithWidth(fluidui.Px(32)).WithHeight(fluidui.Px(32)).Background(fluidui.BitmapFill(checker(t, 256)))
-	app := newBackgroundApp(t, 48, 1, fluidui.FlexColumn("root", panel))
+	panel := fluidui.FlexColumn().ID("panel").WithWidth(fluidui.Px(32)).WithHeight(fluidui.Px(32)).Background(fluidui.BitmapFill(checker(t, 256)))
+	app := newBackgroundApp(t, 48, 1, fluidui.FlexColumn(panel).ID("root"))
 	app.frame()
 	before := app.canvas.b.Stats().TextureUploads
 	for range 10 {
@@ -165,9 +165,9 @@ func TestIdleImageFramesUploadNothing(t *testing.T) {
 }
 
 func TestImageBackgroundWithOpacity(t *testing.T) {
-	panel := fluidui.FlexColumn("panel").WithWidth(fluidui.Px(32)).WithHeight(fluidui.Px(32)).WithOpacity(.5).
+	panel := fluidui.FlexColumn().ID("panel").WithWidth(fluidui.Px(32)).WithHeight(fluidui.Px(32)).WithOpacity(.5).
 		Background(fluidui.BitmapFill(solidBitmap(t, 4, 4, pureRed)).Over(fluidui.Solid(pureBlue)))
-	app := newBackgroundApp(t, 48, 1, fluidui.FlexColumn("root", panel))
+	app := newBackgroundApp(t, 48, 1, fluidui.FlexColumn(panel).ID("root"))
 	app.frame()
 	// red hides the blue under it, and the whole goes half over the white window
 	if p := app.canvas.at(16, 16); !near(p, [4]int{255, 128, 128, 255}, 3) {
@@ -176,8 +176,8 @@ func TestImageBackgroundWithOpacity(t *testing.T) {
 }
 
 func TestGlassRefractsAnImageBackground(t *testing.T) {
-	pane := fluidui.FlexColumn("pane").WithWidth(fluidui.Px(40)).WithHeight(fluidui.Px(40)).WithGlass(fluidui.GlassOptions{Radius: 8})
-	root := fluidui.FlexColumn("root", pane).WithWidth(fluidui.Px(64)).WithHeight(fluidui.Px(64)).Background(fluidui.BitmapFill(solidBitmap(t, 4, 4, pureRed)))
+	pane := fluidui.FlexColumn().ID("pane").WithWidth(fluidui.Px(40)).WithHeight(fluidui.Px(40)).WithGlass(fluidui.GlassOptions{Radius: 8})
+	root := fluidui.FlexColumn(pane).ID("root").WithWidth(fluidui.Px(64)).WithHeight(fluidui.Px(64)).Background(fluidui.BitmapFill(solidBitmap(t, 4, 4, pureRed)))
 	app := newBackgroundApp(t, 64, 1, root)
 	app.frame()
 	if p := app.canvas.at(20, 20); p[0] < 150 || p[0] <= p[1] || p[0] <= p[2] {
@@ -195,17 +195,17 @@ func TestBackgroundsShowOnEveryKindOfContainer(t *testing.T) {
 	sized := func(e fluidui.Element) fluidui.Element { return e.WithWidth(fluidui.Px(60)).WithHeight(fluidui.Px(60)) }
 	for family, skin := range families {
 		for name, element := range map[string]func(fluidui.Paint) fluidui.Element{
-			"flex":   func(p fluidui.Paint) fluidui.Element { return sized(fluidui.FlexColumn("box")).Background(p) },
-			"row":    func(p fluidui.Paint) fluidui.Element { return sized(fluidui.FlexRow("box")).Background(p) },
-			"card":   func(p fluidui.Paint) fluidui.Element { return sized(fluidui.Card("box")).Background(p) },
-			"scroll": func(p fluidui.Paint) fluidui.Element { return sized(fluidui.ScrollArea("box")).Background(p) },
+			"flex":   func(p fluidui.Paint) fluidui.Element { return sized(fluidui.FlexColumn().ID("box")).Background(p) },
+			"row":    func(p fluidui.Paint) fluidui.Element { return sized(fluidui.FlexRow().ID("box")).Background(p) },
+			"card":   func(p fluidui.Paint) fluidui.Element { return sized(fluidui.Card().ID("box")).Background(p) },
+			"scroll": func(p fluidui.Paint) fluidui.Element { return sized(fluidui.ScrollArea().ID("box")).Background(p) },
 		} {
 			t.Run(fmt.Sprint(family, "/", name), func(t *testing.T) {
 				app := &backgroundApp{canvas: newSurfaceCanvas(t, 80, 1), view: fluidui.NewUI()}
 				t.Cleanup(app.view.Close)
 				app.view.SetSkin(skin)
 				app.view.MeasureWidget = app.canvas.r.MeasureWidget
-				if err := app.view.AddTree(fluidui.FlexColumn("root", element(fluidui.BitmapFill(solidBitmap(t, 4, 4, pureRed))))); err != nil {
+				if err := app.view.AddTree(fluidui.FlexColumn(element(fluidui.BitmapFill(solidBitmap(t, 4, 4, pureRed)))).ID("root")); err != nil {
 					t.Fatal(err)
 				}
 				app.layout(t, 80)
@@ -220,12 +220,12 @@ func TestBackgroundsShowOnEveryKindOfContainer(t *testing.T) {
 
 func TestBackgroundFillsAnOverlaysPanel(t *testing.T) {
 	for name, element := range map[string]fluidui.Element{
-		"dialog": fluidui.Dialog("panel").Title("Title").Open(),
-		"sheet":  fluidui.Sheet("panel").Title("Title").Open(),
+		"dialog": fluidui.Dialog().ID("panel").Title("Title").Open(),
+		"sheet":  fluidui.Sheet().ID("panel").Title("Title").Open(),
 	} {
 		t.Run(name, func(t *testing.T) {
 			panel := element.Background(fluidui.Solid(pureRed))
-			app := newBackgroundApp(t, 400, 1, fluidui.FlexColumn("root", panel))
+			app := newBackgroundApp(t, 400, 1, fluidui.FlexColumn(panel).ID("root"))
 			// (overlay transitions start from nothing; two frames at a late clock end them)
 			app.view.ReducedMotion = true
 			app.frame()

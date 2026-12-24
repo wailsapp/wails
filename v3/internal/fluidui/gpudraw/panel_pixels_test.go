@@ -80,12 +80,12 @@ func keepPicture(t *testing.T, app *backgroundApp, name string) {
 
 // bleed is a child that fills the width of its panel from the top, to the corners.
 func bleed(id string, fill fluidui.Paint) fluidui.Element {
-	return fluidui.FlexColumn(id).Fluid().Height(fluidui.Px(70)).NoShrink().Background(fill)
+	return fluidui.FlexColumn().ID(id).Fluid().Height(fluidui.Px(70)).NoShrink().Background(fill)
 }
 
 func panelCard(id string, fill fluidui.Paint, child fluidui.Paint, clip bool) fluidui.Element {
 	layout := fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Px(190), Height: fluidui.Px(130), NoShrink: true}
-	return fluidui.NewCard(id, fluidui.CardProps{Layout: &layout}, bleed(id+"-top", child), fluidui.Text(id+"-text", "Hello")).Background(fill).ClipContent(clip)
+	return fluidui.NewCard(fluidui.CardProps{Layout: &layout}, bleed(id+"-top", child), fluidui.Text("Hello").ID(id+"-text")).ID(id).Background(fill).ClipContent(clip)
 }
 
 func families(t *testing.T) []struct {
@@ -112,15 +112,17 @@ func TestPanelsWithBackgroundAndClip(t *testing.T) {
 	image := fluidui.BitmapFill(photo)
 	for _, look := range families(t) {
 		t.Run(look.name, func(t *testing.T) {
-			root := fluidui.FlexColumn("root",
-				fluidui.FlexRow("first", panelCard("a", panelFill, green, false), panelCard("b", panelFill, green, true), panelCard("c", image, green, false)).Gap(24),
-				fluidui.FlexRow("second", panelCard("d", image, green, true), panelCard("e", panelFill, image, false), panelCard("f", panelFill, image, true)).Gap(24),
-				fluidui.FlexRow("third",
-					fluidui.Card("g", bleed("g-top", green)).Size(190, 130).Padding(0).Background(panelFill).Radius(28).Border(4, fluidui.Solid(fluidui.ColorPrimary)).Shadow(fluidui.Elevation(3)...).ClipContent(),
-					fluidui.FlexColumn("h", bleed("h-top", image)).Size(190, 130).Radius(28).Border(4, fluidui.Solid(fluidui.ColorPrimary)).ClipContent(),
-					fluidui.Card("i", fluidui.Card("i-inner", bleed("i-top", green)).Fluid().Grow(1).Padding(0).Radius(40).ClipContent()).Size(190, 130).Padding(10).Radius(20).ClipContent(),
-				).Gap(24),
-			).Size(700, 560).Padding(32).Gap(32).Background(fluidui.Solid(fluidui.ColorBackground))
+			root := fluidui.FlexColumn(
+				fluidui.FlexRow(panelCard("a", panelFill, green, false), panelCard("b", panelFill, green, true), panelCard("c", image, green, false)).ID("first").Gap(24),
+				fluidui.FlexRow(panelCard("d", image, green, true), panelCard("e", panelFill, image, false), panelCard("f", panelFill, image, true)).ID("second").Gap(24),
+				fluidui.FlexRow(
+					fluidui.Card(bleed("g-top", green)).ID("g").Size(190, 130).Padding(0).Background(panelFill).Radius(28).Border(4, fluidui.Solid(fluidui.ColorPrimary)).Shadow(fluidui.Elevation(3)...).ClipContent(),
+					fluidui.FlexColumn(bleed("h-top", image)).ID("h").Size(190, 130).Radius(28).Border(4, fluidui.Solid(fluidui.ColorPrimary)).ClipContent(),
+					fluidui.Card(fluidui.Card(bleed("i-top", green)).ID("i-inner").Fluid().Grow(1).Padding(0).Radius(40).ClipContent()).ID("i").Size(190, 130).Padding(10).Radius(20).ClipContent(),
+				).ID("third").
+					Gap(24),
+			).ID("root").
+				Size(700, 560).Padding(32).Gap(32).Background(fluidui.Solid(fluidui.ColorBackground))
 			app := panelApp(t, look.family, look.theme, 700, root)
 			keepPicture(t, app, "cards-"+look.name)
 
@@ -169,12 +171,12 @@ func TestDialogsWithBackgroundAndClip(t *testing.T) {
 				t.Run(name, func(t *testing.T) {
 					build := func(paint *fluidui.Paint) fluidui.Element {
 						// A child wider than the panel, down past its bottom corners.
-						foot := fluidui.FlexColumn("foot").Size(700, 90).NoShrink().Margin(40, 0, -60, -60).Background(fluidui.Solid(panelGreen))
-						panel := fluidui.Dialog("panel", foot).Title("Title").Description("Some words").Open().ClipContent(clip)
+						foot := fluidui.FlexColumn().ID("foot").Size(700, 90).NoShrink().Margin(40, 0, -60, -60).Background(fluidui.Solid(panelGreen))
+						panel := fluidui.Dialog(foot).ID("panel").Title("Title").Description("Some words").Open().ClipContent(clip)
 						if paint != nil {
 							panel = panel.Background(*paint)
 						}
-						return fluidui.FlexColumn("root", panel).Size(520, 520)
+						return fluidui.FlexColumn(panel).ID("root").Size(520, 520)
 					}
 					app := panelApp(t, look.family, look.theme, 520, build(&fill.paint))
 					keepPicture(t, app, name)
@@ -216,18 +218,18 @@ func TestClippedContentScrollsInARetainedFrame(t *testing.T) {
 	for _, look := range families(t) {
 		t.Run(look.name, func(t *testing.T) {
 			tree := func() fluidui.Element {
-				nested := fluidui.Card("n", bleed("n-top", fluidui.BitmapFill(photo))).Fluid().Height(fluidui.Px(90)).Padding(0).Radius(30).ClipContent()
+				nested := fluidui.Card(bleed("n-top", fluidui.BitmapFill(photo))).ID("n").Fluid().Height(fluidui.Px(90)).Padding(0).Radius(30).ClipContent()
 				rows := []fluidui.Element{}
 				for i := range 6 {
 					id := fmt.Sprint("c", i)
 					card := panelCard(id, panelFill, fluidui.Solid(panelGreen), true)
 					if i == 2 {
-						card = fluidui.Card(id, nested).Size(190, 130).Padding(8).Background(panelFill).ClipContent()
+						card = fluidui.Card(nested).ID(id).Size(190, 130).Padding(8).Background(panelFill).ClipContent()
 					}
 					rows = append(rows, card)
 				}
-				content := fluidui.FlexColumn("content", rows...).Fluid().Gap(16).Padding(12)
-				return fluidui.FlexColumn("root", fluidui.ScrollArea("area", content).WithFlex(fluidui.FlexStyle{Width: fluidui.Px(260), Height: fluidui.Px(300)})).Size(320, 320).Background(fluidui.Solid(fluidui.ColorBackground))
+				content := fluidui.FlexColumn(rows...).ID("content").Fluid().Gap(16).Padding(12)
+				return fluidui.FlexColumn(fluidui.ScrollArea(content).ID("area").WithFlex(fluidui.FlexStyle{Width: fluidui.Px(260), Height: fluidui.Px(300)})).ID("root").Size(320, 320).Background(fluidui.Solid(fluidui.ColorBackground))
 			}
 			retained := panelApp(t, look.family, look.theme, 320, tree())
 			for _, offset := range []float64{20, 55, 90, 140, 200} {
@@ -265,8 +267,8 @@ func TestAClipTurnsWithItsElement(t *testing.T) {
 	for _, look := range families(t) {
 		t.Run(look.name, func(t *testing.T) {
 			turned := panelCard("a", panelFill, fluidui.Solid(panelGreen), true).WithTransform(fluidui.Transform{ScaleX: .8, ScaleY: .8, Rotation: 18, OriginX: .5, OriginY: .5})
-			shadowed := fluidui.FlexColumn("b", bleed("b-top", fluidui.Solid(panelGreen))).Size(190, 130).Radius(30).Background(panelFill).Shadow(fluidui.Elevation(3)...).ClipContent().WithOpacity(.6)
-			root := fluidui.FlexRow("root", turned, shadowed).Size(520, 300).Padding(50).Gap(40).Background(fluidui.Solid(fluidui.ColorBackground))
+			shadowed := fluidui.FlexColumn(bleed("b-top", fluidui.Solid(panelGreen))).ID("b").Size(190, 130).Radius(30).Background(panelFill).Shadow(fluidui.Elevation(3)...).ClipContent().WithOpacity(.6)
+			root := fluidui.FlexRow(turned, shadowed).ID("root").Size(520, 300).Padding(50).Gap(40).Background(fluidui.Solid(fluidui.ColorBackground))
 			app := panelApp(t, look.family, look.theme, 520, root)
 			keepPicture(t, app, "turned-"+look.name)
 		})
