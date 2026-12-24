@@ -62,7 +62,8 @@ func (b *PreferenceBinding) start() {
 	go func() {
 		ticker := time.NewTicker(interval)
 		defer ticker.Stop()
-		var last fluidui.SystemPreferences
+		var last, failedWith fluidui.SystemPreferences
+		var lastFailure string
 		published := false
 		for {
 			select {
@@ -71,9 +72,19 @@ func (b *PreferenceBinding) start() {
 			default:
 			}
 			value, err := read()
+			failure := ""
+			if err != nil {
+				failure = err.Error()
+			}
 			// Settings that are as they were have nothing to apply, and waking an
-			// idle window for them would draw it once an interval.
-			if err == nil && published && value == last {
+			// idle window for them would draw it once an interval. That goes for a
+			// desktop that has no settings to read, which fails alike each time.
+			unchanged := published && value == last
+			if err != nil {
+				unchanged = failure == lastFailure && value == failedWith
+			}
+			lastFailure = failure
+			if unchanged {
 				select {
 				case <-ticker.C:
 				case <-b.stop:
@@ -83,6 +94,8 @@ func (b *PreferenceBinding) start() {
 			}
 			if err == nil {
 				last, published = value, true
+			} else {
+				failedWith = value
 			}
 			result := preferenceResult{value, err}
 			select {

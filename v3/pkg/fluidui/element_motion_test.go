@@ -427,3 +427,44 @@ func TestMorphStatesMoveWithNoTimingOfTheirOwn(t *testing.T) {
 		t.Fatalf("width = %v, so it did not animate", width)
 	}
 }
+
+// A window with nothing else to do sleeps while what is drawn from a clock is hidden.
+func TestOnFrameSleepsWhileHidden(t *testing.T) {
+	for _, own := range []bool{false, true} {
+		pending, shown := false, NewProperty(true)
+		field := NewCustom(func(*Renderer, Rect) {}).ID("field").OnFrame(func(float64) bool { return true })
+		if own { // a step of the widget's own keeps its say
+			field = NewCustom(func(*Renderer, Rect) {}).ID("field")
+			field.Widget.OnStep = func(*UI, *Widget) bool { return false }
+			field.Widget.OnStepPending = func() bool { return pending }
+			field = field.OnFrame(func(float64) bool { return true })
+		}
+		ui := motionUI(t, FlexColumn(FlexColumn(field).ID("page").BindVisible(shown)).ID("root"))
+		show := func(on bool) {
+			shown.Set(on)
+			ui.Flush()
+			ui.Update(0)
+		}
+		ui.Update(0)
+		if !ui.HasPendingTimers() {
+			t.Fatal("an animation on screen was not kept running")
+		}
+		show(false)
+		if ui.HasPendingTimers() {
+			t.Fatal("a hidden animation kept the window drawing")
+		}
+		pending = true
+		if ui.HasPendingTimers() != own {
+			t.Fatal("the widget's own step lost its timer")
+		}
+		pending = false
+		show(true)
+		if !ui.HasPendingTimers() {
+			t.Fatal("the animation did not go on when shown again")
+		}
+		ui.ReducedMotion = true
+		if ui.HasPendingTimers() {
+			t.Fatal("reduced motion kept the window drawing")
+		}
+	}
+}

@@ -6,6 +6,7 @@ import (
 	"context"
 	"fmt"
 	"image/color"
+	"sync"
 	"sync/atomic"
 	"time"
 
@@ -18,22 +19,58 @@ import (
 // is a person turning dark mode off, which is what GNOME's Light reports.
 var colorSchemeReported atomic.Bool
 
+// session is the connection the settings are read over. They are read every second, by
+// each window, so it is kept: making one takes a socket, an exchange to authenticate and
+// a name on the bus.
+var session sessionBus
+
+type sessionBus struct {
+	sync.Mutex
+	conn *dbus.Conn
+}
+
+func (s *sessionBus) connect() (*dbus.Conn, error) {
+	s.Lock()
+	defer s.Unlock()
+	if s.conn != nil && s.conn.Connected() {
+		return s.conn, nil
+	}
+	conn, err := dbus.ConnectSessionBus()
+	if err != nil {
+		return nil, err
+	}
+	s.conn = conn
+	return conn, nil
+}
+
+// drop forgets a connection that the bus has closed, for the next read to replace.
+func (s *sessionBus) drop(conn *dbus.Conn) {
+	s.Lock()
+	defer s.Unlock()
+	if s.conn == conn {
+		s.conn = nil
+	}
+	_ = conn.Close()
+}
+
 func read() (fluidui.SystemPreferences, error) {
 	p := fluidui.SystemPreferences{Locale: environmentLocale()}
 	if p.Locale != "" {
 		p.Known |= fluidui.PreferenceLocale
 	}
-	conn, err := dbus.ConnectSessionBus()
+	conn, err := session.connect()
 	if err != nil {
 		return p, err
 	}
-	defer conn.Close()
 	ctx, cancel := context.WithTimeout(context.Background(), 500*time.Millisecond)
 	defer cancel()
 	var settings map[string]map[string]dbus.Variant
 	err = conn.Object("org.freedesktop.portal.Desktop", "/org/freedesktop/portal/desktop").CallWithContext(ctx,
 		"org.freedesktop.portal.Settings.ReadAll", 0, []string{"org.freedesktop.appearance", "org.gnome.desktop.interface", "org.gnome.desktop.a11y.interface"}).Store(&settings)
 	if err != nil {
+		if !conn.Connected() {
+			session.drop(conn)
+		}
 		return p, fmt.Errorf("read settings portal: %w", err)
 	}
 	applyPortal(&p, settings)
