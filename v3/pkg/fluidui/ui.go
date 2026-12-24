@@ -479,10 +479,11 @@ type UI struct {
 	customEventQueue                             *[]func() // shared with atomic Element registration
 	repaint                                      surfaceRepaint
 	kids                                         childIndex
-	drawScale                                    float64            // the scale of the renderer that last drew the tree
-	drawing                                      bool               // drawPrepared is drawing the tree
-	reuseKeys                                    map[*Widget]uint64 // the keys of the draw (reuse_key.go)
-	reuseOwn                                     map[*Widget]uint64 // what each widget itself was in the last draw
+	orderIndex                                   map[string][]*Widget // see indexedChildren
+	drawScale                                    float64              // the scale of the renderer that last drew the tree
+	drawing                                      bool                 // drawPrepared is drawing the tree
+	reuseKeys                                    map[*Widget]uint64   // the keys of the draw (reuse_key.go)
+	reuseOwn                                     map[*Widget]uint64   // what each widget itself was in the last draw
 	reuseFrame                                   uint64
 	widgetsGen                                   uint64 // bumped when widgets are added, removed or reordered
 	parentLookupOwner                            uint64

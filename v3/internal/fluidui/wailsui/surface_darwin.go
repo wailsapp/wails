@@ -57,6 +57,7 @@ type surface struct {
 	selection          hostedIMESelection
 	caret              rect
 	drawn              [2]int // the size in pixels the last frame was drawn for
+	redraw             bool   // the window may have lost its picture; main thread
 }
 
 func newSurface(window *application.WebviewWindow, result *Window, options Options) (_ *surface, err error) {
@@ -357,7 +358,9 @@ func (s *surface) NextFrame() gpu.HostFrame {
 		s.input = append(s.input, gpu.HostInput{Kind: "pointer", X: pointer.X, Y: pointer.Y})
 		s.mu.Unlock()
 		x, y := s.window.Position()
-		state = gpu.HostFrame{Width: float64(m.Width), Height: float64(m.Height), PixelWidth: m.PixelWidth, PixelHeight: m.PixelHeight, Scale: m.Scale, X: x, Y: y, Visible: s.opening || objc.Send[bool](s.native, sel("isVisible")), Focused: objc.Send[bool](s.native, sel("isKeyWindow")), Minimized: objc.Send[bool](s.native, sel("isMiniaturized")), Maximized: objc.Send[bool](s.native, sel("isZoomed")), Fullscreen: objc.Send[uintptr](s.native, sel("styleMask"))&(1<<14) != 0}
+		redraw := s.redraw || s.opening
+		s.redraw = false
+		state = gpu.HostFrame{Redraw: redraw, Width: float64(m.Width), Height: float64(m.Height), PixelWidth: m.PixelWidth, PixelHeight: m.PixelHeight, Scale: m.Scale, X: x, Y: y, Visible: s.opening || objc.Send[bool](s.native, sel("isVisible")), Focused: objc.Send[bool](s.native, sel("isKeyWindow")), Minimized: objc.Send[bool](s.native, sel("isMiniaturized")), Maximized: objc.Send[bool](s.native, sel("isZoomed")), Fullscreen: objc.Send[uintptr](s.native, sel("styleMask"))&(1<<14) != 0}
 	})
 	s.mu.Lock()
 	defer s.mu.Unlock()

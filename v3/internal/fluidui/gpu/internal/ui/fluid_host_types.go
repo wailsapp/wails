@@ -31,7 +31,10 @@ type HostFrame struct {
 	X, Y                                                       int
 	Visible, Focused, Closed, Fullscreen, Minimized, Maximized bool
 	Input                                                      []HostInput
-	Page                                                       color.NRGBA // what a window shows that no frame covers yet
+	// Redraw asks for a picture even where the game has nothing new to paint, for a window
+	// that may have lost the last one, such as one that has just been shown.
+	Redraw bool
+	Page   color.NRGBA // what a window shows that no frame covers yet
 }
 
 // Kind is pointer, button, key, text, composition, scroll, touch or focus-lost. Key numbers use

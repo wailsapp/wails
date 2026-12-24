@@ -33,6 +33,9 @@ type surface struct {
 	renderer                          *gpu.HostedOpenGLGame
 	input                             []gpu.HostInput
 	frames                            int
+	fbo                               uint32  // of the last render
+	drawn                             Metrics // what the last render was drawn for
+	asked                             bool    // a poll has left its frame to the next render
 	focused, inFrame, closing, closed bool
 	sessionErr                        error // from a session built to measure, for the first frame to report
 	closeCallbacks                    []func()
@@ -248,17 +251,19 @@ func (s *surface) render() {
 		s.schedule.continuous = s.native.setContinuous
 		s.schedule.flushPosted = s.flushPosted
 		s.schedule.init(s.session.Game, func() {
-			if !s.closed && !s.closing {
+			if !s.closed && !s.closing && !s.poll() {
 				s.native.requestFrame()
 			}
 		})
 	}
 	s.schedule.begin()
+	s.asked = false
 	fbo := framebuffer()
 	if fbo == ^uint32(0) {
 		s.fail(fmt.Errorf("cannot resolve the GTK OpenGL framebuffer"))
 		return
 	}
+	s.fbo, s.drawn = fbo, m
 	if err := s.renderer.Frame(fbo); err != nil {
 		if errors.Is(err, gpu.Termination) {
 			s.fail(nil)
@@ -279,6 +284,39 @@ func (s *surface) render() {
 		s.fail(nil)
 	}
 }
+
+// poll looks at the application's work without a render, and reports whether that was all
+// there was to do. A render draws the whole window again and has the compositor show it,
+// where a timer or an application's Update mostly finds nothing to paint. Input and a
+// change of size nearly always do, so those go straight to a render.
+func (s *surface) poll() bool {
+	if s.asked || s.renderer == nil || s.frames == 0 || s.options.FrameLimit > 0 || len(s.input) > 0 || s.inFrame || renderingSurface != nil ||
+		!s.native.mapped() || s.metrics() != s.drawn {
+		return false
+	}
+	s.inFrame, renderingSurface = true, s
+	defer s.endFrame()
+	batches := s.schedule.postBatches
+	s.schedule.begin()
+	s.native.makeCurrent()
+	paint, err := s.renderer.Poll(s.fbo)
+	if err != nil {
+		if errors.Is(err, gpu.Termination) {
+			err = nil
+		}
+		s.fail(err)
+		return true
+	}
+	if paint {
+		// The frame is the render to come. Until then neither poll again nor allow more
+		// posted work, or callbacks that post more could keep GTK from getting to it.
+		s.asked, s.schedule.postBatches = true, batches
+		return false
+	}
+	s.schedule.afterFrame(false)
+	return true
+}
+
 func (s *surface) fail(err error) {
 	s.err = errors.Join(s.err, err)
 	s.closing = true

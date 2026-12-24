@@ -65,6 +65,7 @@ type surface struct {
 	refresh            time.Duration // one refresh of monitor
 	sizing             bool          // the system is moving or sizing the window with the pointer
 	drawn              [2]int        // the size in pixels the last frame was drawn for
+	redraw             bool          // the window may have lost its picture
 }
 
 func newSurface(window *application.WebviewWindow, result *Window, options Options) (s *surface, err error) {
@@ -180,6 +181,7 @@ func (s *surface) NextFrame() gpu.HostFrame {
 	if game, ok := s.session.Game.(interface{ Page() color.NRGBA }); ok {
 		frame.Page = game.Page()
 	}
+	frame.Redraw, s.redraw = s.redraw, false
 	s.input = nil
 	return frame
 }
@@ -327,8 +329,10 @@ func surfaceWndProc(hwnd uintptr, msg uint32, wparam, lparam, id, ref uintptr) u
 			if msg == 0x3 || msg == 0x2e0 { // WM_MOVE, WM_DPICHANGED
 				s.followMonitor(false)
 			}
+			s.redraw = true
 			s.schedule.wake()
 		case 0x7e: // WM_DISPLAYCHANGE
+			s.redraw = true
 			s.followMonitor(true)
 		case 0x231, 0x232: // WM_ENTERSIZEMOVE, WM_EXITSIZEMOVE
 			s.sizing = msg == 0x231

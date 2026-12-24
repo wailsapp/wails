@@ -193,6 +193,22 @@ func (b *Backend) Resize(width, height int) error {
 	return nil
 }
 
+// Trim lets go of what frames draw in on their way to the target: opacity groups, glass and
+// scrolled pictures, each up to the size of the window. A frame that needs one makes it
+// again. Call it between frames, once the window has stopped changing.
+func (b *Backend) Trim() {
+	if b == nil || b.closed || len(b.clips) != 0 || b.groupDepth != 0 || b.portalDepth != 0 {
+		return
+	}
+	b.disposeGroups()
+	b.glass.close()
+	b.glass = nil
+	if f := &b.frames; f.scratch != nil {
+		f.scratch.Dispose()
+		f.scratch = nil
+	}
+}
+
 func (b *Backend) Close() {
 	if b == nil || b.closed {
 		return

@@ -200,7 +200,7 @@ func newSession(m wailsui.Metrics, factory func() (*View, error), options applic
 	if err != nil {
 		return session, view, err
 	}
-	game := &viewGame{seeThrough: see, Stage: &stage.Stage{UI: view.UI, Renderer: renderer, Width: m.Width, Height: m.Height, ResizeRendererWithScale: create, PaintOnDemand: true}, view: view, frame: frame}
+	game := &viewGame{seeThrough: see, Stage: &stage.Stage{UI: view.UI, Renderer: renderer, Width: m.Width, Height: m.Height, ResizeRendererWithScale: create, PaintOnDemand: true, PresentTarget: true}, view: view, frame: frame}
 	game.Preferences = view.host.Preferences
 	ownsTheme := view.OnSystemPreferences != nil
 	if game.Preferences == nil && ownsTheme {
@@ -232,9 +232,12 @@ func newSession(m wailsui.Metrics, factory func() (*View, error), options applic
 	}
 	game.FrameObserver = func(m stage.FrameMetrics) {
 		if m.Repainted {
+			if game.quietFrames > 0 {
+				resting.busy()
+			}
 			game.quietFrames = 0
-		} else {
-			game.quietFrames++
+		} else if game.quietFrames++; game.quietFrames == settledFrames {
+			resting.rest()
 		}
 		if view.host.FrameObserver != nil {
 			view.host.FrameObserver(m)
@@ -413,11 +416,14 @@ func (g *viewGame) Update() error {
 // at, whether a timer, a held button or an application callback, polls at pollDelay
 // until it changes something, whatever the display could do.
 func (g *viewGame) NextFrameDelay() time.Duration {
-	if g.invalidateRequested.Load() || g.quietFrames < 2 {
+	if g.invalidateRequested.Load() || g.quietFrames < settledFrames {
 		return 0
 	}
 	return g.view.quietDelay(g.FramePending())
 }
+
+// settledFrames is how many frames in a row that paint nothing make a window settled.
+const settledFrames = 2
 
 // quietDelay is the wait of a view that painted nothing lately. pending is toolkit
 // work that has to be looked at.
@@ -437,14 +443,8 @@ func (v *View) quietDelay(pending bool) time.Duration {
 	return -1
 }
 
-// pollDelay is how often to look at work that is not moving. Linux polls on its frame
-// clock, as it always has.
-func pollDelay() time.Duration {
-	if runtime.GOOS == "linux" {
-		return 0
-	}
-	return time.Second / 60
-}
+// pollDelay is how often to look at work that is not moving.
+func pollDelay() time.Duration { return time.Second / 60 }
 
 // FlushPosted lets the native event loop service worker callbacks while
 // waiting for the next refresh. The wake already requested a full update.

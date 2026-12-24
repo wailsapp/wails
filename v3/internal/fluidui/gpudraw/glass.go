@@ -65,10 +65,14 @@ func growGlassTarget(target **gpu.Image, width, height int) {
 		width, height = max(width, old.X), max(height, old.Y)
 		(*target).Dispose()
 	}
-	// A large scratch image on an atlas can keep the entire page alive
-	// after the effect ends if even one small neighbour is still in use.
-	size := image.Pt((width+63)/64*64, (height+63)/64*64)
-	*target = gpu.NewImageWithOptions(image.Rectangle{Max: size}, &gpu.NewImageOptions{Unmanaged: size.X*size.Y >= largeGroupPixels})
+	*target = newTarget((width+63)/64*64, (height+63)/64*64)
+}
+
+// newTarget makes a scratch image to draw into. A large one on an atlas can keep the
+// entire page alive after the effect ends if even one small neighbour is still in use, and
+// the page doubles in size to fit it.
+func newTarget(width, height int) *gpu.Image {
+	return gpu.NewImageWithOptions(image.Rect(0, 0, width, height), &gpu.NewImageOptions{Unmanaged: width*height >= largeGroupPixels})
 }
 
 func glassOptics(options fluidui.GlassOptions) (thickness, bevel float64) {

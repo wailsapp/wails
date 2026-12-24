@@ -90,6 +90,39 @@ type context struct {
 	presentationSkipped bool
 
 	funcsInFrameCh chan func()
+
+	// unpainted is what becomes of a frame in which the game has nothing to paint.
+	unpainted unpaintedFrame
+	// presented is the screen that the last presented frame was drawn to. A window that has
+	// changed size has another, and has to be drawn whatever the game says.
+	presented *Image
+	// paintDue is set by a polled frame that found something to paint, and did not paint it.
+	paintDue bool
+}
+
+// unpaintedFrame says what a hosted frame does where its game has nothing to paint, since
+// a window goes on showing the last frame presented to it.
+type unpaintedFrame int
+
+const (
+	unpaintedPresents unpaintedFrame = iota // the last picture is presented again
+	unpaintedSkips                          // nothing is presented
+	unpaintedPolls                          // nor is anything else: a frame with a picture is left for the host to ask for
+)
+
+// skipsPresent reports whether the frame ends without presenting a picture. It is asked
+// after Update, and draws the frame where that paints nothing.
+func (c *context) skipsPresent() (bool, error) {
+	c.paintDue = false
+	if c.unpainted == unpaintedPresents || !c.directScreen {
+		return false, nil
+	}
+	reporter, ok := c.game.(interface{ PaintDue() bool })
+	if ok && c.screen != nil && c.presented == c.screen && !reporter.PaintDue() {
+		return true, c.game.DrawOffscreen() // which still counts the frame
+	}
+	c.paintDue = c.unpainted == unpaintedPolls
+	return c.paintDue, nil
 }
 
 func newContext(game Game, screenTransparent bool) *context {
@@ -384,6 +417,10 @@ func (c *context) newOffscreenImage(w, h int) *Image {
 }
 
 func (c *context) drawGame(graphicsDriver graphicsdriver.Graphics, ui *UserInterface, forceDraw bool) (needSwapBuffers bool, err error) {
+	if skip, err := c.skipsPresent(); skip || err != nil {
+		return false, err
+	}
+
 	// isOffscreenModified is updated when an offscreen's modifyCallback.
 	c.isOffscreenModified = false
 
@@ -448,6 +485,7 @@ func (c *context) drawGame(graphicsDriver graphicsdriver.Graphics, ui *UserInter
 	}
 
 	c.game.DrawFinalScreen(c.screenScaleAndOffsets())
+	c.presented = c.screen
 
 	return true, nil
 }

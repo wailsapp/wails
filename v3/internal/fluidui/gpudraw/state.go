@@ -1,8 +1,10 @@
 package gpudraw
 
 import (
-	"github.com/wailsapp/wails/v3/pkg/fluidui"
+	"image"
 	"math"
+
+	"github.com/wailsapp/wails/v3/pkg/fluidui"
 )
 
 func (b *Backend) Clip(bounds fluidui.Rect, radius float64, draw func()) {
@@ -146,5 +148,27 @@ func (b *Backend) Opacity(alpha float64, draw func()) {
 		draw()
 		return
 	}
-	b.compose(fluidui.Rect{W: float64(b.width) / b.scale, H: float64(b.height) / b.scale}, fluidui.Composition{Opacity: alpha}, draw)
+	area := b.visibleArea()
+	b.compose(fluidui.Rect{X: float64(area.Min.X) / b.scale, Y: float64(area.Min.Y) / b.scale, W: float64(area.Dx()) / b.scale, H: float64(area.Dy()) / b.scale},
+		fluidui.Composition{Opacity: alpha}, draw)
+}
+
+// visibleArea is the part of the window, in its pixels, that what is drawn now can show
+// in: the destination, within the clips. A group that only fades holds no more than this.
+// One the size of the window is cleared and blended whole, however little is in it, and
+// interfaces fade icons, rows and strips of a picture a pixel wide.
+func (b *Backend) visibleArea() image.Rectangle {
+	area := b.destination.Bounds().Add(b.origin)
+	for _, c := range b.clips {
+		if c.outside || c.inverse != ([6]float64{}) || c.projectiveInverse != (fluidui.ProjectiveMatrix{}) {
+			continue
+		}
+		// A pixel more, for the soft edge of the clip.
+		area = area.Intersect(image.Rect(int(math.Floor(c.box.X))-1, int(math.Floor(c.box.Y))-1, int(math.Ceil(c.box.X+c.box.W))+1, int(math.Ceil(c.box.Y+c.box.H))+1))
+	}
+	if area.Empty() { // Nothing will show, and what is drawn is still recorded.
+		at := b.destination.Bounds().Min.Add(b.origin)
+		return image.Rectangle{Min: at, Max: at.Add(image.Pt(1, 1))}
+	}
+	return area
 }

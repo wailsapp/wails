@@ -368,8 +368,26 @@ func (ui *UI) orderPaintChildren(parent string, children []*Widget) []*Widget {
 
 // The snapshot lives for one traversal, so direct Parent/Order changes and
 // controller reordering remain observable without a separate invalidation API.
-func (ui *UI) indexedChildren() map[string][]*Widget {
-	index := make(map[string][]*Widget)
+//
+// The map and its lists are kept for the next traversal, since hosts walk the tree on
+// every update. release ends the use of them; one traversal inside another gets its own.
+func (ui *UI) indexedChildren() (index map[string][]*Widget, release func()) {
+	index = ui.orderIndex
+	if index == nil {
+		index = make(map[string][]*Widget)
+	}
+	ui.orderIndex = nil
+	release = func() {
+		for parent, list := range index {
+			if len(list) == 0 { // a parent that has gone, or lost its children
+				delete(index, parent)
+				continue
+			}
+			clear(list) // widgets that are removed must not be held here
+			index[parent] = list[:0]
+		}
+		ui.orderIndex = index
+	}
 	for _, w := range ui.widgets {
 		if w.Kind != dialogCloseKind {
 			index[w.Parent] = append(index[w.Parent], w)
@@ -380,11 +398,12 @@ func (ui *UI) indexedChildren() map[string][]*Widget {
 			index[w.Parent] = append(index[w.Parent], w)
 		}
 	}
-	return index
+	return index, release
 }
 
 func (ui *UI) treeOrder(visual bool) []*Widget {
-	index := ui.indexedChildren()
+	index, release := ui.indexedChildren()
+	defer release()
 	result := make([]*Widget, 0, len(ui.widgets))
 	var walk func(string, int)
 	walk = func(parent string, depth int) {

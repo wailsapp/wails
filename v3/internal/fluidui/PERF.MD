@@ -17,7 +17,8 @@ Baseline: v3.2.0 (`4dadd1189`). Machine: Linux amd64, 2 cores, Xvfb, GTK 4.14, M
 llvmpipe, 540 fonts installed. There is no GPU, so drawing and its textures are charged to
 the process. Read total CPU and RSS here as comparisons, not as what a desktop shows.
 The figures in sections 1 and 2 are from this Linux software renderer. Sections 3–7
-cover hardware GPUs on separate Linux, Windows and macOS machines.
+cover hardware GPUs on separate Linux, Windows and macOS machines. Section 8 is the
+software renderer again.
 
 ## 1. Fonts (done)
 
@@ -493,23 +494,88 @@ waiting for activation, following [issue #6790](https://github.com/wailsapp/wail
 The wiki already included a startup patch. The macOS and Windows GGUIX
 builds were cross-compiled only. Window visibility was not timed on Wayland.
 
-## 8. CPU still to look at
+## 8. Every template, and drawing less
 
-- **A frame that paints nothing is still presented.** `hostedWindow.update` forces the
-  final draw and the present, so a pending timer, a held button or an `Update` with no
-  `NextUpdate` costs a whole window each time. On Linux that is at the display's rate, as
-  `pollDelay` is 0 there. Skipping it changes the Direct3D and Metal presentation, so it
-  needs running on both. GTK gives a new framebuffer to each render, so there the update
-  has to come before a render is asked for.
-- **Moving the pointer** repaints on every event: unchanged by the above, at about 40% for
-  the starter and 117% for list-detail. Under 6% of the CPU samples there were FluidUI's
-  own frame, and most of the rest was the software renderer. Measure with a GPU first.
+Every FluidUI template of `wails3 init`, built with `-tags fluidui,production`, on the
+software renderer of section 1. Before is `a0528b6f`, which has all of the above. Idle CPU
+is of one core over five seconds, from nine seconds after the window opens. One run each,
+so read differences of 2 or 3 MB as nothing. Anonymous memory includes textures here. With
+a GPU most of those are in the driver's memory, so expect other savings there.
+
+| Template | Idle CPU before | after | Anonymous before | after | RSS before | after |
+|---|---:|---:|---:|---:|---:|---:|
+| fluid-starter | 0% | 0.2% | 60 MB | 59 MB | 165 MB | 164 MB |
+| fluid-list-detail | 0% | 0.2% | 83 MB | 78 MB | 188 MB | 185 MB |
+| fluid-sidebar | 0.2% | 0% | 94 MB | 91 MB | 200 MB | 199 MB |
+| fluid-navbar | 0% | 0% | 88 MB | 84 MB | 194 MB | 190 MB |
+| fluid-wizard | 0.2% | 0% | 72 MB | 72 MB | 177 MB | 178 MB |
+| fluid-launcher | 0% | 0% | 66 MB | 65 MB | 173 MB | 172 MB |
+| fluid-tray | 0% | 0% | 32 MB | 32 MB | 123 MB | 123 MB |
+| fluid-views | 0.2% | 0% | 78 MB | 75 MB | 199 MB | 196 MB |
+| fluid-motion | 0% | 0% | 96 MB | 92 MB | 202 MB | 198 MB |
+| fluid-components | 188% | 0% | 205 MB | 188 MB | 320 MB | 300 MB |
+
+`fluid-components` before was still playing its opening animation, in slow motion, when it
+was read. It reaches 0% too, later: what is gone is the cost of the animation, not of rest.
+
+A user on NixOS with niri reported 600 to 800 MB and about 8% CPU for `fluid-components`,
+and about 115 MB for `fluid-sidebar`, before this section and possibly before sections 5
+to 7. Neither has been measured again there, and the 600 to 800 MB is not explained.
+
+Causes and changes:
+
+- **A fading group was the size of the window.** `Backend.Opacity` drew in a target as
+  large as the window, cleared and blended whole, however little was in it. The animated
+  logo of `fluid-components` opens hundreds in a frame. A group is now as large as its
+  clip. This was most of the 189%.
+- **A frame that painted nothing was still presented.** A game can now say that it has
+  nothing to paint (`gpu.PaintReporter`), and the host presents nothing. GTK gives each
+  render a framebuffer to fill, so on Linux the update runs first and asks for a render
+  only if there is something to show. Such polls are at 60 Hz on every system, and
+  stop while a render is awaited, so that callbacks which post more cannot hold it up. This is for
+  pending timers, held buttons and an `Update` with no `NextUpdate`.
+- **Each window kept two copies of its picture.** The host now shows the renderer's own
+  target (`Stage.PresentTarget`). At 3840x2160 a copy is about 33 MB.
+- **Small targets were kept at rest.** Section 6 gives large ones textures of their own
+  and releases them. All of them, with those for glass and scrolling, are now given up when
+  the window comes to rest.
+- **Finding the cursor walked the tree on every poll.** It is found again only after a
+  change. The index for finding children in order is reused, not allocated each time.
+- **Memory freed after a burst stayed with the process.** Two seconds after a window comes
+  to rest, and at most once a minute, the heap goes back to the system if over 32 MB of it
+  is free.
+
+Posting to the UI thread and waiting, 200 times over, took 357 and 362 ms before and 328 and
+347 ms after. A callback that always posts itself again ran 541 and 601 times a second, so it
+is still held to the display. Each frame it causes on Linux now updates twice, once for the
+poll and once for the render.
+
+Checks: with these changes on `d752e6d7`, screenshots of the nine templates with a
+window were the same before and after, pixel for pixel, at rest and after a resize. So was
+`fluid-components` after a hover, a click and being hidden. `fluid-sidebar` differed after
+a click by 1 in 255 in several hundred values, as do two runs of the build before. A group
+in a clip is the same, byte for byte, as one the size of the window at 1x, 1.25x, 1.5x and
+2x. The `gpu_pixels` suite of `gpudraw` fails the same five tests as `d752e6d7` does,
+leaving out `TestFluidUIApplicationGPU`, which panics in both.
+
+**This section has not been run on Windows, macOS or a hardware GPU.** Both systems compile
+and pass `go vet`. Not presenting depends on the window keeping its last picture, so check
+there: uncovering and moving a window, restoring it, moving it between screens, sleep and
+wake, and transparent windows. A window that goes blank or stale there should set
+`HostFrame.Redraw`.
+
+## 9. CPU still to look at
+
+- **Moving the pointer** repaints on every event: about 25% for the starter and 120% for
+  list-detail and the sidebar here, unchanged. Under 6% of the CPU samples there were
+  FluidUI's own frame, and most of the rest was the software renderer. Measure with a GPU
+  first.
 - Settings are still polled every second by each window. On macOS that runs on the main
   thread. Notifications from the system would remove it.
 
-## 9. Memory still to look at
+## 10. Memory still to look at
 
-- Each window keeps two copies of its picture on the GPU: the renderer's target and
-  `Stage.frameBacking`. At 3840x2160 one copy is about 33 MB.
+- `fluid-components` has 38 MB live on the Go heap at rest, and its pictures share a
+  2048x2048 atlas.
 - The shape and texture shaders still compile at startup.
 - The GTK4 cgo backend still links WebKitGTK even with no webview.

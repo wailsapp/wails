@@ -113,6 +113,9 @@ func (g *accessibleGame) LayoutF(w, h float64) (float64, float64) {
 	return float64(width), float64(height)
 }
 
+// PaintDue preserves what the renderer knows of its next frame.
+func (g *accessibleGame) PaintDue() bool { return gpu.PaintDue(g.Game) }
+
 // DrawDirectlyToScreen preserves the renderer's physical-pixel presentation path.
 func (g *accessibleGame) DrawDirectlyToScreen() bool {
 	if direct, ok := g.Game.(interface{ DrawDirectlyToScreen() bool }); ok {
