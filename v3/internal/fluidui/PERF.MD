@@ -716,6 +716,19 @@ fall from 8.55 to 8.23 s and peak RSS from 286.2 to 284.8 MiB. The series
 above went the other way. Sorting and search use the app's data service
 and their timings overlap. The macOS build was cross-compiled only.
 
+### The templates again, on a software renderer
+
+Two alternating rounds of the measurement in section 8, for `21e14c76` and `7d5ed750`. CPU
+at rest is 0 to 0.2% of a core for every template in both. Anonymous memory is within
+2 MB for all but `fluid-components`, which read 182 and 192 MB before and 193 and 192 MB
+after. RSS is up by 2 to 5 MB in most. For the starter that is pages of the executable
+itself, which the system can drop, and not memory it allocated.
+
+`fluid-tray` did not start on `7d5ed750`. A window with `SizeToContent` is measured before
+its first frame, and called `Preferences.Read`, which following the portal had left nil on
+Linux and Windows. It now reads the system directly there. A production build discards the
+log, so this showed only as an exit with status 1. With the fix it reads 0% and 31 MB.
+
 ## 10. CPU still to look at
 
 - **Moving the pointer** repaints on every event: about 25% for the starter and 120% for

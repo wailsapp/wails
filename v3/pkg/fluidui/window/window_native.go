@@ -347,7 +347,11 @@ func (g *viewGame) notifyLayout(width, height int) error {
 // changes what is measured, so it goes in first rather than with the first frame.
 func (g *viewGame) contentSize(width, height int) (int, int) {
 	if preferences := g.Preferences; preferences != nil && !g.measured {
-		if current, err := preferences.Read(); err == nil {
+		read := preferences.Read
+		if read == nil { // the binding reads the system itself, once frames start
+			read = systemprefs.Read
+		}
+		if current, err := read(); err == nil {
 			_ = preferences.Apply(g.Stage, current)
 		}
 	}
