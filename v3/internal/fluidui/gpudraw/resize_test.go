@@ -20,6 +20,27 @@ func resizeTestBackend(t *testing.T) *Backend {
 	return b
 }
 
+func TestGlyphPageGrowsWithoutRepacking(t *testing.T) {
+	b := resizeTestBackend(t)
+	small := gpu.NewImage(8, 12)
+	defer small.Dispose()
+	first := b.cacheGlyph(small)
+	if first.page.Bounds().Dy() >= glyphAtlasSize {
+		t.Fatal("a single small glyph allocated a full page")
+	}
+	b.drawTexture(first.page, first.source, fluidui.Rect{W: 8, H: 12}, color.White)
+	tall := gpu.NewImage(16, 300)
+	defer tall.Dispose()
+	grown := b.cacheGlyph(tall)
+	if grown.page == first.page || grown.page.Bounds().Dy() < 302 || b.batchImage != grown.page {
+		t.Fatal("page did not grow to fit the glyph and the pending batch")
+	}
+	uploads := b.Stats().TextureUploads
+	if hit := b.cacheGlyph(small); hit.page != grown.page || hit.source != first.source || b.Stats().TextureUploads != uploads {
+		t.Fatal("page growth lost an existing glyph")
+	}
+}
+
 // Image construction and command queuing are lazy: these tests inspect resource
 // ownership and view bounds without RunGame, GPU execution or pixel readback.
 func TestResizeRetainsCachesAndExactViewport(t *testing.T) {

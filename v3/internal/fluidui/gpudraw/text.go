@@ -146,7 +146,7 @@ func (f *fontCache) close() {
 	}
 	f.pages, f.glyphs, f.draws = nil, nil, nil
 	f.seen, f.faces, f.source, f.mono, f.monoBold = nil, nil, nil, nil, nil
-	f.fallbackFaces, f.fallback = nil, nil
+	f.fallbackFaces, f.fallback, f.measures = nil, nil, nil
 }
 
 // cacheGlyph copies a newly encountered glyph into a bounded GPU atlas. The
@@ -171,13 +171,14 @@ func (b *Backend) cacheGlyph(img *gpu.Image) cachedGlyph {
 			if bounds.Dx()+2 > glyphAtlasSize || bounds.Dy()+2 > glyphAtlasSize {
 				break
 			}
-			f.pages = append(f.pages, glyphAtlasPage{image: gpu.NewImageWithOptions(image.Rect(0, 0, glyphAtlasSize, glyphAtlasSize), &gpu.NewImageOptions{Unmanaged: true})})
+			f.pages = append(f.pages, glyphAtlasPage{})
 		}
 		page := &f.pages[i]
 		region, ok := page.shelf.reserve(bounds.Dx(), bounds.Dy())
 		if !ok {
 			continue
 		}
+		b.ensureGlyphRows(page, region.Max.Y+1)
 		op := &gpu.DrawImageOptions{}
 		op.GeoM.Translate(float64(region.Min.X), float64(region.Min.Y))
 		page.image.DrawImage(img, op)
@@ -192,6 +193,39 @@ func (b *Backend) cacheGlyph(img *gpu.Image) cachedGlyph {
 		cached.page = img
 	}
 	return cached
+}
+
+// A small window usually fills just a few rows. Keep the packing width
+// fixed so growing the first page never changes existing glyph coordinates.
+func (b *Backend) ensureGlyphRows(page *glyphAtlasPage, rows int) {
+	old := page.image
+	if old != nil && rows <= old.Bounds().Dy() {
+		return
+	}
+	height := glyphAtlasSize
+	if page == &b.text.pages[0] {
+		height = 64
+		for height < rows {
+			height *= 2
+		}
+	}
+	page.image = gpu.NewImageWithOptions(image.Rect(0, 0, glyphAtlasSize, height), &gpu.NewImageOptions{Unmanaged: true})
+	if old == nil {
+		return
+	}
+	page.image.DrawImage(old, nil)
+	b.shared.stats.DrawCalls++
+	for key, glyph := range b.text.seen {
+		if glyph.page == old {
+			glyph.page = page.image
+			b.text.seen[key] = glyph
+		}
+	}
+	if b.batchImage == old {
+		b.batchImage = page.image
+	}
+	// Another layer can still have a pending batch using old. The engine
+	// releases it when the last such reference goes away.
 }
 
 func (f *fontCache) face(size, opticalSize float64, weight int) *text.GoTextFace {
@@ -300,7 +334,7 @@ func (b *Backend) Measure(label string, size float64, weight int) (float64, floa
 	height := m.HAscent + m.HDescent
 	width, _ := text.Measure(label, face, height)
 	if f.measures == nil || len(f.measures) >= 8192 {
-		f.measures = make(map[measureKey][2]float64, 1024)
+		f.measures = make(map[measureKey][2]float64)
 	}
 	f.measures[key] = [2]float64{width, height}
 	return width, height
@@ -492,7 +526,7 @@ func (b *Backend) drawText(bounds fluidui.Rect, label string, size float64, weig
 			}
 			place(box)
 			if b.textInks == nil || len(b.textInks) >= 8192 {
-				b.textInks = make(map[textInkKey]inkBox, 1024)
+				b.textInks = make(map[textInkKey]inkBox)
 			}
 			b.textInks[key] = box
 		}()

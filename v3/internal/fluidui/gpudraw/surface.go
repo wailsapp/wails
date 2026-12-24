@@ -11,7 +11,7 @@ import (
 // DrawSurface renders decoration directly into the current target. Gradients
 // and shadow coverage are evaluated per fragment, without intermediate images.
 func (b *Backend) DrawSurface(bounds fluidui.Rect, style fluidui.SurfaceStyle) bool {
-	if b.closed || !validRect(bounds) {
+	if b.closed || !validRect(bounds) || loadShader(&b.shared.surface, surfaceShader) != nil {
 		return false
 	}
 	if b.recording() {

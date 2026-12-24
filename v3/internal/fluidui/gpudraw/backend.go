@@ -118,12 +118,6 @@ func NewWithOptions(width, height int, scale float64, options Options) (*Backend
 	if err != nil {
 		return nil, err
 	}
-	ready := false
-	defer func() {
-		if !ready {
-			fonts.close()
-		}
-	}()
 	shape, err := gpu.NewShader([]byte(shapeShader))
 	if err != nil {
 		fonts.close()
@@ -135,41 +129,23 @@ func NewWithOptions(width, height int, scale float64, options Options) (*Backend
 		fonts.close()
 		return nil, fmt.Errorf("GPU texture shader: %w", err)
 	}
-	motion, err := gpu.NewShader([]byte(motionShader))
-	if err != nil {
-		shape.Dispose()
-		texture.Dispose()
-		fonts.close()
-		return nil, fmt.Errorf("GPU motion vertex shader: %w", err)
-	}
-	glass, err := newGlassShaders()
-	if err != nil {
-		shape.Dispose()
-		texture.Dispose()
-		motion.Dispose()
-		return nil, err
-	}
-	surface, err := gpu.NewShader([]byte(surfaceShader))
-	if err != nil {
-		shape.Dispose()
-		texture.Dispose()
-		motion.Dispose()
-		glass.close()
-		return nil, fmt.Errorf("GPU surface shader: %w", err)
-	}
-	composition, err := gpu.NewShader([]byte(compositionShader))
-	if err != nil {
-		shape.Dispose()
-		texture.Dispose()
-		motion.Dispose()
-		glass.close()
-		surface.Dispose()
-		return nil, fmt.Errorf("GPU composition shader: %w", err)
-	}
-	ready = true
-	b := newBackend(width, height, scale, options.FontFile, fonts, &resources{shape: shape, texture: texture, motion: motion, glass: glass, surface: surface, composition: composition})
+	b := newBackend(width, height, scale, options.FontFile, fonts, &resources{shape: shape, texture: texture})
 	b.smoothing = options.Smoothing
 	return b, nil
+}
+
+// Only shapes and textures are needed by a plain window. Compile optional
+// effects on the drawing goroutine when first used, once across all layers.
+func loadShader(program **gpu.Shader, source string) error {
+	if *program != nil {
+		return nil
+	}
+	shader, err := gpu.NewShader([]byte(source))
+	if err != nil {
+		return err
+	}
+	*program = shader
+	return nil
 }
 
 func newBackend(width, height int, scale float64, fontFile string, fonts *fontCache, shared *resources) *Backend {
@@ -242,9 +218,11 @@ func (b *Backend) Close() {
 		b.shared.shape.Dispose()
 		b.shared.texture.Dispose()
 		b.shared.images.close()
-		b.shared.motion.Dispose()
-		b.shared.surface.Dispose()
-		b.shared.composition.Dispose()
+		for _, program := range []*gpu.Shader{b.shared.motion, b.shared.surface, b.shared.composition} {
+			if program != nil {
+				program.Dispose()
+			}
+		}
 		for _, program := range b.shared.transitions {
 			program.Dispose()
 		}
@@ -254,7 +232,7 @@ func (b *Backend) Close() {
 	}
 	b.closed = true
 	b.backing, b.target, b.destination = nil, nil, nil
-	b.groups, b.bitmaps = nil, nil
+	b.groups, b.bitmaps, b.textInks = nil, nil, nil
 	b.batchImage, b.clips = nil, nil
 }
 

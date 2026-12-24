@@ -48,6 +48,11 @@ func (b *Backend) transitionUniforms(u map[string]any, effect *fluidui.Transitio
 	u["TransitionAmount"] = float32(0)
 	u["TransitionSoftness"] = float32(.025)
 	u["TransitionParams"] = []float32{0, 0, 0, 0}
+	if effect == nil || effect.Effect != fluidui.TransitionCustom {
+		if err := loadShader(&b.shared.composition, compositionShader); err != nil {
+			return nil, fmt.Errorf("GPU composition shader: %w", err)
+		}
+	}
 	program := b.shared.composition
 	if effect == nil {
 		return program, nil

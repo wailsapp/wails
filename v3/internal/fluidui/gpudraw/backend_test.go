@@ -12,7 +12,11 @@ import (
 // Shader construction parses and validates Kage without opening a window or
 // issuing GPU work. This catches invalid shader code in the ordinary Go suite.
 func TestShadersCompile(t *testing.T) {
-	for name, source := range map[string]string{"shapes": shapeShader, "textures": textureShader, "surface": surfaceShader, "composition": compositionShader} {
+	for name, source := range map[string]string{
+		"shapes": shapeShader, "textures": textureShader, "mixed": mixedTextureShader, "surface": surfaceShader,
+		"composition": compositionShader, "motion": motionShader,
+		"glass downsample": glassDownsampleShader, "glass blur": glassBlurShader, "glass material": glassMaterialShader,
+	} {
 		t.Run(name, func(t *testing.T) {
 			shader, err := gpu.NewShader([]byte(source))
 			if err != nil {

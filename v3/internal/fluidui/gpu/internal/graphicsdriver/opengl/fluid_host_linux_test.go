@@ -37,7 +37,7 @@ func TestHostedFramebufferReplacementPreservesRendererResources(t *testing.T) {
 	recorder := &hostedRecorder{buffers: make(map[uint32]uint32)}
 	g := &Graphics{context: context{ctx: recorder, hosted: true}, state: openGLState{
 		vertexArray: 7, arrayBuffer: 11, elementArrayBuffer: 12, arrayBufferSizeInBytes: 4096,
-		lastProgram: 43, lastUniforms: map[program]*programUniforms{43: {values: map[string][]uint32{"U0": {1, 2, 3}}}},
+		lastProgram: 43, lastUniforms: map[program]*programUniforms{43: {values: [][]uint32{{1, 2, 3}}}},
 	}}
 	screen := &Image{screen: true, framebuffer: &framebuffer{native: 3, viewportWidth: 640, viewportHeight: 480}}
 	offscreen := &Image{texture: 17, framebuffer: &framebuffer{native: 5, viewportWidth: 640, viewportHeight: 480}}

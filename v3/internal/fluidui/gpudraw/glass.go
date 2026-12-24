@@ -234,6 +234,13 @@ func (b *Backend) DrawLiquidGlassGroup(regions []fluidui.GlassRegion, options fl
 	if b.closed || options.ReducedTransparency || !finite(options.Interaction.X) || !finite(options.Interaction.Y) {
 		return false
 	}
+	if b.shared.glass == nil {
+		shaders, err := newGlassShaders()
+		if err != nil {
+			return false
+		}
+		b.shared.glass = shaders
+	}
 	if b.recording() {
 		call := &glassCall{regions: append([]fluidui.GlassRegion(nil), regions...), options: options}
 		if options.Saturation != nil {

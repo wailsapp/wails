@@ -958,7 +958,9 @@ func BeginFrame(graphicsDriver graphicsdriver.Graphics) error {
 
 		// min*Size and maxSize can already be set for testings.
 		if minSourceSize == 0 {
-			minSourceSize = 1024
+			// Small windows often only upload a few glyphs and icons. The
+			// atlas already grows in powers of two to fit larger sources.
+			minSourceSize = 256
 		}
 		if minDestinationSize == 0 {
 			minDestinationSize = 16
