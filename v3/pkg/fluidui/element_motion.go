@@ -89,23 +89,13 @@ func (e Element) OnFrame(step func(seconds float64) bool) Element {
 	if e.Widget == nil || step == nil {
 		return e
 	}
-	previous, previousPending := e.Widget.OnStep, e.Widget.OnStepPending
-	widget := e.Widget
-	var screen *UI // known from the first step, which follows the element being added
-	e.Widget.OnStep = func(view *UI, w *Widget) bool {
-		screen, widget = view, w
-		changed := previous != nil && previous(view, w)
-		if view.ReducedMotion || !view.Visible(w.ID) {
-			return changed
+	if previous := e.Widget.onFrame; previous != nil {
+		e.Widget.onFrame = func(seconds float64) bool {
+			changed := previous(seconds)
+			return step(seconds) || changed
 		}
-		return step(view.AnimationTime) || changed
-	}
-	// Without this the window would go on drawing for an element nobody can see.
-	e.Widget.OnStepPending = func() bool {
-		if screen == nil || previous != nil && (previousPending == nil || previousPending()) {
-			return true
-		}
-		return !screen.ReducedMotion && screen.Visible(widget.ID)
+	} else {
+		e.Widget.onFrame = step
 	}
 	return e
 }

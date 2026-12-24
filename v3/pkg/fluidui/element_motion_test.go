@@ -468,3 +468,23 @@ func TestOnFrameSleepsWhileHidden(t *testing.T) {
 		}
 	}
 }
+
+func TestOnFramePreservesIndependentStepTimers(t *testing.T) {
+	var calls []string
+	e := idText("clock", "tick").
+		OnFrame(func(float64) bool { calls = append(calls, "first"); return true }).
+		OnFrame(func(float64) bool { calls = append(calls, "second"); return false })
+	pending := false
+	e.Widget.OnStep = func(*UI, *Widget) bool { calls = append(calls, "step"); return false }
+	e.Widget.OnStepPending = func() bool { return pending }
+	view := motionUI(t, e)
+	view.Update(0)
+	if !view.HasPendingTimers() || len(calls) != 3 || calls[0] != "step" || calls[1] != "first" || calls[2] != "second" {
+		t.Fatalf("a quiet step stopped the clock: %v", calls)
+	}
+	pending, e.Widget.Hidden = true, true
+	view.Update(0)
+	if !view.HasPendingTimers() || len(calls) != 4 || calls[3] != "step" {
+		t.Fatalf("a hidden clock stopped its independent timer: %v", calls)
+	}
+}

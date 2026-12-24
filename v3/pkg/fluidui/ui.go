@@ -355,6 +355,9 @@ type Widget struct {
 	// hosts polling; false allows event waiting once other work has settled.
 	// OnStep still runs on every update, including input and invalidation.
 	OnStepPending func() bool
+	// Element.OnFrame runs only while visible and motion is enabled. Keep
+	// it separate from OnStep, whose timers can run even when hidden.
+	onFrame func(float64) bool
 	// svgPlay is how far an image's SVG animation has played.
 	svgPlay svgPlayback
 	// shimmer sweeps a highlight across the widget's text; see Element.Shimmer.

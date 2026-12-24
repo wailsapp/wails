@@ -279,6 +279,9 @@ func (ui *UI) Update(elapsed time.Duration) bool {
 		if w.OnStep != nil && w.OnStep(ui, w) {
 			changed = true
 		}
+		if w.onFrame != nil && !ui.ReducedMotion && ui.visible(w) && w.onFrame(ui.AnimationTime) {
+			changed = true
+		}
 		if !ui.visible(w) {
 			continue
 		}

@@ -71,10 +71,10 @@ func idNewStatusDot(id string, props StatusDotProps) Element {
 	s.root.component = &componentHooks{name: "status dot", paint: func(r *Renderer, _ *Widget, b Rect) { s.paint(r, b) },
 		tabStop: func(*UI, *Widget) bool { return false }, hoverOnly: true}
 	s.setLabel(props.Label)
-	root := Element{Widget: s.root}.OnFrame(func(float64) bool { return s.pulse })
 	// Only a pulse that shows needs frames; a still dot lets the window sleep.
-	s.root.OnStepPending = func() bool { return s.pulse && !s.ui.ReducedMotion && s.ui.effectOnscreen(s.root) }
-	return mounted(root, s, func(ui *UI) { s.ui = ui }, nil)
+	pulsing := func(ui *UI, w *Widget) bool { return s.pulse && !ui.ReducedMotion && ui.effectOnscreen(w) }
+	s.root.component.step, s.root.component.stepPending = pulsing, pulsing
+	return mounted(Element{Widget: s.root}, s, func(ui *UI) { s.ui = ui }, nil)
 }
 
 // Root returns the dot's widget.

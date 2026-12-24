@@ -26,7 +26,7 @@ func (ui *UI) HasPendingTimers() bool {
 		if !ui.visible(w) {
 			continue
 		}
-		if ui.shimmerPending(w) {
+		if w.onFrame != nil && !ui.ReducedMotion || ui.shimmerPending(w) {
 			return true
 		}
 		if e := w.effects; e != nil && (e.hover.pending() || e.focus.pending() || e.checked.pending() || e.pressed.pending() || e.indeterminate.pending() || e.disabled.pending()) {
