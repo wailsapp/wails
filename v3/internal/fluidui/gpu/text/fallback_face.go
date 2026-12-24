@@ -114,7 +114,7 @@ func NewFallbackFace(primary *GoTextFace, resolve func([]rune) *GoTextFace) (*Fa
 	if primary == nil || primary.Source == nil || !primary.direction().isHorizontal() {
 		return nil, fmt.Errorf("text: fallback requires a horizontal primary face")
 	}
-	return &FallbackFace{primary: primary, resolve: resolve, lines: newCache[string, *fallbackLine](512)}, nil
+	return &FallbackFace{primary: primary, resolve: resolve, lines: newTextCache[string, *fallbackLine](512)}, nil
 }
 
 func (f *FallbackFace) Metrics() Metrics     { return f.primary.Metrics() }

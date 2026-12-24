@@ -427,8 +427,8 @@ func newGoTextFaceSourceWithAxes(face *font.Face, axes []VariationAxis) *GoTextF
 	s.addr = s
 	s.metadata = metadataFromFace(face)
 	s.variationAxes = axes
-	s.outputCache = newCache[goTextOutputCacheKey, *goTextOutputCacheValue](512)
-	s.chunkPlanCache = newCache[chunkPlanKey, []chunk.Chunk](512)
+	s.outputCache = newTextCache[goTextOutputCacheKey, *goTextOutputCacheValue](512)
+	s.chunkPlanCache = newTextCache[chunkPlanKey, []chunk.Chunk](512)
 	// 4 is an arbitrary number, which should not cause troubles.
 	s.shaper.SetFontCacheSize(4)
 	s.initUnscaledMetrics()
