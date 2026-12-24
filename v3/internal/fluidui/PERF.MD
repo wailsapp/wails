@@ -16,7 +16,7 @@ with `-tags production`, read a few seconds after it settles.
 Baseline: v3.2.0 (`4dadd1189`). Machine: Linux amd64, 2 cores, Xvfb, GTK 4.14, Mesa
 llvmpipe, 540 fonts installed. There is no GPU, so drawing and its textures are charged to
 the process. Read total CPU and RSS here as comparisons, not as what a desktop shows.
-The figures in sections 1 and 2 are from this Linux software renderer. Sections 3 and 4
+The figures in sections 1 and 2 are from this Linux software renderer. Sections 3–5
 cover hardware GPUs on separate Linux and Windows machines.
 
 ## 1. Fonts (done)
@@ -212,7 +212,112 @@ including FreeType hinting. Atomic replacement of a mapped file was skipped on
 Windows. The installed-font test failed for six colour emoji cases with Segoe UI
 Emoji on both revisions. Arabic, Japanese and Devanagari passed on both.
 
-## 5. CPU still to look at
+## 5. Icon grids, SVG decoding and interactive workloads
+
+This round compares `85f14e96f` with `f7297ba83` on `perf/fluidui-fonts`.
+The baseline already includes the font, scheduling and graphics changes above.
+The tests used the Linux OpenGL and Windows Direct3D 11 machines and production
+flags from sections 3 and 4. The Mac build was cross-compiled only.
+
+### A 420×220 window with 24 icons
+
+Replace the starter's content with the first 24 icons from `lucide.All()` in
+catalogue order. Use `fluidui.NewIcon(icon, fluidui.IconOptions{})` in three
+`FlexRow` elements of eight icons each, with a gap of 6. Put the rows in a
+`FlexColumn` with a gap of 4 and padding of 20.
+
+Alternate the two builds, discard one warm-up per build, and take the median
+of three runs. Read process memory and CPU at three seconds, before any manual
+collection. CPU is cumulative process time since launch.
+
+| Platform and metric | Before | After |
+|---|---:|---:|
+| Linux RSS | 351.6 MiB | 168.5 MiB |
+| Linux PSS | 304.8 MiB | 121.5 MiB |
+| Linux CPU | 690 ms | 520 ms |
+| Windows working set | 231.8 MiB | 80.8 MiB |
+| Windows private bytes | 343.0 MiB | 135.7 MiB |
+| Windows CPU | 406 ms | 313 ms |
+
+The graphics command queue grew while drawing uncached icons. Each command
+kept a slice of the vertex array just to count its elements. When the array
+grew, commands still pointed at earlier copies, even after they returned to
+the pool. Commands now keep a count and release references on successful
+completion. The queue drops unusually large buffers after one-off bursts
+and retains storage for recurring workloads.
+
+Vector fills also submitted duplicate endpoints and triangles with two
+identical vertices. Sharing endpoints and omitting those triangles reduced
+the first frame from 7,422,240 to 1,489,632 vertex floats. Nine framebuffer
+comparisons covering 72 icons at 1×, 1.25× and 2× on Linux software OpenGL
+were byte-identical, including fractional placement and partial opacity.
+
+In a separate Linux run with forced collection, the icon grid's live Go heap
+at six seconds fell from 158.6 to 4.1 MiB. Windows median heap at four seconds
+fell from 158.3 to 3.7 MiB. The plain Linux text starter showed no comparable
+gain. Median RSS went from 134.2 to 136.6 MiB and startup CPU from 450 to
+440 ms, with 33.5 MiB of anonymous PSS in both builds. The large savings
+depend on the vector workload.
+
+### SVG and per-frame allocations
+
+The workspace probe imports the gallery, which decodes the animated Wails
+logo during package initialisation. Its 1291×314 still image previously
+allocated a full floating-point buffer for each item and repeatedly resolved
+the same mask geometry and gradients. Each decode now reuses an item buffer,
+and each mask resolves those inputs once per sample time.
+
+Across three processes per build, each decoding the logo once to warm up and
+three more times for measurement, median Linux decode time fell from 310 to
+118 ms. Cumulative allocations fell from 221.4 to 31.1 MiB per decode. The
+resulting RGBA bytes matched. To measure the fixture from `v3`, run
+
+```sh
+go test -tags fluidui -run '^$' -bench BenchmarkDecodeAnimatedSVG -benchmem ./pkg/fluidui
+```
+
+Batch draws reuse clip uniforms. Plain accessibility nodes avoid an extra
+heap allocation for a component callback, and the Linux AT-SPI bridge sizes
+its snapshot storage from the supplied tree. In `BenchmarkAccessibilityTree/1000`
+the tree went from 1,013 allocations and 762 KB per snapshot to 13 allocations
+and 378 KB. The published nodes still have detached storage.
+
+For the starter changing a label on each of 300 updates, median bytes allocated
+per update fell from 26,949 to 23,133 on Linux and from 21,845 to 18,086 on
+Windows. Process CPU times overlapped across the three runs per build. An
+empty Linux `View.Update` callback without a `NextUpdate` deadline still cost
+about 740 ms of CPU in five seconds. It kept requesting presentation at the
+display rate even when nothing needed repainting.
+
+### Linux workspace
+
+From `v3`, run the workspace probe with
+
+```sh
+go run -tags fluidui,production ./internal/fluidui/wailsui/cmd/nativeperf \
+  -demand -workloads -resizes 30 -allocs /tmp/workspace.allocs
+go tool pprof -top -inuse_space /tmp/workspace.allocs
+```
+
+In three alternating runs per build, the median sampled live heap after
+collection following 30 resizes fell from 66.1 to 21.2 MiB. The allocation
+profile also includes startup. The phase counters below cover only the
+named work and report median totals over three runs on a shared desktop.
+
+| Workload | Allocated before | Allocated after | CPU before | CPU after |
+|---|---:|---:|---:|---:|
+| 30 resizes | 90.6 MiB | 45.3 MiB | 668 ms | 462 ms |
+| 120 scrolls | 63.0 MiB | 55.7 MiB | 1,042 ms | 1,028 ms |
+| 120 edit, undo and redo operations | 81.7 MiB | 75.7 MiB | 1,020 ms | 1,119 ms |
+| 60 dock, float, hide and reopen operations | 46.3 MiB | 41.9 MiB | 646 ms | 619 ms |
+| 60 interrupted structural morphs | 148.0 MiB | 137.9 MiB | 967 ms | 1,005 ms |
+
+Only resizing showed a clear CPU reduction in this run. Editing CPU ranged
+from 889 to 1,160 ms before and 1,099 to 1,190 ms after. Repeat on an idle
+desktop to check the higher median. Interrupted morphs still allocated about
+2.3 MiB per operation.
+
+## 6. CPU still to look at
 
 - **A frame that paints nothing is still presented.** `hostedWindow.update` forces the
   final draw and the present, so a pending timer, a held button or an `Update` with no
@@ -226,7 +331,7 @@ Emoji on both revisions. Arabic, Japanese and Devanagari passed on both.
 - Settings are still polled every second by each window. On macOS that runs on the main
   thread. Notifications from the system would remove it.
 
-## 6. Memory still to look at
+## 7. Memory still to look at
 
 - Each window keeps two copies of its picture on the GPU: the renderer's target and
   `Stage.frameBacking`. At 3840x2160 one copy is about 33 MB.
