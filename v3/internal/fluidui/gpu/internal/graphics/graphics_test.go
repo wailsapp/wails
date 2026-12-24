@@ -28,6 +28,12 @@ func TestInternalImageSize(t *testing.T) {
 		{256, 255},
 		{256, 256},
 		{512, 257},
+		{1024, 1023},
+		{1024, 1024},
+		{1088, 1025},
+		{1920, 1920},
+		{2944, 2944},
+		{4096, 4096},
 	}
 
 	for _, testCase := range testCases {

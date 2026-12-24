@@ -65,7 +65,10 @@ func growGlassTarget(target **gpu.Image, width, height int) {
 		width, height = max(width, old.X), max(height, old.Y)
 		(*target).Dispose()
 	}
-	*target = gpu.NewImage((width+63)/64*64, (height+63)/64*64)
+	// A large scratch image on an atlas can keep the entire page alive
+	// after the effect ends if even one small neighbour is still in use.
+	size := image.Pt((width+63)/64*64, (height+63)/64*64)
+	*target = gpu.NewImageWithOptions(image.Rectangle{Max: size}, &gpu.NewImageOptions{Unmanaged: size.X*size.Y >= largeGroupPixels})
 }
 
 func glassOptics(options fluidui.GlassOptions) (thickness, bevel float64) {
@@ -114,7 +117,7 @@ func (b *Backend) captureGlassBackdrop(area image.Rectangle) {
 	b.glass.snapshot.Clear()
 	b.captureGlassLayer(b.target, image.Point{}, area)
 	for depth := 0; depth < b.groupDepth; depth++ {
-		b.captureGlassLayer(b.groups[depth], b.groupOrigins[depth], area)
+		b.captureGlassLayer(b.groups[depth], b.groupScopes[depth].origin, area)
 	}
 }
 

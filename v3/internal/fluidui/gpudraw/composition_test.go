@@ -60,3 +60,52 @@ func TestAZoomDrawsAtAFewScales(t *testing.T) {
 		t.Fatalf("a faded group is supersampled at %v", k)
 	}
 }
+
+func TestRetainedFramesReleaseLargeCompositionTargets(t *testing.T) {
+	b, err := New(1320, 900, 1, "../assets/Inter.ttf")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer b.Close()
+	frame := func(large, small bool) {
+		b.BeginFrame()
+		b.Clear(color.Black)
+		box := fluidui.Rect{W: 60, H: 60}
+		fill := func() { b.Fill(box, 0, color.NRGBA{R: 255, A: 255}) }
+		if large {
+			b.Opacity(.5, func() { b.Opacity(.5, fill) })
+		}
+		if small {
+			b.Compose(box, fluidui.Composition{Opacity: .5}, fill)
+		}
+		b.EndFrame()
+	}
+	frame(true, true)
+	outer, inner := b.groups[0], b.groups[1]
+	outerBounds, innerBounds := outer.Bounds(), inner.Bounds()
+	frame(true, true)
+	if b.groups[0] != outer || b.groups[1] != inner {
+		t.Fatal("a smaller sibling or a dry recording discarded an active group")
+	}
+	frame(false, true)
+	if b.groups[0] != nil || b.groups[1] != nil || outer.SubImage(outerBounds) != nil || inner.SubImage(innerBounds) != nil {
+		t.Fatal("the small sibling kept the full-window targets alive")
+	}
+	frame(false, true)
+	small := b.groups[0]
+	if small == nil || small.Bounds().Dx() != 64 {
+		t.Fatal("small group did not recreate a bounded target")
+	}
+	frame(false, false)
+	if b.groups[0] != small {
+		t.Fatal("small target discarded between effects")
+	}
+	frame(true, false)
+	if b.groups[0] == nil || b.groups[1] == nil {
+		t.Fatal("nested groups did not return after eviction")
+	}
+	frame(false, false)
+	if err := b.Resize(1600, 1000); err != nil {
+		t.Fatal(err)
+	}
+}

@@ -76,7 +76,7 @@ type Backend struct {
 	groups              []*gpu.Image
 	groupDepth          int
 	portalDepth         int
-	groupOrigins        []image.Point
+	groupScopes         []groupScope
 	origin              image.Point
 	bitmaps             map[*image.RGBA]*gpu.Image
 	closed              bool
@@ -184,11 +184,7 @@ func (b *Backend) Resize(width, height int) error {
 	target := backing.SubImage(image.Rect(0, 0, width, height)).(*gpu.Image)
 	if backing != b.backing {
 		b.backing.Dispose()
-		for _, group := range b.groups {
-			group.Dispose()
-		}
-		clear(b.groups)
-		b.groups = b.groups[:0]
+		b.disposeGroups()
 	}
 	b.backing, b.target, b.destination = backing, target, target
 	b.width, b.height = width, height
@@ -206,9 +202,7 @@ func (b *Backend) Close() {
 	b.glass.close()
 	b.glass = nil
 	b.backing.Dispose()
-	for _, target := range b.groups {
-		target.Dispose()
-	}
+	b.disposeGroups()
 	for _, texture := range b.bitmaps {
 		texture.Dispose()
 	}
@@ -233,7 +227,7 @@ func (b *Backend) Close() {
 	}
 	b.closed = true
 	b.backing, b.target, b.destination = nil, nil, nil
-	b.groups, b.bitmaps, b.textInks = nil, nil, nil
+	b.bitmaps, b.textInks = nil, nil
 	b.batchImage, b.clips = nil, nil
 }
 

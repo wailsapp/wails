@@ -9,6 +9,41 @@ import (
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
 )
 
+// Keep small groups cached between effects. A megapixel of RGBA already
+// costs 4 MiB, and nested opacity effects need a separate target per depth.
+const largeGroupPixels = 1 << 20
+
+type groupScope struct {
+	origin image.Point
+	peak   image.Point // largest width and height needed at this depth this frame
+}
+
+func (b *Backend) disposeGroups() {
+	for _, target := range b.groups {
+		if target != nil {
+			target.Dispose()
+		}
+	}
+	b.groups, b.groupScopes = nil, nil
+}
+
+// A retained recording contains drawing commands, not the temporary pixels
+// used to composite them. Once replay finishes, drop large targets that the
+// current frame no longer needs. Keep room for small size changes during a
+// transition, including groups measured but not repainted this frame.
+func (b *Backend) trimGroups() {
+	for depth, target := range b.groups {
+		if target == nil {
+			continue
+		}
+		size, peak := target.Bounds().Size(), b.groupScopes[depth].peak
+		if pixels := size.X * size.Y; pixels >= largeGroupPixels && pixels > 4*peak.X*peak.Y {
+			target.Dispose()
+			b.groups[depth] = nil
+		}
+	}
+}
+
 // Compose keeps captures bounded to the supplied region. Targets are reused at
 // each nesting depth in 64-pixel buckets; translation does not reallocate them.
 func (b *Backend) Compose(bounds fluidui.Rect, options fluidui.Composition, draw func()) {
@@ -42,15 +77,14 @@ func (b *Backend) compose(bounds fluidui.Rect, options fluidui.Composition, draw
 	depth := b.groupDepth
 	if depth == len(b.groups) {
 		b.groups = append(b.groups, nil)
-		b.groupOrigins = append(b.groupOrigins, image.Point{})
+		b.groupScopes = append(b.groupScopes, groupScope{})
 	}
 	growGlassTarget(&b.groups[depth], area.Dx(), area.Dy())
 	previous, origin, clips := b.destination, b.origin, b.clips
 	b.destination, b.origin, b.clips = b.groups[depth].SubImage(image.Rect(0, 0, area.Dx(), area.Dy())).(*gpu.Image), area.Min, nil
-	for len(b.groupOrigins) <= depth {
-		b.groupOrigins = append(b.groupOrigins, image.Point{})
-	}
-	b.groupOrigins[depth] = area.Min
+	scope := &b.groupScopes[depth]
+	scope.origin = area.Min
+	scope.peak = image.Pt(max(scope.peak.X, area.Dx()), max(scope.peak.Y, area.Dy()))
 	if !b.dry {
 		b.destination.Clear()
 		b.shared.stats.DrawCalls++

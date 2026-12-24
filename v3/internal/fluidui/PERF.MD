@@ -364,6 +364,46 @@ A separate run of `nativeperf -gallery -workloads -demand -resizes 60` at
 41.55 ms to 24.40 ms at the median and from 46.76 ms to 26.48 ms at p95.
 CPU profiling was enabled during resize in both runs.
 
+### Releasing large composition targets
+
+The next comparison starts at `8b6f0e994`. On the same M4 Max, the 1440 × 900
+gallery renders at 2880 × 1800 physical pixels. Three nested opacity effects
+during startup left three full-window scratch targets allocated after the
+animation ended. Small neighbours on shared texture pages could keep an entire
+page alive. The renderer and the independent presentation copy each needed
+2944 × 1920 pixels after resize padding, but each took 4096 × 2048 on the GPU.
+
+Large scratch targets now get separate textures. At the end of each retained
+frame the renderer releases targets of at least one megapixel when their area
+exceeds four times the space needed at that depth. The presentation copy also
+uses a dedicated texture. Standalone dimensions of 1024 pixels or more round
+up to multiples of 64. Packed atlas pages keep their power-of-two sizes.
+
+| Components on Metal | Before | After |
+| --- | ---: | ---: |
+| Peak sampled physical footprint | 815 MiB | 705 MiB |
+| Physical footprint at 3 s | 807 MiB | 702 MiB |
+| Physical footprint at 8 s | 454 MiB | 288 MiB |
+| Physical footprint at 12 s | 454 MiB | 288 MiB |
+| RSS at 12 s | 242 MiB | 242 MiB |
+| CPU with no input, seconds 8–12, one core | 0.14% | 0.14% |
+
+Sample the stock production builds every 100 ms for 12 seconds and take the
+median of three alternating launches per build after warm-up. On the last
+launch of each, `vmmap -summary` reported 211.7 MiB and 61.8 MiB respectively
+in resident IOAccelerator graphics memory. RSS alone misses those savings.
+
+The same 300-update scroll probe as above measured 12.03 ms before and
+12.22 ms after at the median, with p95 at 14.68 ms and 14.60 ms. The
+60-resize `nativeperf` run without profiling measured 24.89 ms and 24.94 ms
+at the median. The scroll medians varied from 11.94 to 12.56 ms across the
+six runs.
+
+Across 20 paired light and dark gallery captures, 1,332 pixels differed by
+one level in an 8-bit channel. None differed by more. The nested opacity
+test also checked the bottom-right pixel after releasing and recreating
+the targets, and compared each retained frame with a full replay.
+
 ## 7. GGUIX million-row table on Linux
 
 [Justin Israel's comparison](https://github.com/justinfx/go-gui-experiments/wiki/Addendum-Wails-FluidUI)
