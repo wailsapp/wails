@@ -25,15 +25,15 @@ var productName string
 // devicePolicy decides what a window's device has to be. The environment is a
 // choice for this launch and selects a software driver. One remembered from the
 // dialog only accepts a software device if that is what the machine gives, and so
-// does wails3 shot, which is a picture for a developer and works with no GPU: without
-// one of these, hardware is required, so a machine with a GPU never gets here
-// differently.
+// does a picture for a developer, which works with no GPU: one wails3 shot asks for,
+// or one a tool such as wails3 edit shot draws in its own window. Without one of
+// these, hardware is required, so a machine with a GPU never gets here differently.
 func devicePolicy(app *application.App) (*gpudevice.Policy, error) {
 	_, shot := uihost.RequestedShot()
 	switch {
 	case gpudevice.SoftwareRequested():
 		return gpudevice.Configure(true)
-	case shot, softwareRemembered(app):
+	case shot, uihost.SoftwareDeviceAccepted(), softwareRemembered(app):
 		return gpudevice.ConfigureAccepting()
 	}
 	return gpudevice.Configure(false)
