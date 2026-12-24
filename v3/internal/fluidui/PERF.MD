@@ -16,8 +16,8 @@ with `-tags production`, read a few seconds after it settles.
 Baseline: v3.2.0 (`4dadd1189`). Machine: Linux amd64, 2 cores, Xvfb, GTK 4.14, Mesa
 llvmpipe, 540 fonts installed. There is no GPU, so drawing and its textures are charged to
 the process. Read total CPU and RSS here as comparisons, not as what a desktop shows.
-The figures in sections 1 and 2 are from this Linux software renderer. Sections 3–5
-cover hardware GPUs on separate Linux and Windows machines.
+The figures in sections 1 and 2 are from this Linux software renderer. Sections 3–6
+cover hardware GPUs on separate Linux, Windows and macOS machines.
 
 ## 1. Fonts (done)
 
@@ -88,7 +88,7 @@ portal, so it shows the second cause; one that has a portal did not wake for it.
 The earlier measurements used a software renderer. These runs used Fedora Linux
 on a Ryzen 9 3950X, Go 1.27.5, GTK 4.24, Wayland with Xwayland and an NVIDIA
 GeForce RTX 4070 SUPER. The application reported hardware OpenGL. See section 4
-for the Windows runs. The macOS build has only been cross-compiled.
+for the Windows runs and section 6 for the Components template on macOS.
 
 Build from the `v3` directory with
 `go build -tags fluidui,production -o /tmp/starter ./examples/fluidui-starter`.
@@ -317,7 +317,54 @@ from 889 to 1,160 ms before and 1,099 to 1,190 ms after. Repeat on an idle
 desktop to check the higher median. Interrupted morphs still allocated about
 2.3 MiB per operation.
 
-## 6. CPU still to look at
+## 6. Components on macOS with Metal
+
+The baseline here is `4a9a4b38c` on this branch. Both builds ran on the same
+Apple M4 Max with macOS 27.0.1, Go 1.26.10, `fluidui,production` and verified
+hardware Metal. The Components template opened at its default 1440 × 900.
+The table gives medians of three alternating runs per build after warm-up.
+The Go heap was measured separately after a collection four seconds after launch.
+
+| Components | Before | After |
+| --- | ---: | ---: |
+| Physical footprint at 3 s | 991 MiB | 807 MiB |
+| Physical footprint at 8 s | 865 MiB | 456 MiB |
+| Live Go heap at 4 s | 98.9 MiB | 44.6 MiB |
+| CPU time through 3 s | 3.12 s | 2.07 s |
+| CPU with no input, seconds 3–8, one core | 44.2% | 27.1% |
+| Scroll interval, median | 30.55 ms | 12.77 ms |
+| Scroll interval, p95 | 33.36 ms | 16.70 ms |
+| Go allocations per scroll update | 10.47 MiB | 3.66 MiB |
+
+The console used to request updates continuously. It now requests them during
+the slide animation or while output is queued. The shell reader wakes the window
+after a write. The first few seconds still include startup work. In a separate
+20-second run per build, CPU use from seconds 10 to 20 fell from 23.9% to
+0.09% of one core.
+
+The offscreen PDF viewer used to render a page and thumbnails at startup. The
+gallery now reserves the same space and opens the document on first view. The
+viewer stays mounted on subsequent visits, so the initial memory saving depends
+on which sections have been opened.
+
+Scrolling used to send every accessibility property to AppKit on every update.
+The adapter still publishes the full Go snapshot for queries and notifications.
+It compares native values, parent-relative frames and child lists before calling
+AppKit setters. In separate profiles of the same 300 scroll updates,
+`publishAccessibility` fell from 4.98 s (59% of CPU samples) to 0.47 s (13%).
+
+For the scroll probe, drive each window continuously after three seconds and
+call `ScrollTo` in 16-point steps between 0 and 1,200 and back twice. Time all
+300 intervals between update callbacks per run, without a profiler. Across the
+three runs, intervals over 16.67 ms fell from 900 of 900 to 50 of 900.
+
+A separate run of `nativeperf -gallery -workloads -demand -resizes 60` at
+1100 × 760 measured median acknowledgement times of 29.87 ms before and
+11.21 ms after for 120 precise scroll events. The 60 resizes went from
+41.55 ms to 24.40 ms at the median and from 46.76 ms to 26.48 ms at p95.
+CPU profiling was enabled during resize in both runs.
+
+## 7. CPU still to look at
 
 - **A frame that paints nothing is still presented.** `hostedWindow.update` forces the
   final draw and the present, so a pending timer, a held button or an `Update` with no
@@ -331,7 +378,7 @@ desktop to check the higher median. Interrupted morphs still allocated about
 - Settings are still polled every second by each window. On macOS that runs on the main
   thread. Notifications from the system would remove it.
 
-## 7. Memory still to look at
+## 8. Memory still to look at
 
 - Each window keeps two copies of its picture on the GPU: the renderer's target and
   `Stage.frameBacking`. At 3840x2160 one copy is about 33 MB.

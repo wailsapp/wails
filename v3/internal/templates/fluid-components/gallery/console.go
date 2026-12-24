@@ -43,6 +43,8 @@ type quakeConsole struct {
 	// closedOpacity is the root's opacity while the console is closed.
 	closedOpacity float64
 	output        chan []byte
+	wake          func()
+	done          chan struct{}
 	pending       []byte
 	lastCR        bool
 }
@@ -53,7 +55,7 @@ var promptMarker = []byte("__FLUIDUI_PROMPT_7F4C1A__")
 const maxConsolePNGBytes = 64 << 20
 
 func (d *Demo) addConsole() error {
-	c := &quakeConsole{ui: d.UI, output: make(chan []byte, 128), columns: 110, rows: 20}
+	c := &quakeConsole{ui: d.UI, output: make(chan []byte, 128), done: make(chan struct{}), columns: 110, rows: 20}
 	root := fluidui.NewFlex(fluidui.FlexStyle{
 		Direction: fluidui.Column, Position: fluidui.Absolute, Left: fluidui.Px(0), Top: fluidui.Px(0),
 		Width: fluidui.Percent(100), Height: fluidui.Percent(48), MinHeight: fluidui.Px(230), MaxHeight: fluidui.Px(500),
@@ -93,6 +95,18 @@ func (d *Demo) ToggleConsole() {
 	if d.console != nil {
 		d.console.toggle()
 	}
+}
+
+// SetConsoleWake connects the shell reader to the window before the first
+// shell starts. The reader wakes the window only after queueing output.
+func (d *Demo) SetConsoleWake(wake func()) { d.console.wake = wake }
+
+// NextUpdate lets the gallery sleep between input events and shell writes.
+func (d *Demo) NextUpdate() time.Duration {
+	if c := d.console; c != nil && (c.animating || len(c.output) > 0) {
+		return 0
+	}
+	return -1
 }
 
 // Tick drains process output and advances the interruptible slide animation.
@@ -334,7 +348,7 @@ func (c *quakeConsole) startShell() {
 	if c.shell != nil {
 		return
 	}
-	shell, err := startShell(c.output, c.columns, c.rows)
+	shell, err := startShell(outputWriter{output: c.output, done: c.done, wake: c.wake}, c.columns, c.rows)
 	if err != nil {
 		_, _ = c.terminal.Write([]byte("\r\n\x1b[31m" + err.Error() + "\x1b[0m\r\n"))
 		return
@@ -553,6 +567,10 @@ func (c *quakeConsole) commandFinished() {
 }
 
 func (c *quakeConsole) close() {
+	if c.done != nil {
+		close(c.done)
+		c.done = nil
+	}
 	if c.shell != nil {
 		c.shell.close()
 		c.shell = nil
@@ -565,7 +583,7 @@ type shellSession struct {
 	windows bool
 }
 
-func startShell(output chan<- []byte, columns, rows int) (*shellSession, error) {
+func startShell(output outputWriter, columns, rows int) (*shellSession, error) {
 	var command *exec.Cmd
 	windows := runtime.GOOS == "windows"
 	if windows {
@@ -585,7 +603,9 @@ func startShell(output chan<- []byte, columns, rows int) (*shellSession, error) 
 		for {
 			n, err := terminal.Read(buffer)
 			if n > 0 {
-				output <- append([]byte(nil), buffer[:n]...)
+				if _, err := output.Write(buffer[:n]); err != nil {
+					return
+				}
 			}
 			if err != nil {
 				return
@@ -594,7 +614,7 @@ func startShell(output chan<- []byte, columns, rows int) (*shellSession, error) 
 	}()
 	go func() {
 		if err := waitHostProcess(command); err != nil {
-			output <- []byte(fmt.Sprintf("\r\n\x1b[31mshell exited: %v\x1b[0m\r\n", err))
+			_, _ = fmt.Fprintf(output, "\r\n\x1b[31mshell exited: %v\x1b[0m\r\n", err)
 		}
 	}()
 	return &shellSession{command: command, pty: terminal, windows: windows}, nil
@@ -637,10 +657,26 @@ func (s *shellSession) interrupt() {
 	_ = s.writeInput("\x03")
 }
 
-type outputWriter struct{ output chan<- []byte }
+type outputWriter struct {
+	output chan<- []byte
+	done   <-chan struct{}
+	wake   func()
+}
 
 func (w outputWriter) Write(p []byte) (int, error) {
-	copyOfP := append([]byte(nil), p...)
-	w.output <- copyOfP
-	return len(p), nil
+	// Prefer shutdown even when the queue still has space.
+	select {
+	case <-w.done:
+		return 0, io.ErrClosedPipe
+	default:
+	}
+	select {
+	case <-w.done:
+		return 0, io.ErrClosedPipe
+	case w.output <- append([]byte(nil), p...):
+		if w.wake != nil {
+			w.wake()
+		}
+		return len(p), nil
+	}
 }

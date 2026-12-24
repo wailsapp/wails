@@ -4,6 +4,7 @@ package macos
 
 import (
 	"fmt"
+	"slices"
 	"sync"
 	"sync/atomic"
 
@@ -31,12 +32,15 @@ type elementState struct {
 	node       fluidui.AccessibilityNode
 }
 type element struct {
-	object objc.ID
-	owner  *Adapter
-	id     fluidui.AccessibilityID
-	state  atomic.Pointer[elementState]
-	node   fluidui.AccessibilityNode
-	alive  atomic.Bool
+	object         objc.ID
+	owner          *Adapter
+	id             fluidui.AccessibilityID
+	state          atomic.Pointer[elementState]
+	node           fluidui.AccessibilityNode
+	parent, window objc.ID
+	frame          fluidui.Rect
+	children       []objc.ID
+	alive          atomic.Bool
 }
 type nativeAdapter struct {
 	outline    outlineContent
@@ -45,6 +49,7 @@ type nativeAdapter struct {
 	elements   map[fluidui.AccessibilityID]*element
 	order      []fluidui.AccessibilityID
 	viewBounds rect
+	children   []objc.ID
 }
 
 func mainThread() bool {
@@ -88,6 +93,7 @@ func (n *nativeAdapter) publish(nodes []fluidui.AccessibilityNode) error {
 	changes := publicationChanges{branches: make(map[fluidui.AccessibilityID]bool, len(nodes))}
 	children := make(map[fluidui.AccessibilityID][]objc.ID)
 	bounds := objc.Send[rect](n.view, sel("bounds"))
+	window := objc.Send[objc.ID](n.view, sel("window"))
 	hostLayoutChanged := len(n.order) != len(nodes) || n.viewBounds != bounds
 	for i, node := range nodes {
 		orderChanged := i >= len(n.order) || n.order[i] != node.ID
@@ -100,13 +106,23 @@ func (n *nativeAdapter) publish(nodes []fluidui.AccessibilityNode) error {
 			nativeElements.Store(object, e)
 		}
 		changes.add(e.node, node, orderChanged)
-		n.updateElement(e, node)
+		n.updateElement(e, node, window)
 		children[node.Parent] = append(children[node.Parent], e.object)
 	}
 	for id, e := range n.elements {
-		setChildren(e.object, children[id])
+		// Outlines append native cells and columns below. Restore their semantic
+		// children first, including when a surviving ID loses its outline role.
+		_, hadCell := n.outline.rows[id]
+		if e.node.Role == fluidui.AccessibilityTree || e.node.Role == fluidui.AccessibilityTreeItem ||
+			hadCell || n.outline.columns[id] != nil || !slices.Equal(e.children, children[id]) {
+			setChildren(e.object, children[id])
+			e.children = children[id]
+		}
 	}
-	setChildren(n.view, children[0])
+	if !slices.Equal(n.children, children[0]) {
+		setChildren(n.view, children[0])
+		n.children = children[0]
+	}
 	n.updateOutlineContent(nodes)
 	for id, e := range n.elements {
 		if _, present := changes.branches[id]; !present {
@@ -155,7 +171,7 @@ func (n *nativeAdapter) focusedElement() (uintptr, error) {
 	return 0, nil
 }
 
-func (n *nativeAdapter) updateElement(e *element, node fluidui.AccessibilityNode) {
+func (n *nativeAdapter) updateElement(e *element, node fluidui.AccessibilityNode, window objc.ID) {
 	parent := n.view
 	var parentNode fluidui.AccessibilityNode
 	b := node.Bounds
@@ -170,19 +186,53 @@ func (n *nativeAdapter) updateElement(e *element, node fluidui.AccessibilityNode
 	}
 	node = node.Clone()
 	e.state.Store(&elementState{actions: node.Actions, focusable: nativeFocusWritable(node, parentNode), expandable: node.Expanded != "", node: node})
-	objc.Send[struct{}](e.object, sel("setAccessibilityParent:"), parent)
-	window := objc.Send[objc.ID](n.view, sel("window"))
-	objc.Send[struct{}](e.object, sel("setAccessibilityWindow:"), window)
-	objc.Send[struct{}](e.object, sel("setAccessibilityTopLevelUIElement:"), window)
-	objc.Send[struct{}](e.object, sel("setAccessibilityRole:"), nsString(nativeRole(node)))
-	objc.Send[struct{}](e.object, sel("setAccessibilityLabel:"), nsString(node.Name))
-	objc.Send[struct{}](e.object, sel("setAccessibilityHelp:"), nsString(node.Description))
-	objc.Send[struct{}](e.object, sel("setAccessibilityEnabled:"), !node.Disabled)
-	objc.Send[struct{}](e.object, sel("setAccessibilityFrameInParentSpace:"), rect{point{b.X, b.Y}, size{b.W, b.H}})
-	objc.Send[struct{}](e.object, sel("setAccessibilitySubrole:"), nsString(nativeSubrole(node)))
-	objc.SendSuper[struct{}](e.object, sel("setAccessibilitySelected:"), node.Selected == fluidui.AccessibilityTrue)
-	setNativeValue(e.object, node)
+	// Keep the detached snapshot above current for native queries, even when
+	// scrolling only moved an ancestor and no AppKit property has changed.
+	old := e.node
+	first := old.ID == 0
+	if first || parent != e.parent {
+		objc.Send[struct{}](e.object, sel("setAccessibilityParent:"), parent)
+	}
+	if first || window != e.window {
+		objc.Send[struct{}](e.object, sel("setAccessibilityWindow:"), window)
+		objc.Send[struct{}](e.object, sel("setAccessibilityTopLevelUIElement:"), window)
+	}
+	if first || nativeRole(old) != nativeRole(node) {
+		objc.Send[struct{}](e.object, sel("setAccessibilityRole:"), nsString(nativeRole(node)))
+	}
+	// A native outline cell takes its row's label. Restore the label when
+	// the row becomes an ordinary element or moves out of the outline.
+	if first || old.Name != node.Name || old.Role == fluidui.AccessibilityTreeItem {
+		objc.Send[struct{}](e.object, sel("setAccessibilityLabel:"), nsString(node.Name))
+	}
+	if first || old.Description != node.Description {
+		objc.Send[struct{}](e.object, sel("setAccessibilityHelp:"), nsString(node.Description))
+	}
+	if first || old.Disabled != node.Disabled {
+		objc.Send[struct{}](e.object, sel("setAccessibilityEnabled:"), !node.Disabled)
+	}
+	if first || e.frame != b || e.parent != parent {
+		objc.Send[struct{}](e.object, sel("setAccessibilityFrameInParentSpace:"), rect{point{b.X, b.Y}, size{b.W, b.H}})
+	}
+	if first || nativeSubrole(old) != nativeSubrole(node) {
+		objc.Send[struct{}](e.object, sel("setAccessibilitySubrole:"), nsString(nativeSubrole(node)))
+	}
+	if first || old.Selected != node.Selected {
+		objc.SendSuper[struct{}](e.object, sel("setAccessibilitySelected:"), node.Selected == fluidui.AccessibilityTrue)
+	}
+	if first || !sameNativeValue(old, node) {
+		setNativeValue(e.object, node)
+	}
+	e.parent, e.window, e.frame = parent, window, b
 	e.node = node
+}
+
+// Compare every input to setNativeValue, including transitions that clear a value.
+func sameNativeValue(a, b fluidui.AccessibilityNode) bool {
+	return a.Role == b.Role && a.Expanded == b.Expanded && a.Popup == b.Popup &&
+		a.Checked == b.Checked && a.Pressed == b.Pressed && a.ValueText == b.ValueText &&
+		(a.Role != fluidui.AccessibilityText || a.Name == b.Name) && sameRange(a.Range, b.Range) &&
+		(a.Text == nil && b.Text == nil || a.Text != nil && b.Text != nil && a.Text.Value == b.Text.Value)
 }
 
 func setNativeValue(object objc.ID, node fluidui.AccessibilityNode) {
@@ -252,6 +302,7 @@ func (n *nativeAdapter) close() error {
 	}
 	n.elements = nil
 	n.order = nil
+	n.children = nil
 	postLayoutNotification(n.view, []objc.ID{n.view})
 	nativeViews.Delete(n.view)
 	objc.Send[struct{}](n.view, sel("release"))

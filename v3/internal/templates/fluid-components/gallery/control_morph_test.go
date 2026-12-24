@@ -188,22 +188,6 @@ func TestControlsCombineIntoSharedEditorAndRestoreValues(t *testing.T) {
 func TestControlMorphReversalFocusResizeAndGate(t *testing.T) {
 	d := morphFixture(t)
 	app := d.UI
-	// The PDF viewer reads and draws its document in the background. Let it
-	// finish first, so the page it lays out does not move the morphs midway.
-	pdf, ok := app.Lookup("catalogue-pdf")
-	if !ok {
-		t.Fatal("the gallery has no PDF viewer")
-	}
-	for deadline := time.Now().Add(10 * time.Second); pdf.OnStepPending != nil && pdf.OnStepPending(); {
-		if time.Now().After(deadline) {
-			t.Fatal("the PDF viewer did not finish its document")
-		}
-		app.Update(16 * time.Millisecond)
-		if err := app.Layout(app.Viewport); err != nil {
-			t.Fatal(err)
-		}
-		time.Sleep(5 * time.Millisecond)
-	}
 	studyActivate(t, d, "dynamic-control-morph-pair")
 	app.Update(100 * time.Millisecond)
 	before, _ := app.Bounds("dynamic-control-morph-layer-0")

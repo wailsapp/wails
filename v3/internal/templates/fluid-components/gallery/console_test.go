@@ -3,6 +3,7 @@ package gallery
 import (
 	"io"
 	"testing"
+	"time"
 
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
 )
@@ -58,5 +59,49 @@ func TestConsoleResizeKeepsHiddenShellCurrentWithoutInvalidatingGallery(t *testi
 				t.Fatal("unchanged console geometry requested another update")
 			}
 		})
+	}
+}
+
+func TestConsoleSleepsAndWakesForShellOutput(t *testing.T) {
+	d := &Demo{UI: fluidui.NewUI()}
+	if err := d.addConsole(); err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(d.Close)
+	c := d.console
+	if d.NextUpdate() >= 0 {
+		t.Fatal("closed console polls")
+	}
+	c.shell = &shellSession{pty: &consoleResizeTerminal{}}
+	woke := false
+	d.SetConsoleWake(func() { woke = d.NextUpdate() == 0 })
+	writer := outputWriter{output: c.output, wake: c.wake, done: c.done}
+	for _, target := range []float64{1, 0} {
+		d.ToggleConsole()
+		if d.NextUpdate() != 0 {
+			t.Fatalf("slide toward %v did not request an update", target)
+		}
+		c.started = time.Now().Add(-consoleSlideDuration)
+		if !d.Tick() || c.progress != target || d.NextUpdate() >= 0 {
+			t.Fatalf("slide toward %v did not settle", target)
+		}
+		woke = false
+		if _, err := writer.Write([]byte("ready\r\n")); err != nil {
+			t.Fatal(err)
+		}
+		if !woke || !d.Tick() || d.NextUpdate() >= 0 {
+			t.Fatalf("output must wake, drain and settle with console open=%v", c.open)
+		}
+	}
+	for len(c.output) < cap(c.output) {
+		c.output <- []byte("queued")
+	}
+	d.Close()
+	if _, err := writer.Write([]byte("late")); err != io.ErrClosedPipe {
+		t.Fatalf("closed writer: %v", err)
+	}
+	<-c.output
+	if _, err := writer.Write([]byte("late")); err != io.ErrClosedPipe {
+		t.Fatalf("closed writer with queue capacity: %v", err)
 	}
 }
