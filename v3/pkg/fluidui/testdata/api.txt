@@ -4061,6 +4061,7 @@ pkg/fluidui func (*UI) HandleScroll(in ScrollInput) bool
 pkg/fluidui func (*UI) HasPendingSurfaceUpdates() bool
 pkg/fluidui func (*UI) HasPendingTimers() bool
 pkg/fluidui func (*UI) HoneycombSelection(id string) (HoneycombSelection, bool)
+pkg/fluidui func (*UI) HostAccessibilityTree(_ uihost.Key, storage []AccessibilityNode) []AccessibilityNode
 pkg/fluidui func (*UI) HostCommitComposition(_ uihost.Key, id uint64) bool
 pkg/fluidui func (*UI) HostComposeText(_ uihost.Key, id uint64, text string, start, end int) bool
 pkg/fluidui func (*UI) HostEditsText(_ uihost.Key) bool

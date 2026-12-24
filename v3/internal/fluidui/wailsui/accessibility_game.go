@@ -7,17 +7,20 @@ import (
 	"runtime/trace"
 
 	"github.com/wailsapp/wails/v3/internal/fluidui/gpu"
+	"github.com/wailsapp/wails/v3/internal/fluidui/uihost"
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
 )
 
 type semanticBridge interface {
 	DrainActions(fluidui.AccessibilityProvider) int
+	// Publish must copy any nodes it keeps after returning.
 	Publish([]fluidui.AccessibilityNode) error
 }
 
 type accessibleGame struct {
 	gpu.Game
 	bridge            semanticBridge
+	snapshot          []fluidui.AccessibilityNode
 	provider          fluidui.AccessibilityProvider
 	publishedProvider fluidui.AccessibilityProvider
 	dispatch          func(func())
@@ -53,7 +56,20 @@ func (g *accessibleGame) publishAccessibility() error {
 	}
 	var nodes []fluidui.AccessibilityNode
 	if publish {
-		nodes = g.provider.AccessibilityTree()
+		if ui, ok := g.provider.(*fluidui.UI); ok {
+			storage := g.snapshot
+			g.snapshot = nil
+			nodes = ui.HostAccessibilityTree(uihost.Key{}, storage)
+			defer func() {
+				// Do not hold references to widgets or a large former tree at rest.
+				if cap(nodes) <= max(64, len(nodes)*2) && cap(nodes) <= 2048 {
+					clear(nodes)
+					g.snapshot = nodes[:0]
+				}
+			}()
+		} else {
+			nodes = g.provider.AccessibilityTree()
+		}
 	}
 	previousAnnouncements, announcements := g.announcementBatches(sourceID)
 	publishInvocations := g.captureInvocations()

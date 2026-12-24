@@ -11,6 +11,12 @@ import (
 // this module. They are how the window host, the renderers and the tools reach
 // the toolkit's internals; they are not part of its API.
 
+// HostAccessibilityTree lets the native host supply cleared storage for a
+// snapshot. The host may reuse it once the bridge has copied the nodes.
+func (ui *UI) HostAccessibilityTree(_ uihost.Key, storage []AccessibilityNode) []AccessibilityNode {
+	return ui.accessibilityTree(storage[:0])
+}
+
 // ActionsBusy reports whether an action is queued or running, so that a tool can wait
 // for what a view's load action sets before it draws the result.
 func (ui *UI) ActionsBusy(_ uihost.Key) bool {

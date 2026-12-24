@@ -11,25 +11,37 @@ import (
 // outside the active modal are excluded. Disabled controls remain discoverable.
 // Layout must be current; this method does not draw, reflow, or read GPU pixels.
 func (ui *UI) AccessibilityTree() []AccessibilityNode {
+	return ui.accessibilityTree(nil)
+}
+
+func (ui *UI) accessibilityTree(nodes []AccessibilityNode) []AccessibilityNode {
 	if trace.IsEnabled() {
 		defer trace.StartRegion(context.Background(), "fluidui.snapshot").End()
 	}
 	if ui.accessibility == nil {
 		ui.accessibility = &accessibilityState{}
 	}
-	ui.accessibility.building = make(map[accessibilityChildKey]accessibilityChildEntry)
+	if ui.accessibility.building == nil {
+		ui.accessibility.building = make(map[accessibilityChildKey]accessibilityChildEntry)
+	}
 	children := make(map[string][]*Widget)
 	for _, w := range ui.widgets {
 		children[w.Parent] = append(children[w.Parent], w)
 	}
 	// Composite controls can expose more semantic nodes than retained widgets.
-	// Only remember their count: every snapshot owns fresh storage, and a much
-	// smaller tree must not inherit an unbounded allocation from an earlier one.
+	// Bound the initial allocation when a previously large tree shrinks.
 	capacity := max(len(ui.widgets), min(ui.accessibility.snapshotNodeCount, 2*len(ui.widgets)))
-	nodes := make([]AccessibilityNode, 0, capacity)
+	if nodes == nil || cap(nodes) < capacity {
+		nodes = make([]AccessibilityNode, 0, capacity)
+	}
 	ui.appendAccessibilityNodes(children, "", 0, &nodes)
-	ui.accessibility.children = ui.accessibility.building
-	ui.accessibility.building = nil
+	a := ui.accessibility
+	a.children, a.building = a.building, a.children
+	if len(a.building) > max(64, 2*len(a.children)) {
+		a.building = nil
+	} else {
+		clear(a.building)
+	}
 	ui.accessibility.snapshotNodeCount = len(nodes)
 	return nodes
 }

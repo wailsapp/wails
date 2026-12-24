@@ -117,3 +117,33 @@ func TestAccessibilitySnapshotContractSurvivesHostWrappers(t *testing.T) {
 		t.Fatal("plain game incorrectly opted in")
 	}
 }
+
+func TestHostReusesClearedAccessibilityStorage(t *testing.T) {
+	ui := fluidui.NewUI()
+	if err := ui.Add(&fluidui.Widget{ID: "button", Kind: fluidui.ButtonKind, Text: "Open", Bounds: fluidui.Rect{W: 80, H: 30}}); err != nil {
+		t.Fatal(err)
+	}
+	first := ui.AccessibilityTree()
+	bridge := &countedBridge{}
+	h := &accessibleGame{Game: &snapshotGame{}, provider: ui, bridge: bridge, dispatch: func(f func()) { f() }}
+	if err := h.Update(); err != nil {
+		t.Fatal(err)
+	}
+	if cap(h.snapshot) == 0 || len(first) != 1 {
+		t.Fatal("missing snapshot")
+	}
+	item := &h.snapshot[:1][0]
+	if item.ID != 0 || item.Name != "" {
+		t.Fatal("retained node after publication")
+	}
+	bridge.err = errors.New("publish failed")
+	if err := h.Update(); err != bridge.err {
+		t.Fatal(err)
+	}
+	if cap(h.snapshot) == 0 || item != &h.snapshot[:1][0] || item.ID != 0 || item.Name != "" {
+		t.Fatal("did not reuse and clear storage on error")
+	}
+	if first[0].ID == 0 || first[0].Name != "Open" {
+		t.Fatal("changed a caller's snapshot")
+	}
+}
