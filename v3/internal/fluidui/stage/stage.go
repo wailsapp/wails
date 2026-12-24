@@ -174,7 +174,6 @@ var keys = []struct {
 	{gpu.KeyNumpadDivide, fluidui.KeyNumpadDivide}, {gpu.KeyNumpadMultiply, fluidui.KeyNumpadMultiply},
 	{gpu.KeyNumpadSubtract, fluidui.KeyNumpadSubtract}, {gpu.KeyNumpadAdd, fluidui.KeyNumpadAdd},
 	{gpu.KeyNumpadEnter, fluidui.KeyNumpadEnter}, {gpu.KeyNumpadEqual, fluidui.KeyNumpadEqual},
-	{gpu.KeyMinus, fluidui.KeyMinus}, {gpu.KeyEqual, fluidui.KeyEqual}, {gpu.Key0, fluidui.Key0},
 	{gpu.KeyBackspace, fluidui.KeyBackspace}, {gpu.KeyDelete, fluidui.KeyDelete}, {gpu.KeyEscape, fluidui.KeyEscape},
 	{gpu.KeyContextMenu, fluidui.KeyContextMenu},
 	{gpu.KeyF1, fluidui.KeyF1}, {gpu.KeyF2, fluidui.KeyF2}, {gpu.KeyF3, fluidui.KeyF3}, {gpu.KeyF4, fluidui.KeyF4},
