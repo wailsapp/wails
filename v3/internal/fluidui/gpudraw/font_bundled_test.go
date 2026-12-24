@@ -54,3 +54,26 @@ func TestSystemFontsAreFoundWhenTextNeedsThem(t *testing.T) {
 		t.Fatal("text the bundled font has no glyph for did not look for the system's fonts")
 	}
 }
+
+// Measure the starter's labels in a second window with the first still
+// open. This covers font construction and shaping without a GPU or display.
+func BenchmarkAdditionalWindowText(b *testing.B) {
+	options := Options{SystemFonts: true, FontCache: &FontCache{}}
+	first, err := newFontCacheWithOptions(options)
+	if err != nil {
+		b.Fatal(err)
+	}
+	defer first.close()
+	b.ReportAllocs()
+	for b.Loop() {
+		f, err := newFontCacheWithOptions(options)
+		if err != nil {
+			b.Fatal(err)
+		}
+		window := &Backend{text: f, scale: 1}
+		window.Measure("Who are you?", 24, 600)
+		window.Measure("Your name", 14, 400)
+		window.Measure("Greet", 14, 500)
+		f.close()
+	}
+}

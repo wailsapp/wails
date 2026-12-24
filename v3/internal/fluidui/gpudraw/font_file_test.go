@@ -65,3 +65,22 @@ func TestLargeFontFilesAreMappedOnce(t *testing.T) {
 		t.Fatalf("missing font: %v", err)
 	}
 }
+
+func TestMappedFontBudgetFallsBackToSeekableReads(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "large.ttf")
+	if err := os.WriteFile(path, assets.IoskeleyMonoTermRegular, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	pool := fontMappings{remaining: mappedFontSize - 1}
+	resource, err := pool.open(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := resource.(*os.File); !ok || len(pool.files) != 0 {
+		resource.Close()
+		t.Fatal("exceeded the mapping budget")
+	}
+	if _, err := loadFontSource(resource, 0); err != nil {
+		t.Fatal(err)
+	}
+}

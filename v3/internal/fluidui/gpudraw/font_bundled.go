@@ -53,6 +53,14 @@ func (f *fontCache) monoSource(bold bool) *text.GoTextFaceSource {
 		loaded, err := bundledSource(load)
 		if err != nil { // The fonts are part of the program, and a test parses them.
 			loaded = f.source
+		} else if f.hinted != nil {
+			data := assets.IoskeleyMonoTermRegular
+			if bold {
+				data = assets.IoskeleyMonoTermSemiBold
+			}
+			if err := f.hinted.add(loaded, data, 0); err != nil && f.hinted.err == nil {
+				f.hinted.err = err
+			}
 		}
 		*source = loaded
 	}

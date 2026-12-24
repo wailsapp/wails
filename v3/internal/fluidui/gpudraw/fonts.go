@@ -10,6 +10,7 @@ import (
 	"math"
 	"os"
 	"slices"
+	"sync"
 	"unicode"
 
 	"github.com/wailsapp/wails/v3/internal/fluidui/gpu/text"
@@ -126,8 +127,9 @@ func newFontCacheWithOptions(options Options) (*fontCache, error) {
 		f.fallback.explicit = append(f.fallback.explicit, source)
 	}
 	if options.SystemFonts {
-		f.fallback.discover = func() { f.fallback.discoverSystem(options) }
-		prepareSystemFonts(options.FontCacheDir)
+		dir := prepareSystemFonts(options.FontCacheDir)
+		fallback := f.fallback
+		fallback.discover = func() { fallback.discoverSystem(dir) }
 	}
 	return f, nil
 }
@@ -142,34 +144,43 @@ func (f *fontFallback) findSystem() {
 	}
 }
 
-func (f *fontFallback) discoverSystem(options Options) {
+func (f *fontFallback) discoverSystem(dir string) {
 	logger := log.New(io.Discard, "", 0)
-	fm := fontscan.NewFontMap(logger)
-	if options.FontCache != nil {
-		fm = fontscan.NewFontMapWithFontLoader(logger, options.FontCache.systemFont)
+	var loader func(fontscan.Location) (*font.Font, error)
+	if f.cache != nil {
+		loader = f.cache.systemFont
 	}
-	if err := fm.UseSystemFonts(options.FontCacheDir); err != nil {
-		f.err = errors.Join(f.err, fmt.Errorf("discover system fonts: %w", err))
+	fm := fontscan.NewFontMapWithFontLoader(logger, loader)
+	if err := fm.UseSystemFonts(dir); err != nil {
+		f.err = fmt.Errorf("discover system fonts: %w", err)
 		return
 	}
-	footprints, err := fontscan.SystemFonts(logger, options.FontCacheDir)
+	footprints, err := fontscan.SystemFonts(logger, dir)
 	if err != nil {
-		f.err = errors.Join(f.err, fmt.Errorf("read system font index: %w", err))
+		f.err = fmt.Errorf("read system font index: %w", err)
 	} else if len(footprints) == 0 {
-		f.err = errors.Join(f.err, fmt.Errorf("system font index is empty"))
+		f.err = errors.New("system font index is empty")
 	} else {
 		f.system, f.footprints = fm, footprints
 	}
 }
 
-// prepareSystemFonts has the index made in the background where there is none on disk
-// yet, which reads every font there is and can take seconds. Text that needs it before
-// then waits for what is left of that, not for all of it.
-func prepareSystemFonts(cacheDir string) {
-	if fontscan.HasSystemFontIndex(cacheDir) {
-		return
-	}
-	go func() { _, _ = fontscan.SystemFonts(log.New(io.Discard, "", 0), cacheDir) }()
+// Select the process-wide directory before any worker or later window can
+// start discovery. A warm index still waits for first use. Only one worker
+// prepares a missing index, even when several windows open together.
+var systemFontIndex struct {
+	once sync.Once
+	dir  string
+}
+
+func prepareSystemFonts(dir string) string {
+	systemFontIndex.once.Do(func() {
+		systemFontIndex.dir = dir
+		if !fontscan.HasSystemFontIndex(dir) {
+			go func() { _, _ = fontscan.SystemFonts(log.New(io.Discard, "", 0), dir) }()
+		}
+	})
+	return systemFontIndex.dir
 }
 
 // FontFallbackError reports nonfatal system-font discovery/loading errors and

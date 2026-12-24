@@ -5,7 +5,6 @@ import (
 	"image"
 	"math"
 
-	"github.com/wailsapp/wails/v3/internal/fluidui/assets"
 	"github.com/wailsapp/wails/v3/internal/fluidui/gpu"
 	"github.com/wailsapp/wails/v3/internal/fluidui/gpu/text"
 	"github.com/wailsapp/wails/v3/internal/fluidui/internal/glyphmask"
@@ -56,6 +55,16 @@ func (f *fontCache) configureHinting(options Options) error {
 		if err := f.enableHintingWithData(options.FontFile, options.FontData); err != nil {
 			return err
 		}
+		if f.mono != nil {
+			if err := f.hinted.add(f.mono, options.MonoFontData, 0); err != nil {
+				return err
+			}
+			if f.monoBold != f.mono {
+				if err := f.hinted.add(f.monoBold, options.MonoBoldFontData, 0); err != nil {
+					return err
+				}
+			}
+		}
 		f.fallback.hinted = f.hinted
 		return nil
 	default:
@@ -73,17 +82,7 @@ func (f *fontCache) enableHintingWithData(path string, embedded []byte) error {
 	if err != nil {
 		return err
 	}
-	for _, input := range []struct {
-		source *text.GoTextFaceSource
-		data   []byte
-	}{
-		{f.source, data}, {f.monoSource(false), assets.IoskeleyMonoTermRegular}, {f.monoSource(true), assets.IoskeleyMonoTermSemiBold},
-	} {
-		if err := f.hinted.add(input.source, input.data, 0); err != nil {
-			return err
-		}
-	}
-	return nil
+	return f.hinted.add(f.source, data, 0)
 }
 
 func (f *hintedFonts) add(source *text.GoTextFaceSource, data []byte, index int) error {
