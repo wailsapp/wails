@@ -16,7 +16,7 @@ with `-tags production`, read a few seconds after it settles.
 Baseline: v3.2.0 (`4dadd1189`). Machine: Linux amd64, 2 cores, Xvfb, GTK 4.14, Mesa
 llvmpipe, 540 fonts installed. There is no GPU, so drawing and its textures are charged to
 the process. Read total CPU and RSS here as comparisons, not as what a desktop shows.
-The figures in sections 1 and 2 are from this Linux software renderer. Sections 3–6
+The figures in sections 1 and 2 are from this Linux software renderer. Sections 3–7
 cover hardware GPUs on separate Linux, Windows and macOS machines.
 
 ## 1. Fonts (done)
@@ -364,7 +364,96 @@ A separate run of `nativeperf -gallery -workloads -demand -resizes 60` at
 41.55 ms to 24.40 ms at the median and from 46.76 ms to 26.48 ms at p95.
 CPU profiling was enabled during resize in both runs.
 
-## 7. CPU still to look at
+## 7. GGUIX million-row table on Linux
+
+[Justin Israel's comparison](https://github.com/justinfx/go-gui-experiments/wiki/Addendum-Wails-FluidUI)
+uses macOS. These runs use the Fedora Wayland desktop from section 3. The
+machine was shared with other builds. Timing ranges overlap, especially at
+startup and during sorting. Compare within each series. The figures do not
+establish how the two applications rank on a Mac.
+
+### Workload and controls
+
+Use [GGUIX at 395823f](https://github.com/justinfx/go-gui-experiments/tree/395823f91b6a2c3a0d684b0583a4861f5590ca1f).
+The reference apps are `apps/mygoui` at MyGo v0.9.0 and `apps/wails-fluid`
+with a local Go module replacement. For the latter, from its directory run
+
+```sh
+go mod edit -replace github.com/wailsapp/wails/v3=/path/to/wails/v3
+go build -trimpath -tags production -ldflags '-s -w' -o bin/gguix-wails-fluid .
+```
+
+Build MyGo with its own `make build`. Run each executable directly with
+`GGUIX_BENCH=1`, a fresh `GGUIX_PREFS_DIR` and a separate `GGUIX_BENCH_EXPORT`
+path. Alternate the apps, warm up once per binary and report medians of five
+runs. Leave the data generator, page latency (50 ms), benchmark drivers and
+ready checks unchanged. FluidUI waits for a painted row. MyGo checks loaded
+data. Both apps exported 49,898 rows in each run. Peak memory is the maximum
+sampled process-tree RSS using the harness's `tree_rss_kb` with a 100 ms
+sleep between samples. The scroll probe times delivery of a UI callback,
+so a gap measures thread responsiveness and does not count presented frames.
+
+### Why scrolling fell behind
+
+Each table step checks the visible data and then moves the viewport. Both
+calls used to wait for a frame to run their posted work. On this display
+the 200 steps scheduled at 16 ms intervals needed 8,844 ms at `4a9a4b38c`.
+Servicing posts on the native UI thread between refreshes brought that to
+3,236 ms in the same series. The jump fell from 97.8 to 54.5 ms, switching
+to cards from 166.5 to 121.7 ms and peak RSS from 294.8 to 284.8 MiB.
+Loading steps went from 19 to 29 as the scroll reached its intended speed.
+The final version also limits callbacks that post more callbacks to eight
+batches between frames. Normal updates still drain the queue.
+
+The shape cache held roughly a second of scrolled-off strings and their
+glyphs. Above the soft limit it now keeps the last four ticks and the
+current one. Glyph images retain their previous lifetime. The Linux AT-SPI
+bridge also spent time reflecting all the text, selection and table methods
+for every new row. It now registers methods based on the node's advertised
+interfaces and checks for changes on subsequent snapshots.
+
+### Final comparison
+
+This separate series used `bbf8c4996`. The FluidUI column uses the original
+app. The last column is a separate application experiment. It generates
+the data on the first pager worker while opening the window, defers requests
+for transient scroll positions during a view switch and changes the prefetch
+margin from 50 to 100 rows. It retains 200-row pages, 20 cached pages and two
+concurrent requests. These app changes are outside Wails.
+
+| Metric | MyGo | FluidUI | FluidUI with app changes |
+|---|---:|---:|---:|
+| Ready (ms) | 335.6 | 517.7 | 432.1 |
+| Jump to row 500,000 (ms) | 60.7 | 59.7 | 60.6 |
+| Table scroll (ms) | 3,224.6 | 3,221.2 | 3,205.3 |
+| Maximum UI delay during table scroll (ms) | 25.5 | 23.5 | 28.0 |
+| 95th percentile UI delay (ms) | 17.8 | 18.8 | 20.8 |
+| Steps with loading rows / 200 | 24 | 31 | 12 |
+| Switch to cards (ms) | 62.6 | 113.6 | 55.8 |
+| Maximum UI delay during card scroll (ms) | 14.0 | 21.7 | 20.6 |
+| Sort (ms) | 520.9 | 531.9 | 574.1 |
+| Search (ms) | 53.3 | 56.9 | 64.6 |
+| Peak RSS (MiB) | 292.7 | 288.8 | 283.5 |
+
+Ready times were 322.6–436.9 ms for MyGo,
+427.9–559.0 ms for the original app on FluidUI and 391.7–438.3 ms
+for the modified app.
+
+In separate idle tests with no input, after five seconds to settle, the
+median CPU over three 30-second samples was 0.2% of a core for FluidUI and
+below the process clock resolution for MyGo. The three samples ranged from
+0.067% to 0.5% and 0% to 0.233% respectively. These used the initial series
+before the batch limit. A single `make build` with a fresh Go cache, warm
+dependencies and `GOMAXPROCS=8` took 73.7 s for FluidUI and 32.9 s for MyGo.
+The Wails CLI was built from the checkout beforehand. Both apps were built
+from source archives. MyGo needed `GOFLAGS=-buildvcs=false` outside a Git tree.
+
+The macOS native window now enters the window list transparently while
+waiting for activation, following [issue #6790](https://github.com/wailsapp/wails/issues/6790).
+The wiki already included a startup patch. The macOS and Windows GGUIX
+builds were cross-compiled only. Window visibility was not timed on Wayland.
+
+## 8. CPU still to look at
 
 - **A frame that paints nothing is still presented.** `hostedWindow.update` forces the
   final draw and the present, so a pending timer, a held button or an `Update` with no
@@ -378,7 +467,7 @@ CPU profiling was enabled during resize in both runs.
 - Settings are still polled every second by each window. On macOS that runs on the main
   thread. Notifications from the system would remove it.
 
-## 8. Memory still to look at
+## 9. Memory still to look at
 
 - Each window keeps two copies of its picture on the GPU: the renderer's target and
   `Stage.frameBacking`. At 3840x2160 one copy is about 33 MB.
