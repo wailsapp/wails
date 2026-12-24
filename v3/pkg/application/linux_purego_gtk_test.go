@@ -273,17 +273,18 @@ func TestGTKWindowTitle(t *testing.T) {
 		t.Fatalf("title = %q", got)
 	}
 
-	// Frameless windows keep their title unset: setTitle is a no-op there.
+	// Frameless windows are titled too: the title names the window to
+	// taskbars and window switchers, and draws no titlebar.
 	w.parent.options.Frameless = true
-	w.setTitle("hidden")
-	if got := tGtkWindowGetTitle(uintptr(w.window)); got != "Wails coverage" {
-		t.Fatalf("frameless window title changed to %q", got)
+	w.setTitle("frameless")
+	if got := tGtkWindowGetTitle(uintptr(w.window)); got != "frameless" {
+		t.Fatalf("frameless window title = %q", got)
 	}
 
 	// A frameless FluidUI window still needs one, for task switchers and accessibility.
 	w.parent.options.NativeContent = &NativeContentOptions{}
-	w.setTitle("frameless")
-	if got := tGtkWindowGetTitle(uintptr(w.window)); got != "frameless" {
+	w.setTitle("frameless FluidUI")
+	if got := tGtkWindowGetTitle(uintptr(w.window)); got != "frameless FluidUI" {
 		t.Fatalf("frameless FluidUI window title = %q", got)
 	}
 }
