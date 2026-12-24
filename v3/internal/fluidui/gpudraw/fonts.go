@@ -76,6 +76,7 @@ type fontFallback struct {
 	explicit   []*text.GoTextFaceSource
 	system     *fontscan.FontMap
 	footprints []fontscan.Footprint
+	discover   func() // sets system and footprints, until it has run
 	files      map[FontFile]*text.GoTextFaceSource
 	chosen     map[clusterFontKey]*text.GoTextFaceSource
 	err        error
@@ -125,25 +126,50 @@ func newFontCacheWithOptions(options Options) (*fontCache, error) {
 		f.fallback.explicit = append(f.fallback.explicit, source)
 	}
 	if options.SystemFonts {
-		logger := log.New(io.Discard, "", 0)
-		fm := fontscan.NewFontMap(logger)
-		if options.FontCache != nil {
-			fm = fontscan.NewFontMapWithFontLoader(logger, options.FontCache.systemFont)
-		}
-		if err := fm.UseSystemFonts(options.FontCacheDir); err != nil {
-			f.fallback.err = fmt.Errorf("discover system fonts: %w", err)
-		} else {
-			footprints, err := fontscan.SystemFonts(logger, options.FontCacheDir)
-			if err != nil {
-				f.fallback.err = fmt.Errorf("read system font index: %w", err)
-			} else if len(footprints) == 0 {
-				f.fallback.err = fmt.Errorf("system font index is empty")
-			} else {
-				f.fallback.system, f.fallback.footprints = fm, footprints
-			}
-		}
+		f.fallback.discover = func() { f.fallback.discoverSystem(options) }
+		prepareSystemFonts(options.FontCacheDir)
 	}
 	return f, nil
+}
+
+// findSystem reads the index of the system's fonts, the first time that text needs a
+// font other than the application's own. It is several megabytes, and much of what
+// interfaces show is in the fonts they came with.
+func (f *fontFallback) findSystem() {
+	if discover := f.discover; discover != nil {
+		f.discover = nil
+		discover()
+	}
+}
+
+func (f *fontFallback) discoverSystem(options Options) {
+	logger := log.New(io.Discard, "", 0)
+	fm := fontscan.NewFontMap(logger)
+	if options.FontCache != nil {
+		fm = fontscan.NewFontMapWithFontLoader(logger, options.FontCache.systemFont)
+	}
+	if err := fm.UseSystemFonts(options.FontCacheDir); err != nil {
+		f.err = errors.Join(f.err, fmt.Errorf("discover system fonts: %w", err))
+		return
+	}
+	footprints, err := fontscan.SystemFonts(logger, options.FontCacheDir)
+	if err != nil {
+		f.err = errors.Join(f.err, fmt.Errorf("read system font index: %w", err))
+	} else if len(footprints) == 0 {
+		f.err = errors.Join(f.err, fmt.Errorf("system font index is empty"))
+	} else {
+		f.system, f.footprints = fm, footprints
+	}
+}
+
+// prepareSystemFonts has the index made in the background where there is none on disk
+// yet, which reads every font there is and can take seconds. Text that needs it before
+// then waits for what is left of that, not for all of it.
+func prepareSystemFonts(cacheDir string) {
+	if fontscan.HasSystemFontIndex(cacheDir) {
+		return
+	}
+	go func() { _, _ = fontscan.SystemFonts(log.New(io.Discard, "", 0), cacheDir) }()
 }
 
 // FontFallbackError reports nonfatal system-font discovery/loading errors and
@@ -153,6 +179,7 @@ func (b *Backend) FontFallbackError() error {
 	if b.text == nil || b.text.fallback == nil {
 		return nil
 	}
+	b.text.fallback.findSystem()
 	return b.text.fallback.err
 }
 
@@ -191,7 +218,7 @@ func (f *fontFallback) loadSource(file FontFile) (*text.GoTextFaceSource, error)
 		}
 		return text.NewGoTextFaceSourceFromFont(parsed)
 	}
-	resource, err := os.Open(file.Path)
+	resource, err := openFontFile(file.Path)
 	if err != nil {
 		return nil, err
 	}
@@ -346,6 +373,7 @@ func (f *fontFallback) choose(cluster []rune, family fluidui.FontFamily, weight 
 			return source
 		}
 	}
+	f.findSystem()
 	if f.system == nil {
 		return nil
 	}

@@ -77,7 +77,7 @@ func (f *fontCache) enableHintingWithData(path string, embedded []byte) error {
 		source *text.GoTextFaceSource
 		data   []byte
 	}{
-		{f.source, data}, {f.mono, assets.IoskeleyMonoTermRegular}, {f.monoBold, assets.IoskeleyMonoTermSemiBold},
+		{f.source, data}, {f.monoSource(false), assets.IoskeleyMonoTermRegular}, {f.monoSource(true), assets.IoskeleyMonoTermSemiBold},
 	} {
 		if err := f.hinted.add(input.source, input.data, 0); err != nil {
 			return err

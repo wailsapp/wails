@@ -1,13 +1,24 @@
 // Package assets contains portable fonts embedded by fluidui.
 package assets
 
-import "embed"
+import (
+	"embed"
+	"unsafe"
+)
 
 // Fonts lets GPU applications use Inter without a filesystem, including on web
 // and mobile. Its licence is distributed alongside Inter.ttf in this directory.
 //
 //go:embed Inter.ttf
 var Fonts embed.FS
+
+// inter is the file in Fonts, which the program holds once.
+//
+//go:embed Inter.ttf
+var inter string
+
+// Inter is the bundled Inter without a copy of it, so it must not be written to.
+func Inter() []byte { return unsafe.Slice(unsafe.StringData(inter), len(inter)) }
 
 // ConstructorBlueprintSVG is Constructor's wordmark, whose shapes the title bar draws.
 //

@@ -142,6 +142,13 @@ func (pr *Loader) findTableBuffer(s tableSection, dst []byte) ([]byte, error) {
 			return nil, err
 		}
 	} else {
+		if memory, ok := pr.file.(interface {
+			Section(offset, length uint32) ([]byte, bool)
+		}); ok && dst == nil {
+			if table, ok := memory.Section(s.offset, s.length); ok {
+				return table, nil
+			}
+		}
 		if cap(dst) < int(s.length) {
 			dst = make([]byte, s.length)
 		}

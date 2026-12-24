@@ -152,7 +152,7 @@ type Font struct {
 	post post         // optional
 	svg  svg          // optional
 
-	glyf   tables.Glyf
+	glyf   tables.LazyGlyf
 	hmtx   tables.Hmtx
 	vmtx   tables.Vmtx
 	bitmap bitmap
@@ -258,8 +258,8 @@ func NewFont(ld *ot.Loader) (*Font, error) {
 	raw, _ = ld.RawTable(ot.MustNewTag("glyf"))
 	locaRaw, _ := ld.RawTable(ot.MustNewTag("loca"))
 	loca, err := tables.ParseLoca(locaRaw, out.nGlyphs, out.head.IndexToLocFormat == 1)
-	if err == nil { // ParseGlyf panics if len(loca) == 0
-		out.glyf, _ = tables.ParseGlyf(raw, loca)
+	if err == nil {
+		out.glyf = tables.NewLazyGlyf(raw, loca)
 	}
 
 	out.bitmap = selectBitmapTable(ld)
@@ -306,8 +306,8 @@ func NewFont(ld *ot.Loader) (*Font, error) {
 		out.mvar, _ = newMvar(mvar, axisCount)
 
 		raw, _ = ld.RawTable(ot.MustNewTag("gvar"))
-		gvar, _, _ := tables.ParseGvar(raw)
-		out.gvar, _ = newGvar(gvar, out.glyf)
+		gvar, _ := tables.ParseLazyGvar(raw)
+		out.gvar, _ = newGvar(gvar, out.glyf.Len())
 
 		raw, _ = ld.RawTable(ot.MustNewTag("HVAR"))
 		hvar, _, err := tables.ParseHVAR(raw)
@@ -621,6 +621,7 @@ type Face struct {
 	*Font
 
 	extentsCache          extentsCache
+	parsedGlyphs          parsedGlyphs
 	cmapCache             cache21_19_8 // supported runes, mapping to GID
 	cmapNotSupportedCache cache21_0_13 // not supported runes
 
@@ -630,7 +631,7 @@ type Face struct {
 
 // NewFace wraps [font] and initializes glyph caches.
 func NewFace(font *Font) *Face {
-	out := &Face{Font: font, extentsCache: make(extentsCache, font.nGlyphs)}
+	out := &Face{Font: font, extentsCache: newExtentsCache(font.nGlyphs)}
 	out.cmapCache.clear()
 	out.cmapNotSupportedCache.clear()
 	return out

@@ -3,6 +3,7 @@ package fontscan
 import (
 	"fmt"
 	"log"
+	"os"
 	"path/filepath"
 	"sync"
 
@@ -160,6 +161,19 @@ var (
 	initSystemFontsErr  error
 )
 
+const cacheFilePattern = "font_index_v%d.cache"
+
+// HasSystemFontIndex reports whether [SystemFonts] has an index to start from, in memory
+// or on disk, rather than having to read every font.
+func HasSystemFontIndex(userCacheDir string) bool {
+	dir, err := cacheDir(userCacheDir)
+	if err != nil {
+		return false
+	}
+	_, err = os.Stat(filepath.Join(dir, fmt.Sprintf(cacheFilePattern, cacheFormatVersion)))
+	return err == nil
+}
+
 func cacheDir(userProvided string) (string, error) {
 	if userProvided != "" {
 		return userProvided, nil
@@ -174,8 +188,6 @@ func cacheDir(userProvided string) (string, error) {
 // It is protected by sync.Once, and is then safe to use by multiple goroutines.
 func initSystemFonts(logger Logger, userCacheDir string) error {
 	initSystemFontsOnce.Do(func() {
-		const cacheFilePattern = "font_index_v%d.cache"
-
 		// load an existing index
 		var dir string
 		dir, initSystemFontsErr = cacheDir(userCacheDir)

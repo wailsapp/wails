@@ -115,6 +115,9 @@ func newWindow(app *application.App, options WindowOptions) (*Window, error) {
 	return &Window{Native: host.Native, done: host.Done(), failure: host.Err, sized: sized}, nil
 }
 
+// systemFonts shares the tables of the system's fonts between the application's windows.
+var systemFonts gpudraw.FontCache
+
 // What a window's frame has been asked to be. Zero is nothing yet.
 const (
 	frameLight int32 = iota + 1
@@ -180,7 +183,7 @@ func newSession(m wailsui.Metrics, factory func() (*View, error), options applic
 			}
 			return activeRenderer, nil
 		}
-		b, e := gpudraw.NewWithOptions(pw, ph, scale, gpudraw.Options{FontData: view.FontData, MonoFontData: view.MonoFontData, MonoBoldFontData: view.MonoBoldFontData, Smoothing: view.FontSmoothing, SystemFonts: true})
+		b, e := gpudraw.NewWithOptions(pw, ph, scale, gpudraw.Options{FontData: view.FontData, MonoFontData: view.MonoFontData, MonoBoldFontData: view.MonoBoldFontData, Smoothing: view.FontSmoothing, SystemFonts: true, FontCache: &systemFonts})
 		if e != nil {
 			return nil, e
 		}

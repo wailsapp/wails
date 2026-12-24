@@ -94,6 +94,23 @@ func newFontCache(path string) (*fontCache, error) {
 }
 
 func newFontCacheWithData(path string, embedded []byte) (*fontCache, error) {
+	source, err := primaryFontSource(path, embedded)
+	if err != nil {
+		return nil, err
+	}
+	return &fontCache{
+		source:        source,
+		faces:         make(map[fontKey]*text.GoTextFace),
+		fallbackFaces: make(map[fontKey]*text.FallbackFace),
+		seen:          make(map[weak.Pointer[gpu.Image]]cachedGlyph),
+		sweep:         4096,
+	}, nil
+}
+
+func primaryFontSource(path string, embedded []byte) (*text.GoTextFaceSource, error) {
+	if path == "" && len(embedded) == 0 {
+		return bundledSource(bundledInter)
+	}
 	data, err := primaryFontDataWithEmbedded(path, embedded)
 	if err != nil {
 		return nil, fmt.Errorf("read GPU font: %w", err)
@@ -102,23 +119,7 @@ func newFontCacheWithData(path string, embedded []byte) (*fontCache, error) {
 	if err != nil {
 		return nil, fmt.Errorf("parse GPU font: %w", err)
 	}
-	mono, err := text.NewGoTextFaceSource(bytes.NewReader(assets.IoskeleyMonoTermRegular))
-	if err != nil {
-		return nil, fmt.Errorf("parse bundled Ioskeley Mono Term: %w", err)
-	}
-	monoBold, err := text.NewGoTextFaceSource(bytes.NewReader(assets.IoskeleyMonoTermSemiBold))
-	if err != nil {
-		return nil, fmt.Errorf("parse bundled Ioskeley Mono Term SemiBold: %w", err)
-	}
-	return &fontCache{
-		source:        source,
-		mono:          mono,
-		monoBold:      monoBold,
-		faces:         make(map[fontKey]*text.GoTextFace),
-		fallbackFaces: make(map[fontKey]*text.FallbackFace),
-		seen:          make(map[weak.Pointer[gpu.Image]]cachedGlyph),
-		sweep:         4096,
-	}, nil
+	return source, nil
 }
 
 func primaryFontData(path string) ([]byte, error) {
@@ -130,7 +131,7 @@ func primaryFontDataWithEmbedded(path string, embedded []byte) ([]byte, error) {
 		return embedded, nil
 	}
 	if path == "" {
-		return assets.Fonts.ReadFile("Inter.ttf")
+		return assets.Inter(), nil
 	}
 	return os.ReadFile(path)
 }
@@ -203,10 +204,7 @@ func (f *fontCache) face(size, opticalSize float64, weight int) *text.GoTextFace
 	}
 	source := f.source
 	if f.family == fluidui.MonospaceFont {
-		source = f.mono
-		if weight >= 600 {
-			source = f.monoBold
-		}
+		source = f.monoSource(weight >= 600)
 	}
 	return f.faceForSource(source, fontKey{size: size, opticalSize: opticalSize, weight: weight, family: family, direction: direction})
 }
