@@ -18,7 +18,7 @@ llvmpipe, 540 fonts installed. There is no GPU, so drawing and its textures are 
 the process. Read total CPU and RSS here as comparisons, not as what a desktop shows.
 The figures in sections 1 and 2 are from this Linux software renderer. Sections 3–7
 cover hardware GPUs on separate Linux, Windows and macOS machines. Section 8 is the
-software renderer again.
+software renderer again. Section 9 returns to Linux and Windows hardware GPUs.
 
 ## 1. Fonts (done)
 
@@ -564,18 +564,124 @@ there: uncovering and moving a window, restoring it, moving it between screens, 
 wake, and transparent windows. A window that goes blank or stale there should set
 `HostFrame.Redraw`.
 
-## 9. CPU still to look at
+## 9. Window setup, idle CPU and table rendering
+
+### Renderer setup and scrolling
+
+The two shaders every window needs now compile to intermediate code once.
+Opening a visible window starts that work while the OS sets up the window.
+Each renderer still owns its driver programs, uniforms and disposal. The
+renderer also intersects ordinary clips once per scope. Left-aligned text
+in a left-to-right layout skips the width pass, and ordinary spacing skips
+cluster tracking.
+
+On the Linux machine in section 3, using Go 1.27.5, the median of three runs
+of each benchmark in `internal/fluidui/gpudraw` was as follows. The starting
+point was `a0528b6fe`. The table runs alternated between builds.
+
+| Benchmark | Before | After |
+| --- | ---: | ---: |
+| Open another 800 × 600 renderer | 3.95 ms | 0.016 ms |
+| Allocated per additional renderer | 989,554 B | 15,159 B |
+| Allocations per additional renderer | 11,612 | 41 |
+| Draw 320 table labels in nested clips | 2.54 ms | 1.74 ms |
+
+`BenchmarkOpenRenderer` uses 50 iterations after opening one renderer.
+`BenchmarkTableText` uses 1,000 iterations of 32 rows with ten labels.
+These measure CPU setup and drawing with driver submission excluded.
+The first window still pays for any compilation left when it needs the shaders.
+
+### Desktop preferences
+
+The Linux host gets reduced motion with the opening preference snapshot.
+It no longer starts a separate `gdbus` process. All windows share a D-Bus
+subscription and check once a minute for missed changes. Failed reads
+retry at the original interval. Explicit polling and application sources
+keep their own schedules.
+
+The million-row app idled for five seconds before each of three 30-second
+samples per build on Linux. At `21e14c76b`, all three used 0.10% of one core.
+At `5ab279781`, one used 0.033% and two were below the process clock's
+resolution of one 10 ms tick. Median RSS at the end was 210.7 and 210.8 MiB
+respectively.
+
+### Building on Linux
+
+GTK's full headers now stay in the C implementations of the native surface
+and clipboard. The host queries width, height and scale in one call. In
+paired builds of the same app at the two revisions above, cgo generation
+for `internal/fluidui/wailsui` fell from 12.24 to 1.02 s of wall time and
+from 13.05 to 2.03 s of CPU time. Both builds used fresh Go caches,
+downloaded modules and eight Go workers. Total build times were 124.9 and
+92.1 s. Load varied enough that cgo generation for the unchanged
+`pkg/application` alone took 60.7 and 46.2 s.
+
+A separate build of the same app using the existing Go-only GTK backend
+took 24.0 s with a fresh Go cache, downloaded modules and eight Go workers.
+This is a single Linux build on a shared machine. It does not change the
+default backend. To reproduce from the app directory with a local module
+replacement for the checkout, run
+
+```sh
+GOCACHE="$(mktemp -d)" GOMAXPROCS=8 go build -trimpath -tags production,fluidui -ldflags '-s -w' -o /tmp/fluid-app .
+```
+
+### Million-row table on Linux and Windows
+
+The first two builds use the unchanged app from section 7, with Wails at
+`21e14c76b` and `5ab279781`. The third uses the updated framework with a
+separate app patch. It starts the pager before the window opens, skips
+requests for intermediate views and prefetches 150 rows ahead. Pages still
+hold 200 rows, with 20 cached pages, two concurrent requests and 50 ms
+service latency. These paging changes live outside Wails.
+
+All builds used `-tags production`. Each machine ran one warm-up per build
+and three measured runs in rotating order. The table gives medians. Linux
+used GTK4 and NVIDIA OpenGL. Windows used AMD Radeon Graphics with Direct3D
+11. All runs exported 49,898 rows. The Windows exports were byte-identical.
+
+| Metric | Linux before | Linux after | Linux + app | Windows before | Windows after | Windows + app |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Ready (ms) | 695.0 | 785.3 | 639.9 | 1,245.0 | 1,272.6 | 1,366.6 |
+| Jump (ms) | 70.7 | 67.1 | 77.7 | 59.3 | 59.4 | 62.1 |
+| Table scroll (ms) | 3,538.2 | 3,454.6 | 3,637.2 | 3,214.2 | 3,213.0 | 3,200.3 |
+| 95th percentile UI delay (ms) | 27.9 | 25.9 | 36.9 | 10.1 | 9.8 | 10.5 |
+| Maximum table delay (ms) | 43.0 | 38.7 | 87.3 | 15.0 | 13.7 | 13.3 |
+| Steps with loading rows / 200 | 44 | 38 | 15 | 25 | 25 | 5 |
+| Switch to cards (ms) | 147.0 | 109.7 | 67.6 | 118.1 | 109.4 | 62.7 |
+| Maximum card delay (ms) | 41.3 | 23.0 | 43.8 | 9.1 | 11.1 | 10.1 |
+| Sort (ms) | 730.2 | 670.6 | 731.8 | 514.7 | 427.7 | 429.9 |
+| Search (ms) | 67.9 | 64.4 | 61.0 | 62.0 | 51.4 | 54.4 |
+| Process CPU (s) | 8.45 | 8.87 | 8.73 | 6.80 | 6.56 | 6.59 |
+| Peak memory (MiB) | 281.6 | 285.3 | 292.2 | 157.7 | 155.8 | 157.3 |
+
+CPU is cumulative process time through the last sample. Linux sampled
+the process at benchmark events and measured process-tree RSS as in
+section 7. Windows sampled CPU and working set every 100 ms. Compare
+memory within each OS.
+
+The app patch cut loading steps and card switch times on both machines.
+On Linux it also raised peak RSS and the 95th percentile delay. Ready
+times varied from 587 to 1,013 ms on Linux and 806 to 1,523 ms on Windows.
+With only three measured runs and other builds sharing the Linux machine,
+there is no consistent startup, active CPU or memory improvement. An
+earlier Linux series with the same two framework builds saw process CPU
+fall from 8.55 to 8.23 s and peak RSS from 286.2 to 284.8 MiB. The series
+above went the other way. Sorting and search use the app's data service
+and their timings overlap. The macOS build was cross-compiled only.
+
+## 10. CPU still to look at
 
 - **Moving the pointer** repaints on every event: about 25% for the starter and 120% for
   list-detail and the sidebar here, unchanged. Under 6% of the CPU samples there were
   FluidUI's own frame, and most of the rest was the software renderer. Measure with a GPU
   first.
-- Settings are still polled every second by each window. On macOS that runs on the main
-  thread. Notifications from the system would remove it.
+- Windows and macOS still poll settings every second per window. On macOS this runs
+  on the main thread. Both could use system notifications.
 
-## 10. Memory still to look at
+## 11. Memory still to look at
 
 - `fluid-components` has 38 MB live on the Go heap at rest, and its pictures share a
   2048x2048 atlas.
-- The shape and texture shaders still compile at startup.
+- Each renderer still needs driver programs for the shape and texture shaders.
 - The GTK4 cgo backend still links WebKitGTK even with no webview.
