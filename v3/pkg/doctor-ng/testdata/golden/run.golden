@@ -1,8 +1,8 @@
 gcc|build-essential|"12.9"|ok|required=true|build-tools|"sudo apt install build-essential"
 gtk3 (legacy)||""|missing|required=false|gtk|"sudo apt install libgtk-3-dev"
 gtk4|libgtk-4-dev|"4.8"|missing|required=true|gtk|"sudo apt install libgtk-4-dev"
-npm||""|missing|required=true|frontend|"sudo apt install npm"
+npm||"10.0.0"|ok|required=true|frontend|"sudo apt install npm"
 pkg-config|pkg-config|"1.8"|ok|required=true|build-tools|"sudo apt install pkg-config"
 webkit2gtk (legacy)||""|missing|required=false|gtk|"sudo apt install libwebkit2gtk-4.1-dev"
 webkitgtk-6.0||""|missing|required=true|gtk|"sudo apt install libwebkitgtk-6.0-dev"
-ready=false System has issues: 3 missing dependencies, 1 error
+ready=false System has issues: 2 missing dependencies, 1 error
