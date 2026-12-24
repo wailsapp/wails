@@ -129,7 +129,11 @@ func (ui *UI) accessibilityNode(w *Widget) (AccessibilityNode, bool) {
 		ui.customAccessibility(w, &n)
 	}
 	if w.component != nil && w.component.accessible != nil {
-		w.component.accessible(ui, w, &n)
+		// Keep the indirect call's pointer local to this branch. Passing
+		// &n would put every widget's node on the heap, even plain labels.
+		componentNode := n
+		w.component.accessible(ui, w, &componentNode)
+		n = componentNode
 	}
 	// A current breadcrumb remains readable, including caller role overrides,
 	// but has no actions even if Checked changed after it received focus.

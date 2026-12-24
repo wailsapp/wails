@@ -68,6 +68,7 @@ type Backend struct {
 	vertices            []gpu.Vertex
 	indices             []uint32
 	batchImage          *gpu.Image
+	batchClips          *clipUniformBuffer
 	motion              *motionBatch
 	glass               *glassTargets
 	batchTextured       bool
@@ -412,13 +413,42 @@ func (b *Backend) Flush() {
 	if b.batchTextured {
 		shader = b.shared.texture
 	}
-	b.submitShader(shader, b.clipUniforms(), b.batchImage)
+	// DrawTrianglesShader32 copies uniforms at submission. Keep the
+	// scratch per backend since modifying a layer may flush its parent.
+	if b.batchClips == nil {
+		b.batchClips = new(clipUniformBuffer)
+	}
+	b.submitShader(shader, b.batchClips.fill(b), b.batchImage)
+}
+
+type clipUniformBuffer struct {
+	origin              [2]float32
+	boxes               [maxClips * 4]float32
+	params              [maxClips * 2]float32
+	rowsX, rowsY, rowsW [maxClips * 3]float32
+	values              map[string]any
 }
 
 func (b *Backend) clipUniforms() map[string]any {
-	var boxes [maxClips * 4]float32
-	var params [maxClips * 2]float32
-	var rowsX, rowsY, rowsW [maxClips * 3]float32
+	// Other shaders extend the map with their own parameters.
+	return new(clipUniformBuffer).fill(b)
+}
+
+func (u *clipUniformBuffer) fill(b *Backend) map[string]any {
+	if u.values == nil {
+		u.values = map[string]any{
+			"TargetOrigin": u.origin[:], "ClipBoxes": u.boxes[:], "ClipParams": u.params[:],
+			"ClipRowsX": u.rowsX[:], "ClipRowsY": u.rowsY[:], "ClipRowsW": u.rowsW[:],
+		}
+	} else {
+		clear(u.boxes[:])
+		clear(u.params[:])
+		clear(u.rowsX[:])
+		clear(u.rowsY[:])
+		clear(u.rowsW[:])
+	}
+	boxes, params := &u.boxes, &u.params
+	rowsX, rowsY, rowsW := &u.rowsX, &u.rowsY, &u.rowsW
 	for i, c := range b.clips {
 		m := c.inverse
 		if m == ([6]float64{}) {
@@ -445,7 +475,9 @@ func (b *Backend) clipUniforms() map[string]any {
 	if b.destination != nil {
 		origin = origin.Add(b.destination.Bounds().Min)
 	}
-	return map[string]any{"TargetOrigin": []float32{float32(origin.X), float32(origin.Y)}, "ClipCount": len(b.clips), "ClipBoxes": boxes[:], "ClipParams": params[:], "ClipRowsX": rowsX[:], "ClipRowsY": rowsY[:], "ClipRowsW": rowsW[:]}
+	u.origin = [2]float32{float32(origin.X), float32(origin.Y)}
+	u.values["ClipCount"] = len(b.clips)
+	return u.values
 }
 
 func (b *Backend) physical(r fluidui.Rect) fluidui.Rect {

@@ -170,3 +170,33 @@ func TestClipUniformsUsePhysicalCoordinatesAndOutsideSense(t *testing.T) {
 		t.Fatalf("incorrect clip geometry: %v %v", boxes[:8], params[:4])
 	}
 }
+
+func TestBatchClipUniformsResetBetweenDraws(t *testing.T) {
+	b := &Backend{scale: 2}
+	b.origin.X = 12
+	b.clips = []clip{{outside: true, radius: 4, projectiveInverse: fluidui.ProjectiveMatrix{1, 2, 3, 4, 5, 6, 7, 8, 9}}, {radius: 5}}
+	var batch clipUniformBuffer
+	first := batch.fill(b)
+	if first["ClipCount"] != 2 || first["ClipRowsW"].([]float32)[0] != 3.5 {
+		t.Fatal("projective clip missing")
+	}
+	b.clips = []clip{{radius: 3}}
+	b.origin.X = 0
+	second := batch.fill(b)
+	if second["ClipCount"] != 1 || second["TargetOrigin"].([]float32)[0] != 0 {
+		t.Fatal("old clip count or origin")
+	}
+	for name, want := range b.clipUniforms() {
+		if name == "ClipCount" {
+			continue
+		}
+		for i, v := range want.([]float32) {
+			if got := second[name].([]float32)[i]; got != v {
+				t.Fatalf("%s[%d] = %v, want %v", name, i, got, v)
+			}
+		}
+	}
+	if allocs := testing.AllocsPerRun(100, func() { batch.fill(b) }); allocs != 0 {
+		t.Fatalf("repeated batch clip setup allocated %v times", allocs)
+	}
+}
