@@ -375,88 +375,36 @@ func (f *fillPathsState) fillPaths(dst *gpu.Image) {
 					continue
 				}
 
-				// Add an origin point. Any position works in theory.
-				// Use the sub-path's start point. Using one of the sub-path's points can reduce triangles.
-				// Also, this point should be close to the other points and then triangle overlaps are reduced.
-				// TODO: Use a better position like the center of the sub-path.
-				originIdx := uint32(len(vs))
-				cur := subPath.start
-				vs = append(vs, gpu.Vertex{
-					DstX:   cur.x + oac.offsetX + dstOffsetX,
-					DstY:   cur.y + oac.offsetY + dstOffsetY,
-					ColorR: oac.colorR,
-					ColorG: oac.colorG,
-					ColorB: oac.colorB,
-					ColorA: oac.colorA,
-				})
-
-				for _, op := range subPath.ops {
-					switch op.typ {
-					case opTypeLineTo:
-						idx := uint32(len(vs))
-						vs = append(vs,
-							gpu.Vertex{
-								DstX:   cur.x + oac.offsetX + dstOffsetX,
-								DstY:   cur.y + oac.offsetY + dstOffsetY,
-								ColorR: oac.colorR,
-								ColorG: oac.colorG,
-								ColorB: oac.colorB,
-								ColorA: oac.colorA,
-							},
-							gpu.Vertex{
-								DstX:   op.p1.x + oac.offsetX + dstOffsetX,
-								DstY:   op.p1.y + oac.offsetY + dstOffsetY,
-								ColorR: oac.colorR,
-								ColorG: oac.colorG,
-								ColorB: oac.colorB,
-								ColorA: oac.colorA,
-							})
-						is = append(is, idx, originIdx, idx+1)
-						cur = op.p1
-					case opTypeQuadTo:
-						idx := uint32(len(vs))
-						vs = append(vs,
-							gpu.Vertex{
-								DstX:   cur.x + oac.offsetX + dstOffsetX,
-								DstY:   cur.y + oac.offsetY + dstOffsetY,
-								ColorR: oac.colorR,
-								ColorG: oac.colorG,
-								ColorB: oac.colorB,
-								ColorA: oac.colorA,
-							},
-							gpu.Vertex{
-								DstX:   op.p2.x + oac.offsetX + dstOffsetX,
-								DstY:   op.p2.y + oac.offsetY + dstOffsetY,
-								ColorR: oac.colorR,
-								ColorG: oac.colorG,
-								ColorB: oac.colorB,
-								ColorA: oac.colorA,
-							})
-						is = append(is, idx, originIdx, idx+1)
-						cur = op.p2
+				// The stencil fan shares its origin and each edge's endpoint.
+				// Closing back to the origin, or returning to the same point,
+				// would only add a triangle with two identical vertices.
+				origin := uint32(len(vs))
+				cur, prev := subPath.start, origin
+				vertex := func(p point) gpu.Vertex {
+					return gpu.Vertex{
+						DstX:   p.x + oac.offsetX + dstOffsetX,
+						DstY:   p.y + oac.offsetY + dstOffsetY,
+						ColorR: oac.colorR, ColorG: oac.colorG,
+						ColorB: oac.colorB, ColorA: oac.colorA,
 					}
 				}
-				// If the sub-path is not closed, add a supplementary line.
-				if !subPath.closed {
+				vs = append(vs, vertex(cur))
+				for j := range subPath.ops {
+					end := subPath.endAtOp(j)
+					if end == cur {
+						continue
+					}
+					cur = end
+					if cur == subPath.start {
+						prev = origin
+						continue
+					}
 					idx := uint32(len(vs))
-					vs = append(vs,
-						gpu.Vertex{
-							DstX:   cur.x + oac.offsetX + dstOffsetX,
-							DstY:   cur.y + oac.offsetY + dstOffsetY,
-							ColorR: oac.colorR,
-							ColorG: oac.colorG,
-							ColorB: oac.colorB,
-							ColorA: oac.colorA,
-						},
-						gpu.Vertex{
-							DstX:   subPath.start.x + oac.offsetX + dstOffsetX,
-							DstY:   subPath.start.y + oac.offsetY + dstOffsetY,
-							ColorR: oac.colorR,
-							ColorG: oac.colorG,
-							ColorB: oac.colorB,
-							ColorA: oac.colorA,
-						})
-					is = append(is, idx, originIdx, idx+1)
+					vs = append(vs, vertex(cur))
+					if prev != origin {
+						is = append(is, prev, origin, idx)
+					}
+					prev = idx
 				}
 			}
 			op := &gpu.DrawTrianglesShaderOptions{}
@@ -498,6 +446,12 @@ func (f *fillPathsState) fillPaths(dst *gpu.Image) {
 					case opTypeLineTo:
 						cur = op.p1
 					case opTypeQuadTo:
+						// Round joins can generate many coincident points. A
+						// collapsed control triangle cannot cover a sample.
+						if cur == op.p2 || cur == op.p1 || op.p1 == op.p2 {
+							cur = op.p2
+							continue
+						}
 						idx := uint32(len(vs))
 						vs = append(vs,
 							gpu.Vertex{

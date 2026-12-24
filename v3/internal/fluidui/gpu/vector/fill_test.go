@@ -15,6 +15,7 @@
 package vector_test
 
 import (
+	"bytes"
 	"image/color"
 	"runtime"
 	"testing"
@@ -71,5 +72,32 @@ func TestFillPathDoesNotRetainDestination(t *testing.T) {
 	// The destination image is no longer used. The states must be released after the image is collected.
 	if !waitForEmptyFillPathsStates(t) {
 		t.Errorf("the states must be released after the destination image is collected: fill paths states: %d, callback tokens: %d", vector.FillPathsStateCount(), vector.CallbackTokenCount())
+	}
+}
+
+func TestStencilFanReturnsToOrigin(t *testing.T) {
+	draw := func(collapsed bool) []byte {
+		dst := gpu.NewImage(24, 24)
+		defer dst.Dispose()
+		var path vector.Path
+		path.MoveTo(12, 12)
+		path.LineTo(2, 12)
+		if collapsed {
+			path.QuadTo(1, 4, 2, 12)
+			path.QuadTo(2, 12, 12, 2)
+		} else {
+			path.LineTo(12, 2)
+		}
+		path.LineTo(12, 12)
+		path.LineTo(22, 12)
+		path.LineTo(12, 22)
+		vector.FillPath(dst, &path, nil, &vector.DrawPathOptions{AntiAlias: true})
+		pixels := make([]byte, 24*24*4)
+		dst.ReadPixels(pixels)
+		return pixels
+	}
+	want, got := draw(false), draw(true)
+	if !bytes.Equal(want, got) || got[(9*24+9)*4+3] == 0 || got[(15*24+15)*4+3] == 0 {
+		t.Fatal("collapsed edges changed stencil coverage")
 	}
 }
