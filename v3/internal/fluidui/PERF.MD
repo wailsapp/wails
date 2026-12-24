@@ -4,7 +4,7 @@ What FluidUI applications spend on memory and CPU, what has been done about it, 
 is left. Add to it with each change: the cause, the change, and numbers before and after
 from the same machine.
 
-## How it is measured
+## How sections 1 and 2 were measured
 
 A window of 420x220 with a text, an input and a button (`examples/fluidui-starter`), built
 with `-tags production`, read a few seconds after it settles.
@@ -16,7 +16,8 @@ with `-tags production`, read a few seconds after it settles.
 Baseline: v3.2.0 (`4dadd1189`). Machine: Linux amd64, 2 cores, Xvfb, GTK 4.14, Mesa
 llvmpipe, 540 fonts installed. There is no GPU, so drawing and its textures are charged to
 the process. Read total CPU and RSS here as comparisons, not as what a desktop shows.
-**Nothing below has been run on Windows or macOS.** The code compiles for both.
+The figures in sections 1 and 2 are from this Linux software renderer. Section 3
+measures a hardware GPU on a different machine.
 
 ## 1. Fonts (done)
 
@@ -66,8 +67,8 @@ window opens. A mapped font file on Windows cannot be replaced while the applica
 
 - **`OnFrame` never slept.** Its documentation says a hidden element's step does not run
   and the window sleeps. The step did not run, but the element had no `OnStepPending`, so
-  `HasPendingTimers` kept the window drawing at full rate. It now has one, which keeps the
-  say of a step the widget already had.
+  `HasPendingTimers` kept the window drawing at full rate. The scheduler now checks
+  visibility and reduced motion independently of the widget's other timers.
 - **A desktop with no settings to read woke the window every second.** The worker that
   polls the system's settings published every failed read, and each drew a frame. It now
   publishes a failure once, until it changes.
@@ -82,7 +83,88 @@ portal, so it shows the second cause; one that has a portal did not wake for it.
 | `fluidui-list-detail` | 3.0% | 0% |
 | `fluidui-motion`, particles on a page not showing | 130% | 0-0.2% |
 
-## 3. CPU still to look at
+## 3. Linux desktop with a hardware GPU
+
+The earlier measurements used a software renderer. These runs used Fedora Linux
+on a Ryzen 9 3950X, Go 1.27.5, GTK 4.24, Wayland with Xwayland and an NVIDIA
+GeForce RTX 4070 SUPER. The application reported hardware OpenGL. Windows and
+macOS were cross-compiled only.
+
+Build from the `v3` directory with
+`go build -tags fluidui,production -o /tmp/starter ./examples/fluidui-starter`.
+Run one process at a time with the same font index and desktop. Warm the driver
+cache once for each executable and take the median of three further launches.
+The first launch can be considerably larger while the driver compiles shaders.
+
+Read RSS and PSS from `/proc/PID/smaps_rollup` three seconds after launch. RSS
+counts resident shared pages in full. PSS divides those pages among the processes
+using them, so it also changes with other desktop applications. CPU is the sum of
+user and system time in `/proc/PID/stat` over those three seconds. In separate runs,
+read `runtime.MemStats.HeapAlloc` after `runtime.GC()` at 2.5 seconds. The three-window
+run opens three copies of the same 420×220 window in one process.
+
+| Starter build | RSS (MiB) | PSS (MiB) | CPU (ms) | Go heap (MiB) | Go heap, three windows (MiB) |
+|---|---:|---:|---:|---:|---:|
+| v3.2.0 (`4dadd1189`) | 251.9 | 192.8 | 670 | 23.88 | 65.11 |
+| Font and idle changes (`70ea814b6`) | 216.6 | 157.4 | 580 | 4.30 | 8.60 |
+| Same revision with Linux changes alone | 139.4 | 95.6 | 320 | 4.43 | — |
+| Linux, renderer and font fixes together | 134.5 | 83.3 | 310 | 3.00 | 4.25 |
+
+The first launch of the final executable measured 194.9 MiB RSS at three seconds.
+An earlier set of warmed runs measured 136.2 MiB RSS and 88.2 MiB PSS. The large
+change comes from the Linux host. Differences of a few MiB vary between runs.
+
+### Where the memory went
+
+Most of the remaining RSS belongs to the native graphics stack and executable.
+One 134.5 MiB run broke down as follows in `/proc/PID/smaps`. The Go heap is
+already included in anonymous memory. GPU memory outside the process address
+space is excluded.
+
+| Mapping | RSS (MiB) |
+|---|---:|
+| NVIDIA libraries and device mappings | 48.9 |
+| GTK and other shared libraries and files | 37.9 |
+| Application executable | 22.5 |
+| Anonymous mappings and stacks | 16.7 |
+| Native heap (`[heap]`) | 8.5 |
+
+- The GTK4 purego host defers WebKitGTK, JavaScriptCore and libsoup until it needs
+  a webview or an explicit version query. Startup logging leaves them unloaded.
+- When FluidUI selects GTK's GL renderer on NVIDIA, it disables Vulkan interop
+  unless the user configured GDK. On a hardware-only, single-NVIDIA Wayland setup,
+  EGL can also avoid loading Mesa and LLVM just to enumerate devices. Those
+  libraries accounted for about 27 MiB here. Hybrid systems, software rendering and
+  explicit vendor overrides keep normal EGL discovery.
+- Motion, glass, surface and composition shaders compile on first use. The first
+  glyph atlas starts at 1024×64 and grows without moving packed glyphs. The source
+  texture atlas starts at 256×256. Small text caches grow with their contents.
+- Writable OpenType scratch buffers are separate from read-only font tables.
+  The first backend with system fonts enabled selects the discovery directory.
+  File mappings check file identity on replacement and have a process-wide address
+  space budget. A custom monospace face shared between weights has one FreeType
+  handle. Bundled hinted faces open on first use.
+
+### CPU while drawing
+
+The Wayland host skips the X11 window search even when `DISPLAY` is set. Failed
+X11 searches retry at most once a second. The OpenGL driver reuses uniform storage
+between frames and clears borrowed values before reuse.
+
+With an update callback changing the starter label once per frame, start a Go CPU
+profile after two seconds and stop it after 300 updates. In three runs per build,
+the median sampled CPU time fell from 920 ms at `70ea814b6` to 670 ms, with about
+five seconds of elapsed time for both. Allocations fell from about 43 KB to 32 KB
+per update. A hidden `OnFrame` callback used 0–0.2% of one core over five idle
+seconds. The scheduler tracks animation separately from a widget's own step timer,
+so assigning either callback first works.
+
+For an isolated measurement of opening another window and measuring its three
+labels, run `go test -tags fluidui -run '^$' -bench BenchmarkAdditionalWindowText -benchmem ./internal/fluidui/gpudraw`.
+This took about 0.44 ms and 268 KB per window on this machine. It includes shaping
+and measurement, which the font-opening benchmark in section 1 excludes.
+
+## 4. CPU still to look at
 
 - **A frame that paints nothing is still presented.** `hostedWindow.update` forces the
   final draw and the present, so a pending timer, a held button or an `Update` with no
@@ -96,10 +178,9 @@ portal, so it shows the second cause; one that has a portal did not wake for it.
 - Settings are still polled every second by each window. On macOS that runs on the main
   thread. Notifications from the system would remove it.
 
-## 4. Memory still to look at
+## 5. Memory still to look at
 
 - Each window keeps two copies of its picture on the GPU: the renderer's target and
   `Stage.frameBacking`. At 3840x2160 one copy is about 33 MB.
-- Shader sources are compiled at each start, which is now the largest part of the starter's
-  Go heap.
-- The Linux build with cgo loads WebKitGTK even with no web view.
+- The shape and texture shaders still compile at startup.
+- The GTK4 cgo backend still links WebKitGTK even with no webview.
