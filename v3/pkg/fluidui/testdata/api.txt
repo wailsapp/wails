@@ -4052,6 +4052,7 @@ pkg/fluidui func (*UI) ExpandPanel(id, panelID string) error
 pkg/fluidui func (*UI) FilesDroppedAt(_ uihost.Key, x, y float64, paths []string) string
 pkg/fluidui func (*UI) FinishRefresh(id string) error
 pkg/fluidui func (*UI) Flush() bool
+pkg/fluidui func (*UI) FlushPosted(_ uihost.Key) bool
 pkg/fluidui func (*UI) Focus(id string) error
 pkg/fluidui func (*UI) FocusWidget(id string) bool
 pkg/fluidui func (*UI) Focused() string

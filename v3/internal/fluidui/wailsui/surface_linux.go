@@ -156,6 +156,29 @@ func (s *surface) SetTextInputCaret(x, y, width, height int) {
 }
 func (s *surface) ResetTextInput() { s.native.resetIME() }
 
+func (s *surface) endFrame() {
+	s.inFrame = false
+	renderingSurface = nil
+	if s.closing {
+		s.release()
+	}
+	for pending := range deferredSurfaceCloses {
+		delete(deferredSurfaceCloses, pending)
+		pending.release()
+	}
+}
+
+func (s *surface) flushPosted() bool {
+	game, ok := s.session.Game.(interface{ FlushPosted() bool })
+	if !ok || s.closing || s.closed || renderingSurface != nil || s.frames == 0 {
+		return false
+	}
+	renderingSurface, s.inFrame = s, true
+	defer s.endFrame()
+	s.renderer.Activate()
+	return game.FlushPosted()
+}
+
 func (s *surface) render() {
 	if trace.IsEnabled() {
 		defer trace.StartRegion(context.Background(), "fluidui.surface").End()
@@ -173,17 +196,7 @@ func (s *surface) render() {
 	s.inFrame = true
 	renderingSurface = s
 
-	defer func() {
-		s.inFrame = false
-		renderingSurface = nil
-		if s.closing {
-			s.release()
-		}
-		for pending := range deferredSurfaceCloses {
-			delete(deferredSurfaceCloses, pending)
-			pending.release()
-		}
-	}()
+	defer s.endFrame()
 	if s.renderer == nil && linuxPolicy.restoreEGL != nil {
 		linuxPolicy.restoreEGL()
 	}
@@ -233,6 +246,7 @@ func (s *surface) render() {
 			return
 		}
 		s.schedule.continuous = s.native.setContinuous
+		s.schedule.flushPosted = s.flushPosted
 		s.schedule.init(s.session.Game, func() {
 			if !s.closed && !s.closing {
 				s.native.requestFrame()

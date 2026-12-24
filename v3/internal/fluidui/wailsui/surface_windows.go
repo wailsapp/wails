@@ -105,6 +105,7 @@ func newSurface(window *application.WebviewWindow, result *Window, options Optio
 	s.cloak(true)
 	s.followMonitor(true)
 	s.schedule.period = func() time.Duration { return s.refresh }
+	s.schedule.flushPosted = s.flushPosted
 	s.schedule.init(s.session.Game, s.frame)
 	s.schedule.wake()
 	return s, nil

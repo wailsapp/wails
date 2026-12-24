@@ -62,6 +62,10 @@ func WhenReady(_ uihost.Key, e Element, ready func(*UI) error) Element {
 	return mounted(e, nil, nil, ready)
 }
 
+// FlushPosted runs one batch between frames on the native UI thread.
+// Leave the host's update hooks for the next normal Flush.
+func (ui *UI) FlushPosted(_ uihost.Key) bool { return ui.flushPosted() }
+
 // AddFlush has Flush run f as well: a host with work of its own to do on the UI
 // thread, inside a UI something else is driving. f reports whether it did anything.
 func (ui *UI) AddFlush(_ uihost.Key, f func() bool) { ui.flushers = append(ui.flushers, f) }

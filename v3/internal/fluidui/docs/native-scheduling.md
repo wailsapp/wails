@@ -10,7 +10,9 @@ An application `Update` callback keeps its historical continuous polling unless 
 
 `NextUpdate` runs on the UI thread after a completed frame. It is consulted only after toolkit work has settled. A timer-backed custom widget can declare its pending state through `Widget.OnStepPending`; an unspecified custom update remains conservative. Foreign embedded surfaces with update callbacks continue polling because their document clocks are not owned by the native toolkit.
 
-Workers must enqueue changes for `View.Update`, then call `View.Invalidate()`. Invalidate is safe from any goroutine; it schedules layout and repaint on the owning UI thread. Mutating widget fields concurrently remains unsupported. Calls after view shutdown are ignored.
+A worker can use `UI.Post` to run a callback on the UI thread. After the first frame the desktop host can run a batch between display ticks, so a worker waiting for a result can continue before the next repaint. Each batch takes the callbacks already queued, in order. A callback that posts more work leaves it for a subsequent batch. After eight such batches the next frame takes over, keeping a chain of posts from running continuously between frames. Rendering, input, layout and host update hooks still run in the ordinary frame. A completed post does not guarantee that the result has been painted.
+
+Workers with their own queue can enqueue changes for `View.Update`, then call `View.Invalidate()`. Invalidate is safe from any goroutine; it schedules layout and repaint on the owning UI thread. Mutating widget fields concurrently remains unsupported. Calls after view shutdown are ignored.
 
 ```go
 pending := make(chan func(), 32)

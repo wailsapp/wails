@@ -110,6 +110,7 @@ func newSurface(window *application.WebviewWindow, result *Window, options Optio
 		objc.Send[struct{}](center, sel("addObserver:selector:name:object:"), host.view, sel("fluiduiWake:"), notification, host.native)
 	}
 	host.followDisplay()
+	host.schedule.flushPosted = host.flushPosted
 	host.schedule.init(host.session.Game, host.frame)
 	host.schedule.wake()
 	return host, nil

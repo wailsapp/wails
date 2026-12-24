@@ -445,6 +445,17 @@ func pollDelay() time.Duration {
 	}
 	return time.Second / 60
 }
+
+// FlushPosted lets the native event loop service worker callbacks while
+// waiting for the next refresh. The wake already requested a full update.
+func (g *viewGame) FlushPosted() bool {
+	if !g.UI.FlushPosted(uihost.Key{}) {
+		return false
+	}
+	g.invalidateRequested.Store(true)
+	return true
+}
+
 func (g *viewGame) SetFrameWake(wake func()) {
 	g.view.setWake(func() { g.invalidateRequested.Store(true); wake() })
 	if g.Preferences != nil {
