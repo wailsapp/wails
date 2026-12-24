@@ -51,3 +51,33 @@ func TestInterfaceNamesPreserveCapabilitiesAndOrder(t *testing.T) {
 		}
 	}
 }
+
+func TestSubtreeUsesCurrentNodeAndInterfaces(t *testing.T) {
+	a := testAdapter(t, testNodes())
+	message := func(path dbus.ObjectPath) dbus.Message {
+		return dbus.Message{Headers: map[dbus.HeaderField]dbus.Variant{dbus.FieldPath: dbus.MakeVariant(path)}}
+	}
+	role := a.nodeMethods(accessibleInterface)["GetRoleName"].(func(dbus.Message) (string, *dbus.Error))
+	name := a.nodeMethods(actionInterface)["GetName"].(func(dbus.Message, int32) (string, *dbus.Error))
+	path := nodePath(2)
+	if got, err := role(message(path)); err != nil || got != a.entries[path].roleName {
+		t.Fatalf("role for %s: %q, %v", path, got, err)
+	}
+	if _, err := name(message(path), 0); err != nil {
+		t.Fatal(err)
+	}
+	// Scroll a non-actionable row into the same position, then remove it.
+	e := a.entries[path]
+	e.node.Actions = 0
+	a.entries[path] = e
+	if _, err := name(message(path), 0); err == nil || err.Name != dbus.ErrMsgUnknownInterface.Name {
+		t.Fatalf("stale action interface: %v", err)
+	}
+	delete(a.entries, path)
+	if _, err := role(message(path)); err == nil || err.Name != "org.freedesktop.DBus.Error.UnknownObject" {
+		t.Fatalf("missing node: %v", err)
+	}
+	if _, err := role(message(nodePath(3))); err != nil {
+		t.Fatal(err)
+	}
+}

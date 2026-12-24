@@ -3,6 +3,7 @@ package atspi
 import (
 	"encoding/xml"
 	"math"
+	"reflect"
 	"slices"
 	"strconv"
 
@@ -34,16 +35,68 @@ type introspection struct {
 	path dbus.ObjectPath
 }
 
-// Export only the interfaces this node advertises. Scrolling through a
-// virtual list can replace every visible row in one update. Reflecting all
-// the table, text and selection methods for each row dominated publication.
-func (a *Adapter) export(path dbus.ObjectPath, e entry) error {
-	for _, name := range append(interfaces(path, e), propertiesInterface, "org.freedesktop.DBus.Introspectable") {
-		if object := a.implementation(path, name); object != nil {
-			if err := a.conn.Export(object, path, name); err != nil {
-				return err
-			}
+const introspectionInterface = "org.freedesktop.DBus.Introspectable"
+
+// Bind methods once for the accessible subtree. Virtual lists replace many
+// object paths on every scroll. The published snapshot determines which
+// paths and interfaces are available when a client actually makes a call.
+func (a *Adapter) exportNodes() error {
+	for _, name := range []string{accessibleInterface, componentInterface, selectionInterface, tableInterface, tableCellInterface, textInterface, editableTextInterface, actionInterface, applicationInterface, propertiesInterface, introspectionInterface} {
+		methods := a.nodeMethods(name)
+		if err := a.conn.ExportSubtreeMethodTable(methods, "/org/a11y/atspi/accessible", name); err != nil {
+			return err
 		}
+	}
+	return nil
+}
+
+// Replace the Go receiver with the message that godbus supplies for subtree
+// calls. The other arguments and replies keep the original method signature.
+func (a *Adapter) nodeMethods(name string) map[string]any {
+	typ := reflect.TypeOf(a.implementation(rootPath, name))
+	methods := make(map[string]any, typ.NumMethod())
+	for i := range typ.NumMethod() {
+		method := typ.Method(i)
+		t := method.Type
+		if t.NumOut() == 0 || t.Out(t.NumOut()-1) != reflect.TypeFor[*dbus.Error]() {
+			continue
+		}
+		in := make([]reflect.Type, t.NumIn())
+		in[0] = reflect.TypeFor[dbus.Message]()
+		for j := 1; j < len(in); j++ {
+			in[j] = t.In(j)
+		}
+		out := make([]reflect.Type, t.NumOut())
+		for j := range out {
+			out[j] = t.Out(j)
+		}
+		methods[method.Name] = reflect.MakeFunc(reflect.FuncOf(in, out, false), func(args []reflect.Value) []reflect.Value {
+			msg := args[0].Interface().(dbus.Message)
+			path, _ := msg.Headers[dbus.FieldPath].Value().(dbus.ObjectPath)
+			if err := a.checkInterface(path, name); err != nil {
+				results := make([]reflect.Value, len(out))
+				for j, typ := range out {
+					results[j] = reflect.Zero(typ)
+				}
+				results[len(results)-1] = reflect.ValueOf(err)
+				return results
+			}
+			args[0] = reflect.ValueOf(a.implementation(path, name))
+			return method.Func.Call(args)
+		}).Interface()
+	}
+	return methods
+}
+
+func (a *Adapter) checkInterface(path dbus.ObjectPath, name string) *dbus.Error {
+	a.mu.RLock()
+	defer a.mu.RUnlock()
+	e, err := a.lookup(path)
+	if err != nil {
+		return err
+	}
+	if name != propertiesInterface && name != introspectionInterface && !slices.Contains(interfaces(path, e), name) {
+		return &dbus.ErrMsgUnknownInterface
 	}
 	return nil
 }
@@ -70,7 +123,7 @@ func (a *Adapter) implementation(path dbus.ObjectPath, name string) any {
 		return &application{a}
 	case propertiesInterface:
 		return &properties{a, path}
-	case "org.freedesktop.DBus.Introspectable":
+	case introspectionInterface:
 		return &introspection{a, path}
 	case cacheInterface:
 		return &cache{a}
@@ -88,13 +141,7 @@ func (a *Adapter) exportCache() error {
 	if err := a.conn.Export(&properties{a, cachePath}, cachePath, propertiesInterface); err != nil {
 		return err
 	}
-	return a.conn.Export(&introspection{a, cachePath}, cachePath, "org.freedesktop.DBus.Introspectable")
-}
-
-func (a *Adapter) unexport(path dbus.ObjectPath) {
-	for _, name := range []string{accessibleInterface, componentInterface, selectionInterface, tableInterface, tableCellInterface, textInterface, editableTextInterface, actionInterface, applicationInterface, propertiesInterface, "org.freedesktop.DBus.Introspectable"} {
-		a.conn.Export(nil, path, name)
-	}
+	return a.conn.Export(&introspection{a, cachePath}, cachePath, introspectionInterface)
 }
 
 func (o *accessible) GetChildAtIndex(index int32) (reference, *dbus.Error) {
@@ -627,7 +674,7 @@ func (o *introspection) Introspect() (string, *dbus.Error) {
 		names = interfaces(o.path, e)
 	}
 	node := introspect.Node{Name: string(o.path)}
-	for _, name := range append(names, propertiesInterface, "org.freedesktop.DBus.Introspectable") {
+	for _, name := range append(names, propertiesInterface, introspectionInterface) {
 		iface := introspect.Interface{Name: name}
 		if implementation := o.a.implementation(o.path, name); implementation != nil {
 			iface.Methods = introspect.Methods(implementation)

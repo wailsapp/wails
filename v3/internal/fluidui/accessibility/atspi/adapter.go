@@ -144,11 +144,9 @@ func New(options Options) (*Adapter, error) {
 	a := &Adapter{conn: conn, bus: conn.Names()[0], options: options,
 		desktop: nullReference, pending: make(chan request, 128)}
 	a.entries, a.order, _ = buildSnapshot(nil, options)
-	for _, path := range a.order {
-		if err = a.export(path, a.entries[path]); err != nil {
-			conn.Close()
-			return nil, err
-		}
+	if err = a.exportNodes(); err != nil {
+		conn.Close()
+		return nil, err
 	}
 	if err = a.exportCache(); err != nil {
 		conn.Close()
@@ -189,7 +187,6 @@ func (a *Adapter) Publish(nodes []fluidui.AccessibilityNode) error {
 		return err
 	}
 	old := a.entries // Only publication/Close writes this map; entries are immutable.
-	var added []dbus.ObjectPath
 	for _, path := range order {
 		current := next[path]
 		previous, exists := old[path]
@@ -198,30 +195,13 @@ func (a *Adapter) Publish(nodes []fluidui.AccessibilityNode) error {
 		} else {
 			a.nextPresence++
 			current.presence = a.nextPresence
-			added = append(added, path)
-		}
-		// Bind new methods before publishing changed capabilities. Existing
-		// methods validate against the current snapshot on every call.
-		if !exists || capabilities(path, previous) != capabilities(path, current) {
-			if err := a.export(path, current); err != nil {
-				for _, exported := range added {
-					a.unexport(exported)
-				}
-				return err
-			}
 		}
 		next[path] = current
 	}
 	a.mu.Lock()
 	a.entries, a.order = next, order
 	a.mu.Unlock()
-	err = a.emitChanges(old, next, order)
-	for path := range old {
-		if _, exists := next[path]; !exists {
-			a.unexport(path)
-		}
-	}
-	return err
+	return a.emitChanges(old, next, order)
 }
 
 // SetGeometry updates window positioning without accessing the UI. Hosts should
