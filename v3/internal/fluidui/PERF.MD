@@ -16,8 +16,8 @@ with `-tags production`, read a few seconds after it settles.
 Baseline: v3.2.0 (`4dadd1189`). Machine: Linux amd64, 2 cores, Xvfb, GTK 4.14, Mesa
 llvmpipe, 540 fonts installed. There is no GPU, so drawing and its textures are charged to
 the process. Read total CPU and RSS here as comparisons, not as what a desktop shows.
-The figures in sections 1 and 2 are from this Linux software renderer. Section 3
-measures a hardware GPU on a different machine.
+The figures in sections 1 and 2 are from this Linux software renderer. Sections 3 and 4
+cover hardware GPUs on separate Linux and Windows machines.
 
 ## 1. Fonts (done)
 
@@ -87,8 +87,8 @@ portal, so it shows the second cause; one that has a portal did not wake for it.
 
 The earlier measurements used a software renderer. These runs used Fedora Linux
 on a Ryzen 9 3950X, Go 1.27.5, GTK 4.24, Wayland with Xwayland and an NVIDIA
-GeForce RTX 4070 SUPER. The application reported hardware OpenGL. Windows and
-macOS were cross-compiled only.
+GeForce RTX 4070 SUPER. The application reported hardware OpenGL. See section 4
+for the Windows runs. The macOS build has only been cross-compiled.
 
 Build from the `v3` directory with
 `go build -tags fluidui,production -o /tmp/starter ./examples/fluidui-starter`.
@@ -164,7 +164,55 @@ labels, run `go test -tags fluidui -run '^$' -bench BenchmarkAdditionalWindowTex
 This took about 0.44 ms and 268 KB per window on this machine. It includes shaping
 and measurement, which the font-opening benchmark in section 1 excludes.
 
-## 4. CPU still to look at
+## 4. Windows 11 with hardware Direct3D 11
+
+The 420×220 starter ran in an interactive Windows 11 Pro desktop (build 26300)
+on AMD Radeon Graphics. Both executables reported verified hardware Direct3D 11.
+The test used Go 1.27.5, Windows amd64, `CGO_ENABLED=0` and
+`-tags fluidui,production`. A test-only overlay logged heap statistics and
+provided the hidden and changing-label workloads.
+
+Alternate the two builds, warm each once, then take the median of three launches
+per build. At three seconds, read `WorkingSet64`, `PrivateMemorySize64` and
+`TotalProcessorTime` from the application process. At four seconds, record
+`HeapAlloc` after `runtime.GC()`. Working set counts resident pages, including
+shared pages. Private bytes measure private committed memory, which can include
+pages outside the working set. Compare each column across builds on the same OS.
+
+| Starter | Working set (MiB) | Private bytes (MiB) | CPU (ms) | Go heap (MiB) |
+|---|---:|---:|---:|---:|
+| v3.2.0 (`4dadd1189`) | 97.1 | 133.5 | 406 | 22.77 |
+| Font and renderer changes (`d752e6d75`) | 63.3 | 89.8 | 266 | 2.48 |
+
+A separate run with three windows reduced the working set from 145.1 to 64.1 MiB
+and the Go heap from 63.78 to 3.40 MiB. With a hidden `OnFrame` callback,
+the process used 203 ms of CPU between seconds three and eight on v3.2.0.
+The new build recorded no measurable CPU time in that interval.
+
+### Active rendering
+
+Changing the label for 300 frames took five seconds on both builds. In three
+runs, median process CPU time was 375 ms on v3.2.0 and 391 ms on the new build.
+The observed ranges overlapped (344–406 ms and 375–500 ms). This test did not
+establish an active CPU improvement on Direct3D. The Linux OpenGL uniform
+optimisation does not apply here.
+
+Allocations measured by the change in `TotalAlloc` were 19,188 and 21,653 bytes
+per frame respectively. To check the cost of reusing labels, two fresh processes
+per build each drew the same 300 labels three times. Across the four repeat
+passes per build, the medians were 13,462 and 13,746 bytes per frame. The largest
+difference was on the first pass.
+
+### Native checks
+
+The separate framebuffer suite passed all 13 selected tests using the software
+Direct3D 11 device. Those runs checked rendering correctness and were excluded
+from the performance figures. The font and scheduler checks passed 42 tests,
+including FreeType hinting. Atomic replacement of a mapped file was skipped on
+Windows. The installed-font test failed for six colour emoji cases with Segoe UI
+Emoji on both revisions. Arabic, Japanese and Devanagari passed on both.
+
+## 5. CPU still to look at
 
 - **A frame that paints nothing is still presented.** `hostedWindow.update` forces the
   final draw and the present, so a pending timer, a held button or an `Update` with no
@@ -178,7 +226,7 @@ and measurement, which the font-opening benchmark in section 1 excludes.
 - Settings are still polled every second by each window. On macOS that runs on the main
   thread. Notifications from the system would remove it.
 
-## 5. Memory still to look at
+## 6. Memory still to look at
 
 - Each window keeps two copies of its picture on the GPU: the renderer's target and
   `Stage.frameBacking`. At 3840x2160 one copy is about 33 MB.
