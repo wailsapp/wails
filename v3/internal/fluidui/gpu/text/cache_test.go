@@ -1,6 +1,11 @@
 package text
 
-import "testing"
+import (
+	"bytes"
+	"testing"
+
+	"golang.org/x/image/font/gofont/goregular"
+)
 
 func TestTextCacheScroll(t *testing.T) {
 	lines := newTextCache[int, int](32)
@@ -34,5 +39,32 @@ func TestTextCacheKeepsSmallWorkingSet(t *testing.T) {
 	c.getOrCreateAt(100, 2, func() (int, bool) { return 2, true })
 	if len(c.values) != 2 {
 		t.Fatal("evicted a line below the soft limit")
+	}
+}
+
+func TestCachedGlyphsReferToShapingOutput(t *testing.T) {
+	source, err := NewGoTextFaceSource(bytes.NewReader(goregular.TTF))
+	if err != nil {
+		t.Fatal(err)
+	}
+	face := &GoTextFace{Source: source, Size: 14}
+	const line = "Café"
+	cached := source.outputCacheValue(line, face)
+	gs := cached.ensureGlyphs(source, line, face)
+	source.glyphs("Another line", face)
+	if len(gs) != 4 || gs[3].startIndex != 3 || gs[3].endIndex != len(line) {
+		t.Fatalf("unexpected glyph ranges: %+v", gs)
+	}
+	n := 0
+	for _, out := range cached.outputs {
+		for j := range out.Glyphs {
+			if gs[n].shapingGlyph != &out.Glyphs[j] {
+				t.Fatalf("copied glyph %d", n)
+			}
+			n++
+		}
+	}
+	if n != len(gs) {
+		t.Fatalf("found %d glyphs, expected %d", n, len(gs))
 	}
 }

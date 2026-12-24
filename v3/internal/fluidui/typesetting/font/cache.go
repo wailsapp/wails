@@ -1,6 +1,10 @@
 package font
 
-import "github.com/wailsapp/wails/v3/internal/fluidui/typesetting/font/opentype/tables"
+import (
+	"slices"
+
+	"github.com/wailsapp/wails/v3/internal/fluidui/typesetting/font/opentype/tables"
+)
 
 // parsedGlyph is a glyph of a 'glyf' table as it is drawn from: its outline, and how the
 // outline varies in a variable font.
@@ -95,4 +99,51 @@ func (f *Face) GlyphExtents(glyph GID) (GlyphExtents, bool) {
 		f.extentsCache.set(glyph, e)
 	}
 	return e, ok
+}
+
+// A table often alternates regular, medium and bold text in each row.
+// Retain the previous two sets of measurements, newest first. The active
+// cache stays paged for large scripts and pixel-size changes drop all three.
+type variationExtents struct {
+	coords []VarCoord
+	cache  extentsCache
+}
+
+func (f *Face) selectExtents(coords []VarCoord) {
+	if slices.Equal(coords, f.coords) {
+		return
+	}
+	// Limit each spare to 16 populated pages (40 KiB of extents). A large
+	// working set can still use the entire active cache.
+	const maxPages = 16
+	if len(f.extentsCache) > maxPages {
+		pages := 0
+		for _, p := range f.extentsCache {
+			if p != nil {
+				pages++
+			}
+		}
+		if pages > maxPages {
+			f.extentsCache.reset()
+			f.coords = append(f.coords[:0], coords...)
+			return
+		}
+	}
+	next := len(f.recentExtents) - 1
+	for i, saved := range f.recentExtents {
+		if saved.cache != nil && slices.Equal(saved.coords, coords) {
+			next = i
+			break
+		}
+	}
+	saved := f.recentExtents[next]
+	if saved.cache == nil {
+		saved.cache = make(extentsCache, len(f.extentsCache))
+	} else if !slices.Equal(saved.coords, coords) {
+		saved.cache.reset()
+	}
+	copy(f.recentExtents[1:next+1], f.recentExtents[:next])
+	f.recentExtents[0] = variationExtents{f.coords, f.extentsCache}
+	f.extentsCache = saved.cache
+	f.coords = append(saved.coords[:0], coords...)
 }

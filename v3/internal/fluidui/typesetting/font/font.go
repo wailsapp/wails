@@ -621,6 +621,7 @@ type Face struct {
 	*Font
 
 	extentsCache          extentsCache
+	recentExtents         [2]variationExtents
 	parsedGlyphs          parsedGlyphs
 	cmapCache             cache21_19_8 // supported runes, mapping to GID
 	cmapNotSupportedCache cache21_0_13 // not supported runes
@@ -662,8 +663,11 @@ func (f *Face) Ppem() (x, y uint16) { return f.xPpem, f.yPpem }
 
 // SetPpem applies horizontal and vertical pixels-per-em (ppem).
 func (f *Face) SetPpem(x, y uint16) {
+	if x == f.xPpem && y == f.yPpem {
+		return
+	}
 	f.xPpem, f.yPpem = x, y
-	// invalid the cache
+	clear(f.recentExtents[:])
 	f.extentsCache.reset()
 }
 
@@ -674,7 +678,5 @@ func (f *Face) Coords() []tables.Coord { return f.coords }
 // SetCoords applies a list of variation coordinates, expressed in normalized units.
 // Use [NormalizeVariations] to convert from design (user) space units.
 func (f *Face) SetCoords(coords []tables.Coord) {
-	f.coords = coords
-	// invalid the cache
-	f.extentsCache.reset()
+	f.selectExtents(coords)
 }
