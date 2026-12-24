@@ -27,6 +27,9 @@ func newWindow(app *application.App, options WindowOptions) (*Window, error) {
 	if app == nil || options.NewView == nil {
 		return nil, fmt.Errorf("FluidUI requires an app and NewView factory")
 	}
+	if !options.Window.Hidden {
+		gpudraw.PrepareWindowShaders()
+	}
 	var native atomic.Pointer[application.WebviewWindow]
 	var serving atomic.Pointer[func()]
 	closeWindow := func() {

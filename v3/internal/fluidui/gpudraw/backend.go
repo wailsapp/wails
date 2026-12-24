@@ -120,18 +120,12 @@ func NewWithOptions(width, height int, scale float64, options Options) (*Backend
 	if err != nil {
 		return nil, err
 	}
-	shape, err := gpu.NewShader([]byte(shapeShader))
+	programs, err := windowShaders()
 	if err != nil {
 		fonts.close()
-		return nil, fmt.Errorf("GPU shape shader: %w", err)
+		return nil, err
 	}
-	texture, err := gpu.NewShader([]byte(mixedTextureShader))
-	if err != nil {
-		shape.Dispose()
-		fonts.close()
-		return nil, fmt.Errorf("GPU texture shader: %w", err)
-	}
-	b := newBackend(width, height, scale, options.FontFile, fonts, &resources{shape: shape, texture: texture})
+	b := newBackend(width, height, scale, options.FontFile, fonts, &resources{shape: programs.shape(), texture: programs.texture()})
 	b.smoothing = options.Smoothing
 	return b, nil
 }

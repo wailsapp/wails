@@ -51,6 +51,22 @@ func NewShader(src []byte) (*Shader, error) {
 	return newShader(src, "")
 }
 
+// NewShaderFactory compiles Kage once without touching a graphics device.
+// Each call to the returned function creates an independently disposable
+// shader. The driver still creates its program on the drawing thread.
+func NewShaderFactory(src []byte) (func() *Shader, error) {
+	ir, unit, err := legacyshader.CompileShader(src)
+	if err != nil {
+		return nil, err
+	}
+	return func() *Shader {
+		// The syntax tree is immutable. Each instance needs its own Program
+		// for the uniform factors computed lazily on the first draw.
+		program := *ir
+		return &Shader{shader: ui.NewShader(&program, ""), unit: unit}
+	}, nil
+}
+
 func newShader(src []byte, name string) (*Shader, error) {
 	ir, unit, err := legacyshader.CompileShader(src)
 	if err != nil {
