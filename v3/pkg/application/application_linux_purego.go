@@ -31,7 +31,6 @@ type linuxApp struct {
 	windowMap     map[windowPointer]uint
 	windowMapLock sync.Mutex
 
-
 	icon pointer
 }
 
@@ -40,16 +39,21 @@ func (a *linuxApp) appendGTKVersion(result map[string]string) {
 		gtk_get_major_version(),
 		gtk_get_minor_version(),
 		gtk_get_micro_version())
+	_ = ensureWebKit()
 	result["WebKit"] = webkitVersionText()
 }
 
 // webkitVersionText is the WebKitGTK loaded, or that there is none, which an application
 // with only GPU windows runs without.
 func webkitVersionText() string {
-	if linuxLibsErr != nil || webKitErr != nil {
-		return "not installed (only a webview needs it)"
+	// Startup logging must not load WebKit just to print its version.
+	if !webKitChecked.Load() {
+		return "not loaded"
 	}
 	major, minor, micro := webkitVersion()
+	if major == 0 {
+		return "not installed (only a webview needs it)"
+	}
 	return fmt.Sprintf("%d.%d.%d", major, minor, micro)
 }
 
@@ -84,6 +88,9 @@ func (a *App) platformEnvironment() map[string]any {
 		gtk_get_micro_version(),
 	)
 
+	// An explicit environment request, unlike the startup log, asks
+	// for the installed version even before a webview exists.
+	_ = ensureWebKit()
 	result["webkitgtk6-compiled"] = webkitVersionText()
 	result["webkitgtk6-runtime"] = webkitVersionText()
 
@@ -106,7 +113,7 @@ func gtkVersion() (major, minor, micro uint) {
 }
 
 func webkitVersion() (major, minor, micro uint) {
-	if linuxLibsErr != nil || webKitErr != nil {
+	if ensureWebKit() != nil {
 		return 0, 0, 0
 	}
 	return uint(webkit_get_major_version()), uint(webkit_get_minor_version()), uint(webkit_get_micro_version())

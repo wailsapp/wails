@@ -79,6 +79,7 @@ func bindTestNatives() {
 		purego.RegisterLibFunc(&tGtkWidgetGetSizeRequest, libGtk, "gtk_widget_get_size_request")
 		purego.RegisterLibFunc(&tGtkWidgetGetFirstChild, libGtk, "gtk_widget_get_first_child")
 		purego.RegisterLibFunc(&tGtkApplicationGetAccelsForAction, libGtk, "gtk_application_get_accels_for_action")
+		requireWebKit()
 		purego.RegisterLibFunc(&tWebkitGetBackgroundColor, libWebKit, "webkit_web_view_get_background_color")
 		purego.RegisterLibFunc(&tGtkPopoverMenuBarGetMenuModel, libGtk, "gtk_popover_menu_bar_get_menu_model")
 		purego.RegisterLibFunc(&tGtkWidgetGetNextSibling, libGtk, "gtk_widget_get_next_sibling")

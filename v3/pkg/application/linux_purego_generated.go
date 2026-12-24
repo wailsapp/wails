@@ -496,6 +496,9 @@ func registerGeneratedNativeFunctions() {
 	register(&_native_gtk_window_set_transient_for, libGtk, "gtk_window_set_transient_for")
 	register(&_native_gtk_window_unfullscreen, libGtk, "gtk_window_unfullscreen")
 	register(&_native_gtk_window_unmaximize, libGtk, "gtk_window_unmaximize")
+}
+
+func registerGeneratedWebKitFunctions() {
 	register(&_native_jsc_value_to_string, libJSC, "jsc_value_to_string")
 	register(&_native_webkit_get_major_version, libWebKit, "webkit_get_major_version")
 	register(&_native_webkit_get_micro_version, libWebKit, "webkit_get_micro_version")

@@ -514,30 +514,33 @@ func TestLoadLinuxLibrariesReportsMissingLibraries(t *testing.T) {
 	}
 }
 
-// TestAnApplicationLoadsWithoutWebKit: WebKitGTK is what a webview needs, so without it
-// the libraries still load, and the reason waits in webKitErr for the first webview.
+// A missing WebKit installation must not prevent GTK-only windows from
+// starting. Isolate the process-wide first load from the other GTK tests.
 func TestAnApplicationLoadsWithoutWebKit(t *testing.T) {
-	if linuxLibsErr != nil || webKitErr != nil {
-		t.Fatal(linuxLibsErr, webKitErr)
+	if !inOwnProcess(t) {
+		return
 	}
-	savedWeb, savedHandles := webLibCandidates, [3]uintptr{libWebKit, libJSC, libSoup}
-	savedSymbols := missingSymbols
-	t.Cleanup(func() {
-		webLibCandidates = savedWeb
-		libWebKit, libJSC, libSoup = savedHandles[0], savedHandles[1], savedHandles[2]
-		webKitErr, missingSymbols = nil, savedSymbols
-	})
-
+	if linuxLibsErr != nil {
+		t.Fatal(linuxLibsErr)
+	}
+	if libWebKit != 0 || libJSC != 0 || libSoup != 0 || webkitVersionText() != "not loaded" {
+		t.Fatal("GTK startup loaded the browser libraries")
+	}
 	var handle uintptr
 	webLibCandidates = []linuxLibCandidate{
 		{&libWebKit, gtk4lib.WebKit}, // found, and still left out with the one that is not
 		{&handle, gtk4lib.Library{Install: "libwails-test-webkit", Names: []string{"libwails-no-such-webkit.so.6"}}},
 	}
-	missingSymbols = nil
-	if err := loadLinuxLibraries(); err != nil {
-		t.Fatalf("an application with no WebKitGTK did not load: %v", err)
+	if major, minor, _ := gtkVersion(); major == 4 && minor >= 12 {
+		if err := embeddedWebViews(); err != nil {
+			t.Fatalf("GTK overlay requires a browser: %v", err)
+		}
 	}
-	if webKitErr == nil {
+	if libWebKit != 0 || webKitChecked.Load() {
+		t.Fatal("preparing the GTK overlay loaded WebKit")
+	}
+	webKitErr := ensureWebKit()
+	if webKitErr == nil || ensureWebKit() != webKitErr {
 		t.Fatal("nothing says why there can be no webview")
 	}
 	for _, want := range []string{"libwails-no-such-webkit.so.6", "libwails-test-webkit", "only GPU windows", "apt install libwebkitgtk-6.0-4"} {

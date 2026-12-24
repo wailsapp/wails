@@ -14,6 +14,7 @@
     "webkitgtk-6.0",
     "gio-unix-2.0"
   ],
+  "web_libraries": ["libWebKit", "libJSC", "libSoup"],
   "functions": [
     {
       "name": "g_action_get_state",

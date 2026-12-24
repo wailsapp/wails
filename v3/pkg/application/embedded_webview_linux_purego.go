@@ -124,24 +124,39 @@ var (
 	embeddedParentClass uintptr // GtkWidgetClass, for the dispose it chains to
 )
 
-// embeddedWebViews binds the calls above and registers the classes, once. Its error is
+type embeddedFunction struct {
+	function any
+	library  uintptr
+	name     string
+}
+
+func bindEmbeddedFunctions(bindings []embeddedFunction) error {
+	var missing []string
+	for _, binding := range bindings {
+		symbol, err := purego.Dlsym(binding.library, binding.name)
+		if err != nil || symbol == 0 {
+			missing = append(missing, binding.name)
+			continue
+		}
+		purego.RegisterFunc(binding.function, symbol)
+	}
+	if len(missing) > 0 {
+		return fmt.Errorf("a webview inside a GPU window needs GTK 4.12 and WebKitGTK 6.0 or newer; the installed libraries lack %s", strings.Join(missing, ", "))
+	}
+	return nil
+}
+
+// embeddedWebViews sets up the GTK overlay before the GL area is realised.
+// No browser libraries are needed until a webview is added. Its error is
 // why a webview cannot go inside GPU content here, and the GPU content is unaffected.
 var embeddedWebViews = sync.OnceValue(func() error {
 	if linuxLibsErr != nil {
 		return linuxLibsErr
 	}
-	if webKitErr != nil {
-		return webKitErr
-	}
 	if unsafe.Sizeof(uintptr(0)) != 8 {
 		return fmt.Errorf("a webview inside a GPU window needs a 64-bit Linux in a purego build")
 	}
-	var missing []string
-	for _, binding := range []struct {
-		function any
-		library  uintptr
-		name     string
-	}{
+	if err := bindEmbeddedFunctions([]embeddedFunction{
 		{&g_type_query, libGObject, "g_type_query"}, {&g_type_register_static_simple, libGObject, "g_type_register_static_simple"},
 		{&g_type_class_ref, libGObject, "g_type_class_ref"}, {&g_type_class_peek_parent, libGObject, "g_type_class_peek_parent"},
 		{&g_error_matches, libGLib, "g_error_matches"},
@@ -162,31 +177,8 @@ var embeddedWebViews = sync.OnceValue(func() error {
 		{&gtk_snapshot_push_rounded_clip, libGtk, "gtk_snapshot_push_rounded_clip"}, {&gtk_snapshot_pop, libGtk, "gtk_snapshot_pop"},
 		// GSK is part of the GTK library.
 		{&gsk_rounded_rect_init_from_rect, libGtk, "gsk_rounded_rect_init_from_rect"},
-		{&webkit_network_session_new_ephemeral, libWebKit, "webkit_network_session_new_ephemeral"},
-		{&webkit_settings_set_enable_javascript, libWebKit, "webkit_settings_set_enable_javascript"},
-		{&webkit_settings_set_javascript_can_open_windows_automatically, libWebKit, "webkit_settings_set_javascript_can_open_windows_automatically"},
-		{&webkit_web_view_load_html, libWebKit, "webkit_web_view_load_html"},
-		{&webkit_web_view_evaluate_javascript_finish, libWebKit, "webkit_web_view_evaluate_javascript_finish"},
-		{&jsc_value_to_json, libJSC, "jsc_value_to_json"},
-		{&webkit_navigation_policy_decision_get_navigation_action, libWebKit, "webkit_navigation_policy_decision_get_navigation_action"},
-		{&webkit_navigation_action_get_request, libWebKit, "webkit_navigation_action_get_request"},
-		{&webkit_uri_request_get_uri, libWebKit, "webkit_uri_request_get_uri"},
-		{&webkit_response_policy_decision_is_mime_type_supported, libWebKit, "webkit_response_policy_decision_is_mime_type_supported"},
-		{&webkit_policy_decision_use, libWebKit, "webkit_policy_decision_use"},
-		{&webkit_policy_decision_ignore, libWebKit, "webkit_policy_decision_ignore"},
-		{&webkit_file_chooser_request_cancel, libWebKit, "webkit_file_chooser_request_cancel"},
-		{&webkit_download_cancel, libWebKit, "webkit_download_cancel"},
-		{&webkit_network_error_quark, libWebKit, "webkit_network_error_quark"},
-	} {
-		symbol, err := purego.Dlsym(binding.library, binding.name)
-		if err != nil || symbol == 0 {
-			missing = append(missing, binding.name)
-			continue
-		}
-		purego.RegisterFunc(binding.function, symbol)
-	}
-	if len(missing) > 0 {
-		return fmt.Errorf("a webview inside a GPU window needs GTK 4.12 and WebKitGTK 6.0 or newer; the installed libraries lack %s", strings.Join(missing, ", "))
+	}); err != nil {
+		return err
 	}
 	if major, minor := gtk_get_major_version(), gtk_get_minor_version(); major != 4 || minor < 12 {
 		return fmt.Errorf("a webview inside a GPU window needs GTK 4.12 or newer; this is GTK %d.%d", major, minor)
@@ -222,6 +214,28 @@ var embeddedWebViews = sync.OnceValue(func() error {
 // must never reach it: prepareEmbeddedWebViews uses embeddedWebViews alone.
 var embeddedWebContent = sync.OnceValue(func() error {
 	if err := embeddedWebViews(); err != nil {
+		return err
+	}
+	if err := ensureWebKit(); err != nil {
+		return err
+	}
+	if err := bindEmbeddedFunctions([]embeddedFunction{
+		{&webkit_network_session_new_ephemeral, libWebKit, "webkit_network_session_new_ephemeral"},
+		{&webkit_settings_set_enable_javascript, libWebKit, "webkit_settings_set_enable_javascript"},
+		{&webkit_settings_set_javascript_can_open_windows_automatically, libWebKit, "webkit_settings_set_javascript_can_open_windows_automatically"},
+		{&webkit_web_view_load_html, libWebKit, "webkit_web_view_load_html"},
+		{&webkit_web_view_evaluate_javascript_finish, libWebKit, "webkit_web_view_evaluate_javascript_finish"},
+		{&jsc_value_to_json, libJSC, "jsc_value_to_json"},
+		{&webkit_navigation_policy_decision_get_navigation_action, libWebKit, "webkit_navigation_policy_decision_get_navigation_action"},
+		{&webkit_navigation_action_get_request, libWebKit, "webkit_navigation_action_get_request"},
+		{&webkit_uri_request_get_uri, libWebKit, "webkit_uri_request_get_uri"},
+		{&webkit_response_policy_decision_is_mime_type_supported, libWebKit, "webkit_response_policy_decision_is_mime_type_supported"},
+		{&webkit_policy_decision_use, libWebKit, "webkit_policy_decision_use"},
+		{&webkit_policy_decision_ignore, libWebKit, "webkit_policy_decision_ignore"},
+		{&webkit_file_chooser_request_cancel, libWebKit, "webkit_file_chooser_request_cancel"},
+		{&webkit_download_cancel, libWebKit, "webkit_download_cancel"},
+		{&webkit_network_error_quark, libWebKit, "webkit_network_error_quark"},
+	}); err != nil {
 		return err
 	}
 	var err error
