@@ -2,6 +2,7 @@ package fluidui
 
 import (
 	"encoding/base64"
+	"image/color"
 	"math"
 	"os"
 	"strconv"
@@ -265,5 +266,49 @@ func TestAnImagePlaysItsSVGOnceAndSettles(t *testing.T) {
 	view.ReducedMotion = true
 	if view.HasPendingTimers() || !math.IsInf(view.svgTime(w), 1) {
 		t.Fatal("with motion reduced it does not play")
+	}
+}
+
+func TestSVGMaskSamplerCompositesAlongEachAxis(t *testing.T) {
+	var doc svgDocument
+	for axis := range 2 {
+		region := Rect{X: 1, Y: 3, W: 10, H: 12}
+		overlay := Rect{X: 4, Y: 6, W: 2, H: 2}
+		m := &svgMaskUse{region: region, axis: axis, rects: []svgMaskRect{
+			{rect: region, ctm: svgIdentity, paint: svgPaint{current: true}, opacity: 1},
+			{rect: overlay, ctm: svgIdentity, paint: svgPaint{color: color.NRGBA{A: 255}}, opacity: .5},
+		}}
+		sample := doc.maskSampler(m, 0, color.NRGBA{255, 255, 255, 255})
+		start := region.X
+		if axis == 1 {
+			start = region.Y
+		}
+		for _, tc := range []struct{ pos, want float64 }{{-1, 0}, {1, 1}, {4, .5}, {8, 1}, {14, 0}} {
+			if got := sample(start + tc.pos); math.Abs(got-tc.want) > 1e-9 {
+				t.Fatalf("axis %d, sample %v = %v, want %v", axis, tc.pos, got, tc.want)
+			}
+		}
+	}
+}
+
+func TestSVGItemBufferClearsPreviousLayer(t *testing.T) {
+	pixels := make([][4]float64, 8)
+	pixels[7] = [4]float64{1, 1, 1, 1}
+	got := svgPixelsInto(pixels, 4, 2, Rect{W: 4, H: 2}, nil)
+	if &got[0] != &pixels[0] || got[7] != ([4]float64{}) {
+		t.Fatal("expected clean, reused pixel storage")
+	}
+}
+
+func BenchmarkDecodeAnimatedSVG(b *testing.B) {
+	data, err := os.ReadFile("testdata/wails-logo.svg")
+	if err != nil {
+		b.Fatal(err)
+	}
+	b.ReportAllocs()
+	for b.Loop() {
+		if _, err := DecodeSVG(data); err != nil {
+			b.Fatal(err)
+		}
 	}
 }

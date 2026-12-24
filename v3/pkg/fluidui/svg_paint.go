@@ -189,8 +189,16 @@ func (d *svgDocument) layers(fills []svgFill, ink color.NRGBA, opacity float64) 
 
 // svgPixels draws layers into premultiplied pixels showing view.
 func svgPixels(width, height int, view Rect, layers []VectorLayer) [][4]float64 {
+	return svgPixelsInto(nil, width, height, view, layers)
+}
+
+func svgPixelsInto(pixels [][4]float64, width, height int, view Rect, layers []VectorLayer) [][4]float64 {
 	scaleX, scaleY := float64(width)/view.W, float64(height)/view.H
-	pixels := make([][4]float64, width*height)
+	if pixels == nil {
+		pixels = make([][4]float64, width*height)
+	} else {
+		clear(pixels)
+	}
 	coverage := make([]float64, width)
 	for _, layer := range layers {
 		for row := range height {
@@ -238,7 +246,7 @@ func (d *svgDocument) raster(item *svgItem, width, height int, ink color.NRGBA) 
 	if c := item.cached; c != nil && c.width == width && c.height == height && c.ink == ink {
 		return c.bitmap, nil
 	}
-	pixels, err := d.rasterPixels(item, width, height, ink)
+	pixels, err := d.rasterPixels(nil, item, width, height, ink)
 	if err != nil {
 		return nil, err
 	}
@@ -257,9 +265,9 @@ type svgRasterCache struct {
 	colors        []*Bitmap // a sweep's clip, in each of its colours
 }
 
-func (d *svgDocument) rasterPixels(item *svgItem, width, height int, ink color.NRGBA) ([][4]float64, error) {
+func (d *svgDocument) rasterPixels(scratch [][4]float64, item *svgItem, width, height int, ink color.NRGBA) ([][4]float64, error) {
 	view := d.view
-	pixels := svgPixels(width, height, view, d.layers(item.fills, ink, 1))
+	pixels := svgPixelsInto(scratch, width, height, view, d.layers(item.fills, ink, 1))
 	scale := float64(width) / view.W
 	keep := func(weights []float64) {
 		for i := range pixels {
@@ -338,50 +346,65 @@ func svgShift(pixels [][4]float64, width, height, dx, dy int) [][4]float64 {
 
 // --- Masks drawn in strips ---
 
-// at is how much a moving mask lets through at u along its axis, at t.
-func (d *svgDocument) maskAt(m *svgMaskUse, u, t float64, ink color.NRGBA) float64 {
+// maskSampler resolves the animated transforms and gradients once for all
+// the strips of this mask at time t. Only the sample coordinate changes.
+func (d *svgDocument) maskSampler(m *svgMaskUse, t float64, ink color.NRGBA) func(float64) float64 {
+	type strip struct {
+		from, to, center float64
+		color            color.NRGBA
+		gradient         VectorGradient
+		opacity, fade    float64
+	}
 	lo, hi := m.region.X, m.region.X+m.region.W
 	if m.axis == 1 {
 		lo, hi = m.region.Y, m.region.Y+m.region.H
 	}
-	if u < lo || u > hi {
-		return 0
-	}
-	light, alpha := 0., 0.
+	strips := make([]strip, 0, len(m.rects))
 	for _, r := range m.rects {
 		moved, fade := svgChainAt(r.chain, t)
 		whole := svgMultiply(moved, r.ctm)
 		box := svgPathBounds(svgRectPath(r.rect).Transform(whole))
-		from, to := box.X, box.X+box.W
+		s := strip{from: box.X, to: box.X + box.W, center: box.Y + box.H/2, opacity: r.opacity, fade: fade, color: r.paint.color}
 		if m.axis == 1 {
-			from, to = box.Y, box.Y+box.H
+			s.from, s.to, s.center = box.Y, box.Y+box.H, box.X+box.W/2
 		}
-		if u < from || u > to {
-			continue
-		}
-		c := r.paint.color
 		switch {
 		case r.paint.gradient != nil:
 			g, err := d.gradient(r.paint.gradient, VectorMatrix{r.rect.W, 0, 0, r.rect.H, r.rect.X, r.rect.Y}, whole)
-			if err != nil {
+			if err != nil || len(g.Stops) == 0 {
 				continue
 			}
-			x, y := u, box.Y+box.H/2
-			if m.axis == 1 {
-				x, y = box.X+box.W/2, u
-			}
-			c = g.at(x, y)
+			s.gradient = g
 		case r.paint.current:
-			c = ink
+			s.color = ink
 		case r.paint.none:
 			continue
 		}
-		a := float64(c.A) / 255 * r.opacity * fade
-		l := (.2125*float64(c.R) + .7154*float64(c.G) + .0721*float64(c.B)) / 255
-		light = l*a + light*(1-a)
-		alpha = a + alpha*(1-a)
+		strips = append(strips, s)
 	}
-	return light
+	return func(u float64) float64 {
+		if u < lo || u > hi {
+			return 0
+		}
+		light := 0.
+		for _, s := range strips {
+			if u < s.from || u > s.to {
+				continue
+			}
+			c := s.color
+			if len(s.gradient.Stops) != 0 {
+				x, y := u, s.center
+				if m.axis == 1 {
+					x, y = y, x
+				}
+				c = s.gradient.at(x, y)
+			}
+			a := float64(c.A) / 255 * s.opacity * s.fade
+			l := (.2125*float64(c.R) + .7154*float64(c.G) + .0721*float64(c.B)) / 255
+			light = l*a + light*(1-a)
+		}
+		return light
+	}
 }
 
 // strips draws draw through a moving mask: a strip at a time across span, each as
@@ -400,7 +423,8 @@ func (d *svgDocument) strips(r *Renderer, m *svgMaskUse, t float64, ink color.NR
 		return
 	}
 	step = (to - from) / float64(count)
-	start, level := from, d.maskAt(m, from+step/2, t, ink)
+	sample := d.maskSampler(m, t, ink)
+	start, level := from, sample(from+step/2)
 	flush := func(end float64) {
 		if level <= 1./512 {
 			return
@@ -430,7 +454,7 @@ func (d *svgDocument) strips(r *Renderer, m *svgMaskUse, t float64, ink color.NR
 	}
 	for i := 1; i < count; i++ {
 		u := from + step*float64(i)
-		next := d.maskAt(m, u+step/2, t, ink)
+		next := sample(u + step/2)
 		if math.Abs(next-level) > 1./255 {
 			flush(u)
 			start, level = u, next
@@ -755,15 +779,25 @@ func (d *svgDocument) rasterize(width, height int, ink color.NRGBA) (*Bitmap, er
 	}
 	view := d.view
 	total := make([][4]float64, width*height)
+	// Once composited into total, the item buffer can be cleared and
+	// reused by the next item. It never escapes this decode.
+	var scratch [][4]float64
 	scaleX := float64(width) / view.W
-	over := func(pixels [][4]float64, alpha float64, weight func(x float64, y float64) float64) {
+	over := func(pixels [][4]float64, alpha float64, mask []float64, vertical bool) {
 		for i, p := range pixels {
-			a := alpha
-			if weight != nil {
-				a *= weight(view.X+(float64(i%width)+.5)/scaleX, view.Y+(float64(i/width)+.5)/scaleX)
-			}
-			if a <= 0 || p[3] <= 0 {
+			if p[3] <= 0 {
 				continue
+			}
+			a := alpha
+			if mask != nil {
+				if vertical {
+					a *= mask[i/width]
+				} else {
+					a *= mask[i%width]
+				}
+				if a <= 0 {
+					continue
+				}
 			}
 			under := 1 - p[3]*a
 			for c := range 4 {
@@ -777,31 +811,28 @@ func (d *svgDocument) rasterize(width, height int, ink color.NRGBA) (*Bitmap, er
 		if alpha <= 0 {
 			continue
 		}
-		var weight func(x, y float64) float64
+		var mask []float64
+		vertical := false
 		if m := item.mask; m != nil {
-			// The mask changes along one axis: work it out once a column, or a row.
-			across := make([]float64, max(width, height))
-			for i := range across {
-				across[i] = d.maskAt(m, view.X+(float64(i)+.5)/scaleX, t, ink)
-				if m.axis == 1 {
-					across[i] = d.maskAt(m, view.Y+(float64(i)+.5)/scaleX, t, ink)
-				}
+			// The mask changes along one axis. Sample once per column or row.
+			sample := d.maskSampler(m, t, ink)
+			start, count := view.X, width
+			vertical = m.axis == 1
+			if vertical {
+				start, count = view.Y, height
 			}
-			weight = func(x, y float64) float64 {
-				u := (x - view.X) * scaleX
-				if m.axis == 1 {
-					u = (y - view.Y) * scaleX
-				}
-				return across[min(len(across)-1, max(0, int(u)))]
+			mask = make([]float64, count)
+			for i := range mask {
+				mask[i] = sample(start + (float64(i)+.5)/scaleX)
 			}
 		}
 		switch item.kind {
 		case svgRaster:
-			pixels, err := d.rasterPixels(item, width, height, ink)
+			scratch, err = d.rasterPixels(scratch, item, width, height, ink)
 			if err != nil {
 				return nil, err
 			}
-			over(pixels, alpha, weight)
+			over(scratch, alpha, mask, vertical)
 		case svgTrace:
 			offset := svgNumberOr(svgOr(item.trace.offset, "0"), 0, 0)
 			for _, n := range item.trace.offsetNode {
@@ -813,7 +844,10 @@ func (d *svgDocument) rasterize(width, height int, ink color.NRGBA) (*Bitmap, er
 			for _, piece := range item.trace.pieces(offset) {
 				fills = append(fills, svgFill{path: svgStrokeOutline(piece, item.trace.width, item.trace.cap), paint: item.trace.paint, opacity: item.trace.opacity})
 			}
-			over(svgPixels(width, height, view, d.layers(fills, ink, 1)), alpha, weight)
+			if len(fills) != 0 {
+				scratch = svgPixelsInto(scratch, width, height, view, d.layers(fills, ink, 1))
+				over(scratch, alpha, mask, vertical)
+			}
 		case svgSweep:
 			// A sweep that has ended has gone by; one at rest shows the rectangle's
 			// colour under the clip.
