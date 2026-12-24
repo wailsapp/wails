@@ -418,12 +418,16 @@ func (b *Backend) Flush() {
 	if b.batchTextured {
 		shader = b.shared.texture
 	}
+	b.submitShader(shader, b.batchUniforms(), b.batchImage)
+}
+
+func (b *Backend) batchUniforms() map[string]any {
 	// DrawTrianglesShader32 copies uniforms at submission. Keep the
 	// scratch per backend since modifying a layer may flush its parent.
 	if b.batchClips == nil {
 		b.batchClips = new(clipUniformBuffer)
 	}
-	b.submitShader(shader, b.batchClips.fill(b), b.batchImage)
+	return b.batchClips.fill(b)
 }
 
 type clipUniformBuffer struct {

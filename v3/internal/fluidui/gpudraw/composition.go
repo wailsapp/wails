@@ -102,11 +102,32 @@ func (b *Backend) compose(bounds fluidui.Rect, options fluidui.Composition, draw
 		muted := b.inkMuted
 		if onlyFades(options) {
 			b.inkMuted = true
+			b.fadeGroup(group, area, options.Opacity)
+		} else {
+			b.compositeGroup(group, area, bounds, options, k)
 		}
-		b.compositeGroup(group, area, bounds, options, k)
 		b.inkMuted = muted
 	}()
 	draw()
+}
+
+// Opacity leaves every pixel at its original integer position. Copy the
+// completed group with the texture shader, keeping the opacity in float32
+// through the blend. The full transition shader is expensive to compile.
+func (b *Backend) fadeGroup(group *gpu.Image, area image.Rectangle, opacity float64) {
+	dst := fluidui.Rect{X: float64(area.Min.X), Y: float64(area.Min.Y), W: float64(area.Dx()), H: float64(area.Dy())}
+	src := fluidui.Rect{W: dst.W, H: dst.H}
+	// The group was flushed before restoring the destination. A negative
+	// texture mode selects an exact texel without glyph smoothing.
+	if !b.quad(rectCorners(dst), rectCorners(src), [4]float64{-2}, color.White) {
+		return
+	}
+	alpha := float32(opacity)
+	for i := range b.vertices {
+		v := &b.vertices[i]
+		v.ColorR, v.ColorG, v.ColorB, v.ColorA = alpha, alpha, alpha, alpha
+	}
+	b.submitShader(b.shared.texture, b.batchUniforms(), group)
 }
 
 // onlyFades reports whether a composition changes nothing but opacity: its pixels stay
