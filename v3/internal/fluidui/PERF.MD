@@ -213,6 +213,52 @@ including FreeType hinting. Atomic replacement of a mapped file was skipped on
 Windows. The installed-font test failed for six colour emoji cases with Segoe UI
 Emoji on both revisions. Arabic, Japanese and Devanagari passed on both.
 
+### Components on Windows
+
+The 1440 × 900 Components template ran on a Ryzen 9 6900HX with verified
+Radeon Direct3D 11 on the Windows desktop above. These builds used Go 1.26.10,
+Windows amd64, `CGO_ENABLED=0` and `-tags fluidui,production`. The figures
+below are medians of three alternating runs per build. Warm each stock build
+and scroll probe once. Sample process counters every 100 ms for 12 seconds.
+Measure the Go heap separately after a collection at four seconds.
+
+First, the composition target change in section 6 (`8b6f0e994` to
+`a0528b6fe`) cut private bytes at 12 seconds from 281.6 to 222.7 MiB.
+Working set barely moved, from 162.5 to 162.0 MiB.
+
+The paired runs below start at `7d5ed7505`. The Windows adapter rebuilt the
+map of accessibility nodes and the child lists on every publication. It now
+clears the old node values after computing notifications and reuses storage
+when IDs, order and parents match. It still validates new values and copies
+mutable data before replacing the live tree. Flex layout now reuses cleared
+measurement maps and slices the existing item list into lines.
+
+| Components on Direct3D 11 | Before | After |
+| --- | ---: | ---: |
+| Private bytes at 12 s | 215.7 MiB | 215.1 MiB |
+| Working set at 12 s | 163.2 MiB | 163.4 MiB |
+| Live Go heap at 4 s | 41.98 MiB | 42.77 MiB |
+| Cumulative Go allocations at 4 s | 634.6 MiB | 539.0 MiB |
+| Go allocations per scroll update | 2.98 MiB | 2.19 MiB |
+| Scroll interval, median | 25.79 ms | 26.05 ms |
+| Scroll interval, p95 | 32.03 ms | 33.01 ms |
+
+Using the 300-update scroll probe from section 6 without profiling, the patch
+reduced allocated bytes per update by 26.8%. All 900 intervals per build exceeded
+16.67 ms. Run medians ranged from 22.68 to 27.59 ms before and from 23.64 to
+27.70 ms after. These runs do not establish a scrolling speedup.
+
+The live heap grew by 0.8 MiB. The ranges for private bytes and working set
+overlapped between builds. Median process CPU time between seconds eight and
+twelve was zero at the resolution of the Windows process counters.
+
+In a separate `nativeperf -gallery -workloads -demand -resizes 60` run per
+build at 1100 × 760, allocations for 120 precise scroll events went from
+351.8 to 256.7 MiB. Median acknowledgement time was 23.38 and 23.17 ms.
+The 60 resizes allocated 339.9 and 298.0 MiB, with median times of 33.87
+and 34.18 ms and p95 of 45.93 and 46.21 ms. CPU profiling was enabled
+during resize on both builds.
+
 ## 5. Icon grids, SVG decoding and interactive workloads
 
 This round compares `85f14e96f` with `f7297ba83` on `perf/fluidui-fonts`.

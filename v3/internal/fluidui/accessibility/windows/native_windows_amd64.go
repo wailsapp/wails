@@ -142,6 +142,14 @@ func (n *nativeAdapter) publish(next *snapshot) error {
 	n.rebaseTextRanges(before, next)
 	a.replaceSnapshot(next)
 	events := n.changes(before, next)
+	// Changes now own their values. Keep only the old tree structure and
+	// map storage, releasing references to any text, geometry and controls.
+	if len(before.order) == len(next.order) {
+		for _, id := range before.order {
+			before.nodes[id] = fluidui.AccessibilityNode{Parent: before.nodes[id].Parent}
+		}
+		a.spare = before
+	}
 	if n.origin != oldOrigin || n.client != oldClient || n.scale != oldScale {
 		n.elements[0].addRef()
 		events = append(events, notification{element: n.elements[0], event: 20008})
@@ -182,6 +190,7 @@ func (n *nativeAdapter) detach(destroying bool) error {
 	a.closed = true
 	a.pending = nil
 	a.snapshot = emptySnapshot()
+	a.spare = nil
 	elements := n.elements
 	n.elements = nil
 	for _, e := range elements {

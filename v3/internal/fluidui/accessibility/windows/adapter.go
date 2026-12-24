@@ -30,6 +30,7 @@ type Adapter struct {
 	mu                      sync.Mutex
 	native                  *nativeAdapter
 	snapshot                *snapshot
+	spare                   *snapshot
 	pending                 []request
 	closed                  bool
 	announced               fluidui.AccessibilityAnnouncementCursor
@@ -56,7 +57,11 @@ func New(hwnd uintptr) (*Adapter, error) {
 // replacing it. IDs preserve COM identity while present. Coordinate conversion
 // uses the HWND's current client origin and DPI. Call after layout or movement.
 func (a *Adapter) Publish(nodes []fluidui.AccessibilityNode) error {
-	s, err := makeSnapshot(nodes)
+	a.mu.Lock()
+	spare := a.spare
+	a.spare = nil
+	a.mu.Unlock()
+	s, err := buildSnapshot(nodes, spare)
 	if err != nil {
 		return err
 	}

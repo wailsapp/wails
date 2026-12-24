@@ -18,7 +18,32 @@ func emptySnapshot() *snapshot {
 }
 
 func makeSnapshot(nodes []fluidui.AccessibilityNode) (*snapshot, error) {
-	s := emptySnapshot()
+	return buildSnapshot(nodes, nil)
+}
+
+// Only a retired snapshot can be reused. Its validated IDs and parents also
+// establish uniqueness and parent-before-child order for an unchanged tree.
+func (s *snapshot) matchesTree(nodes []fluidui.AccessibilityNode) bool {
+	if s == nil || len(s.order) != len(nodes) {
+		return false
+	}
+	for i := range nodes {
+		if s.order[i] != nodes[i].ID || s.nodes[nodes[i].ID].Parent != nodes[i].Parent {
+			return false
+		}
+	}
+	return true
+}
+
+func buildSnapshot(nodes []fluidui.AccessibilityNode, s *snapshot) (*snapshot, error) {
+	reuse := s.matchesTree(nodes)
+	if !reuse {
+		s = &snapshot{
+			nodes:    make(map[fluidui.AccessibilityID]fluidui.AccessibilityNode, len(nodes)),
+			children: make(map[fluidui.AccessibilityID][]fluidui.AccessibilityID),
+			order:    make([]fluidui.AccessibilityID, 0, len(nodes)),
+		}
+	}
 	for _, n := range nodes {
 		if err := n.Scroll.Validate(); err != nil {
 			return nil, err
@@ -26,10 +51,14 @@ func makeSnapshot(nodes []fluidui.AccessibilityNode) (*snapshot, error) {
 		if err := n.Text.Validate(); err != nil {
 			return nil, err
 		}
-		_, duplicate := s.nodes[n.ID]
-		_, parent := s.nodes[n.Parent]
-		if n.ID == 0 || duplicate || n.Parent != 0 && !parent {
-			return nil, fmt.Errorf("invalid accessibility ID or parent for %q", n.WidgetID)
+		if !reuse {
+			_, duplicate := s.nodes[n.ID]
+			_, parent := s.nodes[n.Parent]
+			if n.ID == 0 || duplicate || n.Parent != 0 && !parent {
+				return nil, fmt.Errorf("invalid accessibility ID or parent for %q", n.WidgetID)
+			}
+			s.children[n.Parent] = append(s.children[n.Parent], n.ID)
+			s.order = append(s.order, n.ID)
 		}
 		if controlType(n.Role) == 0 {
 			return nil, fmt.Errorf("unsupported accessibility role %q", n.Role)
@@ -49,12 +78,8 @@ func makeSnapshot(nodes []fluidui.AccessibilityNode) (*snapshot, error) {
 			if !finite(r.Min, r.Max, r.Value) || r.Max < r.Min || r.Value < r.Min || r.Value > r.Max {
 				return nil, fmt.Errorf("invalid accessibility range for %q", n.WidgetID)
 			}
-			copy := *r
-			n.Range = &copy
 		}
 		s.nodes[n.ID] = n.Clone()
-		s.children[n.Parent] = append(s.children[n.Parent], n.ID)
-		s.order = append(s.order, n.ID)
 	}
 	return s, nil
 }

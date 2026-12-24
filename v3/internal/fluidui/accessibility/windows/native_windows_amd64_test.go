@@ -228,3 +228,36 @@ func TestNativeVariantABIAndProperties(t *testing.T) {
 		t.Fatalf("toggle state variant: %#v / %#x", value, hr)
 	}
 }
+
+func TestNativeInvalidPublicationLeavesLiveSnapshotIntact(t *testing.T) {
+	a, _ := nativeTestAdapter(t)
+	nodes := []fluidui.AccessibilityNode{testNode(1, 0), testNode(2, 1)}
+	if err := a.Publish(nodes); err != nil {
+		t.Fatal(err)
+	}
+	nodes[0].Name = "Live"
+	if err := a.Publish(nodes); err != nil {
+		t.Fatal(err)
+	}
+	a.mu.Lock()
+	spare, live := a.spare, a.snapshot
+	a.mu.Unlock()
+	if spare == nil || spare == live || spare.nodes[1].Name != "" {
+		t.Fatal("retired storage still holds published values")
+	}
+	nodes[0].Name = "Rejected"
+	nodes[1].Bounds.X = math.NaN()
+	if err := a.Publish(nodes); err == nil {
+		t.Fatal("accepted invalid bounds on an unchanged tree")
+	}
+	a.mu.Lock()
+	unchanged := a.snapshot == live && a.snapshot.nodes[1].Name == "Live"
+	a.mu.Unlock()
+	if !unchanged {
+		t.Fatal("failed publication changed the live tree")
+	}
+	nodes[1].Bounds.X = 0
+	if err := a.Publish(nodes); err != nil {
+		t.Fatal(err)
+	}
+}

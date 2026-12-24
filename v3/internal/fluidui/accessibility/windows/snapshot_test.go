@@ -252,3 +252,36 @@ func TestConcurrentPublicationAndNativeQueue(t *testing.T) {
 	workers.Wait()
 	a.DrainActions(p)
 }
+
+func TestSnapshotReuseChecksTreeAndCopiesValues(t *testing.T) {
+	nodes := []fluidui.AccessibilityNode{testNode(1, 0), testNode(2, 1), testNode(3, 1)}
+	s, err := makeSnapshot(nodes)
+	if err != nil {
+		t.Fatal(err)
+	}
+	nodes[1].Role = fluidui.AccessibilitySlider
+	nodes[1].Range = &fluidui.AccessibilityRange{Max: 10, Value: 4}
+	next, err := buildSnapshot(nodes, s)
+	if err != nil || next != s {
+		t.Fatalf("unchanged tree was not reused: %v", err)
+	}
+	nodes[1].Range.Value = 8
+	if next.nodes[2].Range.Value != 4 || len(next.children[1]) != 2 {
+		t.Fatal("reused tree retained caller data or duplicated children")
+	}
+	nodes[2].Parent = 2
+	reparented, err := buildSnapshot(nodes, next)
+	if err != nil || len(reparented.children[1]) != 1 || len(reparented.children[2]) != 1 || reparented.children[2][0] != 3 {
+		t.Fatalf("incorrect children after reparent: %v", err)
+	}
+	nodes[2].Parent = 1
+	nodes[1], nodes[2] = nodes[2], nodes[1]
+	reordered, err := buildSnapshot(nodes, next)
+	if err != nil || reordered.children[1][0] != 3 {
+		t.Fatalf("incorrect sibling order: %v", err)
+	}
+	nodes[2].ID = 3
+	if _, err := buildSnapshot(nodes, reordered); err == nil {
+		t.Fatal("accepted duplicate ID")
+	}
+}
