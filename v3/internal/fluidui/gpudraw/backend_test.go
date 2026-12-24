@@ -200,3 +200,18 @@ func TestBatchClipUniformsResetBetweenDraws(t *testing.T) {
 		t.Fatalf("repeated batch clip setup allocated %v times", allocs)
 	}
 }
+
+func TestTriangulateKeepsVerticesOnEarBoundary(t *testing.T) {
+	// Vertex 3 is exactly on the diagonal of the first candidate ear.
+	// Removing vertex 0 first would leave a degenerate triangle.
+	points := [][2]float64{{0, 0}, {4, 0}, {4, 4}, {2, 2}, {0, 4}}
+	indices := triangulate(points)
+	if len(indices) != 9 {
+		t.Fatalf("incomplete triangulation: %v", indices)
+	}
+	for i := 0; i < len(indices); i += 3 {
+		if cross(points[indices[i]], points[indices[i+1]], points[indices[i+2]]) <= 0 {
+			t.Fatalf("degenerate or reversed triangle: %v", indices[i:i+3])
+		}
+	}
+}

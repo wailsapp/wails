@@ -117,13 +117,48 @@ func (ui *UI) available(w *Widget) bool {
 // Keyboard focus can reveal an offscreen carousel slide. Other visibility,
 // disabled, inert, collapsed and modal restrictions still apply.
 func (ui *UI) focusAvailable(w *Widget) bool {
-	if ui.inert(w) || !ui.visible(w) || !ui.enabled(w) || !ui.resizableAvailable(w) {
+	if !ui.focusEligible(w) {
 		return false
 	}
 	if modal := ui.topModal(); modal != nil {
 		return ui.descendant(w, modal.ID) || ui.inGuide(w)
 	}
 	return true
+}
+
+// focusEligible checks the common, unprojected ancestry in one walk.
+// Projection can call application code through PresentationBounds. Keep the
+// original query order in that case, including the inert check before it.
+func (ui *UI) focusEligible(w *Widget) bool {
+	if w == nil {
+		return false
+	}
+	eligible := true
+	for child, depth := w, 0; child != nil && depth <= len(ui.widgets); depth++ {
+		if child.Inert {
+			return false
+		}
+		if child.Transform != nil || child.effects != nil && child.effects.transform.values[0].initialized {
+			return !ui.inert(w) && ui.visible(w) && ui.enabled(w) && ui.resizableAvailable(w)
+		}
+		if child.Disabled || child.Loading != nil && child.Loading.Active || ui.skipLayout(child) || isOverlay(child) && !child.Open {
+			eligible = false
+		}
+		if child.Parent == "" {
+			if eligible && w.labelFor != "" {
+				if target := ui.byID[w.labelFor]; target != nil {
+					return ui.ancestorsEnabled(target)
+				}
+			}
+			return eligible
+		}
+		parent := ui.parentOf(child)
+		if parent != nil && parent.Kind == ResizableKind && child.Kind != resizableHandleKind && parent.Resizable.sizes[child.ID] <= 0 {
+			eligible = false
+		}
+		child = parent
+	}
+	return false
 }
 
 // inGuide reports a widget in a root marked Guide.

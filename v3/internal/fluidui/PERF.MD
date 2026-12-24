@@ -259,6 +259,50 @@ The 60 resizes allocated 339.9 and 298.0 MiB, with median times of 33.87
 and 34.18 ms and p95 of 45.93 and 46.21 ms. CPU profiling was enabled
 during resize on both builds.
 
+### Scrolling and restoring idle windows
+
+At `18e6125a8`, the Windows Components scroll profile spent time walking
+the same widget ancestors separately for each focus restriction, sampling
+stationary transitions and checking distant points against thin polygon
+triangles. The common focus check now walks the ancestry once. Transformed
+widgets keep the original evaluation order because presentation callbacks
+can change eligibility. Stationary tweens skip sampling after timing edits
+are handled. Polygon triangulation rejects points outside each candidate
+triangle's bounding box before computing cross products.
+
+On the Windows 11 Radeon desktop from section 4, warm each build once and
+run four pairs of the 300-update probe from section 6, reversing the order
+for the middle two pairs. These are medians of the per-run results, with
+profiling disabled in the timed runs.
+
+| Components at 1440 × 900 | Before | After |
+| --- | ---: | ---: |
+| Median scroll interval | 22.02 ms | 20.34 ms |
+| Scroll interval, p95 | 26.30 ms | 25.64 ms |
+| CPU time per 300 updates | 7.66 s | 7.10 s |
+| Intervals over 16.67 ms | 1,198 of 1,200 | 1,168 of 1,200 |
+
+Run medians ranged from 21.56 to 22.29 ms before and 20.22 to 21.09 ms
+after. The median improved in every pair. The p95 ranges overlapped.
+
+For native input, run `nativeperf -gallery -workloads -demand -resizes 60`
+at 1100 × 760 in three pairs, reversing the middle pair. Each run includes
+120 precise scroll events and profiles CPU during resize. Median scroll
+acknowledgement fell from 23.13 to 20.50 ms and p95 from 26.70 to 24.50 ms.
+Process CPU time for those events fell from 3.41 to 3.09 s. Resize medians
+were 34.18 and 33.93 ms, with p95 of 44.56 and 45.04 ms. Median resize CPU
+time went from 2.28 to 2.44 s with overlapping ranges.
+
+An idle window can need its retained picture again without a change to its
+contents. The Metal host now observes system and display wake through the
+workspace notification centre. The Direct3D host schedules a presentation
+on resume or display change and remembers to present after minimisation.
+A two-window probe on both desktops checked the original picture on reveal
+and restore, then a different colour after an update while hidden. Each
+app-local wake test went from zero presentations to one, with zero repaints.
+Both windows returned to idle. The tests delivered native notifications
+without putting the computers to sleep.
+
 ## 5. Icon grids, SVG decoding and interactive workloads
 
 This round compares `85f14e96f` with `f7297ba83` on `perf/fluidui-fonts`.

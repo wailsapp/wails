@@ -110,11 +110,23 @@ func newSurface(window *application.WebviewWindow, result *Window, options Optio
 		notification := objc.Send[objc.ID](objc.ID(objc.GetClass("NSString")), sel("stringWithUTF8String:"), name)
 		objc.Send[struct{}](center, sel("addObserver:selector:name:object:"), host.view, sel("fluiduiWake:"), notification, host.native)
 	}
+	// A display can wake without a key-window or occlusion change. Ask for
+	// the retained picture again even if the application has nothing to paint.
+	workspace := workspaceNotificationCenter()
+	for _, name := range []string{"NSWorkspaceDidWakeNotification", "NSWorkspaceScreensDidWakeNotification"} {
+		notification := objc.Send[objc.ID](objc.ID(objc.GetClass("NSString")), sel("stringWithUTF8String:"), name)
+		objc.Send[struct{}](workspace, sel("addObserver:selector:name:object:"), host.view, sel("fluiduiWake:"), notification, objc.ID(0))
+	}
 	host.followDisplay()
 	host.schedule.flushPosted = host.flushPosted
 	host.schedule.init(host.session.Game, host.frame)
 	host.schedule.wake()
 	return host, nil
+}
+
+func workspaceNotificationCenter() objc.ID {
+	workspace := objc.Send[objc.ID](objc.ID(objc.GetClass("NSWorkspace")), sel("sharedWorkspace"))
+	return objc.Send[objc.ID](workspace, sel("notificationCenter"))
 }
 
 // displayStall is how long a window that wants frames waits for a display link before
@@ -318,6 +330,7 @@ func (s *surface) stop() error {
 	s.closed = true
 	center := objc.Send[objc.ID](objc.ID(objc.GetClass("NSNotificationCenter")), sel("defaultCenter"))
 	objc.Send[struct{}](center, sel("removeObserver:"), s.view)
+	objc.Send[struct{}](workspaceNotificationCenter(), sel("removeObserver:"), s.view)
 	if s.renderer != nil {
 		s.renderer.Activate()
 	}

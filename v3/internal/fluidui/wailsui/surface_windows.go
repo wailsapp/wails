@@ -244,6 +244,7 @@ func (s *surface) frame() {
 		return
 	}
 	if !s.window.IsVisible() || s.window.IsMinimised() {
+		s.schedule.suspend()
 		return
 	}
 	if desktopRendering != nil {
@@ -331,13 +332,24 @@ func surfaceWndProc(hwnd uintptr, msg uint32, wparam, lparam, id, ref uintptr) u
 			}
 			s.redraw = true
 			s.schedule.wake()
-		case 0x7e: // WM_DISPLAYCHANGE
-			s.redraw = true
+		case w32.WM_POWERBROADCAST:
+			if wparam != w32.PBT_APMRESUMEAUTOMATIC && wparam != w32.PBT_APMRESUMESUSPEND {
+				break
+			}
+			fallthrough
+		case w32.WM_DISPLAYCHANGE:
+			// A resume need not change the client size or send WM_PAINT.
 			s.followMonitor(true)
+			s.redraw = true
+			s.schedule.wake()
 		case 0x231, 0x232: // WM_ENTERSIZEMOVE, WM_EXITSIZEMOVE
 			s.sizing = msg == 0x231
 		}
-		if msg == 0x5 { // WM_SIZE
+		if msg == w32.WM_SIZE {
+			if wparam == w32.SIZE_MINIMIZED {
+				// Keep this pending until the first visible frame after restore.
+				s.redraw = true
+			}
 			// The window's own handler goes first, and the frame last.
 			result, _, _ := defSubclass.Call(hwnd, uintptr(msg), wparam, lparam)
 			s.resized()
