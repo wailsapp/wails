@@ -543,7 +543,10 @@ draw:
 		op.PrimaryAlign = text.AlignEnd
 	}
 	f.glyphs = text.AppendLazyGlyphs(f.glyphs[:0], label, face, &op)
-	width := trackingOffsets(f.glyphs, tracking*b.scale, nil) / b.scale
+	var width float64
+	if center || f.direction == fluidui.RightToLeft {
+		width = trackingOffsets(f.glyphs, tracking*b.scale, nil) / b.scale
+	}
 	x, y := textOrigin(bounds, width, m.HAscent, m.HDescent, b.scale, center)
 	if !center && f.direction == fluidui.RightToLeft {
 		x += bounds.W - width
@@ -551,7 +554,7 @@ draw:
 	f.draws = f.draws[:0]
 	// Realize first, then draw: alternating glyph uploads and draws would flush
 	// Ebitengine's atlas update batch for every newly encountered glyph.
-	trackingOffsets(f.glyphs, tracking*b.scale, func(index int, offset float64) {
+	placeGlyph := func(index int, offset float64) {
 		glyph := f.glyphs[index]
 		if glyph.ImageBounds.Empty() {
 			return
@@ -582,7 +585,14 @@ draw:
 			}
 		}
 		f.draws = append(f.draws, draw)
-	})
+	}
+	if tracking == 0 {
+		for i := range f.glyphs {
+			placeGlyph(i, 0)
+		}
+	} else {
+		trackingOffsets(f.glyphs, tracking*b.scale, placeGlyph)
+	}
 	for _, glyph := range f.draws {
 		if glyph.opacity <= 0 {
 			continue
@@ -660,6 +670,9 @@ func textMotionActive(t fluidui.Transform) bool {
 }
 
 func glyphTint(offset int, foreground color.Color, spans []fluidui.TextSpan) color.Color {
+	if len(spans) == 0 {
+		return foreground
+	}
 	i := sort.Search(len(spans), func(i int) bool { return spans[i].End > offset })
 	if i < len(spans) && spans[i].Start <= offset {
 		return &spans[i].Color

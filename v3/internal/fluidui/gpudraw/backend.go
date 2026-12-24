@@ -62,6 +62,7 @@ type Backend struct {
 	smoothing           fluidui.FontSmoothing
 	shared              *resources
 	clips               []clip
+	cull                clipBounds
 	limit               *clip // Limit's clip: a portal escapes the clips but this one
 	inkStack            []inkBox
 	readsTarget         bool

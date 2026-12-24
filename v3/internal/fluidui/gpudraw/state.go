@@ -73,26 +73,49 @@ func (b *Backend) withClip(c clip, draw func()) {
 		c.radius = 0
 	}
 	c.radius = math.Max(0, math.Min(c.radius*b.scale, math.Min(c.box.W, c.box.H)/2))
+	previous := b.cull
 	b.clips = append(b.clips, c)
-	defer func() { b.Flush(); b.clips = b.clips[:len(b.clips)-1] }()
+	b.cull = clipBounds{}
+	defer func() {
+		b.Flush()
+		b.clips = b.clips[:len(b.clips)-1]
+		b.cull = previous
+	}()
 	draw()
 }
 
-// clipsRect rejects geometry only when an ordinary inside clip cannot cover it.
-// Keep the shader's antialiasing fringe and float32 rounding; transformed and
-// outside clips need their shader evaluation. Callers still measure raw ink so
-// a retained recording can reveal the geometry after scrolling.
-func (b *Backend) clipsRect(x0, y0, x1, y1 float64) bool {
-	for _, c := range b.clips {
+// Each glyph can be checked twice, before realising its image and before
+// submitting its quad. Intersect the ordinary inside clips once per scope.
+// Keep the float32 rounding and antialiasing fringe of each clip separately.
+type clipBounds struct {
+	x0, y0, x1, y1 float64
+	ready          bool
+}
+
+func cullingBounds(clips []clip) clipBounds {
+	inf := math.Inf(1)
+	r := clipBounds{-inf, -inf, inf, inf, true}
+	for i := range clips {
+		c := &clips[i]
 		if c.outside || c.inverse != ([6]float64{}) || c.projectiveInverse != (fluidui.ProjectiveMatrix{}) {
 			continue
 		}
 		pad := 1 + 1e-6*max(math.Abs(c.box.X), math.Abs(c.box.Y), c.box.W, c.box.H)
-		if x1 < c.box.X-pad || y1 < c.box.Y-pad || x0 > c.box.X+c.box.W+pad || y0 > c.box.Y+c.box.H+pad {
-			return true
-		}
+		r.x0, r.y0 = max(r.x0, c.box.X-pad), max(r.y0, c.box.Y-pad)
+		r.x1, r.y1 = min(r.x1, c.box.X+c.box.W+pad), min(r.y1, c.box.Y+c.box.H+pad)
 	}
-	return false
+	return r
+}
+
+// Callers still measure raw ink so scrolling can reveal clipped geometry.
+func (b *Backend) clipsRect(x0, y0, x1, y1 float64) bool {
+	if len(b.clips) == 0 {
+		return false
+	}
+	if !b.cull.ready {
+		b.cull = cullingBounds(b.clips)
+	}
+	return x1 < b.cull.x0 || y1 < b.cull.y0 || x0 > b.cull.x1 || y0 > b.cull.y1
 }
 
 // Limit is Clip that portals do not escape: what is drawn inside it, however it is clipped
@@ -124,13 +147,17 @@ func (b *Backend) Portal(draw func()) {
 		defer b.recClose()
 	}
 	b.Flush()
-	previous := b.clips
-	b.clips = nil
+	previous, bounds := b.clips, b.cull
+	b.clips, b.cull = nil, clipBounds{}
 	if b.limit != nil {
 		b.clips = []clip{*b.limit}
 	}
 	b.portalDepth++
-	defer func() { b.Flush(); b.clips = previous; b.portalDepth-- }()
+	defer func() {
+		b.Flush()
+		b.clips, b.cull = previous, bounds
+		b.portalDepth--
+	}()
 	draw()
 }
 

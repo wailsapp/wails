@@ -154,3 +154,28 @@ func TestTextEffectEscapesStaticGlyphBoundsWithoutCachingThem(t *testing.T) {
 		t.Fatal("dynamic glyph bounds entered the static text cache")
 	}
 }
+
+func TestCullingBoundsFollowNestedClipsAndPortal(t *testing.T) {
+	b := &Backend{scale: 1.25}
+	check := func(left, middle, right bool) {
+		t.Helper()
+		for i, clipped := range []bool{left, middle, right} {
+			x := float64(i*50 + 10)
+			if got := b.clipsRect(x, 4, x+3, 8); got != clipped {
+				t.Fatalf("x=%v: clipped=%v, want %v", x, got, clipped)
+			}
+		}
+	}
+	b.Limit(fluidui.Rect{W: 70, H: 32}, func() {
+		check(false, false, true)
+		b.Clip(fluidui.Rect{X: 25, W: 100, H: 32}, 2, func() {
+			check(true, false, true)
+			b.Portal(func() { check(false, false, true) })
+			check(true, false, true)
+		})
+		check(false, false, true)
+		b.Clip(fluidui.Rect{W: 20, H: 32}, 0, func() { check(false, true, true) })
+	})
+	check(false, false, false)
+	b.Outside(fluidui.Rect{W: 10, H: 10}, 0, func() { check(false, false, false) })
+}
