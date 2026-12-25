@@ -68,3 +68,53 @@ func TestCachedGlyphsReferToShapingOutput(t *testing.T) {
 		t.Fatalf("found %d glyphs, expected %d", n, len(gs))
 	}
 }
+
+func TestWholeLineAdvanceWithoutCaretTable(t *testing.T) {
+	source, err := NewGoTextFaceSource(bytes.NewReader(goregular.TTF))
+	if err != nil {
+		t.Fatal(err)
+	}
+	face := &GoTextFace{Source: source, Size: 14}
+	for _, line := range []string{"123", "A…", "Café", "hi שלום", "go\u0301"} {
+		v := source.outputCacheValue(line, face)
+		width := v.advanceAt(line, len(line))
+		if v.advances != nil {
+			t.Fatalf("whole-line measurement cached byte positions for %q", line)
+		}
+		ref := buildAdvances(v.outputs, line)
+		if width != ref[len(line)] || v.advanceAt(line, len(line)+1) != width {
+			t.Fatalf("wrong width for %q", line)
+		}
+		for i := range line {
+			if got := v.advanceAt(line, i); got != ref[i] {
+				t.Fatalf("advance %q at %d = %v, want %v", line, i, got, ref[i])
+			}
+		}
+	}
+}
+
+func TestFallbackClustersKeepSequencesTogether(t *testing.T) {
+	primary, other := &GoTextFace{}, &GoTextFace{}
+	f := &FallbackFace{primary: primary, resolve: func(cluster []rune) *GoTextFace {
+		switch string(cluster) {
+		case "…", "a\u0301", "1\ufe0f\u20e3":
+			return other
+		}
+		return nil
+	}}
+	if faces := f.clusterFaces([]rune("Item 34")); faces != nil {
+		t.Fatal("allocated per-rune faces for an all-primary label")
+	}
+	for _, cluster := range []string{"…", "a\u0301", "1\ufe0f\u20e3"} {
+		runes := []rune("{" + cluster + "}")
+		faces := f.clusterFaces(runes)
+		if len(faces) != len(runes) || faces[0] != primary || faces[len(faces)-1] != primary {
+			t.Fatalf("wrong faces for %q", cluster)
+		}
+		for _, face := range faces[1 : len(faces)-1] {
+			if face != other {
+				t.Fatalf("split cluster %q", cluster)
+			}
+		}
+	}
+}

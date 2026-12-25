@@ -297,10 +297,6 @@ func (g *GoTextFace) appendLazyGlyphsForGlyphs(glyphs []LazyGlyph, gs []goTextGl
 
 	glyphs = slices.Grow(glyphs, len(gs))
 
-	// imager is allocated lazily on the first glyph that produces an image.
-	// If none do (e.g. a line of control characters), no allocation happens.
-	var imager *goTextLineImager
-
 	for i := range gs {
 		glyph := &gs[i]
 		o := origin.Add(fixed.Point26_6{
@@ -332,15 +328,8 @@ func (g *GoTextFace) appendLazyGlyphsForGlyphs(glyphs []LazyGlyph, gs []goTextGl
 				AdvanceY:          advanceY,
 			}
 			if hasImage {
-				if imager == nil {
-					imager = &goTextLineImager{
-						face: g,
-						args: make([]goTextGlyphImageArgs, 0, len(gs)-i),
-					}
-				}
-				imager.args = append(imager.args, args)
-				lg.imager = imager
-				lg.imageIndex = len(imager.args) - 1
+				lg.face = g
+				lg.args = args
 			}
 			// Append a glyph even if it has no image (control characters etc.).
 			// This is necessary to return index information for control characters.
@@ -363,31 +352,16 @@ func (g *GoTextFace) appendLazyGlyphsForGlyphs(glyphs []LazyGlyph, gs []goTextGl
 	return glyphs
 }
 
-// goTextLineImager owns a per-call slice of per-glyph args for a single
-// invocation of [GoTextFace.appendLazyGlyphsForLine]. It satisfies
-// [glyphImager].
-type goTextLineImager struct {
-	face *GoTextFace
-	args []goTextGlyphImageArgs
-}
-
-// goTextGlyphImageArgs is the per-glyph data needed by
-// [goTextLineImager.glyphImage]. It points into the cached glyph slice
-// owned by the source's shape-output cache, so the bitmap and scaled
-// segments are not duplicated per occurrence.
+// Each lazy glyph points into the cached shaped run. Only the subpixel
+// offset depends on this placement, so the caller's glyph slice can hold
+// everything needed to realize the image without a second slice per line.
 type goTextGlyphImageArgs struct {
 	glyph          *goTextGlyph
 	subpixelOffset fixed.Point26_6
 }
 
-// glyphImage implements glyphImager.
-func (im *goTextLineImager) glyphImage(index int) *gpu.Image {
-	return im.glyphImageAt(&im.args[index])
-}
-
-func (im *goTextLineImager) glyphImageAt(args *goTextGlyphImageArgs) *gpu.Image {
+func (face *GoTextFace) glyphImageAt(args *goTextGlyphImageArgs) *gpu.Image {
 	glyph := args.glyph
-	face := im.face
 	rd := glyph.render
 	// A bitmap glyph is pixel-aligned and its subpixel offset is always
 	// zero (see goTextGlyphImageInfo), so one key form covers both the
@@ -416,11 +390,6 @@ func (im *goTextLineImager) glyphImageAt(args *goTextGlyphImageArgs) *gpu.Image 
 		img := segmentsToImage(rd.segments(), subpixelOffset, rd.bounds)
 		return img, img != nil
 	})
-}
-
-// glyphColored implements glyphImager.
-func (im *goTextLineImager) glyphColored(index int) bool {
-	return im.args[index].glyph.render.colored()
 }
 
 // goTextGlyphImageInfo returns the image bounds in layout space and the

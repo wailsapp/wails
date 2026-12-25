@@ -780,3 +780,37 @@ func Test_enforceLang(t *testing.T) {
 		}
 	}
 }
+
+func TestSimpleLTRScriptMatchesSegmentation(t *testing.T) {
+	var seg Segmenter
+	check := func(label string) {
+		t.Helper()
+		// Keep other scripts outside the selected range.
+		runes := []rune("م" + label + "水")
+		in := Input{Text: runes, RunStart: 1, RunEnd: len(runes) - 1, Direction: di.DirectionLTR}
+		script, ok := simpleLTRScript(in)
+		seg.reset()
+		seg.splitByBidi(in)
+		seg.input, seg.output = seg.output, seg.input
+		seg.splitByScript()
+		if !ok || len(seg.output) != 1 || seg.output[0].Direction != in.Direction || seg.output[0].Script != script {
+			t.Fatalf("inconsistent script for %q: %v, %v", label, script, seg.output)
+		}
+	}
+	for r := ' '; r <= '~'; r++ {
+		check(string(r))
+		check("123 (" + string(r) + ")…")
+		check("A" + string(r) + "z")
+	}
+	for _, label := range []string{"", "A\nB", "A\u0301", "1\u202e2", "A ال", "😀"} {
+		runes := []rune(label)
+		if _, ok := simpleLTRScript(Input{Text: runes, RunEnd: len(runes), Direction: di.DirectionLTR}); ok {
+			t.Errorf("skipped segmentation for %q", label)
+		}
+	}
+	for _, d := range []di.Direction{di.DirectionRTL, di.DirectionTTB} {
+		if _, ok := simpleLTRScript(Input{Text: []rune("a"), RunEnd: 1, Direction: d}); ok {
+			t.Errorf("skipped segmentation for direction %v", d)
+		}
+	}
+}

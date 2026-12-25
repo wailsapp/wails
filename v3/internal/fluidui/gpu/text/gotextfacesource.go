@@ -79,6 +79,19 @@ type goTextOutputCacheValue struct {
 	glyphsOnce sync.Once
 }
 
+// advanceAt uses the already shaped run advances for a whole line. Only
+// caret positioning inside a line needs the per-byte cluster table.
+func (v *goTextOutputCacheValue) advanceAt(text string, index int) fixed.Int26_6 {
+	if index < len(text) {
+		return v.ensureAdvances(text)[max(0, index)]
+	}
+	var width fixed.Int26_6
+	for i := range v.outputs {
+		width += v.outputs[i].Advance
+	}
+	return width
+}
+
 // ensureAdvances returns the leading-edge X for each byte position in
 // text, building it on first access. See [GoTextFaceSource.advances]
 // for the meaning of the returned slice.
@@ -654,17 +667,9 @@ func (g *GoTextFaceSource) advanceAt(text string, face *GoTextFace, indexInBytes
 
 	chunks := g.chunks(text, face)
 	if len(chunks) == 1 {
-		// Single-chunk path: index into the chunk's advance slice
-		// directly. The chunk may end before len(text) when a line
-		// break trimmed the first line shorter than the input.
 		ch := chunks[0]
 		chunkText := text[ch.Start:ch.End]
-		a := g.outputCacheValue(chunkText, face).ensureAdvances(chunkText)
-		local := indexInBytes - ch.Start
-		if local >= len(a) {
-			return a[len(a)-1]
-		}
-		return a[local]
+		return g.outputCacheValue(chunkText, face).advanceAt(chunkText, indexInBytes-ch.Start)
 	}
 
 	// Stack arrays rather than reusable struct fields: this path
@@ -685,15 +690,11 @@ func (g *GoTextFaceSource) advanceAt(text string, face *GoTextFace, indexInBytes
 	for _, li := range order {
 		ch := chunks[li]
 		chunkText := text[ch.Start:ch.End]
-		chunkAdv := g.outputCacheValue(chunkText, face).ensureAdvances(chunkText)
+		v := g.outputCacheValue(chunkText, face)
 		if li == targetLogical {
-			local := max(indexInBytes-ch.Start, 0)
-			if local >= len(chunkAdv) {
-				local = len(chunkAdv) - 1
-			}
-			return x + chunkAdv[local]
+			return x + v.advanceAt(chunkText, indexInBytes-ch.Start)
 		}
-		x += chunkAdv[len(chunkAdv)-1]
+		x += v.advanceAt(chunkText, len(chunkText))
 	}
 	// indexInBytes is past every chunk: return the total visual width.
 	return x

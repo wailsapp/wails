@@ -272,17 +272,11 @@ type LazyGlyph struct {
 	// advance returned by [AdvanceAt].
 	AdvanceY float64
 
-	// imager dispatches glyph image realization. nil when the glyph has no
-	// image (e.g. control characters).
-	//
-	// imager is a per-line, per-face object that owns a tightly-packed
-	// slice of per-glyph data. imageIndex selects the entry within that
-	// slice. Storing a pointer here keeps LazyGlyph small and avoids
-	// carrying redundant references to data that already lives in the
-	// face's own caches.
-	imager glyphImager
-
-	// imageIndex is this glyph's index within imager's args slice.
+	// The two face implementations store different rasterization data.
+	// Both pointers are nil for glyphs without images.
+	face       *GoTextFace
+	args       goTextGlyphImageArgs
+	imager     *goXLineImager
 	imageIndex int
 }
 
@@ -298,6 +292,9 @@ type LazyGlyph struct {
 // except for color glyphs like emojis, whose image is colored.
 // The returned image should be used as a render source and must not be modified.
 func (g LazyGlyph) Image() *gpu.Image {
+	if g.face != nil {
+		return g.face.glyphImageAt(&g.args)
+	}
 	if g.imager == nil {
 		return nil
 	}
@@ -307,19 +304,7 @@ func (g LazyGlyph) Image() *gpu.Image {
 // Colored reports whether the image returned by [LazyGlyph.Image] is colored
 // like a color emoji, rather than grayscale.
 func (g LazyGlyph) Colored() bool {
-	if g.imager == nil {
-		return false
-	}
-	return g.imager.glyphColored(g.imageIndex)
-}
-
-// glyphImager produces the rasterized image for a glyph identified by its
-// index within a face-specific args slice, and reports whether the glyph is
-// colored without rasterizing it. Implementations are allocated once per
-// face per call to appendLazyGlyphsForLine.
-type glyphImager interface {
-	glyphImage(index int) *gpu.Image
-	glyphColored(index int) bool
+	return g.face != nil && g.args.glyph.render.colored()
 }
 
 // Advance returns the advanced distance from the origin position when rendering the given text with the given face.
