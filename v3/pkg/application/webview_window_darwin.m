@@ -510,7 +510,9 @@ BOOL dispatchKeyEquivalent(NSEvent* event, NSWindow* window) {
         return;
     }
     self.leftMouseEvent = nil;
-    [window performWindowDragWithEvent:event];
+    if (([NSEvent pressedMouseButtons] & 1) != 0) {
+        [window performWindowDragWithEvent:event];
+    }
     [event release];
 }
 // Handle script messages from the external bridge

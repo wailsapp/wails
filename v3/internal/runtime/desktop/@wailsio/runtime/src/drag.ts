@@ -139,7 +139,7 @@ function update(event: MouseEvent) {
     buttons = eventButtons;
 
     // Synthesize a release-press sequence if we detect a press of an already pressed button.
-    if (eventType === MouseDown && !(pressed & event.button)) {
+    if (eventType === MouseDown && !(pressed & (1 << event.button))) {
         released |= (1 << event.button);
         pressed |= (1 << event.button);
     }
