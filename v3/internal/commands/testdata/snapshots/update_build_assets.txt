@@ -152,7 +152,7 @@ release: "1"
 
 contents:
   - src: "./bin/char-app"
-    dst: "/usr/local/bin/char-app"
+    dst: "/usr/bin/char-app"
 
   - src: "./build/appicon.png"
     dst: "/usr/share/icons/hicolor/128x128/apps/char-app.png"

@@ -133,7 +133,7 @@ func TestPrebuiltPackagesUseInputBytesWithoutBuildTools(t *testing.T) {
 			t.Fatal(err)
 		}
 		name := strings.TrimPrefix(entry.Name, "./")
-		if name != "usr/local/bin/example" && name != "usr/bin/helper" {
+		if name != "usr/bin/example" && name != "usr/bin/helper" {
 			continue
 		}
 		payload, err := io.ReadAll(archive)
