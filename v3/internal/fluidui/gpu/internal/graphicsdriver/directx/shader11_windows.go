@@ -17,7 +17,6 @@ package directx
 import (
 	"unsafe"
 
-	"github.com/wailsapp/wails/v3/internal/fluidui/gpu/internal/graphics"
 	"github.com/wailsapp/wails/v3/internal/fluidui/gpu/internal/graphicsdriver"
 	"github.com/wailsapp/wails/v3/internal/fluidui/gpu/internal/shaderir"
 )
@@ -79,7 +78,7 @@ func (s *shader11) disposeImpl() {
 	}
 }
 
-func (s *shader11) use(uniforms []uint32, srcs [graphics.ShaderSrcImageCount]*image11) error {
+func (s *shader11) bind() error {
 	vs, err := s.ensureVertexShader()
 	if err != nil {
 		return err
@@ -105,7 +104,12 @@ func (s *shader11) use(uniforms []uint32, srcs [graphics.ShaderSrcImageCount]*im
 	s.graphics.deviceContext.VSSetConstantBuffers(0, []*_ID3D11Buffer{cb})
 	s.graphics.deviceContext.PSSetConstantBuffers(0, []*_ID3D11Buffer{cb})
 
-	// Send the constant buffer data.
+	return nil
+}
+
+// Each draw has its own uniforms even when the shader stays bound.
+func (s *shader11) uploadUniforms(uniforms []uint32) error {
+	cb := s.constantBuffer
 	s.tmpUniforms = appendAdjustedUniforms(s.tmpUniforms[:0], s.uniformTypes, s.uniformOffsets, uniforms)
 	var mapped _D3D11_MAPPED_SUBRESOURCE
 	if err := s.graphics.deviceContext.Map(unsafe.Pointer(cb), 0, _D3D11_MAP_WRITE_DISCARD, 0, &mapped); err != nil {
@@ -113,20 +117,6 @@ func (s *shader11) use(uniforms []uint32, srcs [graphics.ShaderSrcImageCount]*im
 	}
 	copy(unsafe.Slice((*uint32)(mapped.pData), len(s.tmpUniforms)), s.tmpUniforms)
 	s.graphics.deviceContext.Unmap(unsafe.Pointer(cb), 0)
-
-	// Set the render sources.
-	var srvs [graphics.ShaderSrcImageCount]*_ID3D11ShaderResourceView
-	for i, src := range srcs {
-		if src == nil {
-			continue
-		}
-		srv, err := src.getShaderResourceView()
-		if err != nil {
-			return err
-		}
-		srvs[i] = srv
-	}
-	s.graphics.deviceContext.PSSetShaderResources(0, srvs[:])
 
 	return nil
 }
