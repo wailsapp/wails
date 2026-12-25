@@ -505,7 +505,13 @@ BOOL dispatchKeyEquivalent(NSEvent* event, NSWindow* window) {
     [super dealloc];
 }
 - (void) startDrag:(NSWindow*)window {
-    [window performWindowDragWithEvent:self.leftMouseEvent];
+    NSEvent *event = [self.leftMouseEvent retain];
+    if (event == nil) {
+        return;
+    }
+    self.leftMouseEvent = nil;
+    [window performWindowDragWithEvent:event];
+    [event release];
 }
 // Handle script messages from the external bridge
 - (void)userContentController:(nonnull WKUserContentController *)userContentController didReceiveScriptMessage:(nonnull WKScriptMessage *)message {
