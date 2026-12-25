@@ -1,12 +1,10 @@
-# Wails v3.0.0
+# Wails v3
 
-Wails v3.0.0 is the stable release for desktop applications on Windows, macOS and Linux.
+Wails v3 is stable for desktop applications on Windows, macOS and Linux. Android and iOS are supported from v3.2.0.
 
 ```sh
-go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0
+go install github.com/wailsapp/wails/v3/cmd/wails3@latest
 ```
-
-Android and iOS support remains experimental and is outside the stable desktop compatibility contract.
 
 ## Getting Started
 
