@@ -34,6 +34,7 @@ Check out the [How to add my project in showcase](#how-to-add-my-project-in-show
 <a class="mpress-showcase-card" href="/community/showcase/resizem/"><img src="/assets/showcase-images/resizem.webp" alt="Resizem screenshot" loading="lazy"><span>Resizem</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/restic-browser/"><img src="/assets/showcase-images/restic-browser-2.png" alt="Restic Browser screenshot" loading="lazy"><span>Restic Browser</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/riftshare/"><img src="/assets/showcase-images/riftshare-main.webp" alt="RiftShare screenshot" loading="lazy"><span>RiftShare</span></a>
+<a class="mpress-showcase-card" href="/community/showcase/ruhzeit/"><img src="/assets/showcase-images/ruhzeit-dashboard.webp" alt="Ruhzeit screenshot" loading="lazy"><span>Ruhzeit</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/scriptbar/"><img src="/assets/showcase-images/scriptbar.webp" alt="ScriptBar screenshot" loading="lazy"><span>ScriptBar</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/snippetexpander/"><img src="/assets/showcase-images/snippetexpandergui-search-and-paste.png" alt="Snippet Expander screenshot" loading="lazy"><span>Snippet Expander</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/surge/"><img src="/assets/showcase-images/surge.png" alt="Surge screenshot" loading="lazy"><span>Surge</span></a>
