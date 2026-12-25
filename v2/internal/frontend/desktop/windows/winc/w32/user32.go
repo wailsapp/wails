@@ -55,6 +55,8 @@ var (
 	procIsWindowVisible               = moduser32.NewProc("IsWindowVisible")
 	procSetFocus                      = moduser32.NewProc("SetFocus")
 	procGetFocus                      = moduser32.NewProc("GetFocus")
+	procGetForegroundWindow           = moduser32.NewProc("GetForegroundWindow")
+	procGetAncestor                   = moduser32.NewProc("GetAncestor")
 	procSetActiveWindow               = moduser32.NewProc("SetActiveWindow")
 	procSetForegroundWindow           = moduser32.NewProc("SetForegroundWindow")
 	procBringWindowToTop              = moduser32.NewProc("BringWindowToTop")
@@ -552,6 +554,18 @@ func SetForegroundWindow(hwnd HWND) HWND {
 
 func GetFocus() HWND {
 	ret, _, _ := procGetFocus.Call()
+	return HWND(ret)
+}
+
+func GetForegroundWindow() HWND {
+	ret, _, _ := procGetForegroundWindow.Call()
+	return HWND(ret)
+}
+
+// GetAncestor retrieves the ancestor of the specified window. flags is one of
+// GA_PARENT, GA_ROOT or GA_ROOTOWNER.
+func GetAncestor(hwnd HWND, flags uint) HWND {
+	ret, _, _ := procGetAncestor.Call(uintptr(hwnd), uintptr(flags))
 	return HWND(ret)
 }
 

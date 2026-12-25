@@ -45,6 +45,11 @@ type Window struct {
 	// 此标志用于防止无边框窗口在最小化/恢复过程中的不必要重绘
 	// Reference: https://github.com/wailsapp/wails/issues/3951
 	isMinimizing bool
+
+	// deferredFocus records a WM_SETFOCUS that arrived while the window was
+	// disabled (a modal dialog disables the window that owns it) so it can be
+	// replayed once the window is enabled and active again.
+	deferredFocus focusDeferral
 }
 
 func NewWindow(parent winc.Controller, appoptions *options.App, versionInfo *operatingsystem.WindowsVersionInfo, chromium *edge.Chromium) *Window {
@@ -314,7 +319,36 @@ func (w *Window) WndProc(msg uint32, wparam, lparam uintptr) uintptr {
 			}
 		}
 	}
-	return w.Form.WndProc(msg, wparam, lparam)
+	// Run after Form.WndProc so the default window procedure has processed the
+	// message first: WM_ENABLE and WM_ACTIVATE come from the dialog teardown and
+	// the private re-check message covers a lagging foreground window.
+	result := w.Form.WndProc(msg, wparam, lparam)
+
+	switch msg {
+	case w32.WM_ENABLE:
+		if wparam == 0 {
+			// A new modal cycle (another dialog opening) supersedes any
+			// deferred request from the previous one.
+			w.deferredFocus.cancel()
+		} else {
+			w.restoreDeferredFocus()
+		}
+	case w32.WM_ACTIVATE:
+		if isInactiveActivation(wparam) {
+			// The window lost activation; a deferred request must not pull
+			// focus back when it is no longer the active window.
+			w.deferredFocus.cancel()
+		} else {
+			w.restoreDeferredFocus()
+		}
+	case w32.WM_KILLFOCUS:
+		// Focus went elsewhere; do not replay the old request later.
+		w.deferredFocus.cancel()
+	case wmRetryDeferredFocus:
+		w.handleRetryDeferredFocus(wparam)
+	}
+
+	return result
 }
 
 func (w *Window) IsMaximised() bool {
