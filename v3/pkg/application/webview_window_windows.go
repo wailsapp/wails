@@ -1917,6 +1917,10 @@ func (w *windowsWebviewWindow) WndProc(msg uint32, wparam, lparam uintptr) uintp
 		if w.focusingChromium {
 			return 0
 		}
+		// Focus moving into the WebView's own child window keeps it inside this window.
+		if next := w32.HWND(wparam); next != 0 && w32.IsChild(w.hwnd, next) {
+			return 0
+		}
 		w.parent.emit(events.Windows.WindowKillFocus)
 	case w32.WM_ENTERSIZEMOVE:
 		// This is needed to close open dropdowns when moving the window https://github.com/MicrosoftEdge/WebView2Feedback/issues/2290
@@ -1938,7 +1942,10 @@ func (w *windowsWebviewWindow) WndProc(msg uint32, wparam, lparam uintptr) uintp
 		if w.focusHandoff.shouldRestoreWebview() {
 			w.focus()
 		}
-		w.parent.emit(events.Windows.WindowSetFocus)
+		// Focus coming back from the WebView's own child window never left this window.
+		if prev := w32.HWND(wparam); prev == 0 || !w32.IsChild(w.hwnd, prev) {
+			w.parent.emit(events.Windows.WindowSetFocus)
+		}
 	case w32.WM_MOVE, w32.WM_MOVING:
 		_ = w.chromium.NotifyParentWindowPositionChanged()
 		w.moveDebouncer(func() {
