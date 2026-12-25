@@ -517,23 +517,41 @@ func frontendDevServerArgs(root string, config manifest.Config, host string, por
 	if json.Unmarshal(data, &packageJSON) != nil {
 		return nil
 	}
-	command := strings.NewReplacer("&&", " ", "||", " ", ";", " ", "|", " ").Replace(packageJSON.Scripts[config.Frontend.DevCommand])
-	fields := strings.Fields(command)
+	script := packageJSON.Scripts[config.Frontend.DevCommand]
 	endpoint := []string{"--host", host, "--port", strconv.Itoa(port)}
-	for i, field := range fields {
-		field = strings.Trim(strings.ReplaceAll(field, `\`, "/"), `"'`)
-		switch path.Base(field) {
-		case "vite", "vite.cmd":
+	command := strings.NewReplacer("&&", " ", "||", " ", ";", " ", "|", " ").Replace(script)
+	for _, field := range strings.Fields(command) {
+		if name := scriptCommandName(field); name == "vite" || name == "vite.cmd" {
 			return append(endpoint, "--strictPort")
-		case "ng", "ng.cmd":
-			// The Angular CLI has no --strictPort and rejects unknown flags.
-			// Its other commands, such as "ng build --watch", start no server.
-			if i+1 < len(fields) && containsString([]string{"serve", "dev", "s"}, fields[i+1]) {
-				return endpoint
-			}
 		}
 	}
+	if endsWithAngularServer(script) {
+		// The Angular CLI has no --strictPort and rejects unknown flags.
+		return endpoint
+	}
 	return nil
+}
+
+// endsWithAngularServer reports whether the last command of a package script
+// starts the Angular dev server. Package managers append flags to the end of a
+// script, so in any other position they would reach a different program.
+func endsWithAngularServer(script string) bool {
+	fields := strings.Fields(script[strings.LastIndexAny(script, "&|;")+1:])
+	for i, field := range fields {
+		name := scriptCommandName(field)
+		if name == "ng" || name == "ng.cmd" {
+			return i+1 < len(fields) && containsString([]string{"serve", "dev", "s"}, strings.Trim(fields[i+1], `"'`))
+		}
+		// Only launchers and environment settings can come before it.
+		if !strings.Contains(field, "=") && !containsString([]string{"cross-env", "npx", "node"}, name) {
+			return false
+		}
+	}
+	return false
+}
+
+func scriptCommandName(field string) string {
+	return path.Base(strings.Trim(strings.ReplaceAll(field, `\`, "/"), `"'`))
 }
 
 func startPackageManagerProcess(dir, manager string, env []string, args ...string) (*manifestProcess, error) {
