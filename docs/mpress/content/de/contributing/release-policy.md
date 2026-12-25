@@ -72,6 +72,7 @@ Alles läuft über **Nightly + Fortnightly Release v3** (`.github/workflows/nigh
 - **Zweiwöchentlich (automatisch)** um 20:00 Ortszeit Sydney, jeden zweiten Sonntag. GitHub-Cron unterstützt nur UTC und kann „jede zweite Woche“ nicht ausdrücken. Deshalb laufen zwei Cron-Jobs (09:00 und 10:00 UTC) jeden Sonntag, und ein Guard-Job fährt nur fort, wenn es in Sydney 20:00 ist (unter Berücksichtigung der Sommerzeit) und der Sonntag ein ganzzahliges Vielfaches von zwei Wochen nach `FORTNIGHTLY_ANCHOR_SYDNEY` (6. Dezember 2026) liegt. Das zweiwöchentliche Release besteht das Release-Gate, wählt den neuesten grünen Commit aus, erhöht die Minor-Version, taggt diesen Commit, ohne das Changelog zu ändern, und aktualisiert anschließend nur die Versionsfelder auf `master` (`version.txt` und die Versionen der Runtime-Pakete). Dadurch bleiben Abhängigkeits- und Lockfile-Updates erhalten, die nach dem ausgewählten Commit gemergt wurden. npm veröffentlicht aus dem Tag, nicht aus `master`.
 - **Manuell.** Führen Sie den Workflow mit `channel`, `dry_run` (standardmäßig aktiviert) und optional `release_version` aus. Ein Probelauf gibt Version, Art, GitHub-Flags, npm-Dist-Tag und Hinweise aus, ohne GitHub oder npm zu verändern.
 - **GA oder Hotfix.** Lege `release_version` fest (`v3.0.0`, `v3.1.1`). Für einen Hotfix einer älteren Versionslinie kann zusätzlich `ref: releases/...` festgelegt werden; der zugehörige Release-Commit wird per Cherry-Pick zurück nach `master` übernommen.
+- **`release_version` von `master`.** Setzen Sie außerdem `channel: fortnightly`. Die Version bestimmt die Release-Art und deren GitHub- und npm-Flags, der Kanal hingegen, wie das Release veröffentlicht wird: `fortnightly` taggt den getesteten Commit und synchronisiert anschließend die Versionsfelder nach `master`; `nightly`, der Standard, pusht zuerst einen Commit mit der Versionserhöhung nach `master` und taggt diesen.
 
 Lokaler Probelauf: `cd v3/tasks/release && go run release.go --dry-run --channel fortnightly`; `go run release.go --print-policy v3.2.0-nightly.20261102` zeigt die abgeleiteten Flags.
 
@@ -80,6 +81,14 @@ Lokaler Probelauf: `cd v3/tasks/release && go run release.go --dry-run --channel
 - Eine automatisch ermittelte Version muss gemäß semantischer Versionsreihenfolge strikt größer sein als jedes vorhandene Tag (Vorabversion < Release-Version), andernfalls verweigert das Tool den Vorgang.
 - Es wird jeweils nur ein Release-Job ausgeführt (gemeinsame Parallelitätsgruppe).
 - Die Veröffentlichung auf npm wird durch das Release-**Tag** ausgelöst und baut den mit dem Tag versehenen Commit.
+- Ein Probelauf endet vor jedem Commit, Push oder Tag und kann daher nicht zeigen, ob die Pushes eines echten Laufs akzeptiert werden.
+
+**Pushes nach `master`.** `master` akzeptiert Änderungen nur über die Merge-Queue, daher wird jeder Push des Workflows dorthin abgelehnt:
+
+- Bei `nightly` erfolgt der Push vor dem Tag, sodass der Lauf nach seiner CI fehlschlägt, ohne dass etwas getaggt wurde. Dies gilt auch für das automatische Nightly-Release.
+- Bei `fortnightly` ist der Push der letzte Schritt, nach dem Tag und dem GitHub-Release. Bringen Sie die Versionssynchronisierung stattdessen als Pull Request ein: Führen Sie die Befehle aus dem Workflow-Schritt „Sync release commit back to master“ auf einem von `master` abgezweigten Branch aus und committen Sie mit der Nachricht `chore(v3): sync version to vX.Y.0`.
+
+Solange der Workflow `master` nicht über die Merge-Queue aktualisieren kann, kann kein Nightly veröffentlicht werden, weder automatisch noch manuell. Ein manuelles Release von `master`, das `release_version` setzt, muss `channel: fortnightly` verwenden. Ohne `release_version` erhöht `fortnightly` die Minor-Version selbst. Verwenden Sie es daher nicht als Ersatz für ein Nightly.
 
 ## Release-Sperre
 

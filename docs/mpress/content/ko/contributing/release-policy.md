@@ -72,6 +72,7 @@ CLI, Go 모듈 및 npm 패키지 `@wailsio/runtime`에는 `v3/internal/version/v
 - **격주(자동)**: 격주 일요일 시드니 시간 20:00에 실행됩니다. GitHub cron은 UTC만 지원하며 "격주"를 표현할 수 없습니다. 그래서 두 개의 cron(UTC 09:00 및 10:00)이 매주 일요일에 실행되고, 가드 작업은 시드니 시간(일광 절약 시간 반영)으로 20:00이면서 `FORTNIGHTLY_ANCHOR_SYDNEY`(2026년 12월 6일)로부터 2주의 정수배만큼 지난 일요일인 경우에만 진행됩니다. 격주 릴리스는 릴리스 게이트를 통과한 뒤 CI를 통과한 가장 최신 커밋을 선택하고 마이너 버전을 올립니다. 이어서 변경 로그를 건드리지 않고 해당 커밋에 태그를 지정한 다음, `master`에서 버전 필드(`version.txt` 및 런타임 패키지 버전)만 업데이트합니다. 따라서 선택된 커밋 이후에 병합된 의존성 및 lockfile 업데이트는 그대로 유지됩니다. npm 패키지는 `master`이 아니라 태그에서 게시됩니다.
 - **수동.** `channel`, `dry_run`(기본적으로 켜짐), 선택적으로 `release_version`을 지정해 워크플로를 실행합니다. 시험 실행은 GitHub 또는 npm을 변경하지 않고 버전, 종류, GitHub 플래그, npm dist-tag 및 노트를 출력합니다.
 - **GA 또는 핫픽스.** `release_version`(`v3.0.0`, `v3.1.1`)을 설정합니다. 이전 릴리스 계열의 핫픽스에는 `ref: releases/...`도 설정할 수 있으며, 해당 릴리스 커밋은 `master`에 다시 체리픽됩니다.
+- **`master`에서 `release_version`.** `channel: fortnightly`도 설정하세요. 버전은 릴리스 종류와 해당 GitHub 및 npm 플래그를 결정하지만, 릴리스 게시 방식은 채널이 결정합니다. `fortnightly`는 테스트를 거친 커밋에 태그를 지정한 다음 버전 필드를 `master`에 동기화합니다. 기본값인 `nightly`는 먼저 버전 올림 커밋을 `master`에 푸시한 다음 그 커밋에 태그를 지정합니다.
 
 로컬 드라이 런: `cd v3/tasks/release && go run release.go --dry-run --channel fortnightly`. `go run release.go --print-policy v3.2.0-nightly.20261102` 명령은 도출된 플래그를 표시합니다.
 
@@ -80,6 +81,14 @@ CLI, Go 모듈 및 npm 패키지 `@wailsio/runtime`에는 `v3/internal/version/v
 - 자동으로 정한 버전은 기존의 모든 태그보다 반드시 커야 하며(유의적 버전 순서에서 시험판 < 정식 릴리스), 그렇지 않으면 도구가 실행을 거부합니다.
 - 한 번에 하나의 릴리스 작업만 실행됩니다(공유 동시 실행 그룹).
 - npm 게시는 릴리스의 **태그**에 의해 트리거되며, 태그가 지정된 커밋을 빌드합니다.
+- 드라이 런은 커밋, 푸시, 태그 지정 전에 중단되므로, 실제 실행의 푸시가 수락될지는 보여 줄 수 없습니다.
+
+**`master`에 대한 푸시.** `master`는 병합 대기열을 통해서만 변경 사항을 수락하므로, 워크플로가 이 브랜치에 수행하는 모든 푸시는 거부됩니다.
+
+- `nightly`에서는 푸시가 태그 지정보다 먼저 이루어지므로, 실행은 CI를 마친 후 아무것도 태그 지정되지 않은 상태로 실패합니다. 이는 자동 nightly에도 적용됩니다.
+- `fortnightly`에서는 태그와 GitHub 릴리스를 만든 후 마지막 단계에서 푸시합니다. 대신 버전 동기화는 풀 리퀘스트로 반영하세요. `master`에서 만든 브랜치에서 워크플로의 "Sync release commit back to master" 단계에 있는 명령을 실행하고, `chore(v3): sync version to vX.Y.0` 메시지로 커밋하세요.
+
+워크플로가 병합 대기열을 통해 `master` 브랜치를 업데이트할 수 있게 되기 전까지는 자동이든 수동이든 어떤 nightly도 게시할 수 없습니다. `master`에서 `release_version` 값을 설정하는 수동 릴리스는 반드시 `channel: fortnightly` 설정을 사용해야 합니다. `release_version` 값이 없으면 `fortnightly` 쪽에서 마이너 버전을 자체적으로 올리므로, 이를 nightly 대용으로 사용하지 마십시오.
 
 ## 릴리스 게이트
 

@@ -72,6 +72,7 @@ Semuanya dijalankan dari **Nightly + Fortnightly Release v3** (`.github/workflow
 - **Dua mingguan (otomatis)** pada pukul 20:00 waktu Sydney, setiap dua minggu sekali pada hari Minggu. Cron GitHub hanya mendukung UTC dan tidak dapat menyatakan "setiap dua minggu sekali". Karena itu, dua cron (09:00 dan 10:00 UTC) berjalan setiap hari Minggu. Sebuah job penjaga hanya melanjutkan jika waktu di Sydney menunjukkan pukul 20:00 (dengan memperhitungkan DST) dan hari Minggu itu berjarak tepat kelipatan dua minggu dari `FORTNIGHTLY_ANCHOR_SYDNEY` (6 Desember 2026). Rilis dua mingguan harus lolos gerbang rilis. Rilis ini memilih commit hijau terbaru, menaikkan versi minor, lalu memberi tag pada commit tersebut tanpa mengubah changelog. Setelah itu, rilis ini hanya memperbarui bidang versi di `master` (`version.txt` dan versi paket runtime). Dengan begitu, pembaruan dependensi dan lockfile yang di-merge setelah commit terpilih tetap dipertahankan. npm memublikasikan dari tag, bukan dari `master`.
 - **Manual.** Jalankan alur kerja dengan `channel`, `dry_run` (aktif secara default), dan jika perlu `release_version`. Dry run menampilkan versi, jenis, flag GitHub, dist-tag npm, dan catatan tanpa mengubah apa pun di GitHub atau npm.
 - **GA atau hotfix.** Tetapkan `release_version` (`v3.0.0`, `v3.1.1`). Hotfix untuk lini versi lama juga dapat menetapkan `ref: releases/...`; commit rilisnya di-cherry-pick kembali ke `master`.
+- **`release_version` dari `master`.** Atur juga `channel: fortnightly`. Versi menentukan jenis rilis beserta flag GitHub dan npm-nya, tetapi channel menentukan cara rilis dipublikasikan: `fortnightly` memberi tag pada commit yang telah diuji, lalu menyinkronkan kolom versi ke `master`; `nightly`, yang merupakan default, terlebih dahulu melakukan push commit kenaikan versi ke `master` dan memberi tag pada commit tersebut.
 
 Uji coba lokal (dry run): `cd v3/tasks/release && go run release.go --dry-run --channel fortnightly`; `go run release.go --print-policy v3.2.0-nightly.20261102` menampilkan flag yang diturunkan.
 
@@ -80,6 +81,14 @@ Uji coba lokal (dry run): `cd v3/tasks/release && go run release.go --dry-run --
 - Versi otomatis harus benar-benar lebih tinggi (berdasarkan urutan semver, prarilis < rilis) daripada setiap tag yang sudah ada; jika tidak, alat akan menolaknya.
 - Hanya satu tugas rilis yang dapat berjalan pada satu waktu (grup konkurensi bersama).
 - Publikasi npm dipicu oleh **tag** rilis dan membangun commit yang diberi tag tersebut.
+- Dry run berhenti sebelum commit, push, atau tag apa pun, sehingga tidak dapat menunjukkan apakah push dari live run akan diterima.
+
+**Push ke `master`.** `master` hanya menerima perubahan melalui merge queue, sehingga setiap push yang dilakukan workflow ke sana ditolak:
+
+- Pada `nightly`, push dilakukan sebelum pembuatan tag, sehingga run gagal setelah CI-nya tanpa ada tag yang dibuat. Ini juga berlaku untuk nightly otomatis.
+- Pada `fortnightly`, push merupakan langkah terakhir, setelah tag dan rilis GitHub. Sebagai gantinya, masukkan sinkronisasi versi melalui pull request: jalankan perintah dari langkah "Sync release commit back to master" pada workflow di sebuah branch yang dibuat dari `master`, lalu buat commit dengan pesan `chore(v3): sync version to vX.Y.0`.
+
+Selama alur kerja belum dapat memperbarui `master` melalui antrean merge, tidak ada nightly yang dapat dipublikasikan, baik otomatis maupun manual. Rilis manual dari `master` yang menetapkan `release_version` harus menggunakan `channel: fortnightly`. Tanpa `release_version`, `fortnightly` menaikkan sendiri versi minor, jadi jangan gunakan itu sebagai pengganti nightly.
 
 ## Gerbang rilis
 

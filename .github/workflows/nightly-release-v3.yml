@@ -26,7 +26,7 @@ on:
         default: true
         type: boolean
       channel:
-        description: 'Cadence: nightly = vX.(Y+1).0-nightly.DATE (pre-release); fortnightly = vX.(Y+1).0 (normal release). Ignored when release_version is set (shape decides).'
+        description: 'Cadence: nightly = vX.(Y+1).0-nightly.DATE (pre-release); fortnightly = vX.(Y+1).0 (normal release). With release_version, the version decides the kind but the channel still decides how it is published: use fortnightly for a vX.Y.0 from master, which tags the tested commit. nightly pushes to master before tagging, and the merge queue rejects that push.'
         required: false
         default: 'nightly'
         type: choice

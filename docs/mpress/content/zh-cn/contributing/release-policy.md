@@ -72,6 +72,7 @@ CLI、Go 模块和 npm 包`@wailsio/runtime`使用取自`v3/internal/version/ver
 - **每两周（自动）**：每隔一个星期日，在悉尼时间20:00运行。GitHub cron 仅支持 UTC，且无法表达“每隔一周”，因此两个 cron（UTC 09:00和10:00）每个星期日都会运行。一个守卫作业只在两个条件同时满足时才继续执行：悉尼当地时间（已考虑夏令时）为20:00；当天是星期日，且距`FORTNIGHTLY_ANCHOR_SYDNEY`（2026年12月6日）恰好相隔整数个双周。每两周发布须先通过发布门禁，然后选择最新的 CI 全绿提交，递增次版本号，并为该提交打标签，不改动变更日志。之后，它只更新`master`上的版本字段（`version.txt`和各运行时包的版本），因此所选提交之后合并的依赖和锁文件更新都会保留。npm 从该标签发布，而不是从`master`发布。
 - <strong>手动。</strong>使用`channel`、`dry_run`（默认启用）以及可选的`release_version`运行工作流。试运行会输出版本、类型、GitHub 标志、npm dist-tag 和说明，而不会改动 GitHub 或 npm。
 - <strong>GA 或热修复。</strong>设置 `release_version`（`v3.0.0`、`v3.1.1`）。针对旧发布线的热修复还可以设置 `ref: releases/...`；其发布提交会被 cherry-pick 回 `master`。
+- <strong>从`master`发布`release_version`。</strong>同时还要设置`channel: fortnightly`。版本号决定发布类型及其 GitHub 和 npm 标志，而渠道决定发布方式：`fortnightly`为经过测试的提交打标签，然后将版本字段同步到`master`；默认的`nightly`则先向`master`推送一个版本号递增提交，再为该提交打标签。
 
 本地试运行：`cd v3/tasks/release && go run release.go --dry-run --channel fortnightly`；`go run release.go --print-policy v3.2.0-nightly.20261102`会显示推导出的标志。
 
@@ -80,6 +81,14 @@ CLI、Go 模块和 npm 包`@wailsio/runtime`使用取自`v3/internal/version/ver
 - 自动生成的版本必须严格高于所有现有标签（按语义化版本顺序，预发布版本低于正式版本），否则工具会拒绝执行。
 - 同一时间只能运行一个发布作业（使用共享并发组）。
 - npm 发布由发布**标签**触发，并构建该标签所指向的提交。
+- 试运行会在任何提交、推送或打标签之前停止，因此无法表明正式运行时的推送是否会被接受。
+
+**向`master`推送。**`master`仅通过合并队列接受更改，因此该工作流向它执行的每次推送都会被拒绝：
+
+- 在`nightly`上，推送发生在打标签之前，因此运行会在 CI 之后失败，且没有打任何标签。这同样适用于自动每夜发布。
+- 在`fortnightly`上，推送是最后一步，位于打标签和创建 GitHub release 之后。请改为通过拉取请求合入版本同步：在基于`master`创建的分支上，运行工作流中“Sync release commit back to master”步骤里的命令，并使用提交消息`chore(v3): sync version to vX.Y.0`进行提交。
+
+在工作流能够通过合并队列更新`master`之前，无法发布任何 nightly 版本，无论自动还是手动。从`master`执行手动发布时，如果设置了`release_version`，则必须使用`channel: fortnightly`。如果没有`release_version`，`fortnightly`会自行递增次版本号，因此不要用它来代替 nightly 版本。
 
 ## 发布门禁
 

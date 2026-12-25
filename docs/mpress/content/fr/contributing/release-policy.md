@@ -72,6 +72,7 @@ Tout s’exécute depuis **Nightly + Fortnightly Release v3** (`.github/workflow
 - **Toutes les deux semaines (automatique)** à 20:00, heure de Sydney, un dimanche sur deux. Le cron de GitHub fonctionne uniquement en UTC et ne peut pas exprimer « une semaine sur deux ». Deux crons (09:00 et 10:00 UTC) s'exécutent donc chaque dimanche, et une tâche de garde ne poursuit que s'il est 20:00 à Sydney (heure d'été prise en compte), un dimanche situé à un nombre entier de quinzaines après le `FORTNIGHTLY_ANCHOR_SYDNEY` (6 décembre 2026). La publication bimensuelle franchit le contrôle de publication, sélectionne le commit vert le plus récent, incrémente la version mineure et pose un tag sur ce commit sans modifier le journal des modifications. Elle met ensuite à jour uniquement les champs de version sur `master` (`version.txt` et les versions des paquets du runtime). Les mises à jour des dépendances et des fichiers de verrouillage fusionnées après le commit sélectionné sont ainsi conservées. npm publie à partir du tag, et non à partir de `master`.
 - **Manuelle.** Exécutez le workflow avec `channel`, `dry_run` (activé par défaut) et, facultativement, `release_version`. Une simulation affiche la version, le type, les indicateurs GitHub, le dist-tag npm et les notes sans modifier GitHub ni npm.
 - **Version GA ou correctif.** Définissez `release_version` (`v3.0.0`, `v3.1.1`). Pour un correctif destiné à une branche de version antérieure, vous pouvez également définir `ref: releases/...` ; son commit de publication est réappliqué par cherry-pick sur `master`.
+- **`release_version` depuis `master`.** Définissez également `channel: fortnightly`. La version détermine le type de release et ses indicateurs GitHub et npm, mais le canal détermine la manière dont la release est publiée : `fortnightly` pose un tag sur le commit testé, puis synchronise les champs de version vers `master` ; `nightly`, la valeur par défaut, pousse d’abord un commit d’incrémentation de version vers `master`, puis pose le tag sur ce commit.
 
 Exécution à blanc en local : `cd v3/tasks/release && go run release.go --dry-run --channel fortnightly` ; `go run release.go --print-policy v3.2.0-nightly.20261102` affiche les options dérivées.
 
@@ -80,6 +81,14 @@ Exécution à blanc en local : `cd v3/tasks/release && go run release.go --dry-r
 - Une version générée automatiquement doit être strictement supérieure, selon l’ordre SemVer où une préversion est antérieure à la version finale, à toutes les balises existantes, sinon l’outil la refuse.
 - Une seule tâche de publication à la fois grâce à un groupe de concurrence partagé.
 - La publication npm est déclenchée par la **balise** de publication et compile le commit balisé.
+- Une exécution à blanc s’arrête avant tout commit, push ou tag ; elle ne peut donc pas montrer si les push d’une exécution réelle seront acceptés.
+
+**Push vers `master`.** `master` n’accepte les modifications que par la file de fusion ; chaque push que le workflow effectue vers cette branche est donc rejeté :
+
+- Avec `nightly`, le push précède le tag : l’exécution échoue donc après sa CI, sans qu’aucun tag soit créé. Cela vaut également pour la nightly automatique.
+- Sur `fortnightly`, le push est la dernière étape, après le tag et la release GitHub. Intégrez plutôt la synchronisation de version au moyen d'une pull request : exécutez les commandes de l'étape « Sync release commit back to master » du workflow sur une branche créée à partir de `master`, puis créez le commit avec le message `chore(v3): sync version to vX.Y.0`.
+
+Tant que le workflow ne peut pas mettre à jour `master` en passant par la file d’attente de fusion, aucune version nightly ne peut être publiée, qu’elle soit automatique ou manuelle. Une publication manuelle depuis `master` qui définit `release_version` doit utiliser `channel: fortnightly`. Sans `release_version`, `fortnightly` incrémente de lui-même la version mineure ; ne l’utilisez donc pas pour remplacer une version nightly.
 
 ## Point de contrôle de publication
 

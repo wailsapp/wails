@@ -72,6 +72,7 @@ Tudo é executado a partir de **Nightly + Fortnightly Release v3** (`.github/wor
 - **Quinzenal (automático)** às 20:00, horário de Sydney, a cada dois domingos. O cron do GitHub funciona somente em UTC e não consegue expressar "semana sim, semana não"; por isso, dois crons (09:00 e 10:00 UTC) são executados todo domingo, e um job de verificação só prossegue quando forem 20:00 em Sydney (considerando o horário de verão), em um domingo que caia um número inteiro de quinzenas após `FORTNIGHTLY_ANCHOR_SYDNEY` (6 de dezembro de 2026). O release quinzenal passa pelo gate de release, seleciona o commit verde mais recente, incrementa a versão minor e cria a tag nesse commit sem alterar o changelog. Em seguida, atualiza apenas os campos de versão em `master` (`version.txt` e as versões dos pacotes de runtime), de modo que as atualizações de dependências e de lockfile mescladas depois do commit selecionado são preservadas. O npm publica a partir da tag, não a partir de `master`.
 - **Manual.** Execute o fluxo de trabalho com `channel`, `dry_run` (ativado por padrão) e, opcionalmente, `release_version`. Uma simulação imprime a versão, o tipo, os sinalizadores do GitHub, a dist-tag do npm e as notas sem alterar o GitHub nem o npm.
 - **GA ou hotfix.** Defina `release_version` (`v3.0.0`, `v3.1.1`). Um hotfix para uma linha mais antiga também pode definir `ref: releases/...`; o commit de lançamento correspondente é trazido de volta para `master` por cherry-pick.
+- **`release_version` a partir de `master`.** Defina também `channel: fortnightly`. A versão determina o tipo de release e suas flags do GitHub e do npm, mas o canal determina como o release é publicado: `fortnightly` cria a tag no commit testado e depois sincroniza os campos de versão com `master`; `nightly`, o padrão, primeiro envia por push um commit de incremento de versão para `master` e cria a tag nesse commit.
 
 Simulação local: `cd v3/tasks/release && go run release.go --dry-run --channel fortnightly`; `go run release.go --print-policy v3.2.0-nightly.20261102` mostra as flags derivadas.
 
@@ -80,6 +81,14 @@ Simulação local: `cd v3/tasks/release && go run release.go --dry-run --channel
 - Uma versão automática deve ser estritamente maior (na ordem semver, pré-lançamento < lançamento) que todas as tags existentes; caso contrário, a ferramenta se recusa a prosseguir.
 - Apenas um trabalho de lançamento por vez (grupo de simultaneidade compartilhado).
 - A publicação no npm é acionada pela **tag** do lançamento e compila o commit marcado.
+- Uma simulação (dry run) para antes de qualquer commit, push ou tag, portanto não tem como mostrar se os pushes de uma execução real serão aceitos.
+
+**Pushes para `master`.** A branch `master` só aceita alterações por meio da fila de merge, portanto todo push que o workflow faz para ela é rejeitado:
+
+- Em `nightly`, o push vem antes da tag, portanto a execução falha depois do CI sem que nenhuma tag tenha sido criada. Isso também se aplica ao nightly automático.
+- Em `fortnightly`, o push é a última etapa, depois da tag e do release no GitHub. Em vez disso, incorpore a sincronização de versão por meio de um pull request: execute os comandos da etapa "Sync release commit back to master" do workflow em um branch criado a partir de `master` e faça o commit com a mensagem `chore(v3): sync version to vX.Y.0`.
+
+Até que o workflow consiga atualizar `master` por meio da fila de merge, nenhuma versão nightly poderá ser publicada, seja automática ou manual. Uma release manual a partir de `master` que defina `release_version` deve usar `channel: fortnightly`. Sem `release_version`, `fortnightly` incrementa a versão minor por conta própria; portanto, não use esse recurso como substituto de uma nightly.
 
 ## Controle de lançamento
 
