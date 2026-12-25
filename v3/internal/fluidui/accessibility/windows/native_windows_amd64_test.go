@@ -242,7 +242,7 @@ func TestNativeInvalidPublicationLeavesLiveSnapshotIntact(t *testing.T) {
 	a.mu.Lock()
 	spare, live := a.spare, a.snapshot
 	a.mu.Unlock()
-	if spare == nil || spare == live || spare.nodes[1].Name != "" {
+	if spare == nil || spare == live || spare.node(1).Name != "" {
 		t.Fatal("retired storage still holds published values")
 	}
 	nodes[0].Name = "Rejected"
@@ -251,7 +251,7 @@ func TestNativeInvalidPublicationLeavesLiveSnapshotIntact(t *testing.T) {
 		t.Fatal("accepted invalid bounds on an unchanged tree")
 	}
 	a.mu.Lock()
-	unchanged := a.snapshot == live && a.snapshot.nodes[1].Name == "Live"
+	unchanged := a.snapshot == live && a.snapshot.node(1).Name == "Live"
 	a.mu.Unlock()
 	if !unchanged {
 		t.Fatal("failed publication changed the live tree")
@@ -259,5 +259,26 @@ func TestNativeInvalidPublicationLeavesLiveSnapshotIntact(t *testing.T) {
 	nodes[1].Bounds.X = 0
 	if err := a.Publish(nodes); err != nil {
 		t.Fatal(err)
+	}
+}
+
+func TestNativeElementRegistrationFollowsExposure(t *testing.T) {
+	e := newElement(nil, 10)
+	if e.interfaces[0] != 0 {
+		t.Fatal("pinned a provider before exposing it")
+	}
+	e.disconnect()
+	if e.refs != 0 || e.interfaces[0] != 0 {
+		t.Fatal("disconnect exposed an unused provider")
+	}
+	e = newElement(nil, 11)
+	a := e.address(simpleInterface)
+	b := e.address(fragmentInterface)
+	if a != e.address(simpleInterface) || lookup(a) != e || lookup(b) != e {
+		t.Fatal("unstable provider identity")
+	}
+	e.release()
+	if lookup(a) != nil || lookup(b) != nil {
+		t.Fatal("interfaces remained registered after release")
 	}
 }

@@ -26,8 +26,9 @@ func comSelection(this, out uintptr) uintptr {
 	return withElement(this, func(e *element, _ fluidui.AccessibilityNode) uintptr {
 		var values []uintptr
 		s := e.native.owner.snapshot
-		for _, id := range s.order {
-			if s.nodes[id].Selected == fluidui.AccessibilityTrue && containerFor(e.native.elements[id], false) == e.id {
+		for i := range s.order {
+			id := s.order[i].ID
+			if s.order[i].Selected == fluidui.AccessibilityTrue && containerFor(e.native.elements[id], false) == e.id {
 				values = append(values, e.native.elements[id].address(simpleInterface))
 			}
 		}
@@ -85,8 +86,8 @@ func comSelected(this, out uintptr) uintptr {
 }
 func containerFor(e *element, grid bool) fluidui.AccessibilityID {
 	s := e.native.owner.snapshot
-	for parent := s.nodes[e.id].Parent; parent != 0; parent = s.nodes[parent].Parent {
-		role := s.nodes[parent].Role
+	for parent := s.node(e.id).Parent; parent != 0; parent = s.node(parent).Parent {
+		role := s.node(parent).Role
 		if grid {
 			if role == fluidui.AccessibilityTable || role == fluidui.AccessibilityGrid {
 				return parent
@@ -124,8 +125,9 @@ func comGridItem(this, row, column, out uintptr) uintptr {
 			return eInvalidArg
 		}
 		s := e.native.owner.snapshot
-		for _, id := range s.order {
-			cell := s.nodes[id]
+		for i := range s.order {
+			cell := &s.order[i]
+			id := cell.ID
 			if cell.Role == fluidui.AccessibilityCell && cell.RowIndex == int(row) && cell.ColumnIndex == int(column) && containerFor(e.native.elements[id], true) == e.id {
 				target := e.native.elements[id]
 				target.addRef()

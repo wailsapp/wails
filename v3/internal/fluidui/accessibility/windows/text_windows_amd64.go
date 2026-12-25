@@ -552,7 +552,7 @@ func rangeRectangles(this, out uintptr) uintptr {
 	return withRange(this, func(r *textRange, t fluidui.AccessibilityTextSnapshot) uintptr {
 		var boxes []fluidui.Rect
 		for _, b := range t.Boxes {
-			if b.End > r.start && b.Start < r.end && overlap(b.Bounds, r.owner.native.owner.snapshot.nodes[r.owner.id].VisibleBounds) {
+			if b.End > r.start && b.Start < r.end && overlap(b.Bounds, r.owner.native.owner.snapshot.node(r.owner.id).VisibleBounds) {
 				boxes = append(boxes, b.Bounds)
 			}
 		}
@@ -725,7 +725,7 @@ func (n *nativeAdapter) rebaseTextRanges(before, after *snapshot) {
 		if r.owner.native != n || !r.owner.active {
 			continue
 		}
-		old, next := before.nodes[r.owner.id].Text, after.nodes[r.owner.id].Text
+		old, next := before.node(r.owner.id).Text, after.node(r.owner.id).Text
 		if old == nil || next == nil || old.Value == next.Value {
 			continue
 		}

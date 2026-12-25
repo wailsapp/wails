@@ -117,8 +117,8 @@ func (a *Adapter) enqueue(r request) bool {
 	if a.closed || len(a.pending) >= 128 {
 		return false
 	}
-	n, ok := a.snapshot.nodes[r.id]
-	if !ok || n.Disabled || n.Actions&r.action == 0 {
+	n := a.snapshot.node(r.id)
+	if n.ID == 0 || n.Disabled || n.Actions&r.action == 0 {
 		return false
 	}
 	a.pending = append(a.pending, r)
@@ -130,7 +130,7 @@ func (a *Adapter) enqueue(r request) bool {
 func (a *Adapter) replaceSnapshot(next *snapshot) {
 	pending := a.pending[:0]
 	for _, r := range a.pending {
-		if _, present := next.nodes[r.id]; present {
+		if _, present := next.index[r.id]; present {
 			pending = append(pending, r)
 		}
 	}

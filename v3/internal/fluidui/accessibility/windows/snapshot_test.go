@@ -22,7 +22,7 @@ func TestSnapshotDetachedAndTransactionalValidation(t *testing.T) {
 	}
 	nodes[0].Name = "Reused slice"
 	nodes[1].Range.Value = 9
-	if s.nodes[1].Name != "Play" || s.nodes[2].Range.Value != 5 {
+	if s.node(1).Name != "Play" || s.node(2).Range.Value != 5 {
 		t.Fatal("snapshot retained caller-owned storage")
 	}
 	cases := map[string][]fluidui.AccessibilityNode{
@@ -194,7 +194,7 @@ func TestHiddenWidgetCanReappearWithoutRevivingQueuedActions(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if shown.order[0] != id {
+	if shown.order[0].ID != id {
 		t.Fatal("test requires shared semantic identity after hide/show")
 	}
 	a.replaceSnapshot(shown)
@@ -266,7 +266,7 @@ func TestSnapshotReuseChecksTreeAndCopiesValues(t *testing.T) {
 		t.Fatalf("unchanged tree was not reused: %v", err)
 	}
 	nodes[1].Range.Value = 8
-	if next.nodes[2].Range.Value != 4 || len(next.children[1]) != 2 {
+	if next.node(2).Range.Value != 4 || len(next.children[1]) != 2 {
 		t.Fatal("reused tree retained caller data or duplicated children")
 	}
 	nodes[2].Parent = 2
@@ -283,5 +283,28 @@ func TestSnapshotReuseChecksTreeAndCopiesValues(t *testing.T) {
 	nodes[2].ID = 3
 	if _, err := buildSnapshot(nodes, reordered); err == nil {
 		t.Fatal("accepted duplicate ID")
+	}
+}
+
+func TestSnapshotReusesStorageAcrossVirtualRows(t *testing.T) {
+	nodes := []fluidui.AccessibilityNode{testNode(1, 0), testNode(2, 1), testNode(3, 1)}
+	s, err := makeSnapshot(nodes)
+	if err != nil {
+		t.Fatal(err)
+	}
+	first := &s.order[0]
+	nodes[1], nodes[2] = testNode(4, 1), testNode(5, 4)
+	s, err = buildSnapshot(nodes, s)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if first != &s.order[0] || s.node(2).ID != 0 || s.node(5).Parent != 4 || len(s.children[1]) != 1 {
+		t.Fatal("storage was replaced or retained a stale relationship")
+	}
+	if _, ok := s.index[3]; ok {
+		t.Fatal("retained a removed row")
+	}
+	if _, err := buildSnapshot([]fluidui.AccessibilityNode{testNode(6, 4)}, s); err == nil {
+		t.Fatal("accepted a parent from the previous snapshot")
 	}
 }
