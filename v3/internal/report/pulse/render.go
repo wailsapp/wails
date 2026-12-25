@@ -101,8 +101,15 @@ func (r *Reporter) buildSkeletonRowsLocked() []string {
 			continue
 		}
 		lines = append(lines, r.renderSlotLine(spin, slot, cols))
+		if slot.status == stepSkipped && slot.detail != "" {
+			lines = append(lines, r.renderSkippedReasonLine(slot.detail))
+		}
 	}
 	return lines
+}
+
+func (r *Reporter) renderSkippedReasonLine(reason string) string {
+	return "    " + r.s.fg(Dim, reason)
 }
 
 // renderSlotLine renders one skeleton row in the visual style appropriate
