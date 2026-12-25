@@ -18,7 +18,7 @@ llvmpipe, 540 fonts installed. There is no GPU, so drawing and its textures are 
 the process. Read total CPU and RSS here as comparisons, not as what a desktop shows.
 The figures in sections 1 and 2 are from this Linux software renderer. Sections 3–7
 cover hardware GPUs on separate Linux, Windows and macOS machines. Section 8 is the
-software renderer again. Sections 9 and 10 return to Linux and Windows hardware GPUs.
+software renderer again. Sections 9–11 return to Linux and Windows hardware GPUs.
 
 ## 1. Fonts (done)
 
@@ -869,7 +869,85 @@ more CPU on Windows. Wails leaves the process GC settings alone. The CSV
 experiment belongs to the benchmark app. Neither experiment is included
 in the framework results above.
 
-## 11. CPU still to look at
+## 11. Windows scroll work and peak memory
+
+The same production app and hardware as section 10, comparing `315aa3926`
+with `a90dbc213`. Only the local Wails dependency changed. The app used its
+original paging, rendering and CSV code and the default Go GC settings.
+
+### What the profiles showed
+
+- Windows issued about 17,200 draws in a diagnostic run, with about 2,950
+  render target changes. Direct3D 11 now keeps the same target, texture
+  bindings, shader, blend state and scissor rectangle where possible within
+  one submission. Each draw still uploads its own uniforms. Changing the
+  target clears sampled textures first. Ending a submission drops the cache.
+- The graphics queue reclaims the extra uniform block when adjacent draws
+  merge. It releases geometry over 256 KiB after 16 consecutive submissions
+  below one eighth of capacity. The larger one-off allocation rule still
+  applies above 1 MiB.
+- The text renderer allocated fresh maps after every 8,192 distinct labels.
+  It now clears and reuses the maps at 1,536 entries. Left-aligned glyph
+  placement is independent of box width, so resizing can reuse the same ink
+  bounds. Centered and right-to-left text still use the width.
+- Measuring a whole line sums the shaped runs without allocating a table
+  of caret positions. Printable ASCII and ellipses in a left-to-right label
+  need only one script run. Font selection and shaping still apply. Lazy
+  glyphs carry their placement data in the caller's slice.
+- Windows UI Automation now keeps the nodes in reading order, reuses storage
+  when rows change and pins COM interfaces on first exposure. Synchronous
+  queries still see the current tree. Event diffs run when UI Automation
+  reports subscribers. It reported subscribers during the instrumented run.
+- Layout animation now uses the group already found during the same step.
+
+The CPU-only `BenchmarkTableText` went from 80,347 to 12,344 bytes and 905
+to 245 allocations per iteration. In `BenchmarkResizeClippedTextInk`, the
+smaller cache initially slowed resizing by evicting entries for earlier
+widths. Reusing width-independent ink brought the median from 816 to
+466 µs and from 111,062 to 40,578 bytes. Both comparisons used the median
+of three runs of 100 iterations per build.
+
+### Desktop measurements
+
+One warm-up per build, then eight pairs alternating launch order with fresh
+preferences. Figures are medians. CPU is process time, sampled every 25 ms.
+The active interval starts at the end of the jump and ends at the end of
+card scrolling. It includes the switch to cards. Individual medians do not
+necessarily add up to the median for that interval. The high-water marks
+come from Windows `PeakWorkingSet64` and Linux `VmHWM` at the last available
+samples. These are process metrics and exclude dedicated GPU memory.
+
+| Metric | Windows before | Windows after | Linux before | Linux after |
+| --- | ---: | ---: | ---: | ---: |
+| Peak sampled memory (MiB) | 157.98 | 155.07 | 280.03 | 275.54 |
+| OS high-water mark (MiB) | 157.98 | 155.25 | 280.03 | 275.54 |
+| Table scroll CPU (s) | 2.086 | 2.000 | 2.845 | 2.845 |
+| Card switch and scroll CPU (s) | 1.508 | 1.414 | 2.485 | 2.635 |
+| Active CPU (s) | 3.531 | 3.359 | 5.305 | 5.480 |
+| Whole run CPU (s) | 4.953 | 4.602 | 7.580 | 7.965 |
+| Time spent scrolling both views (ms) | 6,413 | 6,412 | 6,428 | 6,436 |
+| 95th percentile table UI delay (ms) | 9.6 | 8.0 | 14.9 | 16.5 |
+| Steps with loading rows / 200 | 25 | 25 | 29 | 28 |
+| Ready (ms) | 438.0 | 403.6 | 533.2 | 545.4 |
+| Sort (ms) | 410.0 | 352.8 | 494.9 | 628.7 |
+| Search (ms) | 53.8 | 53.3 | 56.0 | 58.7 |
+
+Windows peak working set fell in all eight pairs. Scrolling CPU fell in
+six pairs, with overlapping ranges (2.91–4.41 s before and 2.84–3.81 s
+after). An earlier eight-pair run before the resize correction also used
+less scrolling CPU (3.42 → 3.09 s) but had a higher 95th percentile UI
+delay (7.85 → 8.60 ms). There is no consistent change in UI delay.
+
+Linux peak RSS fell in six pairs. Median peak anonymous memory fell from
+130.21 to 125.83 MiB. Linux scrolling CPU and sort time increased in this
+series while local builds and software-rendered tests shared the machine.
+A separate five-pair Linux repeat after those jobs finished measured
+281.34 → 276.77 MiB peak RSS, with lower peaks in every pair. Active CPU
+was effectively unchanged (4.91 → 4.92 s), and sort took 394 → 404 ms.
+All 48 exports across these three series, including warm-ups, contained
+49,898 rows and had the same SHA-256 digest.
+
+## 12. CPU still to look at
 
 - **Moving the pointer** repaints on every event: about 25% for the starter and 120% for
   list-detail and the sidebar here, unchanged. Under 6% of the CPU samples there were
@@ -878,7 +956,7 @@ in the framework results above.
 - Windows and macOS still poll settings every second per window. On macOS this runs
   on the main thread. Both could use system notifications.
 
-## 12. Memory still to look at
+## 13. Memory still to look at
 
 - `fluid-components` has 38 MB live on the Go heap at rest, and its pictures share a
   2048x2048 atlas.
