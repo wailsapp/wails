@@ -15,10 +15,12 @@ import (
 	"encoding/asn1"
 	"errors"
 	"io"
+	"io/fs"
 	"math/big"
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"sync"
 	"testing"
@@ -470,6 +472,67 @@ func TestDownloadAndInstall_FailedFlow_RemovesStagingDir(t *testing.T) {
 	}
 }
 
+// A target whose directory the user cannot write — a standard macOS user
+// running an app from /Applications — must still get the update downloaded,
+// verified and staged. The staging dir falls back to os.TempDir; failing here
+// would leave an application that installs through an elevated path of its
+// own with nothing at DownloadedPath to install.
+func TestDownloadAndInstall_UnwritableTargetDir_StagesInTempDir(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("directory permission bits are not enforced on Windows")
+	}
+	if os.Geteuid() == 0 {
+		t.Skip("root bypasses directory permissions")
+	}
+	appDir := t.TempDir()
+	if err := os.Chmod(appDir, 0o555); err != nil {
+		t.Fatal(err)
+	}
+	// Restore write access so t.TempDir's cleanup can remove appDir.
+	t.Cleanup(func() { _ = os.Chmod(appDir, 0o755) })
+	tmpRoot := t.TempDir()
+	t.Setenv("TMPDIR", tmpRoot)
+	t.Cleanup(updater.SetSelfExecutableForTest(func() (string, error) {
+		return filepath.Join(appDir, "app"), nil
+	}))
+
+	body := []byte("staged-despite-readonly-dir")
+	sum := sha256.Sum256(body)
+	rel := &updater.Release{
+		Version:  "2.0.0",
+		Artifact: updater.Artifact{Filename: "app.bin", Size: int64(len(body))},
+		Verification: &updater.Verification{
+			DigestAlgo: "sha256",
+			Digest:     sum[:],
+		},
+	}
+	u := newConfigured(t, &fakeHost{}, &fakeProvider{name: "p", rel: rel, body: body})
+
+	if _, err := u.Check(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	if err := u.DownloadAndInstall(context.Background()); err != nil {
+		t.Fatalf("DownloadAndInstall: %v", err)
+	}
+	if u.State() != updater.StateReady {
+		t.Errorf("state: %s", u.State())
+	}
+	staging := filepath.Dir(u.DownloadedPath())
+	if got := filepath.Dir(staging); got != tmpRoot {
+		t.Errorf("staged under %s, want the temp dir %s", got, tmpRoot)
+	}
+	if !strings.HasPrefix(filepath.Base(staging), "wails-update-") {
+		t.Errorf("staging dir %s lacks the wails-update- prefix the helper's cleanup relies on", staging)
+	}
+	got, err := os.ReadFile(u.DownloadedPath())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(got, body) {
+		t.Errorf("staged payload differs from the download")
+	}
+}
+
 // countStagingDirs returns the number of `wails-update-*` directories under
 // dir. Used to detect leaks across the download/install flow.
 func countStagingDirs(t *testing.T, dir string) int {
@@ -537,6 +600,81 @@ func TestDownloadAndInstall_DigestMismatch_FailsClosed(t *testing.T) {
 // completes. Previously Restart spawned the helper and returned, leaving
 // the caller responsible for calling app.Quit themselves — which everyone
 // missed, so "Restart" looked like a no-op.
+// When the helper could not swap the target — its directory refuses new
+// entries — Restart must say so while the application is still running, not
+// quit into a helper that can only relaunch the original. The staged payload
+// stays available, and ownership of it returns to the updater.
+func TestRestart_UnwritableInstallDir_ReportsBeforeQuit(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("directory permission bits are not enforced on Windows")
+	}
+	if os.Geteuid() == 0 {
+		t.Skip("root bypasses directory permissions")
+	}
+	appDir := t.TempDir()
+	if err := os.Chmod(appDir, 0o555); err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = os.Chmod(appDir, 0o755) })
+	t.Setenv("TMPDIR", t.TempDir())
+	t.Cleanup(updater.SetSelfExecutableForTest(func() (string, error) {
+		return filepath.Join(appDir, "app"), nil
+	}))
+	spawned := false
+	// The target path is fake, so start the test binary itself as the stand-in
+	// helper: without the writability check, the spawn and Quit would succeed.
+	t.Cleanup(updater.SetNewDetachedCommandForTest(func(string) *exec.Cmd {
+		spawned = true
+		return exec.Command(os.Args[0], "-test.run=^$")
+	}))
+	t.Cleanup(updater.SetWaitForHelperReadyForTest(func(string, time.Duration) error {
+		return nil
+	}))
+
+	host := &fakeHost{}
+	body := []byte("payload")
+	rel := &updater.Release{
+		Version:  "2.0.0",
+		Artifact: updater.Artifact{Filename: "app.bin", Size: int64(len(body))},
+	}
+	u := newConfigured(t, host, &fakeProvider{name: "p", rel: rel, body: body})
+	if _, err := u.Check(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	if err := u.DownloadAndInstall(context.Background()); err != nil {
+		t.Fatalf("DownloadAndInstall: %v", err)
+	}
+	staged := u.DownloadedPath()
+
+	err := u.Restart(context.Background())
+	if !errors.Is(err, fs.ErrPermission) {
+		t.Fatalf("Restart: want an fs.ErrPermission error, got %v", err)
+	}
+	if spawned {
+		t.Error("helper spawned although it could not swap the target")
+	}
+	host.mu.Lock()
+	quits := host.quits
+	host.mu.Unlock()
+	if quits != 0 {
+		t.Errorf("Quit dispatched %d times; the application must keep running", quits)
+	}
+	ei, ok := host.payloadFor(updater.EventError).(updater.ErrorInfo)
+	if !ok || ei.Stage != updater.StageInstall {
+		t.Errorf("want an install-stage EventError, got %#v", host.payloadFor(updater.EventError))
+	}
+	if got := u.DownloadedPath(); got != staged {
+		t.Errorf("DownloadedPath = %q after refused Restart, want the staged %q", got, staged)
+	}
+	if _, err := os.Stat(staged); err != nil {
+		t.Errorf("staged payload gone after refused Restart: %v", err)
+	}
+	// Ownership came back: a new download is not refused as restart-pending.
+	if err := u.DownloadAndInstall(context.Background()); errors.Is(err, updater.ErrRestartPending) {
+		t.Errorf("staging still claimed by a helper that was never started: %v", err)
+	}
+}
+
 func TestRestart_QuitsAfterSpawn(t *testing.T) {
 	// Substitute a benign command in place of the real self re-exec so
 	// Start() succeeds without actually launching another test binary in
