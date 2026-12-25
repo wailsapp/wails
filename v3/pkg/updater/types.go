@@ -72,9 +72,9 @@ type Artifact struct {
 // (digest-only, or no Verification at all) is rejected, and so is a release
 // that ships a Signature without a configured Config.PublicKey.
 type Verification struct {
-	DigestAlgo    string `json:"digestAlgo,omitempty"`    // "sha256", "sha512"
+	DigestAlgo    string `json:"digestAlgo,omitempty"`    // "sha256", "sha384", "sha512"
 	Digest        []byte `json:"digest,omitempty"`        // raw digest bytes
-	SignatureAlgo string `json:"signatureAlgo,omitempty"` // "ed25519", "ed25519ph", "ecdsa-p256"
+	SignatureAlgo string `json:"signatureAlgo,omitempty"` // "ed25519", "ed25519ph", "ecdsa-p256", "ecdsa-p384"
 	Signature     []byte `json:"signature,omitempty"`     // raw signature bytes
 }
 

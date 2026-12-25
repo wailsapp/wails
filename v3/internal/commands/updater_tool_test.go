@@ -418,6 +418,52 @@ func TestUpdaterVerifyECDSAP256(t *testing.T) {
 	}
 }
 
+func TestUpdaterVerifyECDSAP384(t *testing.T) {
+	key, err := ecdsa.GenerateKey(elliptic.P384(), rand.Reader)
+	if err != nil {
+		t.Fatal(err)
+	}
+	dir := t.TempDir()
+	content := "ecdsa p384 signed payload"
+	writeArtifact(t, dir, "app.zip", content)
+	digest := sha512.Sum384([]byte(content))
+	sigDER, err := ecdsa.SignASN1(rand.Reader, key, digest[:])
+	if err != nil {
+		t.Fatal(err)
+	}
+	pubDER, err := x509.MarshalPKIXPublicKey(&key.PublicKey)
+	if err != nil {
+		t.Fatal(err)
+	}
+	pubPath := filepath.Join(dir, "ec.pub")
+	if err := os.WriteFile(pubPath, pem.EncodeToMemory(&pem.Block{Type: "PUBLIC KEY", Bytes: pubDER}), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	manifest := map[string]any{
+		"schemaVersion": 1,
+		"version":       "1.0.0",
+		"publishedAt":   "2026-01-01T00:00:00Z",
+		"artifacts": []map[string]any{{
+			"url":           "app.zip",
+			"digestAlgo":    "sha384",
+			"digest":        base64.StdEncoding.EncodeToString(digest[:]),
+			"signatureAlgo": "ecdsa-p384",
+			"signature":     base64.StdEncoding.EncodeToString(sigDER),
+		}},
+	}
+	raw, _ := json.Marshal(manifest)
+	writeArtifact(t, dir, "manifest.json", string(raw))
+	manifestPath := filepath.Join(dir, "manifest.json")
+
+	if err := UpdaterVerify(&UpdaterVerifyOptions{Manifest: manifestPath, PublicKey: pubPath}); err != nil {
+		t.Fatalf("ecdsa-p384 verify failed: %v", err)
+	}
+	writeArtifact(t, dir, "app.zip", "tampered")
+	if err := UpdaterVerify(&UpdaterVerifyOptions{Manifest: manifestPath, PublicKey: pubPath}); err == nil {
+		t.Fatal("ecdsa-p384 verify passed on tampered artifact")
+	}
+}
+
 func TestUpdaterGenKeyForceRestrictsPrivatePermissions(t *testing.T) {
 	if runtime.GOOS == "windows" {
 		t.Skip("Unix private-key permissions")

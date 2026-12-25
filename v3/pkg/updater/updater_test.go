@@ -1087,6 +1087,91 @@ func TestDownloadAndInstall_ECDSAP256Signature_Verifies(t *testing.T) {
 	}
 }
 
+func TestDownloadAndInstall_ECDSAP384Signature_Verifies(t *testing.T) {
+	priv, err := ecdsa.GenerateKey(elliptic.P384(), rand.Reader)
+	if err != nil {
+		t.Fatal(err)
+	}
+	body := []byte("ecdsa-p384-payload")
+	digest := sha512.Sum384(body)
+	r, s, err := ecdsa.Sign(rand.Reader, priv, digest[:])
+	if err != nil {
+		t.Fatal(err)
+	}
+	raw := make([]byte, 96)
+	r.FillBytes(raw[:48])
+	s.FillBytes(raw[48:])
+	der, err := asn1.Marshal(struct{ R, S *big.Int }{r, s})
+	if err != nil {
+		t.Fatal(err)
+	}
+	pkix, err := x509.MarshalPKIXPublicKey(&priv.PublicKey)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	for name, sig := range map[string][]byte{"raw": raw, "der": der} {
+		t.Run(name, func(t *testing.T) {
+			host := &fakeHost{}
+			rel := &updater.Release{
+				Version:  "2.0.0",
+				Artifact: updater.Artifact{Filename: "app.bin", Size: int64(len(body))},
+				Verification: &updater.Verification{
+					DigestAlgo:    "sha384",
+					Digest:        digest[:],
+					SignatureAlgo: "ecdsa-p384",
+					Signature:     sig,
+				},
+			}
+			p := &fakeProvider{name: "p", rel: rel, body: body}
+			u := newConfiguredWithKey(t, host, pkix, p)
+
+			if _, err := u.Check(context.Background()); err != nil {
+				t.Fatal(err)
+			}
+			if err := u.DownloadAndInstall(context.Background()); err != nil {
+				t.Fatalf("DownloadAndInstall: %v", err)
+			}
+		})
+	}
+}
+
+func TestDownloadAndInstall_ECDSAP384_RejectsP256Key(t *testing.T) {
+	host := &fakeHost{}
+	priv, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
+	if err != nil {
+		t.Fatal(err)
+	}
+	body := []byte("ecdsa-p384-payload")
+	digest := sha512.Sum384(body)
+	sig, err := ecdsa.SignASN1(rand.Reader, priv, digest[:])
+	if err != nil {
+		t.Fatal(err)
+	}
+	pkix, err := x509.MarshalPKIXPublicKey(&priv.PublicKey)
+	if err != nil {
+		t.Fatal(err)
+	}
+	rel := &updater.Release{
+		Version:  "2.0.0",
+		Artifact: updater.Artifact{Filename: "app.bin", Size: int64(len(body))},
+		Verification: &updater.Verification{
+			SignatureAlgo: "ecdsa-p384",
+			Signature:     sig,
+		},
+	}
+	p := &fakeProvider{name: "p", rel: rel, body: body}
+	u := newConfiguredWithKey(t, host, pkix, p)
+
+	if _, err := u.Check(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	err = u.DownloadAndInstall(context.Background())
+	if err == nil || !strings.Contains(err.Error(), "requires P-384 key") {
+		t.Fatalf("expected P-384 key error, got %v", err)
+	}
+}
+
 // ASN.1 DER signatures with trailing bytes after the valid SEQUENCE must be
 // rejected — accepting them risks signature malleability, and conforming
 // signers never emit them.
