@@ -146,8 +146,9 @@ priority: "extra"
 maintainer: ${GIT_COMMITTER_NAME} <${GIT_COMMITTER_EMAIL}>
 description: ""
 vendor: ""
-homepage: "https://wails.io"
-license: "MIT"
+# Your app's homepage and licence, shown by package tools:
+# homepage: "https://example.com"
+# license: "MIT"
 release: "1"
 
 contents:
