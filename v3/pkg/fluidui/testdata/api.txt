@@ -2495,6 +2495,7 @@ pkg/fluidui Widget.ComponentTransition *ComponentTransitionSpec
 pkg/fluidui Widget.Content string
 pkg/fluidui Widget.ContentHeight float64
 pkg/fluidui Widget.ContentWidth float64
+pkg/fluidui Widget.CullMargin float64
 pkg/fluidui Widget.CursorOverride *Cursor
 pkg/fluidui Widget.DatePicker *DatePickerOptions
 pkg/fluidui Widget.Dialog *DialogOptions
@@ -4067,8 +4068,10 @@ pkg/fluidui func (*UI) HostComposeText(_ uihost.Key, id uint64, text string, sta
 pkg/fluidui func (*UI) HostEditsText(_ uihost.Key) bool
 pkg/fluidui func (*UI) HostMarkText(_ uihost.Key, id uint64, start, end int) bool
 pkg/fluidui func (*UI) HostReplaceText(_ uihost.Key, id uint64, start, end int, text string) bool
+pkg/fluidui func (*UI) HostScrolled(_ uihost.Key) bool
 pkg/fluidui func (*UI) HostSelectText(_ uihost.Key, id uint64, anchor, caret int) bool
 pkg/fluidui func (*UI) HostTextEditor(_ uihost.Key) (uihost.TextEditor[Rect], bool)
+pkg/fluidui func (*UI) HostWheel(_ uihost.Key, in ScrollInput) (targetOnly bool)
 pkg/fluidui func (*UI) HoverCardSelectedText(id string) string
 pkg/fluidui func (*UI) Hovered() string
 pkg/fluidui func (*UI) ImagesBusy(_ uihost.Key) bool

@@ -295,6 +295,7 @@ func (ui *UI) publishScroll(w *Widget, previous ScrollOffset) {
 		ui.layoutPopovers()
 	}
 	if previous != (ScrollOffset{w.ScrollX, w.ScrollY}) {
+		ui.scrollChanged = true
 		ui.emit(w, Scroll, ScrollOffset{w.ScrollX, w.ScrollY})
 	}
 	if m := w.scrollMotion; m != nil {

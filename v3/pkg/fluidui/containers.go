@@ -550,33 +550,19 @@ func (ui *UI) drawNode(r *Renderer, w *Widget) {
 	})
 }
 
-// Cull only leaves with known paint extents. A container's children may overflow
-// its bounds, and caller Paint callbacks may intentionally paint portals.
+// Without an explicit paint extent only cull leaves with known bounds.
+// Container children may overflow and Paint callbacks may draw portals.
 func (ui *UI) scrollClipsNode(r *Renderer, w *Widget) bool {
 	// A picture has been moved to the corner of a layer, out of any scroll view.
 	if ui.takingPicture || ui.sharedMorphOwner(w) != nil {
 		return false
 	}
-	textual := false
-	switch w.Kind {
-	case ButtonKind, DropdownKind, ToggleKind, ToggleGroupKind, PaginationKind:
-		textual = true
-	case ImageKind, CardKind, SeparatorKind, ProgressKind, SkeletonKind, CheckboxKind, SwitchKind, RadioKind:
-	case CustomKind:
-		if w.component == nil {
-			return false
-		}
-		if _, ok := w.component.state.(*typographyWrapCache); !ok {
-			return false
-		}
-	default:
-		return false
-	}
-	if w.Paint != nil {
+	margin, textual := ui.scrollPaintMargin(w)
+	if margin <= 0 {
 		return false
 	}
 	b := ui.worldBounds(w)
-	bounds := b.Inset(-16) // Retain shadows, focus rings and glyph overhangs at clip edges.
+	bounds := b.Inset(-margin) // Retain shadows, focus rings and glyph overhangs at clip edges.
 	measured := !textual
 	for p, depth := ui.parentOf(w), 0; p != nil && depth < len(ui.widgets); p, depth = ui.parentOf(p), depth+1 {
 		if isOverlay(p) {
@@ -606,6 +592,33 @@ func (ui *UI) scrollClipsNode(r *Renderer, w *Widget) bool {
 		}
 	}
 	return false
+}
+
+// A zero margin means the subtree's ink is unbounded. For controls with
+// labels the caller must also account for text outside the border box.
+func (ui *UI) scrollPaintMargin(w *Widget) (margin float64, textual bool) {
+	if w.CullMargin > 0 {
+		if isOverlay(w) || !ui.presentationTransform(w).identity() {
+			return 0, false
+		}
+		return w.CullMargin, false
+	}
+	if w.Paint != nil {
+		return 0, false
+	}
+	switch w.Kind {
+	case ButtonKind, DropdownKind, ToggleKind, ToggleGroupKind, PaginationKind:
+		return 16, true
+	case ImageKind, CardKind, SeparatorKind, ProgressKind, SkeletonKind, CheckboxKind, SwitchKind, RadioKind:
+		return 16, false
+	case CustomKind:
+		if w.component != nil {
+			if _, ok := w.component.state.(*typographyWrapCache); ok {
+				return 16, false
+			}
+		}
+	}
+	return 0, false
 }
 
 func rectsOverlap(a, b Rect) bool {

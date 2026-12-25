@@ -261,6 +261,7 @@ func (ui *UI) detachRemovedWidgets(removed, closing map[string]*Widget) []*Widge
 // reports whether a repaint is needed. It never starts background goroutines.
 // Native adapters call it automatically; headless callers control the clock.
 func (ui *UI) Update(elapsed time.Duration) bool {
+	ui.scrollChanged = false
 	ui.AnimationTime = max(0, elapsed.Seconds())
 	changed := ui.StepMenus()
 	ui.notePopup()

@@ -303,6 +303,64 @@ app-local wake test went from zero presentations to one, with zero repaints.
 Both windows returned to idle. The tests delivered native notifications
 without putting the computers to sleep.
 
+### Components wheel scrolling on Windows
+
+The 1440 × 900 gallery painted all 41 sections even when only a few were
+on screen. Its sections now declare a 128 logical pixel margin for overhang
+with `Widget.CullMargin`. Outside that margin a scroll area can skip painting
+the subtree. All sections stay mounted, laid out, focusable and accessible.
+Leave the margin zero when painting can escape the box by an unknown amount
+or has side effects. A smooth wheel gesture changing only its destination
+also keeps the current layout. The physics step still advances the offset,
+and the host refreshes hover at the stationary pointer.
+
+The first solid panel entering view used to compile the Direct3D surface
+shader, including image sampling and blurred shadows. That took about
+400 ms in D3DCompile. Solid fills and borders now use the existing rounded
+shape shader. Windows limits repeated UI Automation tree snapshots during
+scrolling to 15 per second and publishes any outstanding version on the
+first stationary update. Focus changes and native actions bypass this
+limit. Announcements and window geometry still update on every pass.
+
+Compare with `315aa3926` on the Windows 11 Radeon desktop above using a
+production build of the Components template. Three seconds after the first
+frame, post 120 WM_MOUSEWHEEL messages at 50 ms intervals at client position
+(228, 161), using screen coordinates for the message. Alternate 30 notches
+down and 30 up twice. Keep the template's normal on-demand timing. Count
+frames selected for presentation by the Direct3D host and time their starts
+during those six seconds. Check that the gallery offset changes and peaks
+above 1000 logical pixels. This measures application throughput. It cannot
+tell which frames reached the monitor.
+
+Three paired runs on a quiet desktop, reversing the order in the middle
+pair, gave the following results. The first three rows are medians across
+runs. The last three cover all three runs together.
+
+| Measurement | 315aa3926 | With changes |
+| --- | ---: | ---: |
+| Frames per second | 52.48 | 60.00 |
+| Frame interval p95 | 25.19 ms | 17.43 ms |
+| Median renderer time | 16.58 ms | 8.02 ms |
+| Worst frame interval | 399.58 ms | 21.50 ms |
+| Intervals over 25 ms | 46 of 907 | 0 of 1,078 |
+| Renderer calls over 16.67 ms | 534 of 910 | 26 of 1,081 |
+
+In four earlier alternating pairs, the run median went from 40.6 to
+59.4 fps, with 215 of 972 intervals over 25 ms before and 18 of 1,420
+after. At a second pointer position (400, 300), both additional runs of
+the changed build submitted 360 frames in six seconds. Each consecutive
+pair had a different scroll offset.
+
+The separate 300-update test from section 6 forces full invalidation even
+for programmatic scrolling. Across four pairs the median allocation per
+update fell from 1.72 to 0.71 MiB. The first timed pair ran at 42.5 and
+60.0 fps. Another CPU-intensive process started partway through this series.
+The changed build ranged from 45.9 to 60.0 fps across all four runs.
+In three pairs of `nativeperf -gallery -workloads -demand -resizes 60`,
+median precise-scroll acknowledgement went from 32.68 to 19.63 ms.
+Those runs also overlapped the other process, so their timings are
+indicative only. The wheel runs provide the direct test of scrolling.
+
 ## 5. Icon grids, SVG decoding and interactive workloads
 
 This round compares `85f14e96f` with `f7297ba83` on `perf/fluidui-fonts`.

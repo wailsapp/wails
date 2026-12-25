@@ -17,6 +17,25 @@ func (ui *UI) HostAccessibilityTree(_ uihost.Key, storage []AccessibilityNode) [
 	return ui.accessibilityTree(storage[:0])
 }
 
+// HostScrolled reports movement since the start of this UI update.
+func (ui *UI) HostScrolled(_ uihost.Key) bool { return ui.scrollChanged }
+
+// HostWheel routes one wheel message. Only an existing smooth gesture that
+// merely changed its destination can keep the current layout. A new target,
+// a control, direct movement and edge pulls all take the ordinary input path.
+func (ui *UI) HostWheel(_ uihost.Key, in ScrollInput) (targetOnly bool) {
+	g := ui.scrollGesture
+	if g == nil || !g.unphased || g.blocked || g.control != nil || g.target == nil ||
+		in.Phase != ScrollDelta || in.Precise || in.Momentum || ui.tooltip.owner != "" {
+		ui.HandleScroll(in)
+		return false
+	}
+	w := g.target
+	before, pull := scrollVisualOffset(w), scrollPull(w)
+	return ui.HandleScroll(in) && ui.scrollGesture == g && !g.blocked && g.target == w &&
+		!ui.instantScroll(w) && before == scrollVisualOffset(w) && pull == scrollPull(w)
+}
+
 // ActionsBusy reports whether an action is queued or running, so that a tool can wait
 // for what a view's load action sets before it draws the result.
 func (ui *UI) ActionsBusy(_ uihost.Key) bool {

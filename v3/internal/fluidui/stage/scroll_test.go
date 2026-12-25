@@ -83,3 +83,34 @@ func TestScriptedUpdateAdvancesScrollWithoutPhysicalInput(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+func TestSmoothWheelRetargetKeepsLayout(t *testing.T) {
+	view := fluidui.NewUI()
+	area := &fluidui.Widget{ID: "list", Kind: fluidui.ScrollAreaKind, Bounds: fluidui.Rect{W: 300, H: 200}, ContentHeight: 1000}
+	if err := view.Add(area); err != nil {
+		t.Fatal(err)
+	}
+	g := &Stage{UI: view, Width: 300, Height: 200, layoutReady: true}
+	g.pointerLayoutReady, g.frameValid = true, true
+	wheel := gpu.ScrollEvent{DeltaY: -1}
+	dispatch := func(events ...gpu.ScrollEvent) bool { return g.dispatchScroll(events, 0, 0, 50, 50, false, true) }
+	if !dispatch(wheel) {
+		t.Fatal("new gesture must take the full input path")
+	}
+	if dispatch(wheel, wheel) || g.frameValid || !g.layoutReady || g.pointerLayoutReady || !g.fullPending {
+		t.Fatal("retarget should repaint and refresh hover without reflow")
+	}
+	for range 90 {
+		view.StepScroll(1.0 / 60)
+	}
+	if area.ScrollY != 120 {
+		t.Fatalf("lost wheel steps: %g", area.ScrollY)
+	}
+	if !dispatch(wheel) || !dispatch(wheel, gpu.ScrollEvent{DeltaY: -10, Precise: true}) {
+		t.Fatal("a new gesture or mixed batch skipped layout")
+	}
+	view.ReducedMotion = true
+	if !dispatch(wheel) {
+		t.Fatal("instant scroll skipped layout")
+	}
+}

@@ -147,3 +147,60 @@ func TestScrollDrawingKeepsWhatATransformBringsIntoView(t *testing.T) {
 	}
 	t.Fatal("a control a transform brings into view was culled")
 }
+
+func TestScrollCullMarginKeepsOffscreenCardMounted(t *testing.T) {
+	ui := NewUI()
+	addWidget(t, ui, &Widget{ID: "scroll", Kind: ScrollAreaKind, Bounds: Rect{W: 100, H: 100}, ContentHeight: 500})
+	calls := 0
+	card := &Widget{ID: "card", Kind: FlexKind, Parent: "scroll", Bounds: Rect{Y: 200, W: 100, H: 60}, CullMargin: 20, Paint: func(*Renderer, Rect) { calls++ }}
+	addWidget(t, ui, card)
+	addWidget(t, ui, &Widget{ID: "control", Kind: ButtonKind, Parent: "card", Bounds: Rect{W: 50, H: 20}, Text: "inside"})
+	gpu := &styledRecordingGPU{recordingGPU: recordingGPU{width: 300, height: 300, scale: 1}}
+	r, err := newGPURenderer(300, 300, 1, NeutralDark(), gpu)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer r.Close()
+	ui.drawTree(r, "")
+	if calls != 0 || len(gpu.text) != 0 {
+		t.Fatal("distant card was painted")
+	}
+	found := false
+	for _, n := range ui.AccessibilityTree() {
+		if n.WidgetID == "control" && n.Offscreen {
+			found = true
+		}
+	}
+	if !found {
+		t.Fatal("offscreen control missing from accessibility tree")
+	}
+	if err := ui.ScrollTo("scroll", 0, 85); err != nil {
+		t.Fatal(err)
+	}
+	ui.drawTree(r, "")
+	if calls != 1 {
+		t.Fatal("card overhang missing at viewport edge")
+	}
+	if err := ui.ScrollTo("scroll", 0, 180); err != nil {
+		t.Fatal(err)
+	}
+	ui.drawTree(r, "")
+	if calls != 2 || len(gpu.text) == 0 {
+		t.Fatal("scrolling back did not restore content")
+	}
+	ui.byID["scroll"].ScrollY = 0
+	card.Transform = &Transform{Y: -180}
+	if ui.scrollClipsNode(r, card) {
+		t.Fatal("culled a transformed card using its layout box")
+	}
+}
+
+func TestScrollCullMarginPreservesOverlays(t *testing.T) {
+	ui := NewUI()
+	addWidget(t, ui, &Widget{ID: "scroll", Kind: ScrollAreaKind, Bounds: Rect{W: 100, H: 100}, ContentHeight: 600})
+	popover := &Widget{ID: "popover", Parent: "scroll", Kind: PopoverKind, Open: true, Bounds: Rect{Y: 300, W: 80, H: 60}, CullMargin: 128}
+	addWidget(t, ui, popover)
+	if ui.scrollClipsNode(nil, popover) {
+		t.Fatal("a popover paints outside its anchor's scroll viewport")
+	}
+}

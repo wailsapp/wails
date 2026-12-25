@@ -529,3 +529,35 @@ func TestThemeColorsResolveAtDraw(t *testing.T) {
 		}
 	}
 }
+
+func TestSolidSurfaceMatchesGeneralShader(t *testing.T) {
+	for _, scale := range []float64{1, 1.25, 1.5, 2} {
+		c := newSurfaceCanvas(t, 64, scale)
+		b := c.b
+		style := fluidui.SurfaceStyle{Radius: 9, Fill: fluidui.Solid(color.NRGBA{R: 130, G: 50, A: 178}), BorderWidth: 1.5, Border: fluidui.Solid(color.NRGBA{B: 230, A: 156})}
+		draw := func() []byte {
+			b.Clear(color.NRGBA{R: 38, G: 48, B: 58, A: 255})
+			b.Clip(fluidui.Rect{X: 5, Y: 3, W: 54, H: 55}, 4, func() {
+				if !b.DrawSurface(fluidui.Rect{X: 3.5, Y: 4.25, W: 54, H: 48}, style) {
+					t.Fatal("surface rejected")
+				}
+			})
+			return textImagePixels(b.Image())
+		}
+		got := draw()
+		if b.shared.surface != nil {
+			t.Fatal("plain panel compiled surface shader")
+		}
+		// An invisible shadow selects the general path with the same output.
+		style.Shadows = []fluidui.BoxShadow{{Blur: 4}}
+		want := draw()
+		if b.shared.surface == nil {
+			t.Fatal("reference did not exercise the surface shader")
+		}
+		for i, x := range got {
+			if d := int(x) - int(want[i]); d > 1 || d < -1 {
+				t.Fatalf("scale=%g byte %d: got %d, want %d", scale, i, x, want[i])
+			}
+		}
+	}
+}

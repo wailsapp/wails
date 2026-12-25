@@ -305,6 +305,12 @@ type Widget struct {
 	// What such a widget draws is then copied from the last frame while the key and the bounds
 	// stay the same (ReuseBackend); a widget with Paint and no PaintKey is drawn every frame.
 	PaintKey func() uint64
+	// CullMargin opts a subtree into offscreen paint culling inside a scroll
+	// area. A positive margin promises all its ordinary drawing, including
+	// shadows and overflowing children, stays within that many logical pixels
+	// of its bounds. Leave zero for unbounded drawing or paint side effects.
+	// Layout, input, separate overlays and accessibility are unaffected.
+	CullMargin float64
 	// Glyph and IconOptions configure IconKind. Its natural size is 24×24.
 	Glyph       lucide.Icon
 	IconOptions IconOptions
@@ -568,6 +574,7 @@ type UI struct {
 	overlays              []string
 	scrollDrag            *scrollDrag
 	scrollGesture         *scrollGesture
+	scrollChanged         bool
 	scrollCancelled       bool // suppress explicit tails after cancellation, while allowing initial updates
 	wheelModifiers        Modifiers
 	wheelPrecise          bool // the scroll input being routed comes from a device that reports exact distances (a touchpad)
