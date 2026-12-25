@@ -77,6 +77,35 @@ func TestLinuxPackageBinariesExecutableWithWindowsSourceModes(t *testing.T) {
 	}
 }
 
+func TestLinuxPackagesNameNoLicenseOrHomepageByDefault(t *testing.T) {
+	for _, format := range []string{"deb", "rpm"} {
+		t.Run(format, func(t *testing.T) {
+			handler, spec := linuxPackageFixture(t)
+			spec.Format, spec.Output = format, "dist/example."+format
+			if _, err := handler.packageLinux(spec); err != nil {
+				t.Fatal(err)
+			}
+			data, err := os.ReadFile(filepath.Join(handler.root, spec.Output))
+			if err != nil {
+				t.Fatal(err)
+			}
+			metadata, unwanted := data, []string{"wails.io"} // the RPM header isn't compressed
+			if format == "deb" {
+				metadata = debTarMember(t, data, "control.tar.gz")
+				unwanted = append(unwanted, "Homepage:", "License:")
+			}
+			if !bytes.Contains(metadata, []byte("example")) {
+				t.Fatal("package metadata not found")
+			}
+			for _, text := range unwanted {
+				if bytes.Contains(metadata, []byte(text)) {
+					t.Errorf("package metadata contains %q, which the project didn't give", text)
+				}
+			}
+		})
+	}
+}
+
 // DEB's short-named ar members allow an independent stdlib-only payload check.
 func debTarMember(t *testing.T, data []byte, member string) []byte {
 	t.Helper()
