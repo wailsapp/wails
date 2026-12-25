@@ -121,8 +121,22 @@ func TestFrameResourcesManagerRetiresIntermediateQueues(t *testing.T) {
 		}
 		checkFrameResourcesRetired(t, resources)
 		manager.pool.m.Lock()
-		if len(manager.pool.cache) != 4 {
-			t.Errorf("completed frame cached %d queues, want 4 reusable queues", len(manager.pool.cache))
+		// The completing queue may already be current again. An asynchronous
+		// submission can need one more queue while End is still running.
+		reusable := map[*commandQueue]bool{manager.current: true}
+		for _, q := range manager.pool.cache {
+			if reusable[q] {
+				t.Error("a queue is available twice")
+			}
+			reusable[q] = true
+		}
+		if reusable[nil] || len(reusable) < 4 || len(reusable) > 5 {
+			t.Errorf("unexpected reusable queues: %v", reusable)
+		}
+		for _, r := range resources {
+			if !reusable[r.queue] {
+				t.Error("intermediate queue was not returned")
+			}
 		}
 		manager.pool.m.Unlock()
 	}
@@ -240,4 +254,39 @@ func TestFrameResourcesFailedCompletionKeepsResources(t *testing.T) {
 		t.Fatalf("failed completion finalized %d resources", got)
 	}
 	checkFrameResourcesHeld(t, resources)
+}
+
+func TestCompletedQueueReusedInline(t *testing.T) {
+	var manager commandQueueManager
+	var driver frameResourceDriver
+	first := allocateFrameResource(&manager, 1, true, func() {})
+	if err := manager.flush(&driver, graphicsdriver.FlushModeEndFrame); err != nil {
+		t.Fatal(err)
+	}
+	second := allocateFrameResource(&manager, 2, true, func() {})
+	if second.queue != first.queue || &second.uniforms[0] != &first.uniforms[0] {
+		t.Fatal("allocated another queue for a completed synchronous draw")
+	}
+	if err := manager.flush(&driver, graphicsdriver.FlushModeEndFrame); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestFinalizerCanQueueNextFrame(t *testing.T) {
+	var manager commandQueueManager
+	var driver frameResourceDriver
+	var next frameResourceAllocation
+	first := allocateFrameResource(&manager, 1, true, func() {
+		next = allocateFrameResource(&manager, 2, true, func() {})
+	})
+	if err := manager.flush(&driver, graphicsdriver.FlushModeEndFrame); err != nil {
+		t.Fatal(err)
+	}
+	if next.queue == nil || next.queue == first.queue || manager.current != next.queue {
+		t.Fatal("lost work submitted during retirement")
+	}
+	checkFrameResourcesHeld(t, []frameResourceAllocation{next})
+	if err := manager.flush(&driver, graphicsdriver.FlushModeEndFrame); err != nil {
+		t.Fatal(err)
+	}
 }

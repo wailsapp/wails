@@ -85,11 +85,42 @@ func TestMediumGeometryReleasedAfterSustainedDrop(t *testing.T) {
 		q.vertices = q.vertices[:64<<10]
 		q.resetGeometry()
 	}
-	for range 16 {
+	for range lightFrameLimit {
 		q.vertices = q.vertices[:128]
 		q.resetGeometry()
 	}
 	if q.vertices != nil {
 		t.Fatal("retained the previous view's geometry")
+	}
+}
+
+func TestUniformBufferReleasesAfterSustainedDrop(t *testing.T) {
+	var b uint32sBuffer
+	b.alloc(64 << 10)
+	b.reset()
+	for range 2 {
+		for range lightFrameLimit - 1 {
+			b.alloc(128)
+			b.reset()
+		}
+		if cap(b.buf) != 64<<10 {
+			t.Fatal("brief lull discarded reusable uniforms")
+		}
+		b.alloc(32 << 10)
+		b.reset()
+	}
+	for range lightFrameLimit {
+		b.alloc(128)
+		b.reset()
+	}
+	if b.buf != nil {
+		t.Fatal("held large uniforms after a sustained drop")
+	}
+	b.alloc(128)
+	for range 2 * lightFrameLimit {
+		b.reset()
+	}
+	if cap(b.buf) != 128 {
+		t.Fatal("discarded small reusable storage")
 	}
 }

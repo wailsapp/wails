@@ -140,6 +140,10 @@ func appendGeometry[T float32 | uint32](dst, src []T) []T {
 	return append(dst, src...)
 }
 
+// Keep buffers through brief lulls and release them after sustained
+// demand below one eighth of capacity.
+const lightFrameLimit = 16
+
 // The first draw of uncached icons can be much larger than any later
 // frame. Above 1 MiB, retain storage only if recent frames on this queue
 // used at least a quarter of its capacity. Decay past demand gradually so
@@ -148,7 +152,7 @@ func (q *commandQueue) resetGeometry() {
 	const maxIdleWords = (1 << 20) / 4
 	used := len(q.vertices) + len(q.indices)
 	capacity := cap(q.vertices) + cap(q.indices)
-	// After switching from a large view to a smaller one, both alternating
+	// After switching from a large view to a smaller one, drawing
 	// queues can retain hundreds of KiB indefinitely. Allow brief bursts
 	// and empty submissions between draws before releasing medium buffers.
 	if capacity > maxIdleWords/4 && used < capacity/8 {
@@ -156,7 +160,7 @@ func (q *commandQueue) resetGeometry() {
 	} else {
 		q.lightFrames = 0
 	}
-	if capacity > maxIdleWords && q.recentGeometry < capacity/4 || q.lightFrames >= 16 {
+	if capacity > maxIdleWords && q.recentGeometry < capacity/4 || q.lightFrames >= lightFrameLimit {
 		q.lightFrames = 0
 		q.vertices, q.indices = nil, nil
 	} else {
@@ -656,26 +660,30 @@ func (c *commandQueueManager) flush(graphicsDriver graphicsdriver.Graphics, mode
 	if err := c.error(); err != nil {
 		return err
 	}
-	// Switch the command queue.
+	// Detach the submitted queue first. When the driver runs inline, it
+	// has already returned the queue to the pool by the time Flush returns.
+	// A pending readback or an asynchronous draw still owns its buffers.
 	prev := c.current
-	q, err := c.pool.get()
-	if err != nil {
-		return err
+	c.current = nil
+	var submitErr error
+	if prev != nil {
+		submitErr = prev.Flush(graphicsDriver, mode, c)
 	}
-	c.current = q
-
-	if prev == nil {
-		return nil
+	// A synchronous finalizer can enqueue work for the next frame.
+	if c.current == nil {
+		q, err := c.pool.get()
+		if err != nil {
+			return errors.Join(submitErr, err)
+		}
+		c.current = q
 	}
-	if err := prev.Flush(graphicsDriver, mode, c); err != nil {
-		return err
-	}
-	return nil
+	return submitErr
 }
 
 // uint32sBuffer is a reusable buffer to allocate []uint32.
 type uint32sBuffer struct {
-	buf []uint32
+	buf         []uint32
+	lightFrames int
 }
 
 func roundUpPower2(x int) int {
@@ -697,5 +705,16 @@ func (b *uint32sBuffer) alloc(n int) []uint32 {
 }
 
 func (b *uint32sBuffer) reset() {
+	// Commands can keep earlier blocks until the frame completes. Only the
+	// last one is reused, and this runs once its uniforms can be released.
+	if cap(b.buf) >= (128<<10)/4 && len(b.buf) < cap(b.buf)/8 {
+		b.lightFrames++
+		if b.lightFrames >= lightFrameLimit {
+			*b = uint32sBuffer{}
+			return
+		}
+	} else {
+		b.lightFrames = 0
+	}
 	b.buf = b.buf[:0]
 }
