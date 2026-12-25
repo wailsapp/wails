@@ -2,6 +2,7 @@ package gomod
 
 import (
 	"fmt"
+	"go/version"
 
 	"github.com/Masterminds/semver"
 	"golang.org/x/mod/modfile"
@@ -89,22 +90,28 @@ func SyncGoVersion(goModText []byte, goVersion string) ([]byte, bool, error) {
 		return nil, false, err
 	}
 
-	modVersion, err := semver.NewVersion(file.Go.Version)
-	if err != nil {
-		return nil, false, fmt.Errorf("Unable to parse Go version from go mod file: %s", err)
+	targetVersion := "go" + goVersion
+	if !version.IsValid(targetVersion) {
+		return nil, false, fmt.Errorf("Unable to parse Go version: %s", goVersion)
 	}
 
-	targetVersion, err := semver.NewVersion(goVersion)
-	if err != nil {
-		return nil, false, fmt.Errorf("Unable to parse Go version: %s", targetVersion)
+	// A go.mod without a go directive is treated by the go command as go 1.16.
+	modVersion := "go1.16"
+	if file.Go != nil {
+		// Go versions such as "1.22rc1" are valid in go.mod but are not semantic versions.
+		modVersion = "go" + file.Go.Version
+		if !version.IsValid(modVersion) {
+			return nil, false, fmt.Errorf("Unable to parse Go version from go mod file: %s", file.Go.Version)
+		}
 	}
 
-	if !targetVersion.GreaterThan(modVersion) {
+	if version.Compare(targetVersion, modVersion) <= 0 {
 		return goModText, false, nil
 	}
 
-	file.Go.Version = goVersion
-	file.Go.Syntax.Token[1] = goVersion
+	if err := file.AddGoStmt(goVersion); err != nil {
+		return nil, false, err
+	}
 	goModText, err = file.Format()
 	if err != nil {
 		return nil, false, err
