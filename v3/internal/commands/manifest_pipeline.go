@@ -2519,10 +2519,14 @@ func updateDesktopProgramPath(path, binaryName string) error {
 	if err != nil {
 		return err
 	}
-	pattern := regexp.MustCompile(`(?m)^((?:Try)?Exec="?)/usr/local/bin/(` + regexp.QuoteMeta(binaryName) + `)(["\s]|$)`)
+	pattern := regexp.MustCompile(`(?m)^((?:Try)?Exec[ \t]*=[ \t]*"?)/usr/local/bin/(` + regexp.QuoteMeta(binaryName) + `)(["\s]|$)`)
 	updated := pattern.ReplaceAll(data, []byte("${1}/usr/bin/${2}${3}"))
 	if bytes.Equal(data, updated) {
 		return nil
+	}
+	// The staged copy keeps the source's mode, which can be read-only.
+	if err := os.Remove(path); err != nil {
+		return err
 	}
 	return os.WriteFile(path, updated, 0o644)
 }

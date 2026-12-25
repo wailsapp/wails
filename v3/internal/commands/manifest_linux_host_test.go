@@ -109,17 +109,22 @@ func debTarMember(t *testing.T, data []byte, member string) []byte {
 }
 
 func TestLinuxPackageDesktopEntryStartsInstalledProgram(t *testing.T) {
-	for name, test := range map[string]struct{ entry, want string }{
-		"generated":           {"", "Exec=example"},
-		"from older versions": {"[Desktop Entry]\nName=Mine\nExec=/usr/local/bin/example %u\n", "Exec=/usr/bin/example %u"},
-		"CRLF":                {"[Desktop Entry]\r\nExec=/usr/local/bin/example\r\n", "Exec=/usr/bin/example\r"},
-		"another program":     {"[Desktop Entry]\nExec=/usr/local/bin/example-launcher %u\n", "Exec=/usr/local/bin/example-launcher %u"},
+	for name, test := range map[string]struct {
+		entry, want string
+		mode        os.FileMode
+	}{
+		"generated":           {"", "Exec=example", 0},
+		"from older versions": {"[Desktop Entry]\nName=Mine\nExec=/usr/local/bin/example %u\n", "Exec=/usr/bin/example %u", 0o644},
+		"CRLF":                {"[Desktop Entry]\r\nExec=/usr/local/bin/example\r\n", "Exec=/usr/bin/example\r", 0o644},
+		"spaces around =":     {"[Desktop Entry]\nExec = /usr/local/bin/example %u\n", "Exec = /usr/bin/example %u", 0o644},
+		"read-only file":      {"[Desktop Entry]\nExec=/usr/local/bin/example %u\n", "Exec=/usr/bin/example %u", 0o444},
+		"another program":     {"[Desktop Entry]\nExec=/usr/local/bin/example-launcher %u\n", "Exec=/usr/local/bin/example-launcher %u", 0o644},
 	} {
 		t.Run(name, func(t *testing.T) {
 			handler, spec := linuxPackageFixture(t)
 			if test.entry != "" {
 				path := filepath.Join(handler.root, spec.Assets, "linux", "example.desktop")
-				if err := os.WriteFile(path, []byte(test.entry), 0o644); err != nil {
+				if err := os.WriteFile(path, []byte(test.entry), test.mode); err != nil {
 					t.Fatal(err)
 				}
 			}
