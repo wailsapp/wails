@@ -29,6 +29,7 @@ sourcePath: "community/showcase/index.md"
 <a class="mpress-showcase-card" href="/community/showcase/mollywallet/"><img src="/assets/showcase-images/mollywallet.webp" alt="Molly Wallet のスクリーンショット" loading="lazy"><span>Molly Wallet</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/october/"><img src="/assets/showcase-images/october.webp" alt="October のスクリーンショット" loading="lazy"><span>October</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/optimus/"><img src="/assets/showcase-images/optimus.webp" alt="Optimus のスクリーンショット" loading="lazy"><span>Optimus</span></a>
+<a class="mpress-showcase-card" href="/community/showcase/clipsync/"><img src="/assets/showcase-images/clipsync-poster.png" alt="ClipSync のデモ" loading="lazy"><span>ClipSync</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/portfall/"><img src="/assets/showcase-images/portfall.webp" alt="Portfall のスクリーンショット" loading="lazy"><span>Portfall</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/redisviewer/"><img src="/assets/showcase-images/redisviewer-overview1.webp" alt="Redis Viewer のスクリーンショット" loading="lazy"><span>Redis Viewer</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/resizem/"><img src="/assets/showcase-images/resizem.webp" alt="Resizem のスクリーンショット" loading="lazy"><span>Resizem</span></a>
