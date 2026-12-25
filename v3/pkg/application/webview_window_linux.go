@@ -41,7 +41,11 @@ type linuxWebviewWindow struct {
 	stateObserved bool
 	drag          dragInfo
 	lastX, lastY  int
-	gtkmenu       pointer
+	// placeOnShow is set when the window is created hidden. GTK 4 cannot move a
+	// window before it has a surface, so the first show applies the initial
+	// placement, as run() does after show() for a visible window.
+	placeOnShow bool
+	gtkmenu     pointer
 	// pendingX and pendingY hold a position requested before the window is
 	// shown. GTK4 has no gtk_window_move, so move() stores it and applies it
 	// when the window is shown.
@@ -560,6 +564,8 @@ func (w *linuxWebviewWindow) run() {
 	if !w.parent.options.Hidden {
 		w.show()
 		w.applyScreenPlacement()
+	} else {
+		w.placeOnShow = true
 	}
 	if w.parent.options.DevToolsEnabled || globalApplication.isDebugMode {
 		w.enableDevTools()
@@ -619,6 +625,10 @@ func (w *linuxWebviewWindow) show() {
 	// Linux implementation is robust - window shows immediately
 	// This is the preferred pattern that Windows should follow
 	w.windowShow()
+	if w.placeOnShow {
+		w.placeOnShow = false
+		w.applyScreenPlacement()
+	}
 }
 
 func (w *linuxWebviewWindow) hide() {
