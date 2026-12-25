@@ -70,6 +70,15 @@ static inline BOOL windowDropsEscapeCommand(NSWindow<WailsWebviewWindow>* window
     return ![window.delegate respondsToSelector:selector];
 }
 
+// windowIgnoresCloseRequest reports whether windowShouldClose: should refuse a
+// close without emitting WindowShouldClose: the window is ordered out, as Hide()
+// leaves it, where AppKit can still ask it to close (#4389). The window's own
+// state decides, not the Hidden option: a window created hidden and ordered in
+// without Show() is on screen, and a minimised one is still open.
+static inline BOOL windowIgnoresCloseRequest(NSWindow* window) {
+    return !window.isVisible && !window.isMiniaturized;
+}
+
 void windowSetScreen(void* window, void* screen, int yOffset);
 
 // Liquid Glass support functions
