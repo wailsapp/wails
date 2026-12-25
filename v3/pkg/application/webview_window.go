@@ -2019,7 +2019,10 @@ func (w *WebviewWindow) removeMenuBindingsOf(items []*MenuItem) {
 func (w *WebviewWindow) addMenuBinding(a *accelerator, menuItem *MenuItem) {
 	w.menuBindingsLock.Lock()
 	defer w.menuBindingsLock.Unlock()
-	w.menuBindings[a.String()] = menuItem
+	key := a.String()
+	if _, exists := w.menuBindings[key]; !exists {
+		w.menuBindings[key] = menuItem
+	}
 }
 
 func (w *WebviewWindow) IsIgnoreMouseEvents() bool {
