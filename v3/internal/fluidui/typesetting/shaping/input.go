@@ -169,10 +169,14 @@ type delimEntry struct {
 // the next call to [Split].
 func (seg *Segmenter) Split(text Input, faces Fontmap) []Input {
 	seg.reset()
-	seg.splitByBidi(text) // fills output
-
-	seg.input, seg.output = seg.output, seg.input // output is empty
-	seg.splitByScript()
+	if script, ok := simpleLTRScript(text); ok {
+		text.Script = script
+		seg.output = append(seg.output, text)
+	} else {
+		seg.splitByBidi(text)
+		seg.input, seg.output = seg.output, seg.input
+		seg.splitByScript()
+	}
 
 	seg.enforceLanguages()
 
@@ -188,6 +192,24 @@ func (seg *Segmenter) Split(text Input, faces Fontmap) []Input {
 	seg.splitByFace(faces)
 
 	return seg.output
+}
+
+// A printable ASCII label with an optional ellipsis has a single level
+// under an LTR base. The only strong script it can contain is Latin.
+// Language selection, font fallback and shaping still run as usual.
+func simpleLTRScript(input Input) (language.Script, bool) {
+	if input.Direction != di.DirectionLTR || input.RunStart >= input.RunEnd {
+		return 0, false
+	}
+	script := language.Common
+	for _, r := range input.Text[input.RunStart:input.RunEnd] {
+		if r >= 'a' && r <= 'z' || r >= 'A' && r <= 'Z' {
+			script = language.Latin
+		} else if (r < ' ' || r > '~') && r != '…' {
+			return 0, false
+		}
+	}
+	return script, true
 }
 
 func (seg *Segmenter) reset() {

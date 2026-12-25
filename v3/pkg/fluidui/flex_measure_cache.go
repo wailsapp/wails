@@ -1,5 +1,17 @@
 package fluidui
 
+import "sync"
+
+var flexMeasureCaches = sync.Pool{New: func() any { return make(map[flexMeasureKey]ElementSize) }}
+
+// Drop oversized maps instead of pooling the high-water mark of a large tree.
+func releaseFlexMeasureCache(cache map[flexMeasureKey]ElementSize) {
+	if len(cache) <= 4096 {
+		clear(cache)
+		flexMeasureCaches.Put(cache)
+	}
+}
+
 // Flex subtree sizes are shared during the layout tree walk, or one standalone
 // natural-size query. The cache expires before post-layout callbacks and never
 // survives into the next layout. Leaf components are still measured directly

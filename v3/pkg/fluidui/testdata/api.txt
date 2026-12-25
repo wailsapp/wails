@@ -2495,6 +2495,7 @@ pkg/fluidui Widget.ComponentTransition *ComponentTransitionSpec
 pkg/fluidui Widget.Content string
 pkg/fluidui Widget.ContentHeight float64
 pkg/fluidui Widget.ContentWidth float64
+pkg/fluidui Widget.CullMargin float64
 pkg/fluidui Widget.CursorOverride *Cursor
 pkg/fluidui Widget.DatePicker *DatePickerOptions
 pkg/fluidui Widget.Dialog *DialogOptions
@@ -4052,6 +4053,7 @@ pkg/fluidui func (*UI) ExpandPanel(id, panelID string) error
 pkg/fluidui func (*UI) FilesDroppedAt(_ uihost.Key, x, y float64, paths []string) string
 pkg/fluidui func (*UI) FinishRefresh(id string) error
 pkg/fluidui func (*UI) Flush() bool
+pkg/fluidui func (*UI) FlushPosted(_ uihost.Key) bool
 pkg/fluidui func (*UI) Focus(id string) error
 pkg/fluidui func (*UI) FocusWidget(id string) bool
 pkg/fluidui func (*UI) Focused() string
@@ -4060,13 +4062,16 @@ pkg/fluidui func (*UI) HandleScroll(in ScrollInput) bool
 pkg/fluidui func (*UI) HasPendingSurfaceUpdates() bool
 pkg/fluidui func (*UI) HasPendingTimers() bool
 pkg/fluidui func (*UI) HoneycombSelection(id string) (HoneycombSelection, bool)
+pkg/fluidui func (*UI) HostAccessibilityTree(_ uihost.Key, storage []AccessibilityNode) []AccessibilityNode
 pkg/fluidui func (*UI) HostCommitComposition(_ uihost.Key, id uint64) bool
 pkg/fluidui func (*UI) HostComposeText(_ uihost.Key, id uint64, text string, start, end int) bool
 pkg/fluidui func (*UI) HostEditsText(_ uihost.Key) bool
 pkg/fluidui func (*UI) HostMarkText(_ uihost.Key, id uint64, start, end int) bool
 pkg/fluidui func (*UI) HostReplaceText(_ uihost.Key, id uint64, start, end int, text string) bool
+pkg/fluidui func (*UI) HostScrolled(_ uihost.Key) bool
 pkg/fluidui func (*UI) HostSelectText(_ uihost.Key, id uint64, anchor, caret int) bool
 pkg/fluidui func (*UI) HostTextEditor(_ uihost.Key) (uihost.TextEditor[Rect], bool)
+pkg/fluidui func (*UI) HostWheel(_ uihost.Key, in ScrollInput) (targetOnly bool)
 pkg/fluidui func (*UI) HoverCardSelectedText(id string) string
 pkg/fluidui func (*UI) Hovered() string
 pkg/fluidui func (*UI) ImagesBusy(_ uihost.Key) bool

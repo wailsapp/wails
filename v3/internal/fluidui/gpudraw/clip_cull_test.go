@@ -117,7 +117,7 @@ func TestClippedCachedTextKeepsRawInkWithoutRealizingGlyphs(t *testing.T) {
 	b := &Backend{scale: 1, width: 400, height: 300, shared: &resources{}, text: cache}
 	b.clips = []clip{{box: fluidui.Rect{W: 100, H: 100}}}
 	b.textInks = map[textInkKey]inkBox{
-		{label: "FluidUI", size: 14, weight: 400, w: 80, h: 20}: {x0: 2, y0: 2, x1: 70, y1: 18, any: true},
+		{label: "FluidUI", size: 14, weight: 400, h: 20}: {x0: 2, y0: 2, x1: 70, y1: 18, any: true},
 	}
 	var rec Recording
 	b.Record(&rec, false)
@@ -152,5 +152,49 @@ func TestTextEffectEscapesStaticGlyphBoundsWithoutCachingThem(t *testing.T) {
 	}
 	if len(b.textInks) != 0 {
 		t.Fatal("dynamic glyph bounds entered the static text cache")
+	}
+}
+
+func TestCullingBoundsFollowNestedClipsAndPortal(t *testing.T) {
+	b := &Backend{scale: 1.25}
+	check := func(left, middle, right bool) {
+		t.Helper()
+		for i, clipped := range []bool{left, middle, right} {
+			x := float64(i*50 + 10)
+			if got := b.clipsRect(x, 4, x+3, 8); got != clipped {
+				t.Fatalf("x=%v: clipped=%v, want %v", x, got, clipped)
+			}
+		}
+	}
+	b.Limit(fluidui.Rect{W: 70, H: 32}, func() {
+		check(false, false, true)
+		b.Clip(fluidui.Rect{X: 25, W: 100, H: 32}, 2, func() {
+			check(true, false, true)
+			b.Portal(func() { check(false, false, true) })
+			check(true, false, true)
+		})
+		check(false, false, true)
+		b.Clip(fluidui.Rect{W: 20, H: 32}, 0, func() { check(false, true, true) })
+	})
+	check(false, false, false)
+	b.Outside(fluidui.Rect{W: 10, H: 10}, 0, func() { check(false, false, false) })
+}
+
+func TestInkWidthsDuringResize(t *testing.T) {
+	for _, tc := range []struct {
+		center    bool
+		direction fluidui.Direction
+		want      float64
+	}{
+		{false, fluidui.LeftToRight, 0},
+		{true, fluidui.LeftToRight, 88},
+		{false, fluidui.RightToLeft, 88},
+		{true, fluidui.RightToLeft, 88},
+	} {
+		key := textInkKey{center: tc.center, direction: tc.direction, w: 88}
+		key.normalizeWidth()
+		if key.w != tc.want {
+			t.Fatalf("center=%v direction=%v: got width %v, want %v", tc.center, tc.direction, key.w, tc.want)
+		}
 	}
 }

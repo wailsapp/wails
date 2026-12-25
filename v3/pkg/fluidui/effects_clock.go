@@ -39,12 +39,13 @@ func inputOTPCaretAvailable(w *Widget) bool {
 }
 
 func (ui *UI) clockEffectPending(w *Widget) bool {
-	if ui.ReducedMotion || !ui.effectOnscreen(w) {
+	if ui.ReducedMotion {
 		return false
 	}
-	return w.Loading != nil && w.Loading.Active || w.Kind == SpinnerKind || indeterminateProgress(w) ||
+	pending := w.Loading != nil && w.Loading.Active || w.Kind == SpinnerKind || indeterminateProgress(w) ||
 		w.Kind == InputOTPKind && ui.focused == w.ID && ui.enabled(w) && inputOTPCaretAvailable(w) ||
 		w.Kind == ImageKind && ui.svgPlaying(w)
+	return pending && ui.effectOnscreen(w)
 }
 
 func (ui *UI) effectOnscreen(w *Widget) bool {
@@ -58,6 +59,15 @@ func (ui *UI) effectOnscreen(w *Widget) bool {
 		if p != w && p.Loading != nil && p.Loading.Active {
 			return false
 		}
+	}
+	return ui.inWindow(w)
+}
+
+// inWindow reports whether any of a visible widget is inside the window and the areas it
+// scrolls in, whatever its opacity.
+func (ui *UI) inWindow(w *Widget) bool {
+	if !ui.visible(w) {
+		return false
 	}
 	b := ui.dragViewport(w)
 	v := ui.Viewport

@@ -21,6 +21,13 @@ func (g *Stage) submitFrame() error {
 	if target == nil {
 		return fmt.Errorf("GPU renderer returned no frame")
 	}
+	if g.PresentTarget {
+		g.texture, g.frameSize = target, image.Pt(g.Width, g.Height)
+		if g.Renderer != nil {
+			g.frameScale = g.Renderer.Scale()
+		}
+		return nil
+	}
 	bounds := target.Bounds()
 	if !gputarget.ValidSize(bounds.Dx(), bounds.Dy()) || g.Width <= 0 || g.Height <= 0 {
 		return fmt.Errorf("GPU renderer returned invalid frame dimensions")
@@ -32,7 +39,9 @@ func (g *Stage) submitFrame() error {
 	size := gputarget.Capacity(bounds.Dx(), bounds.Dy(), previous)
 	backing := g.frameBacking
 	if size != previous {
-		backing = gpu.NewImage(size.X, size.Y)
+		// This is already a reusable, bucketed render target. Packing it
+		// into an atlas would round both axes up again and pin the page.
+		backing = gpu.NewImageWithOptions(image.Rectangle{Max: size}, &gpu.NewImageOptions{Unmanaged: true})
 	}
 	frame := backing.SubImage(image.Rect(0, 0, bounds.Dx(), bounds.Dy())).(*gpu.Image)
 	// Copy on the GPU after all drawing commands. Copy blending also replaces
@@ -113,6 +122,7 @@ func (g *Stage) copyRegions(backing, frame *gpu.Image) ([]image.Rectangle, bool)
 // frameState is what Stage keeps of the frames it has drawn: the copy it presents, its size and density, and how many it drew.
 type frameState struct {
 	frames        int
+	quiet         int // frames in a row that painted nothing
 	paintedUpdate int
 	texture       *gpu.Image
 	frameBacking  *gpu.Image

@@ -23,19 +23,18 @@ func newNativeSurface(window unsafe.Pointer, handle uintptr) *nativeSurface {
 // roundFrameless gives a frameless window GTK's rounded corners and shadow.
 func roundFrameless(window unsafe.Pointer) { C.fluidui_window_round_frameless((*C.GtkWindow)(window)) }
 
-func (n *nativeSurface) c() *C.FluidUISurface   { return (*C.FluidUISurface)(n) }
-func (n *nativeSurface) widget() *C.GtkWidget { return C.fluidui_surface_widget(n.c()) }
+func (n *nativeSurface) c() *C.FluidUISurface { return (*C.FluidUISurface)(n) }
 func (n *nativeSurface) acceptFiles()         { C.fluidui_surface_accept_files(n.c()) }
 func (n *nativeSurface) requestFrame()        { C.fluidui_surface_request_frame(n.c()) }
 func (n *nativeSurface) makeCurrent()         { C.fluidui_surface_make_current(n.c()) }
 func (n *nativeSurface) restoreFramebuffer()  { C.fluidui_surface_restore_framebuffer(n.c()) }
 func (n *nativeSurface) resetIME()            { C.fluidui_surface_reset_ime(n.c()) }
 func (n *nativeSurface) close()               { C.fluidui_surface_close(n.c()) }
-func (n *nativeSurface) mapped() bool         { return C.gtk_widget_get_mapped(n.widget()) != 0 }
+func (n *nativeSurface) mapped() bool         { return C.fluidui_surface_mapped(n.c()) != 0 }
 
 func (n *nativeSurface) size() (width, height, scale int) {
-	w := n.widget()
-	return int(C.gtk_widget_get_width(w)), int(C.gtk_widget_get_height(w)), int(C.gtk_widget_get_scale_factor(w))
+	size := C.fluidui_surface_size(n.c())
+	return int(size.width), int(size.height), int(size.scale)
 }
 
 func (n *nativeSurface) windowCursor(shape int) int {
@@ -45,7 +44,7 @@ func (n *nativeSurface) windowCursor(shape int) int {
 func (n *nativeSurface) setCursor(name string) {
 	value := C.CString(name)
 	defer C.free(unsafe.Pointer(value))
-	C.gtk_widget_set_cursor_from_name(n.widget(), value)
+	C.fluidui_surface_cursor(n.c(), value)
 }
 
 func (n *nativeSurface) caret(x, y, width, height int) {
@@ -57,10 +56,8 @@ func (n *nativeSurface) glError() (string, bool) {
 	return C.GoString(message), message != nil
 }
 
-func (n *nativeSurface) usesES() bool {
-	context := C.gtk_gl_area_get_context((*C.GtkGLArea)(unsafe.Pointer(n.widget())))
-	return C.gdk_gl_context_get_use_es(context) != 0
-}
+func (n *nativeSurface) usesX11() bool { return C.fluidui_surface_uses_x11(n.c()) != 0 }
+func (n *nativeSurface) usesES() bool  { return C.fluidui_surface_uses_es(n.c()) != 0 }
 
 func (n *nativeSurface) setContinuous(active bool) {
 	enabled := C.int(0)
@@ -79,14 +76,14 @@ func (n *nativeSurface) writeText(text string) {
 // hostAvailable has nothing to find out here: the build refused a GTK that is too old.
 func hostAvailable() error { return nil }
 
-func onMainContext() bool { return C.g_main_context_is_owner(C.g_main_context_default()) != 0 }
+func onMainContext() bool { return C.fluidui_on_main_context() != 0 }
 func framebuffer() uint32 { return uint32(C.fluidui_framebuffer()) }
 
 func readPixels(framebuffer uint32, width, height int, pixels []byte) uint32 {
 	return uint32(C.fluidui_read_pixels(C.uint(framebuffer), C.int(width), C.int(height), unsafe.Pointer(&pixels[0])))
 }
 
-func keyvalToLower(keyval uint32) uint32 { return uint32(C.gdk_keyval_to_lower(C.guint(keyval))) }
+func keyvalToLower(keyval uint32) uint32 { return uint32(C.fluidui_keyval_lower(C.uint(keyval))) }
 
 //export fluiduiRender
 func fluiduiRender(handle C.uintptr_t) { getSurface(uintptr(handle)).render() }
@@ -110,7 +107,9 @@ func fluiduiKey(handle C.uintptr_t, keyval, state C.uint, down C.int) {
 }
 
 //export fluiduiText
-func fluiduiText(handle C.uintptr_t, text *C.char) { getSurface(uintptr(handle)).text(C.GoString(text)) }
+func fluiduiText(handle C.uintptr_t, text *C.char) {
+	getSurface(uintptr(handle)).text(C.GoString(text))
+}
 
 //export fluiduiPreedit
 func fluiduiPreedit(handle C.uintptr_t, text *C.char, cursor C.int) {

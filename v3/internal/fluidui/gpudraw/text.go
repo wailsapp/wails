@@ -94,6 +94,23 @@ func newFontCache(path string) (*fontCache, error) {
 }
 
 func newFontCacheWithData(path string, embedded []byte) (*fontCache, error) {
+	source, err := primaryFontSource(path, embedded)
+	if err != nil {
+		return nil, err
+	}
+	return &fontCache{
+		source:        source,
+		faces:         make(map[fontKey]*text.GoTextFace),
+		fallbackFaces: make(map[fontKey]*text.FallbackFace),
+		seen:          make(map[weak.Pointer[gpu.Image]]cachedGlyph),
+		sweep:         4096,
+	}, nil
+}
+
+func primaryFontSource(path string, embedded []byte) (*text.GoTextFaceSource, error) {
+	if path == "" && len(embedded) == 0 {
+		return bundledSource(bundledInter)
+	}
 	data, err := primaryFontDataWithEmbedded(path, embedded)
 	if err != nil {
 		return nil, fmt.Errorf("read GPU font: %w", err)
@@ -102,23 +119,7 @@ func newFontCacheWithData(path string, embedded []byte) (*fontCache, error) {
 	if err != nil {
 		return nil, fmt.Errorf("parse GPU font: %w", err)
 	}
-	mono, err := text.NewGoTextFaceSource(bytes.NewReader(assets.IoskeleyMonoTermRegular))
-	if err != nil {
-		return nil, fmt.Errorf("parse bundled Ioskeley Mono Term: %w", err)
-	}
-	monoBold, err := text.NewGoTextFaceSource(bytes.NewReader(assets.IoskeleyMonoTermSemiBold))
-	if err != nil {
-		return nil, fmt.Errorf("parse bundled Ioskeley Mono Term SemiBold: %w", err)
-	}
-	return &fontCache{
-		source:        source,
-		mono:          mono,
-		monoBold:      monoBold,
-		faces:         make(map[fontKey]*text.GoTextFace),
-		fallbackFaces: make(map[fontKey]*text.FallbackFace),
-		seen:          make(map[weak.Pointer[gpu.Image]]cachedGlyph),
-		sweep:         4096,
-	}, nil
+	return source, nil
 }
 
 func primaryFontData(path string) ([]byte, error) {
@@ -130,7 +131,7 @@ func primaryFontDataWithEmbedded(path string, embedded []byte) ([]byte, error) {
 		return embedded, nil
 	}
 	if path == "" {
-		return assets.Fonts.ReadFile("Inter.ttf")
+		return assets.Inter(), nil
 	}
 	return os.ReadFile(path)
 }
@@ -145,7 +146,7 @@ func (f *fontCache) close() {
 	}
 	f.pages, f.glyphs, f.draws = nil, nil, nil
 	f.seen, f.faces, f.source, f.mono, f.monoBold = nil, nil, nil, nil, nil
-	f.fallbackFaces, f.fallback = nil, nil
+	f.fallbackFaces, f.fallback, f.measures = nil, nil, nil
 }
 
 // cacheGlyph copies a newly encountered glyph into a bounded GPU atlas. The
@@ -170,13 +171,14 @@ func (b *Backend) cacheGlyph(img *gpu.Image) cachedGlyph {
 			if bounds.Dx()+2 > glyphAtlasSize || bounds.Dy()+2 > glyphAtlasSize {
 				break
 			}
-			f.pages = append(f.pages, glyphAtlasPage{image: gpu.NewImageWithOptions(image.Rect(0, 0, glyphAtlasSize, glyphAtlasSize), &gpu.NewImageOptions{Unmanaged: true})})
+			f.pages = append(f.pages, glyphAtlasPage{})
 		}
 		page := &f.pages[i]
 		region, ok := page.shelf.reserve(bounds.Dx(), bounds.Dy())
 		if !ok {
 			continue
 		}
+		b.ensureGlyphRows(page, region.Max.Y+1)
 		op := &gpu.DrawImageOptions{}
 		op.GeoM.Translate(float64(region.Min.X), float64(region.Min.Y))
 		page.image.DrawImage(img, op)
@@ -193,6 +195,39 @@ func (b *Backend) cacheGlyph(img *gpu.Image) cachedGlyph {
 	return cached
 }
 
+// A small window usually fills just a few rows. Keep the packing width
+// fixed so growing the first page never changes existing glyph coordinates.
+func (b *Backend) ensureGlyphRows(page *glyphAtlasPage, rows int) {
+	old := page.image
+	if old != nil && rows <= old.Bounds().Dy() {
+		return
+	}
+	height := glyphAtlasSize
+	if page == &b.text.pages[0] {
+		height = 64
+		for height < rows {
+			height *= 2
+		}
+	}
+	page.image = gpu.NewImageWithOptions(image.Rect(0, 0, glyphAtlasSize, height), &gpu.NewImageOptions{Unmanaged: true})
+	if old == nil {
+		return
+	}
+	page.image.DrawImage(old, nil)
+	b.shared.stats.DrawCalls++
+	for key, glyph := range b.text.seen {
+		if glyph.page == old {
+			glyph.page = page.image
+			b.text.seen[key] = glyph
+		}
+	}
+	if b.batchImage == old {
+		b.batchImage = page.image
+	}
+	// Another layer can still have a pending batch using old. The engine
+	// releases it when the last such reference goes away.
+}
+
 func (f *fontCache) face(size, opticalSize float64, weight int) *text.GoTextFace {
 	family, direction := fluidui.SansFont, fluidui.LeftToRight
 	if f.family == fluidui.MonospaceFont {
@@ -203,10 +238,7 @@ func (f *fontCache) face(size, opticalSize float64, weight int) *text.GoTextFace
 	}
 	source := f.source
 	if f.family == fluidui.MonospaceFont {
-		source = f.mono
-		if weight >= 600 {
-			source = f.monoBold
-		}
+		source = f.monoSource(weight >= 600)
 	}
 	return f.faceForSource(source, fontKey{size: size, opticalSize: opticalSize, weight: weight, family: family, direction: direction})
 }
@@ -301,12 +333,18 @@ func (b *Backend) Measure(label string, size float64, weight int) (float64, floa
 	m := face.Metrics()
 	height := m.HAscent + m.HDescent
 	width, _ := text.Measure(label, face, height)
-	if f.measures == nil || len(f.measures) >= 8192 {
-		f.measures = make(map[measureKey][2]float64, 1024)
+	if f.measures == nil {
+		f.measures = make(map[measureKey][2]float64)
+	} else if len(f.measures) >= textCacheLimit {
+		clear(f.measures)
 	}
 	f.measures[key] = [2]float64{width, height}
 	return width, height
 }
+
+// A scrolling table continuously introduces new labels. Keep a few screens
+// of text and reuse the map buckets instead of rebuilding them as it scrolls.
+const textCacheLimit = 1536
 
 type measureKey struct {
 	label     string
@@ -465,6 +503,7 @@ func (b *Backend) drawText(bounds fluidui.Rect, label string, size float64, weig
 		key := textInkKey{label: label, size: size, tracking: tracking, w: bounds.W, h: bounds.H, fx: bounds.X*b.scale - ox, fy: bounds.Y*b.scale - oy,
 			lx: bounds.X - math.Floor(bounds.X), ly: bounds.Y - math.Floor(bounds.Y),
 			weight: weight, center: center, italic: f.italic, family: f.family, direction: f.direction}
+		key.normalizeWidth()
 		// (the ink is kept from the corner of its pixel, and measured from there whether it was
 		// kept or not, so that it is the same either way)
 		place := func(box inkBox) {
@@ -493,8 +532,10 @@ func (b *Backend) drawText(bounds fluidui.Rect, label string, size float64, weig
 				box.x0, box.y0, box.x1, box.y1 = box.x0-x, box.y0-y, box.x1-x, box.y1-y
 			}
 			place(box)
-			if b.textInks == nil || len(b.textInks) >= 8192 {
-				b.textInks = make(map[textInkKey]inkBox, 1024)
+			if b.textInks == nil {
+				b.textInks = make(map[textInkKey]inkBox)
+			} else if len(b.textInks) >= textCacheLimit {
+				clear(b.textInks)
 			}
 			b.textInks[key] = box
 		}()
@@ -511,7 +552,10 @@ draw:
 		op.PrimaryAlign = text.AlignEnd
 	}
 	f.glyphs = text.AppendLazyGlyphs(f.glyphs[:0], label, face, &op)
-	width := trackingOffsets(f.glyphs, tracking*b.scale, nil) / b.scale
+	var width float64
+	if center || f.direction == fluidui.RightToLeft {
+		width = trackingOffsets(f.glyphs, tracking*b.scale, nil) / b.scale
+	}
 	x, y := textOrigin(bounds, width, m.HAscent, m.HDescent, b.scale, center)
 	if !center && f.direction == fluidui.RightToLeft {
 		x += bounds.W - width
@@ -519,7 +563,7 @@ draw:
 	f.draws = f.draws[:0]
 	// Realize first, then draw: alternating glyph uploads and draws would flush
 	// Ebitengine's atlas update batch for every newly encountered glyph.
-	trackingOffsets(f.glyphs, tracking*b.scale, func(index int, offset float64) {
+	placeGlyph := func(index int, offset float64) {
 		glyph := f.glyphs[index]
 		if glyph.ImageBounds.Empty() {
 			return
@@ -550,7 +594,14 @@ draw:
 			}
 		}
 		f.draws = append(f.draws, draw)
-	})
+	}
+	if tracking == 0 {
+		for i := range f.glyphs {
+			placeGlyph(i, 0)
+		}
+	} else {
+		trackingOffsets(f.glyphs, tracking*b.scale, placeGlyph)
+	}
 	for _, glyph := range f.draws {
 		if glyph.opacity <= 0 {
 			continue
@@ -628,6 +679,9 @@ func textMotionActive(t fluidui.Transform) bool {
 }
 
 func glyphTint(offset int, foreground color.Color, spans []fluidui.TextSpan) color.Color {
+	if len(spans) == 0 {
+		return foreground
+	}
 	i := sort.Search(len(spans), func(i int) bool { return spans[i].End > offset })
 	if i < len(spans) && spans[i].Start <= offset {
 		return &spans[i].Color
@@ -645,4 +699,12 @@ type textInkKey struct {
 	center, italic                       bool
 	family                               fluidui.FontFamily
 	direction                            fluidui.Direction
+}
+
+// For left-aligned text the width of the box affects neither textOrigin
+// nor glyph placement. Keep its ink reusable throughout a window resize.
+func (k *textInkKey) normalizeWidth() {
+	if !k.center && k.direction != fluidui.RightToLeft {
+		k.w = 0
+	}
 }

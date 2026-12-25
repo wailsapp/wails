@@ -253,3 +253,58 @@ func TestRefreshPeriod(t *testing.T) {
 		}
 	}
 }
+
+func TestPostedWorkRunsBeforeDisplayTick(t *testing.T) {
+	delay, frames, batches := time.Duration(0), 0, 0
+	p, _ := displaySchedule(&delay, &frames)
+	defer p.close()
+	p.flushPosted = func() bool { batches++; return true }
+	p.begin()
+	p.afterFrame(false)
+	p.woken()
+	p.woken()
+	if batches != 2 || frames != 0 {
+		t.Fatalf("got %d batches, %d frames before refresh", batches, frames)
+	}
+	p.tick()
+	if frames != 1 {
+		t.Fatalf("got %d frames at refresh", frames)
+	}
+}
+
+func TestPostedWorkMayCloseWindow(t *testing.T) {
+	frames, batches := 0, 0
+	p := frameSchedule{request: func() { frames++ }}
+	p.flushPosted = func() bool {
+		batches++
+		p.close()
+		return true
+	}
+	p.woken()
+	p.woken()
+	if batches != 1 || frames != 0 {
+		t.Fatalf("ran work on a closed window, batches=%d frames=%d", batches, frames)
+	}
+}
+
+func TestPostedWorkCannotDrainUnboundedChainBetweenFrames(t *testing.T) {
+	delay, frames, batches := time.Duration(0), 0, 0
+	p, _ := displaySchedule(&delay, &frames)
+	defer p.close()
+	p.flushPosted = func() bool { batches++; return true }
+	p.begin()
+	p.afterFrame(false)
+	for range 100 {
+		p.woken()
+	}
+	if batches == 0 || batches == 100 || frames != 0 {
+		t.Fatalf("batches=%d frames=%d", batches, frames)
+	}
+	before := batches
+	p.begin()
+	p.afterFrame(false)
+	p.woken()
+	if batches != before+1 {
+		t.Fatal("the next frame did not restore dispatch")
+	}
+}

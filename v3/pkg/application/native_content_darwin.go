@@ -29,31 +29,46 @@ func (w *macosWebviewWindow) setContentSize(width, height int) {
 	objc.Send[struct{}](window, objc.RegisterName("setContentSize:"), nativeContentSize{float64(width), float64(height)})
 }
 
-// activationWait is how long a first window waits for the application to become active.
+// activationWait bounds how long an opening window can remain transparent.
 const activationWait = 500 * time.Millisecond
 
-// showWhenActive orders a window in once the application is frontmost. A window of
-// native content is ready long before a web page has loaded, so it can arrive while the
-// application is still starting. It would then appear inactive, and change as it takes
-// the keyboard: a different shadow and title bar, a moment after it opened.
+// A regular application launched from a shell may only become active once
+// it has a window. Order the first window in immediately, hiding the change
+// of title bar and shadow as it takes focus. Called on the AppKit thread.
 func (w *macosWebviewWindow) showWhenActive() {
-	show := func() {
-		// It may have gone, or been hidden, in the meantime.
-		if !w.parent.isDestroyed() && !w.parent.options.Hidden {
-			w.parent.Show()
-		}
-	}
-	if w.parent.options.ShowInactive || globalApplication.options.Mac.ActivationPolicy != ActivationPolicyRegular || applicationActive() {
-		show()
+	if w.parent.isDestroyed() || w.parent.options.Hidden {
 		return
 	}
+	if w.parent.options.ShowInactive || globalApplication.options.Mac.ActivationPolicy != ActivationPolicyRegular || applicationActive() {
+		w.parent.Show()
+		return
+	}
+
+	window := objc.ID(uintptr(w.parent.NativeWindow()))
+	alpha := objc.Send[float64](window, objc.RegisterName("alphaValue"))
+	setAlpha := objc.RegisterName("setAlphaValue:")
+	objc.Send[struct{}](window, setAlpha, 0.0)
+	w.parent.Show()
+
+	// Never show the window a second time. It may have been hidden or
+	// closed by the application while AppKit was activating it.
 	go func() {
-		for start := time.Now(); time.Since(start) < activationWait; time.Sleep(5 * time.Millisecond) {
-			if InvokeSyncWithResult(applicationActive) {
-				break
+		deadline := time.Now().Add(activationWait)
+		for {
+			if InvokeSyncWithResult(func() bool {
+				if w.parent.isDestroyed() || w.parent.impl != w {
+					return true
+				}
+				if !applicationActive() && time.Now().Before(deadline) {
+					return false
+				}
+				objc.Send[struct{}](window, setAlpha, alpha)
+				return true
+			}) {
+				return
 			}
+			time.Sleep(5 * time.Millisecond)
 		}
-		show()
 	}()
 }
 

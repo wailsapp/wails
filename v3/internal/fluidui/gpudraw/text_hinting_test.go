@@ -26,6 +26,15 @@ func hintedTestCache(t *testing.T) *fontCache {
 func TestHintingPreservesShapingAndFallbackSource(t *testing.T) {
 	hinted := hintedTestCache(t)
 	plain := fallbackTestCache(t)
+	if hinted.mono != nil || hinted.monoBold != nil {
+		t.Fatal("hinting loaded unused monospace faces")
+	}
+	for _, weight := range []int{400, 700} {
+		source := hinted.monoSource(weight >= 600)
+		if hinted.hinted.sources[source] == nil {
+			t.Fatalf("missing rasteriser for monospace weight %d: %v", weight, hinted.hinted.err)
+		}
+	}
 	for _, size := range []float64{11, 14, 17.5, 28, 40} {
 		for _, label := range []string{"AV Wails Settings", "Slide 2", "日本語 مرحبا é"} {
 			checkHintedShaping(t, hinted, plain, label, size)

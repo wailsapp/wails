@@ -12,11 +12,7 @@ import (
 // It returns nil for other face implementations. The returned face is shared
 // with the shaping cache and must not be modified by the caller.
 func (g LazyGlyph) GoTextFace() *GoTextFace {
-	im, ok := g.imager.(*goTextLineImager)
-	if !ok {
-		return nil
-	}
-	return im.face
+	return g.face
 }
 
 // ImageAtX realizes a horizontal GoTextFace glyph at its final physical X
@@ -28,17 +24,16 @@ func (g LazyGlyph) ImageAtX(x float64) (*gpu.Image, image.Rectangle) {
 	if g.ImageBounds.Empty() || math.IsNaN(x) || math.IsInf(x, 0) {
 		return nil, image.Rectangle{}
 	}
-	im, ok := g.imager.(*goTextLineImager)
-	if !ok || !im.face.direction().isHorizontal() {
+	if g.face == nil || !g.face.direction().isHorizontal() {
 		return g.Image(), g.ImageBounds.Add(image.Pt(int(math.Round(x)), 0))
 	}
 	// Quantize the complete origin, including shaping offsets and the caller's
 	// centering/tracking. Rounding the offset alone loses the glyph's phase.
-	bounds, args, hasImage := goTextGlyphImageInfo(im.face, im.args[g.imageIndex].glyph, g.imageOriginAtX(x), 16)
+	bounds, args, hasImage := goTextGlyphImageInfo(g.face, g.args.glyph, g.imageOriginAtX(x), 16)
 	if !hasImage {
 		return nil, bounds
 	}
-	return im.glyphImageAt(&args), bounds
+	return g.face.glyphImageAt(&args), bounds
 }
 
 func (g LazyGlyph) imageOriginAtX(x float64) fixed.Point26_6 {
@@ -56,11 +51,10 @@ func (g LazyGlyph) OutlineBoundsAtX(x float64) (image.Rectangle, bool) {
 	if g.ImageBounds.Empty() || math.IsNaN(x) || math.IsInf(x, 0) {
 		return image.Rectangle{}, false
 	}
-	im, ok := g.imager.(*goTextLineImager)
-	if !ok || !im.face.direction().isHorizontal() {
+	if g.face == nil || !g.face.direction().isHorizontal() {
 		return image.Rectangle{}, false
 	}
-	glyph := im.args[g.imageIndex].glyph
+	glyph := g.args.glyph
 	render := glyph.render
 	if render == nil {
 		return image.Rectangle{}, false
@@ -69,6 +63,6 @@ func (g LazyGlyph) OutlineBoundsAtX(x float64) (image.Rectangle, bool) {
 	if render.realizedBitmap != nil || render.realizedSVG != nil || len(render.realizedCOLRV0Layers) != 0 || len(render.realizedSegments) == 0 {
 		return image.Rectangle{}, false
 	}
-	bounds, _, hasImage := goTextGlyphImageInfo(im.face, glyph, g.imageOriginAtX(x), 16)
+	bounds, _, hasImage := goTextGlyphImageInfo(g.face, glyph, g.imageOriginAtX(x), 16)
 	return bounds, hasImage
 }

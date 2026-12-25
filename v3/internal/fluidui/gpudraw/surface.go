@@ -14,6 +14,12 @@ func (b *Backend) DrawSurface(bounds fluidui.Rect, style fluidui.SurfaceStyle) b
 	if b.closed || !validRect(bounds) {
 		return false
 	}
+	if b.drawSolidSurface(bounds, style) {
+		return true
+	}
+	if loadShader(&b.shared.surface, surfaceShader) != nil {
+		return false
+	}
 	if b.recording() {
 		style.Shadows = append([]fluidui.BoxShadow(nil), style.Shadows...)
 		style.Fill.Gradient, style.Border.Gradient = copyGradient(style.Fill.Gradient), copyGradient(style.Border.Gradient)
@@ -49,6 +55,22 @@ func (b *Backend) DrawSurface(bounds fluidui.Rect, style fluidui.SurfaceStyle) b
 	}
 	if style.BorderWidth > 0 {
 		b.surfacePaint(r, radius, style.BorderWidth*b.scale, style.Border, nil)
+	}
+	return true
+}
+
+// Solid panels have the same rounded coverage in the shape shader.
+// Record them as ordinary fills and borders so scrolling a panel into
+// view needn't compile the image and shadow shader on the first replay.
+func (b *Backend) drawSolidSurface(bounds fluidui.Rect, style fluidui.SurfaceStyle) bool {
+	if len(style.Shadows) != 0 || style.Fill.Gradient != nil || style.Fill.Image != nil || style.Border.Gradient != nil {
+		return false
+	}
+	if style.Fill.Color.A != 0 {
+		b.Fill(bounds, style.Radius, style.Fill.Color)
+	}
+	if style.BorderWidth > 0 && style.Border.Color.A != 0 {
+		b.Border(bounds, style.Radius, style.BorderWidth, style.Border.Color)
 	}
 	return true
 }

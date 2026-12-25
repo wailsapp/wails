@@ -272,8 +272,22 @@ func TestInstalledSystemFontFallback(t *testing.T) {
 				if supported, colored := sourceSupports(source, cluster); !supported || !colored {
 					t.Fatal("installed emoji fallback is not a supported colour font")
 				}
-				if len(glyphs) != 1 {
-					t.Fatalf("emoji cluster split into %d glyphs", len(glyphs))
+				// HarfBuzz can retain an invisible variation selector as a
+				// zero-advance space (Apple Color Emoji). It must belong to
+				// the same cluster and must not add ink or change spacing.
+				painted := 0
+				for _, g := range glyphs {
+					if g.StartIndexInBytes != 0 || g.EndIndexInBytes != len(label) {
+						t.Fatalf("emoji split at byte range %d..%d", g.StartIndexInBytes, g.EndIndexInBytes)
+					}
+					if !g.ImageBounds.Empty() {
+						painted++
+					} else if g.AdvanceX != 0 || g.AdvanceY != 0 {
+						t.Fatal("invisible emoji glyph changed spacing")
+					}
+				}
+				if painted != 1 {
+					t.Fatalf("emoji cluster painted %d glyphs", painted)
 				}
 			}
 		})

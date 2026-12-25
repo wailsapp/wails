@@ -114,7 +114,7 @@ func NewFallbackFace(primary *GoTextFace, resolve func([]rune) *GoTextFace) (*Fa
 	if primary == nil || primary.Source == nil || !primary.direction().isHorizontal() {
 		return nil, fmt.Errorf("text: fallback requires a horizontal primary face")
 	}
-	return &FallbackFace{primary: primary, resolve: resolve, lines: newCache[string, *fallbackLine](512)}, nil
+	return &FallbackFace{primary: primary, resolve: resolve, lines: newTextCache[string, *fallbackLine](512)}, nil
 }
 
 func (f *FallbackFace) Metrics() Metrics     { return f.primary.Metrics() }
@@ -138,32 +138,61 @@ func (f *FallbackFace) line(value string) *fallbackLine {
 	})
 }
 
-func (f *FallbackFace) clusterFaces(runes []rune) ([]*GoTextFace, bool) {
-	faces := make([]*GoTextFace, len(runes))
-	allPrimary := true
-	var clusters segmenter.Segmenter
-	clusters.Init(runes)
-	for it := clusters.GraphemeIterator(); it.Next(); {
-		cluster := it.Grapheme()
-		face := f.primary
-		if f.resolve != nil {
-			if resolved := f.resolve(cluster.Text); resolved != nil {
-				face = resolved
-			}
-		}
-		allPrimary = allPrimary && face == f.primary
-		for i := cluster.Offset; i < cluster.Offset+len(cluster.Text); i++ {
-			faces[i] = face
+// Printable ASCII and the ellipsis form individual grapheme clusters when
+// the entire line consists of these characters. Check the whole line first
+// so combining marks and emoji sequences still go through the segmenter.
+func simpleClusters(runes []rune) bool {
+	for _, r := range runes {
+		if (r < ' ' || r > '~') && r != '…' {
+			return false
 		}
 	}
-	return faces, allPrimary
+	return true
 }
+
+func (f *FallbackFace) clusterFaces(runes []rune) []*GoTextFace {
+	if f.resolve == nil {
+		return nil
+	}
+	var faces []*GoTextFace
+	assign := func(offset int, cluster []rune) {
+		face := f.resolve(cluster)
+		if face == nil || face == f.primary {
+			return
+		}
+		if faces == nil {
+			faces = make([]*GoTextFace, len(runes))
+			for i := range faces {
+				faces[i] = f.primary
+			}
+		}
+		for i := range cluster {
+			faces[offset+i] = face
+		}
+	}
+	if simpleClusters(runes) {
+		for i := range runes {
+			assign(i, runes[i:i+1])
+		}
+	} else {
+		var clusters segmenter.Segmenter
+		clusters.Init(runes)
+		for it := clusters.GraphemeIterator(); it.Next(); {
+			cluster := it.Grapheme()
+			assign(cluster.Offset, cluster.Text)
+		}
+	}
+	return faces
+}
+
+// No per-line state is used when the primary face covers every cluster.
+var primaryLine = fallbackLine{primary: true}
 
 func (f *FallbackFace) shape(value string) *fallbackLine {
 	runes := []rune(value)
-	faces, allPrimary := f.clusterFaces(runes)
-	if allPrimary {
-		return &fallbackLine{primary: true}
+	faces := f.clusterFaces(runes)
+	if faces == nil {
+		return &primaryLine
 	}
 	inputs := f.splitInputs(runes, faces)
 	line := &fallbackLine{}
@@ -234,8 +263,7 @@ func (f *FallbackFace) advanceAt(value string, index int) float64 {
 	if line.primary {
 		return f.primary.advanceAt(value, index)
 	}
-	advances := line.value.ensureAdvances(value)
-	return fixed26_6ToFloat64(advances[max(0, min(index, len(value)))])
+	return fixed26_6ToFloat64(line.value.advanceAt(value, index))
 }
 
 func (f *FallbackFace) appendLazyGlyphsForLine(dst []LazyGlyph, value string, indexOffset int, x, y float64, keep func(float64, float64) bool) []LazyGlyph {

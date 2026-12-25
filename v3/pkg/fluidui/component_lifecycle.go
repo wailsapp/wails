@@ -261,6 +261,7 @@ func (ui *UI) detachRemovedWidgets(removed, closing map[string]*Widget) []*Widge
 // reports whether a repaint is needed. It never starts background goroutines.
 // Native adapters call it automatically; headless callers control the clock.
 func (ui *UI) Update(elapsed time.Duration) bool {
+	ui.scrollChanged = false
 	ui.AnimationTime = max(0, elapsed.Seconds())
 	changed := ui.StepMenus()
 	ui.notePopup()
@@ -278,6 +279,17 @@ func (ui *UI) Update(elapsed time.Duration) bool {
 		// of resuming stale progress when an ancestor becomes visible again.
 		if w.OnStep != nil && w.OnStep(ui, w) {
 			changed = true
+		}
+		// Any of these callbacks can remove, hide or scroll away the widget, or turn
+		// motion off, and the next is not for one that has gone.
+		for _, step := range w.onFrame {
+			if ui.byID[w.ID] != w || !ui.framePending(w) {
+				break
+			}
+			changed = step(ui.AnimationTime) || changed
+		}
+		if ui.byID[w.ID] != w {
+			continue
 		}
 		if !ui.visible(w) {
 			continue

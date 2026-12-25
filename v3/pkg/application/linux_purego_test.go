@@ -11,6 +11,9 @@ func TestPuregoNativeLibraries(t *testing.T) {
 	if gtk_get_major_version() != 4 {
 		t.Fatal("wrong GTK ABI loaded")
 	}
+	if err := ensureWebKit(); err != nil {
+		t.Fatal(err)
+	}
 	if webkit_get_major_version() < 2 {
 		t.Fatal("invalid WebKit version")
 	}

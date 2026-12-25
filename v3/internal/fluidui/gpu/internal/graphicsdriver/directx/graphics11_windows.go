@@ -142,7 +142,20 @@ type blendStateKey struct {
 	writeMask uint8
 }
 
+// Draw state is local to one command submission. In particular a flip
+// presentation can unbind the back buffer even without a change of ID.
+type drawState11 struct {
+	dst        *image11
+	srcs       [graphics.ShaderSrcImageCount]*image11
+	shader     *shader11
+	blend      *_ID3D11BlendState
+	scissor    _D3D11_RECT
+	hasScissor bool
+}
+
 type graphics11 struct {
+	bound drawState11
+
 	graphicsInfra *graphicsInfra
 
 	featureLevel _D3D_FEATURE_LEVEL
@@ -306,6 +319,7 @@ func (g *graphics11) IsOccluded() bool {
 }
 
 func (g *graphics11) End(mode graphicsdriver.FlushMode) error {
+	g.bound = drawState11{}
 	if mode != graphicsdriver.FlushModePresent {
 		return nil
 	}
@@ -535,58 +549,67 @@ func (g *graphics11) removeShader(s *shader11) {
 }
 
 func (g *graphics11) DrawTriangles(dstID graphicsdriver.ImageID, srcIDs [graphics.ShaderSrcImageCount]graphicsdriver.ImageID, shaderID graphicsdriver.ShaderID, dstRegions []graphicsdriver.DstRegion, indexOffset int, blend graphicsdriver.Blend, uniforms []uint32) error {
-	// Remove bound textures first. This is needed to avoid warnings on the debugger.
-	g.deviceContext.OMSetRenderTargets([]*_ID3D11RenderTargetView{nil}, nil)
-	var srvs [graphics.ShaderSrcImageCount]*_ID3D11ShaderResourceView
-	g.deviceContext.PSSetShaderResources(0, srvs[:])
-
 	dst := g.images[dstID]
+	if dst != g.bound.dst {
+		// A sampled texture may become the next render target. Unbind the
+		// old sources before changing targets, then restore only those used.
+		var empty [graphics.ShaderSrcImageCount]*_ID3D11ShaderResourceView
+		g.deviceContext.PSSetShaderResources(0, empty[:])
+		clear(g.bound.srcs[:])
+		if err := dst.setAsRenderTarget(); err != nil {
+			return err
+		}
+		w, h := dst.internalSize()
+		g.deviceContext.RSSetViewports([]_D3D11_VIEWPORT{{Width: float32(w), Height: float32(h), MaxDepth: 1}})
+		g.bound.dst = dst
+	}
+
+	shader := g.shaders[shaderID]
+	if shader != g.bound.shader {
+		if err := shader.bind(); err != nil {
+			return err
+		}
+		g.bound.shader = shader
+	}
+	if err := shader.uploadUniforms(uniforms); err != nil {
+		return err
+	}
+
 	var srcs [graphics.ShaderSrcImageCount]*image11
 	for i, id := range srcIDs {
-		img := g.images[id]
-		if img == nil {
-			continue
+		srcs[i] = g.images[id]
+	}
+	if srcs != g.bound.srcs {
+		var views [graphics.ShaderSrcImageCount]*_ID3D11ShaderResourceView
+		for i, src := range srcs {
+			if src != nil {
+				view, err := src.getShaderResourceView()
+				if err != nil {
+					return err
+				}
+				views[i] = view
+			}
 		}
-		srcs[i] = img
-	}
-
-	w, h := dst.internalSize()
-	g.deviceContext.RSSetViewports([]_D3D11_VIEWPORT{
-		{
-			TopLeftX: 0,
-			TopLeftY: 0,
-			Width:    float32(w),
-			Height:   float32(h),
-			MinDepth: 0,
-			MaxDepth: 1,
-		},
-	})
-
-	if err := dst.setAsRenderTarget(); err != nil {
-		return err
-	}
-
-	// Set the shader parameters.
-	shader := g.shaders[shaderID]
-	if err := shader.use(uniforms, srcs); err != nil {
-		return err
+		g.deviceContext.PSSetShaderResources(0, views[:])
+		g.bound.srcs = srcs
 	}
 
 	bs, err := g.blendState(blend)
 	if err != nil {
 		return err
 	}
-	g.deviceContext.OMSetBlendState(bs, nil, 0xffffffff)
+	if bs != g.bound.blend {
+		g.deviceContext.OMSetBlendState(bs, nil, 0xffffffff)
+		g.bound.blend = bs
+	}
 
 	for _, dstRegion := range dstRegions {
-		g.deviceContext.RSSetScissorRects([]_D3D11_RECT{
-			{
-				left:   int32(dstRegion.Region.Min.X),
-				top:    int32(dstRegion.Region.Min.Y),
-				right:  int32(dstRegion.Region.Max.X),
-				bottom: int32(dstRegion.Region.Max.Y),
-			},
-		})
+		r := dstRegion.Region
+		rect := _D3D11_RECT{left: int32(r.Min.X), top: int32(r.Min.Y), right: int32(r.Max.X), bottom: int32(r.Max.Y)}
+		if !g.bound.hasScissor || rect != g.bound.scissor {
+			g.deviceContext.RSSetScissorRects([]_D3D11_RECT{rect})
+			g.bound.scissor, g.bound.hasScissor = rect, true
+		}
 		g.deviceContext.DrawIndexed(uint32(dstRegion.IndexCount), uint32(indexOffset), 0)
 		indexOffset += dstRegion.IndexCount
 	}

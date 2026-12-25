@@ -33,6 +33,9 @@ type surface struct {
 	renderer                          *gpu.HostedOpenGLGame
 	input                             []gpu.HostInput
 	frames                            int
+	fbo                               uint32  // of the last render
+	drawn                             Metrics // what the last render was drawn for
+	asked                             bool    // a poll has left its frame to the next render
 	focused, inFrame, closing, closed bool
 	sessionErr                        error // from a session built to measure, for the first frame to report
 	closeCallbacks                    []func()
@@ -156,6 +159,29 @@ func (s *surface) SetTextInputCaret(x, y, width, height int) {
 }
 func (s *surface) ResetTextInput() { s.native.resetIME() }
 
+func (s *surface) endFrame() {
+	s.inFrame = false
+	renderingSurface = nil
+	if s.closing {
+		s.release()
+	}
+	for pending := range deferredSurfaceCloses {
+		delete(deferredSurfaceCloses, pending)
+		pending.release()
+	}
+}
+
+func (s *surface) flushPosted() bool {
+	game, ok := s.session.Game.(interface{ FlushPosted() bool })
+	if !ok || s.closing || s.closed || renderingSurface != nil || s.frames == 0 {
+		return false
+	}
+	renderingSurface, s.inFrame = s, true
+	defer s.endFrame()
+	s.renderer.Activate()
+	return game.FlushPosted()
+}
+
 func (s *surface) render() {
 	if trace.IsEnabled() {
 		defer trace.StartRegion(context.Background(), "fluidui.surface").End()
@@ -173,17 +199,10 @@ func (s *surface) render() {
 	s.inFrame = true
 	renderingSurface = s
 
-	defer func() {
-		s.inFrame = false
-		renderingSurface = nil
-		if s.closing {
-			s.release()
-		}
-		for pending := range deferredSurfaceCloses {
-			delete(deferredSurfaceCloses, pending)
-			pending.release()
-		}
-	}()
+	defer s.endFrame()
+	if s.renderer == nil && linuxPolicy.restoreEGL != nil {
+		linuxPolicy.restoreEGL()
+	}
 	if message, failed := s.native.glError(); failed {
 		s.fail(fmt.Errorf("create GTK OpenGL context: %s", message))
 		return
@@ -205,6 +224,11 @@ func (s *surface) render() {
 			s.fail(fmt.Errorf("wailsui session returned no game"))
 			return
 		}
+		// DISPLAY is usually set on Wayland too. Only the GTK backend
+		// that owns this window knows whether X11 can ever find it.
+		if game, ok := s.session.Game.(interface{ SkipX11Anchor() }); ok && !s.native.usesX11() {
+			game.SkipX11Anchor()
+		}
 		if provider, ok := s.session.Accessibility.(*fluidui.UI); ok {
 			provider.Clipboard = s
 		}
@@ -225,18 +249,21 @@ func (s *surface) render() {
 			return
 		}
 		s.schedule.continuous = s.native.setContinuous
+		s.schedule.flushPosted = s.flushPosted
 		s.schedule.init(s.session.Game, func() {
-			if !s.closed && !s.closing {
+			if !s.closed && !s.closing && !s.poll() {
 				s.native.requestFrame()
 			}
 		})
 	}
 	s.schedule.begin()
+	s.asked = false
 	fbo := framebuffer()
 	if fbo == ^uint32(0) {
 		s.fail(fmt.Errorf("cannot resolve the GTK OpenGL framebuffer"))
 		return
 	}
+	s.fbo, s.drawn = fbo, m
 	if err := s.renderer.Frame(fbo); err != nil {
 		if errors.Is(err, gpu.Termination) {
 			s.fail(nil)
@@ -257,6 +284,39 @@ func (s *surface) render() {
 		s.fail(nil)
 	}
 }
+
+// poll looks at the application's work without a render, and reports whether that was all
+// there was to do. A render draws the whole window again and has the compositor show it,
+// where a timer or an application's Update mostly finds nothing to paint. Input and a
+// change of size nearly always do, so those go straight to a render.
+func (s *surface) poll() bool {
+	if s.asked || s.renderer == nil || s.frames == 0 || s.options.FrameLimit > 0 || len(s.input) > 0 || s.inFrame || renderingSurface != nil ||
+		!s.native.mapped() || s.metrics() != s.drawn {
+		return false
+	}
+	s.inFrame, renderingSurface = true, s
+	defer s.endFrame()
+	batches := s.schedule.postBatches
+	s.schedule.begin()
+	s.native.makeCurrent()
+	paint, err := s.renderer.Poll(s.fbo)
+	if err != nil {
+		if errors.Is(err, gpu.Termination) {
+			err = nil
+		}
+		s.fail(err)
+		return true
+	}
+	if paint {
+		// The frame is the render to come. Until then neither poll again nor allow more
+		// posted work, or callbacks that post more could keep GTK from getting to it.
+		s.asked, s.schedule.postBatches = true, batches
+		return false
+	}
+	s.schedule.afterFrame(false)
+	return true
+}
+
 func (s *surface) fail(err error) {
 	s.err = errors.Join(s.err, err)
 	s.closing = true
@@ -276,6 +336,10 @@ func (s *surface) stop(done func()) {
 	}
 }
 func (s *surface) release() {
+	// A window can be closed without ever getting a render callback.
+	if linuxPolicy.restoreEGL != nil {
+		linuxPolicy.restoreEGL()
+	}
 	s.schedule.close()
 	if s.closed {
 		return

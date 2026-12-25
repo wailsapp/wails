@@ -27,6 +27,9 @@ func newWindow(app *application.App, options WindowOptions) (*Window, error) {
 	if app == nil || options.NewView == nil {
 		return nil, fmt.Errorf("FluidUI requires an app and NewView factory")
 	}
+	if !options.Window.Hidden {
+		gpudraw.PrepareWindowShaders()
+	}
 	var native atomic.Pointer[application.WebviewWindow]
 	var serving atomic.Pointer[func()]
 	closeWindow := func() {
@@ -115,6 +118,9 @@ func newWindow(app *application.App, options WindowOptions) (*Window, error) {
 	return &Window{Native: host.Native, done: host.Done(), failure: host.Err, sized: sized}, nil
 }
 
+// systemFonts shares the tables of the system's fonts between the application's windows.
+var systemFonts gpudraw.FontCache
+
 // What a window's frame has been asked to be. Zero is nothing yet.
 const (
 	frameLight int32 = iota + 1
@@ -165,8 +171,13 @@ func newSession(m wailsui.Metrics, factory func() (*View, error), options applic
 	view.applyDefaults()
 	view.UI.SetHostKeys(uihost.Key{}, keys)
 	stopAutomation = view.startAutomation(options.Title, closeWindow)
-	if reduced, e := stage.SystemReducedMotion(); e == nil {
-		view.UI.ReducedMotion = reduced
+	// Linux reads motion with the other portal settings before the first update.
+	// Keep the separate initial value for a view with its own preference source.
+	prefs := view.host.Preferences
+	if runtime.GOOS != "linux" || prefs != nil && (prefs.Read != nil || prefs.Fields&fluidui.PreferenceReducedMotion == 0) {
+		if reduced, e := stage.SystemReducedMotion(); e == nil {
+			view.UI.ReducedMotion = reduced
+		}
 	}
 	var backend *gpudraw.Backend
 	var activeRenderer *fluidui.Renderer
@@ -180,7 +191,7 @@ func newSession(m wailsui.Metrics, factory func() (*View, error), options applic
 			}
 			return activeRenderer, nil
 		}
-		b, e := gpudraw.NewWithOptions(pw, ph, scale, gpudraw.Options{FontData: view.FontData, MonoFontData: view.MonoFontData, MonoBoldFontData: view.MonoBoldFontData, Smoothing: view.FontSmoothing, SystemFonts: true})
+		b, e := gpudraw.NewWithOptions(pw, ph, scale, gpudraw.Options{FontData: view.FontData, MonoFontData: view.MonoFontData, MonoBoldFontData: view.MonoBoldFontData, Smoothing: view.FontSmoothing, SystemFonts: true, FontCache: &systemFonts})
 		if e != nil {
 			return nil, e
 		}
@@ -197,7 +208,7 @@ func newSession(m wailsui.Metrics, factory func() (*View, error), options applic
 	if err != nil {
 		return session, view, err
 	}
-	game := &viewGame{seeThrough: see, Stage: &stage.Stage{UI: view.UI, Renderer: renderer, Width: m.Width, Height: m.Height, ResizeRendererWithScale: create, PaintOnDemand: true}, view: view, frame: frame}
+	game := &viewGame{seeThrough: see, Stage: &stage.Stage{UI: view.UI, Renderer: renderer, Width: m.Width, Height: m.Height, ResizeRendererWithScale: create, PaintOnDemand: true, PresentTarget: true}, view: view, frame: frame}
 	game.Preferences = view.host.Preferences
 	ownsTheme := view.OnSystemPreferences != nil
 	if game.Preferences == nil && ownsTheme {
@@ -208,14 +219,11 @@ func newSession(m wailsui.Metrics, factory func() (*View, error), options applic
 		fields := fluidui.PreferenceHighContrast | fluidui.PreferenceReducedMotion | fluidui.PreferenceTextScale | fluidui.PreferenceLocale | fluidui.PreferenceWeekStart | fluidui.PreferenceHourCycle
 		game.Preferences = stage.FollowSystemPreferences(view.Theme, view.Theme, fields)
 	}
-	if game.Preferences.Read == nil {
+	if game.Preferences.Read == nil && (runtime.GOOS == "darwin" || runtime.GOOS == "ios") {
+		// AppKit and UIKit are read on the main thread.
 		game.Preferences.Read = func() (p fluidui.SystemPreferences, err error) {
-			// AppKit and UIKit are read on the main thread.
-			if runtime.GOOS == "darwin" || runtime.GOOS == "ios" {
-				application.InvokeSync(func() { p, err = systemprefs.Read() })
-				return
-			}
-			return systemprefs.Read()
+			application.InvokeSync(func() { p, err = systemprefs.Read() })
+			return
 		}
 	}
 	previousChange := game.Preferences.OnChange
@@ -229,9 +237,12 @@ func newSession(m wailsui.Metrics, factory func() (*View, error), options applic
 	}
 	game.FrameObserver = func(m stage.FrameMetrics) {
 		if m.Repainted {
+			if game.quietFrames > 0 {
+				resting.busy()
+			}
 			game.quietFrames = 0
-		} else {
-			game.quietFrames++
+		} else if game.quietFrames++; game.quietFrames == settledFrames {
+			resting.rest()
 		}
 		if view.host.FrameObserver != nil {
 			view.host.FrameObserver(m)
@@ -336,7 +347,11 @@ func (g *viewGame) notifyLayout(width, height int) error {
 // changes what is measured, so it goes in first rather than with the first frame.
 func (g *viewGame) contentSize(width, height int) (int, int) {
 	if preferences := g.Preferences; preferences != nil && !g.measured {
-		if current, err := preferences.Read(); err == nil {
+		read := preferences.Read
+		if read == nil { // the binding reads the system itself, once frames start
+			read = systemprefs.Read
+		}
+		if current, err := read(); err == nil {
 			_ = preferences.Apply(g.Stage, current)
 		}
 	}
@@ -410,11 +425,14 @@ func (g *viewGame) Update() error {
 // at, whether a timer, a held button or an application callback, polls at pollDelay
 // until it changes something, whatever the display could do.
 func (g *viewGame) NextFrameDelay() time.Duration {
-	if g.invalidateRequested.Load() || g.quietFrames < 2 {
+	if g.invalidateRequested.Load() || g.quietFrames < settledFrames {
 		return 0
 	}
 	return g.view.quietDelay(g.FramePending())
 }
+
+// settledFrames is how many frames in a row that paint nothing make a window settled.
+const settledFrames = 2
 
 // quietDelay is the wait of a view that painted nothing lately. pending is toolkit
 // work that has to be looked at.
@@ -434,14 +452,19 @@ func (v *View) quietDelay(pending bool) time.Duration {
 	return -1
 }
 
-// pollDelay is how often to look at work that is not moving. Linux polls on its frame
-// clock, as it always has.
-func pollDelay() time.Duration {
-	if runtime.GOOS == "linux" {
-		return 0
+// pollDelay is how often to look at work that is not moving.
+func pollDelay() time.Duration { return time.Second / 60 }
+
+// FlushPosted lets the native event loop service worker callbacks while
+// waiting for the next refresh. The wake already requested a full update.
+func (g *viewGame) FlushPosted() bool {
+	if !g.UI.FlushPosted(uihost.Key{}) {
+		return false
 	}
-	return time.Second / 60
+	g.invalidateRequested.Store(true)
+	return true
 }
+
 func (g *viewGame) SetFrameWake(wake func()) {
 	g.view.setWake(func() { g.invalidateRequested.Store(true); wake() })
 	if g.Preferences != nil {

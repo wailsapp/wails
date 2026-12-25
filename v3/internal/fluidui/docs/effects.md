@@ -58,10 +58,10 @@ This reads [NSWorkspace on macOS](https://developer.apple.com/documentation/appk
 [client-area animation settings on Windows](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-systemparametersinfow),
 the browser's `prefers-reduced-motion` media query, or the
 [Linux settings portal](https://flatpak.github.io/xdg-desktop-portal/docs/doc-org.freedesktop.portal.Settings.html).
-Linux requires `gdbus` and a portal implementing `reduced-motion`; the query has
-a 500 ms timeout. An unavailable preference returns an error. This is a one-shot
-read, not an OS change subscription; applications retain control of the explicit
-preference. The main gallery initialises from it and provides a manual override.
+Linux reads `reduced-motion` over D-Bus and falls back to GNOME’s
+`enable-animations` if available. The portal call has a 500 ms timeout.
+An unavailable preference returns an error. The call reads the setting once.
+Applications retain control of the explicit preference. The main gallery initialises from it and provides a manual override.
 
 Custom hosts advance `UI.AnimationTime` in seconds, call `UI.StepEffects()` after
 input, and repaint when it returns true. The Ebitengine adapter calls it

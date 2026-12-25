@@ -48,37 +48,23 @@ func (mv mvar) getVar(tag Tag, coords []VarCoord) float32 {
 // ---------------------------------- gvar ----------------------------------
 
 type gvar struct {
-	sharedTuples         [][]VarCoord       // with size tupleCount x axisCount
-	variations           [][]tupleVariation // with length glyphCount
-	sharedTupleActiveIdx []int              // with length tupleCount
+	table                tables.LazyGvar
+	sharedTuples         [][]VarCoord // with size tupleCount x axisCount
+	sharedTupleActiveIdx []int        // with length tupleCount
 }
 
-func newGvar(table tables.Gvar, glyf tables.Glyf) (gvar, error) {
-	if len(table.GlyphVariationDatas) != len(glyf) {
+func newGvar(table tables.LazyGvar, glyphCount int) (gvar, error) {
+	if table.Len() != glyphCount {
 		return gvar{}, fmt.Errorf("invalid 'gvar' table: mismatch in glyphs count")
 	}
 
 	out := gvar{
+		table:                table,
 		sharedTuples:         make([][]VarCoord, len(table.SharedTuples.SharedTuples)),
-		variations:           make([][]tupleVariation, len(table.GlyphVariationDatas)),
 		sharedTupleActiveIdx: make([]int, len(table.SharedTuples.SharedTuples)),
 	}
 	for i, ts := range table.SharedTuples.SharedTuples {
 		out.sharedTuples[i] = ts.Values
-	}
-	for i, vs := range table.GlyphVariationDatas {
-		tvs := make([]tupleVariation, len(vs.TupleVariationHeaders))
-		for j, header := range vs.TupleVariationHeaders {
-			tvs[j].TupleVariationHeader = header
-		}
-
-		pointsNumberCountAll := pointNumbersCount(glyf[i]) + phantomCount
-		err := parseGlyphVariationSerializedData(vs.SerializedData,
-			vs.HasSharedPointNumbers(), pointsNumberCountAll, false, tvs)
-		if err != nil {
-			return out, err
-		}
-		out.variations[i] = tvs
 	}
 
 	// For shared tuples that only have one axis active, share the index of
@@ -98,6 +84,22 @@ func newGvar(table tables.Gvar, glyf tables.Glyf) (gvar, error) {
 		out.sharedTupleActiveIdx[i] = idx
 	}
 
+	return out, nil
+}
+
+// glyphVariations parses how one glyph varies. pointCount includes the phantom points.
+func (gvar gvar) glyphVariations(glyph gID, pointCount int) ([]tupleVariation, error) {
+	vs, err := gvar.table.Glyph(glyph)
+	if err != nil {
+		return nil, err
+	}
+	out := make([]tupleVariation, len(vs.TupleVariationHeaders))
+	for i, header := range vs.TupleVariationHeaders {
+		out[i].TupleVariationHeader = header
+	}
+	if err := parseGlyphVariationSerializedData(vs.SerializedData, vs.HasSharedPointNumbers(), pointCount, false, out); err != nil {
+		return nil, err
+	}
 	return out, nil
 }
 
@@ -200,6 +202,11 @@ func parseGlyphVariationSerializedData(data []byte, hasSharedPoints bool, pointN
 			pointCount = len(privatePointNumbers)
 		}
 
+		for _, point := range privatePointNumbers {
+			if !isCvar && int(point) >= pointNumbersCountAll {
+				return fmt.Errorf("invalid glyph variation point number %d of %d", point, pointNumbersCountAll)
+			}
+		}
 		out[i].pointNumbers = privatePointNumbers
 
 		if !isCvar {
@@ -334,11 +341,11 @@ func unpackDeltas(data []byte, pointNumbersCount int) ([]int16, error) {
 }
 
 // update `points` in place
-func (gvar gvar) applyDeltasToPoints(glyph gID, coords []VarCoord, points []contourPoint) {
+func (gvar gvar) applyDeltasToPoints(varData []tupleVariation, coords []VarCoord, points []contourPoint) {
 	// adapted from harfbuzz/src/hb-ot-var-gvar-table.hh
 	const phantomOnly = false
 
-	if int(glyph) >= len(gvar.variations) { // should not happend
+	if len(varData) == 0 {
 		return
 	}
 
@@ -347,7 +354,6 @@ func (gvar gvar) applyDeltasToPoints(glyph gID, coords []VarCoord, points []cont
 	// flag is used to indicate referenced point
 	deltas := make([]contourPoint, len(points))
 
-	varData := gvar.variations[glyph]
 	for _, tuple := range varData {
 		scalar := tuple.calculateScalar(coords, gvar.sharedTuples, gvar.sharedTupleActiveIdx)
 		if scalar == 0 {

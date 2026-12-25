@@ -30,7 +30,8 @@ func newView() (*window.View, error) {
 	if err != nil {
 		return nil, err
 	}
-	shown := &window.View{UI: d.UI, Update: d.Tick, Close: d.Close}
+	shown := &window.View{UI: d.UI, Update: d.Tick, NextUpdate: d.NextUpdate, Close: d.Close}
+	d.SetConsoleWake(shown.Invalidate)
 	shown.FollowSystemTheme(gallery.Theme(false), gallery.Theme(true))
 	shown.OnThemeFrame = func(theme fluidui.Theme) { d.SetThemeState(theme.Dark) }
 	d.SetOnTheme(func(dark bool) { shown.Theme = gallery.Theme(dark) })

@@ -57,6 +57,7 @@ type surface struct {
 	selection          hostedIMESelection
 	caret              rect
 	drawn              [2]int // the size in pixels the last frame was drawn for
+	redraw             bool   // the window may have lost its picture; main thread
 }
 
 func newSurface(window *application.WebviewWindow, result *Window, options Options) (_ *surface, err error) {
@@ -109,10 +110,23 @@ func newSurface(window *application.WebviewWindow, result *Window, options Optio
 		notification := objc.Send[objc.ID](objc.ID(objc.GetClass("NSString")), sel("stringWithUTF8String:"), name)
 		objc.Send[struct{}](center, sel("addObserver:selector:name:object:"), host.view, sel("fluiduiWake:"), notification, host.native)
 	}
+	// A display can wake without a key-window or occlusion change. Ask for
+	// the retained picture again even if the application has nothing to paint.
+	workspace := workspaceNotificationCenter()
+	for _, name := range []string{"NSWorkspaceDidWakeNotification", "NSWorkspaceScreensDidWakeNotification"} {
+		notification := objc.Send[objc.ID](objc.ID(objc.GetClass("NSString")), sel("stringWithUTF8String:"), name)
+		objc.Send[struct{}](workspace, sel("addObserver:selector:name:object:"), host.view, sel("fluiduiWake:"), notification, objc.ID(0))
+	}
 	host.followDisplay()
+	host.schedule.flushPosted = host.flushPosted
 	host.schedule.init(host.session.Game, host.frame)
 	host.schedule.wake()
 	return host, nil
+}
+
+func workspaceNotificationCenter() objc.ID {
+	workspace := objc.Send[objc.ID](objc.ID(objc.GetClass("NSWorkspace")), sel("sharedWorkspace"))
+	return objc.Send[objc.ID](workspace, sel("notificationCenter"))
 }
 
 // displayStall is how long a window that wants frames waits for a display link before
@@ -316,6 +330,7 @@ func (s *surface) stop() error {
 	s.closed = true
 	center := objc.Send[objc.ID](objc.ID(objc.GetClass("NSNotificationCenter")), sel("defaultCenter"))
 	objc.Send[struct{}](center, sel("removeObserver:"), s.view)
+	objc.Send[struct{}](workspaceNotificationCenter(), sel("removeObserver:"), s.view)
 	if s.renderer != nil {
 		s.renderer.Activate()
 	}
@@ -356,7 +371,9 @@ func (s *surface) NextFrame() gpu.HostFrame {
 		s.input = append(s.input, gpu.HostInput{Kind: "pointer", X: pointer.X, Y: pointer.Y})
 		s.mu.Unlock()
 		x, y := s.window.Position()
-		state = gpu.HostFrame{Width: float64(m.Width), Height: float64(m.Height), PixelWidth: m.PixelWidth, PixelHeight: m.PixelHeight, Scale: m.Scale, X: x, Y: y, Visible: s.opening || objc.Send[bool](s.native, sel("isVisible")), Focused: objc.Send[bool](s.native, sel("isKeyWindow")), Minimized: objc.Send[bool](s.native, sel("isMiniaturized")), Maximized: objc.Send[bool](s.native, sel("isZoomed")), Fullscreen: objc.Send[uintptr](s.native, sel("styleMask"))&(1<<14) != 0}
+		redraw := s.redraw || s.opening
+		s.redraw = false
+		state = gpu.HostFrame{Redraw: redraw, Width: float64(m.Width), Height: float64(m.Height), PixelWidth: m.PixelWidth, PixelHeight: m.PixelHeight, Scale: m.Scale, X: x, Y: y, Visible: s.opening || objc.Send[bool](s.native, sel("isVisible")), Focused: objc.Send[bool](s.native, sel("isKeyWindow")), Minimized: objc.Send[bool](s.native, sel("isMiniaturized")), Maximized: objc.Send[bool](s.native, sel("isZoomed")), Fullscreen: objc.Send[uintptr](s.native, sel("styleMask"))&(1<<14) != 0}
 	})
 	s.mu.Lock()
 	defer s.mu.Unlock()

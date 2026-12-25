@@ -144,13 +144,16 @@ func (w *hostedWindow) beginFrame() (HostFrame, error) {
 // frames, so this never enters Ebitengine's pacing, and each native frame takes one
 // input snapshot for its own window: a global fixed-step clock would let the first
 // window consume every tick.
-func (w *hostedWindow) update(graphics graphicsdriver.Graphics, s HostFrame) error {
-	_, err := w.context.updateFrameImpl(graphics, 1, s.Width, s.Height, s.PixelWidth, s.PixelHeight, s.Scale, w.backend.UserInterface, true)
-	return err
+//
+// present is false for a frame that is the same as the last one presented, which unpainted
+// allows to be left out.
+func (w *hostedWindow) update(graphics graphicsdriver.Graphics, s HostFrame, unpainted unpaintedFrame) (present bool, err error) {
+	w.context.unpainted = unpainted
+	return w.context.updateFrameImpl(graphics, 1, s.Width, s.Height, s.PixelWidth, s.PixelHeight, s.Scale, w.backend.UserInterface, true)
 }
 
 // submit flushes the frame. A capture reads the finished frame before it is presented.
-func submitHostedFrame(graphics graphicsdriver.Graphics, capture *image.RGBA) error {
+func submitHostedFrame(graphics graphicsdriver.Graphics, capture *image.RGBA, present bool) error {
 	if capture != nil {
 		if err := atlas.FlushCommands(graphics, false); err != nil {
 			return err
@@ -162,7 +165,16 @@ func submitHostedFrame(graphics graphicsdriver.Graphics, capture *image.RGBA) er
 			return err
 		}
 	}
-	return atlas.FlushCommands(graphics, true)
+	return atlas.FlushCommands(graphics, present)
+}
+
+// unpaintedFor is what a frame with nothing to paint does, on a system whose windows keep
+// the last picture presented to them.
+func unpaintedFor(s HostFrame, capture *image.RGBA) unpaintedFrame {
+	if s.Redraw || capture != nil {
+		return unpaintedPresents
+	}
+	return unpaintedSkips
 }
 
 // captureImage sizes a capture of the window's next frame. It keeps any input

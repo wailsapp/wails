@@ -2,7 +2,32 @@
 
 package wailsui
 
-import "testing"
+import (
+	"os"
+	"testing"
+)
+
+func TestGTKGLDefaultAvoidsVulkanAndRespectsOverrides(t *testing.T) {
+	t.Setenv("GSK_RENDERER", "")
+	t.Setenv("GDK_DISABLE", "dmabuf")
+	configureGTKRenderer(true)
+	if os.Getenv("GDK_DISABLE") != "dmabuf" {
+		t.Fatal("overwrote the user's GDK settings")
+	}
+	if err := os.Unsetenv("GDK_DISABLE"); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("GSK_RENDERER", "vulkan")
+	configureGTKRenderer(true)
+	if _, set := os.LookupEnv("GDK_DISABLE"); set {
+		t.Fatal("disabled the renderer requested by the user")
+	}
+	t.Setenv("GSK_RENDERER", "")
+	configureGTKRenderer(true)
+	if os.Getenv("GSK_RENDERER") != "gl" || os.Getenv("GDK_DISABLE") != "vulkan" {
+		t.Fatal("default OpenGL window still initialises Vulkan")
+	}
+}
 
 func TestGTKIsAskedForItsOpenGLRendererOnlyWithNVIDIA(t *testing.T) {
 	for _, c := range []struct {

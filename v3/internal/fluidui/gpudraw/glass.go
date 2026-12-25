@@ -65,7 +65,14 @@ func growGlassTarget(target **gpu.Image, width, height int) {
 		width, height = max(width, old.X), max(height, old.Y)
 		(*target).Dispose()
 	}
-	*target = gpu.NewImage((width+63)/64*64, (height+63)/64*64)
+	*target = newTarget((width+63)/64*64, (height+63)/64*64)
+}
+
+// newTarget makes a scratch image to draw into. A large one on an atlas can keep the
+// entire page alive after the effect ends if even one small neighbour is still in use, and
+// the page doubles in size to fit it.
+func newTarget(width, height int) *gpu.Image {
+	return gpu.NewImageWithOptions(image.Rect(0, 0, width, height), &gpu.NewImageOptions{Unmanaged: width*height >= largeGroupPixels})
 }
 
 func glassOptics(options fluidui.GlassOptions) (thickness, bevel float64) {
@@ -114,7 +121,7 @@ func (b *Backend) captureGlassBackdrop(area image.Rectangle) {
 	b.glass.snapshot.Clear()
 	b.captureGlassLayer(b.target, image.Point{}, area)
 	for depth := 0; depth < b.groupDepth; depth++ {
-		b.captureGlassLayer(b.groups[depth], b.groupOrigins[depth], area)
+		b.captureGlassLayer(b.groups[depth], b.groupScopes[depth].origin, area)
 	}
 }
 
@@ -233,6 +240,13 @@ func (b *Backend) DrawLiquidGlass(bounds fluidui.Rect, options fluidui.GlassOpti
 func (b *Backend) DrawLiquidGlassGroup(regions []fluidui.GlassRegion, options fluidui.GlassOptions) bool {
 	if b.closed || options.ReducedTransparency || !finite(options.Interaction.X) || !finite(options.Interaction.Y) {
 		return false
+	}
+	if b.shared.glass == nil {
+		shaders, err := newGlassShaders()
+		if err != nil {
+			return false
+		}
+		b.shared.glass = shaders
 	}
 	if b.recording() {
 		call := &glassCall{regions: append([]fluidui.GlassRegion(nil), regions...), options: options}

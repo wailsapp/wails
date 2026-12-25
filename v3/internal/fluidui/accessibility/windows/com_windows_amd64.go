@@ -77,18 +77,39 @@ type element struct {
 
 func newElement(n *nativeAdapter, id fluidui.AccessibilityID) *element {
 	vtableOnce.Do(initVtables)
-	e := &element{native: n, id: id, active: true, refs: 1}
-	e.pin.Pin(e)
-	registry.Lock()
-	for i := range e.interfaces {
-		e.interfaces[i] = uintptr(unsafe.Pointer(&vtables[i][0]))
-		registry.values[e.address(i)] = e
-	}
-	registry.Unlock()
-	return e
+	return &element{native: n, id: id, active: true, refs: 1}
 }
 
-func (e *element) address(i int) uintptr { return uintptr(unsafe.Pointer(&e.interfaces[i])) }
+// Most rows in a virtual list leave the viewport before a client asks for
+// them. Pin the COM interfaces and register their addresses only when an
+// address actually escapes to UI Automation.
+func (e *element) address(i int) uintptr {
+	registry.Lock()
+	defer registry.Unlock()
+	if e.interfaces[0] == 0 {
+		e.pin.Pin(e)
+		for j := range e.interfaces {
+			e.interfaces[j] = uintptr(unsafe.Pointer(&vtables[j][0]))
+			registry.values[e.rawAddress(j)] = e
+		}
+	}
+	return e.rawAddress(i)
+}
+
+// rawAddress requires registry.Mutex and a pinned element.
+func (e *element) rawAddress(i int) uintptr { return uintptr(unsafe.Pointer(&e.interfaces[i])) }
+
+// A queued notification can own a reference before it calls address.
+// Keep the normal disconnect path for these and all exposed providers.
+func (e *element) disconnect() {
+	registry.Lock()
+	exposed := e.interfaces[0] != 0 || e.refs > 1
+	registry.Unlock()
+	if exposed {
+		disconnectProvider.Call(e.address(simpleInterface))
+	}
+	e.release()
+}
 
 func lookup(address uintptr) *element {
 	registry.Lock()
@@ -109,9 +130,9 @@ func (e *element) release() uint32 {
 	registry.Lock()
 	e.refs--
 	refs := e.refs
-	if refs == 0 {
+	if refs == 0 && e.interfaces[0] != 0 {
 		for i := range e.interfaces {
-			delete(registry.values, e.address(i))
+			delete(registry.values, e.rawAddress(i))
 		}
 		e.pin.Unpin()
 	}
@@ -231,7 +252,7 @@ func withElement(this uintptr, f func(*element, fluidui.AccessibilityNode) uintp
 	if a.closed || !e.active {
 		return uiaUnavailable
 	}
-	return f(e, a.snapshot.nodes[e.id])
+	return f(e, a.snapshot.node(e.id))
 }
 
 func comOptions(this, out uintptr) uintptr {

@@ -1,6 +1,7 @@
-package gpudraw
+// Package windowshader shares the window shaders with the Direct3D bytecode generator.
+package windowshader
 
-const clipShader = `
+const Clip = `
 //kage:unit pixels
 package main
 
@@ -33,7 +34,7 @@ func clipCoverage(p vec2) float {
 }
 `
 
-const shapeShader = clipShader + `
+const Shape = Clip + `
 func segmentDistance(p, a, b vec2) float {
 	delta := b-a
 	u := clamp(dot(p-a, delta)/max(dot(delta,delta), 0.000001), 0, 1)
@@ -65,7 +66,7 @@ func Fragment(position vec4, local vec2, color vec4, shape vec4) vec4 {
 }
 `
 
-const textureShader = clipShader + `
+const Texture = Clip + `
 func Fragment(position vec4, texel vec2, color vec4, sampling vec4) vec4 {
 	if sampling.x > 0 {
 		return imageSrc0At(floor(texel)+vec2(0.5)) * color * clipCoverage(position.xy-imageDstOrigin()+TargetOrigin)
@@ -88,7 +89,7 @@ func Fragment(position vec4, texel vec2, color vec4, sampling vec4) vec4 {
 // nonnegative half-widths, segment lengths and polygon tags of shape vertices.
 // -1 filters and -2 copies nearest; every shape parameter remains unchanged.
 // Legacy shaders above remain independent pixel references for this path.
-const mixedTextureShader = clipShader + `
+const MixedTexture = Clip + `
 func segmentDistance(p, a, b vec2) float {
 	delta := b-a
 	u := clamp(dot(p-a, delta)/max(dot(delta,delta), 0.000001), 0, 1)

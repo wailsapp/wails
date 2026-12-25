@@ -13,6 +13,7 @@ import (
 
 func checkNativeCapabilityChanges(t *testing.T, ctx context.Context, adapter *Adapter, client *dbus.Conn) {
 	t.Helper()
+	checkNativeLateAction(t, ctx, adapter, client)
 	match := []dbus.MatchOption{dbus.WithMatchSender(adapter.BusName())}
 	if err := client.AddMatchSignal(match...); err != nil {
 		t.Fatal(err)
@@ -107,5 +108,31 @@ func nativeCapabilityEvents(t *testing.T, ctx context.Context, signals <-chan *d
 		case <-ctx.Done():
 			t.Fatal(ctx.Err())
 		}
+	}
+}
+
+// A virtual row may become actionable without changing its identity.
+// Exercise the exported methods with another client, beyond GetInterfaces.
+func checkNativeLateAction(t *testing.T, ctx context.Context, adapter *Adapter, client *dbus.Conn) {
+	t.Helper()
+	node := fluidui.AccessibilityNode{ID: 502, Role: fluidui.AccessibilityButton}
+	path := nodePath(node.ID)
+	object := client.Object(adapter.BusName(), path)
+	if err := adapter.Publish([]fluidui.AccessibilityNode{node}); err != nil {
+		t.Fatal(err)
+	}
+	if call := object.CallWithContext(ctx, actionInterface+".GetActions", 0); call.Err == nil {
+		t.Fatal("registered action methods on a row with no actions")
+	}
+	node.Actions = fluidui.AccessibilityActivate
+	if err := adapter.Publish([]fluidui.AccessibilityNode{node}); err != nil {
+		t.Fatal(err)
+	}
+	var actions []actionInfo
+	if err := object.CallWithContext(ctx, actionInterface+".GetActions", 0).Store(&actions); err != nil || len(actions) != 1 {
+		t.Fatalf("newly advertised action was unavailable: %v, %v", actions, err)
+	}
+	if err := adapter.Publish(nil); err != nil {
+		t.Fatal(err)
 	}
 }

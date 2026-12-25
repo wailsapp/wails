@@ -19,7 +19,7 @@ func inkCentre(t *testing.T, b *Backend, r *fluidui.Renderer, skin fluidui.Skin,
 	defer app.Close()
 	app.SetSkin(skin)
 	app.MeasureWidget = r.MeasureWidget
-	if err := app.AddTree(fluidui.FlexColumn("root", element).Size(width, height)); err != nil {
+	if err := app.AddTree(fluidui.FlexColumn(element).ID("root").Size(width, height)); err != nil {
 		t.Fatal(err)
 	}
 	if err := app.Layout(fluidui.Rect{W: width, H: height}); err != nil {
@@ -85,9 +85,9 @@ func TestInputTextSitsLevelWithButtonText(t *testing.T) {
 					b.Close()
 					t.Fatal(err)
 				}
-				input := inkCentre(t, b, r, family.Skin, fluidui.Input("c").Value("HHHHHH"), width, height, scale)
-				placeholder := inkCentre(t, b, r, family.Skin, fluidui.Input("c").Placeholder("HHHHHH"), width, height, scale)
-				button := inkCentre(t, b, r, family.Skin, fluidui.Button("c", "HHHHHH"), width, height, scale)
+				input := inkCentre(t, b, r, family.Skin, fluidui.Input().ID("c").Value("HHHHHH"), width, height, scale)
+				placeholder := inkCentre(t, b, r, family.Skin, fluidui.Input().ID("c").Placeholder("HHHHHH"), width, height, scale)
+				button := inkCentre(t, b, r, family.Skin, fluidui.Button("HHHHHH").ID("c"), width, height, scale)
 				t.Logf("%s %gx %g wide: input %+.2f placeholder %+.2f button %+.2f", name, scale, width, input, placeholder, button)
 				if math.Abs(input) > .75 || math.Abs(placeholder) > .75 {
 					t.Errorf("%s %gx %g wide: input text is %+.2f px from centre, placeholder %+.2f", name, scale, width, input, placeholder)

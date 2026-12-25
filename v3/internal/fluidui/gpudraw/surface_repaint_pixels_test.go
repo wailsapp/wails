@@ -39,7 +39,7 @@ func TestDrawSurfaceMatchesAFullDraw(t *testing.T) {
 			// opaque canvas, with a rounded translucent card and text on it
 			texture := gpu.NewImage(240, 170)
 			defer texture.Dispose()
-			page := fluidui.NewEmbeddedSurface("page", fluidui.EmbeddedSurfaceProps{Paint: func(r *fluidui.Renderer, bounds fluidui.Rect) {
+			page := fluidui.NewEmbeddedSurface(fluidui.EmbeddedSurfaceProps{Paint: func(r *fluidui.Renderer, bounds fluidui.Rect) {
 				shade := uint8(40 + step*23)
 				texture.Fill(color.NRGBA{R: shade, G: 200 - shade/2, B: uint8(90 + step*7), A: 255})
 				_ = r.WithGPU(uihost.Key{}, func(g uihost.Backend[fluidui.Rect]) error {
@@ -49,22 +49,24 @@ func TestDrawSurfaceMatchesAFullDraw(t *testing.T) {
 				r.Fill(card, 8, color.NRGBA{R: 255, G: 255, B: 255, A: 150})
 				r.Border(card, 8, 1, color.NRGBA{A: 90})
 				r.Text(fluidui.Rect{X: card.X + 6, Y: card.Y + 6, W: 80, H: 20}, fmt.Sprintf("frame %d", step), 14, 500, color.NRGBA{A: 255}, false)
-			}}).WithBounds(fluidui.Rect{X: 100.4, Y: 40.3, W: 240.6, H: 170.35})
+			}}).ID("page").
+				WithBounds(fluidui.Rect{X: 100.4, Y: 40.3, W: 240.6, H: 170.35})
 
 			err = u.AddTree(
-				fluidui.NewLabel("title", "FluidUI browser").WithBounds(fluidui.Rect{X: 8, Y: 8, W: 200, H: 24}),
-				fluidui.NewButton("back", "Back", fluidui.ButtonProps{}).WithBounds(fluidui.Rect{X: 8, Y: 40, W: 80, H: 32}),
-				fluidui.NewButton("forward", "Forward", fluidui.ButtonProps{}).WithBounds(fluidui.Rect{X: 8, Y: 80, W: 80, H: 32}),
-				fluidui.NewLabel("left", "Sidebar text\nthat is not\nthe page").WithBounds(fluidui.Rect{X: 8, Y: 130, W: 88, H: 80}),
+				fluidui.NewLabel("FluidUI browser").ID("title").WithBounds(fluidui.Rect{X: 8, Y: 8, W: 200, H: 24}),
+				fluidui.NewButton("Back", fluidui.ButtonProps{}).ID("back").WithBounds(fluidui.Rect{X: 8, Y: 40, W: 80, H: 32}),
+				fluidui.NewButton("Forward", fluidui.ButtonProps{}).ID("forward").WithBounds(fluidui.Rect{X: 8, Y: 80, W: 80, H: 32}),
+				fluidui.NewLabel("Sidebar text\nthat is not\nthe page").ID("left").WithBounds(fluidui.Rect{X: 8, Y: 130, W: 88, H: 80}),
 				page,
 				// over the page's right edge, painted after it: a button with the keyboard's focus ring and
 				// a card with a soft shadow that spreads onto the page
-				fluidui.NewButton("over", "Over", fluidui.ButtonProps{}).WithBounds(fluidui.Rect{X: 330, Y: 60, W: 70, H: 30}),
-				fluidui.NewCustom("shadow", func(r *fluidui.Renderer, bb fluidui.Rect) {
+				fluidui.NewButton("Over", fluidui.ButtonProps{}).ID("over").WithBounds(fluidui.Rect{X: 330, Y: 60, W: 70, H: 30}),
+				fluidui.NewCustom(func(r *fluidui.Renderer, bb fluidui.Rect) {
 					r.Shadow(bb, 10, 24, color.NRGBA{A: 110})
 					r.Fill(bb, 10, color.NRGBA{R: 250, G: 250, B: 250, A: 255})
-				}).WithBounds(fluidui.Rect{X: 336, Y: 140, W: 70, H: 50}),
-				fluidui.NewLabel("status", "Ready").WithBounds(fluidui.Rect{X: 8, Y: 270, W: 300, H: 20}),
+				}).ID("shadow").
+					WithBounds(fluidui.Rect{X: 336, Y: 140, W: 70, H: 50}),
+				fluidui.NewLabel("Ready").ID("status").WithBounds(fluidui.Rect{X: 8, Y: 270, W: 300, H: 20}),
 			)
 			if err != nil {
 				t.Fatal(err)

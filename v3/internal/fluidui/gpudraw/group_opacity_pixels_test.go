@@ -129,3 +129,70 @@ func TestGroupOpacityRetainsBatchingAndTargets(t *testing.T) {
 		t.Fatalf("group batching/target reuse changed: %+v", got)
 	}
 }
+
+func TestLargeOpacityTargetReappearsAtViewportEdge(t *testing.T) {
+	// A non-power-of-two viewport and nested groups exercise both texture
+	// coordinates and the last visible pixels after scratch storage is freed.
+	const w, h = 1301, 853
+	b, err := New(w, h, 1, "../assets/Inter.ttf")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer b.Close()
+	for _, visible := range []bool{true, false, true} {
+		b.BeginFrame()
+		b.Clear(color.Black)
+		if visible {
+			b.Opacity(.5, func() {
+				b.Opacity(.5, func() {
+					b.Fill(fluidui.Rect{X: w - 9, Y: h - 9, W: 9, H: 9}, 0, color.NRGBA{R: 255, A: 255})
+				})
+			})
+		}
+		b.EndFrame()
+		pixels := textImagePixels(b.Image())
+		last := pixels[len(pixels)-4:]
+		if (!visible && last[0] != 0) || (visible && (last[0] < 63 || last[0] > 65)) || last[3] != 255 {
+			t.Fatalf("visible=%v, bottom right pixel %v", visible, last)
+		}
+		if x, y, n, _ := b.VerifyFrame(); n != 0 {
+			t.Fatalf("%d channel differences from full replay starting at (%d, %d)", n, x, y)
+		}
+	}
+}
+
+func TestOpacityCopyMatchesComposition(t *testing.T) {
+	for _, scale := range []float64{1, 1.25, 1.5, 2} {
+		b, err := New(int(80*scale), int(60*scale), scale, "../assets/Inter.ttf")
+		if err != nil {
+			t.Fatal(err)
+		}
+		draw := func(matrix [6]float64) []byte {
+			b.Clear(color.NRGBA{R: 49, G: 44, B: 53, A: 190})
+			box := fluidui.Rect{X: 9.25, Y: 4.5, W: 55.5, H: 47.75}
+			b.Clip(box, 6, func() {
+				b.Compose(box, fluidui.Composition{Opacity: .451, Matrix: matrix}, func() {
+					b.Fill(box, 0, color.NRGBA{R: 138, B: 210, A: 229})
+					b.Opacity(.617, func() {
+						b.Fill(fluidui.Rect{X: 19.5, Y: 8.25, W: 38, H: 23}, 3, color.NRGBA{R: 8, G: 160, A: 122})
+					})
+				})
+			})
+			return textImagePixels(b.Image())
+		}
+		got := draw([6]float64{})
+		if b.shared.composition != nil {
+			t.Fatal("opacity compiled the transition shader")
+		}
+		want := draw([6]float64{1, 0, 0, 1, 0, 0})
+		if b.shared.composition == nil {
+			t.Fatal("reference did not exercise the full shader")
+		}
+		for i, x := range got {
+			if d := int(x) - int(want[i]); d > 1 || d < -1 {
+				t.Fatalf("scale %g, byte %d: got %d, want %d", scale, i, x, want[i])
+			}
+		}
+		b.Close()
+	}
+}

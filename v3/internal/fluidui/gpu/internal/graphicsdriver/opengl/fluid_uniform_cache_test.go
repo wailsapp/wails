@@ -59,3 +59,22 @@ func TestUniformsSurviveProgramSwitches(t *testing.T) {
 		t.Fatal("reset kept cached values")
 	}
 }
+
+func TestCompletedFramesReuseEmptyUniformStorage(t *testing.T) {
+	var state openGLState
+	value := []uint32{7}
+	frame := func() {
+		u := state.uniformsOf(1)
+		if u.values == nil {
+			u.values = make([][]uint32, 12)
+		}
+		if u.values[11] != nil || u.samplers[0] != -1 {
+			t.Fatal("uniform data leaked across frames")
+		}
+		u.values[11], u.samplers[0] = value, 1
+		state.resetLastUniforms()
+	}
+	if n := testing.AllocsPerRun(100, frame); n != 0 {
+		t.Fatalf("repeated frame allocated %g times to cache uniforms", n)
+	}
+}

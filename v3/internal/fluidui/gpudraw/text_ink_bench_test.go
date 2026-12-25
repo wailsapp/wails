@@ -35,3 +35,33 @@ func BenchmarkResizeClippedTextInk(b *testing.B) {
 		frame++
 	}
 }
+
+// BenchmarkTableText exercises glyph placement and clipping for a scrolled
+// viewport with nested window, list and row clips. Exclude driver submission.
+func BenchmarkTableText(b *testing.B) {
+	backend, err := New(1100, 760, 1, "../assets/Inter.ttf")
+	if err != nil {
+		b.Fatal(err)
+	}
+	b.Cleanup(backend.Close)
+	backend.dry = true
+	labels := make([]string, 320)
+	for i := range labels {
+		labels[i] = fmt.Sprintf("Item %06d", i)
+	}
+	b.ReportAllocs()
+	for b.Loop() {
+		backend.Clip(fluidui.Rect{W: 1100, H: 760}, 0, func() {
+			backend.Clip(fluidui.Rect{Y: 32, W: 1050, H: 656}, 4, func() {
+				for row := range 32 {
+					y := float64(row * 22)
+					backend.Clip(fluidui.Rect{Y: y, W: 1050, H: 22}, 0, func() {
+						for col := range 10 {
+							backend.Text(fluidui.Rect{X: float64(col * 104), Y: y, W: 100, H: 22}, labels[row*10+col], 13, 400, color.NRGBA{A: 255}, false, 0)
+						}
+					})
+				}
+			})
+		})
+	}
+}

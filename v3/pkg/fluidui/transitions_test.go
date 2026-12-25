@@ -253,3 +253,16 @@ func TestLiveSpringSettingsPreservePositionAndVelocity(t *testing.T) {
 		t.Fatal("edited spring did not settle")
 	}
 }
+
+func TestStationaryTweenRetainsTimingForNextChange(t *testing.T) {
+	var value tween
+	timing := Transition{Duration: 1, Easing: EaseLinear}
+	value.step(5, 0, timing)
+	timing.Duration = 2
+	if value.step(5, 1, timing) || value.pending() || !sameTransition(value.timing, timing) {
+		t.Fatal("a timing edit on a stationary tween must be recorded without starting motion")
+	}
+	if !value.step(9, 2, timing) || !value.step(9, 3, timing) || value.value != 7 {
+		t.Fatalf("next motion ignored the new timing: %+v", value)
+	}
+}

@@ -17,6 +17,7 @@ import (
 	"github.com/wailsapp/wails/v3/internal/fluidui/internal/clipboard"
 	"github.com/wailsapp/wails/v3/internal/fluidui/internal/windowpolicy"
 	"github.com/wailsapp/wails/v3/internal/fluidui/reactive"
+	"github.com/wailsapp/wails/v3/internal/fluidui/uihost"
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
 )
 
@@ -88,7 +89,11 @@ type Stage struct {
 	// It is required: Draw never snapshots or uploads a CPU-rendered window image.
 	// The renderer owns the returned image. A GPU-only copy retains the completed
 	// frame independently of the renderer's next clear or resize. Call Close on exit.
-	GPUFrame      func() *gpu.Image
+	GPUFrame func() *gpu.Image
+	// PresentTarget shows the renderer's own target and keeps no copy of it, which is a
+	// picture the size of the window. It is for a host that draws in the renderer only as a
+	// frame of this Stage, so that the target holds the last whole frame until the next.
+	PresentTarget bool
 	FrameObserver func(FrameMetrics)
 	// ScriptedInput replaces physical input polling for bounded in-process demos.
 	ScriptedInput func(*fluidui.UI) error
@@ -283,7 +288,14 @@ func (g *Stage) Update() (err error) {
 	if g.updateAutomation() {
 		return nil
 	}
-	defer func() { applyCursor(g.UI.Cursor()) }()
+	defer func() {
+		// Finding the cursor walks the tree. It stays as it was where the pointer has not
+		// moved and nothing has changed under it, which would have asked for a frame.
+		if !g.frameValid || !g.cursorApplied {
+			applyCursor(g.UI.Cursor())
+			g.cursorApplied = true
+		}
+	}()
 	if g.ScriptedInput != nil {
 		g.stepScroll(time.Now())
 		g.Invalidate()
@@ -433,6 +445,9 @@ func (g *Stage) Draw(screen *gpu.Image) {
 			return
 		}
 		g.accessibilityPublication.version++
+		g.quiet = 0
+	} else if g.quiet++; g.quiet == trimAfter {
+		g.trim()
 	}
 	took := time.Since(started)
 	partial := g.partialStats.Partial != partials || g.retainedPartial
@@ -449,6 +464,22 @@ func (g *Stage) Draw(screen *gpu.Image) {
 	}
 	g.recordAutomationFrame(repainted, partial, took)
 	g.captureAutomationFrame()
+}
+
+// trimAfter is how many frames that paint nothing it takes for the window to be at rest.
+const trimAfter = 2
+
+// trim has the renderer give up the targets that only a frame being drawn needs.
+func (g *Stage) trim() {
+	if g.Renderer == nil || !g.Renderer.GPU() {
+		return
+	}
+	_ = g.Renderer.WithGPU(uihost.Key{}, func(b uihost.Backend[fluidui.Rect]) error {
+		if backend, ok := b.(interface{ Trim() }); ok {
+			backend.Trim()
+		}
+		return nil
+	})
 }
 
 // DrawFinalScreen presents the renderer at the display's physical resolution.
@@ -586,6 +617,10 @@ func (g *Stage) noteInput(x, y int, down, changed bool) {
 	g.pointerX, g.pointerY, g.pointerKnown, g.pointerInside = x, y, true, inside
 }
 
+// SkipX11Anchor lets a native host that knows it is not using X11 opt out
+// even when an X server is also available (Xwayland).
+func (g *Stage) SkipX11Anchor() { g.windowAnchored = true }
+
 func (g *Stage) Layout(outsideWidth, outsideHeight int) (int, int) {
 	if g.touchSync.busy {
 		return g.Width, g.Height
@@ -593,11 +628,14 @@ func (g *Stage) Layout(outsideWidth, outsideHeight int) (int, int) {
 	g.touchSync.busy = true
 	defer g.leaveTouchOperation()
 
-	// Anchoring only keeps resized pixels from jumping, so a failure (such as a busy
-	// X server refusing the connection) is retried on the next layout, not fatal.
-	if !g.windowAnchored {
+	// Layout runs every frame. A window not yet listed or a busy X server
+	// should not cost a fresh XCB connection and window scan on every frame.
+	if !g.windowAnchored && !time.Now().Before(g.retryAnchorAt) {
 		anchored, err := windowpolicy.AnchorTopLeft(os.Getpid())
 		g.windowAnchored = err == nil && anchored
+		if !g.windowAnchored {
+			g.retryAnchorAt = time.Now().Add(time.Second)
+		}
 	}
 	return g.layout(outsideWidth, outsideHeight)
 }
@@ -630,6 +668,7 @@ type pointerState struct {
 	pointerKnown       bool
 	pointerInside      bool
 	pointerDrag        bool
+	cursorApplied      bool // the cursor has been set for what is under the pointer
 }
 
 // hostInput is what Stage keeps of the window's keyboard, focus, clipboard, scroll and touch input between updates.

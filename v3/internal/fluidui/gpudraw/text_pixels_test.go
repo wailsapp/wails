@@ -207,6 +207,25 @@ func textImagePixels(img *gpu.Image) []byte {
 	return pixels
 }
 
+func TestGlyphPageGrowthPreservesPixels(t *testing.T) {
+	b := resizeTestBackend(t)
+	glyph := gpu.NewImage(12, 16)
+	defer glyph.Dispose()
+	glyph.Fill(color.RGBA{R: 71, G: 35, B: 22, A: 123})
+	first := b.cacheGlyph(glyph)
+	x, y := int(first.source.X), int(first.source.Y)
+	box := image.Rect(x, y, x+12, y+16)
+	for _, height := range []int{80, 250, 480, 850} {
+		tall := gpu.NewImage(8, height)
+		b.cacheGlyph(tall)
+		tall.Dispose()
+		page := b.cacheGlyph(glyph).page
+		if page.Bounds().Dy() < height+2 || !bytes.Equal(textImagePixels(page.SubImage(box).(*gpu.Image)), textImagePixels(glyph)) {
+			t.Fatalf("growing the page for a %dpx glyph changed the first glyph", height)
+		}
+	}
+}
+
 func TestScaledTexturesRetainBilinearFiltering(t *testing.T) {
 	b, err := New(32, 32, 1, "../assets/Inter.ttf")
 	if err != nil {

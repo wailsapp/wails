@@ -140,3 +140,24 @@ func TestScrollRevealOversizedWidgetDoesNotOscillate(t *testing.T) {
 		}
 	}
 }
+
+func TestFlexLineBreaksRespectMarginsGapAndExactFit(t *testing.T) {
+	a, b, c := &flexItem{main: 4}, &flexItem{main: 3}, &flexItem{main: 1}
+	a.margin.after = 1
+	b.margin.before = 1
+	items := []*flexItem{a, b, c}
+	if lines := makeLines(nil, 10, 1, true); len(lines) != 0 {
+		t.Fatal("empty container produced a line")
+	}
+	if lines := makeLines(items, 1, 1, false); len(lines) != 1 || len(lines[0].items) != 3 {
+		t.Fatal("nowrap split an overflowing line")
+	}
+	lines := makeLines(items, 10, 1, true)
+	if len(lines) != 2 || len(lines[0].items) != 2 || len(lines[1].items) != 1 || lines[1].items[0] != c {
+		t.Fatal("incorrect break at exact fit")
+	}
+	lines[0].items = append(lines[0].items, a)
+	if lines[1].items[0] != c {
+		t.Fatal("extending a line overwrote the next line")
+	}
+}

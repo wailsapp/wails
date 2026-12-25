@@ -133,3 +133,24 @@ func TestAccessibilityBoundsObserveRepeatedPresentationReads(t *testing.T) {
 		t.Fatalf("current presentation reads lost: calls=%d bounds=%+v visible=%+v", calls, node.Bounds, node.VisibleBounds)
 	}
 }
+
+func TestFocusEligibilityRechecksDisabledAfterProjection(t *testing.T) {
+	ui := NewUI()
+	parent := &Widget{ID: "projected", Kind: FlexKind, Transform: &Transform{RotationY: .2, Perspective: 400}}
+	leaf := &Widget{ID: "leaf", Parent: parent.ID, Kind: ButtonKind, Disabled: true}
+	addWidget(t, ui, parent)
+	addWidget(t, ui, leaf)
+	parent.PresentationBounds = func() Rect {
+		// A presentation callback can change fields already passed on the walk up.
+		leaf.Disabled = false
+		return Rect{W: 100, H: 100}
+	}
+	if !ui.focusAvailable(leaf) || leaf.Disabled {
+		t.Fatal("stale disabled state from before projection")
+	}
+	leaf.Inert = true
+	leaf.Disabled = true
+	if ui.focusAvailable(leaf) || !leaf.Disabled {
+		t.Fatal("the inert check must precede projection")
+	}
+}

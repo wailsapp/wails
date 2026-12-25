@@ -4,6 +4,7 @@ import (
 	"time"
 
 	"github.com/wailsapp/wails/v3/internal/fluidui/gpu"
+	"github.com/wailsapp/wails/v3/internal/fluidui/uihost"
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
 )
 
@@ -56,7 +57,8 @@ func (g *Stage) pollScroll(x, y int, shift, focused bool) bool {
 	return g.dispatchScroll(g.scrollEvents, dx, dy, x, y, shift, focused)
 }
 
-// dispatchScroll hands this update's scroll input to the UI. Native events are
+// dispatchScroll hands this update's scroll input to the UI and reports
+// whether the input needs a full layout. Native events are
 // handled whether or not the window is focused: the platform sends them to the
 // window under the pointer, as every desktop scrolls an inactive window, and
 // the host has already moved the pointer to where each one happened. Draining
@@ -65,20 +67,18 @@ func (g *Stage) pollScroll(x, y int, shift, focused bool) bool {
 // position of its own, is used only while focused.
 func (g *Stage) dispatchScroll(events []gpu.ScrollEvent, dx, dy float64, x, y int, shift, focused bool) bool {
 	if len(events) > 0 {
+		targetOnly := true
 		for _, event := range events {
-			if event.Magnify != 0 {
-				g.UI.Pinch(float64(x), float64(y), 1+event.Magnify)
-				continue
+			if !g.retargetWheel(event, x, y, shift) {
+				targetOnly = false
 			}
-			in := nativeScrollInput(event, x, y, g.Width, g.Height, shift)
-			in.Modifiers.Control = gpu.IsKeyPressed(gpu.KeyControl)
-			in.Modifiers.Meta = gpu.IsKeyPressed(gpu.KeyMeta)
-			if in.Phase == fluidui.ScrollCancel {
-				g.UI.CancelPointer()
-				g.touch.active = false
-				g.touch.blocked = true
-			}
-			g.UI.HandleScroll(in)
+		}
+		if targetOnly {
+			// The next physics step moves the pixels. Refresh hover at the
+			// stationary pointer just as a layout would, without reflowing.
+			g.pointerLayoutReady = false
+			g.frameValid, g.fullPending = false, true
+			return false
 		}
 		return true
 	}
@@ -92,4 +92,22 @@ func (g *Stage) dispatchScroll(events []gpu.ScrollEvent, dx, dy float64, x, y in
 	}
 	g.UI.Wheel(float64(x), float64(y), -dx*40, -dy*40)
 	return true
+}
+
+// retargetWheel delivers one native event and reports whether it changed
+// only the destination of an existing smooth scroll.
+func (g *Stage) retargetWheel(event gpu.ScrollEvent, x, y int, shift bool) bool {
+	if event.Magnify != 0 {
+		g.UI.Pinch(float64(x), float64(y), 1+event.Magnify)
+		return false
+	}
+	in := nativeScrollInput(event, x, y, g.Width, g.Height, shift)
+	in.Modifiers.Control = gpu.IsKeyPressed(gpu.KeyControl)
+	in.Modifiers.Meta = gpu.IsKeyPressed(gpu.KeyMeta)
+	if in.Phase == fluidui.ScrollCancel {
+		g.UI.CancelPointer()
+		g.touch.active = false
+		g.touch.blocked = true
+	}
+	return g.UI.HostWheel(uihost.Key{}, in)
 }

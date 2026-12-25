@@ -12,7 +12,7 @@ func TestMixedCheckboxSnapshotAndToggleState(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if s.nodes[1].Checked != fluidui.AccessibilityMixed || toggleState(s.nodes[1]) != 2 {
+	if s.node(1).Checked != fluidui.AccessibilityMixed || toggleState(s.node(1)) != 2 {
 		t.Fatal("mixed checkbox was not mapped to ToggleState_Indeterminate")
 	}
 	for _, state := range []fluidui.AccessibilityBoolean{fluidui.AccessibilityFalse, fluidui.AccessibilityTrue} {
@@ -43,7 +43,7 @@ func TestMixedCheckboxRoleOverrideSnapshot(t *testing.T) {
 	if err != nil {
 		t.Fatalf("checkbox role override rejected the accessibility tree: %v", err)
 	}
-	n := s.nodes[s.order[0]]
+	n := s.order[0]
 	if n.Role != fluidui.AccessibilitySwitch || n.Checked != fluidui.AccessibilityFalse {
 		t.Fatalf("overridden switch did not retain boolean semantics: %+v", n)
 	}

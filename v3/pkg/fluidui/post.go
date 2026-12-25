@@ -58,7 +58,7 @@ func (s *sharedState) post(fn func()) bool {
 	return true
 }
 
-// Post runs fn on the UI thread, at the next Flush. It may be called from any
+// Post queues fn for the next batch on the UI thread. It may be called from any
 // goroutine, and work runs in the order it was posted. It returns false once the
 // UI has closed, when fn will not run.
 func (ui *UI) Post(fn func()) bool {
@@ -69,9 +69,17 @@ func (ui *UI) Post(fn func()) bool {
 }
 
 // Flush runs what was posted, and reports whether there was any. A window's host
-// calls it once per update, so an application only needs it to host a UI itself.
-// Work posted meanwhile waits for the next Flush.
+// calls it during updates and may also run posted callbacks between frames.
+// Work posted meanwhile waits for the next batch.
 func (ui *UI) Flush() bool {
+	changed := ui.flushPosted()
+	for _, flush := range ui.flushers {
+		changed = flush() || changed
+	}
+	return changed
+}
+
+func (ui *UI) flushPosted() bool {
 	shared := ui.shared()
 	shared.mu.Lock()
 	work := shared.work
@@ -83,11 +91,7 @@ func (ui *UI) Flush() bool {
 	for _, fn := range work {
 		fn()
 	}
-	changed := len(work) > 0
-	for _, flush := range ui.flushers {
-		changed = flush() || changed
-	}
-	return changed
+	return len(work) > 0
 }
 
 // SetWake names what to call when work is posted, so a host that sleeps between

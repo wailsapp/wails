@@ -33,6 +33,7 @@ type cacheValue[Value any] struct {
 type cache[Key comparable, Value any] struct {
 	// softLimit indicates the soft limit of the number of values in the cache.
 	softLimit int
+	maxAge    int64
 
 	values map[Key]*cacheValue[Value]
 
@@ -45,12 +46,24 @@ type cache[Key comparable, Value any] struct {
 func newCache[Key comparable, Value any](softLimit int) *cache[Key, Value] {
 	return &cache[Key, Value]{
 		softLimit: softLimit,
+		maxAge:    60,
 	}
 }
 
-func (c *cache[Key, Value]) getOrCreate(key Key, create func() (Value, bool)) Value {
-	n := gpu.Tick()
+// A virtual list can replace hundreds of shaped strings on each scroll.
+// Above the soft limit keep only a few ticks of off-screen text. Glyph
+// images keep their longer lifetime.
+func newTextCache[Key comparable, Value any](softLimit int) *cache[Key, Value] {
+	c := newCache[Key, Value](softLimit)
+	c.maxAge = 4
+	return c
+}
 
+func (c *cache[Key, Value]) getOrCreate(key Key, create func() (Value, bool)) Value {
+	return c.getOrCreateAt(gpu.Tick(), key, create)
+}
+
+func (c *cache[Key, Value]) getOrCreateAt(n int64, key Key, create func() (Value, bool)) Value {
 	c.m.Lock()
 	defer c.m.Unlock()
 
@@ -81,8 +94,7 @@ func (c *cache[Key, Value]) getOrCreate(key Key, create func() (Value, bool)) Va
 		// but this is fine.
 		if len(c.values) > c.softLimit {
 			for key, e := range c.values {
-				// 60 is an arbitrary number.
-				if e.atime >= n-60 {
+				if e.atime >= n-c.maxAge {
 					continue
 				}
 				delete(c.values, key)

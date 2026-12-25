@@ -72,6 +72,9 @@ func (b *Backend) BeginFrame() {
 	}
 	f.drawing = !f.valid || f.expectWhole
 	f.open = true
+	for i := range b.groupScopes {
+		b.groupScopes[i].peak = image.Point{}
+	}
 	f.copied = 0
 	b.Record(&f.cur, !f.drawing)
 }
@@ -133,6 +136,7 @@ func (b *Backend) EndFrame() FrameReport {
 		}
 		report.Regions = f.regions
 	}
+	b.trimGroups()
 	f.expectWhole = expectWhole
 	f.prev, f.cur = f.cur, f.prev
 	f.prevItems, f.curItems = f.curItems, f.prevItems

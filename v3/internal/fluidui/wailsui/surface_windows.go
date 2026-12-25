@@ -65,6 +65,7 @@ type surface struct {
 	refresh            time.Duration // one refresh of monitor
 	sizing             bool          // the system is moving or sizing the window with the pointer
 	drawn              [2]int        // the size in pixels the last frame was drawn for
+	redraw             bool          // the window may have lost its picture
 }
 
 func newSurface(window *application.WebviewWindow, result *Window, options Options) (s *surface, err error) {
@@ -105,6 +106,7 @@ func newSurface(window *application.WebviewWindow, result *Window, options Optio
 	s.cloak(true)
 	s.followMonitor(true)
 	s.schedule.period = func() time.Duration { return s.refresh }
+	s.schedule.flushPosted = s.flushPosted
 	s.schedule.init(s.session.Game, s.frame)
 	s.schedule.wake()
 	return s, nil
@@ -179,6 +181,7 @@ func (s *surface) NextFrame() gpu.HostFrame {
 	if game, ok := s.session.Game.(interface{ Page() color.NRGBA }); ok {
 		frame.Page = game.Page()
 	}
+	frame.Redraw, s.redraw = s.redraw, false
 	s.input = nil
 	return frame
 }
@@ -241,6 +244,7 @@ func (s *surface) frame() {
 		return
 	}
 	if !s.window.IsVisible() || s.window.IsMinimised() {
+		s.schedule.suspend()
 		return
 	}
 	if desktopRendering != nil {
@@ -326,13 +330,26 @@ func surfaceWndProc(hwnd uintptr, msg uint32, wparam, lparam, id, ref uintptr) u
 			if msg == 0x3 || msg == 0x2e0 { // WM_MOVE, WM_DPICHANGED
 				s.followMonitor(false)
 			}
+			s.redraw = true
 			s.schedule.wake()
-		case 0x7e: // WM_DISPLAYCHANGE
+		case w32.WM_POWERBROADCAST:
+			if wparam != w32.PBT_APMRESUMEAUTOMATIC && wparam != w32.PBT_APMRESUMESUSPEND {
+				break
+			}
+			fallthrough
+		case w32.WM_DISPLAYCHANGE:
+			// A resume need not change the client size or send WM_PAINT.
 			s.followMonitor(true)
+			s.redraw = true
+			s.schedule.wake()
 		case 0x231, 0x232: // WM_ENTERSIZEMOVE, WM_EXITSIZEMOVE
 			s.sizing = msg == 0x231
 		}
-		if msg == 0x5 { // WM_SIZE
+		if msg == w32.WM_SIZE {
+			if wparam == w32.SIZE_MINIMIZED {
+				// Keep this pending until the first visible frame after restore.
+				s.redraw = true
+			}
 			// The window's own handler goes first, and the frame last.
 			result, _, _ := defSubclass.Call(hwnd, uintptr(msg), wparam, lparam)
 			s.resized()

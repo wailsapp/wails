@@ -7,6 +7,7 @@ import (
 	"github.com/wailsapp/wails/v3/internal/fluidui/gpu"
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
 	"testing"
+	"time"
 )
 
 type snapshotGame struct {
@@ -116,4 +117,87 @@ func TestAccessibilitySnapshotContractSurvivesHostWrappers(t *testing.T) {
 	if _, ok := accessibilitySnapshotVersion(presentationGame{}, fluidui.NewUI()); ok {
 		t.Fatal("plain game incorrectly opted in")
 	}
+}
+
+func TestHostReusesClearedAccessibilityStorage(t *testing.T) {
+	ui := fluidui.NewUI()
+	if err := ui.Add(&fluidui.Widget{ID: "button", Kind: fluidui.ButtonKind, Text: "Open", Bounds: fluidui.Rect{W: 80, H: 30}}); err != nil {
+		t.Fatal(err)
+	}
+	first := ui.AccessibilityTree()
+	bridge := &countedBridge{}
+	h := &accessibleGame{Game: &snapshotGame{}, provider: ui, bridge: bridge, dispatch: func(f func()) { f() }}
+	if err := h.Update(); err != nil {
+		t.Fatal(err)
+	}
+	if cap(h.snapshot) == 0 || len(first) != 1 {
+		t.Fatal("missing snapshot")
+	}
+	item := &h.snapshot[:1][0]
+	if item.ID != 0 || item.Name != "" {
+		t.Fatal("retained node after publication")
+	}
+	bridge.err = errors.New("publish failed")
+	if err := h.Update(); err != bridge.err {
+		t.Fatal(err)
+	}
+	if cap(h.snapshot) == 0 || item != &h.snapshot[:1][0] || item.ID != 0 || item.Name != "" {
+		t.Fatal("did not reuse and clear storage on error")
+	}
+	if first[0].ID == 0 || first[0].Name != "Open" {
+		t.Fatal("changed a caller's snapshot")
+	}
+}
+
+func TestScrollSnapshotsCatchUpOnFirstStationaryUpdate(t *testing.T) {
+	ui := fluidui.NewUI()
+	for _, w := range []*fluidui.Widget{
+		{ID: "area", Kind: fluidui.ScrollAreaKind, Bounds: fluidui.Rect{W: 300, H: 200}, ContentHeight: 1000},
+		{ID: "button", Kind: fluidui.ButtonKind, Bounds: fluidui.Rect{Y: 220, W: 100, H: 30}},
+	} {
+		if err := ui.Add(w); err != nil {
+			t.Fatal(err)
+		}
+	}
+	bridge := &countedBridge{}
+	game := &snapshotGame{reusable: true}
+	host := &accessibleGame{Game: game, provider: ui, bridge: bridge, dispatch: func(f func()) { f() }, scrollInterval: time.Hour}
+	update := func(offset float64, want int) {
+		t.Helper()
+		ui.Update(time.Duration(game.version) * time.Millisecond)
+		if offset > 0 {
+			if err := ui.ScrollTo("area", 0, offset); err != nil {
+				t.Fatal(err)
+			}
+			game.Invalidate()
+		}
+		if err := host.Update(); err != nil {
+			t.Fatal(err)
+		}
+		if bridge.publications != want {
+			t.Fatalf("offset %g: got %d publications, want %d", offset, bridge.publications, want)
+		}
+	}
+	update(0, 1)
+	update(20, 2)
+	ui.Announce("ready")
+	update(40, 2)
+	if bridge.geometry != 1 || len(bridge.announcements) != 1 || host.version == game.version {
+		t.Fatal("lost geometry, announcement or pending version")
+	}
+	update(0, 3)
+	if host.version != game.version {
+		t.Fatal("stationary update did not publish the last scroll position")
+	}
+	update(60, 4)
+	host.lastScroll = host.lastScroll.Add(-2 * time.Hour)
+	update(80, 5)
+	if err := ui.Focus("button"); err != nil {
+		t.Fatal(err)
+	}
+	update(100, 6)
+	bridge.actions = 1
+	update(120, 7)
+	host.scrollInterval = 0
+	update(140, 8)
 }

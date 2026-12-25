@@ -95,6 +95,9 @@ func (t *tween) step(target, now float64, transition Transition) bool {
 			t.solver = animations.NewSpringSolver(*transition.Spring, t.value, target, t.velocity)
 		}
 	}
+	if t.from == target && t.target == target && t.value == target && t.solver == nil && t.velocity == 0 {
+		return false
+	}
 	if transition.Spring != nil {
 		return t.stepSpring(target, now, transition.Spring, previous)
 	}

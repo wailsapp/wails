@@ -111,6 +111,8 @@ type commandQueue struct {
 	indices  []uint32
 
 	tmpNumVertexFloats int
+	recentGeometry     int
+	lightFrames        int
 
 	drawTrianglesCommandPool drawTrianglesCommandPool
 
@@ -126,9 +128,51 @@ func (q *commandQueue) addFinalizer(f func()) {
 	q.finalizers = append(q.finalizers, f)
 }
 
+// A frame drawing many new vector icons can queue several million floats.
+// Double large buffers on growth so appending each path doesn't repeatedly
+// copy almost the entire frame. Small batches use ordinary slice growth.
+func appendGeometry[T float32 | uint32](dst, src []T) []T {
+	if n := len(dst) + len(src); n > cap(dst) && cap(dst) >= 16<<10 {
+		grown := make([]T, len(dst), max(n, 2*cap(dst)))
+		copy(grown, dst)
+		dst = grown
+	}
+	return append(dst, src...)
+}
+
+// Keep buffers through brief lulls and release them after sustained
+// demand below one eighth of capacity.
+const lightFrameLimit = 16
+
+// The first draw of uncached icons can be much larger than any later
+// frame. Above 1 MiB, retain storage only if recent frames on this queue
+// used at least a quarter of its capacity. Decay past demand gradually so
+// a light frame between two large batches does not force a reallocation.
+func (q *commandQueue) resetGeometry() {
+	const maxIdleWords = (1 << 20) / 4
+	used := len(q.vertices) + len(q.indices)
+	capacity := cap(q.vertices) + cap(q.indices)
+	// After switching from a large view to a smaller one, drawing
+	// queues can retain hundreds of KiB indefinitely. Allow brief bursts
+	// and empty submissions between draws before releasing medium buffers.
+	if capacity > maxIdleWords/4 && used < capacity/8 {
+		q.lightFrames++
+	} else {
+		q.lightFrames = 0
+	}
+	if capacity > maxIdleWords && q.recentGeometry < capacity/4 || q.lightFrames >= lightFrameLimit {
+		q.lightFrames = 0
+		q.vertices, q.indices = nil, nil
+	} else {
+		q.vertices = q.vertices[:0]
+		q.indices = q.indices[:0]
+	}
+	q.recentGeometry = max(used, q.recentGeometry/2)
+}
+
 func (q *commandQueue) appendIndices(indices []uint32, offset uint32) {
 	n := len(q.indices)
-	q.indices = append(q.indices, indices...)
+	q.indices = appendGeometry(q.indices, indices)
 	for i := n; i < len(q.indices); i++ {
 		q.indices[i] += offset
 	}
@@ -153,7 +197,9 @@ func (q *commandQueue) EnqueueDrawTrianglesCommand(dst *Image, srcs [graphics.Sh
 
 	// Assume that all the image sizes are same.
 	// Assume that the images are packed from the front in the slice srcs.
-	q.vertices = append(q.vertices, vertices...)
+	// Commands only need the count. Slices into this queue would pin
+	// every previous backing array as it grows, even after submission.
+	q.vertices = appendGeometry(q.vertices, vertices)
 	q.appendIndices(indices, uint32(q.tmpNumVertexFloats/graphics.VertexFloatCount))
 	q.tmpNumVertexFloats += len(vertices)
 
@@ -168,8 +214,11 @@ func (q *commandQueue) EnqueueDrawTrianglesCommand(dst *Image, srcs [graphics.Sh
 	// TODO: If dst is the screen, reorder the command to be the last.
 	if !split && 0 < len(q.commands) {
 		if last, ok := q.commands[len(q.commands)-1].(*drawTrianglesCommand); ok {
-			if last.CanMergeWithDrawTrianglesCommand(dst, srcs, vertices, blend, shader, uniforms) {
-				last.setVertices(q.lastVertices(len(vertices) + last.numVertices()))
+			if last.CanMergeWithDrawTrianglesCommand(dst, srcs, blend, shader, uniforms) {
+				// The preceding draw already owns identical uniforms. Return
+				// just the most recent allocation, even if it grew the buffer.
+				q.uint32sBuffer.buf = q.uint32sBuffer.buf[:len(q.uint32sBuffer.buf)-len(uniforms)]
+				last.vertexFloats += len(vertices)
 				if last.dstRegions[len(last.dstRegions)-1].Region == dstRegion {
 					last.dstRegions[len(last.dstRegions)-1].IndexCount += len(indices)
 				} else {
@@ -186,7 +235,7 @@ func (q *commandQueue) EnqueueDrawTrianglesCommand(dst *Image, srcs [graphics.Sh
 	c := q.drawTrianglesCommandPool.get()
 	c.dst = dst
 	c.srcs = srcs
-	c.vertices = q.lastVertices(len(vertices))
+	c.vertexFloats = len(vertices)
 	c.blend = blend
 	c.dstRegions = append(c.dstRegions[:0], graphicsdriver.DstRegion{
 		Region:     dstRegion,
@@ -205,10 +254,6 @@ func (q *commandQueue) EnqueueDrawTrianglesCommand(dst *Image, srcs [graphics.Sh
 		}
 	}
 	q.commands = append(q.commands, c)
-}
-
-func (q *commandQueue) lastVertices(n int) []float32 {
-	return q.vertices[len(q.vertices)-n : len(q.vertices)]
 }
 
 // Enqueue enqueues a drawing command other than a draw-triangles command.
@@ -288,6 +333,10 @@ func (q *commandQueue) flush(graphicsDriver graphicsdriver.Graphics, mode graphi
 			err = errors.Join(err, graphicsErr)
 		}
 
+		if err != nil {
+			// The failed queue is quarantined until the driver drains it.
+			return
+		}
 		// Release the commands explicitly (#1803).
 		// Apparently, the part of a slice between len and cap-1 still holds references.
 		// Then, resetting the length by [:0] doesn't release the references.
@@ -299,15 +348,13 @@ func (q *commandQueue) flush(graphicsDriver graphicsdriver.Graphics, mode graphi
 			q.commands[i] = nil
 		}
 		q.commands = q.commands[:0]
-		q.vertices = q.vertices[:0]
-		q.indices = q.indices[:0]
+		q.resetGeometry()
 		q.tmpNumVertexFloats = 0
 		if intermediate {
 			// An intermediate flush (a pixel readback) parks the queue in pending until
 			// the frame completes, and a caller that reads back often within one frame
 			// parks many. The render thread has finished with the vertex and index
-			// storage and with the pooled commands that point into it, so hand them to
-			// the garbage collector instead of keeping every parked queue at the size of
+			// storage and commands. Drop them instead of keeping each parked queue at the size of
 			// its busiest frame. The queue keeps what its frame-lifetime uniforms need
 			// (uint32sBuffer and finalizers).
 			q.commands = nil
@@ -316,7 +363,7 @@ func (q *commandQueue) flush(graphicsDriver graphicsdriver.Graphics, mode graphi
 			q.drawTrianglesCommandPool = drawTrianglesCommandPool{}
 		}
 
-		if mode != graphicsdriver.FlushModeIntermediate && err == nil {
+		if !intermediate {
 			q.releaseFrameResources()
 		}
 	}()
@@ -328,10 +375,10 @@ func (q *commandQueue) flush(graphicsDriver graphicsdriver.Graphics, mode graphi
 		var nc int
 		for _, c := range cs {
 			if dtc, ok := c.(*drawTrianglesCommand); ok {
-				if nc > 0 && mustUseDifferentVertexBuffer(nv+dtc.numVertices()) {
+				if nc > 0 && mustUseDifferentVertexBuffer(nv+dtc.vertexFloats) {
 					break
 				}
-				nv += dtc.numVertices()
+				nv += dtc.vertexFloats
 				ne += dtc.numIndices()
 			}
 			nc++
@@ -483,7 +530,10 @@ func prependPreservedUniforms(uniforms []uint32, shader *Shader, dst *Image, src
 	uniforms[28] = math.Float32bits(srs[3].width)
 	uniforms[29] = math.Float32bits(srs[3].height)
 
-	// Set the projection matrix.
+	// Set the projection matrix, for the viewport the driver draws with.
+	if !dst.screen {
+		dw, dh = graphics.ViewportSize(dw), graphics.ViewportSize(dh)
+	}
 	uniforms[30] = math.Float32bits(2 / float32(dw))
 	uniforms[31] = 0
 	uniforms[32] = 0
@@ -613,26 +663,30 @@ func (c *commandQueueManager) flush(graphicsDriver graphicsdriver.Graphics, mode
 	if err := c.error(); err != nil {
 		return err
 	}
-	// Switch the command queue.
+	// Detach the submitted queue first. When the driver runs inline, it
+	// has already returned the queue to the pool by the time Flush returns.
+	// A pending readback or an asynchronous draw still owns its buffers.
 	prev := c.current
-	q, err := c.pool.get()
-	if err != nil {
-		return err
+	c.current = nil
+	var submitErr error
+	if prev != nil {
+		submitErr = prev.Flush(graphicsDriver, mode, c)
 	}
-	c.current = q
-
-	if prev == nil {
-		return nil
+	// A synchronous finalizer can enqueue work for the next frame.
+	if c.current == nil {
+		q, err := c.pool.get()
+		if err != nil {
+			return errors.Join(submitErr, err)
+		}
+		c.current = q
 	}
-	if err := prev.Flush(graphicsDriver, mode, c); err != nil {
-		return err
-	}
-	return nil
+	return submitErr
 }
 
 // uint32sBuffer is a reusable buffer to allocate []uint32.
 type uint32sBuffer struct {
-	buf []uint32
+	buf         []uint32
+	lightFrames int
 }
 
 func roundUpPower2(x int) int {
@@ -654,5 +708,16 @@ func (b *uint32sBuffer) alloc(n int) []uint32 {
 }
 
 func (b *uint32sBuffer) reset() {
+	// Commands can keep earlier blocks until the frame completes. Only the
+	// last one is reused, and this runs once its uniforms can be released.
+	if cap(b.buf) >= (128<<10)/4 && len(b.buf) < cap(b.buf)/8 {
+		b.lightFrames++
+		if b.lightFrames >= lightFrameLimit {
+			*b = uint32sBuffer{}
+			return
+		}
+	} else {
+		b.lightFrames = 0
+	}
 	b.buf = b.buf[:0]
 }

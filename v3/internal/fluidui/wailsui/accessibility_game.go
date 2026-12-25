@@ -5,19 +5,26 @@ package wailsui
 import (
 	"context"
 	"runtime/trace"
+	"time"
 
 	"github.com/wailsapp/wails/v3/internal/fluidui/gpu"
+	"github.com/wailsapp/wails/v3/internal/fluidui/uihost"
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
 )
 
 type semanticBridge interface {
 	DrainActions(fluidui.AccessibilityProvider) int
+	// Publish must copy any nodes it keeps after returning.
 	Publish([]fluidui.AccessibilityNode) error
 }
 
 type accessibleGame struct {
 	gpu.Game
 	bridge            semanticBridge
+	scrollInterval    time.Duration
+	lastScroll        time.Time
+	lastFocus         string
+	snapshot          []fluidui.AccessibilityNode
 	provider          fluidui.AccessibilityProvider
 	publishedProvider fluidui.AccessibilityProvider
 	dispatch          func(func())
@@ -51,9 +58,24 @@ func (g *accessibleGame) publishAccessibility() error {
 	if settling, ok := g.provider.(interface{ AccessibilitySettling() bool }); ok && g.published && sourceID == g.sourceID && settling.AccessibilitySettling() {
 		publish = false
 	}
+	scrollTime, focus, deferScroll := g.scrollSnapshot(sourceID, reusable)
+	publish = publish && !deferScroll
 	var nodes []fluidui.AccessibilityNode
 	if publish {
-		nodes = g.provider.AccessibilityTree()
+		if ui, ok := g.provider.(*fluidui.UI); ok {
+			storage := g.snapshot
+			g.snapshot = nil
+			nodes = ui.HostAccessibilityTree(uihost.Key{}, storage)
+			defer func() {
+				// Do not hold references to widgets or a large former tree at rest.
+				if cap(nodes) <= max(64, len(nodes)*2) && cap(nodes) <= 2048 {
+					clear(nodes)
+					g.snapshot = nodes[:0]
+				}
+			}()
+		} else {
+			nodes = g.provider.AccessibilityTree()
+		}
 	}
 	previousAnnouncements, announcements := g.announcementBatches(sourceID)
 	publishInvocations := g.captureInvocations()
@@ -80,6 +102,7 @@ func (g *accessibleGame) publishAccessibility() error {
 			}
 			g.published, g.version, g.sourceID = true, version, sourceID
 			g.publishedProvider = g.provider
+			g.lastScroll, g.lastFocus = scrollTime, focus
 		} else if geometry, ok := g.bridge.(interface{ RefreshGeometry() error }); ok {
 			if err = geometry.RefreshGeometry(); err != nil {
 				return
@@ -94,6 +117,24 @@ func (g *accessibleGame) publishAccessibility() error {
 		}
 	})
 	return err
+}
+
+// Windows UIA includes offscreen controls. During continuous scrolling
+// publish at a bounded rate, keeping the version dirty until the first
+// stationary update. Focus changes, native actions (Invalidate above)
+// and provider changes still publish immediately.
+func (g *accessibleGame) scrollSnapshot(sourceID uint64, reusable bool) (time.Time, string, bool) {
+	ui, ok := g.provider.(*fluidui.UI)
+	if !ok || g.scrollInterval <= 0 || !reusable {
+		return time.Time{}, "", false
+	}
+	if !ui.HostScrolled(uihost.Key{}) {
+		g.lastScroll = time.Time{}
+		return time.Time{}, ui.Focused(), false
+	}
+	now, focus := time.Now(), ui.Focused()
+	deferScroll := g.published && g.sourceID == sourceID && g.lastFocus == focus && now.Sub(g.lastScroll) < g.scrollInterval
+	return now, focus, deferScroll
 }
 
 // Preserve Ebitengine's optional interfaces; dropping FinalScreenDrawer would
@@ -112,6 +153,9 @@ func (g *accessibleGame) LayoutF(w, h float64) (float64, float64) {
 	width, height := g.Game.Layout(int(w), int(h))
 	return float64(width), float64(height)
 }
+
+// PaintDue preserves what the renderer knows of its next frame.
+func (g *accessibleGame) PaintDue() bool { return gpu.PaintDue(g.Game) }
 
 // DrawDirectlyToScreen preserves the renderer's physical-pixel presentation path.
 func (g *accessibleGame) DrawDirectlyToScreen() bool {

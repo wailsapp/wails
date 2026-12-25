@@ -9,6 +9,7 @@ import (
 	"math"
 	"os"
 	"runtime"
+	"strconv"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -143,11 +144,9 @@ func New(options Options) (*Adapter, error) {
 	a := &Adapter{conn: conn, bus: conn.Names()[0], options: options,
 		desktop: nullReference, pending: make(chan request, 128)}
 	a.entries, a.order, _ = buildSnapshot(nil, options)
-	for _, path := range a.order {
-		if err = a.export(path); err != nil {
-			conn.Close()
-			return nil, err
-		}
+	if err = a.exportNodes(); err != nil {
+		conn.Close()
+		return nil, err
 	}
 	if err = a.exportCache(); err != nil {
 		conn.Close()
@@ -188,34 +187,21 @@ func (a *Adapter) Publish(nodes []fluidui.AccessibilityNode) error {
 		return err
 	}
 	old := a.entries // Only publication/Close writes this map; entries are immutable.
-	var added []dbus.ObjectPath
 	for _, path := range order {
 		current := next[path]
-		if previous, exists := old[path]; exists {
+		previous, exists := old[path]
+		if exists {
 			current.presence = previous.presence
 		} else {
 			a.nextPresence++
 			current.presence = a.nextPresence
-			if err := a.export(path); err != nil {
-				for _, exported := range added {
-					a.unexport(exported)
-				}
-				return err
-			}
-			added = append(added, path)
 		}
 		next[path] = current
 	}
 	a.mu.Lock()
 	a.entries, a.order = next, order
 	a.mu.Unlock()
-	err = a.emitChanges(old, next, order)
-	for path := range old {
-		if _, exists := next[path]; !exists {
-			a.unexport(path)
-		}
-	}
-	return err
+	return a.emitChanges(old, next, order)
 }
 
 // SetGeometry updates window positioning without accessing the UI. Hosts should
@@ -368,7 +354,7 @@ func (a *Adapter) lookup(path dbus.ObjectPath) (entry, *dbus.Error) {
 
 func (a *Adapter) ref(path dbus.ObjectPath) reference { return reference{a.bus, path} }
 func nodePath(id fluidui.AccessibilityID) dbus.ObjectPath {
-	return dbus.ObjectPath(fmt.Sprintf("/org/a11y/atspi/accessible/n%d", id))
+	return dbus.ObjectPath("/org/a11y/atspi/accessible/n" + strconv.FormatUint(uint64(id), 10))
 }
 func dbusError(name, message string) *dbus.Error { return dbus.NewError(name, []any{message}) }
 func unsupported() *dbus.Error {
@@ -398,11 +384,18 @@ func finite(values ...float64) bool {
 }
 
 func buildSnapshot(nodes []fluidui.AccessibilityNode, options Options) (map[dbus.ObjectPath]entry, []dbus.ObjectPath, error) {
-	entries := map[dbus.ObjectPath]entry{
-		rootPath:   {node: fluidui.AccessibilityNode{Name: options.Name}, children: []dbus.ObjectPath{windowPath}, index: -1, role: 75, roleName: "application"},
-		windowPath: {node: fluidui.AccessibilityNode{Name: options.Name, Bounds: fluidui.Rect{W: options.Geometry.Width, H: options.Geometry.Height}, VisibleBounds: fluidui.Rect{W: options.Geometry.Width, H: options.Geometry.Height}}, parent: rootPath, role: 23, roleName: "frame", active: options.Active},
+	entries := make(map[dbus.ObjectPath]entry, len(nodes)+2)
+	entries[rootPath] = entry{
+		node: fluidui.AccessibilityNode{Name: options.Name}, children: []dbus.ObjectPath{windowPath},
+		index: -1, role: 75, roleName: "application",
 	}
-	order := []dbus.ObjectPath{rootPath, windowPath}
+	bounds := fluidui.Rect{W: options.Geometry.Width, H: options.Geometry.Height}
+	entries[windowPath] = entry{
+		node:   fluidui.AccessibilityNode{Name: options.Name, Bounds: bounds, VisibleBounds: bounds},
+		parent: rootPath, role: 23, roleName: "frame", active: options.Active,
+	}
+	order := make([]dbus.ObjectPath, 0, len(nodes)+2)
+	order = append(order, rootPath, windowPath)
 	for _, n := range nodes {
 		if err := n.Scroll.Validate(); err != nil {
 			return nil, nil, err
@@ -434,7 +427,6 @@ func buildSnapshot(nodes []fluidui.AccessibilityNode, options Options) (map[dbus
 			if !finite(r.Min, r.Max, r.Value) || r.Max < r.Min || r.Value < r.Min || r.Value > r.Max {
 				return nil, nil, fmt.Errorf("invalid accessibility range for %q", n.WidgetID)
 			}
-			n.Range = &r
 		}
 		entries[path] = entry{node: n.Clone(), parent: parent, index: int32(len(p.children)), role: role, roleName: name}
 		p.children = append(p.children, path)

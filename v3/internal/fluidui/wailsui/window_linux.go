@@ -4,16 +4,17 @@ package wailsui
 
 import (
 	"fmt"
-	"github.com/wailsapp/wails/v3/internal/fluidui/internal/gpudevice"
 	"sync"
 
+	"github.com/wailsapp/wails/v3/internal/fluidui/internal/gpudevice"
 	"github.com/wailsapp/wails/v3/pkg/application"
 )
 
 var linuxPolicy struct {
-	once  sync.Once
-	value *gpudevice.Policy
-	err   error
+	once       sync.Once
+	value      *gpudevice.Policy
+	err        error
+	restoreEGL func()
 }
 
 // NewWindow creates a Wails GtkApplicationWindow whose content is a GtkGLArea.
@@ -28,12 +29,17 @@ func NewWindow(app *application.App, options Options) (*Window, error) {
 	if err := hostAvailable(); err != nil {
 		return nil, err
 	}
-	linuxPolicy.once.Do(func() { linuxPolicy.value, linuxPolicy.err = devicePolicy(app) })
-	if linuxPolicy.err != nil {
-		return nil, linuxPolicy.err
-	}
 	if err := starting.err(); err != nil {
 		return nil, err
+	}
+	linuxPolicy.once.Do(func() {
+		linuxPolicy.value, linuxPolicy.err = devicePolicy(app)
+		if linuxPolicy.err == nil && linuxPolicy.value.RequiresHardware() {
+			linuxPolicy.restoreEGL = selectEGLVendor()
+		}
+	})
+	if linuxPolicy.err != nil {
+		return nil, linuxPolicy.err
 	}
 	options.NewSession = guarded(options.NewSession)
 	result := &Window{done: make(chan struct{}), quit: app.QuitWithError, announce: options.Started}

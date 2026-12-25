@@ -141,6 +141,7 @@ type openGLState struct {
 
 	lastProgram       program
 	lastUniforms      map[program]*programUniforms
+	spareUniforms     []*programUniforms
 	lastActiveTexture int
 }
 
@@ -148,7 +149,7 @@ type openGLState struct {
 // values per program, so switching programs keeps them; FluidUI's frames switch
 // programs on about a third of their draws.
 type programUniforms struct {
-	values   map[string][]uint32
+	values   [][]uint32                        // in shader.ir.Uniforms order, as supplied by DrawTriangles
 	samplers [graphics.ShaderSrcImageCount]int // texture unit per sampler; -1 unknown
 }
 
@@ -158,7 +159,13 @@ func (s *openGLState) uniformsOf(p program) *programUniforms {
 		if s.lastUniforms == nil {
 			s.lastUniforms = map[program]*programUniforms{}
 		}
-		u = &programUniforms{values: map[string][]uint32{}}
+		if n := len(s.spareUniforms); n != 0 {
+			u = s.spareUniforms[n-1]
+			s.spareUniforms[n-1] = nil
+			s.spareUniforms = s.spareUniforms[:n-1]
+		} else {
+			u = &programUniforms{}
+		}
 		for i := range u.samplers {
 			u.samplers[i] = -1
 		}
@@ -247,6 +254,15 @@ func (s *openGLState) setVertices(context *context, vertices []float32, indices 
 }
 
 func (s *openGLState) resetLastUniforms() {
+	// Values borrow the command queue's storage, which can be overwritten
+	// as soon as a frame ends. Reuse only empty slots for the next frame.
+	for _, u := range s.lastUniforms {
+		if len(s.spareUniforms) >= 8 {
+			break
+		}
+		clear(u.values)
+		s.spareUniforms = append(s.spareUniforms, u)
+	}
 	clear(s.lastUniforms)
 }
 
@@ -308,7 +324,12 @@ func (g *Graphics) useProgram(program program, uniforms []uniformVariable, textu
 	}
 
 	last := g.state.uniformsOf(program)
-	for _, u := range uniforms {
+	if cap(last.values) < len(uniforms) {
+		last.values = make([][]uint32, len(uniforms))
+	} else {
+		last.values = last.values[:len(uniforms)]
+	}
+	for i, u := range uniforms {
 		if u.value == nil {
 			continue
 		}
@@ -319,12 +340,11 @@ func (g *Graphics) useProgram(program program, uniforms []uniformVariable, textu
 			return fmt.Errorf("opengl: length of a uniform variables %s (%s) doesn't match: expected %d but %d", u.name, typ.String(), expected, got)
 		}
 
-		cached, ok := last.values[u.name]
-		if ok && areSameUint32Array(cached, u.value) {
+		if cached := last.values[i]; cached != nil && areSameUint32Array(cached, u.value) {
 			continue
 		}
 		g.context.uniforms(program, u.name, u.value, u.typ)
-		last.values[u.name] = u.value
+		last.values[i] = u.value
 	}
 	sampler := func(i, unit int) {
 		if last.samplers[i] != unit {

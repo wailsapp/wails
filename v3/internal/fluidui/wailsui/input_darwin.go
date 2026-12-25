@@ -26,17 +26,20 @@ func registerContentView() error {
 			{Cmd: sel("viewDidChangeBackingProperties"), Fn: func(self objc.ID, cmd objc.SEL) {
 				objc.SendSuper[struct{}](self, cmd)
 				if s := viewSurface(self); s != nil {
+					s.redraw = true
 					s.schedule.wake()
 				}
 			}},
 			{Cmd: sel("drawRect:"), Fn: func(self objc.ID, _ objc.SEL, _ rect) {
 				if s := viewSurface(self); s != nil {
+					s.redraw = true
 					s.schedule.wake()
 				}
 			}},
 			{Cmd: sel("fluiduiWake:"), Fn: func(self objc.ID, _ objc.SEL, _ objc.ID) {
 				if s := viewSurface(self); s != nil {
 					s.updateDisplayLink()
+					s.redraw = true
 					s.schedule.wake()
 				}
 			}},

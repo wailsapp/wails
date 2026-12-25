@@ -305,6 +305,12 @@ type Widget struct {
 	// What such a widget draws is then copied from the last frame while the key and the bounds
 	// stay the same (ReuseBackend); a widget with Paint and no PaintKey is drawn every frame.
 	PaintKey func() uint64
+	// CullMargin opts a subtree into offscreen paint culling inside a scroll
+	// area. A positive margin promises all its ordinary drawing, including
+	// shadows and overflowing children, stays within that many logical pixels
+	// of its bounds. Leave zero for unbounded drawing or paint side effects.
+	// Layout, input, separate overlays and accessibility are unaffected.
+	CullMargin float64
 	// Glyph and IconOptions configure IconKind. Its natural size is 24×24.
 	Glyph       lucide.Icon
 	IconOptions IconOptions
@@ -355,6 +361,9 @@ type Widget struct {
 	// hosts polling; false allows event waiting once other work has settled.
 	// OnStep still runs on every update, including input and invalidation.
 	OnStepPending func() bool
+	// Element.OnFrame runs only while in view and motion is enabled. Keep
+	// it separate from OnStep, whose timers can run even when hidden.
+	onFrame []func(float64) bool
 	// svgPlay is how far an image's SVG animation has played.
 	svgPlay svgPlayback
 	// shimmer sweeps a highlight across the widget's text; see Element.Shimmer.
@@ -476,10 +485,11 @@ type UI struct {
 	customEventQueue                             *[]func() // shared with atomic Element registration
 	repaint                                      surfaceRepaint
 	kids                                         childIndex
-	drawScale                                    float64            // the scale of the renderer that last drew the tree
-	drawing                                      bool               // drawPrepared is drawing the tree
-	reuseKeys                                    map[*Widget]uint64 // the keys of the draw (reuse_key.go)
-	reuseOwn                                     map[*Widget]uint64 // what each widget itself was in the last draw
+	orderIndex                                   map[string][]*Widget // see indexedChildren
+	drawScale                                    float64              // the scale of the renderer that last drew the tree
+	drawing                                      bool                 // drawPrepared is drawing the tree
+	reuseKeys                                    map[*Widget]uint64   // the keys of the draw (reuse_key.go)
+	reuseOwn                                     map[*Widget]uint64   // what each widget itself was in the last draw
 	reuseFrame                                   uint64
 	widgetsGen                                   uint64 // bumped when widgets are added, removed or reordered
 	parentLookupOwner                            uint64
@@ -564,6 +574,7 @@ type UI struct {
 	overlays              []string
 	scrollDrag            *scrollDrag
 	scrollGesture         *scrollGesture
+	scrollChanged         bool
 	scrollCancelled       bool // suppress explicit tails after cancellation, while allowing initial updates
 	wheelModifiers        Modifiers
 	wheelPrecise          bool // the scroll input being routed comes from a device that reports exact distances (a touchpad)

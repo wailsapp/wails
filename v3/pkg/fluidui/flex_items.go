@@ -213,8 +213,9 @@ func (ui *UI) flexItems(w *Widget, main, cross float64) []*flexItem {
 	s := flexStyle(w)
 	row := horizontal(s.Direction)
 	width, height := dimensions(main, cross, row)
-	var items []*flexItem
-	for _, child := range ui.paintChildren(w.ID) {
+	children := ui.paintChildren(w.ID)
+	items := make([]*flexItem, 0, len(children))
+	for _, child := range children {
 		itemStyle := flexStyle(child)
 		// Accordion Bounds describe its trigger; expanded content paints below
 		// it. Reserve that content in flex flow without stretching the trigger.
@@ -276,26 +277,30 @@ func (ui *UI) flexItems(w *Widget, main, cross float64) []*flexItem {
 }
 
 func makeLines(items []*flexItem, available, gap float64, wrap bool) []*flexLine {
+	if len(items) == 0 {
+		return nil
+	}
+	if !wrap {
+		return []*flexLine{{items: items}}
+	}
+	// Each line occupies a contiguous run. Limit capacity to keep adjacent
+	// lines independent if a caller appends to a line.
 	var lines []*flexLine
-	line := &flexLine{}
+	start := 0
 	used := 0.
-	for _, item := range items {
+	for i, item := range items {
 		outer := item.main + item.margin.before + item.margin.after
-		if wrap && len(line.items) > 0 && used+gap+outer > available+1e-9 {
-			lines = append(lines, line)
-			line = &flexLine{}
+		if i > start && used+gap+outer > available+1e-9 {
+			lines = append(lines, &flexLine{items: items[start:i:i]})
+			start = i
 			used = 0
 		}
-		if len(line.items) > 0 {
+		if i > start {
 			used += gap
 		}
 		used += outer
-		line.items = append(line.items, item)
 	}
-	if len(line.items) > 0 {
-		lines = append(lines, line)
-	}
-	return lines
+	return append(lines, &flexLine{items: items[start:]})
 }
 
 func shrinkFactor(item *flexItem) float64 {

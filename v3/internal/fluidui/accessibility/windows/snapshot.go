@@ -7,29 +7,70 @@ import (
 	"slices"
 )
 
+// Keep the detached nodes contiguous in reading order. A map of these
+// large values allocates a separate object per row when virtual IDs change.
 type snapshot struct {
-	nodes    map[fluidui.AccessibilityID]fluidui.AccessibilityNode
+	order    []fluidui.AccessibilityNode
+	index    map[fluidui.AccessibilityID]int
 	children map[fluidui.AccessibilityID][]fluidui.AccessibilityID
-	order    []fluidui.AccessibilityID
 }
 
 func emptySnapshot() *snapshot {
-	return &snapshot{nodes: make(map[fluidui.AccessibilityID]fluidui.AccessibilityNode), children: make(map[fluidui.AccessibilityID][]fluidui.AccessibilityID)}
+	return &snapshot{index: make(map[fluidui.AccessibilityID]int), children: make(map[fluidui.AccessibilityID][]fluidui.AccessibilityID)}
+}
+
+// The synthetic root and absent IDs have no node.
+func (s *snapshot) node(id fluidui.AccessibilityID) fluidui.AccessibilityNode {
+	if i, ok := s.index[id]; ok {
+		return s.order[i]
+	}
+	return fluidui.AccessibilityNode{}
 }
 
 func makeSnapshot(nodes []fluidui.AccessibilityNode) (*snapshot, error) {
-	s := emptySnapshot()
-	for _, n := range nodes {
+	return buildSnapshot(nodes, nil)
+}
+
+// Only a retired snapshot can be reused. Its validated IDs and parents also
+// establish uniqueness and parent-before-child order for an unchanged tree.
+func (s *snapshot) matchesTree(nodes []fluidui.AccessibilityNode) bool {
+	if s == nil || len(s.order) != len(nodes) {
+		return false
+	}
+	for i := range nodes {
+		if s.order[i].ID != nodes[i].ID || s.order[i].Parent != nodes[i].Parent {
+			return false
+		}
+	}
+	return true
+}
+
+func buildSnapshot(nodes []fluidui.AccessibilityNode, s *snapshot) (*snapshot, error) {
+	reuse := s.matchesTree(nodes)
+	if !reuse {
+		if s == nil || cap(s.order) > max(64, 2*len(nodes)) {
+			s = emptySnapshot()
+		}
+		clear(s.children)
+		clear(s.index)
+		clear(s.order)
+		s.order = slices.Grow(s.order[:0], len(nodes))[:len(nodes)]
+	}
+	for i, n := range nodes {
 		if err := n.Scroll.Validate(); err != nil {
 			return nil, err
 		}
 		if err := n.Text.Validate(); err != nil {
 			return nil, err
 		}
-		_, duplicate := s.nodes[n.ID]
-		_, parent := s.nodes[n.Parent]
-		if n.ID == 0 || duplicate || n.Parent != 0 && !parent {
-			return nil, fmt.Errorf("invalid accessibility ID or parent for %q", n.WidgetID)
+		if !reuse {
+			_, duplicate := s.index[n.ID]
+			_, parent := s.index[n.Parent]
+			if n.ID == 0 || duplicate || n.Parent != 0 && !parent {
+				return nil, fmt.Errorf("invalid accessibility ID or parent for %q", n.WidgetID)
+			}
+			s.children[n.Parent] = append(s.children[n.Parent], n.ID)
+			s.index[n.ID] = i
 		}
 		if controlType(n.Role) == 0 {
 			return nil, fmt.Errorf("unsupported accessibility role %q", n.Role)
@@ -49,12 +90,8 @@ func makeSnapshot(nodes []fluidui.AccessibilityNode) (*snapshot, error) {
 			if !finite(r.Min, r.Max, r.Value) || r.Max < r.Min || r.Value < r.Min || r.Value > r.Max {
 				return nil, fmt.Errorf("invalid accessibility range for %q", n.WidgetID)
 			}
-			copy := *r
-			n.Range = &copy
 		}
-		s.nodes[n.ID] = n.Clone()
-		s.children[n.Parent] = append(s.children[n.Parent], n.ID)
-		s.order = append(s.order, n.ID)
+		s.order[i] = n.Clone()
 	}
 	return s, nil
 }
@@ -132,12 +169,12 @@ func (s *snapshot) navigate(id fluidui.AccessibilityID, direction uint32) (fluid
 		if id == 0 {
 			return 0, false
 		}
-		return s.nodes[id].Parent, true
+		return s.node(id).Parent, true
 	case 1, 2: // NextSibling / PreviousSibling.
 		if id == 0 {
 			return 0, false
 		}
-		siblings := s.children[s.nodes[id].Parent]
+		siblings := s.children[s.node(id).Parent]
 		i := slices.Index(siblings, id)
 		if direction == 1 {
 			i++
@@ -163,7 +200,7 @@ func (s *snapshot) hit(x, y float64) (fluidui.AccessibilityID, bool) {
 	// Snapshot order follows paint/reading order; a descendant or later sibling
 	// wins over its ancestor. VisibleBounds excludes rectangular clipping.
 	for i := len(s.order) - 1; i >= 0; i-- {
-		n := s.nodes[s.order[i]]
+		n := &s.order[i]
 		r := n.VisibleBounds
 		if !n.Offscreen && r.W > 0 && r.H > 0 && x >= r.X && y >= r.Y && x < r.X+r.W && y < r.Y+r.H {
 			return n.ID, true
@@ -173,21 +210,21 @@ func (s *snapshot) hit(x, y float64) (fluidui.AccessibilityID, bool) {
 }
 
 func (s *snapshot) focused() (fluidui.AccessibilityID, bool) {
-	for _, id := range s.order {
-		n := s.nodes[id]
+	for i := range s.order {
+		n := &s.order[i]
 		if n.Focused && !n.Disabled && n.Actions&fluidui.AccessibilityFocus != 0 {
-			return id, true
+			return n.ID, true
 		}
 	}
 	return 0, false
 }
 
 func sameStructure(a, b *snapshot) bool {
-	if !slices.Equal(a.order, b.order) {
+	if len(a.order) != len(b.order) {
 		return false
 	}
-	for id, n := range a.nodes {
-		if n.Parent != b.nodes[id].Parent {
+	for i := range a.order {
+		if a.order[i].ID != b.order[i].ID || a.order[i].Parent != b.order[i].Parent {
 			return false
 		}
 	}

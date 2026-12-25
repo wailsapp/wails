@@ -62,12 +62,14 @@ type Backend struct {
 	smoothing           fluidui.FontSmoothing
 	shared              *resources
 	clips               []clip
+	cull                clipBounds
 	limit               *clip // Limit's clip: a portal escapes the clips but this one
 	inkStack            []inkBox
 	readsTarget         bool
 	vertices            []gpu.Vertex
 	indices             []uint32
 	batchImage          *gpu.Image
+	batchClips          *clipUniformBuffer
 	motion              *motionBatch
 	glass               *glassTargets
 	batchTextured       bool
@@ -75,7 +77,7 @@ type Backend struct {
 	groups              []*gpu.Image
 	groupDepth          int
 	portalDepth         int
-	groupOrigins        []image.Point
+	groupScopes         []groupScope
 	origin              image.Point
 	bitmaps             map[*image.RGBA]*gpu.Image
 	closed              bool
@@ -118,58 +120,28 @@ func NewWithOptions(width, height int, scale float64, options Options) (*Backend
 	if err != nil {
 		return nil, err
 	}
-	ready := false
-	defer func() {
-		if !ready {
-			fonts.close()
-		}
-	}()
-	shape, err := gpu.NewShader([]byte(shapeShader))
+	programs, err := windowShaders()
 	if err != nil {
 		fonts.close()
-		return nil, fmt.Errorf("GPU shape shader: %w", err)
-	}
-	texture, err := gpu.NewShader([]byte(mixedTextureShader))
-	if err != nil {
-		shape.Dispose()
-		fonts.close()
-		return nil, fmt.Errorf("GPU texture shader: %w", err)
-	}
-	motion, err := gpu.NewShader([]byte(motionShader))
-	if err != nil {
-		shape.Dispose()
-		texture.Dispose()
-		fonts.close()
-		return nil, fmt.Errorf("GPU motion vertex shader: %w", err)
-	}
-	glass, err := newGlassShaders()
-	if err != nil {
-		shape.Dispose()
-		texture.Dispose()
-		motion.Dispose()
 		return nil, err
 	}
-	surface, err := gpu.NewShader([]byte(surfaceShader))
-	if err != nil {
-		shape.Dispose()
-		texture.Dispose()
-		motion.Dispose()
-		glass.close()
-		return nil, fmt.Errorf("GPU surface shader: %w", err)
-	}
-	composition, err := gpu.NewShader([]byte(compositionShader))
-	if err != nil {
-		shape.Dispose()
-		texture.Dispose()
-		motion.Dispose()
-		glass.close()
-		surface.Dispose()
-		return nil, fmt.Errorf("GPU composition shader: %w", err)
-	}
-	ready = true
-	b := newBackend(width, height, scale, options.FontFile, fonts, &resources{shape: shape, texture: texture, motion: motion, glass: glass, surface: surface, composition: composition})
+	b := newBackend(width, height, scale, options.FontFile, fonts, &resources{shape: programs.shape(), texture: programs.texture()})
 	b.smoothing = options.Smoothing
 	return b, nil
+}
+
+// Only shapes and textures are needed by a plain window. Compile optional
+// effects on the drawing goroutine when first used, once across all layers.
+func loadShader(program **gpu.Shader, source string) error {
+	if *program != nil {
+		return nil
+	}
+	shader, err := gpu.NewShader([]byte(source))
+	if err != nil {
+		return err
+	}
+	*program = shader
+	return nil
 }
 
 func newBackend(width, height int, scale float64, fontFile string, fonts *fontCache, shared *resources) *Backend {
@@ -207,17 +179,29 @@ func (b *Backend) Resize(width, height int) error {
 	target := backing.SubImage(image.Rect(0, 0, width, height)).(*gpu.Image)
 	if backing != b.backing {
 		b.backing.Dispose()
-		for _, group := range b.groups {
-			group.Dispose()
-		}
-		clear(b.groups)
-		b.groups = b.groups[:0]
+		b.disposeGroups()
 	}
 	b.backing, b.target, b.destination = backing, target, target
 	b.width, b.height = width, height
 	b.vertices, b.indices = b.vertices[:0], b.indices[:0]
 	b.batchImage = nil
 	return nil
+}
+
+// Trim lets go of what frames draw in on their way to the target: opacity groups, glass and
+// scrolled pictures, each up to the size of the window. A frame that needs one makes it
+// again. Call it between frames, once the window has stopped changing.
+func (b *Backend) Trim() {
+	if b == nil || b.closed || len(b.clips) != 0 || b.groupDepth != 0 || b.portalDepth != 0 {
+		return
+	}
+	b.disposeGroups()
+	b.glass.close()
+	b.glass = nil
+	if f := &b.frames; f.scratch != nil {
+		f.scratch.Dispose()
+		f.scratch = nil
+	}
 }
 
 func (b *Backend) Close() {
@@ -229,9 +213,7 @@ func (b *Backend) Close() {
 	b.glass.close()
 	b.glass = nil
 	b.backing.Dispose()
-	for _, target := range b.groups {
-		target.Dispose()
-	}
+	b.disposeGroups()
 	for _, texture := range b.bitmaps {
 		texture.Dispose()
 	}
@@ -242,9 +224,11 @@ func (b *Backend) Close() {
 		b.shared.shape.Dispose()
 		b.shared.texture.Dispose()
 		b.shared.images.close()
-		b.shared.motion.Dispose()
-		b.shared.surface.Dispose()
-		b.shared.composition.Dispose()
+		for _, program := range []*gpu.Shader{b.shared.motion, b.shared.surface, b.shared.composition} {
+			if program != nil {
+				program.Dispose()
+			}
+		}
 		for _, program := range b.shared.transitions {
 			program.Dispose()
 		}
@@ -254,7 +238,7 @@ func (b *Backend) Close() {
 	}
 	b.closed = true
 	b.backing, b.target, b.destination = nil, nil, nil
-	b.groups, b.bitmaps = nil, nil
+	b.bitmaps, b.textInks = nil, nil
 	b.batchImage, b.clips = nil, nil
 }
 
@@ -434,13 +418,46 @@ func (b *Backend) Flush() {
 	if b.batchTextured {
 		shader = b.shared.texture
 	}
-	b.submitShader(shader, b.clipUniforms(), b.batchImage)
+	b.submitShader(shader, b.batchUniforms(), b.batchImage)
+}
+
+func (b *Backend) batchUniforms() map[string]any {
+	// DrawTrianglesShader32 copies uniforms at submission. Keep the
+	// scratch per backend since modifying a layer may flush its parent.
+	if b.batchClips == nil {
+		b.batchClips = new(clipUniformBuffer)
+	}
+	return b.batchClips.fill(b)
+}
+
+type clipUniformBuffer struct {
+	origin              [2]float32
+	boxes               [maxClips * 4]float32
+	params              [maxClips * 2]float32
+	rowsX, rowsY, rowsW [maxClips * 3]float32
+	values              map[string]any
 }
 
 func (b *Backend) clipUniforms() map[string]any {
-	var boxes [maxClips * 4]float32
-	var params [maxClips * 2]float32
-	var rowsX, rowsY, rowsW [maxClips * 3]float32
+	// Other shaders extend the map with their own parameters.
+	return new(clipUniformBuffer).fill(b)
+}
+
+func (u *clipUniformBuffer) fill(b *Backend) map[string]any {
+	if u.values == nil {
+		u.values = map[string]any{
+			"TargetOrigin": u.origin[:], "ClipBoxes": u.boxes[:], "ClipParams": u.params[:],
+			"ClipRowsX": u.rowsX[:], "ClipRowsY": u.rowsY[:], "ClipRowsW": u.rowsW[:],
+		}
+	} else {
+		clear(u.boxes[:])
+		clear(u.params[:])
+		clear(u.rowsX[:])
+		clear(u.rowsY[:])
+		clear(u.rowsW[:])
+	}
+	boxes, params := &u.boxes, &u.params
+	rowsX, rowsY, rowsW := &u.rowsX, &u.rowsY, &u.rowsW
 	for i, c := range b.clips {
 		m := c.inverse
 		if m == ([6]float64{}) {
@@ -467,7 +484,9 @@ func (b *Backend) clipUniforms() map[string]any {
 	if b.destination != nil {
 		origin = origin.Add(b.destination.Bounds().Min)
 	}
-	return map[string]any{"TargetOrigin": []float32{float32(origin.X), float32(origin.Y)}, "ClipCount": len(b.clips), "ClipBoxes": boxes[:], "ClipParams": params[:], "ClipRowsX": rowsX[:], "ClipRowsY": rowsY[:], "ClipRowsW": rowsW[:]}
+	u.origin = [2]float32{float32(origin.X), float32(origin.Y)}
+	u.values["ClipCount"] = len(b.clips)
+	return u.values
 }
 
 func (b *Backend) physical(r fluidui.Rect) fluidui.Rect {

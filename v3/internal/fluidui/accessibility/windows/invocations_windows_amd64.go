@@ -53,7 +53,7 @@ func (a *Adapter) invocationSources(events []fluidui.AccessibilityInvocation) ([
 	var sources []invocationSource
 	retain := func(event fluidui.AccessibilityInvocation) {
 		source := invocationSource{event: event}
-		if node, ok := a.snapshot.nodes[event.ID]; ok && patternIndex(node, 10000) >= 0 {
+		if node := a.snapshot.node(event.ID); node.ID != 0 && patternIndex(node, 10000) >= 0 {
 			if e := a.native.elements[event.ID]; e != nil && e.active {
 				e.addRef()
 				source.element = e

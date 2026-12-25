@@ -280,7 +280,7 @@ func (b *Backend) moveRect(src image.Rectangle, delta image.Point) {
 		if f.scratch != nil {
 			f.scratch.Dispose()
 		}
-		f.scratch = gpu.NewImage(src.Dx(), src.Dy())
+		f.scratch = newTarget(src.Dx(), src.Dy())
 	}
 	part := f.scratch.SubImage(image.Rect(0, 0, src.Dx(), src.Dy())).(*gpu.Image)
 	// (a part of an image drawn is drawn from its corner)

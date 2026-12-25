@@ -22,9 +22,12 @@ control. `Game.SetTheme` records a manual scheme override while continuing to
 follow accessibility and regional preferences. Custom theme pairs retain their
 radius and skin; high contrast replaces semantic colours, and system accents use
 contrasting black or white label ink. `OnError` receives advisory source errors.
-Unknown fields preserve the last known value. The default polling interval is
-one second; reads run outside rendering and native macOS reads dispatch to its
-main thread. Close the game to stop monitoring. A binding belongs to one game.
+Unknown fields preserve the last known value. Linux windows share a portal
+subscription and refresh once a minute in case a notification was missed.
+With no subscription, a failed read or a custom source, the default polling
+interval is one second. An explicit interval selects polling. Reads run
+outside rendering and native macOS reads dispatch to its main thread.
+Close the game to stop monitoring. A binding belongs to one game.
 
 A hosted window takes the same binding through `View.Host(uihost.Key{}).Preferences`, inside this module; `window.Content` follows the system for you. Without one, native
 windows follow contrast, motion, text size and locale with their supplied theme.

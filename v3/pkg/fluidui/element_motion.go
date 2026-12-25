@@ -75,8 +75,9 @@ func (e Element) WithTransform(transform Transform, timing ...Transition) Elemen
 
 // OnFrame calls step once a frame for as long as the element is on screen, with the
 // window's animation time in seconds, for what paints from a clock. Return true to
-// have the frame painted. With reduced motion, or while the element is hidden, it does
-// not run and the window sleeps, so a paint function has to be right without it:
+// have the frame painted. With reduced motion, or while the element is hidden or
+// scrolled out of view, it does not run and the window sleeps, so a paint function has
+// to be right without it:
 //
 //	var now float64
 //	fluidui.NewCustom(func(r *fluidui.Renderer, b fluidui.Rect) {
@@ -89,14 +90,7 @@ func (e Element) OnFrame(step func(seconds float64) bool) Element {
 	if e.Widget == nil || step == nil {
 		return e
 	}
-	previous := e.Widget.OnStep
-	e.Widget.OnStep = func(view *UI, w *Widget) bool {
-		changed := previous != nil && previous(view, w)
-		if view.ReducedMotion || !view.Visible(w.ID) {
-			return changed
-		}
-		return step(view.AnimationTime) || changed
-	}
+	e.Widget.onFrame = append(e.Widget.onFrame, step)
 	return e
 }
 

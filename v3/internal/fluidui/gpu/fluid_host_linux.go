@@ -36,6 +36,16 @@ func (g *HostedOpenGLGame) Frame(framebuffer uint32) error {
 	return err
 }
 
+// Poll updates the game without drawing it, and reports whether a Frame is due.
+// framebuffer is the one given to the last Frame.
+func (g *HostedOpenGLGame) Poll(framebuffer uint32) (paint bool, err error) {
+	paint, err = g.renderer.Poll(framebuffer)
+	if ui.IsNormalTermination(err, Termination) {
+		return false, Termination
+	}
+	return paint, err
+}
+
 // Activate selects this window's host for APIs used by session cleanup.
 func (g *HostedOpenGLGame) Activate() { g.renderer.Activate() }
 

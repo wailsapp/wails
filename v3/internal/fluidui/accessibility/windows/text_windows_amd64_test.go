@@ -150,7 +150,7 @@ func TestNativeProtectedTextAndMalformedSnapshots(t *testing.T) {
 	if hr := callCOM(value, 4, uintptr(unsafe.Pointer(&bstr))); hr != eAccessDenied {
 		t.Fatal("password read allowed")
 	}
-	if a.snapshot.nodes[9].Text.Value != "" || a.snapshot.nodes[9].Text.Caret != 0 {
+	if a.snapshot.node(9).Text.Value != "" || a.snapshot.node(9).Text.Caret != 0 {
 		t.Fatal("password retained in native snapshot")
 	}
 	n.Text = &fluidui.AccessibilityTextSnapshot{Value: "a", Caret: 2}

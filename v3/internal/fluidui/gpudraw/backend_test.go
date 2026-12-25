@@ -12,7 +12,11 @@ import (
 // Shader construction parses and validates Kage without opening a window or
 // issuing GPU work. This catches invalid shader code in the ordinary Go suite.
 func TestShadersCompile(t *testing.T) {
-	for name, source := range map[string]string{"shapes": shapeShader, "textures": textureShader, "surface": surfaceShader, "composition": compositionShader} {
+	for name, source := range map[string]string{
+		"shapes": shapeShader, "textures": textureShader, "mixed": mixedTextureShader, "surface": surfaceShader,
+		"composition": compositionShader, "motion": motionShader,
+		"glass downsample": glassDownsampleShader, "glass blur": glassBlurShader, "glass material": glassMaterialShader,
+	} {
 		t.Run(name, func(t *testing.T) {
 			shader, err := gpu.NewShader([]byte(source))
 			if err != nil {
@@ -164,5 +168,50 @@ func TestClipUniformsUsePhysicalCoordinatesAndOutsideSense(t *testing.T) {
 	params := u["ClipParams"].([]float32)
 	if boxes[0] != 60 || boxes[1] != 50 || boxes[2] != 50 || boxes[3] != 30 || params[0] != 8 || params[1] != 0 || params[2] != 4 || params[3] != 1 {
 		t.Fatalf("incorrect clip geometry: %v %v", boxes[:8], params[:4])
+	}
+}
+
+func TestBatchClipUniformsResetBetweenDraws(t *testing.T) {
+	b := &Backend{scale: 2}
+	b.origin.X = 12
+	b.clips = []clip{{outside: true, radius: 4, projectiveInverse: fluidui.ProjectiveMatrix{1, 2, 3, 4, 5, 6, 7, 8, 9}}, {radius: 5}}
+	var batch clipUniformBuffer
+	first := batch.fill(b)
+	if first["ClipCount"] != 2 || first["ClipRowsW"].([]float32)[0] != 3.5 {
+		t.Fatal("projective clip missing")
+	}
+	b.clips = []clip{{radius: 3}}
+	b.origin.X = 0
+	second := batch.fill(b)
+	if second["ClipCount"] != 1 || second["TargetOrigin"].([]float32)[0] != 0 {
+		t.Fatal("old clip count or origin")
+	}
+	for name, want := range b.clipUniforms() {
+		if name == "ClipCount" {
+			continue
+		}
+		for i, v := range want.([]float32) {
+			if got := second[name].([]float32)[i]; got != v {
+				t.Fatalf("%s[%d] = %v, want %v", name, i, got, v)
+			}
+		}
+	}
+	if allocs := testing.AllocsPerRun(100, func() { batch.fill(b) }); allocs != 0 {
+		t.Fatalf("repeated batch clip setup allocated %v times", allocs)
+	}
+}
+
+func TestTriangulateKeepsVerticesOnEarBoundary(t *testing.T) {
+	// Vertex 3 is exactly on the diagonal of the first candidate ear.
+	// Removing vertex 0 first would leave a degenerate triangle.
+	points := [][2]float64{{0, 0}, {4, 0}, {4, 4}, {2, 2}, {0, 4}}
+	indices := triangulate(points)
+	if len(indices) != 9 {
+		t.Fatalf("incomplete triangulation: %v", indices)
+	}
+	for i := 0; i < len(indices); i += 3 {
+		if cross(points[indices[i]], points[indices[i+1]], points[indices[i+2]]) <= 0 {
+			t.Fatalf("degenerate or reversed triangle: %v", indices[i:i+3])
+		}
 	}
 }

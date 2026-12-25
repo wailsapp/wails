@@ -22,6 +22,19 @@ type DirectScreenDrawer interface {
 	DrawDirectlyToScreen() bool
 }
 
+// PaintReporter is implemented by a game that knows, between Update and Draw, whether
+// Draw has anything to paint. A host then need not present a frame that is the same as
+// the last. A game that does not implement it always paints.
+type PaintReporter interface{ PaintDue() bool }
+
+// PaintDue reports whether game has something to paint.
+func PaintDue(game Game) bool {
+	reporter, ok := game.(PaintReporter)
+	return !ok || reporter.PaintDue()
+}
+
+func (g *gameForUI) PaintDue() bool { return PaintDue(g.game) }
+
 func (g *gameForUI) DirectScreenRendering() bool {
 	d, ok := g.game.(DirectScreenDrawer)
 	return ok && d.DrawDirectlyToScreen()

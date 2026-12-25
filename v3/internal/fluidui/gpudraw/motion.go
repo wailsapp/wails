@@ -67,6 +67,9 @@ func (b *Backend) DrawMotionParticles(bounds fluidui.Rect, field fluidui.MotionF
 	if b.closed || field.Shape != "wails" || !validRect(bounds) || len(samples) == 0 || len(samples) > 16384 || len(order) != len(samples) {
 		return false
 	}
+	if loadShader(&b.shared.motion, motionShader) != nil {
+		return false
+	}
 	batch := b.motion
 	if batch == nil || len(batch.samples) != len(samples) || &batch.samples[0] != &samples[0] || batch.trails != field.Trails {
 		batch = newMotionBatch(samples, field.Trails)

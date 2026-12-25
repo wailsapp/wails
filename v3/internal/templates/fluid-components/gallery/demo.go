@@ -63,6 +63,11 @@ func New(dark bool) (_ *Demo, err error) {
 		d.richTextSection(), d.pdfSection(), d.markdownSection(), d.unifiedPatch(), d.terminal(), d.icons(), d.dialogs(), d.notices(),
 		d.progress(), d.cardStack(), d.typography(), d.conversation(),
 	}
+	// The examples stay mounted for keyboard navigation and accessibility.
+	// Leave room for shadows, focus rings and controls that overhang a card.
+	for _, panel := range panels {
+		panel.Widget.CullMargin = 128
+	}
 	board := fluidui.NewFlex(fluidui.FlexStyle{Width: fluidui.Percent(100), Wrap: fluidui.Wrap, Gap: galleryGap, Padding: fluidui.AllEdges(galleryBoardPadding), AlignItems: fluidui.AlignStart}, panels...).ID("board")
 	board.Widget.Paint = paintRoot
 	scroll := fluidui.NewScrollArea(fluidui.ScrollAreaProps{}, board).ID("gallery").WithFlex(fluidui.FlexStyle{Grow: 1, MinWidth: fluidui.Px(0)})

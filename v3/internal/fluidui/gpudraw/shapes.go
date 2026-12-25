@@ -400,12 +400,18 @@ func triangulate(points [][2]float64) []uint32 {
 			if cross(a, b, c)*direction <= 1e-10 {
 				continue
 			}
+			// Thin arcs have many vertices, most well outside this ear.
+			x0, x1 := min(a[0], b[0], c[0]), max(a[0], b[0], c[0])
+			y0, y1 := min(a[1], b[1], c[1]), max(a[1], b[1], c[1])
 			contains := false
 			for _, test := range remaining {
 				if test == previous || test == current || test == next {
 					continue
 				}
 				p := points[test]
+				if p[0] < x0 || p[0] > x1 || p[1] < y0 || p[1] > y1 {
+					continue
+				}
 				if cross(a, b, p)*direction >= 0 && cross(b, c, p)*direction >= 0 && cross(c, a, p)*direction >= 0 {
 					contains = true
 					break

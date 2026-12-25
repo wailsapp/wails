@@ -284,10 +284,11 @@ func (ui *UI) Layout(viewport Rect) error {
 		}
 		previousCache, previousScratch := ui.flexMeasureCache, ui.flexScratch
 		var scratch flexItemScratch
-		ui.flexMeasureCache = make(map[flexMeasureKey]ElementSize)
+		ui.flexMeasureCache = flexMeasureCaches.Get().(map[flexMeasureKey]ElementSize)
 		ui.flexScratch = &scratch
 		defer func() {
 			scratch.release()
+			releaseFlexMeasureCache(ui.flexMeasureCache)
 			ui.flexScratch, ui.flexMeasureCache = previousScratch, previousCache
 		}()
 		for _, w := range ui.children("") {

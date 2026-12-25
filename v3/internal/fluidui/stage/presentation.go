@@ -11,6 +11,10 @@ import (
 // logical-size offscreen allocation. Layout still defines logical input coordinates.
 func (g *Stage) DrawDirectlyToScreen() bool { return true }
 
+// PaintDue reports whether the next Draw paints anything. Where it does not, and nothing
+// else has disturbed the window, its last frame is still the right one to show.
+func (g *Stage) PaintDue() bool { return g.needsRasterize() || g.Automation != nil }
+
 func (g *Stage) DrawFinalScreen(screen gpu.FinalScreen, offscreen *gpu.Image, geoM gpu.GeoM) {
 	if g.touchSync.busy {
 		return

@@ -170,14 +170,27 @@ func (ld *Loader) Tables() []Tag {
 	return out
 }
 
-// RawTable returns the binary content of the given table,
-// or an error if not found.
+// RawTable returns the read-only contents of a table. Uncompressed tables
+// may be views into the embedded or mapped font.
 func (pr *Loader) RawTable(tag Tag) ([]byte, error) {
-	return pr.RawTableTo(tag, nil)
+	s, found := pr.tables[tag]
+	if !found {
+		return nil, fmt.Errorf("missing table %s", tag)
+	}
+	if s.length >= s.zLength {
+		if memory, ok := pr.file.(interface {
+			Section(offset, length uint32) ([]byte, bool)
+		}); ok {
+			if table, ok := memory.Section(s.offset, s.length); ok {
+				return table, nil
+			}
+		}
+	}
+	return pr.findTableBuffer(s, nil)
 }
 
-// RawTable writes the binary content of the given table to [dst], returning it,
-// or an error if not found.
+// RawTableTo returns a writable buffer, reusing dst when possible. Callers
+// such as font.Describe reuse even the first result as scratch space.
 func (pr *Loader) RawTableTo(tag Tag, dst []byte) ([]byte, error) {
 	s, found := pr.tables[tag]
 	if !found {

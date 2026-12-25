@@ -45,7 +45,9 @@ type frameSchedule struct {
 	period func() time.Duration
 	due    time.Time // when the refresh after the last one is, with period
 	// refreshing is set while the timer is waiting for due, as a clock would tick.
-	refreshing bool
+	refreshing  bool
+	flushPosted func() bool
+	postBatches int
 }
 
 func (p *frameSchedule) init(game any, request func()) {
@@ -70,6 +72,19 @@ func (p *frameSchedule) woken() {
 	p.queued.Store(false)
 	if p.closed.Load() || p.request == nil {
 		return
+	}
+	// A worker should not have to wait a refresh for each round trip.
+	// Run one batch on the owning thread, keeping drawing display-paced.
+	// Bound chains of callbacks that post themselves. After the budget
+	// is spent the next frame still drains the queue as usual.
+	const maxPostBatches = 8
+	if p.flushPosted != nil && p.postBatches < maxPostBatches {
+		if p.flushPosted() {
+			p.postBatches++
+		}
+		if p.closed.Load() {
+			return
+		}
 	}
 	if p.ticking && time.Since(p.started) < p.stall || p.refreshing && time.Now().Before(p.due) {
 		return
@@ -168,6 +183,7 @@ func (p *frameSchedule) close() {
 }
 
 func (p *frameSchedule) begin() {
+	p.postBatches = 0
 	p.started = time.Now()
 	p.drawnAhead = false
 }

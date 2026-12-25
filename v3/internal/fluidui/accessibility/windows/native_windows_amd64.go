@@ -28,6 +28,7 @@ var (
 	returnProvider     = uia.NewProc("UiaReturnRawElementProvider")
 	hostProvider       = uia.NewProc("UiaHostProviderFromHwnd")
 	disconnectProvider = uia.NewProc("UiaDisconnectProvider")
+	clientsListening   = uia.NewProc("UiaClientsAreListening")
 	raiseEvent         = uia.NewProc("UiaRaiseAutomationEvent")
 	raiseProperty      = uia.NewProc("UiaRaiseAutomationPropertyChangedEvent")
 	raiseStructure     = uia.NewProc("UiaRaiseStructureChangedEvent")
@@ -57,7 +58,7 @@ type nativeAdapter struct {
 }
 
 func newNativeAdapter(a *Adapter, hwnd uintptr) (*nativeAdapter, error) {
-	for _, p := range []*win.LazyProc{isWindow, windowThread, clientToScreen, getClientRect, getDPI, getGUIThreadInfo, setSubclass, removeSubclass, defSubclass, returnProvider, hostProvider, disconnectProvider, raiseEvent, raiseProperty, raiseStructure, allocString, freeString, createArray, putArray, destroyArray} {
+	for _, p := range []*win.LazyProc{isWindow, windowThread, clientToScreen, getClientRect, getDPI, getGUIThreadInfo, setSubclass, removeSubclass, defSubclass, returnProvider, hostProvider, disconnectProvider, clientsListening, raiseEvent, raiseProperty, raiseStructure, allocString, freeString, createArray, putArray, destroyArray} {
 		if err := p.Find(); err != nil {
 			return nil, fmt.Errorf("load Windows accessibility API: %w", err)
 		}
@@ -111,6 +112,9 @@ func (n *nativeAdapter) updateGeometry() error {
 }
 
 func (n *nativeAdapter) publish(next *snapshot) error {
+	// Always publish the snapshot for synchronous queries. Only subscribed
+	// clients need property diffs and events. Call UIA outside the lock.
+	listening, _, _ := clientsListening.Call()
 	a := n.owner
 	a.mu.Lock()
 	if a.closed {
@@ -128,21 +132,33 @@ func (n *nativeAdapter) publish(next *snapshot) error {
 		if id == 0 {
 			continue
 		}
-		if _, ok := next.nodes[id]; !ok {
+		if _, ok := next.index[id]; !ok {
 			e.active = false
 			delete(n.elements, id)
 			removed = append(removed, e)
 		}
 	}
-	for id := range next.nodes {
+	for id := range next.index {
 		if n.elements[id] == nil {
 			n.elements[id] = newElement(n, id)
 		}
 	}
 	n.rebaseTextRanges(before, next)
 	a.replaceSnapshot(next)
-	events := n.changes(before, next)
-	if n.origin != oldOrigin || n.client != oldClient || n.scale != oldScale {
+	var events []notification
+	if listening != 0 {
+		events = n.changes(before, next)
+	}
+	// Changes now own their values. Keep only the old tree structure and
+	// map storage, releasing references to any text, geometry and controls.
+	if cap(before.order) <= max(64, 2*len(next.order)) {
+		for i := range before.order {
+			node := &before.order[i]
+			*node = fluidui.AccessibilityNode{ID: node.ID, Parent: node.Parent}
+		}
+		a.spare = before
+	}
+	if listening != 0 && (n.origin != oldOrigin || n.client != oldClient || n.scale != oldScale) {
 		n.elements[0].addRef()
 		events = append(events, notification{element: n.elements[0], event: 20008})
 	}
@@ -150,8 +166,7 @@ func (n *nativeAdapter) publish(next *snapshot) error {
 	// UIA may reenter the provider while raising events or disconnecting it.
 	// Never hold the snapshot mutex across these calls.
 	for _, e := range removed {
-		disconnectProvider.Call(e.address(simpleInterface))
-		e.release()
+		e.disconnect()
 	}
 	for _, event := range events {
 		event.raise()
@@ -182,6 +197,7 @@ func (n *nativeAdapter) detach(destroying bool) error {
 	a.closed = true
 	a.pending = nil
 	a.snapshot = emptySnapshot()
+	a.spare = nil
 	elements := n.elements
 	n.elements = nil
 	for _, e := range elements {
@@ -191,8 +207,7 @@ func (n *nativeAdapter) detach(destroying bool) error {
 	hosts.Delete(n.hwnd)
 	returnProvider.Call(n.hwnd, 0, 0, 0)
 	for _, e := range elements {
-		disconnectProvider.Call(e.address(simpleInterface))
-		e.release()
+		e.disconnect()
 	}
 	return nil
 }

@@ -1,4 +1,5 @@
 //go:build linux && cgo && !purego && !fluidui && !gtk3 && !android && !server && !gpuview
+#include <gtk/gtk.h>
 #include "clipboard_linux.h"
 
 // A read must finish after the frame that asked for it, not during it. The toolkit calls

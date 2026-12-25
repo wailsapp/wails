@@ -30,6 +30,7 @@ type Adapter struct {
 	mu                      sync.Mutex
 	native                  *nativeAdapter
 	snapshot                *snapshot
+	spare                   *snapshot
 	pending                 []request
 	closed                  bool
 	announced               fluidui.AccessibilityAnnouncementCursor
@@ -56,7 +57,11 @@ func New(hwnd uintptr) (*Adapter, error) {
 // replacing it. IDs preserve COM identity while present. Coordinate conversion
 // uses the HWND's current client origin and DPI. Call after layout or movement.
 func (a *Adapter) Publish(nodes []fluidui.AccessibilityNode) error {
-	s, err := makeSnapshot(nodes)
+	a.mu.Lock()
+	spare := a.spare
+	a.spare = nil
+	a.mu.Unlock()
+	s, err := buildSnapshot(nodes, spare)
 	if err != nil {
 		return err
 	}
@@ -112,8 +117,8 @@ func (a *Adapter) enqueue(r request) bool {
 	if a.closed || len(a.pending) >= 128 {
 		return false
 	}
-	n, ok := a.snapshot.nodes[r.id]
-	if !ok || n.Disabled || n.Actions&r.action == 0 {
+	n := a.snapshot.node(r.id)
+	if n.ID == 0 || n.Disabled || n.Actions&r.action == 0 {
 		return false
 	}
 	a.pending = append(a.pending, r)
@@ -125,7 +130,7 @@ func (a *Adapter) enqueue(r request) bool {
 func (a *Adapter) replaceSnapshot(next *snapshot) {
 	pending := a.pending[:0]
 	for _, r := range a.pending {
-		if _, present := next.nodes[r.id]; present {
+		if _, present := next.index[r.id]; present {
 			pending = append(pending, r)
 		}
 	}

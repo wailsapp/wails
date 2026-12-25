@@ -31,6 +31,8 @@ package application
 import (
 	"fmt"
 	"strings"
+	"sync"
+	"sync/atomic"
 	"unsafe"
 
 	"github.com/ebitengine/purego"
@@ -81,11 +83,8 @@ var (
 	libJSC     uintptr // libjavascriptcoregtk-6.0
 	libSoup    uintptr // libsoup-3.0
 
-	linuxLibsErr error
-	// webKitErr is why there can be no webview: WebKitGTK, its JavaScriptCore or libsoup
-	// could not be loaded. An application whose windows are all GPU windows runs without
-	// them, so this is reported only when a webview is made.
-	webKitErr error
+	linuxLibsErr  error
+	webKitChecked atomic.Bool
 )
 
 type linuxLibCandidate struct {
@@ -134,8 +133,8 @@ func webKitMissing(missing []string) error {
 // requireWebKit stops the application when it makes a webview with no WebKitGTK to make
 // it with, saying what to install, instead of crashing in an unbound call.
 func requireWebKit() {
-	if webKitErr != nil {
-		Fatal("%v", webKitErr)
+	if err := ensureWebKit(); err != nil {
+		Fatal("%v", err)
 	}
 }
 
@@ -178,7 +177,7 @@ func haveSymbol(lib uintptr, name string) bool {
 	return err == nil && sym != 0
 }
 
-// loadLinuxLibraries dlopens everything and registers every function variable.
+// loadLinuxLibraries opens the libraries common to native and web windows.
 // Called from init() so that mainThreadId can be captured on the startup
 // thread; a failure is recorded in linuxLibsErr and reported from appNew with
 // an actionable message instead of panicking at import time.
@@ -192,15 +191,28 @@ func loadLinuxLibraries() error {
 			"  Arch:          sudo pacman -S gtk4",
 			strings.Join(missingLibs, "\n"))
 	}
-	if missingWeb := openLibraries(webLibCandidates); len(missingWeb) > 0 {
-		// Leave all three out together: what a webview binds from one, it uses with the others.
-		libWebKit, libJSC, libSoup = 0, 0, 0
-		webKitErr = webKitMissing(missingWeb)
-	}
-
 	registerGeneratedNativeFunctions()
 	registerNativeContentFunctions()
+	return missingNativeSymbols()
+}
 
+// A FluidUI window only needs GTK. Bind the browser libraries once on
+// first use, whether the first webview is a window or an embedded widget.
+var ensureWebKit = sync.OnceValue(func() error {
+	defer webKitChecked.Store(true)
+	if linuxLibsErr != nil {
+		return linuxLibsErr
+	}
+	if missingWeb := openLibraries(webLibCandidates); len(missingWeb) > 0 {
+		// A webview needs all three libraries together.
+		libWebKit, libJSC, libSoup = 0, 0, 0
+		return webKitMissing(missingWeb)
+	}
+	registerGeneratedWebKitFunctions()
+	return missingNativeSymbols()
+})
+
+func missingNativeSymbols() error {
 	if len(missingSymbols) > 0 {
 		return fmt.Errorf("the installed GTK4/WebKitGTK libraries are missing required symbols: %s\n"+
 			"This usually means the libraries are older than the minimum supported versions "+

@@ -153,7 +153,7 @@ func (c *FontCache) evict() {
 }
 
 func loadFontTables(file FontFile) (*font.Font, error) {
-	resource, err := os.Open(file.Path)
+	resource, err := openFontFile(file.Path)
 	if err != nil {
 		return nil, err
 	}

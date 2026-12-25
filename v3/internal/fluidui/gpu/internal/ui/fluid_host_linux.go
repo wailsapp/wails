@@ -78,7 +78,7 @@ func (g *HostedOpenGLGame) Frame(framebuffer uint32) error {
 	// life, so the final composition is forced every frame; the application's
 	// retained offscreen drawing remains reusable.
 	region := trace.StartRegion(stdcontext.Background(), "fluidui.engine-frame")
-	err = g.update(g.graphics, state)
+	_, err = g.update(g.graphics, state, unpaintedPresents)
 	region.End()
 	if err != nil {
 		return err
@@ -87,6 +87,27 @@ func (g *HostedOpenGLGame) Frame(framebuffer uint32) error {
 	err = atlas.FlushCommands(g.graphics, true)
 	region.End()
 	return err
+}
+
+// Poll updates the game between renders and reports whether it now has something to paint,
+// for the host to ask for a render. GtkGLArea gives each render a framebuffer to fill, so
+// unlike elsewhere a frame cannot find that out once it has begun. framebuffer is the one
+// of the last render, and is not drawn to.
+func (g *HostedOpenGLGame) Poll(framebuffer uint32) (paint bool, err error) {
+	state, err := g.beginFrame()
+	if err != nil {
+		return false, err
+	}
+	if state.Width <= 0 || state.Height <= 0 || state.PixelWidth <= 0 || state.PixelHeight <= 0 {
+		return true, nil
+	}
+	if err := g.graphics.BeginHostedFrame(framebuffer); err != nil {
+		return false, err
+	}
+	if _, err := g.update(g.graphics, state, unpaintedPolls); err != nil {
+		return false, err
+	}
+	return g.context.paintDue, atlas.FlushCommands(g.graphics, false)
 }
 
 func (g *HostedOpenGLGame) Close() error {

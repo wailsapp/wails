@@ -109,6 +109,7 @@ func main() {
 	check(child(view, 0) == rangeNode && child(child(view, 1), 0) == nativeButton, "native reorder lost identity or hierarchy")
 	must(a.Publish(ordered))
 
+	checkIncrementalPublication(a, view, group, nativeButton, ordered)
 	checkFocusAndMovement(a, app, nativeButton, window)
 	invalid := app.AccessibilityTree()
 	invalid[0].Parent = invalid[0].ID
@@ -267,4 +268,27 @@ func checkValueDescription(a *macos.Adapter, app *fluidui.UI, slider *fluidui.Wi
 	slider.Kind = fluidui.ButtonKind
 	must(a.Publish(app.AccessibilityTree()))
 	check(objc.Send[objc.ID](native, sel("accessibilityValueDescription")) == 0, "role change retained stale description")
+}
+
+// Exercise the same native objects across scrolling, resizing and reparenting.
+func checkIncrementalPublication(a *macos.Adapter, view, group, button objc.ID, original []fluidui.AccessibilityNode) {
+	nodes := append([]fluidui.AccessibilityNode(nil), original...)
+	local := objc.Send[rect](button, sel("accessibilityFrameInParentSpace"))
+	screen := objc.Send[rect](button, sel("accessibilityFrame"))
+	nodes[0].Bounds.Y += 15
+	nodes[1].Bounds.Y += 15
+	must(a.Publish(nodes))
+	check(objc.Send[rect](button, sel("accessibilityFrameInParentSpace")) == local, "scroll changed relative frame")
+	check(objc.Send[rect](button, sel("accessibilityFrame")).Origin.Y == screen.Origin.Y-15, "ancestor scroll did not move child")
+	nodes[0].Bounds.H += 21
+	nodes[1].Name = "Resume"
+	nodes[1].Description = "Continue playback"
+	must(a.Publish(nodes))
+	check(objc.Send[rect](button, sel("accessibilityFrameInParentSpace")).Origin.Y == local.Origin.Y+21, "parent resize left stale child frame")
+	check(text(button, "accessibilityLabel") == "Resume" && text(button, "accessibilityHelp") == "Continue playback", "updated strings missing")
+	nodes[1].Parent = 0
+	must(a.Publish(nodes))
+	check(arrayCount(group, "accessibilityChildren") == 0 && child(view, 1) == button, "reparent retained old children")
+	must(a.Publish(original))
+	check(child(group, 0) == button && text(button, "accessibilityLabel") == "Play", "restoring snapshot lost button")
 }

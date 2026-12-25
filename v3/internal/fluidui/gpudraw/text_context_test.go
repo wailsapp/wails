@@ -42,7 +42,7 @@ func TestBundledMonospaceUsesRealEqualAdvanceFaces(t *testing.T) {
 func TestDefaultMonospaceCoversTerminalAndBoxDrawingGlyphs(t *testing.T) {
 	cache := testFontCache(t)
 	for _, sample := range []string{"▐▛███▛█", "┌─┐│└┘", "▸▹←↑→↓"} {
-		if ok, _ := sourceSupports(cache.mono, []rune(sample)); !ok {
+		if ok, _ := sourceSupports(cache.monoSource(false), []rune(sample)); !ok {
 			t.Errorf("Ioskeley Mono Term is missing glyphs in %q", sample)
 		}
 	}

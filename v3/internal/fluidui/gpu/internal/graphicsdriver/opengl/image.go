@@ -81,7 +81,7 @@ func (i *Image) viewportSize() (int, int) {
 		// Edge can't treat a bigger viewport than the drawing area (#71).
 		return i.width, i.height
 	}
-	return graphics.InternalImageSize(i.width), graphics.InternalImageSize(i.height)
+	return graphics.ViewportSize(graphics.InternalImageSize(i.width)), graphics.ViewportSize(graphics.InternalImageSize(i.height))
 }
 
 func (i *Image) ensureFramebuffer() error {

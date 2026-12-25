@@ -258,8 +258,7 @@ func (g *GoXFace) appendLazyGlyphsForLine(glyphs []LazyGlyph, line string, index
 }
 
 // goXLineImager owns a per-call slice of per-glyph args for a single
-// invocation of [GoXFace.appendLazyGlyphsForLine]. It satisfies
-// [glyphImager].
+// invocation of [GoXFace.appendLazyGlyphsForLine].
 type goXLineImager struct {
 	face *GoXFace
 	args []goXGlyphImageArgs
@@ -274,7 +273,6 @@ type goXGlyphImageArgs struct {
 	bounds         fixed.Rectangle26_6
 }
 
-// glyphImage implements glyphImager.
 func (im *goXLineImager) glyphImage(index int) *gpu.Image {
 	args := &im.args[index]
 	face := im.face
@@ -286,12 +284,6 @@ func (im *goXLineImager) glyphImage(index int) *gpu.Image {
 		img := face.glyphImageImpl(args.rune, args.subpixelOffset, args.bounds)
 		return img, img != nil
 	})
-}
-
-// glyphColored implements glyphImager. A GoXFace glyph is always a
-// grayscale mask.
-func (im *goXLineImager) glyphColored(index int) bool {
-	return false
 }
 
 // goXGlyphImageInfo returns the image bounds in layout space and the

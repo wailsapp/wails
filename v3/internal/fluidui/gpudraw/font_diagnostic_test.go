@@ -218,7 +218,7 @@ func TestFontDiagnosticSharedCacheKeepsCauseAndIndependentFaces(t *testing.T) {
 
 func fontDiagnosticBackend(t *testing.T, path string, pool *FontCache) (*Backend, *text.GoTextFaceSource) {
 	t.Helper()
-	f, err := newFontCache("")
+	f, err := newFontCache("../assets/Inter.ttf") // its own tables, as they are changed below
 	if err != nil {
 		t.Fatal(err)
 	}

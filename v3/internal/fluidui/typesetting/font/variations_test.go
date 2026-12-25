@@ -189,10 +189,13 @@ func TestInvalidGVAR(t *testing.T) {
 
 	raw, err = ld.RawTable(ot.MustNewTag("gvar"))
 	tu.AssertNoErr(t, err)
-	gvar, _, err := tables.ParseGvar(raw)
+	table, err := tables.ParseLazyGvar(raw)
 	tu.AssertNoErr(t, err)
-	// check that newGvar does not crash..
-	_, err = newGvar(gvar, glyf)
+	variations, err := newGvar(table, len(glyf))
+	// check that reading the variations does not crash..
+	for gid := 0; err == nil && gid < len(glyf); gid++ {
+		_, err = variations.glyphVariations(gID(gid), pointNumbersCount(glyf[gid])+phantomCount)
+	}
 	// ... and reports an error
 	tu.Assert(t, err != nil)
 }

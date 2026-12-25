@@ -49,7 +49,6 @@ func compileShader(program *shaderir.Program) (_, _ *_ID3DBlob, ferr error) {
 	}()
 
 	vs, ps, _, _ := hlsl.Compile(program)
-	var flag uint32 = uint32(_D3DCOMPILE_OPTIMIZATION_LEVEL3)
 
 	var wg errgroup.Group
 
@@ -67,7 +66,7 @@ func compileShader(program *shaderir.Program) (_, _ *_ID3DBlob, ferr error) {
 			}
 		}()
 		wg.Go(func() error {
-			v, err := _D3DCompile([]byte(vs), "shader", nil, nil, VertexShaderEntryPoint, VertexShaderProfile, flag, 0)
+			v, err := shaderBlob(vs, VertexShaderEntryPoint, VertexShaderProfile)
 			if err != nil {
 				return fmt.Errorf("directx: D3DCompile for VSMain failed, original source: %s, %w", vs, err)
 			}
@@ -76,7 +75,7 @@ func compileShader(program *shaderir.Program) (_, _ *_ID3DBlob, ferr error) {
 		})
 	}
 	wg.Go(func() error {
-		p, err := _D3DCompile([]byte(ps), "shader", nil, nil, PixelShaderEntryPoint, PixelShaderProfile, flag, 0)
+		p, err := shaderBlob(ps, PixelShaderEntryPoint, PixelShaderProfile)
 		if err != nil {
 			return fmt.Errorf("directx: D3DCompile for PSMain failed, original source: %s, %w", ps, err)
 		}

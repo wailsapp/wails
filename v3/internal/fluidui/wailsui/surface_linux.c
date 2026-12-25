@@ -1,5 +1,9 @@
 //go:build linux && cgo && !purego && !fluidui && !gtk3 && !android && !server && !gpuview
 
+#include <gtk/gtk.h>
+#if !GTK_CHECK_VERSION(4, 12, 0)
+#error "The fluidui native host requires GTK 4.12 or newer"
+#endif
 #include "surface_linux.h"
 #include <dlfcn.h>
 #include <math.h>
@@ -487,6 +491,33 @@ void fluidui_surface_close(FluidUISurface *surface) {
     if (--renderer_surfaces == 0) g_clear_object(&renderer_context);
     g_free(surface);
 }
+
+FluidUISize fluidui_surface_size(FluidUISurface *surface) {
+    GtkWidget *area = surface->area;
+    return (FluidUISize){gtk_widget_get_width(area), gtk_widget_get_height(area),
+                         gtk_widget_get_scale_factor(area)};
+}
+
+int fluidui_surface_mapped(FluidUISurface *surface) {
+    return gtk_widget_get_mapped(surface->area);
+}
+
+void fluidui_surface_cursor(FluidUISurface *surface, const char *name) {
+    gtk_widget_set_cursor_from_name(surface->area, name);
+}
+
+int fluidui_surface_uses_x11(FluidUISurface *surface) {
+    GType x11 = g_type_from_name("GdkX11Display");
+    return x11 && G_TYPE_CHECK_INSTANCE_TYPE(gtk_widget_get_display(surface->area), x11);
+}
+
+int fluidui_surface_uses_es(FluidUISurface *surface) {
+    return gdk_gl_context_get_use_es(gtk_gl_area_get_context(GTK_GL_AREA(surface->area)));
+}
+
+int fluidui_on_main_context(void) { return g_main_context_is_owner(g_main_context_default()); }
+unsigned int fluidui_keyval_lower(unsigned int keyval) { return gdk_keyval_to_lower(keyval); }
+
 GtkWidget *fluidui_surface_widget(FluidUISurface *surface) { return surface->area; }
 void fluidui_surface_make_current(FluidUISurface *surface) { gtk_gl_area_make_current(GTK_GL_AREA(surface->area)); }
 void fluidui_surface_restore_framebuffer(FluidUISurface *surface) {

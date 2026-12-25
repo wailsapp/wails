@@ -427,3 +427,129 @@ func TestMorphStatesMoveWithNoTimingOfTheirOwn(t *testing.T) {
 		t.Fatalf("width = %v, so it did not animate", width)
 	}
 }
+
+// A window with nothing else to do sleeps while what is drawn from a clock is hidden.
+func TestOnFrameSleepsWhileHidden(t *testing.T) {
+	for _, own := range []bool{false, true} {
+		pending, shown := false, NewProperty(true)
+		field := NewCustom(func(*Renderer, Rect) {}).ID("field").OnFrame(func(float64) bool { return true })
+		if own { // a step of the widget's own keeps its say
+			field = NewCustom(func(*Renderer, Rect) {}).ID("field")
+			field.Widget.OnStep = func(*UI, *Widget) bool { return false }
+			field.Widget.OnStepPending = func() bool { return pending }
+			field = field.OnFrame(func(float64) bool { return true })
+		}
+		ui := motionUI(t, FlexColumn(FlexColumn(field).ID("page").BindVisible(shown)).ID("root"))
+		show := func(on bool) {
+			shown.Set(on)
+			ui.Flush()
+			ui.Update(0)
+		}
+		ui.Update(0)
+		if !ui.HasPendingTimers() {
+			t.Fatal("an animation on screen was not kept running")
+		}
+		show(false)
+		if ui.HasPendingTimers() {
+			t.Fatal("a hidden animation kept the window drawing")
+		}
+		pending = true
+		if ui.HasPendingTimers() != own {
+			t.Fatal("the widget's own step lost its timer")
+		}
+		pending = false
+		show(true)
+		if !ui.HasPendingTimers() {
+			t.Fatal("the animation did not go on when shown again")
+		}
+		ui.ReducedMotion = true
+		if ui.HasPendingTimers() {
+			t.Fatal("reduced motion kept the window drawing")
+		}
+	}
+}
+
+func TestOnFramePreservesIndependentStepTimers(t *testing.T) {
+	var calls []string
+	e := idText("clock", "tick").
+		OnFrame(func(float64) bool { calls = append(calls, "first"); return true }).
+		OnFrame(func(float64) bool { calls = append(calls, "second"); return false })
+	pending := false
+	e.Widget.OnStep = func(*UI, *Widget) bool { calls = append(calls, "step"); return false }
+	e.Widget.OnStepPending = func() bool { return pending }
+	view := motionUI(t, e)
+	view.Update(0)
+	if !view.HasPendingTimers() || len(calls) != 3 || calls[0] != "step" || calls[1] != "first" || calls[2] != "second" {
+		t.Fatalf("a quiet step stopped the clock: %v", calls)
+	}
+	pending, e.Widget.Hidden = true, true
+	view.Update(0)
+	if !view.HasPendingTimers() || len(calls) != 4 || calls[3] != "step" {
+		t.Fatalf("a hidden clock stopped its independent timer: %v", calls)
+	}
+}
+
+// Each callback can end what the next one runs for.
+func TestOnFrameStopsWithTheCallbackThatEndsIt(t *testing.T) {
+	for name, end := range map[string]func(*UI, *Widget){
+		"removed":        func(ui *UI, w *Widget) { ui.Remove(w.ID) },
+		"hidden":         func(_ *UI, w *Widget) { w.Hidden = true },
+		"reduced motion": func(ui *UI, _ *Widget) { ui.ReducedMotion = true },
+	} {
+		for _, from := range []string{"step", "frame"} {
+			t.Run(name+" by a "+from, func(t *testing.T) {
+				var ui *UI
+				var e Element
+				ran := 0
+				e = idText("clock", "tick")
+				if from == "step" {
+					e.Widget.OnStep = func(ui *UI, w *Widget) bool { end(ui, w); return false }
+				} else {
+					e = e.OnFrame(func(float64) bool { end(ui, e.Widget); return false })
+				}
+				e = e.OnFrame(func(float64) bool { ran++; return true })
+				ui = motionUI(t, e)
+				if ui.Update(0); ran != 0 {
+					t.Fatalf("ran %d times after it", ran)
+				}
+			})
+		}
+	}
+}
+
+func TestOnFrameSleepsWhileScrolledAway(t *testing.T) {
+	calls, steps, pending := 0, 0, false
+	clock := idNewCustom("clock", func(*Renderer, Rect) {}).WithFlex(FlexStyle{Width: Px(20), Height: Px(20)}).
+		OnFrame(func(float64) bool { calls++; return true })
+	clock.Widget.OnStep = func(*UI, *Widget) bool { steps++; return false }
+	clock.Widget.OnStepPending = func() bool { return pending }
+	ui := motionUI(t, ScrollArea(idFlexColumn("page", clock, idFlexColumn("rest").WithFlex(FlexStyle{Direction: Column, Width: Px(20), Height: Px(3000), NoShrink: true}))).ID("scroll").WithFlex(FlexStyle{Width: Px(200), Height: Px(200)}))
+	at := func(y float64) {
+		t.Helper()
+		if err := ui.ScrollTo("scroll", 0, y); err != nil {
+			t.Fatal(err)
+		}
+		if err := ui.Layout(ui.Viewport); err != nil {
+			t.Fatal(err)
+		}
+		ui.Update(0)
+	}
+	if at(0); calls != 1 || !ui.HasPendingTimers() {
+		t.Fatalf("in view: %d calls", calls)
+	}
+	if at(1000); calls != 1 || ui.HasPendingTimers() {
+		t.Fatalf("scrolled away: %d calls, pending %v", calls, ui.HasPendingTimers())
+	}
+	if pending = true; !ui.HasPendingTimers() || steps != 2 {
+		t.Fatalf("the independent timer stopped after %d steps", steps)
+	}
+	pending = false
+	if at(0); calls != 2 || !ui.HasPendingTimers() {
+		t.Fatalf("back in view: %d calls", calls)
+	}
+	// One that fades itself in from nothing has to be able to start.
+	clock.Widget.Opacity = new(float64)
+	if ui.Update(0); calls != 3 {
+		t.Fatal("a transparent element did not run")
+	}
+}

@@ -11,6 +11,31 @@ import (
 // this module. They are how the window host, the renderers and the tools reach
 // the toolkit's internals; they are not part of its API.
 
+// HostAccessibilityTree lets the native host supply cleared storage for a
+// snapshot. The host may reuse it once the bridge has copied the nodes.
+func (ui *UI) HostAccessibilityTree(_ uihost.Key, storage []AccessibilityNode) []AccessibilityNode {
+	return ui.accessibilityTree(storage[:0])
+}
+
+// HostScrolled reports movement since the start of this UI update.
+func (ui *UI) HostScrolled(_ uihost.Key) bool { return ui.scrollChanged }
+
+// HostWheel routes one wheel message. Only an existing smooth gesture that
+// merely changed its destination can keep the current layout. A new target,
+// a control, direct movement and edge pulls all take the ordinary input path.
+func (ui *UI) HostWheel(_ uihost.Key, in ScrollInput) (targetOnly bool) {
+	g := ui.scrollGesture
+	if g == nil || !g.unphased || g.blocked || g.control != nil || g.target == nil ||
+		in.Phase != ScrollDelta || in.Precise || in.Momentum || ui.tooltip.owner != "" {
+		ui.HandleScroll(in)
+		return false
+	}
+	w := g.target
+	before, pull := scrollVisualOffset(w), scrollPull(w)
+	return ui.HandleScroll(in) && ui.scrollGesture == g && !g.blocked && g.target == w &&
+		!ui.instantScroll(w) && before == scrollVisualOffset(w) && pull == scrollPull(w)
+}
+
 // ActionsBusy reports whether an action is queued or running, so that a tool can wait
 // for what a view's load action sets before it draws the result.
 func (ui *UI) ActionsBusy(_ uihost.Key) bool {
@@ -61,6 +86,10 @@ func (ui *UI) SetHostKeys(_ uihost.Key, keys func(Key, Modifiers) bool) { ui.hos
 func WhenReady(_ uihost.Key, e Element, ready func(*UI) error) Element {
 	return mounted(e, nil, nil, ready)
 }
+
+// FlushPosted runs one batch between frames on the native UI thread.
+// Leave the host's update hooks for the next normal Flush.
+func (ui *UI) FlushPosted(_ uihost.Key) bool { return ui.flushPosted() }
 
 // AddFlush has Flush run f as well: a host with work of its own to do on the UI
 // thread, inside a UI something else is driving. f reports whether it did anything.

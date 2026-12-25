@@ -2,6 +2,7 @@ package stage
 
 import (
 	"math"
+	"time"
 
 	"github.com/wailsapp/wails/v3/internal/fluidui/gpu"
 )
@@ -50,4 +51,5 @@ type scaleState struct {
 	renderScale    float64
 	monitorScale   func() float64
 	windowAnchored bool
+	retryAnchorAt  time.Time
 }

@@ -84,7 +84,7 @@ func TestPreferenceWorkerCoalescesAndStops(t *testing.T) {
 }
 
 // An idle window is not woken by settings that are as they were, and is by ones that
-// change, and by a source that fails.
+// change, and by a source that starts to fail, or fails another way.
 func TestPreferenceWorkerWakesOnlyForAChange(t *testing.T) {
 	type read struct {
 		dark bool
@@ -106,7 +106,7 @@ func TestPreferenceWorkerWakesOnlyForAChange(t *testing.T) {
 	for i, step := range []struct {
 		read
 		wake bool
-	}{{read{dark: false}, true}, {read{dark: false}, false}, {read{dark: false}, false}, {read{dark: true}, true}, {read{err: failed}, true}, {read{dark: true}, false}, {read{dark: false}, true}} {
+	}{{read{dark: false}, true}, {read{dark: false}, false}, {read{dark: false}, false}, {read{dark: true}, true}, {read{err: failed}, true}, {read{err: failed}, false}, {read{err: errors.New("no settings")}, false}, {read{err: errors.New("no bus")}, true}, {read{dark: true}, false}, {read{err: failed}, true}, {read{dark: true}, false}, {read{dark: false}, true}} {
 		reads <- step.read
 		select {
 		case <-wakes:

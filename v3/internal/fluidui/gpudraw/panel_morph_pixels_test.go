@@ -25,7 +25,7 @@ const morphSize = 240
 // so that a transparent panel can be seen.
 func morphApp(t *testing.T, skin string, dark bool, child fluidui.Element) *backgroundApp {
 	t.Helper()
-	root := fluidui.FlexColumn("root", child).Padding(20).Size(morphSize, morphSize).Background(fluidui.Solid(morphPage))
+	root := fluidui.FlexColumn(child).ID("root").Padding(20).Size(morphSize, morphSize).Background(fluidui.Solid(morphPage))
 	app := newBackgroundApp(t, morphSize, 2, root)
 	family, _ := skins.Lookup(skin)
 	app.view.SetSkin(family.Skin)
@@ -60,7 +60,7 @@ func capturedMorph(t *testing.T, view *fluidui.UI, id string, change func(*fluid
 
 func structuralMorph(t *testing.T, view *fluidui.UI, to fluidui.Element) {
 	t.Helper()
-	if err := view.MorphStructure("scene", fluidui.StructuralMorph{Tree: fluidui.FlexColumn("scene", to), Retain: []string{"card"}}, morphTime); err != nil {
+	if err := view.MorphStructure("scene", fluidui.StructuralMorph{Tree: fluidui.FlexColumn(to).ID("scene"), Retain: []string{"card"}}, morphTime); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -91,25 +91,29 @@ func inCorner(x, y int) bool {
 // The frame a morph starts on is the frame before it, in pixels. The part of a Card that
 // a morph takes over is the skin's until then, and starts as what the skin painted.
 func TestAPanelMorphStartsFromWhatWasOnScreen(t *testing.T) {
-	card := func() fluidui.Element { return fluidui.Card("card", fluidui.Text("t", "Card")).Size(200, 120) }
+	card := func() fluidui.Element { return fluidui.Card(fluidui.Text("Card").ID("t")).ID("card").Size(200, 120) }
 	for name, test := range map[string]struct {
 		from  func() fluidui.Element
 		morph func(*testing.T, *fluidui.UI)
 	}{
 		"a radius the application had not set": {
-			from: func() fluidui.Element { return fluidui.FlexColumn("scene", card().Background(fluidui.Solid(morphRed))) },
+			from: func() fluidui.Element {
+				return fluidui.FlexColumn(card().Background(fluidui.Solid(morphRed))).ID("scene")
+			},
 			morph: func(t *testing.T, view *fluidui.UI) {
 				capturedMorph(t, view, "card", func(p *fluidui.ComponentMorphPart) { p.Surface.Radius = 60 })
 			},
 		},
 		"a fill the application had not set": {
-			from: func() fluidui.Element { return fluidui.FlexColumn("scene", card().Radius(14)) },
+			from: func() fluidui.Element { return fluidui.FlexColumn(card().Radius(14)).ID("scene") },
 			morph: func(t *testing.T, view *fluidui.UI) {
 				capturedMorph(t, view, "card", func(p *fluidui.ComponentMorphPart) { p.Surface.Fill = fluidui.Solid(morphRed) })
 			},
 		},
 		"a border the application had not set": {
-			from: func() fluidui.Element { return fluidui.FlexColumn("scene", card().Background(fluidui.Solid(morphRed))) },
+			from: func() fluidui.Element {
+				return fluidui.FlexColumn(card().Background(fluidui.Solid(morphRed))).ID("scene")
+			},
 			morph: func(t *testing.T, view *fluidui.UI) {
 				capturedMorph(t, view, "card", func(p *fluidui.ComponentMorphPart) {
 					p.Surface.BorderWidth, p.Surface.Border = 6, fluidui.Solid(morphTeal)
@@ -117,15 +121,17 @@ func TestAPanelMorphStartsFromWhatWasOnScreen(t *testing.T) {
 			},
 		},
 		"a plain Card to one with a background": {
-			from: func() fluidui.Element { return fluidui.FlexColumn("scene", card()) },
+			from: func() fluidui.Element { return fluidui.FlexColumn(card()).ID("scene") },
 			morph: func(t *testing.T, view *fluidui.UI) {
-				structuralMorph(t, view, fluidui.Card("card").Size(200, 120).Background(fluidui.LinearFill(90, morphRed, morphTeal)))
+				structuralMorph(t, view, fluidui.Card().ID("card").Size(200, 120).Background(fluidui.LinearFill(90, morphRed, morphTeal)))
 			},
 		},
 		"a Card with a background to a plain one": {
-			from: func() fluidui.Element { return fluidui.FlexColumn("scene", card().Background(fluidui.Solid(morphRed))) },
+			from: func() fluidui.Element {
+				return fluidui.FlexColumn(card().Background(fluidui.Solid(morphRed))).ID("scene")
+			},
 			morph: func(t *testing.T, view *fluidui.UI) {
-				structuralMorph(t, view, fluidui.Card("card").Size(200, 120))
+				structuralMorph(t, view, fluidui.Card().ID("card").Size(200, 120))
 			},
 		},
 	} {
@@ -171,14 +177,14 @@ func isTeal(pixels []byte, x, y int) bool {
 // the corners moving: what is clipped follows the box being painted.
 func TestClipContentFollowsAMorph(t *testing.T) {
 	child := func() fluidui.Element {
-		return fluidui.FlexColumn("bleed").Size(200, 200).Background(fluidui.Solid(morphTeal))
+		return fluidui.FlexColumn().ID("bleed").Size(200, 200).Background(fluidui.Solid(morphTeal))
 	}
 	for name, element := range map[string]func() fluidui.Element{
 		"card": func() fluidui.Element {
-			return fluidui.Card("card", child()).Size(160, 160).Padding(0).Radius(10).ClipContent()
+			return fluidui.Card(child()).ID("card").Size(160, 160).Padding(0).Radius(10).ClipContent()
 		},
 		"plain": func() fluidui.Element {
-			return fluidui.FlexColumn("card", child()).Size(160, 160).Radius(10).ClipContent()
+			return fluidui.FlexColumn(child()).ID("card").Size(160, 160).Radius(10).ClipContent()
 		},
 	} {
 		t.Run(name, func(t *testing.T) {
@@ -208,19 +214,19 @@ func TestClipContentFollowsAMorph(t *testing.T) {
 // ClipContent holds in every frame of an overlay opening and closing.
 func TestClipContentFollowsPresence(t *testing.T) {
 	child := func() fluidui.Element {
-		return fluidui.FlexColumn("bleed").Size(200, 200).Background(fluidui.Solid(morphTeal))
+		return fluidui.FlexColumn().ID("bleed").Size(200, 200).Background(fluidui.Solid(morphTeal))
 	}
 	timing := fluidui.Transition{Duration: 1, Easing: fluidui.EaseLinear}
 	for name, element := range map[string]func() fluidui.Element{
 		"popover": func() fluidui.Element {
-			return fluidui.Popover("pop", child()).WithPresence(timing).Size(160, 160).Radius(40).ClipContent()
+			return fluidui.Popover(child()).ID("pop").WithPresence(timing).Size(160, 160).Radius(40).ClipContent()
 		},
 		"dialog": func() fluidui.Element {
-			return fluidui.Dialog("pop", child()).WithPresence(timing).Size(160, 160).Radius(40).ClipContent()
+			return fluidui.Dialog(child()).ID("pop").WithPresence(timing).Size(160, 160).Radius(40).ClipContent()
 		},
 	} {
 		t.Run(name, func(t *testing.T) {
-			app := morphApp(t, skins.Australis, false, fluidui.FlexColumn("scene", element()))
+			app := morphApp(t, skins.Australis, false, fluidui.FlexColumn(element()).ID("scene"))
 			closed := app.at(t, 1)
 			if err := app.view.OpenOverlay("pop"); err != nil {
 				t.Fatal(err)
@@ -263,9 +269,9 @@ func TestClipContentFollowsPresence(t *testing.T) {
 }
 
 func TestReducedMotionOpensAClippedOverlayAtOnce(t *testing.T) {
-	pop := fluidui.Popover("pop", fluidui.FlexColumn("bleed").Size(200, 200).Background(fluidui.Solid(morphTeal))).
+	pop := fluidui.Popover(fluidui.FlexColumn().ID("bleed").Size(200, 200).Background(fluidui.Solid(morphTeal))).ID("pop").
 		WithPresence(fluidui.Transition{Duration: 1}).Size(160, 160).Radius(40).ClipContent()
-	app := morphApp(t, skins.Australis, false, fluidui.FlexColumn("scene", pop))
+	app := morphApp(t, skins.Australis, false, fluidui.FlexColumn(pop).ID("scene"))
 	app.view.ReducedMotion = true
 	closed := app.at(t, 1)
 	if err := app.view.OpenOverlay("pop"); err != nil {
