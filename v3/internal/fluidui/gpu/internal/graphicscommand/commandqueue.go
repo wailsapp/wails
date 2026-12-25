@@ -112,6 +112,7 @@ type commandQueue struct {
 
 	tmpNumVertexFloats int
 	recentGeometry     int
+	lightFrames        int
 
 	drawTrianglesCommandPool drawTrianglesCommandPool
 
@@ -147,7 +148,16 @@ func (q *commandQueue) resetGeometry() {
 	const maxIdleWords = (1 << 20) / 4
 	used := len(q.vertices) + len(q.indices)
 	capacity := cap(q.vertices) + cap(q.indices)
-	if capacity > maxIdleWords && q.recentGeometry < capacity/4 {
+	// After switching from a large view to a smaller one, both alternating
+	// queues can retain hundreds of KiB indefinitely. Allow brief bursts
+	// and empty submissions between draws before releasing medium buffers.
+	if capacity > maxIdleWords/4 && used < capacity/8 {
+		q.lightFrames++
+	} else {
+		q.lightFrames = 0
+	}
+	if capacity > maxIdleWords && q.recentGeometry < capacity/4 || q.lightFrames >= 16 {
+		q.lightFrames = 0
 		q.vertices, q.indices = nil, nil
 	} else {
 		q.vertices = q.vertices[:0]
@@ -201,6 +211,9 @@ func (q *commandQueue) EnqueueDrawTrianglesCommand(dst *Image, srcs [graphics.Sh
 	if !split && 0 < len(q.commands) {
 		if last, ok := q.commands[len(q.commands)-1].(*drawTrianglesCommand); ok {
 			if last.CanMergeWithDrawTrianglesCommand(dst, srcs, blend, shader, uniforms) {
+				// The preceding draw already owns identical uniforms. Return
+				// just the most recent allocation, even if it grew the buffer.
+				q.uint32sBuffer.buf = q.uint32sBuffer.buf[:len(q.uint32sBuffer.buf)-len(uniforms)]
 				last.vertexFloats += len(vertices)
 				if last.dstRegions[len(last.dstRegions)-1].Region == dstRegion {
 					last.dstRegions[len(last.dstRegions)-1].IndexCount += len(indices)

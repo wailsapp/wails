@@ -24,6 +24,9 @@ func TestMergedGeometrySurvivesQueueGrowth(t *testing.T) {
 	if len(q.commands) != 1 {
 		t.Fatalf("got %d commands for a single batch", len(q.commands))
 	}
+	if cap(q.uint32sBuffer.buf) > roundUpPower2(2*graphics.PreservedUniformDwordCount) {
+		t.Fatalf("merged uniforms consumed %d words", cap(q.uint32sBuffer.buf))
+	}
 	draw := q.commands[0].(*drawTrianglesCommand)
 	if draw.vertexFloats != 1024*len(vertices) || draw.numIndices() != 3072 {
 		t.Fatal("merged draw lost geometry")
@@ -70,5 +73,23 @@ func TestQueueReleasesOneOffGeometry(t *testing.T) {
 	q.resetGeometry()
 	if cap(q.vertices) != 64 || len(q.vertices) != 0 {
 		t.Fatal("lost small reusable storage")
+	}
+}
+
+func TestMediumGeometryReleasedAfterSustainedDrop(t *testing.T) {
+	var q commandQueue
+	q.vertices = make([]float32, 128<<10)
+	q.resetGeometry()
+	for range 30 {
+		q.resetGeometry()
+		q.vertices = q.vertices[:64<<10]
+		q.resetGeometry()
+	}
+	for range 16 {
+		q.vertices = q.vertices[:128]
+		q.resetGeometry()
+	}
+	if q.vertices != nil {
+		t.Fatal("retained the previous view's geometry")
 	}
 }
