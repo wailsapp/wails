@@ -455,6 +455,11 @@ func (c *defaultContext) GetInteger(pname uint32) int {
 	}
 }
 
+func (c *defaultContext) GetMaxViewportDims() (int, int) {
+	ret := c.fnGetParameter.Invoke(MAX_VIEWPORT_DIMS)
+	return ret.Index(0).Int(), ret.Index(1).Int()
+}
+
 func (c *defaultContext) GetProgramInfoLog(program uint32) string {
 	return c.fnGetProgramInfoLog.Invoke(c.programs.get(program)).String()
 }

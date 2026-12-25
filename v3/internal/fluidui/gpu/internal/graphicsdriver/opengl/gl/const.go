@@ -48,6 +48,7 @@ const (
 	LINK_STATUS           = 0x8B82
 	MAX                   = 0x8008
 	MAX_TEXTURE_SIZE      = 0x0D33
+	MAX_VIEWPORT_DIMS     = 0x0D3B
 	MIN                   = 0x8007
 	NEAREST               = 0x2600
 	NO_ERROR              = 0
