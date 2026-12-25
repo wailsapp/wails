@@ -40,6 +40,15 @@ func TestOnlyAFrameThatPaintsNothingIsNotPresented(t *testing.T) {
 			}
 		})
 	}
+	// A poll has no framebuffer to draw the frame of an ordinary game to, so it leaves
+	// that to the render it asks for.
+	for unpainted, want := range map[unpaintedFrame]bool{unpaintedPresents: false, unpaintedSkips: false, unpaintedPolls: true} {
+		game := &directScreenTestGame{}
+		ctx := &context{game: game, screen: screen, presented: screen, unpainted: unpainted}
+		if skip, err := ctx.skipsPresent(); err != nil || skip != want || ctx.paintDue != want || game.draws != 0 {
+			t.Fatalf("ordinary game, %d: skip=%v ask=%v draws=%d err=%v", unpainted, skip, ctx.paintDue, game.draws, err)
+		}
+	}
 	// A game that cannot say always paints.
 	ctx := &context{game: &directScreenTestGame{direct: true}, directScreen: true, screen: screen, presented: screen, unpainted: unpaintedSkips}
 	if skip, _ := ctx.skipsPresent(); skip {

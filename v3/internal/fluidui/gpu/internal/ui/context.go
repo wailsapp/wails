@@ -114,11 +114,11 @@ const (
 // after Update, and draws the frame where that paints nothing.
 func (c *context) skipsPresent() (bool, error) {
 	c.paintDue = false
-	if c.unpainted == unpaintedPresents || !c.directScreen {
+	if c.unpainted == unpaintedPresents || !c.directScreen && c.unpainted != unpaintedPolls {
 		return false, nil
 	}
 	reporter, ok := c.game.(interface{ PaintDue() bool })
-	if ok && c.screen != nil && c.presented == c.screen && !reporter.PaintDue() {
+	if c.directScreen && ok && c.screen != nil && c.presented == c.screen && !reporter.PaintDue() {
 		return true, c.game.DrawOffscreen() // which still counts the frame
 	}
 	c.paintDue = c.unpainted == unpaintedPolls

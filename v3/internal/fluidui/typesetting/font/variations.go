@@ -202,6 +202,11 @@ func parseGlyphVariationSerializedData(data []byte, hasSharedPoints bool, pointN
 			pointCount = len(privatePointNumbers)
 		}
 
+		for _, point := range privatePointNumbers {
+			if !isCvar && int(point) >= pointNumbersCountAll {
+				return fmt.Errorf("invalid glyph variation point number %d of %d", point, pointNumbersCountAll)
+			}
+		}
 		out[i].pointNumbers = privatePointNumbers
 
 		if !isCvar {

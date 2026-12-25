@@ -652,7 +652,9 @@ func TestGlyphDataMalformedComposite(t *testing.T) {
 	// glyph 0: contours -1 and a box, then a composite referencing the out-of-range component 5
 	glyph := []byte{0xff, 0xff, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0}
 	f := &Font{glyf: tables.NewLazyGlyf(glyph, []uint32{0, uint32(len(glyph))})}
-	composite, ok := f.glyf.Glyph(0).Data.(tables.CompositeGlyph)
+	outline, err := f.glyf.Glyph(0)
+	tu.AssertNoErr(t, err)
+	composite, ok := outline.Data.(tables.CompositeGlyph)
 	tu.Assert(t, ok && len(composite.Glyphs) == 1 && composite.Glyphs[0].GlyphIndex == 5)
 	face := Face{Font: f}
 

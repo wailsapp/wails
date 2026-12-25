@@ -1159,6 +1159,18 @@ during first-frame texture setup. It was absent on warm repeats. The
 page map cannot identify its owner. The working-set improvement is
 reliable on warm runs. The first-launch comparison was inconclusive.
 
+### Exact pixels with smaller targets
+
+Rounding targets to 64 pixels, and trimming scratch targets, changed how fractional edges
+round on their way through the viewport, since that depends on its size. Redrawing part of a
+frame then differed from drawing all of it, by a few bytes, in four native pixel tests. On
+Linux, targets of up to 4096 pixels now share one 4096-pixel viewport, which OpenGL clips to
+the target. No target grew. Windows, macOS and browsers keep a viewport the size of the
+target, as some drivers reject a larger one and this has not been tried there, so the same
+small differences remain possible.
+
+`OnFrame` no longer runs, or keeps the window awake, for an element scrolled out of view.
+
 ## 13. CPU still to look at
 
 - **Moving the pointer** repaints on every event: about 25% for the starter and 120% for

@@ -488,3 +488,68 @@ func TestOnFramePreservesIndependentStepTimers(t *testing.T) {
 		t.Fatalf("a hidden clock stopped its independent timer: %v", calls)
 	}
 }
+
+// Each callback can end what the next one runs for.
+func TestOnFrameStopsWithTheCallbackThatEndsIt(t *testing.T) {
+	for name, end := range map[string]func(*UI, *Widget){
+		"removed":        func(ui *UI, w *Widget) { ui.Remove(w.ID) },
+		"hidden":         func(_ *UI, w *Widget) { w.Hidden = true },
+		"reduced motion": func(ui *UI, _ *Widget) { ui.ReducedMotion = true },
+	} {
+		for _, from := range []string{"step", "frame"} {
+			t.Run(name+" by a "+from, func(t *testing.T) {
+				var ui *UI
+				var e Element
+				ran := 0
+				e = idText("clock", "tick")
+				if from == "step" {
+					e.Widget.OnStep = func(ui *UI, w *Widget) bool { end(ui, w); return false }
+				} else {
+					e = e.OnFrame(func(float64) bool { end(ui, e.Widget); return false })
+				}
+				e = e.OnFrame(func(float64) bool { ran++; return true })
+				ui = motionUI(t, e)
+				if ui.Update(0); ran != 0 {
+					t.Fatalf("ran %d times after it", ran)
+				}
+			})
+		}
+	}
+}
+
+func TestOnFrameSleepsWhileScrolledAway(t *testing.T) {
+	calls, steps, pending := 0, 0, false
+	clock := idNewCustom("clock", func(*Renderer, Rect) {}).WithFlex(FlexStyle{Width: Px(20), Height: Px(20)}).
+		OnFrame(func(float64) bool { calls++; return true })
+	clock.Widget.OnStep = func(*UI, *Widget) bool { steps++; return false }
+	clock.Widget.OnStepPending = func() bool { return pending }
+	ui := motionUI(t, ScrollArea(idFlexColumn("page", clock, idFlexColumn("rest").WithFlex(FlexStyle{Direction: Column, Width: Px(20), Height: Px(3000), NoShrink: true}))).ID("scroll").WithFlex(FlexStyle{Width: Px(200), Height: Px(200)}))
+	at := func(y float64) {
+		t.Helper()
+		if err := ui.ScrollTo("scroll", 0, y); err != nil {
+			t.Fatal(err)
+		}
+		if err := ui.Layout(ui.Viewport); err != nil {
+			t.Fatal(err)
+		}
+		ui.Update(0)
+	}
+	if at(0); calls != 1 || !ui.HasPendingTimers() {
+		t.Fatalf("in view: %d calls", calls)
+	}
+	if at(1000); calls != 1 || ui.HasPendingTimers() {
+		t.Fatalf("scrolled away: %d calls, pending %v", calls, ui.HasPendingTimers())
+	}
+	if pending = true; !ui.HasPendingTimers() || steps != 2 {
+		t.Fatalf("the independent timer stopped after %d steps", steps)
+	}
+	pending = false
+	if at(0); calls != 2 || !ui.HasPendingTimers() {
+		t.Fatalf("back in view: %d calls", calls)
+	}
+	// One that fades itself in from nothing has to be able to start.
+	clock.Widget.Opacity = new(float64)
+	if ui.Update(0); calls != 3 {
+		t.Fatal("a transparent element did not run")
+	}
+}

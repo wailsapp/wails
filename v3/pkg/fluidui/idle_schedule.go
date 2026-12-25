@@ -26,7 +26,7 @@ func (ui *UI) HasPendingTimers() bool {
 		if !ui.visible(w) {
 			continue
 		}
-		if w.onFrame != nil && !ui.ReducedMotion || ui.shimmerPending(w) {
+		if ui.framePending(w) || ui.shimmerPending(w) {
 			return true
 		}
 		if e := w.effects; e != nil && (e.hover.pending() || e.focus.pending() || e.checked.pending() || e.pressed.pending() || e.indeterminate.pending() || e.disabled.pending()) {
@@ -50,6 +50,16 @@ func (ui *UI) HasPendingTimers() bool {
 		}
 	}
 	return false
+}
+
+// framePending reports whether a widget's OnFrame callbacks are to run now. One with no
+// area is nowhere to be scrolled away from, and may be about to grow.
+func (ui *UI) framePending(w *Widget) bool {
+	if len(w.onFrame) == 0 || ui.ReducedMotion || !ui.visible(w) {
+		return false
+	}
+	b := ui.worldBounds(w)
+	return b.W <= 0 || b.H <= 0 || ui.inWindow(w)
 }
 
 // HasPendingSurfaceUpdates conservatively keeps foreign renderers polling when

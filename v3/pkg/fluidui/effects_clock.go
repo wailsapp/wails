@@ -60,6 +60,15 @@ func (ui *UI) effectOnscreen(w *Widget) bool {
 			return false
 		}
 	}
+	return ui.inWindow(w)
+}
+
+// inWindow reports whether any of a visible widget is inside the window and the areas it
+// scrolls in, whatever its opacity.
+func (ui *UI) inWindow(w *Widget) bool {
+	if !ui.visible(w) {
+		return false
+	}
 	b := ui.dragViewport(w)
 	v := ui.Viewport
 	return b.W > 0 && b.H > 0 && (v.W <= 0 || v.H <= 0 ||

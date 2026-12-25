@@ -32,7 +32,9 @@ func (f *Face) parsedGlyph(gid gID) *parsedGlyph {
 	} else if len(f.parsedGlyphs) >= parsedGlyphsLimit {
 		clear(f.parsedGlyphs)
 	}
-	parsed := &parsedGlyph{glyph: f.glyf.Glyph(gid)}
+	glyph, err := f.glyf.Glyph(gid)
+	// How a malformed glyph varies is about points it does not have.
+	parsed := &parsedGlyph{glyph: glyph, varied: err != nil}
 	f.parsedGlyphs[gid] = parsed
 	return parsed
 }

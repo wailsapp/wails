@@ -280,8 +280,16 @@ func (ui *UI) Update(elapsed time.Duration) bool {
 		if w.OnStep != nil && w.OnStep(ui, w) {
 			changed = true
 		}
-		if w.onFrame != nil && !ui.ReducedMotion && ui.visible(w) && w.onFrame(ui.AnimationTime) {
-			changed = true
+		// Any of these callbacks can remove, hide or scroll away the widget, or turn
+		// motion off, and the next is not for one that has gone.
+		for _, step := range w.onFrame {
+			if ui.byID[w.ID] != w || !ui.framePending(w) {
+				break
+			}
+			changed = step(ui.AnimationTime) || changed
+		}
+		if ui.byID[w.ID] != w {
+			continue
 		}
 		if !ui.visible(w) {
 			continue

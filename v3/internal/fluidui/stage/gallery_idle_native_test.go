@@ -42,6 +42,11 @@ func TestGalleryIdleRevealDocumentRetainedFrames(t *testing.T) {
 				}
 				var elapsed time.Duration
 				settleAndVerifyGallery(t, d, r, b, &elapsed)
+				// The document is opened the first time its section is in view.
+				if err := d.ShowGallerySection("pdf"); err != nil {
+					t.Fatal(err)
+				}
+				settleAndVerifyGallery(t, d, r, b, &elapsed)
 				for _, button := range []string{"catalogue-pdf::zoom-in", "catalogue-pdf::zoom-out"} {
 					if err := d.UI.Focus(button); err != nil {
 						t.Fatal(err)
@@ -78,7 +83,8 @@ func settleAndVerifyGallery(t *testing.T, d *components.Demo, r *fluidui.Rendere
 	deadline := time.Now().Add(3 * time.Second)
 	for time.Now().Before(deadline) {
 		*elapsed += 50 * time.Millisecond
-		if d.UI.Update(*elapsed) {
+		changed := d.UI.Update(*elapsed)
+		if d.UI.Flush() || changed { // as a window's host does
 			if err := d.UI.Layout(d.UI.Viewport); err != nil {
 				t.Fatal(err)
 			}

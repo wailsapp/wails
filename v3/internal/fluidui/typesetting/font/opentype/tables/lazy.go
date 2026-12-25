@@ -25,20 +25,24 @@ func NewLazyGlyf(src []byte, locaOffsets []uint32) LazyGlyf {
 // Len returns the number of glyphs, which is zero for a font with no such table.
 func (g LazyGlyf) Len() int { return max(0, len(g.offsets)-1) }
 
-// Glyph parses one glyph. One that is missing, empty or malformed has no outline.
-func (g LazyGlyf) Glyph(gid GlyphID) Glyph {
+// Glyph parses one glyph. One that is missing, empty or malformed has no outline, and
+// only the malformed one is an error.
+func (g LazyGlyf) Glyph(gid GlyphID) (Glyph, error) {
 	if int(gid) >= g.Len() {
-		return Glyph{}
+		return Glyph{}, nil
 	}
 	start, end := g.offsets[gid], g.offsets[gid+1]
-	if start >= end || uint64(end) > uint64(len(g.src)) {
-		return Glyph{}
+	if start == end {
+		return Glyph{}, nil
+	}
+	if start > end || uint64(end) > uint64(len(g.src)) {
+		return Glyph{}, fmt.Errorf("invalid 'glyf' table: glyph %d is outside it", gid)
 	}
 	glyph, _, err := ParseGlyph(g.src[start:end])
 	if err != nil {
-		return Glyph{}
+		return Glyph{}, err
 	}
-	return glyph
+	return glyph, nil
 }
 
 // LazyGvar is a 'gvar' table whose glyph variations are parsed as they are used.
