@@ -60,6 +60,15 @@ func (d *Doctor) collectDependencies() error {
 		if dep.Installed {
 			status = StatusOK
 		}
+		// npm is decided by running it, as on macOS and Windows, so npm from nvm,
+		// Volta, Homebrew or a Node.js download counts (#6779). The package manager
+		// still gives the install command.
+		if dep.Name == "npm" {
+			status = StatusMissing
+			if version := packagemanager.AppVersion("npm"); version != "" {
+				status, dep.Version = StatusOK, version
+			}
+		}
 
 		d.report.Dependencies = append(d.report.Dependencies, &Dependency{
 			Name:           dep.Name,
