@@ -1005,7 +1005,161 @@ was effectively unchanged (4.91 → 4.92 s), and sort took 394 → 404 ms.
 All 48 exports across these three series, including warm-ups, contained
 49,898 rows and had the same SHA-256 digest.
 
-## 12. CPU still to look at
+## 12. What is resident at the Windows peak?
+
+The 155.25 MiB in section 11 is a median across processes. To locate the
+pages, we repeated the run on win-node1 with the same 1280×800 window, AMD
+Radeon Graphics and Direct3D 11. The original production executable reached
+157.79 MiB on one repeat, with 157.56 MiB of pages captured. The peak was
+during CSV export.
+
+### One working set, counted once
+
+A separate diagnostic build of `7bce491b6` logged the addresses and lengths
+of Go's Windows reservations and allocations, with releases, plus D3D11
+resource lifetimes. A sampler in another process matched the 4 KiB pages
+from [`QueryWorkingSet`](https://learn.microsoft.com/en-us/windows/win32/api/psapi/nf-psapi-queryworkingset)
+to `VirtualQueryEx` regions and `GetMappedFileNameW`
+paths. This snapshot was 0.20 MiB below the process high-water mark of
+156.70 MiB. Windows reported 113.80 MiB of identified private pages across
+all categories, including private copies of image pages.
+
+| Resident pages | MiB |
+| --- | ---: |
+| Go arenas, including goroutine stacks, unused spans and slack | 87.285 |
+| Other Go runtime storage, including span metadata and GC bitmaps | 5.062 |
+| Other private allocations | 19.039 |
+| Application executable, including code and embedded data | 14.977 |
+| AMD driver images (5.57 MiB in amdxx64.dll) | 5.930 |
+| D3DCompiler_47.dll | 1.977 |
+| D3D11, DXGI, composition and other graphics images | 2.648 |
+| Remaining DLLs | 18.340 |
+| File and shared-section mappings | 1.199 |
+| Pages without a matching region | 0.035 |
+| **Total** | **156.492** |
+
+Of the 19.04 MiB in other private allocations, 1.93 MiB belonged to
+regions already present before device creation. Regions first observed
+during `D3D11CreateDevice` held 16.64 MiB at peak. About 0.46 MiB appeared
+later or could not be timed. This identifies when regions appeared. Other
+threads can allocate during that call, and allocation stacks inside the
+driver are unavailable. A first run of a new binary could cost considerably
+more. One diagnostic first run touched 11.44 MiB of amdxx64.dll and had
+31.34 MiB in non-Go private allocations.
+
+The last Go sample before that 156.49 MiB snapshot was 17 ms earlier.
+It had 46.18 MiB allocated in 55.66 MiB of in-use heap spans, 30.63 MiB
+of idle heap still backed by memory, and 1.38 MiB of stacks. Windows and
+Go sample different things at different times. The Go counters describe
+pages already represented in the table. Sampled heap allocation reached
+75.46 MiB during this run.
+
+From the sample near search to the one near export completion the Go heap
+grew from 71.58 to 86.28 MiB excluding released pages. Total Go allocations
+rose by 215.17 MiB over that interval and six collections completed. In a
+separate heap profile during export the app's data occupied 22.96 MiB and
+the sort index 3.82 MiB.
+The export and data service are unchanged.
+
+### Direct3D resources
+
+Windows GPU Process Memory reported 25.41 MiB dedicated and 15.71 MiB
+shared, with 41.12 MiB committed at the closest counter sample. This
+[GPU accounting](https://devblogs.microsoft.com/directx/gpus-in-the-task-manager/)
+can overlap process residency. In another run with pauses
+to let counters update, commitment was 3.85 MiB after device creation,
+34.99 MiB after creating the swap chain and 35.32 MiB after the first
+presentation. The pauses were used only to attribute resources.
+
+| Live D3D11 resource payload at export | Before (MiB) | After (MiB) |
+| --- | ---: | ---: |
+| Two 1280×800 swap-chain buffers | 7.8125 | 7.8125 |
+| 1280×896 backing target | 5.0000 | 4.3750 |
+| 1280×832 temporary target | 5.0000 | 4.0625 |
+| 512×1024, 512×256 and 1024×256 textures | 3.5000 | 3.5000 |
+| Vertex, index and constant buffers | 0.5661 | 0.5661 |
+| **Total** | **21.8786** | **20.3161** |
+
+These are RGBA8 texture extents and buffer byte widths. Four programs also
+held 16,408 bytes of distinct CPU-side shader bytecode. The gap between
+the live payload and the Windows commitment includes costs Windows does
+not split out per resource, such as allocation granularity, driver storage
+and work in flight. Do not add either graphics total to the working set.
+
+### Changes and production comparison
+
+- The clear, filter and ordinary window shaders ship with DXBC generated
+  on Windows. Matching uses the emitted HLSL, entry point, target profile
+  and compiler flags. Custom and changed shaders still compile normally.
+  In a repeat, the compiler DLL touched 0.42 MiB instead of 1.98 MiB.
+- Above 512 pixels the GPU engine now rounds dimensions to 64-pixel
+  boundaries. Both offscreen targets previously rounded up to 1024 rows.
+  The payload fell by 1.56 MiB. The driver still reported around 41 MiB
+  committed, so this is a reduction in requested storage only.
+- An inline frame can reuse the queue it just retired. The host used to
+  acquire its next queue before submitting the current one. The maximum
+  combined Go capacity for vertices, indices and uniforms went from
+  1,664 to 832 KiB. Uniform blocks of at least 128 KiB now follow the
+  geometry policy of releasing storage after 16 consecutive submissions
+  below one eighth of capacity. The final submission held 7 KiB across
+  those buffers. Readbacks and asynchronous submissions keep ownership
+  until they complete. A failed submission stays quarantined.
+
+The final comparison used upstream `785c7dcf6` and `150795125` with Go
+1.27.5 and the section 11 production harness. Only the local Wails
+dependency changed. No tracing, forced collections, GC setting changes or
+working-set trimming were used. Each build had one warm-up followed by
+eight alternating pairs with fresh preferences and a separate CSV per run.
+
+| Median | Upstream | Revised |
+| --- | ---: | ---: |
+| Windows high-water mark (MiB) | 155.51 | 150.07 |
+| Peak sampled working set (MiB) | 155.23 | 150.07 |
+| Ready (ms) | 386.2 | 263.8 |
+| Table scroll CPU (s) | 1.625 | 1.680 |
+| Card switch and scroll CPU (s) | 1.258 | 1.234 |
+| Active CPU (s) | 2.852 | 2.883 |
+| Whole run CPU (s) | 4.164 | 4.016 |
+| 95th percentile table UI delay (ms) | 6.4 | 6.7 |
+| Steps with loading rows / 200 | 25 | 25 |
+
+High-water marks fell in all eight measured pairs. The ranges were
+152.95–158.69 MiB upstream and 149.46–153.47 MiB revised. Active CPU
+varied from 2.56 to 3.59 seconds upstream and 2.77 to 3.03 seconds
+revised. There is no clear scrolling CPU improvement. Both builds spent
+about 6.41 seconds scrolling. An earlier eight-pair trial with precompiled
+shaders, tighter targets and an eight-submission buffer threshold but
+without queue reuse measured 155.17 → 152.78 MiB and 2.92 → 2.91 s active
+CPU. All 36 exports across the two series, including warm-ups, had 49,898
+rows and identical SHA-256 digests.
+
+### First launch
+
+The revised executable's warm-up reached 174.25 MiB. In a separate
+diagnostic first launch, 11.80 MiB of AMD driver images and 31.19 MiB
+of native private pages were resident near a 172.61 MiB peak. The next
+launch of that same binary had 5.93 and 18.99 MiB respectively near a
+153.27 MiB peak. Most of the difference was outside Go. Windows GPU
+commitment was 41.88 and 41.12 MiB respectively.
+
+To separate this from a normal repeat, each production executable was
+also copied to eight unused filenames on the same machine. Launch order
+alternated and the system and driver caches were left alone. The first
+launch under each name had a median high-water mark of 174.90 MiB
+upstream and 176.71 MiB revised. First-launch ready time was 436.1 →
+324.9 ms. Of eight pairs, four had lower first-launch peaks. In the
+subset of three pairs launched a second time, the medians were 155.18 →
+150.17 MiB, with lower peaks in all three. All 22 exports matched.
+
+In four additional first launches with an external sampler, the AMD driver
+images accounted for 11.80–11.88 MiB and GPU commitment was 42.63 MiB.
+One 15.81 MiB private region held 3.25 and 3.58 MiB upstream and 5.85 and
+10.22 MiB revised. Diagnostic builds first showed a region of that size
+during first-frame texture setup. It was absent on warm repeats. The
+page map cannot identify its owner. The working-set improvement is
+reliable on warm runs. The first-launch comparison was inconclusive.
+
+## 13. CPU still to look at
 
 - **Moving the pointer** repaints on every event: about 25% for the starter and 120% for
   list-detail and the sidebar here, unchanged. Under 6% of the CPU samples there were
@@ -1014,7 +1168,7 @@ All 48 exports across these three series, including warm-ups, contained
 - Windows and macOS still poll settings every second per window. On macOS this runs
   on the main thread. Both could use system notifications.
 
-## 13. Memory still to look at
+## 14. Memory still to look at
 
 - `fluid-components` has 38 MB live on the Go heap at rest, and its pictures share a
   2048x2048 atlas.
