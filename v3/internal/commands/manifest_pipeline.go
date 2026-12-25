@@ -2532,6 +2532,9 @@ func setLinuxExecutableMode(entry map[string]any) {
 
 func setLinuxPackageDependencies(config map[string]any, spec pipeline.PackageSpec) {
 	if spec.Config.Dependencies == nil && packageUsesWebView(spec) {
+		if spec.Project.Native {
+			applyFluidUILinuxGTKFloor(config)
+		}
 		return
 	}
 	config["depends"] = append([]string{}, spec.Config.Dependencies...)
@@ -2539,6 +2542,46 @@ func setLinuxPackageDependencies(config map[string]any, spec pipeline.PackageSpe
 		if selected, ok := overrides[spec.Format].(map[string]any); ok {
 			delete(selected, "depends")
 		}
+	}
+}
+
+// applyFluidUILinuxGTKFloor pins the default GTK 4 package dependency to >= 4.12
+// for FluidUI (native) projects, matching the runtime floor required by the
+// FluidUI Linux host.
+func applyFluidUILinuxGTKFloor(config map[string]any) {
+	replaceLinuxDependency(config, "libgtk-4-1", "libgtk-4-1 (>= 4.12)")
+	overrides, ok := config["overrides"].(map[string]any)
+	if !ok {
+		return
+	}
+	if rpm, ok := overrides["rpm"].(map[string]any); ok {
+		replaceLinuxDependency(rpm, "gtk4", "gtk4 >= 4.12")
+	}
+	if arch, ok := overrides["archlinux"].(map[string]any); ok {
+		replaceLinuxDependency(arch, "gtk4", "gtk4>=4.12")
+	}
+}
+
+func replaceLinuxDependency(section map[string]any, oldDep, newDep string) {
+	switch deps := section["depends"].(type) {
+	case []string:
+		updated := make([]string, len(deps))
+		copy(updated, deps)
+		for i, dep := range updated {
+			if dep == oldDep {
+				updated[i] = newDep
+			}
+		}
+		section["depends"] = updated
+	case []any:
+		updated := make([]any, len(deps))
+		copy(updated, deps)
+		for i, raw := range updated {
+			if dep, ok := raw.(string); ok && dep == oldDep {
+				updated[i] = newDep
+			}
+		}
+		section["depends"] = updated
 	}
 }
 
