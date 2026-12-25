@@ -442,6 +442,7 @@ func (b *Backend) movedTextInks(prev *Recording, r reuseRange, d [2]float64) ([]
 			if e.Op == OpTextSpans {
 				key.tracking, key.center = 0, false
 			}
+			key.normalizeWidth()
 			box, ok := b.textInks[key]
 			if !ok {
 				return nil, false

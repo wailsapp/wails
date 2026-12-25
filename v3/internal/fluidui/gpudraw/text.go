@@ -333,12 +333,18 @@ func (b *Backend) Measure(label string, size float64, weight int) (float64, floa
 	m := face.Metrics()
 	height := m.HAscent + m.HDescent
 	width, _ := text.Measure(label, face, height)
-	if f.measures == nil || len(f.measures) >= 8192 {
+	if f.measures == nil {
 		f.measures = make(map[measureKey][2]float64)
+	} else if len(f.measures) >= textCacheLimit {
+		clear(f.measures)
 	}
 	f.measures[key] = [2]float64{width, height}
 	return width, height
 }
+
+// A scrolling table continuously introduces new labels. Keep a few screens
+// of text and reuse the map buckets instead of rebuilding them as it scrolls.
+const textCacheLimit = 1536
 
 type measureKey struct {
 	label     string
@@ -497,6 +503,7 @@ func (b *Backend) drawText(bounds fluidui.Rect, label string, size float64, weig
 		key := textInkKey{label: label, size: size, tracking: tracking, w: bounds.W, h: bounds.H, fx: bounds.X*b.scale - ox, fy: bounds.Y*b.scale - oy,
 			lx: bounds.X - math.Floor(bounds.X), ly: bounds.Y - math.Floor(bounds.Y),
 			weight: weight, center: center, italic: f.italic, family: f.family, direction: f.direction}
+		key.normalizeWidth()
 		// (the ink is kept from the corner of its pixel, and measured from there whether it was
 		// kept or not, so that it is the same either way)
 		place := func(box inkBox) {
@@ -525,8 +532,10 @@ func (b *Backend) drawText(bounds fluidui.Rect, label string, size float64, weig
 				box.x0, box.y0, box.x1, box.y1 = box.x0-x, box.y0-y, box.x1-x, box.y1-y
 			}
 			place(box)
-			if b.textInks == nil || len(b.textInks) >= 8192 {
+			if b.textInks == nil {
 				b.textInks = make(map[textInkKey]inkBox)
+			} else if len(b.textInks) >= textCacheLimit {
+				clear(b.textInks)
 			}
 			b.textInks[key] = box
 		}()
@@ -690,4 +699,12 @@ type textInkKey struct {
 	center, italic                       bool
 	family                               fluidui.FontFamily
 	direction                            fluidui.Direction
+}
+
+// For left-aligned text the width of the box affects neither textOrigin
+// nor glyph placement. Keep its ink reusable throughout a window resize.
+func (k *textInkKey) normalizeWidth() {
+	if !k.center && k.direction != fluidui.RightToLeft {
+		k.w = 0
+	}
 }
