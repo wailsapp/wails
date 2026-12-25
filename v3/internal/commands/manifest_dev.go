@@ -440,12 +440,12 @@ func startFrontendDev(root string, config manifest.Config, host string, port int
 	if len(config.Frontend.Dev) > 0 {
 		args := append([]string(nil), config.Frontend.Dev...)
 		// Migration and explicit YAML defaults express package scripts as argv.
-		// Recognised Vite scripts need the same endpoint configuration as
+		// Recognised dev servers need the same endpoint configuration as
 		// compiled defaults. Other user commands keep their exact argv/launcher.
 		if manager, script, ok := frontendPackageScript(args); ok {
 			config.Frontend.PackageManager = manager
 			config.Frontend.DevCommand = script
-			if frontendDevCommandUsesVite(root, config) {
+			if len(frontendDevServerArgs(root, config, host, port)) > 0 {
 				config.Frontend.Dev = nil
 				return startFrontendDev(root, config, host, port, frontendURL, output...)
 			}
@@ -458,11 +458,7 @@ func startFrontendDev(root string, config manifest.Config, host string, port int
 	if config.Frontend.DevCommand == "" {
 		return nil, fmt.Errorf("frontend.dev_command is not set in %s", manifest.Filename)
 	}
-	var serverArgs []string
-	if frontendDevCommandUsesVite(root, config) {
-		serverArgs = []string{"--host", host, "--port", strconv.Itoa(port), "--strictPort"}
-	}
-	args, err := frontendDevArgs(manager, config.Frontend.DevCommand, serverArgs)
+	args, err := frontendDevArgs(manager, config.Frontend.DevCommand, frontendDevServerArgs(root, config, host, port))
 	if err != nil {
 		return nil, err
 	}
@@ -507,27 +503,39 @@ func frontendDevArgs(manager, command string, serverArgs []string) ([]string, er
 	return args, nil
 }
 
-func frontendDevCommandUsesVite(root string, config manifest.Config) bool {
+// frontendDevServerArgs returns the flags that make the dev server started by
+// the configured package script listen where the app expects it, or nil when the
+// script starts a server Wails doesn't recognise.
+func frontendDevServerArgs(root string, config manifest.Config, host string, port int) []string {
 	data, err := os.ReadFile(filepath.Join(root, config.Frontend.Directory, "package.json"))
 	if err != nil {
-		return false
+		return nil
 	}
 	var packageJSON struct {
 		Scripts map[string]string `json:"scripts"`
 	}
 	if json.Unmarshal(data, &packageJSON) != nil {
-		return false
+		return nil
 	}
 	command := strings.NewReplacer("&&", " ", "||", " ", ";", " ", "|", " ").Replace(packageJSON.Scripts[config.Frontend.DevCommand])
-	for _, field := range strings.Fields(command) {
+	fields := strings.Fields(command)
+	endpoint := []string{"--host", host, "--port", strconv.Itoa(port)}
+	for i, field := range fields {
 		field = strings.Trim(strings.ReplaceAll(field, `\`, "/"), `"'`)
-		base := path.Base(field)
-		if base == "vite" || base == "vite.cmd" {
-			return true
+		switch path.Base(field) {
+		case "vite", "vite.cmd":
+			return append(endpoint, "--strictPort")
+		case "ng", "ng.cmd":
+			// The Angular CLI has no --strictPort and rejects unknown flags.
+			// Its other commands, such as "ng build --watch", start no server.
+			if i+1 < len(fields) && containsString([]string{"serve", "dev", "s"}, fields[i+1]) {
+				return endpoint
+			}
 		}
 	}
-	return false
+	return nil
 }
+
 func startPackageManagerProcess(dir, manager string, env []string, args ...string) (*manifestProcess, error) {
 	name, resolvedArgs, err := resolvePackageManagerProcess(manager, args, exec.LookPath, filepath.EvalSymlinks)
 	if err != nil {

@@ -30,7 +30,7 @@ Wails does not care which framework lives in `frontend/`. It only relies on a sm
   ```
 
 
-- **The dev server runs on a fixed port.** `wails3 dev` proxies Vite on the port in `WAILS_VITE_PORT` (default `9245`), so set `server.port` to it with `strictPort: true`. This is ordinary Vite config — no Wails plugin is involved.
+- **The dev server runs on a fixed port.** `wails3 dev` proxies Vite on the port in `WAILS_VITE_PORT` (default `9245`), so set `server.port` to it with `strictPort: true`. This is ordinary Vite config — no Wails plugin is involved. A script that runs `ng serve` gets the host and port from `wails3 dev`, so Angular CLI projects need no port setting.
 - **Optional — typed custom events.** The built-in templates also register the `@wailsio/runtime/plugins/vite` plugin. It's only needed if you use *typed* custom events: it injects your generated event-type definitions into the runtime and makes the build fail until bindings have been generated. If you only use the string-based `Events.On("time", …)` API, you can leave it out.
 
 Everything else — components, routing, state, styling — is entirely up to your framework.
