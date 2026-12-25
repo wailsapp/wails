@@ -14,6 +14,10 @@ func (ui *UI) layoutGroup(w *Widget) *Transition {
 }
 
 func (ui *UI) layoutTransition(w *Widget) Transition {
+	return ui.layoutTransitionInGroup(w, ui.layoutGroup(w))
+}
+
+func (ui *UI) layoutTransitionInGroup(w *Widget, group *Transition) Transition {
 	// Carousel track positions already own their presentation (spring, drag or
 	// immediate jump). Tweening slide bounds would lag both drawing and hits.
 	if parent := ui.parentOf(w); parent != nil && parent.Kind == CarouselKind && !ui.carouselControl(w) {
@@ -31,7 +35,7 @@ func (ui *UI) layoutTransition(w *Widget) Transition {
 	if ui.Motion != nil {
 		timing = ui.Motion.Layout
 	}
-	if group := ui.layoutGroup(w); group != nil {
+	if group != nil {
 		timing = *group
 	}
 	if w.LayoutTransition != nil {
@@ -82,7 +86,7 @@ func (ui *UI) stepLayoutEffects() bool {
 			w.effects = &widgetEffects{}
 		}
 		e := w.effects
-		timing := ui.layoutTransition(w)
+		timing := ui.layoutTransitionInGroup(w, group)
 		e.laidOpen = w.Open
 		if w.Kind == CollapsibleContentKind || w.Kind == AccordionKind {
 			expanded := w.Checked
