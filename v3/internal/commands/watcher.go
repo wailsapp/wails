@@ -86,9 +86,7 @@ func Watcher(options *WatcherOptions) error {
 		return err
 	}
 
-	if nativeProject(defaultProjectConfig) {
-		followReplacedFiles()
-	}
+	followReplacedFiles()
 	watcherEngine, err := engine.NewEngineFromConfig(devconfig.Config)
 	if err != nil {
 		return err
