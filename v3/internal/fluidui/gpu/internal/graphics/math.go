@@ -31,7 +31,7 @@ func InternalImageSize(x int) int {
 	// Large standalone targets already grow in tiles. Rounding a Retina
 	// window up to the next power of two can nearly quadruple its storage.
 	// Packed atlas pages are powers of two already and keep their size.
-	if x >= 1024 {
+	if x >= 512 {
 		return (x + 63) &^ 63
 	}
 	r := 1
