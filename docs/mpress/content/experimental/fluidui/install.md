@@ -36,7 +36,7 @@ sudo apt install build-essential pkg-config libgtk-4-dev libwebkitgtk-6.0-dev
 
 On another distribution, `wails3 doctor` lists them, once `wails3` is installed.
 
-FluidUI windows need GTK 4, so `wails3` refuses `-tags gtk3` in FluidUI projects.
+FluidUI windows require GTK 4.12 or newer (for example Debian 13 or Ubuntu 24.04+), so `wails3` refuses `-tags gtk3` in FluidUI projects.
 
 @end
 
