@@ -100,18 +100,22 @@ func TestTileLoaderErrorsRetry(t *testing.T) {
 		return nil, errors.New("offline")
 	})
 	loader := NewTileLoader(provider, TileLoaderOptions{
-		Parallel: 1, MaxTiles: 4, ErrorRetry: 5 * time.Millisecond,
+		Parallel: 1, MaxTiles: 4, ErrorRetry: time.Hour,
 	})
 	defer loader.Close()
 	id := TileID{Z: 3, X: 1, Y: 2}
 	loader.Request(id)
 	waitFor(t, time.Second, func() bool { return loader.Error(id) != nil })
+	// A request marks the tile as loading before it returns, if it is to be fetched.
 	loader.Request(id)
-	time.Sleep(10 * time.Millisecond)
-	if calls.Load() != 1 {
+	loader.mu.Lock()
+	entry := loader.entries[id]
+	retried := entry.loading
+	entry.fetched = entry.fetched.Add(-loader.options.ErrorRetry)
+	loader.mu.Unlock()
+	if retried || calls.Load() != 1 {
 		t.Fatalf("failed tile retried before the retry window: %d", calls.Load())
 	}
-	time.Sleep(8 * time.Millisecond)
 	loader.Request(id)
 	waitFor(t, time.Second, func() bool { return calls.Load() >= 2 })
 }
