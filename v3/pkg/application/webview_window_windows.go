@@ -1014,8 +1014,8 @@ func (w *windowsWebviewWindow) setPosition(x int, y int) {
 func (w *windowsWebviewWindow) centerOnScreen(screen *Screen) {
 	workArea := screen.WorkArea
 	width, height := w.size()
-	x := workArea.X + (workArea.Width-width)/2
-	y := workArea.Y + (workArea.Height-height)/2
+	x := max(workArea.X, workArea.X+(workArea.Width-width)/2)
+	y := max(workArea.Y, workArea.Y+(workArea.Height-height)/2)
 	w.setPosition(x, y)
 }
 
