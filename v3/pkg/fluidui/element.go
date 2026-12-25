@@ -184,12 +184,11 @@ func (e Element) WithTooltipOptions(options TooltipOptions) Element {
 	return e
 }
 
-// WithOpacity applies opacity to the element and all its descendants.
+// WithOpacity applies opacity to the element and its rendered descendants as a
+// group. It is the earlier form of Opacity; see Opacity for the overlay and
+// native web view exceptions.
 func (e Element) WithOpacity(opacity float64) Element {
-	if e.Widget != nil {
-		e.Widget.Opacity = &opacity
-	}
-	return e
+	return e.Opacity(opacity)
 }
 
 // WithFontFamily selects a font for this element and descendants that do not
