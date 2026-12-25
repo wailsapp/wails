@@ -4389,6 +4389,7 @@ pkg/fluidui func (Element) OnFileDrop(drop func(paths []string) error) Element
 pkg/fluidui func (Element) OnFrame(step func(seconds float64) bool) Element
 pkg/fluidui func (Element) OnOpenChange(fn func(bool)) Element
 pkg/fluidui func (Element) OnScroll(fn func(ScrollOffset)) Element
+pkg/fluidui func (Element) Opacity(opacity float64) Element
 pkg/fluidui func (Element) Open(v ...bool) Element
 pkg/fluidui func (Element) Options(options []SelectOption) Element
 pkg/fluidui func (Element) Order(order int) Element
