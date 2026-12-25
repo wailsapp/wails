@@ -6,6 +6,14 @@ extern bool hasListeners(unsigned int);
 extern bool shouldQuitApplication();
 extern void cleanup();
 extern void handleSecondInstanceData(char * message);
+static bool launchedAsLoginItem = false;
+bool wailsLaunchedAsLoginItem(void) { return launchedAsLoginItem; }
+// The launch Apple Event is only current inside applicationDidFinishLaunching:, before Go sees ApplicationStarted.
+static void captureLaunchedAsLoginItem(void) {
+    NSAppleEventDescriptor *event = [[NSAppleEventManager sharedAppleEventManager] currentAppleEvent];
+    launchedAsLoginItem = event.eventID == kAEOpenApplication &&
+        [event paramDescriptorForKeyword:keyAEPropData].enumCodeValue == keyAELaunchedAsLogInItem;
+}
 @implementation AppDelegate
 - (void)dealloc
 {
@@ -136,6 +144,7 @@ extern void handleSecondInstanceData(char * message);
 }
 
 - (void)applicationDidFinishLaunching:(NSNotification *)notification {
+    captureLaunchedAsLoginItem();
     if( hasListeners(EventApplicationDidFinishLaunching) ) {
         processApplicationEvent(EventApplicationDidFinishLaunching, NULL);
     }

@@ -27,6 +27,12 @@ func resolvedExecutable() (string, error) {
 // same directory, so a partial write never leaves a half-formed plist or
 // .desktop file in place.
 func writeFileAtomic(path string, data []byte, perm os.FileMode) error {
+	return writeFileAtomicAfter(path, data, perm, nil)
+}
+
+// writeFileAtomicAfter runs beforeRename, if set, once the tempfile is written
+// and leaves path untouched when it fails.
+func writeFileAtomicAfter(path string, data []byte, perm os.FileMode, beforeRename func() error) error {
 	dir := filepath.Dir(path)
 	tmp, err := os.CreateTemp(dir, "."+filepath.Base(path)+".*.tmp")
 	if err != nil {
@@ -54,6 +60,12 @@ func writeFileAtomic(path string, data []byte, perm os.FileMode) error {
 	if err := tmp.Close(); err != nil {
 		cleanup()
 		return err
+	}
+	if beforeRename != nil {
+		if err := beforeRename(); err != nil {
+			cleanup()
+			return err
+		}
 	}
 	if err := os.Rename(tmpName, path); err != nil {
 		cleanup()
@@ -117,7 +129,8 @@ var ErrAutostartNotSupported = errors.New("autostart is not supported on this pl
 type AutostartOptions struct {
 	// Identifier overrides the auto-derived registration ID.
 	//
-	//   macOS:   launchd Label / SMAppService key (reverse-DNS recommended).
+	//   macOS:   launchd Label (reverse-DNS recommended). Ignored when the
+	//            registration uses SMAppService, which has no identifier.
 	//   Windows: registry value name under HKCU\…\Run.
 	//   Linux:   .desktop filename (without extension).
 	//
@@ -127,7 +140,8 @@ type AutostartOptions struct {
 	// (i.e. application.Options.Name from application.New).
 	Identifier string
 
-	// Arguments are appended to the executable path when launched at login.
+	// Arguments are appended to the executable path when launched at login. On macOS
+	// they force a LaunchAgent instead of SMAppService, and are ignored when sandboxed.
 	Arguments []string
 }
 
@@ -164,4 +178,5 @@ type autostartImpl interface {
 	enable(opts AutostartOptions) error
 	disable() error
 	status() (AutostartStatus, error)
+	launchedAtLogin() bool
 }
