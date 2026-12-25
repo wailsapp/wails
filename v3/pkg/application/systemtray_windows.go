@@ -465,10 +465,10 @@ func (s *windowsSystemTray) wndProc(msg uint32, wParam, lParam uintptr) uintptr 
 			if s.parent.clickHandler != nil {
 				s.parent.clickHandler()
 			}
-		case w32.WM_RBUTTONUP, w32.WM_CONTEXTMENU:
-			// NOTIFYICON_VERSION_4 delivers a right-click as WM_CONTEXTMENU,
-			// not WM_RBUTTONUP (see NOTIFYICONDATAW docs); without this case
-			// the tray menu never opens on Windows.
+		case w32.WM_CONTEXTMENU:
+			// NOTIFYICON_VERSION_4 sends WM_CONTEXTMENU for mouse and keyboard
+			// context requests, after WM_RBUTTONUP for a mouse click, so only
+			// this message runs the handler.
 			if s.parent.rightClickHandler != nil {
 				s.parent.rightClickHandler()
 			}
