@@ -48,7 +48,7 @@ func TestLinuxPackageBinariesExecutableWithWindowsSourceModes(t *testing.T) {
 		t.Fatal(err)
 	}
 	payload := debTarMember(t, data, "data.tar.gz")
-	for name, want := range map[string]string{"usr/local/bin/example": "primary payload", "usr/bin/helper": "companion payload"} {
+	for name, want := range map[string]string{"usr/bin/example": "primary payload", "usr/bin/helper": "companion payload"} {
 		archive := tar.NewReader(bytes.NewReader(payload))
 		found := false
 		for {
@@ -171,4 +171,55 @@ func debTarMember(t *testing.T, data []byte, member string) []byte {
 	}
 	t.Fatalf("missing %s", member)
 	return nil
+}
+
+func TestLinuxPackageDesktopEntryStartsInstalledProgram(t *testing.T) {
+	for name, test := range map[string]struct {
+		entry, want string
+		mode        os.FileMode
+	}{
+		"generated":           {"", "Exec=example", 0},
+		"from older versions": {"[Desktop Entry]\nName=Mine\nExec=/usr/local/bin/example %u\n", "Exec=/usr/bin/example %u", 0o644},
+		"CRLF":                {"[Desktop Entry]\r\nExec=/usr/local/bin/example\r\n", "Exec=/usr/bin/example\r", 0o644},
+		"spaces around =":     {"[Desktop Entry]\nExec = /usr/local/bin/example %u\n", "Exec = /usr/bin/example %u", 0o644},
+		"read-only file":      {"[Desktop Entry]\nExec=/usr/local/bin/example %u\n", "Exec=/usr/bin/example %u", 0o444},
+		"quoted":              {"[Desktop Entry]\nExec=\"/usr/local/bin/example\" %u\n", "Exec=\"/usr/bin/example\" %u", 0o644},
+		"quoted with a space": {"[Desktop Entry]\nExec=\"/usr/local/bin/example helper\" %u\n", "Exec=\"/usr/local/bin/example helper\" %u", 0o644},
+		"another program":     {"[Desktop Entry]\nExec=/usr/local/bin/example-launcher %u\n", "Exec=/usr/local/bin/example-launcher %u", 0o644},
+	} {
+		t.Run(name, func(t *testing.T) {
+			handler, spec := linuxPackageFixture(t)
+			if test.entry != "" {
+				path := filepath.Join(handler.root, spec.Assets, "linux", "example.desktop")
+				if err := os.WriteFile(path, []byte(test.entry), test.mode); err != nil {
+					t.Fatal(err)
+				}
+			}
+			if _, err := handler.packageLinux(spec); err != nil {
+				t.Fatal(err)
+			}
+			data, err := os.ReadFile(filepath.Join(handler.root, spec.Output))
+			if err != nil {
+				t.Fatal(err)
+			}
+			archive := tar.NewReader(bytes.NewReader(debTarMember(t, data, "data.tar.gz")))
+			for {
+				entry, err := archive.Next()
+				if err != nil {
+					t.Fatal("no desktop entry in the package: ", err)
+				}
+				if strings.TrimPrefix(entry.Name, "./") != "usr/share/applications/example.desktop" {
+					continue
+				}
+				contents, err := io.ReadAll(archive)
+				if err != nil {
+					t.Fatal(err)
+				}
+				if !strings.Contains(string(contents), test.want+"\n") {
+					t.Errorf("want %q in\n%s", test.want, contents)
+				}
+				return
+			}
+		})
+	}
 }
