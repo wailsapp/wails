@@ -230,22 +230,22 @@ tasks:
   frontend:dev:npm:
     dir: frontend
     cmds:
-      - npm run dev -- --port {{.Opn}}.VITE_PORT{{.Cls}} --strictPort
+      - npm run dev -- --port {{.Opn}}.VITE_PORT{{.Cls}}
 
   frontend:dev:yarn:
     dir: frontend
     cmds:
-      - yarn dev --port {{.Opn}}.VITE_PORT{{.Cls}} --strictPort
+      - yarn dev --port {{.Opn}}.VITE_PORT{{.Cls}}
 
   frontend:dev:pnpm:
     dir: frontend
     cmds:
-      - pnpm dev --port {{.Opn}}.VITE_PORT{{.Cls}} --strictPort
+      - pnpm dev --port {{.Opn}}.VITE_PORT{{.Cls}}
 
   frontend:dev:bun:
     dir: frontend
     cmds:
-      - bun run dev --port {{.Opn}}.VITE_PORT{{.Cls}} --strictPort
+      - bun run dev --port {{.Opn}}.VITE_PORT{{.Cls}}
 
 {{end}}  update:build-assets:
     summary: Updates the build assets

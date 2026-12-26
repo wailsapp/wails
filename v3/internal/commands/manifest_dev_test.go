@@ -12,6 +12,7 @@ import (
 	"os/signal"
 	"path/filepath"
 	"runtime"
+	"strings"
 	"testing"
 	"time"
 
@@ -369,21 +370,43 @@ func TestFrontendDevArgsPinTheLoopbackHost(t *testing.T) {
 	assert.ErrorContains(t, err, "unsupported frontend.package_manager")
 }
 
-func TestFrontendDevFlagsAreOnlyAddedForViteScripts(t *testing.T) {
+func TestFrontendDevFlagsAreOnlyAddedForRecognisedServers(t *testing.T) {
 	root := t.TempDir()
 	frontend := filepath.Join(root, "frontend")
 	require.NoError(t, os.MkdirAll(frontend, 0o755))
 	config := manifest.Config{Frontend: manifest.Frontend{Directory: "frontend", DevCommand: "dev"}}
-	require.NoError(t, os.WriteFile(filepath.Join(frontend, "package.json"), []byte(`{"scripts":{"dev":"cross-env MODE=dev vite"}}`), 0o644))
-	assert.True(t, frontendDevCommandUsesVite(root, config))
-	require.NoError(t, os.WriteFile(filepath.Join(frontend, "package.json"), []byte(`{"scripts":{"dev":"ng serve"}}`), 0o644))
-	assert.False(t, frontendDevCommandUsesVite(root, config))
-	require.NoError(t, os.WriteFile(filepath.Join(frontend, "package.json"), []byte(`{"scripts":{"dev":"node ./node_modules/.bin/vite.cmd"}}`), 0o644))
-	assert.True(t, frontendDevCommandUsesVite(root, config))
-	require.NoError(t, os.WriteFile(filepath.Join(frontend, "package.json"), []byte(`{`), 0o644))
-	assert.False(t, frontendDevCommandUsesVite(root, config))
+	angular := []string{"--host", "127.0.0.1", "--port", "9245"}
+	vite := []string{"--host", "127.0.0.1", "--port", "9245", "--strictPort"}
+	for packageJSON, want := range map[string][]string{
+		`{"scripts":{"dev":"cross-env MODE=dev vite"}}`:                   vite,
+		`{"scripts":{"dev":"node ./node_modules/.bin/vite.cmd"}}`:         vite,
+		`{"scripts":{"dev":"ng serve"}}`:                                  angular,
+		`{"scripts":{"dev":"cross-env MODE=dev ng serve --port 4200"}}`:   angular,
+		`{"scripts":{"dev":"node_modules/.bin/ng s"}}`:                    angular,
+		`{"scripts":{"dev":"ng \"serve\""}}`:                              angular,
+		`{"scripts":{"dev":"npm run prepare && npx ng serve"}}`:           angular,
+		`{"scripts":{"dev":"ng serve --port 9245 | node log.js"}}`:        nil,
+		`{"scripts":{"dev":"ng serve & node api.js"}}`:                    nil,
+		`{"scripts":{"dev":"concurrently \"ng serve\" \"node api.js\""}}`: nil,
+		`{"scripts":{"dev":"ng serve & vite"}}`:                           vite,
+		`{"scripts":{"dev":"ng build --watch"}}`:                          nil,
+		`{"scripts":{"dev":"ng"}}`:                                        nil,
+		`{"scripts":{"dev":"webpack serve"}}`:                             nil,
+		`{"scripts":{"start":"ng serve"}}`:                                nil,
+		`{`:                                                               nil,
+	} {
+		require.NoError(t, os.WriteFile(filepath.Join(frontend, "package.json"), []byte(packageJSON), 0o644))
+		assert.Equal(t, want, frontendDevServerArgs(root, config, "127.0.0.1", 9245), packageJSON)
+	}
 	require.NoError(t, os.Remove(filepath.Join(frontend, "package.json")))
-	assert.False(t, frontendDevCommandUsesVite(root, config))
+	assert.Nil(t, frontendDevServerArgs(root, config, "127.0.0.1", 9245))
+}
+
+func TestTaskfileDevTasksWorkWithAnyDevServer(t *testing.T) {
+	data, err := buildAssets.ReadFile("build_assets/Taskfile.tmpl.yml")
+	require.NoError(t, err)
+	assert.Equal(t, 4, strings.Count(string(data), "--port {{.Opn}}.VITE_PORT{{.Cls}}"))
+	assert.NotContains(t, string(data), "--strictPort", "only Vite accepts it, and the templates set it in vite.config")
 }
 
 func TestFrontendPackageScriptLeavesCustomCommandsAlone(t *testing.T) {
