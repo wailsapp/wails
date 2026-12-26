@@ -5,7 +5,7 @@ restyled button or editor, use `Skin`, `PaintControl`, or `PaintFrame` so the
 existing control keeps its behaviour. For a composite, return an `Element` tree
 built from native containers and controls.
 
-This API takes phase separation from [GPUI's Element trait](https://github.com/zed-industries/zed/blob/main/crates/gpui/src/element.rs).
+This API takes phase separation from [GPUI's Element trait](https://github.com/zed-industries/gpui/blob/main/crates/gpui/src/element.rs).
 FluidUI keeps the implementation and widget identity across frames. It does not
 introduce GPUI entities, a rebuilt frame tree, a DOM, or a second event loop.
 ASMR and the HTML/browser renderer do not participate in this API.
