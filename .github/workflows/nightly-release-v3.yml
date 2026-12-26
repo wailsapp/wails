@@ -186,14 +186,34 @@ jobs:
       pull-requests: read
       actions: write
       checks: read
+      id-token: write # Signs in as the release app.
 
     steps:
+    # Signs in as a GitHub App with this run's OIDC token; no key is stored. The
+    # app has a workload federation policy for this workflow file on master. Until
+    # RELEASE_APP_CLIENT_ID is set, or if sign-in fails, releases use
+    # WAILS_REPO_TOKEN. A dry run from master fails instead, to test the setup.
+    - name: Sign in as the release app
+      id: app
+      if: vars.RELEASE_APP_CLIENT_ID != '' && github.ref == 'refs/heads/master'
+      continue-on-error: ${{ inputs.dry_run != true }}
+      uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+      with:
+        client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+        permission-contents: write
+        permission-pull-requests: write
+        permission-merge-queues: write
+
+    - name: Report a failed app sign-in
+      if: steps.app.outcome == 'failure'
+      run: echo "::warning::could not sign in as the release app; using WAILS_REPO_TOKEN"
+
     - name: Checkout code
       uses: actions/checkout@v4
       with:
         ref: ${{ needs.cadence.outputs.sha }}
         fetch-depth: 0
-        token: ${{ secrets.WAILS_REPO_TOKEN || github.token }}
+        token: ${{ steps.app.outputs.token || secrets.WAILS_REPO_TOKEN || github.token }}
 
     - name: Setup Go
       uses: actions/setup-go@v5
@@ -214,7 +234,7 @@ jobs:
         git config --global user.email "github-actions[bot]@users.noreply.github.com"
         
         # Configure git to use the token for authentication
-        git config --global url."https://x-access-token:${{ secrets.WAILS_REPO_TOKEN || github.token }}@github.com/".insteadOf "https://github.com/"
+        git config --global url."https://x-access-token:${{ steps.app.outputs.token || secrets.WAILS_REPO_TOKEN || github.token }}@github.com/".insteadOf "https://github.com/"
 
     - name: Release gate (fortnightly)
       # Runs from the tested snapshot. Fails without tagging when a blocker exists. Nightlies
@@ -350,7 +370,7 @@ jobs:
         # GITHUB_TOKEN if the PAT is expired/revoked. Passing the same value
         # for both (as before) made the fallback meaningless and an expired
         # PAT produced a half-release: tag pushed, no GitHub release.
-        WAILS_REPO_TOKEN: ${{ secrets.WAILS_REPO_TOKEN }}
+        WAILS_REPO_TOKEN: ${{ steps.app.outputs.token || secrets.WAILS_REPO_TOKEN }}
         GITHUB_TOKEN: ${{ github.token }}
         DRY_RUN: ${{ inputs.dry_run }}
         RELEASE_VERSION: ${{ inputs.release_version }}
@@ -376,7 +396,7 @@ jobs:
         inputs.dry_run != true
       env:
         TAG: ${{ steps.release.outputs.release_tag }}
-        GH_TOKEN: ${{ secrets.WAILS_REPO_TOKEN }}
+        GH_TOKEN: ${{ steps.app.outputs.token || secrets.WAILS_REPO_TOKEN }}
       run: |
         # A releases/** checkout may predate the script, so run master's copy.
         git fetch origin master

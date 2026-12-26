@@ -73,7 +73,7 @@ Everything runs from **Nightly + Fortnightly Release v3** (`.github/workflows/ni
 - **Manual.** Run the workflow with `channel`, `dry_run` (default on) and optionally `release_version`. A dry run prints version, kind, GitHub flags, npm dist-tag and notes without touching GitHub or npm.
 - **GA or hotfix.** Set `release_version` (`v3.0.0`, `v3.1.1`). A hotfix for an older line can also set `ref: releases/...`; `master`'s version is not lowered.
 
-Every release pushes only its tag, because branch rules send all changes to `master` through the merge queue. After publishing, the workflow opens or updates a pull request from `automation/v3-release-sync` and queues it. The pull request copies the version fields (`version.txt` and the runtime package versions) and the release's changelog section, so other changes merged after the tested commit are kept. If this step fails, the release is still complete and later releases are not blocked: open or merge that pull request by hand.
+Every release pushes only its tag, because branch rules send all changes to `master` through the merge queue. After publishing, the workflow opens or updates a pull request from `automation/v3-release-sync` and queues it. The pull request copies the version fields (`version.txt` and the runtime package versions) and the changelog section of every release that `master` lacks, so other changes merged after the tested commit are kept. If this step fails, the release is still complete, later releases are not blocked, and the next one catches `master` up.
 
 Local dry run: `cd v3/tasks/release && go run release.go --dry-run --channel fortnightly`; `go run release.go --print-policy v3.2.0-nightly.20261102` shows the derived flags.
 
@@ -96,7 +96,16 @@ The **fortnightly release** (never the nightly) refuses to tag while any of thes
 
 **Failure behaviour.** The gate fails **closed**: if an alert API or the allowlist cannot be read, the fortnightly release stops. On failure it tags nothing, writes the list (with links) to the job summary, and updates a comment on the single "Fortnightly release status" issue when the repository variable `FORTNIGHTLY_STATUS_ISSUE` is set.
 
-**Setup the owner must do on GitHub** (nothing is created automatically): create the labels `P0`, `release-blocker` and `regression`; create the "Fortnightly release status" issue and set `FORTNIGHTLY_STATUS_ISSUE` to its number; give `WAILS_REPO_TOKEN` read access to Issues, Pull requests, Administration (collaborator permission), Dependabot alerts, Code scanning alerts, Secret scanning alerts, Repository security advisories and organisation Members, plus Issues write for the status comment, and Contents and Pull requests write for tagging and the sync pull request. The default `GITHUB_TOKEN` cannot read these.
+**Setup the owner must do on GitHub** (nothing is created automatically): create the labels `P0`, `release-blocker` and `regression`; create the "Fortnightly release status" issue and set `FORTNIGHTLY_STATUS_ISSUE` to its number; give `WAILS_REPO_TOKEN` read access to Issues, Pull requests, Administration (collaborator permission), Dependabot alerts, Code scanning alerts, Secret scanning alerts, Repository security advisories and organisation Members, plus Issues write for the status comment, and Contents and Pull requests write for tagging and the sync pull request.
+
+**Release app (replaces the token for tagging and the sync pull request).** The workflow can sign in as a GitHub App through [workload federation](https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/creating-a-workload-federation-policy-for-a-github-app), which stores no key:
+
+1. Create a private app owned by the organisation, installable only on this account, with Contents, Pull requests and Merge queues write. Install it on `wailsapp/wails` only.
+2. Under the app's **Credentials > Workload federation**, add a policy for this repository, `.github/workflows/nightly-release-v3.yml` and `master`, allowing only the `schedule` and `workflow_dispatch` events.
+3. Set the repository variable `RELEASE_APP_CLIENT_ID` to the app's client ID.
+4. Run the workflow from `master` with `dry_run` on. It fails if sign-in does not work.
+
+A live release that cannot sign in falls back to `WAILS_REPO_TOKEN` with a warning. The release gate always uses `WAILS_REPO_TOKEN`. The default `GITHUB_TOKEN` cannot read these.
 
 **Override.** `override_reason` (workflow-dispatch input) skips the gate. The reason, the actor and every skipped blocker are written to the summary and the status issue. Only the release Lead should use it. GitHub cannot restrict an input to one person, so run the release job in an environment with required reviewers (recommended) so an override needs explicit approval.
 

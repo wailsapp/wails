@@ -226,6 +226,62 @@ func TestSyncAddsLaterReleaseToOpenPullRequest(t *testing.T) {
 	}
 }
 
+// The first release's branch was pushed but never got a pull request.
+func TestSyncRecoversReleaseWhosePullRequestFailed(t *testing.T) {
+	r := newSyncRepo(t)
+	first := r.release("3.3.0", "origin/master")
+	if out, err := r.sync(first, "FAIL_CREATE=1"); err == nil {
+		t.Fatalf("want a failure\n%s", out)
+	}
+	second := r.release("3.4.0-nightly.20261228", "origin/master")
+	r.mustSync(second)
+	if got := r.pushed(versionPath); got != second {
+		t.Errorf("version.txt = %q, want %q", got, second)
+	}
+	got := r.pushed(changelogPath)
+	newer, older := strings.Index(got, "## "+second), strings.Index(got, "## "+first+" - ")
+	if newer < 0 || older < newer {
+		t.Errorf("want %s above %s:\n%s", second, first, got)
+	}
+}
+
+func TestSyncSurvivesChangelogEditOnMasterWhilePullRequestIsOpen(t *testing.T) {
+	r := newSyncRepo(t)
+	first := r.release("3.3.0-nightly.20261227", "origin/master")
+	r.mustSync(first)
+
+	r.git("checkout", "-q", "--detach", "origin/master")
+	r.write(filepath.Join(r.work, changelogPath), "# Changelog\n\n## [Unreleased]\n\n## v3.2.0 - 2026-12-25\n\n- old, edited\n")
+	r.git("commit", "-qam", "docs: edit the changelog")
+	r.mergeToMaster("HEAD")
+
+	second := r.release("3.3.0-nightly.20261228", "origin/master")
+	r.mustSync(second, "OPEN_PR=7")
+	got := r.pushed(changelogPath)
+	for _, want := range []string{"## " + first + " - ", "## " + second + " - ", "## v3.2.0 - 2026-12-25"} {
+		if strings.Count(got, want) != 1 {
+			t.Errorf("changelog should have %q once:\n%s", want, got)
+		}
+	}
+}
+
+func TestSyncIgnoresOtherTagsWithoutASection(t *testing.T) {
+	r := newSyncRepo(t)
+	r.git("tag", "v3.0.0-beta.1", "origin/master")
+	r.git("tag", "v3.1.5", "origin/master")
+	r.git("tag", "v3.9.0-tui", "origin/master")
+	out, err := r.sync(r.release("3.3.0", "origin/master"))
+	if err != nil {
+		t.Fatalf("%v\n%s", err, out)
+	}
+	if !strings.Contains(out, "::warning::could not copy the changelog section of v3.1.5") || strings.Contains(out, "section of v3.0.0-beta.1") || strings.Contains(out, "section of v3.9.0-tui") {
+		t.Errorf("output:\n%s", out)
+	}
+	if got := r.pushed(versionPath); got != "v3.3.0" {
+		t.Errorf("version.txt = %q", got)
+	}
+}
+
 func TestSyncReplacesLeftoverBranch(t *testing.T) {
 	r := newSyncRepo(t)
 	r.write(filepath.Join(r.work, "leftover"), "x")

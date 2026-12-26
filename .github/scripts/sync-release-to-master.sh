@@ -6,13 +6,14 @@
 # versions and release notes are worked out from tags, so a sync that is late or
 # fails never blocks the next release.
 #
-# One branch is reused while its pull request is open. Releases that arrive
-# before it merges are added to it, instead of opening a second pull request that
-# would conflict with the first.
+# The branch is rebuilt from master every time with every release that master
+# lacks, so a sync that failed, conflicted or is still open is caught up by the
+# next one. One branch means at most one open pull request.
 #
 # Env: TAG                the published release tag
-#      GH_TOKEN           needs Contents and Pull requests write. github.token
-#                         will not do: its pull requests do not start CI.
+#      GH_TOKEN           the release app's token or WAILS_REPO_TOKEN, with
+#                         Contents and Pull requests write. github.token will
+#                         not do: CI on its pull requests waits for approval.
 #      GITHUB_REPOSITORY  owner/name
 set -euo pipefail
 
@@ -23,38 +24,40 @@ PKG=v3/internal/runtime/desktop/@wailsio/runtime
 main() {
   : "${TAG:?}" "${GITHUB_REPOSITORY:?}"
   if [ -z "${GH_TOKEN:-}" ]; then
-    fail "WAILS_REPO_TOKEN is not set"
+    fail "there is no release app token or WAILS_REPO_TOKEN"
   fi
 
-  git fetch origin master
+  git fetch --tags origin master
   local pr
   # A fork can have a branch of the same name; only this repository's counts.
   pr="$(gh pr list --repo "$GITHUB_REPOSITORY" --base master --head "$BRANCH" --state open \
     --json number,isCrossRepository --jq '[.[] | select(.isCrossRepository | not)][0].number // empty')" \
     || fail "could not list pull requests"
 
-  if [ -n "$pr" ]; then
-    git fetch origin "$BRANCH"
-    git checkout -B "$BRANCH" FETCH_HEAD
-    git merge --no-edit origin/master || fail "#$pr conflicts with master"
-  else
-    git checkout -B "$BRANCH" origin/master
-  fi
+  git checkout -B "$BRANCH" origin/master
 
-  # Copy only the version fields: whole files from the tag would revert
-  # dependency updates merged since the tested commit. A hotfix for an older
-  # line must not move master's version backwards.
-  local version current order
-  version="$(git show "$TAG:v3/internal/version/version.txt")"
-  current="$(cat v3/internal/version/version.txt)"
-  order="$(cd v3/tasks/release && go run release.go --compare-versions "$version" "$current")"
-  if [ "$order" = 1 ]; then
-    git show "$TAG:v3/internal/version/version.txt" > v3/internal/version/version.txt
-    (cd v3/tasks/release && go run release.go --sync-runtime-version "$TAG")
-  else
-    echo "master is already at $current; adding only the changelog section of $TAG"
-  fi
-  python3 v3/scripts/generate-release-changelog.py sync --tag "$TAG"
+  # Every release that master's changelog lacks, oldest first so the newest ends
+  # on top. Alpha and beta tags are excluded: some never had a section.
+  local tag current
+  for tag in $(git -c versionsort.suffix=- tag --list 'v3.*' --sort=version:refname \
+    | grep -E '^v3\.[0-9]+\.[0-9]+(-nightly\.[0-9]{8}(\.[0-9]+)?)?$'); do
+    if [ "$tag" != "$TAG" ] && grep -qF "## $tag - " docs/mpress/content/changelog.md; then
+      continue
+    fi
+    if ! python3 v3/scripts/generate-release-changelog.py sync --tag "$tag"; then
+      [ "$tag" != "$TAG" ] || fail "its changelog section could not be copied"
+      echo "::warning::could not copy the changelog section of $tag to master"
+      continue
+    fi
+    # Copy only the version fields: whole files from the tag would revert
+    # dependency updates merged since the tested commit. A hotfix for an older
+    # line must not move master's version backwards.
+    current="$(cat v3/internal/version/version.txt)"
+    if [ "$(cd v3/tasks/release && go run release.go --compare-versions "$tag" "$current")" = 1 ]; then
+      git show "$tag:v3/internal/version/version.txt" > v3/internal/version/version.txt
+      (cd v3/tasks/release && go run release.go --sync-runtime-version "$tag")
+    fi
+  done
 
   git add v3/internal/version/version.txt "$PKG/package.json" "$PKG/package-lock.json" docs/mpress/content/changelog.md
   if ! git diff --cached --quiet; then
@@ -65,11 +68,9 @@ main() {
     return 0
   fi
 
-  if [ -n "$pr" ]; then
-    git push origin "HEAD:refs/heads/$BRANCH" || fail "could not push $BRANCH"
-  else
-    # No pull request uses the branch, so anything on it is left over.
-    git push --force origin "HEAD:refs/heads/$BRANCH" || fail "could not push $BRANCH"
+  # The branch belongs to this script and was rebuilt above.
+  git push --force origin "HEAD:refs/heads/$BRANCH" || fail "could not push $BRANCH"
+  if [ -z "$pr" ]; then
     # "chore" keeps this out of the release notes, so it cannot cause a nightly.
     pr="$(gh pr create --repo "$GITHUB_REPOSITORY" --base master --head "$BRANCH" \
       --title "chore(v3): sync release version and changelog to master" \
@@ -82,7 +83,7 @@ main() {
 }
 
 fail() {
-  echo "::error::$TAG is published, but master was not updated: $1. Check that WAILS_REPO_TOKEN has Contents and Pull requests write access, then open or merge the pull request from $BRANCH by hand."
+  echo "::error::$TAG is published, but master was not updated: $1. Check that the release app or WAILS_REPO_TOKEN has Contents and Pull requests write access. The next release adds this one to its own pull request; to catch up sooner, run this script again with TAG=$TAG."
   exit 1
 }
 
