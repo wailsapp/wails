@@ -22,10 +22,15 @@ func (kbm *KeyBindingManager) Add(accelerator string, callback func(window Windo
 }
 
 // addMenuBinding keeps native menu shortcuts separate from user key bindings.
+// If multiple menu items share an accelerator, the first item wins to match
+// macOS and Linux menu shortcut precedence.
 func (kbm *KeyBindingManager) addMenuBinding(item *MenuItem) {
 	kbm.app.keyBindingsLock.Lock()
 	defer kbm.app.keyBindingsLock.Unlock()
-	kbm.menuBindings[item.accelerator.String()] = item
+	key := item.accelerator.String()
+	if kbm.menuBindings[key] == nil {
+		kbm.menuBindings[key] = item
+	}
 }
 
 func (kbm *KeyBindingManager) removeMenuBinding(item *MenuItem) {
