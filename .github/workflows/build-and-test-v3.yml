@@ -325,6 +325,13 @@ jobs:
             GOOS="${target%/*}" GOARCH="${target#*/}" go build -tags server ./pkg/application
           done
 
+      - name: Build and run in WebAssembly
+        if: matrix.os == 'ubuntu-latest' && matrix.go-version == '1.27'
+        working-directory: v3
+        run: |
+          ./examples/wasm/build-web.sh
+          node test/wasm/smoke.mjs
+
       - name: Run tests (ubuntu) - server mode
         if: needs.changes.outputs.full == 'true' && matrix.os == 'ubuntu-latest' && matrix.go-version == '1.27'
         working-directory: v3
