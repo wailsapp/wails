@@ -170,6 +170,7 @@ func newSession(m wailsui.Metrics, factory func() (*View, error), options applic
 	}
 	var backend *gpudraw.Backend
 	var activeRenderer *fluidui.Renderer
+	handoff := fontHandoff{retain: sharedFontCache.Retain}
 	create := func(w, h int, scale float64) (*fluidui.Renderer, error) {
 		pw, ph := int(math.Ceil(float64(w)*scale)), int(math.Ceil(float64(h)*scale))
 		// A logical resize keeps fonts, glyphs, shaders and retained layers.
@@ -180,18 +181,20 @@ func newSession(m wailsui.Metrics, factory func() (*View, error), options applic
 			}
 			return activeRenderer, nil
 		}
-		b, e := gpudraw.NewWithOptions(pw, ph, scale, gpudraw.Options{FontData: view.FontData, MonoFontData: view.MonoFontData, MonoBoldFontData: view.MonoBoldFontData, Smoothing: view.FontSmoothing, SystemFonts: true})
-		if e != nil {
-			return nil, e
-		}
-		r, e := fluidui.NewGPURenderer(uihost.Key{}, pw, ph, scale, view.Theme, b)
-		if e != nil {
-			b.Close()
-			return nil, e
-		}
-		backend, activeRenderer = b, r
-		view.UI.SetRendererMeasurer(r)
-		return r, nil
+		return handoff.create(func() (*fluidui.Renderer, error) {
+			b, e := gpudraw.NewWithOptions(pw, ph, scale, gpudraw.Options{FontData: view.FontData, MonoFontData: view.MonoFontData, MonoBoldFontData: view.MonoBoldFontData, Smoothing: view.FontSmoothing, SystemFonts: true, FontCache: sharedFontCache})
+			if e != nil {
+				return nil, e
+			}
+			r, e := fluidui.NewGPURenderer(uihost.Key{}, pw, ph, scale, view.Theme, b)
+			if e != nil {
+				b.Close()
+				return nil, e
+			}
+			backend, activeRenderer = b, r
+			view.UI.SetRendererMeasurer(r)
+			return r, nil
+		})
 	}
 	renderer, err := create(m.Width, m.Height, m.Scale)
 	if err != nil {
@@ -230,6 +233,7 @@ func newSession(m wailsui.Metrics, factory func() (*View, error), options applic
 	game.FrameObserver = func(m stage.FrameMetrics) {
 		if m.Repainted {
 			game.quietFrames = 0
+			handoff.release()
 		} else {
 			game.quietFrames++
 		}
@@ -245,6 +249,7 @@ func newSession(m wailsui.Metrics, factory func() (*View, error), options applic
 	game.Tick = game.tick
 	view.UI.SetWake(view.Invalidate)
 	if err = game.layout(); err != nil {
+		handoff.release()
 		renderer.Close()
 		return session, view, err
 	}
@@ -283,6 +288,7 @@ func newSession(m wailsui.Metrics, factory func() (*View, error), options applic
 		view.setWake(nil)
 		game.Close()
 		stopAutomation()
+		handoff.release()
 		game.Renderer.Close()
 		if view.Close != nil {
 			view.Close()
