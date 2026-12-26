@@ -29,19 +29,22 @@ func (w *jsWebviewWindow) isPage() bool {
 }
 
 func (w *jsWebviewWindow) run() {
-	app := w.app()
-	if app == nil || app.page != nil {
+	// Windows made before Run start in no particular order, so look at which was made first.
+	if app := w.app(); app != nil && app.page == nil && app.firstWindow() == w.parent {
+		app.setPage(w.parent)
+	}
+}
+
+// close makes the next window the page, if there is one.
+func (w *jsWebviewWindow) close() {
+	if !w.isPage() {
 		return
 	}
-	// Windows made before Run start in no particular order, so look at which was made first.
-	for _, window := range globalApplication.Window.GetAll() {
-		if window.ID() < w.parent.ID() {
-			return
-		}
+	app := w.app()
+	app.page = nil
+	if next := app.firstWindow(); next != nil && next.impl != nil && app.app.ctx.Err() == nil {
+		app.setPage(next)
 	}
-	app.page = w.parent
-	w.setTitle(w.parent.options.Title)
-	close(app.pageReady)
 }
 
 func (w *jsWebviewWindow) setTitle(title string) {
@@ -65,10 +68,12 @@ func (w *jsWebviewWindow) execJS(source string) {
 }
 
 func (w *jsWebviewWindow) reload() {
-	if w.isPage() {
-		js.Global().Get("location").Call("reload")
+	if location := js.Global().Get("location"); w.isPage() && !location.IsUndefined() {
+		location.Call("reload")
 	}
 }
+
+func (w *jsWebviewWindow) forceReload() { w.reload() }
 
 func (w *jsWebviewWindow) size() (int, int) {
 	width, height := js.Global().Get("innerWidth"), js.Global().Get("innerHeight")
@@ -102,15 +107,13 @@ func (w *jsWebviewWindow) setMinSize(width, height int)                        {
 func (w *jsWebviewWindow) setMaxSize(width, height int)                        {}
 func (w *jsWebviewWindow) setBackgroundColour(color RGBA)                      {}
 func (w *jsWebviewWindow) center()                                             {}
-func (w *jsWebviewWindow) destroy()                                            {}
-func (w *jsWebviewWindow) forceReload()                                        {}
 func (w *jsWebviewWindow) openDevTools()                                       {}
 func (w *jsWebviewWindow) zoomReset()                                          {}
 func (w *jsWebviewWindow) zoomIn()                                             {}
 func (w *jsWebviewWindow) zoomOut()                                            {}
 func (w *jsWebviewWindow) getZoom() float64                                    { return 1.0 }
 func (w *jsWebviewWindow) setZoom(zoom float64)                                {}
-func (w *jsWebviewWindow) close()                                              {}
+func (w *jsWebviewWindow) destroy()                                            { w.close() }
 func (w *jsWebviewWindow) zoom()                                               {}
 func (w *jsWebviewWindow) setHTML(html string)                                 {}
 func (w *jsWebviewWindow) on(eventID uint)                                     {}

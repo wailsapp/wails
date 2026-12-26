@@ -53,6 +53,7 @@
         }
         failure = `The application is not running: ${error?.message ?? error}`;
         go = null;
+        window._wailsWasm.failure = failure; // for those that load after the event
         console.error("[wails]", failure);
         const unanswered = [...runningCalls, ...waitingCalls.splice(0).map(([id]) => id)];
         runningCalls.clear();
@@ -113,7 +114,8 @@
         },
     };
 
-    async function start(url) {
+    async function start(script) {
+        const url = new URL(script?.dataset.app || "app.wasm", script?.src || document.baseURI);
         const runner = new Go();
         const response = await fetch(url);
         if (!response.ok) {
@@ -128,6 +130,5 @@
         fail("it has ended");
     }
 
-    const script = document.currentScript;
-    start(new URL(script.dataset.app || "app.wasm", script.src)).catch(fail);
+    start(document.currentScript).catch(fail);
 })();

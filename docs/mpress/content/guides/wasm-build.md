@@ -14,11 +14,11 @@ To run Go on a server and open the application in browsers, see [Server Build](/
 A web build is your frontend with three more files next to `index.html`:
 
 ```bash
-wails=$(go list -m -f '{{.Dir}}' github.com/wailsapp/wails/v3)
+wails=$(go list -f '{{.Dir}}' github.com/wailsapp/wails/v3/pkg/application)
 
 GOOS=js GOARCH=wasm go build -tags production -ldflags "-s -w" -o dist/app.wasm .
 cp "$(go env GOROOT)/lib/wasm/wasm_exec.js" dist/
-cp "$wails/pkg/application/wasm/wails_wasm.js" dist/
+cp "$wails/wails_wasm.js" dist/
 ```
 
 Load the scripts in `index.html` before your frontend:
@@ -31,7 +31,7 @@ Load the scripts in `index.html` before your frontend:
 
 This is for a frontend that bundles `@wailsio/runtime` from npm. One that loads `/wails/runtime.js` instead needs a copy of that file too, as there is no Wails server to provide it. Do not add `async`, `defer` or `type="module"` to the first two scripts, which must run before the runtime loads.
 
-The frontend can call Go right away. Calls wait until the application has started. If it cannot start, or ends, calls fail and the window gets a `wails:wasm:failed` event whose `detail` is the reason.
+The frontend can call Go right away. Calls wait until the application has started. If it cannot start, or ends, calls fail and the window gets a `wails:wasm:failed` event whose `detail` is the reason. `window._wailsWasm.failure` has it too, for scripts that load later.
 
 `v3/examples/wasm` is a complete application for the desktop and the web.
 
@@ -67,10 +67,13 @@ cp "$(tinygo env TINYGOROOT)/targets/wasm_exec.js" dist/
 
 Give each `http.Client` a `Transport`, for example `&http.Transport{}`. Without one, TinyGo does not use the browser's `fetch`.
 
+A panic outside a service method ends a standard Go application. With TinyGo, the page is not told, and calls may wait forever.
+
 ## Limits
 
 - The window that was made first stands for the page. Setting its title and reading its size work. It cannot be resized, and other windows are not shown.
 - Dialogs, menus, the system tray, the clipboard, screens, streams and global shortcuts are not available.
+- Shutdown hooks run when the application quits, but not when the user closes or reloads the tab. Save changes when they happen.
 - `net/http` uses `fetch`, so other sites must allow requests with CORS headers.
 - A Content-Security-Policy needs `'wasm-unsafe-eval'`, and `'unsafe-eval'` if you call `ExecJS`.
 - Errors from Go reach the frontend as an `Error` with a message, without their type or cause.

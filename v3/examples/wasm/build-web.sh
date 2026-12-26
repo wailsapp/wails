@@ -7,7 +7,7 @@ wails=../..
 rm -rf dist
 mkdir -p dist/wails
 cp assets/* dist/
-cp "$wails/pkg/application/wasm/wails_wasm.js" dist/
+cp "$wails/pkg/application/wails_wasm.js" dist/
 cp "$wails/internal/assetserver/bundledassets/runtime.js" dist/wails/
 
 # wasm_exec.js must come from the compiler that builds the module.

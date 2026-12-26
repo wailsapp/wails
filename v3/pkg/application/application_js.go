@@ -7,10 +7,13 @@ import (
 	"encoding/json"
 	"errors"
 	"runtime"
+	"sync"
 	"syscall/js"
 
 	"github.com/wailsapp/wails/v3/pkg/events"
 )
+
+const runtimeReadyMessage = "wails:runtime:ready"
 
 var errNotInBrowser = errors.New("not available in the browser")
 
@@ -19,15 +22,20 @@ var errNotInBrowser = errors.New("not available in the browser")
 // The browser tab takes the place of the webview: it shows the frontend, and the
 // first window of the application stands for it. The page reaches Go through
 // window.wails, the same bridge that the frontend runtime uses on Android.
-// wasm/wails_wasm.js provides that bridge and queues calls until connect.
+// wails_wasm.js provides that bridge and queues calls until connect.
 type webApp struct {
 	app    *App
 	bridge js.Value
 
-	// page is the window that stands for the browser tab. It is set before
-	// pageReady is closed.
+	// page is the window that stands for the browser tab, or nil. pageReady is closed
+	// when there is one for the first time.
 	page      *WebviewWindow
+	pageOnce  sync.Once
 	pageReady chan struct{}
+	// runtimeReady is set once the frontend has loaded, which it does only once.
+	runtimeReady bool
+
+	running bool
 }
 
 func newPlatformApp(app *App) *webApp {
@@ -38,18 +46,60 @@ func newPlatformApp(app *App) *webApp {
 	}
 	// The default transport evaluates script source and fetches large events over
 	// HTTP. Neither is needed here, and there is no server to fetch from.
+	app.wailsEventListenerLock.Lock()
 	for i, listener := range app.wailsEventListeners {
 		if _, ok := listener.(*EventIPCTransport); ok {
 			app.wailsEventListeners[i] = a
 		}
 	}
+	app.wailsEventListenerLock.Unlock()
+
+	// If startup fails, run never gets to tell the page. main may return right after
+	// this, so a goroutine would be too late.
+	cancel := app.cancel
+	app.cancel = func() {
+		cancel()
+		if !a.running {
+			a.disconnect()
+		}
+	}
 	return a
+}
+
+// disconnect tells the page that the application has ended. The page notices by itself
+// when main returns, but not with every compiler's wasm_exec.js.
+func (a *webApp) disconnect() {
+	if !a.bridge.IsUndefined() {
+		a.bridge.Call("disconnect")
+	}
+}
+
+// firstWindow returns the window that was made first, of those that run or are about to.
+func (a *webApp) firstWindow() *WebviewWindow {
+	var first *WebviewWindow
+	for _, window := range a.app.Window.GetAll() {
+		w, ok := window.(*WebviewWindow)
+		if ok && w.runRequested.Load() && !w.isDestroyed() && (first == nil || w.ID() < first.ID()) {
+			first = w
+		}
+	}
+	return first
+}
+
+func (a *webApp) setPage(window *WebviewWindow) {
+	a.page = window
+	window.impl.setTitle(window.options.Title)
+	a.pageOnce.Do(func() { close(a.pageReady) })
+	if a.runtimeReady {
+		go func() { windowMessageBuffer <- &windowMessage{windowId: window.ID(), message: runtimeReadyMessage} }()
+	}
 }
 
 func (a *webApp) run() error {
 	if a.bridge.IsUndefined() {
 		return errors.New("wails_wasm.js is not loaded: it must start the application")
 	}
+	a.running = true
 	a.connect()
 	applicationEvents <- newApplicationEvent(events.Common.ApplicationStarted)
 	// The page can only call Go while main has not returned.
@@ -58,8 +108,7 @@ func (a *webApp) run() error {
 	// once main returns. This starts them if nothing else did, and waits for the end.
 	a.app.cleanup()
 	a.app.waitForCleanup()
-	// Not every compiler's wasm_exec.js notices that main has returned.
-	a.bridge.Call("disconnect")
+	a.disconnect()
 	return nil
 }
 
@@ -92,7 +141,10 @@ func (a *webApp) connect() {
 			case <-a.app.ctx.Done():
 				return
 			}
-			windowMessageBuffer <- &windowMessage{windowId: a.page.ID(), message: text}
+			if page := a.page; page != nil {
+				a.runtimeReady = a.runtimeReady || text == runtimeReadyMessage
+				windowMessageBuffer <- &windowMessage{windowId: page.ID(), message: text}
+			}
 		}()
 		return nil
 	})
@@ -131,6 +183,7 @@ func (a *webApp) handleRuntimeCall(payload string) string {
 		Method:            *call.Method,
 		Args:              &Args{call.Args},
 		WebviewWindowName: call.WindowName,
+		WebviewWindowID:   uint32(a.getCurrentWindowID()), // if there is no name
 		ClientID:          call.ClientID,
 	})
 	if err != nil {
@@ -182,12 +235,10 @@ func (a *webApp) isOnMainThread() bool { return true }
 func (a *webApp) name() string         { return a.app.options.Name }
 
 func (a *webApp) getCurrentWindowID() uint {
-	select {
-	case <-a.pageReady:
-		return a.page.ID()
-	default:
+	if a.page == nil {
 		return 0
 	}
+	return a.page.ID()
 }
 
 func (a *webApp) isDarkMode() bool {
