@@ -8,19 +8,19 @@ import (
 	"github.com/wailsapp/wails/v3/internal/fluidui/typesetting/font/opentype/tables"
 )
 
-// glyfTable owns either an eagerly decoded glyf table or, for file-backed
-// non-variable fonts, the loca offsets needed to decode glyphs on demand.
+// glyfTable owns either an eagerly decoded glyf table or, for non-variable
+// fonts, an immutable snapshot of the raw glyf table plus the loca offsets
+// needed to decode glyphs on demand.
 type glyfTable struct {
 	numGlyphs int
 	glyphs    tables.Glyf
 
-	// Lazy source, used when glyphs is nil.
-	readAt     func(p []byte, off int64) (int, error)
-	glyfOffset int64
-	glyfLength uint32
-	loca       []uint32
-	mu         sync.RWMutex
-	cache      map[tables.GlyphID]tables.Glyph
+	// Lazy source, used when glyphs is nil. data is an owned, immutable
+	// snapshot of the glyf table, independent of the original font resource.
+	data  []byte
+	loca  []uint32
+	mu    sync.RWMutex
+	cache map[tables.GlyphID]tables.Glyph
 }
 
 func (g *glyfTable) len() int {
@@ -60,14 +60,10 @@ func (g *glyfTable) decode(gid tables.GlyphID) tables.Glyph {
 	if start == end {
 		return tables.Glyph{}
 	}
-	if start > end || end > g.glyfLength || g.readAt == nil {
+	if start > end || end > uint32(len(g.data)) {
 		return tables.Glyph{}
 	}
-	buf := make([]byte, end-start)
-	if n, err := g.readAt(buf, g.glyfOffset+int64(start)); err != nil || n != len(buf) {
-		return tables.Glyph{}
-	}
-	glyph, _, err := tables.ParseGlyph(buf)
+	glyph, _, err := tables.ParseGlyph(g.data[start:end])
 	if err != nil {
 		return tables.Glyph{}
 	}

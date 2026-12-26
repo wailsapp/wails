@@ -33,17 +33,13 @@ func TestLazyGlyfMatchesEager(t *testing.T) {
 	}
 
 	file, loaders = openFontLoaders(t, path)
-	defer file.Close()
-	reads := 0
-	lazy, err := NewFontLazy(loaders[0], func(p []byte, off int64) (int, error) {
-		reads++
-		return file.ReadAt(p, off)
-	})
+	lazy, err := NewFontLazy(loaders[0])
+	file.Close()
 	if err != nil {
 		t.Fatal(err)
 	}
-	if lazy.glyf.glyphs != nil || len(lazy.glyf.cache) != 0 || reads != 0 {
-		t.Fatalf("lazy font parsed glyphs eagerly: reads=%d cache=%d", reads, len(lazy.glyf.cache))
+	if lazy.glyf.glyphs != nil || len(lazy.glyf.cache) != 0 || len(lazy.glyf.data) == 0 {
+		t.Fatalf("lazy font parsed glyphs eagerly: cache=%d data=%d", len(lazy.glyf.cache), len(lazy.glyf.data))
 	}
 	if lazy.glyf.len() != eager.glyf.len() {
 		t.Fatalf("glyph count mismatch: lazy %d, eager %d", lazy.glyf.len(), eager.glyf.len())
@@ -57,28 +53,22 @@ func TestLazyGlyfMatchesEager(t *testing.T) {
 		}
 	}
 
-	// Repeated lookups must hit the cache instead of re-reading the file.
-	before := reads
-	_ = lazy.glyf.glyph(5)
-	if reads != before {
-		t.Fatalf("cached glyph re-read from file: reads %d -> %d", before, reads)
-	}
-	if len(lazy.glyf.cache) == 0 {
-		t.Fatal("lazy glyph cache is empty")
+	// The decoded glyphs stay cached instead of being parsed again.
+	if got, want := len(lazy.glyf.cache), eager.glyf.len(); got != want {
+		t.Fatalf("lazy glyph cache size = %d, want %d", got, want)
 	}
 }
 
-func TestLazyGlyfReadErrorReturnsEmptyGlyph(t *testing.T) {
-	const path = "testdata/Roboto-Regular.ttf"
-	file, loaders := openFontLoaders(t, path)
-	defer file.Close()
-	lazy, err := NewFontLazy(loaders[0], func([]byte, int64) (int, error) {
-		return 0, os.ErrClosed
-	})
-	if err != nil {
-		t.Fatal(err)
+func TestLazyGlyfMalformedGlyphReturnsEmpty(t *testing.T) {
+	lazy := &Font{glyf: &glyfTable{
+		numGlyphs: 2,
+		data:      []byte{0, 1, 2},
+		loca:      []uint32{0, 1, 100},
+	}}
+	if got := lazy.glyf.glyph(0); !reflect.DeepEqual(got, tables.Glyph{}) {
+		t.Fatalf("expected zero glyph on malformed data, got %+v", got)
 	}
 	if got := lazy.glyf.glyph(1); !reflect.DeepEqual(got, tables.Glyph{}) {
-		t.Fatalf("expected zero glyph on read error, got %+v", got)
+		t.Fatalf("expected zero glyph out of range, got %+v", got)
 	}
 }

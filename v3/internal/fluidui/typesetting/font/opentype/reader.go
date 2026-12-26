@@ -153,19 +153,6 @@ func (pr *Loader) findTableBuffer(s tableSection, dst []byte) ([]byte, error) {
 	return dst, nil
 }
 
-// TableRange reports the byte range of an uncompressed table in the
-// underlying resource. It returns false for missing or compressed tables.
-func (pr *Loader) TableRange(tag Tag) (offset, length uint32, ok bool) {
-	s, found := pr.tables[tag]
-	if !found {
-		return 0, 0, false
-	}
-	if s.length != 0 && s.length < s.zLength {
-		return 0, 0, false
-	}
-	return s.offset, s.length, true
-}
-
 // HasTable returns true if [table] is present.
 func (pr *Loader) HasTable(table Tag) bool {
 	_, has := pr.tables[table]

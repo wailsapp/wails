@@ -11,19 +11,11 @@ import (
 	"github.com/wailsapp/wails/v3/internal/fluidui/typesetting/font/opentype"
 )
 
-// readFontAt opens the font file for one lazy glyph read and closes it again,
-// so idle fonts never keep file handles (or file locks on Windows) open.
-func readFontAt(path string, p []byte, off int64) (int, error) {
-	file, err := os.Open(path)
-	if err != nil {
-		return 0, err
-	}
-	defer file.Close()
-	return file.ReadAt(p, off)
-}
-
 // NewFontAtPath parses the selected face of a font file. Non-variable glyf
-// fonts decode glyph outlines on demand, so unused glyphs cost no heap memory.
+// fonts keep an owned snapshot of the glyf table and decode glyph outlines on
+// demand, so unused glyphs cost no heap memory. The file is read completely
+// before NewFontAtPath returns and is never reopened, so later working
+// directory changes or file replacement cannot affect glyph lookups.
 func NewFontAtPath(path string, index int) (*font.Font, error) {
 	file, err := os.Open(path)
 	if err != nil {
@@ -37,10 +29,7 @@ func NewFontAtPath(path string, index int) (*font.Font, error) {
 	if index < 0 || index >= len(loaders) {
 		return nil, fmt.Errorf("text: font collection index %d outside %d faces", index, len(loaders))
 	}
-	readAt := func(p []byte, off int64) (int, error) {
-		return readFontAt(path, p, off)
-	}
-	return font.NewFontLazy(loaders[index], readAt)
+	return font.NewFontLazy(loaders[index])
 }
 
 // NewGoTextFaceSourceAtPath loads the selected face of a font file with lazy

@@ -199,17 +199,19 @@ type Font struct {
 // An error is returned only when required tables 'cmap', 'head', 'maxp' are invalid (or missing).
 // More control on errors is available by using package [tables].
 func NewFont(ld *ot.Loader) (*Font, error) {
-	return newFont(ld, nil)
+	return newFont(ld, false)
 }
 
-// NewFontLazy is like NewFont, but decodes glyph outlines on demand for
-// non-variable glyf fonts instead of parsing every glyph up front. readAt is
-// called with the byte offset into the font file and the glyph buffer size.
-func NewFontLazy(ld *ot.Loader, readAt func(p []byte, off int64) (int, error)) (*Font, error) {
-	return newFont(ld, readAt)
+// NewFontLazy is like NewFont, but keeps the glyf table compressed in its raw
+// form and decodes glyph outlines on demand for non-variable glyf fonts instead
+// of parsing every glyph up front. The font owns its copy of the glyf table,
+// so the loader's underlying resource may be closed as soon as NewFontLazy
+// returns.
+func NewFontLazy(ld *ot.Loader) (*Font, error) {
+	return newFont(ld, true)
 }
 
-func newFont(ld *ot.Loader, lazyReadAt func(p []byte, off int64) (int, error)) (*Font, error) {
+func newFont(ld *ot.Loader, lazyGlyf bool) (*Font, error) {
 	var (
 		out Font
 		err error
@@ -269,14 +271,16 @@ func newFont(ld *ot.Loader, lazyReadAt func(p []byte, off int64) (int, error)) (
 	locaRaw, _ := ld.RawTable(ot.MustNewTag("loca"))
 	loca, locaErr := tables.ParseLoca(locaRaw, out.nGlyphs, out.head.IndexToLocFormat == 1)
 	var eagerGlyf tables.Glyf
-	if lazyReadAt != nil && len(out.fvar) == 0 && locaErr == nil {
-		if offset, length, ok := ld.TableRange(ot.MustNewTag("glyf")); ok && len(loca) > 0 {
+	if lazyGlyf && len(out.fvar) == 0 && locaErr == nil && len(loca) > 0 {
+		// Keep an owned snapshot of the raw glyf table instead of reading from
+		// the loader's resource later: the resource may be closed, replaced or
+		// relative to a different working directory by then.
+		raw, _ = ld.RawTable(ot.MustNewTag("glyf"))
+		if len(raw) > 0 {
 			out.glyf = &glyfTable{
-				numGlyphs:  len(loca) - 1,
-				readAt:     lazyReadAt,
-				glyfOffset: int64(offset),
-				glyfLength: length,
-				loca:       loca,
+				numGlyphs: len(loca) - 1,
+				data:      raw,
+				loca:      loca,
 			}
 		}
 	}
