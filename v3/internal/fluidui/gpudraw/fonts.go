@@ -191,11 +191,7 @@ func (f *fontFallback) loadSource(file FontFile) (*text.GoTextFaceSource, error)
 		}
 		return text.NewGoTextFaceSourceFromFont(parsed)
 	}
-	resource, err := os.Open(file.Path)
-	if err != nil {
-		return nil, err
-	}
-	return loadFontSource(resource, file.Index)
+	return text.NewGoTextFaceSourceAtPath(file.Path, file.Index)
 }
 
 // Preserve ReaderAt and Seek so Ebitengine reads individual tables instead of

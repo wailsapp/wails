@@ -3,6 +3,7 @@
 package tables
 
 import (
+	"bytes"
 	"encoding/binary"
 	"errors"
 	"fmt"
@@ -66,7 +67,13 @@ type Glyph struct {
 
 func (gl *Glyph) parseData(src []byte) (err error) {
 	if gl.numberOfContours >= 0 { // simple glyph
-		gl.Data, _, err = ParseSimpleGlyph(src, int(gl.numberOfContours))
+		var sg SimpleGlyph
+		sg, _, err = ParseSimpleGlyph(src, int(gl.numberOfContours))
+		if err == nil {
+			// Do not retain the raw glyf table through the instruction slice.
+			sg.Instructions = bytes.Clone(sg.Instructions)
+		}
+		gl.Data = sg
 	} else { // composite glyph
 		gl.Data, _, err = ParseCompositeGlyph(src)
 	}
@@ -290,7 +297,8 @@ func (cg *CompositeGlyph) parseGlyphs(src []byte) error {
 		if L := len(src); L < E {
 			return fmt.Errorf("EOF: expected length: %d, got %d", E, len(src))
 		}
-		cg.Instructions = src[0:E]
+		// Do not retain the raw glyf table through the instruction slice.
+		cg.Instructions = bytes.Clone(src[0:E])
 	}
 
 	return nil

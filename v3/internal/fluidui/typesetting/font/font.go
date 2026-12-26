@@ -152,7 +152,7 @@ type Font struct {
 	post post         // optional
 	svg  svg          // optional
 
-	glyf   tables.Glyf
+	glyf   *glyfTable
 	hmtx   tables.Hmtx
 	vmtx   tables.Vmtx
 	bitmap bitmap
@@ -199,6 +199,17 @@ type Font struct {
 // An error is returned only when required tables 'cmap', 'head', 'maxp' are invalid (or missing).
 // More control on errors is available by using package [tables].
 func NewFont(ld *ot.Loader) (*Font, error) {
+	return newFont(ld, nil)
+}
+
+// NewFontLazy is like NewFont, but decodes glyph outlines on demand for
+// non-variable glyf fonts instead of parsing every glyph up front. readAt is
+// called with the byte offset into the font file and the glyph buffer size.
+func NewFontLazy(ld *ot.Loader, readAt func(p []byte, off int64) (int, error)) (*Font, error) {
+	return newFont(ld, readAt)
+}
+
+func newFont(ld *ot.Loader, lazyReadAt func(p []byte, off int64) (int, error)) (*Font, error) {
 	var (
 		out Font
 		err error
@@ -255,11 +266,28 @@ func NewFont(ld *ot.Loader) (*Font, error) {
 
 	out.upem = out.head.Upem()
 
-	raw, _ = ld.RawTable(ot.MustNewTag("glyf"))
 	locaRaw, _ := ld.RawTable(ot.MustNewTag("loca"))
-	loca, err := tables.ParseLoca(locaRaw, out.nGlyphs, out.head.IndexToLocFormat == 1)
-	if err == nil { // ParseGlyf panics if len(loca) == 0
-		out.glyf, _ = tables.ParseGlyf(raw, loca)
+	loca, locaErr := tables.ParseLoca(locaRaw, out.nGlyphs, out.head.IndexToLocFormat == 1)
+	var eagerGlyf tables.Glyf
+	if lazyReadAt != nil && len(out.fvar) == 0 && locaErr == nil {
+		if offset, length, ok := ld.TableRange(ot.MustNewTag("glyf")); ok && len(loca) > 0 {
+			out.glyf = &glyfTable{
+				numGlyphs:  len(loca) - 1,
+				readAt:     lazyReadAt,
+				glyfOffset: int64(offset),
+				glyfLength: length,
+				loca:       loca,
+			}
+		}
+	}
+	if out.glyf == nil {
+		raw, _ = ld.RawTable(ot.MustNewTag("glyf"))
+		if locaErr == nil && len(loca) > 0 { // ParseGlyf panics if len(loca) == 0
+			eagerGlyf, _ = tables.ParseGlyf(raw, loca)
+			if eagerGlyf != nil {
+				out.glyf = &glyfTable{numGlyphs: len(eagerGlyf), glyphs: eagerGlyf}
+			}
+		}
 	}
 
 	out.bitmap = selectBitmapTable(ld)
@@ -307,7 +335,7 @@ func NewFont(ld *ot.Loader) (*Font, error) {
 
 		raw, _ = ld.RawTable(ot.MustNewTag("gvar"))
 		gvar, _, _ := tables.ParseGvar(raw)
-		out.gvar, _ = newGvar(gvar, out.glyf)
+		out.gvar, _ = newGvar(gvar, eagerGlyf)
 
 		raw, _ = ld.RawTable(ot.MustNewTag("HVAR"))
 		hvar, _, err := tables.ParseHVAR(raw)

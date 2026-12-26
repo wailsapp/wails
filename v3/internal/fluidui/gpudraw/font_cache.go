@@ -8,6 +8,7 @@ import (
 	"sync"
 	"weak"
 
+	"github.com/wailsapp/wails/v3/internal/fluidui/gpu/text"
 	"github.com/wailsapp/wails/v3/internal/fluidui/typesetting/font"
 	"github.com/wailsapp/wails/v3/internal/fluidui/typesetting/fontscan"
 )
@@ -153,15 +154,7 @@ func (c *FontCache) evict() {
 }
 
 func loadFontTables(file FontFile) (*font.Font, error) {
-	resource, err := os.Open(file.Path)
-	if err != nil {
-		return nil, err
-	}
-	source, err := loadFontSource(resource, file.Index)
-	if err != nil {
-		return nil, err
-	}
-	return source.UnsafeInternal().(*font.Face).Font, nil
+	return text.NewFontAtPath(file.Path, file.Index)
 }
 
 func (c *FontCache) systemFont(location fontscan.Location) (*font.Font, error) {
