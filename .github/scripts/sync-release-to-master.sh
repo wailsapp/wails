@@ -37,11 +37,11 @@ main() {
   git checkout -B "$BRANCH" origin/master
 
   # Every release that master's changelog lacks, oldest first so the newest ends
-  # on top. Alpha and beta tags are excluded: some never had a section.
-  local tag current
+  # on top. Other alpha, beta and rc tags are excluded: some never had a section.
+  local tag current order
   for tag in $(git -c versionsort.suffix=- tag --list 'v3.*' --sort=version:refname \
-    | grep -E '^v3\.[0-9]+\.[0-9]+(-nightly\.[0-9]{8}(\.[0-9]+)?)?$'); do
-    if [ "$tag" != "$TAG" ] && grep -qF "## $tag - " docs/mpress/content/changelog.md; then
+    | grep -E -e '^v3\.[0-9]+\.[0-9]+(-nightly\.[0-9]{8}(\.[0-9]+)?)?$' -e "^${TAG//./\\.}\$"); do
+    if [ "$tag" != "$TAG" ] && grep -q "^## ${tag//./\\.} - " docs/mpress/content/changelog.md; then
       continue
     fi
     if ! python3 v3/scripts/generate-release-changelog.py sync --tag "$tag"; then
@@ -53,7 +53,9 @@ main() {
     # dependency updates merged since the tested commit. A hotfix for an older
     # line must not move master's version backwards.
     current="$(cat v3/internal/version/version.txt)"
-    if [ "$(cd v3/tasks/release && go run release.go --compare-versions "$tag" "$current")" = 1 ]; then
+    order="$(cd v3/tasks/release && go run release.go --compare-versions "$tag" "$current")" \
+      || fail "could not compare $tag with $current"
+    if [ "$order" = 1 ]; then
       git show "$tag:v3/internal/version/version.txt" > v3/internal/version/version.txt
       (cd v3/tasks/release && go run release.go --sync-runtime-version "$tag")
     fi

@@ -38,7 +38,7 @@ func newSyncRepo(t *testing.T) *syncRepo {
 		t.Fatalf("build release command: %v\n%s", err, out)
 	}
 	// "go run release.go ARGS" runs the command built above.
-	r.script(filepath.Join(bin, "go"), "#!/bin/sh\nshift 2\nexec release \"$@\"\n")
+	r.script(filepath.Join(bin, "go"), "#!/bin/sh\nshift 2\n[ \"$FAIL_GO\" != \"$1\" ] || exit 1\nexec release \"$@\"\n")
 	r.script(filepath.Join(bin, "gh"), `#!/bin/sh
 echo "$1 $2 $3" >> "$GH_LOG"
 case "$1 $2" in
@@ -282,6 +282,31 @@ func TestSyncIgnoresOtherTagsWithoutASection(t *testing.T) {
 	}
 }
 
+func TestSyncHandlesRequestedReleaseCandidate(t *testing.T) {
+	r := newSyncRepo(t)
+	tag := r.release("3.3.0-rc.1", "origin/master")
+	r.mustSync(tag)
+	if got := r.pushed(versionPath); got != tag {
+		t.Errorf("version.txt = %q, want %q", got, tag)
+	}
+	if got := r.pushed(changelogPath); !strings.Contains(got, "## "+tag+" - ") {
+		t.Errorf("changelog:\n%s", got)
+	}
+}
+
+func TestSyncIsNotFooledByAHeadingInsideAnEntry(t *testing.T) {
+	r := newSyncRepo(t)
+	first := r.release("3.3.0", "origin/master") // never synced
+	r.git("checkout", "-q", "--detach", "origin/master")
+	r.write(filepath.Join(r.work, changelogPath), "# Changelog\n\n## [Unreleased]\n\n## v3.2.0 - 2026-12-24\n\n- parse `## v3.3.0 - ` headings\n")
+	r.git("commit", "-qam", "docs: mention a heading")
+	r.mergeToMaster("HEAD")
+	r.mustSync(r.release("3.4.0-nightly.20261228", "origin/master"))
+	if got := r.pushed(changelogPath); !strings.Contains(got, "\n## "+first+" - 2026-12-27\n") {
+		t.Errorf("%s was skipped:\n%s", first, got)
+	}
+}
+
 func TestSyncReplacesLeftoverBranch(t *testing.T) {
 	r := newSyncRepo(t)
 	r.write(filepath.Join(r.work, "leftover"), "x")
@@ -329,7 +354,7 @@ func TestSyncDoesNothingWhenMasterIsUpToDate(t *testing.T) {
 func TestSyncFailureIsReported(t *testing.T) {
 	r := newSyncRepo(t)
 	tag := r.release("3.3.0", "origin/master")
-	for _, env := range []string{"GH_TOKEN=", "FAIL_CREATE=1"} {
+	for _, env := range []string{"GH_TOKEN=", "FAIL_CREATE=1", "FAIL_GO=--compare-versions"} {
 		out, err := r.sync(tag, env)
 		if err == nil || !strings.Contains(out, "::error::v3.3.0 is published, but master was not updated") {
 			t.Errorf("%s: err=%v\n%s", env, err, out)
