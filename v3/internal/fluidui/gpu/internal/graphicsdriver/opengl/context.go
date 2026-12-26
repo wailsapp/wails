@@ -233,7 +233,7 @@ func (c *context) reset() error {
 	c.ctx.Enable(gl.SCISSOR_TEST)
 	c.blend(graphicsdriver.BlendSourceOver)
 	c.screenFramebuffer = framebufferNative(c.ctx.GetInteger(gl.FRAMEBUFFER_BINDING))
-	if w, h := c.ctx.GetMaxViewportDims(); w > 0 && h > 0 {
+	if w, h := c.ctx.GetMaxViewportDims(); c.ctx.GetError() == gl.NO_ERROR && w > 0 && h > 0 {
 		graphics.SetMaxViewportDims(w, h)
 	}
 	// TODO: Need to update screenFramebufferWidth/Height?
