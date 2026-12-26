@@ -92,7 +92,7 @@ Built with `-tags production`, and `-ldflags "-s -w"` for Go or `-no-debug` for 
 Pros:
 
 - One codebase for desktop and web, with the same bindings.
-- Static hosting. User data stays on the user's device.
+- Static hosting. User data stays on the user's device, unless the application or a script in its page sends it elsewhere.
 - Small and separate: mostly new files, no runtime change, no new API.
 
 Cons:
