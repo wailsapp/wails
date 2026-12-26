@@ -3,8 +3,10 @@
 package main
 
 import (
+	"context"
 	"errors"
 	"log"
+	"time"
 
 	"github.com/wailsapp/wails/v3/pkg/application"
 )
@@ -17,6 +19,23 @@ func (GreetService) Greet(name string) (string, error) {
 	}
 	application.Get().Event.Emit("greeted", map[string]any{"name": name})
 	return "Hello " + name + "!", nil
+}
+
+// Wait answers after a while, or fails if the call is cancelled.
+func (GreetService) Wait(ctx context.Context, milliseconds int) error {
+	select {
+	case <-time.After(time.Duration(milliseconds) * time.Millisecond):
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// ServiceShutdown runs when the application ends, also in the browser.
+func (GreetService) ServiceShutdown() error {
+	time.Sleep(50 * time.Millisecond) // as if there were something to save
+	log.Print("saved")
+	return nil
 }
 
 // Remember and Recall use a store that is a file on the desktop and localStorage in

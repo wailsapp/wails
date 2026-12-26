@@ -15,6 +15,7 @@
     const waitingCalls = [];
     const waitingMessages = [];
     const waitingEvents = [];
+    const runningCalls = new Set();
     let go = null; // what Go passed to connect
     let failure = null;
 
@@ -29,7 +30,15 @@
 
     const answer = (id, response, error) =>
         guarded(() => window._wailsAndroidCallback(id, response, error));
-    const call = (id, payload) => go.call(payload, (response) => answer(id, response, null));
+
+    function call(id, payload) {
+        runningCalls.add(id);
+        go.call(payload, (response) => {
+            if (runningCalls.delete(id)) {
+                answer(id, response, null);
+            }
+        });
+    }
 
     function deliverEvents() {
         while (waitingEvents.length > 0 && window._wails.dispatchWailsEvent) {
@@ -45,7 +54,9 @@
         failure = `The application is not running: ${error?.message ?? error}`;
         go = null;
         console.error("[wails]", failure);
-        for (const [id] of waitingCalls.splice(0)) {
+        const unanswered = [...runningCalls, ...waitingCalls.splice(0).map(([id]) => id)];
+        runningCalls.clear();
+        for (const id of unanswered) {
             answer(id, null, failure);
         }
         window.dispatchEvent(new CustomEvent("wails:wasm:failed", { detail: failure }));
@@ -110,7 +121,7 @@
         }
         // Streaming needs the right content type, which some hosts do not send.
         const isWasm = response.headers.get("Content-Type")?.startsWith("application/wasm");
-        const { instance } = isWasm
+        const { instance } = isWasm && WebAssembly.instantiateStreaming
             ? await WebAssembly.instantiateStreaming(response, runner.importObject)
             : await WebAssembly.instantiate(await response.arrayBuffer(), runner.importObject);
         await runner.run(instance);

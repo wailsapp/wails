@@ -331,6 +331,7 @@ jobs:
         run: |
           ./examples/wasm/build-web.sh
           node test/wasm/smoke.mjs
+          node test/wasm/smoke.mjs application/octet-stream
 
       - name: Run tests (ubuntu) - server mode
         if: needs.changes.outputs.full == 'true' && matrix.os == 'ubuntu-latest' && matrix.go-version == '1.27'

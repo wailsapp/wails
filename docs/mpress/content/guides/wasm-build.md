@@ -29,6 +29,8 @@ Load the scripts in `index.html` before your frontend:
 <script type="module" src="main.js"></script>
 ```
 
+This is for a frontend that bundles `@wailsio/runtime` from npm. One that loads `/wails/runtime.js` instead needs a copy of that file too, as there is no Wails server to provide it. Do not add `async`, `defer` or `type="module"` to the first two scripts, which must run before the runtime loads.
+
 The frontend can call Go right away. Calls wait until the application has started. If it cannot start, or ends, calls fail and the window gets a `wails:wasm:failed` event whose `detail` is the reason.
 
 `v3/examples/wasm` is a complete application for the desktop and the web.
@@ -67,9 +69,13 @@ Give each `http.Client` a `Transport`, for example `&http.Transport{}`. Without 
 
 ## Limits
 
-- The first window stands for the page. Its title and size work. Other windows are not shown.
+- The window that was made first stands for the page. Setting its title and reading its size work. It cannot be resized, and other windows are not shown.
 - Dialogs, menus, the system tray, the clipboard, screens, streams and global shortcuts are not available.
 - `net/http` uses `fetch`, so other sites must allow requests with CORS headers.
 - A Content-Security-Policy needs `'wasm-unsafe-eval'`, and `'unsafe-eval'` if you call `ExecJS`.
-- Errors from Go reach the frontend as a message, without their cause.
+- Errors from Go reach the frontend as an `Error` with a message, without their type or cause.
+- `System.IsMobile`, `IsDesktop` and `IsServer` are all false. In Go, check `runtime.GOOS == "js"`.
+- `Browser.OpenURL` opens a tab, which browsers may block unless it follows a click.
+- Flags are empty until Go has started, when the window gets a `wails:runtime-config-ready` event.
+- The runtime looks for an optional `/wails/custom.js`, so the browser may log a harmless 404.
 - Everybody who opens the page can read the module. Do not put secrets in it.

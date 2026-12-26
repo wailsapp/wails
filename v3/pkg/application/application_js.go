@@ -7,7 +7,6 @@ import (
 	"encoding/json"
 	"errors"
 	"runtime"
-	"sync"
 	"syscall/js"
 
 	"github.com/wailsapp/wails/v3/pkg/events"
@@ -28,7 +27,6 @@ type webApp struct {
 	// page is the window that stands for the browser tab. It is set before
 	// pageReady is closed.
 	page      *WebviewWindow
-	pageOnce  sync.Once
 	pageReady chan struct{}
 }
 
@@ -56,6 +54,10 @@ func (a *webApp) run() error {
 	applicationEvents <- newApplicationEvent(events.Common.ApplicationStarted)
 	// The page can only call Go while main has not returned.
 	<-a.app.ctx.Done()
+	// Quit cancels the context before it runs the shutdown hooks, and everything stops
+	// once main returns. This starts them if nothing else did, and waits for the end.
+	a.app.cleanup()
+	a.app.waitForCleanup()
 	// Not every compiler's wasm_exec.js notices that main has returned.
 	a.bridge.Call("disconnect")
 	return nil
@@ -85,7 +87,11 @@ func (a *webApp) connect() {
 	message := js.FuncOf(func(_ js.Value, args []js.Value) any {
 		text := args[0].String()
 		go func() {
-			<-a.pageReady
+			select {
+			case <-a.pageReady:
+			case <-a.app.ctx.Done():
+				return
+			}
 			windowMessageBuffer <- &windowMessage{windowId: a.page.ID(), message: text}
 		}()
 		return nil

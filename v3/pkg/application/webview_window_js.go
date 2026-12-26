@@ -7,7 +7,7 @@ import (
 	"unsafe"
 )
 
-// jsWebviewWindow is a window in the browser. The first one that runs stands for the
+// jsWebviewWindow is a window in the browser. The first one that was made stands for the
 // page. A page cannot open, move or resize windows as an application can, so other
 // windows exist without being shown, and what has no equivalent does nothing.
 type jsWebviewWindow struct {
@@ -30,14 +30,18 @@ func (w *jsWebviewWindow) isPage() bool {
 
 func (w *jsWebviewWindow) run() {
 	app := w.app()
-	if app == nil {
+	if app == nil || app.page != nil {
 		return
 	}
-	app.pageOnce.Do(func() {
-		app.page = w.parent
-		w.setTitle(w.parent.options.Title)
-		close(app.pageReady)
-	})
+	// Windows made before Run start in no particular order, so look at which was made first.
+	for _, window := range globalApplication.Window.GetAll() {
+		if window.ID() < w.parent.ID() {
+			return
+		}
+	}
+	app.page = w.parent
+	w.setTitle(w.parent.options.Title)
+	close(app.pageReady)
 }
 
 func (w *jsWebviewWindow) setTitle(title string) {

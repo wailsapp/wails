@@ -1,88 +1,98 @@
-// Runs examples/wasm in Node with a minimal page, to check what the browser build needs
-// from Go and from wails_wasm.js. Build the example first:
+// Runs examples/wasm in Node with a minimal page, to check Go, wails_wasm.js and the
+// frontend runtime together. Build the example first:
 //
-//   ../../examples/wasm/build-web.sh && node smoke.mjs
+//   ../../examples/wasm/build-web.sh && node smoke.mjs [content type of app.wasm]
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { copyFile, readFile } from "node:fs/promises";
 import vm from "node:vm";
 
 const dist = new URL("../../examples/wasm/dist/", import.meta.url);
-const read = (name) => readFile(new URL(name, dist));
+const read = async (name) => String(await readFile(new URL(name, dist)));
+const contentType = process.argv[2] ?? "application/wasm";
+const sleep = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds));
 
-const page = new EventTarget();
-page._wails = {};
-page.innerWidth = 800;
-page.innerHeight = 600;
-const stored = new Map();
-globalThis.window = page;
-globalThis.document = {
+const document = Object.assign(new EventTarget(), {
     title: "",
+    readyState: "complete",
     hasFocus: () => true,
+    querySelectorAll: () => [],
+    body: Object.assign(new EventTarget(), { querySelectorAll: () => [] }),
+    documentElement: new EventTarget(),
     currentScript: { src: "http://localhost/wails_wasm.js", dataset: {} },
-};
-globalThis.localStorage = {
-    setItem: (key, value) => stored.set(key, value),
-    getItem: (key) => stored.get(key) ?? null,
-};
-globalThis.fetch = async (url) =>
-    new Response(await read(url.pathname.slice(1)), {
-        headers: { "Content-Type": globalThis.contentType },
-    });
-globalThis.contentType = process.argv[2] ?? "application/wasm";
+});
+globalThis.navigator ??= {}; // Node 20 has none
+const stored = new Map();
+const events = new EventTarget();
+Object.assign(globalThis, {
+    window: globalThis,
+    document,
+    MouseEvent: class extends Event {},
+    location: new URL("http://localhost/"),
+    addEventListener: events.addEventListener.bind(events),
+    removeEventListener: events.removeEventListener.bind(events),
+    dispatchEvent: events.dispatchEvent.bind(events),
+    localStorage: {
+        setItem: (key, value) => stored.set(key, value),
+        getItem: (key) => stored.get(key) ?? null,
+    },
+    // Only app.wasm exists. The runtime also asks for an optional script.
+    fetch: async (url) =>
+        String(url) === "http://localhost/app.wasm"
+            ? new Response(await readFile(new URL("app.wasm", dist)), {
+                  headers: { "Content-Type": contentType },
+              })
+            : new Response(null, { status: 404 }),
+});
+const output = [];
+const log = console.log;
+console.log = (...args) => output.push(args.join(" "));
+console.error = console.log; // some failures are expected
+setTimeout(() => {
+    log("timeout");
+    process.exit(1);
+}, 30_000);
 
-const answers = new Map();
-page._wailsAndroidCallback = (id, response, error) => {
-    answers.get(id)(error ? { ok: false, error } : JSON.parse(response));
-};
-let nextID = 0;
-function runtimeCall(object, method, args) {
-    const id = String(nextID++);
-    return new Promise((resolve) => {
-        answers.set(id, resolve);
-        page.wails.invokeAsync(id, JSON.stringify({ object, method, args }));
-    });
-}
-const call = (name, ...args) =>
-    runtimeCall(0, 0, { "call-id": `call-${nextID}`, methodName: `main.GreetService.${name}`, args });
+vm.runInThisContext(await read("wasm_exec.js"));
+vm.runInThisContext(await read("wails_wasm.js"));
+// Node needs the .mjs to load it as a module.
+const runtime = new URL("wails/runtime.mjs", dist);
+await copyFile(new URL("wails/runtime.js", dist), runtime);
+const { Application, Call, Events } = await import(runtime);
+const call = (method, ...args) => Call.ByName(`main.GreetService.${method}`, ...args);
 
-vm.runInThisContext(String(await read("wasm_exec.js")));
-vm.runInThisContext(String(await read("wails_wasm.js")));
-globalThis._wailsWasm = page._wailsWasm;
-
-// Go has not started yet, so all of this waits.
-page.wails.invoke("wails:runtime:ready");
-const early = call("Greet", "early");
-const events = [];
-
-assert.deepEqual(await early, { ok: true, text: "Hello early!" });
-assert.equal(page._wails.environment.OS, "js");
-
-// The event of the first call waited for the runtime.
-page._wails.dispatchWailsEvent = (event) => {
-    events.push(event.data.name);
+const greeted = [];
+Events.On("greeted", (event) => {
+    greeted.push(event.data.name);
     if (event.data.name === "throws") throw new Error("expected: a listener failed");
-};
+});
+
+// Go has not started yet, so this waits.
+assert.equal(window._wails.environment, undefined);
+assert.equal(await call("Greet", "early"), "Hello early!");
+assert.equal(window._wails.environment.OS, "js");
+await sleep(50);
+assert.deepEqual(greeted, ["early"]);
+
 await call("Greet", "throws");
 await call("Greet", "after");
-assert.deepEqual(events, ["early", "throws", "after"]);
+await sleep(50);
+assert.deepEqual(greeted, ["early", "throws", "after"]);
 
-const failed = await call("Greet", "");
-assert.equal(failed.ok, false);
-assert.match(failed.error, /please enter a name/);
-
-assert.deepEqual(await call("Recall"), { ok: true, text: "" });
+await assert.rejects(call("Greet", ""), /please enter a name/);
+assert.equal(await call("Recall"), "");
 await call("Remember", "Ada");
-assert.deepEqual(await call("Recall"), { ok: true, text: "Ada" });
-
+assert.equal(await call("Recall"), "Ada");
 assert.equal(document.title, "WebAssembly");
 
-// Calls fail, rather than wait forever, once the application has ended.
-const ended = new Promise((resolve) => page.addEventListener("wails:wasm:failed", resolve));
-void runtimeCall(2, 2); // Application.Quit
+// When the application ends, its shutdown hooks finish, and no call waits forever.
+const ended = new Promise((resolve) => addEventListener("wails:wasm:failed", resolve));
+const running = assert.rejects(call("Wait", 60_000), /not running/);
+await sleep(50);
+Application.Quit().catch(() => {});
 await ended;
-const late = await call("Greet", "late");
-assert.equal(late.ok, false);
-assert.match(late.error, /not running/);
+assert.match(output.join("\n"), /saved/);
+await running;
+await assert.rejects(call("Greet", "late"), /not running/);
 
-console.log("ok");
+log("ok");
 process.exit(0);

@@ -6,7 +6,7 @@ wails=../..
 
 rm -rf dist
 mkdir -p dist/wails
-cp assets/index.html dist/
+cp assets/* dist/
 cp "$wails/pkg/application/wasm/wails_wasm.js" dist/
 cp "$wails/internal/assetserver/bundledassets/runtime.js" dist/wails/
 
