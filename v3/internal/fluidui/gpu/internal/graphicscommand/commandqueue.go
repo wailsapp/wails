@@ -532,7 +532,7 @@ func prependPreservedUniforms(uniforms []uint32, shader *Shader, dst *Image, src
 
 	// Set the projection matrix, for the viewport the driver draws with.
 	if !dst.screen {
-		dw, dh = graphics.ViewportSize(dw), graphics.ViewportSize(dh)
+		dw, dh = graphics.ViewportSizeXY(dw, dh)
 	}
 	uniforms[30] = math.Float32bits(2 / float32(dw))
 	uniforms[31] = 0
