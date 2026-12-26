@@ -139,7 +139,7 @@ function update(event: MouseEvent) {
     buttons = eventButtons;
 
     // Synthesize a release-press sequence if we detect a press of an already pressed button.
-    if (eventType === MouseDown && !(pressed & event.button)) {
+    if (eventType === MouseDown && !(pressed & (1 << event.button))) {
         released |= (1 << event.button);
         pressed |= (1 << event.button);
     }
@@ -176,21 +176,22 @@ function primaryDown(event: MouseEvent): void {
     canDrag = false;
     canResize = false;
 
+    // Do not arm drag or edge resize from synthesized presses observed on
+    // move/up: entering the window or a draggable region with the primary
+    // button already held should not steal another gesture (and on macOS
+    // would invoke performWindowDragWithEvent: with a stale NSEvent).
+    if (event.type !== 'mousedown') {
+        return;
+    }
+
     // Ignore repeated clicks on macOS and Linux.
     if (!IsWindows()) {
-        if (event.type === 'mousedown' && event.button === 0 && event.detail !== 1) {
+        if (event.button === 0 && event.detail !== 1) {
             return;
         }
     }
 
     if (resizeEdge) {
-        // Do not arm edge resize from synthesized presses observed on move/up:
-        // entering the window with the primary button already held should not
-        // steal another gesture into a resize.
-        if (event.type !== 'mousedown') {
-            return;
-        }
-
         // Ready to resize if the primary button was pressed for the first time.
         canResize = true;
         // Do not start drag operations when on resize edges.

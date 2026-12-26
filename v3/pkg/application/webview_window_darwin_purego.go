@@ -1613,9 +1613,10 @@ func (w *macosWebviewWindow) startDrag() error {
 		// the JS bridge message arrives.
 		ev := takeLeftMouseDown(w.win())
 		if ev.isNil() {
-			ev = class("NSApplication").send("sharedApplication").send("currentEvent")
+			return
 		}
-		if !ev.isNil() {
+		defer ev.send("release")
+		if get[uint](class("NSEvent"), "pressedMouseButtons")&1 != 0 {
 			w.win().send("performWindowDragWithEvent:", ev)
 		}
 	})

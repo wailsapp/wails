@@ -81,6 +81,25 @@ describe("dragging", () => {
         expect(t.fire("click").defaultPrevented).toBe(false);
     });
 
+    it("does not start when the button is already held on entry", async () => {
+        const t = await load({ os: "darwin", bridge: "webkit" });
+        t.move(); // press synthesised from a move into a draggable region
+        t.move();
+        expect(t.messages).toEqual([]);
+    });
+
+    it("starts a fresh drag when a new mousedown arrives after a swallowed mouseup", async () => {
+        const t = await load({ os: "darwin", bridge: "webkit" });
+        t.down();
+        t.move();
+        expect(t.messages).toEqual(["wails:drag"]);
+        // Simulate performWindowDragWithEvent swallowing mouseup: next mousedown
+        // arrives while buttons is still 1, synthesising release+press.
+        t.down();
+        t.move();
+        expect(t.messages).toEqual(["wails:drag", "wails:drag"]);
+    });
+
     it("sends a double-click message on macOS draggable regions", async () => {
         const t = await load({ os: "darwin", bridge: "webkit" });
         const event = t.fire("dblclick");
