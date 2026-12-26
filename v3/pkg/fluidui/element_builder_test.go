@@ -44,3 +44,25 @@ func TestOnChangeAndCommitCompose(t *testing.T) {
 		t.Fatal(changed, committed)
 	}
 }
+
+func TestOpacityModifier(t *testing.T) {
+	faint := idText("faint", "Faint").Opacity(.4)
+	if faint.Widget.Opacity == nil || *faint.Widget.Opacity != .4 {
+		t.Fatalf("Opacity = %v, want .4", faint.Widget.Opacity)
+	}
+
+	chained := idText("chained", "Chained").WithOpacity(.2).Opacity(.8)
+	if chained.Widget.Opacity == nil || *chained.Widget.Opacity != .8 {
+		t.Fatalf("chained Opacity = %v, want .8", chained.Widget.Opacity)
+	}
+
+	compound := idDialog("dialog").Opacity(.3).built()
+	if compound.Widget.Opacity == nil || *compound.Widget.Opacity != .3 {
+		t.Fatalf("compound Opacity = %v, want .3", compound.Widget.Opacity)
+	}
+
+	legacy := idText("legacy", "Legacy").WithOpacity(.6)
+	if legacy.Widget.Opacity == nil || *legacy.Widget.Opacity != .6 {
+		t.Fatalf("WithOpacity = %v, want .6", legacy.Widget.Opacity)
+	}
+}

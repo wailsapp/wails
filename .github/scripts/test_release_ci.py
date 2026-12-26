@@ -179,8 +179,8 @@ const github = {rest: {repos: {getCollaboratorPermissionLevel: async (args) => {
         self.assertLess(steps.index(generate), steps.index(step(job, 'Check for unreleased changelog content')))
         self.assertLess(steps.index(generate), steps.index(step(job, 'Run release script')))
         self.assertNotIn('continue-on-error', generate)
-        sync = step(job, 'Sync release commit back to master')['run']
-        self.assertIn('generate-release-changelog.py sync --tag "$TAG"', sync)
+        sync = (ROOT / '.github/scripts/sync-release-to-master.sh').read_text()
+        self.assertIn('generate-release-changelog.py sync --tag "$tag"', sync)
         self.assertFalse((WORKFLOWS / 'auto-changelog-v3.yml').exists())
         self.assertFalse((WORKFLOWS / 'drop-unreleased-changelog.yml').exists())
         self.assertFalse((ROOT / 'v3/UNRELEASED_CHANGELOG.md').exists())
@@ -200,45 +200,52 @@ const github = {rest: {repos: {getCollaboratorPermissionLevel: async (args) => {
             self.assertNotEqual(rejected.returncode, 0)
             self.assertIn(b'DO NOT recreate', rejected.stdout)
 
-    def test_branch_movement_cannot_silently_change_release_source(self):
-        script = step(self.release['nightly-release'], 'Refuse a stale release snapshot')['run']
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            remote, source, release = [root / name for name in ['remote.git', 'source', 'release']]
+    def test_releases_push_only_a_tag_cut_from_the_tested_commit(self):
+        # Branch rules reject direct pushes to master and releases/**.
+        job = self.release['nightly-release']
+        script = step(job, 'Run release script')['run']
+        for channel, ref in [('nightly', 'master'), ('fortnightly', 'master'), ('nightly', 'releases/3.1')]:
+            with self.subTest(channel=channel, ref=ref), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                (root / 'v3/tasks/release').mkdir(parents=True)
+                fake = root / 'go'
+                fake.write_text('#!/bin/sh\necho "$@"\n')
+                fake.chmod(0o755)
+                result = subprocess.run(['bash', '-e', '-c', script], cwd=directory, check=True,
+                                        env={**os.environ, 'PATH': f'{directory}:{os.environ["PATH"]}',
+                                             'CHANNEL': channel, 'RELEASE_REF': ref, 'TESTED_SHA': 'abc123',
+                                             'DRY_RUN': 'false', 'RELEASE_VERSION': ''},
+                                        capture_output=True, text=True)
+                args = result.stdout.split()
+                self.assertIn('--tag-only', args)
+                self.assertEqual(args[args.index('--target') + 1], 'abc123')
+        for item in job['steps']:
+            self.assertNotIn('git push', item.get('run', ''), item.get('name'))
 
-            def git(cwd, *args, check=True):
-                return subprocess.run(['git', '-C', str(cwd), *args], check=check,
-                                      capture_output=True, text=True)
+    def test_every_live_release_is_synced_through_a_pull_request(self):
+        sync = step(self.release['nightly-release'], 'Sync release back to master')
+        self.assertNotIn('CHANNEL', sync['if'])
+        self.assertIn('inputs.dry_run != true', sync['if'])
+        # github.token must not stand in: CI on its pull requests needs approval.
+        self.assertEqual(sync['env']['GH_TOKEN'], '${{ steps.app.outputs.token || secrets.WAILS_REPO_TOKEN }}')
 
-            git(root, 'init', '--bare', str(remote))
-            git(root, 'init', '-b', 'master', str(source))
-            git(source, 'config', 'user.name', 'CI test')
-            git(source, 'config', 'user.email', 'ci@example.invalid')
-            (source / 'code').write_text('tested\n')
-            git(source, 'add', '.')
-            git(source, 'commit', '-m', 'tested snapshot')
-            git(source, 'remote', 'add', 'origin', str(remote))
-            git(source, 'push', 'origin', 'master')
-            git(root, 'clone', '--branch', 'master', str(remote), str(release))
-            sha = git(release, 'rev-parse', 'HEAD').stdout.strip()
-            git(release, 'checkout', '--detach', sha)
-            env = {**os.environ, 'TESTED_SHA': sha, 'RELEASE_REF': 'master'}
-            self.assertEqual(subprocess.run(['bash', '-e', '-c', script], cwd=release, env=env,
-                                            capture_output=True).returncode, 0)
-            (source / 'code').write_text('untested change\n')
-            git(source, 'commit', '-am', 'concurrent merge')
-            git(source, 'push', 'origin', 'master')
-            self.assertNotEqual(subprocess.run(['bash', '-e', '-c', script], cwd=release, env=env,
-                                               capture_output=True).returncode, 0)
-            self.assertEqual(git(release, 'rev-parse', 'HEAD').stdout.strip(), sha)
-            # Even if the branch moves after the guard, the release tool's
-            # normal push rejects it without incorporating the new code.
-            git(release, 'config', 'user.name', 'CI test')
-            git(release, 'config', 'user.email', 'ci@example.invalid')
-            (release / 'version').write_text('release metadata\n')
-            git(release, 'add', '.')
-            git(release, 'commit', '-m', 'release metadata')
-            self.assertNotEqual(git(release, 'push', 'origin', 'HEAD:master', check=False).returncode, 0)
+    def test_release_signs_in_as_the_app_without_a_stored_key(self):
+        job = self.release['nightly-release']
+        app = step(job, 'Sign in as the release app')
+        self.assertEqual(job['steps'][0], app)
+        self.assertEqual(job['permissions']['id-token'], 'write')
+        self.assertRegex(app['uses'], r'^actions/create-github-app-token@[0-9a-f]{40}$')
+        self.assertNotIn('private-key', app['with'])
+        # Without permission-* inputs the token gets everything the app has.
+        self.assertEqual({k: v for k, v in app['with'].items() if k.startswith('permission-')},
+                         {'permission-contents': 'write', 'permission-pull-requests': 'write',
+                          'permission-merge-queues': 'write'})
+        # A live release falls back to WAILS_REPO_TOKEN; a dry run reports the failure.
+        self.assertEqual(app['continue-on-error'], '${{ inputs.dry_run != true }}')
+        fallback = 'steps.app.outputs.token || secrets.WAILS_REPO_TOKEN'
+        self.assertIn(fallback, step(job, 'Checkout code')['with']['token'])
+        self.assertIn(fallback, step(job, 'Setup Git')['run'])
+        self.assertIn(fallback, step(job, 'Run release script')['env']['WAILS_REPO_TOKEN'])
 
 
 if __name__ == '__main__':

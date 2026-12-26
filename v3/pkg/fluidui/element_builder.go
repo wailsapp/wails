@@ -305,6 +305,16 @@ func (e Element) Shadow(shadows ...BoxShadow) Element {
 	return e.restyle(SurfaceShadow, func(style *SurfaceStyle) { style.Shadows = shadows })
 }
 
+// Opacity sets the opacity of the element and its rendered descendants as a
+// group. Content drawn in a separate overlay pass, such as an open popover, is
+// not part of that group. It is 1 when unset; 0 is invisible but keeps its
+// layout, focus and pointer interaction, except for native system web views:
+// they publish no visible region unless fully opaque, so their native browser
+// is not shown.
+func (e Element) Opacity(opacity float64) Element {
+	return e.mutate(func(w *Widget) { w.Opacity = &opacity })
+}
+
 // ClipContent clips the element's children to the inside of its rounded box, so that an
 // image or a full-bleed child stops at the corners and a border stays on top. The
 // corners are the element's Radius, or those of the panel its skin paints. A click on

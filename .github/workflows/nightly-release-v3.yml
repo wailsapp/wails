@@ -186,14 +186,34 @@ jobs:
       pull-requests: read
       actions: write
       checks: read
+      id-token: write # Signs in as the release app.
 
     steps:
+    # Signs in as a GitHub App with this run's OIDC token; no key is stored. The
+    # app has a workload federation policy for this workflow file on master. Until
+    # RELEASE_APP_CLIENT_ID is set, or if sign-in fails, releases use
+    # WAILS_REPO_TOKEN. A dry run from master fails instead, to test the setup.
+    - name: Sign in as the release app
+      id: app
+      if: vars.RELEASE_APP_CLIENT_ID != '' && github.ref == 'refs/heads/master'
+      continue-on-error: ${{ inputs.dry_run != true }}
+      uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+      with:
+        client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+        permission-contents: write
+        permission-pull-requests: write
+        permission-merge-queues: write
+
+    - name: Report a failed app sign-in
+      if: steps.app.outcome == 'failure'
+      run: echo "::warning::could not sign in as the release app; using WAILS_REPO_TOKEN"
+
     - name: Checkout code
       uses: actions/checkout@v4
       with:
         ref: ${{ needs.cadence.outputs.sha }}
         fetch-depth: 0
-        token: ${{ secrets.WAILS_REPO_TOKEN || github.token }}
+        token: ${{ steps.app.outputs.token || secrets.WAILS_REPO_TOKEN || github.token }}
 
     - name: Setup Go
       uses: actions/setup-go@v5
@@ -214,7 +234,7 @@ jobs:
         git config --global user.email "github-actions[bot]@users.noreply.github.com"
         
         # Configure git to use the token for authentication
-        git config --global url."https://x-access-token:${{ secrets.WAILS_REPO_TOKEN || github.token }}@github.com/".insteadOf "https://github.com/"
+        git config --global url."https://x-access-token:${{ steps.app.outputs.token || secrets.WAILS_REPO_TOKEN || github.token }}@github.com/".insteadOf "https://github.com/"
 
     - name: Release gate (fortnightly)
       # Runs from the tested snapshot. Fails without tagging when a blocker exists. Nightlies
@@ -228,20 +248,6 @@ jobs:
         OVERRIDE_REASON: ${{ inputs.override_reason }}
         STATUS_ISSUE: ${{ vars.FORTNIGHTLY_STATUS_ISSUE }}
       run: go run ./tasks/releasegate
-
-    - name: Refuse a stale release snapshot
-      # Fortnightly tag-only releases do not push the source branch. Other releases
-      # must not rebase onto changes that arrived while CI was running. The
-      # release script's non-force push also catches movement after this check.
-      if: env.CHANNEL != 'fortnightly' || env.RELEASE_REF != 'master'
-      env:
-        TESTED_SHA: ${{ needs.cadence.outputs.sha }}
-      run: |
-        git fetch origin "$RELEASE_REF"
-        if [[ "$(git rev-parse FETCH_HEAD)" != "$TESTED_SHA" ]]; then
-          echo "::error::$RELEASE_REF advanced during CI. Start a new release run to test a new snapshot."
-          exit 1
-        fi
 
     - name: Check for existing release tag
       id: check_tag
@@ -364,18 +370,16 @@ jobs:
         # GITHUB_TOKEN if the PAT is expired/revoked. Passing the same value
         # for both (as before) made the fallback meaningless and an expired
         # PAT produced a half-release: tag pushed, no GitHub release.
-        WAILS_REPO_TOKEN: ${{ secrets.WAILS_REPO_TOKEN }}
+        WAILS_REPO_TOKEN: ${{ steps.app.outputs.token || secrets.WAILS_REPO_TOKEN }}
         GITHUB_TOKEN: ${{ github.token }}
         DRY_RUN: ${{ inputs.dry_run }}
         RELEASE_VERSION: ${{ inputs.release_version }}
         TESTED_SHA: ${{ needs.cadence.outputs.sha }}
       run: |
         cd v3/tasks/release
-        ARGS=(--channel "$CHANNEL" --branch "$RELEASE_REF" --target "$TESTED_SHA")
-        if [ "$CHANNEL" == fortnightly ] && [ "$RELEASE_REF" == master ]; then
-          # Fortnightly releases retain the existing tag-only publication policy.
-          ARGS=(--channel "$CHANNEL" --branch "$RELEASE_REF" --target "$TESTED_SHA" --tag-only)
-        fi
+        # Branch rules reject direct pushes, so every release pushes only its tag,
+        # cut from the tested commit. The sync step below updates master.
+        ARGS=(--channel "$CHANNEL" --branch "$RELEASE_REF" --target "$TESTED_SHA" --tag-only)
         if [ "$DRY_RUN" == "true" ]; then
           ARGS+=(--dry-run)
         fi
@@ -384,45 +388,20 @@ jobs:
         fi
         go run release.go "${ARGS[@]}"
 
-    - name: Sync release commit back to master
-      # Keeps master's version.txt monotonic: otherwise the next nightly would
-      # compute a lower/duplicate version (the release tool also refuses that).
-      #  - fortnightly cut from the tested SHA (tag-only): copy the three version files
-      #    from the tag onto master HEAD and insert its changelog section without
-      #    overwriting sections published since the tested snapshot.
-      #  - release from releases/**: cherry-pick the release commit (version,
-      #    runtime metadata, changelog) onto master.
+    - name: Sync release back to master
+      # Opens a pull request and puts it in the merge queue.
       if: >-
         steps.release.outcome == 'success' &&
-        inputs.dry_run != true &&
-        (env.CHANNEL == 'fortnightly' || env.RELEASE_REF != 'master')
+        steps.release.outputs.release_tag != '' &&
+        inputs.dry_run != true
       env:
         TAG: ${{ steps.release.outputs.release_tag }}
-        TAG_ONLY: ${{ env.CHANNEL == 'fortnightly' && env.RELEASE_REF == 'master' }}
-        PUSH_TOKEN: ${{ secrets.WAILS_REPO_TOKEN || github.token }}
+        GH_TOKEN: ${{ steps.app.outputs.token || secrets.WAILS_REPO_TOKEN }}
       run: |
-        set -euo pipefail
-        PKG=v3/internal/runtime/desktop/@wailsio/runtime
-        for attempt in 1 2 3 4 5; do
-          git fetch origin master
-          git checkout -B sync-master origin/master
-          if [ "$TAG_ONLY" == true ]; then
-            # Copy only the version fields: a fortnightly is cut from a tested
-            # commit, so checking out whole files from the tag would revert
-            # dependency and lockfile updates merged to master since then.
-            git show "$TAG:v3/internal/version/version.txt" > v3/internal/version/version.txt
-            (cd v3/tasks/release && go run release.go --sync-runtime-version "$TAG")
-            python3 v3/scripts/generate-release-changelog.py sync --tag "$TAG"
-            git add v3/internal/version/version.txt "$PKG/package.json" "$PKG/package-lock.json" docs/mpress/content/changelog.md
-            git commit -m "chore(v3): sync version to ${TAG}"
-          else
-            git cherry-pick -x "${TAG}^{commit}"
-          fi
-          if git push "https://x-access-token:${PUSH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:master; then exit 0; fi
-          sleep $(( attempt * 5 ))
-        done
-        echo "::error::could not sync ${TAG} back to master; version.txt on master is now behind the tag"
-        exit 1
+        # A releases/** checkout may predate the script, so run master's copy.
+        git fetch origin master
+        git show origin/master:.github/scripts/sync-release-to-master.sh > "$RUNNER_TEMP/sync-release-to-master.sh"
+        bash "$RUNNER_TEMP/sync-release-to-master.sh"
 
     - name: Summary
       if: always()

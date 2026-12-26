@@ -4,6 +4,7 @@ import (
 	"archive/tar"
 	"bytes"
 	"compress/gzip"
+	"encoding/binary"
 	"io"
 	"os"
 	"path/filepath"
@@ -77,6 +78,70 @@ func TestLinuxPackageBinariesExecutableWithWindowsSourceModes(t *testing.T) {
 	}
 }
 
+func TestLinuxPackagesNameNoLicenseOrHomepageByDefault(t *testing.T) {
+	for _, format := range []string{"deb", "rpm"} {
+		t.Run(format, func(t *testing.T) {
+			handler, spec := linuxPackageFixture(t)
+			spec.Format, spec.Output = format, "dist/example."+format
+			if _, err := handler.packageLinux(spec); err != nil {
+				t.Fatal(err)
+			}
+			data, err := os.ReadFile(filepath.Join(handler.root, spec.Output))
+			if err != nil {
+				t.Fatal(err)
+			}
+			if format == "rpm" {
+				const name, license, url = 1000, 1014, 1020
+				tags := rpmHeaderStrings(t, data)
+				if tags[name] != "example" {
+					t.Fatalf("package name = %q, want example", tags[name])
+				}
+				if tags[license] != "" || tags[url] != "" {
+					t.Errorf("license = %q and homepage = %q, which the project didn't give", tags[license], tags[url])
+				}
+				return
+			}
+			metadata := debTarMember(t, data, "control.tar.gz")
+			if !bytes.Contains(metadata, []byte("example")) {
+				t.Fatal("package metadata not found")
+			}
+			for _, text := range []string{"wails.io", "Homepage:", "License:"} {
+				if bytes.Contains(metadata, []byte(text)) {
+					t.Errorf("package metadata contains %q, which the project didn't give", text)
+				}
+			}
+		})
+	}
+}
+
+// rpmHeaderStrings returns the string tags of an RPM's main header. The file
+// starts with a 96-byte lead and a signature header padded to 8 bytes.
+func rpmHeaderStrings(t *testing.T, data []byte) map[uint32]string {
+	t.Helper()
+	header := func(offset int) (entries, store []byte, end int) {
+		if len(data) < offset+16 || !bytes.Equal(data[offset:offset+3], []byte{0x8e, 0xad, 0xe8}) {
+			t.Fatalf("no RPM header at offset %d", offset)
+		}
+		storeStart := offset + 16 + 16*int(binary.BigEndian.Uint32(data[offset+8:]))
+		end = storeStart + int(binary.BigEndian.Uint32(data[offset+12:]))
+		if end > len(data) {
+			t.Fatalf("truncated RPM header at offset %d", offset)
+		}
+		return data[offset+16 : storeStart], data[storeStart:end], end
+	}
+	_, _, signatureEnd := header(96)
+	entries, store, _ := header((signatureEnd + 7) &^ 7)
+	tags := map[uint32]string{}
+	for ; len(entries) > 0; entries = entries[16:] {
+		// Types 6 and 9 are a string and a translatable string.
+		if kind := binary.BigEndian.Uint32(entries[4:]); kind == 6 || kind == 9 {
+			value, _, _ := bytes.Cut(store[binary.BigEndian.Uint32(entries[8:]):], []byte{0})
+			tags[binary.BigEndian.Uint32(entries)] = string(value)
+		}
+	}
+	return tags
+}
+
 // DEB's short-named ar members allow an independent stdlib-only payload check.
 func debTarMember(t *testing.T, data []byte, member string) []byte {
 	t.Helper()
@@ -118,6 +183,8 @@ func TestLinuxPackageDesktopEntryStartsInstalledProgram(t *testing.T) {
 		"CRLF":                {"[Desktop Entry]\r\nExec=/usr/local/bin/example\r\n", "Exec=/usr/bin/example\r", 0o644},
 		"spaces around =":     {"[Desktop Entry]\nExec = /usr/local/bin/example %u\n", "Exec = /usr/bin/example %u", 0o644},
 		"read-only file":      {"[Desktop Entry]\nExec=/usr/local/bin/example %u\n", "Exec=/usr/bin/example %u", 0o444},
+		"quoted":              {"[Desktop Entry]\nExec=\"/usr/local/bin/example\" %u\n", "Exec=\"/usr/bin/example\" %u", 0o644},
+		"quoted with a space": {"[Desktop Entry]\nExec=\"/usr/local/bin/example helper\" %u\n", "Exec=\"/usr/local/bin/example helper\" %u", 0o644},
 		"another program":     {"[Desktop Entry]\nExec=/usr/local/bin/example-launcher %u\n", "Exec=/usr/local/bin/example-launcher %u", 0o644},
 	} {
 		t.Run(name, func(t *testing.T) {

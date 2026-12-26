@@ -147,3 +147,67 @@ func TestLinuxDependencyOptOutHasDistinctCacheIdentity(t *testing.T) {
 		t.Fatal("explicit empty dependencies reused the GUI-default package cache key")
 	}
 }
+
+func TestFluidUILinuxPackageGTKFloor(t *testing.T) {
+	t.Run("deb control requires libgtk-4-1 >= 4.12", func(t *testing.T) {
+		handler, spec := linuxPackageFixture(t)
+		spec.Project.Kind = "gui"
+		spec.Project.Native = true
+		if _, err := handler.packageLinux(spec); err != nil {
+			t.Fatal(err)
+		}
+		data, err := os.ReadFile(filepath.Join(handler.root, spec.Output))
+		if err != nil {
+			t.Fatal(err)
+		}
+		controlArchive := tar.NewReader(bytes.NewReader(debTarMember(t, data, "control.tar.gz")))
+		var control string
+		for {
+			entry, err := controlArchive.Next()
+			if err == io.EOF {
+				break
+			}
+			if err != nil {
+				t.Fatal(err)
+			}
+			if strings.TrimPrefix(entry.Name, "./") == "control" {
+				contents, err := io.ReadAll(controlArchive)
+				if err != nil {
+					t.Fatal(err)
+				}
+				control = string(contents)
+				break
+			}
+		}
+		var got []string
+		for _, line := range strings.Split(control, "\n") {
+			if value, ok := strings.CutPrefix(line, "Depends: "); ok && value != "" {
+				got = strings.Split(value, ", ")
+			}
+		}
+		want := []string{"libgtk-4-1 (>= 4.12)", "libwebkitgtk-6.0-4"}
+		if !reflect.DeepEqual(got, want) {
+			t.Fatalf("dependencies=%v want=%v\n%s", got, want, control)
+		}
+	})
+
+	t.Run("rpm and archlinux overrides pin gtk4 4.12", func(t *testing.T) {
+		rpm := map[string]any{"depends": []any{"gtk4", "webkitgtk6.0"}}
+		arch := map[string]any{"depends": []any{"gtk4", "webkitgtk-6.0"}}
+		config := map[string]any{
+			"depends":   []any{"libgtk-4-1", "libwebkitgtk-6.0-4"},
+			"overrides": map[string]any{"rpm": rpm, "archlinux": arch},
+		}
+		spec := pipeline.PackageSpec{Format: "rpm", Project: manifest.Project{Kind: "gui", Native: true}}
+		setLinuxPackageDependencies(config, spec)
+		if !reflect.DeepEqual(config["depends"], []any{"libgtk-4-1 (>= 4.12)", "libwebkitgtk-6.0-4"}) {
+			t.Fatalf("deb depends=%v", config["depends"])
+		}
+		if !reflect.DeepEqual(rpm["depends"], []any{"gtk4 >= 4.12", "webkitgtk6.0"}) {
+			t.Fatalf("rpm depends=%v", rpm["depends"])
+		}
+		if !reflect.DeepEqual(arch["depends"], []any{"gtk4>=4.12", "webkitgtk-6.0"}) {
+			t.Fatalf("arch depends=%v", arch["depends"])
+		}
+	})
+}
