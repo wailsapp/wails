@@ -5,6 +5,7 @@ package wailsui
 import (
 	"github.com/ebitengine/purego/objc"
 	"github.com/wailsapp/wails/v3/internal/fluidui/gpu"
+	"github.com/wailsapp/wails/v3/internal/objcblock"
 	"math"
 	"sync"
 	"unicode/utf16"
@@ -265,13 +266,57 @@ func keyDown(self objc.ID, _ objc.SEL, e objc.ID) {
 		objc.Send[struct{}](self, sel("interpretKeyEvents:"), a)
 	}
 }
+const (
+	nsEventMaskKeyUp           uintptr = 1 << 11
+	nsEventModifierFlagCommand uintptr = 1 << 20
+)
+
 func keyUp(self objc.ID, _ objc.SEL, e objc.ID) {
 	if s := viewSurface(self); s != nil {
-		if key, ok := macKeys[objc.Send[uint16](e, sel("keyCode"))]; ok {
-			s.enqueue(gpu.HostInput{Kind: "key", Key: int(key)})
-		}
-		s.modifiers(e)
+		s.handleKeyUp(e)
 	}
+}
+
+func (s *surface) handleKeyUp(e objc.ID) {
+	if key, ok := macKeys[objc.Send[uint16](e, sel("keyCode"))]; ok {
+		s.enqueue(gpu.HostInput{Kind: "key", Key: int(key)})
+	}
+	s.modifiers(e)
+}
+
+// installCommandKeyUpMonitor works around AppKit not forwarding keyUp: to the
+// window while the Command modifier is held. Without this, keys pressed with
+// Command stay stuck down and FluidUI's key repeat never stops.
+func (s *surface) installCommandKeyUpMonitor() {
+	if s.keyUpMonitor != 0 {
+		return
+	}
+	block := objcblock.New(func(_ objc.Block, event objc.ID) objc.ID {
+		if event != 0 && objc.Send[uintptr](event, sel("modifierFlags"))&nsEventModifierFlagCommand != 0 {
+			if s.matchesCommandKeyUpWindow(event) {
+				s.handleKeyUp(event)
+			}
+		}
+		return event
+	})
+	defer block.Release()
+	s.keyUpMonitor = objc.Send[objc.ID](
+		objc.ID(objc.GetClass("NSEvent")),
+		sel("addLocalMonitorForEventsMatchingMask:handler:"),
+		nsEventMaskKeyUp,
+		block,
+	)
+}
+
+func (s *surface) matchesCommandKeyUpWindow(event objc.ID) bool {
+	if s.closed || s.native == 0 {
+		return false
+	}
+	if w := objc.Send[objc.ID](event, sel("window")); w == s.native {
+		return true
+	}
+	app := objc.Send[objc.ID](objc.ID(objc.GetClass("NSApplication")), sel("sharedApplication"))
+	return app != 0 && objc.Send[objc.ID](app, sel("keyWindow")) == s.native
 }
 func (s *surface) modifiers(e objc.ID) {
 	flags := objc.Send[uintptr](e, sel("modifierFlags"))
