@@ -28,7 +28,7 @@ func (kbm *KeyBindingManager) addMenuBinding(item *MenuItem) {
 	kbm.app.keyBindingsLock.Lock()
 	defer kbm.app.keyBindingsLock.Unlock()
 	key := item.accelerator.String()
-	if _, exists := kbm.menuBindings[key]; !exists {
+	if kbm.menuBindings[key] == nil {
 		kbm.menuBindings[key] = item
 	}
 }

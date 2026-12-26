@@ -2020,7 +2020,7 @@ func (w *WebviewWindow) addMenuBinding(a *accelerator, menuItem *MenuItem) {
 	w.menuBindingsLock.Lock()
 	defer w.menuBindingsLock.Unlock()
 	key := a.String()
-	if _, exists := w.menuBindings[key]; !exists {
+	if w.menuBindings[key] == nil {
 		w.menuBindings[key] = menuItem
 	}
 }

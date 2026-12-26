@@ -87,4 +87,13 @@ func TestMenuBindingFirstItemWins(t *testing.T) {
 	if got := win.menuBindings[key]; got != first {
 		t.Fatalf("window menuBindings[%q] = %v, want first item %v", key, got, first)
 	}
+
+	// Removing a binding leaves a nil entry in win.menuBindings; re-adding a
+	// visible item for that accelerator (e.g. hidden -> visible menu rebuild)
+	// must bind cleanly.
+	win.removeMenuBinding(first.accelerator)
+	win.addMenuBinding(first.accelerator, first)
+	if got := win.menuBindings[key]; got != first {
+		t.Fatalf("window menuBindings[%q] after remove+add = %v, want %v", key, got, first)
+	}
 }
