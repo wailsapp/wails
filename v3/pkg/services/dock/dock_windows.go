@@ -27,6 +27,10 @@ type windowsDock struct {
 	badge        *string
 }
 
+// badgeDPI is the DPI badge text is drawn at. It does not follow the display
+// scale: the badge image has a fixed size, and Windows scales the finished icon.
+const badgeDPI = 96
+
 var defaultOptions = BadgeOptions{
 	TextColour:       color.RGBA{255, 255, 255, 255},
 	BackgroundColour: color.RGBA{255, 0, 0, 255},
@@ -291,13 +295,9 @@ func (w *windowsDock) createBadgeIconWithText(label string) (w32.HICON, error) {
 		fontSize = float64(w.badgeOptions.SmallFontSize)
 	}
 
-	// Get DPI of the current screen
-	screen := w32.GetDesktopWindow()
-	dpi := w32.GetDpiForWindow(screen)
-
 	face, err := opentype.NewFace(ttf, &opentype.FaceOptions{
 		Size:    fontSize,
-		DPI:     float64(dpi),
+		DPI:     badgeDPI,
 		Hinting: font.HintingFull,
 	})
 	if err != nil {
@@ -344,13 +344,9 @@ func createBadgeIconWithText(w *windowsDock, label string, badgeSize int, img *i
 		fontSize = float64(options.SmallFontSize)
 	}
 
-	// Get DPI of the current screen
-	screen := w32.GetDesktopWindow()
-	dpi := w32.GetDpiForWindow(screen)
-
 	face, err := opentype.NewFace(ttf, &opentype.FaceOptions{
 		Size:    fontSize,
-		DPI:     float64(dpi),
+		DPI:     badgeDPI,
 		Hinting: font.HintingFull,
 	})
 	if err != nil {
