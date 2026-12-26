@@ -567,6 +567,14 @@ func main() {
 				os.Exit(1)
 			}
 			return
+		case "--compare-versions":
+			// Prints -1, 0 or 1 in semver order.
+			if len(args) != 3 || !semver.IsValid(strings.TrimSpace(args[1])) || !semver.IsValid(strings.TrimSpace(args[2])) {
+				fmt.Fprintln(os.Stderr, "usage: --compare-versions vA vB")
+				os.Exit(1)
+			}
+			fmt.Println(semver.Compare(strings.TrimSpace(args[1]), strings.TrimSpace(args[2])))
+			return
 		case "--print-policy":
 			if len(args) < 2 {
 				fmt.Println("usage: --print-policy VERSION")
