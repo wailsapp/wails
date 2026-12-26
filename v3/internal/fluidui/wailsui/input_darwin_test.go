@@ -20,3 +20,19 @@ func TestTheContentViewTakesAPinch(t *testing.T) {
 		}
 	}
 }
+
+func TestCommandKeyUpMonitorInstallAndRemove(t *testing.T) {
+	s := &surface{}
+	s.installCommandKeyUpMonitor()
+	if s.keyUpMonitor == 0 {
+		t.Fatal("expected local NSEvent monitor to be installed")
+	}
+	first := s.keyUpMonitor
+	// Installing again must be idempotent.
+	s.installCommandKeyUpMonitor()
+	if s.keyUpMonitor != first {
+		t.Fatal("installCommandKeyUpMonitor replaced an existing monitor")
+	}
+	objc.Send[struct{}](objc.ID(objc.GetClass("NSEvent")), sel("removeMonitor:"), s.keyUpMonitor)
+	s.keyUpMonitor = 0
+}
