@@ -4,6 +4,7 @@ import (
 	"context"
 	"math"
 	"runtime/trace"
+	"strings"
 )
 
 // AccessibilityTree returns a detached snapshot in depth-first logical order,
@@ -231,6 +232,11 @@ func accessibilityRole(w *Widget) AccessibilityRole {
 	}
 	if w.Accessibility != nil && w.Accessibility.TextSource != nil {
 		return AccessibilityTextField
+	}
+	// Typography is painted as a custom widget but is prose to a reader. A custom
+	// element speaks for itself, and blank text has nothing to say.
+	if w.Kind == CustomKind && w.custom == nil && isTypography(w) && strings.TrimSpace(w.Text) != "" {
+		return AccessibilityText
 	}
 	switch w.Kind {
 	case InputKind, InputOTPKind, TimePickerKind:
