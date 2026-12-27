@@ -192,7 +192,7 @@ jobs:
       run: |
         bash .github/scripts/queue-automation-pr.sh automation/v2-release-sync \
           "chore(v2): sync release ${NEW_VERSION} to master" \
-          "Opened by the v2 release workflow after publishing ${NEW_VERSION}. The release is already out."
+          "Opened by the v2 release workflow. ${NEW_VERSION} is tagged; this brings its release commit to master."
 
     - name: Dry run summary
       if: steps.should_release.outputs.proceed == 'true' && github.event.inputs.dry_run == 'true'
