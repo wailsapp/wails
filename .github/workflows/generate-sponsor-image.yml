@@ -53,8 +53,11 @@ jobs:
           git commit -m "chore: update sponsor and contributor images"
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
-      - name: Push updated images
-        if: steps.commit-images.outputs.changed == 'true'
+      - name: Queue the updated images for master
+        if: steps.commit-images.outputs.changed == 'true' && github.ref == 'refs/heads/master'
         env:
-          WAILS_PUSH_TOKEN: ${{ secrets.WAILS_REPO_TOKEN || github.token }}
-        run: git push "https://x-access-token:${WAILS_PUSH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${GITHUB_REF_NAME}"
+          GH_TOKEN: ${{ secrets.WAILS_REPO_TOKEN }}
+        run: >-
+          bash .github/scripts/queue-automation-pr.sh automation/sponsor-images
+          "chore: update sponsor and contributor images"
+          "Opened by the sponsor image workflow."

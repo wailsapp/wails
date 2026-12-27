@@ -123,15 +123,23 @@ jobs:
         EXPECTED_SOURCE=$(git rev-parse HEAD)
         REMOTE_SOURCE=$(git ls-remote origin refs/heads/master | cut -f1)
         test "$EXPECTED_SOURCE" = "$REMOTE_SOURCE"
+
+        # A tag master cannot reach yet means the last release is still waiting
+        # to merge. Releasing again would reuse its version.
+        if git rev-parse -q --verify "refs/tags/${NEW_VERSION}" >/dev/null; then
+          echo "::error::${NEW_VERSION} is already tagged; merge the automation/v2-release-sync pull request first"
+          exit 1
+        fi
         git add v2/cmd/wails/internal/version.txt website/src/pages/changelog.mdx
         git commit -m "release: ${NEW_VERSION}
 
         Automated daily v2 patch release."
 
         git tag -a "${NEW_VERSION}" -m "Release ${NEW_VERSION}"
-        git push --atomic origin HEAD:master "refs/tags/${NEW_VERSION}"
+        # Only the tag is pushed here; the commit reaches master through the queue.
+        git push origin "refs/tags/${NEW_VERSION}"
 
-        echo "Pushed commit and tag ${NEW_VERSION}"
+        echo "Pushed tag ${NEW_VERSION}"
 
     - name: Create GitHub Release
       if: steps.should_release.outputs.proceed == 'true' && github.event.inputs.dry_run != 'true'
@@ -161,6 +169,17 @@ jobs:
           --verify-tag \
           --fail-on-no-commits \
           --latest=false
+
+    # Merged as a merge commit, so the tagged commit becomes reachable from master.
+    - name: Sync release back to master
+      if: steps.should_release.outputs.proceed == 'true' && github.event.inputs.dry_run != 'true'
+      env:
+        GH_TOKEN: ${{ secrets.WAILS_REPO_TOKEN }}
+        NEW_VERSION: ${{ steps.new_version.outputs.version }}
+      run: |
+        bash .github/scripts/queue-automation-pr.sh automation/v2-release-sync \
+          "chore(v2): sync release ${NEW_VERSION} to master" \
+          "Opened by the v2 release workflow after publishing ${NEW_VERSION}. The release is already out."
 
     - name: Dry run summary
       if: steps.should_release.outputs.proceed == 'true' && github.event.inputs.dry_run == 'true'
