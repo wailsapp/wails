@@ -10,8 +10,8 @@ type FieldProps struct {
 }
 
 type fieldState struct {
-	control  string
-	required bool
+	controlID string
+	required  bool
 }
 
 // NewField labels a control and puts its description and validation message
@@ -31,7 +31,7 @@ func idNewField(id string, props FieldProps, control Element) Element {
 		root.err = fmt.Errorf("field requires a control")
 		return root
 	}
-	root.Widget.component = &componentHooks{state: &fieldState{control: control.Widget.ID, required: props.Required}}
+	root.Widget.component = &componentHooks{state: &fieldState{controlID: control.Widget.ID, required: props.Required}}
 	if props.Horizontal {
 		root.Widget.Flex.Direction = Row
 	}
@@ -102,7 +102,7 @@ func (ui *UI) focusFieldControl(label *Widget) {
 	}
 	ui.chooseRowOf(label)
 	for _, target := range ui.focusOrder() {
-		if ui.descendant(target, root.ID) && ui.descendant(target, state.control) && ui.tabStop(target) {
+		if ui.descendant(target, root.ID) && ui.descendant(target, state.controlID) && ui.tabStop(target) {
 			ui.setFocus(target, false)
 			if target.Kind == CheckboxKind || target.Kind == RadioKind || target.Kind == SwitchKind {
 				ui.activate(target)
@@ -178,13 +178,13 @@ func (ui *UI) SetFieldError(id, message string) error {
 	if !ok || !ui.descendant(label, id) {
 		return fmt.Errorf("widget %q is not a field", id)
 	}
-	control := ui.byID[state.control]
+	control := ui.byID[state.controlID]
 	if control == nil || !ui.descendant(control, id) {
 		return fmt.Errorf("field %q control has been removed", id)
 	}
 	label.Text, label.Hidden = message, message == ""
 	for _, child := range ui.widgets {
-		if ui.descendant(child, state.control) && !isDecoration(child.Kind) {
+		if ui.descendant(child, state.controlID) && !isDecoration(child.Kind) {
 			child.Invalid = message != ""
 		}
 	}

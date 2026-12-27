@@ -220,6 +220,33 @@ class Generation(unittest.TestCase):
         self.assertIn('Says none', fixed)
         self.assertNotIn('Hidden', notes)
 
+    def test_an_answer_that_nothing_breaks_can_give_a_reason(self):
+        sha = self.commit('answers')
+        answers = {
+            # The answer of #6809, which was listed under Breaking Changes.
+            1: ('feat: Add Element.Opacity', 'None. `WithOpacity` remains available with the same behaviour.', None),
+            2: ('fix: Says no', 'No. Existing apps keep working.', None),
+            3: ('fix: Says n/a', 'N/A!', None),
+            4: ('fix: Says no breaking changes', 'No breaking changes.', None),
+            5: ('fix: Two paragraphs', 'None.\n\nThe old option stays.', None),
+            6: ('fix: No longer', 'No longer accepts `Foo`.', 'No longer accepts `Foo`.'),
+            7: ('fix: None of them', 'None of the old names work.', 'None of the old names work.'),
+            8: ('fix: An exception', 'None, except `Foo` is renamed.', 'None, except `Foo` is renamed.'),
+            9: ('fix: A dash', 'None - rebuild the bindings.', 'None - rebuild the bindings.'),
+            10: ('fix: Nonexistent', 'Nonexistent paths now fail.', 'Nonexistent paths now fail.'),
+        }
+        for number, (title, answer, _) in answers.items():
+            self.pr(number, sha, title, body=f'## Breaking changes\n{answer}\n## Tests\nx')
+        receipt = self.generate()
+        self.assertEqual({e['number']: e.get('breaking') for e in receipt['entries']},
+                         {number: note for number, (_, _, note) in answers.items()})
+        notes = self.notes()
+        added = notes[notes.index('## Added'):notes.index('## Fixed')]
+        self.assertIn('- Add Element.Opacity in [PR](https://github.com/fixture/private/pull/1) by @fixture\n', added)
+        breaking = notes[notes.index('## Breaking Changes'):notes.index('## Added')]
+        self.assertNotIn('/pull/1)', breaking)
+        self.assertIn('- No longer in [PR](https://github.com/fixture/private/pull/6) by @fixture. No longer accepts `Foo`.\n', breaking)
+
     def test_breaking_note_with_fences_comments_and_names(self):
         sha = self.commit('breaking notes')
         notes = {
