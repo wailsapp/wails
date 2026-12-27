@@ -5,6 +5,11 @@ on:
   schedule:
     - cron: "17 2 * * 0" # Sundays at 02:17 UTC
 
+# One run at a time, so an older image cannot replace a newer one.
+concurrency:
+  group: automation-star-history
+  cancel-in-progress: false
+
 jobs:
   generate-star-history:
     name: Generate Star History

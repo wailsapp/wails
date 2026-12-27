@@ -5,6 +5,11 @@ on:
   schedule:
     - cron: "0 0 * * *"
 
+# One run at a time, so an older image cannot replace a newer one.
+concurrency:
+  group: automation-sponsor-images
+  cancel-in-progress: false
+
 jobs:
   update-sponsors:
     name: Update Sponsors and Contributors
