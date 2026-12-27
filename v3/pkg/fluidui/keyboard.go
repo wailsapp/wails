@@ -326,6 +326,9 @@ func (ui *UI) setSlider(w *Widget, value float64) {
 
 func (ui *UI) sliderKey(w *Widget, key Key) {
 	value := w.Value
+	if math.IsNaN(value) {
+		value = w.Min
+	}
 	switch key {
 	case KeyLeft, KeyDown:
 		value -= w.Step

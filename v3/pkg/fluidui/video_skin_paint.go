@@ -37,7 +37,7 @@ func (v *Video) paintSkinSlider(r *Renderer, w *Widget, s ControlState) bool {
 	r.controlFocus(b, 8, s.State, videoWhite, func() {
 		track := Rect{X: b.X + 8, Y: b.Y + (b.H-4)/2, W: max(0, b.W-16), H: 4}
 		r.Fill(track, 2, color.NRGBA{R: 255, G: 255, B: 255, A: 60})
-		progress := min(1, max(0, (w.Value-w.Min)/(w.Max-w.Min)))
+		progress := unitFraction((w.Value - w.Min) / (w.Max - w.Min))
 		filled := track
 		filled.W *= progress
 		r.Fill(filled, 2, videoWhite)

@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"image/color"
+	"math"
 	"runtime/trace"
 	"time"
 	"weak"
@@ -696,7 +697,7 @@ func (ui *UI) add(w *Widget) error {
 	case tooltipContentKind:
 		w.Open = false
 	case FlexKind, ButtonKind, CheckboxKind, SwitchKind, InputKind, TextareaKind, ToggleKind, dialogCloseKind,
-		LabelKind, TextKind, BadgeKind, CardKind, SeparatorKind, ProgressKind, SkeletonKind, AlertKind, AvatarKind, CustomKind, BreadcrumbKind,
+		LabelKind, TextKind, BadgeKind, CardKind, SeparatorKind, SkeletonKind, AlertKind, AvatarKind, CustomKind, BreadcrumbKind,
 		KbdKind, SpinnerKind, EmptyKind, ItemKind, ImageKind, IconKind:
 	case CommandKind:
 		if err := ui.validateCommand(w); err != nil {
@@ -756,6 +757,14 @@ func (ui *UI) add(w *Widget) error {
 	case SliderKind:
 		if w.Max <= w.Min || w.Step <= 0 {
 			return fmt.Errorf("slider requires Max > Min and Step > 0")
+		}
+		// A value such as done/total is NaN while total is 0.
+		if math.IsNaN(w.Value) {
+			w.Value = w.Min
+		}
+	case ProgressKind:
+		if math.IsNaN(w.Value) {
+			w.Value = 0
 		}
 	case SelectKind, DropdownKind, ContextMenuKind:
 		if err := validateSelect(w); err != nil {
