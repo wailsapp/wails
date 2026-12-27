@@ -6,7 +6,7 @@ For every open issue or pull request we ask: **whose turn is it?** If it is the 
 
 ## When something is closed for inactivity
 
-The `housekeeping.yml` workflow runs daily.
+A daily job, run from a private maintainers' repository, applies these rules.
 
 > It is currently in **dry run**: it logs what it would do and changes nothing.
 
@@ -31,11 +31,7 @@ Issues with neither label are still covered by the older `stale-issues.yml` work
 
 ## Removed files
 
-Some files have been removed and must not be edited, currently `v3/UNRELEASED_CHANGELOG.md`. The list is `RETIRED` in `.github/scripts/retire_files.py`; add to it when you remove a file that open PRs are likely to touch.
-
-Each day, where such a file is the only thing blocking a PR, the workflow merges the base branch, removes the file, pushes to the PR branch and leaves a comment. It never force pushes, and never pushes to `master` or `releases/**`. This covers drafts and maintainers' PRs too. Any text it removes is quoted in the comment. It cannot do this when the author has not allowed maintainer edits, or when other files conflict too; the conflict comment then explains what to do.
-
-To try it on one PR, run the workflow by hand with `fix_pr` set to its number. That run changes only that PR, whether or not dry run is on.
+`v3/UNRELEASED_CHANGELOG.md` has been removed and must not be edited. If it is one of the conflicts on your PR, merge the base branch, run `git rm v3/UNRELEASED_CHANGELOG.md` and commit. To word the release note yourself, add a `## Release notes` section to the PR description. The automation only comments; it never pushes to your branch.
 
 ## Order of work
 
