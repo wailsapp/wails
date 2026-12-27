@@ -11,6 +11,8 @@ on:
 
 permissions:
   contents: read
+  # Push times come from CI runs.
+  checks: read
   issues: write
   pull-requests: write
   # Proves which workflow this is, in exchange for a short-lived app token.
@@ -37,7 +39,7 @@ jobs:
           repositories: ops
           permission-contents: read
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           repository: wailsapp/ops
           ref: main
