@@ -44,6 +44,8 @@ type surface struct {
 	accessibilityActive               func(bool)
 	closeAccessibility                func() error
 	closeWebViews                     func()
+	composing                         bool // the input method has text it has not committed
+	filter                            keyFilter
 }
 
 // GTK clipboard reads run a nested event loop. No second window may enter the
@@ -458,12 +460,14 @@ func (s *surface) button(button uint32, down bool, x, y float64) {
 
 func (s *surface) text(text string) {
 	defer s.schedule.wake()
+	s.filter.commit = true
 	s.input = append(s.input, gpu.HostInput{Kind: "text", Text: text})
 }
 
 // preedit takes the caret as GTK gives it, in characters, and passes it on in bytes.
 func (s *surface) preedit(value string, cursor int) {
 	defer s.schedule.wake()
+	s.composing = value != ""
 	offset := 0
 	for i := 0; i < cursor && offset < len(value); i++ {
 		_, size := utf8.DecodeRuneInString(value[offset:])

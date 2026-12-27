@@ -106,6 +106,16 @@ func fluiduiKey(handle C.uintptr_t, keyval, state C.uint, down C.int) {
 	getSurface(uintptr(handle)).key(uint32(keyval), uint32(state), down != 0)
 }
 
+//export fluiduiKeyFiltering
+func fluiduiKeyFiltering(handle C.uintptr_t) {
+	getSurface(uintptr(handle)).beginKeyFilter()
+}
+
+//export fluiduiKeyFiltered
+func fluiduiKeyFiltered(handle C.uintptr_t, keyval, state C.uint, taken C.int) {
+	getSurface(uintptr(handle)).endKeyFilter(uint32(keyval), uint32(state), taken != 0)
+}
+
 //export fluiduiText
 func fluiduiText(handle C.uintptr_t, text *C.char) {
 	getSurface(uintptr(handle)).text(C.GoString(text))

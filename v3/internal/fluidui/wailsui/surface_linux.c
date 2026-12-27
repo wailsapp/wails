@@ -14,6 +14,8 @@ extern void fluiduiUnrealize(uintptr_t handle);
 extern void fluiduiPointer(uintptr_t handle, double x, double y);
 extern void fluiduiButton(uintptr_t handle, unsigned int button, int down, double x, double y);
 extern void fluiduiKey(uintptr_t handle, unsigned int key, unsigned int state, int down);
+extern void fluiduiKeyFiltering(uintptr_t handle);
+extern void fluiduiKeyFiltered(uintptr_t handle, unsigned int key, unsigned int state, int taken);
 extern void fluiduiText(uintptr_t handle, char *text);
 extern void fluiduiPreedit(uintptr_t handle, char *text, int cursor);
 extern void fluiduiFocus(uintptr_t handle, int focused);
@@ -213,12 +215,20 @@ static gboolean key_press(GtkEventControllerKey *controller, guint key, guint co
         }
         return TRUE;
     }
-    fluiduiKey(((FluidUISurface *)data)->handle, key, state, 1);
+    FluidUISurface *surface = data;
+    GdkEvent *event = gtk_event_controller_get_current_event(GTK_EVENT_CONTROLLER(controller));
+    fluiduiKeyFiltering(surface->handle);
+    gboolean taken = gtk_im_context_filter_keypress(surface->ime, event);
+    fluiduiKeyFiltered(surface->handle, key, state, taken);
     return TRUE;
 }
 static void key_release(GtkEventControllerKey *controller, guint key, guint code, GdkModifierType state, gpointer data) {
     if (active_drag_source) return;
-    fluiduiKey(((FluidUISurface *)data)->handle, key, state, 0);
+    FluidUISurface *surface = data;
+    // The input method may need the release. The UI hears it either way, and
+    // ignores one for a key it never saw go down.
+    gtk_im_context_filter_keypress(surface->ime, gtk_event_controller_get_current_event(GTK_EVENT_CONTROLLER(controller)));
+    fluiduiKey(surface->handle, key, state, 0);
 }
 static void commit(GtkIMContext *context, char *text, gpointer data) {
     if (active_drag_source) return;
@@ -369,7 +379,6 @@ FluidUISurface *fluidui_surface_new(GtkWindow *window, uintptr_t handle) {
     g_signal_connect(surface->ime, "commit", G_CALLBACK(commit), surface);
     g_signal_connect(surface->ime, "preedit-changed", G_CALLBACK(preedit), surface);
     GtkEventController *keys = gtk_event_controller_key_new();
-    gtk_event_controller_key_set_im_context(GTK_EVENT_CONTROLLER_KEY(keys), surface->ime);
     g_signal_connect(keys, "key-pressed", G_CALLBACK(key_press), surface);
     g_signal_connect(keys, "key-released", G_CALLBACK(key_release), surface);
     gtk_widget_add_controller(surface->area, keys);
@@ -480,7 +489,6 @@ void fluidui_surface_close(FluidUISurface *surface) {
         GObject *controller = g_list_model_get_item(controllers, i);
         if ((GObject *)active_drag_source == controller) active_drag_source = NULL;
         g_signal_handlers_disconnect_by_data(controller, surface);
-        if (GTK_IS_EVENT_CONTROLLER_KEY(controller)) gtk_event_controller_key_set_im_context(GTK_EVENT_CONTROLLER_KEY(controller), NULL);
         g_object_unref(controller);
     }
     g_object_unref(controllers);

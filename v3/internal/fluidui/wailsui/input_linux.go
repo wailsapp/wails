@@ -30,6 +30,35 @@ func (s *surface) key(keyval, state uint32, down bool) {
 	}
 }
 
+// Keys reach the UI whether or not the input method takes them: the host offers
+// each to the input method itself, between beginKeyFilter and endKeyFilter. A key
+// controller given the input method would never report a key that types a
+// character, so Space could not press a button, nor OnKey hear a letter.
+type keyFilter struct {
+	mark             int
+	composed, commit bool
+}
+
+// beginKeyFilter is called before the input method is offered a key press.
+func (s *surface) beginKeyFilter() {
+	s.filter = keyFilter{mark: len(s.input), composed: s.composing}
+}
+
+// endKeyFilter is told whether the input method took the press. A press it took
+// still reaches the UI when all it did was type at once. One that belongs to a
+// composition does not, nor one the input method is still holding: an
+// asynchronous method sends that one again if it has no use for it.
+func (s *surface) endKeyFilter(keyval, state uint32, taken bool) {
+	if taken && (s.filter.composed || s.composing || !s.filter.commit) {
+		return
+	}
+	// The key goes ahead of the text it typed, as on the other desktops.
+	typed := append([]gpu.HostInput(nil), s.input[s.filter.mark:]...)
+	s.input = s.input[:s.filter.mark]
+	s.key(keyval, state, true)
+	s.input = append(s.input, typed...)
+}
+
 func linuxModifierMask(keyval uint32) uint32 {
 	switch keyval {
 	case 0xffe1, 0xffe2:

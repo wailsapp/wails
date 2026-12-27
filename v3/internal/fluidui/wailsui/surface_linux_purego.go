@@ -319,8 +319,10 @@ var keyPressCallback = purego.NewCallback(func(controller uintptr, key, code, st
 		}
 		return 1
 	}
-	s, _ := surfaceOf(data)
-	s.key(key, state, true)
+	s, n := surfaceOf(data)
+	event := gtk_event_controller_get_current_event(controller)
+	s.beginKeyFilter()
+	s.endKeyFilter(key, state, gtk_im_context_filter_keypress(n.ime, event) != 0)
 	return 1
 })
 
@@ -328,7 +330,10 @@ var keyReleaseCallback = purego.NewCallback(func(controller uintptr, key, code, 
 	if activeDragSource != 0 {
 		return
 	}
-	s, _ := surfaceOf(data)
+	s, n := surfaceOf(data)
+	// The input method may need the release. The UI hears it either way, and
+	// ignores one for a key it never saw go down.
+	gtk_im_context_filter_keypress(n.ime, gtk_event_controller_get_current_event(controller))
 	s.key(key, state, false)
 })
 
@@ -560,7 +565,6 @@ func newNativeSurface(window unsafe.Pointer, handle uintptr) *nativeSurface {
 	connect(n.ime, "commit", commitCallback, n.data)
 	connect(n.ime, "preedit-changed", preeditCallback, n.data)
 	keys := gtk_event_controller_key_new()
-	gtk_event_controller_key_set_im_context(keys, n.ime)
 	connect(keys, "key-pressed", keyPressCallback, n.data)
 	connect(keys, "key-released", keyReleaseCallback, n.data)
 	gtk_widget_add_controller(n.area, keys)
@@ -657,9 +661,6 @@ func (n *nativeSurface) close() {
 			activeDragSource = 0
 		}
 		disconnectByData(controller, n.data)
-		if isA(controller, gtk_event_controller_key_get_type()) {
-			gtk_event_controller_key_set_im_context(controller, 0)
-		}
 		g_object_unref(controller)
 	}
 	g_object_unref(controllers)
