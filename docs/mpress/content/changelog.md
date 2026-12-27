@@ -28,6 +28,28 @@ _/
 
 ## [Unreleased]
 
+## v3.3.0-nightly.20261226 - 2026-12-26
+
+## Added
+- add Element.Opacity fluent modifier in [PR](https://github.com/wailsapp/wails/pull/6809) by @zxh126
+
+## Changed
+- reduce FluidUI memory use, speed up macOS startup and smooth scrolling in [PR](https://github.com/wailsapp/wails/pull/6810) by @taliesin-ai
+
+## Fixed
+- apply the window title to frameless windows in [PR](https://github.com/wailsapp/wails/pull/5960) by @julianstorer
+- apply frameless window decorations at creation in [PR](https://github.com/wailsapp/wails/pull/6347) by @julianstorer
+- honour DisableEscapeExitsFullscreen when Escape comes from a focused text field in [PR](https://github.com/wailsapp/wails/pull/6359) by @julianstorer
+- `wails3 edit shot` now works on a machine with no GPU, as `wails3 shot` does, without `WAILS_FLUIDUI_SOFTWARE=1`. in [PR](https://github.com/wailsapp/wails/pull/6783) by @leaanthony
+- `wails3 package` now makes the Windows installer of a FluidUI project whose file associations have icons. Before, it stopped with "no icon … in …". in [PR](https://github.com/wailsapp/wails/pull/6807) by @taliesin-ai
+- call FluidUI OnKey once for -, = and 0 in [PR](https://github.com/wailsapp/wails/pull/6808) by @chiliec
+- FluidUI studio demo no longer panics drawing its sidebar icons in [PR](https://github.com/wailsapp/wails/pull/6812) by @JayChauhan2
+- wrap negative dash offsets into one cycle in StrokeDashed in [PR](https://github.com/wailsapp/wails/pull/6815) by @yuga-hashimoto
+- don't name a licence or homepage the project didn't give in [PR](https://github.com/wailsapp/wails/pull/6820) by @pizzaeaterman10
+- preserve CanChooseFiles and CanChooseDirectories when open dialog has filters in [PR](https://github.com/wailsapp/wails/pull/6824) by @yuga-hashimoto
+- require GTK &gt;= 4.12 for FluidUI Linux packages in [PR](https://github.com/wailsapp/wails/pull/6828) by @yuga-hashimoto
+- release keys when keyUp occurs while Command is held in [PR](https://github.com/wailsapp/wails/pull/6829) by @yuga-hashimoto
+
 ## v3.2.0 - 2026-12-23
 
 ## Added
