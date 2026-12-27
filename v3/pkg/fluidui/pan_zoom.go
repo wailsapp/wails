@@ -37,7 +37,7 @@ type PanZoom struct {
 	maxZoom        float64
 	background     FlowBackground
 	gap            float64
-	content        string
+	contentID      string
 	originX        float64
 	originY        float64
 	paint          func(*Renderer, Rect)
@@ -109,7 +109,7 @@ func (p *PanZoom) SetViewport(view flow.Viewport) {
 
 // SetContent names the child that the viewport moves.
 func (p *PanZoom) SetContent(id string) {
-	p.content = id
+	p.contentID = id
 	p.apply()
 }
 
@@ -164,7 +164,7 @@ func (p *PanZoom) Fit(bounds flow.Rect, maxZoom, padding float64) {
 // the gesture, and what is drawn over it at the viewport's zoom would be the wrong size
 // until it caught up.
 func (p *PanZoom) apply() {
-	if w := p.ui.byID[p.content]; w != nil {
+	if w := p.ui.byID[p.contentID]; w != nil {
 		w.Transform = p.ContentTransform()
 		w.TransformTransition = &Transition{}
 	}

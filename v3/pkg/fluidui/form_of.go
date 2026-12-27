@@ -105,9 +105,9 @@ func resolveForm(forms *Forms, form *Form, children []Element) formContents {
 		}
 		if w.component != nil {
 			if state, ok := w.component.state.(*fieldState); ok {
-				fields[state.control] = state
-				errorIDs[state.control] = w.ID + "::error"
-				contents.controls[w.ID] = state.control
+				fields[state.controlID] = state
+				errorIDs[state.controlID] = w.ID + "::error"
+				contents.controls[w.ID] = state.controlID
 			}
 		}
 		switch {

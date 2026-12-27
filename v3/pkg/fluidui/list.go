@@ -738,6 +738,8 @@ func (p *rowPool) flushMounts() {
 // scopeRowIDs is scopeRow for a whole row. An element of the row without an ID is
 // named by its place in the row, so a row's widgets have the same IDs each time it
 // is built, and IDs in the row that name others of its widgets are scoped with them.
+// What a controller holds is scoped only if it names a widget of the row: it may be the
+// application's, such as the ID of a card.
 func scopeRowIDs(e Element, prefix string, widgets *[]*Widget, parents *[]int) (Element, error) {
 	r := newIDResolver(nil)
 	start := len(*widgets)
@@ -745,11 +747,28 @@ func scopeRowIDs(e Element, prefix string, widgets *[]*Widget, parents *[]int) (
 	if err != nil {
 		return e, err
 	}
-	for _, w := range (*widgets)[start:] {
-		// The row's widgets have their IDs already, and their parents and where focus
-		// returns to are not scoped.
+	row := (*widgets)[start:]
+	local := make(map[string]bool, len(row))
+	for _, w := range row {
+		local[strings.TrimPrefix(w.ID, prefix)] = true
+	}
+	scope := func(reference string) string { return prefix + r.apply(reference) }
+	scopeHeld := func(held string) string {
+		id := r.apply(held)
+		if owner, _, _ := strings.Cut(id, "::"); local[id] || local[owner] {
+			return prefix + id
+		}
+		return held
+	}
+	for _, w := range row {
+		// The row's widgets have their IDs already, and where focus returns to is not
+		// scoped. Neither is the parent of the row's root, which goes in the slot.
 		id, parent, returnFocus := w.ID, w.Parent, w.returnFocus
-		renameReferences(w, func(reference string) string { return prefix + r.apply(reference) })
+		if w != e.Widget && parent != "" {
+			parent = scope(parent)
+		}
+		renameLinks(w, scope)
+		renameController(w, scopeHeld)
 		w.ID, w.Parent, w.returnFocus = id, parent, returnFocus
 	}
 	return e, nil
