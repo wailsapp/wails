@@ -61,8 +61,8 @@ func (ui *UI) StepScroll(elapsed float64) bool {
 		}
 	}
 	changed := false
-	for _, w := range ui.widgets {
-		if w.Kind != ScrollAreaKind || w.scrollMotion == nil || !scrollMoving(w) {
+	for _, w := range append([]*Widget(nil), ui.widgets...) {
+		if ui.byID[w.ID] != w || w.Kind != ScrollAreaKind || w.scrollMotion == nil || !scrollMoving(w) {
 			continue
 		}
 		before := scrollVisualOffset(w)
