@@ -113,6 +113,8 @@ type Widget struct {
 	pendingBinds []func(view *UI, id string) error
 	// hasAction records that Do or DoWith gave the widget an action.
 	hasAction bool
+	// hasClick records that OnClick gave the widget a callback.
+	hasClick bool
 	// Source is optional author-supplied Go source metadata for the inspector.
 	Source SourceLocation
 	// TextInputSource supplies native composition for controller-owned editors.

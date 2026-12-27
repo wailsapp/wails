@@ -734,6 +734,7 @@ func (ui *UI) drawNodeContent(r *Renderer, w *Widget) {
 		if w.component != nil && w.component.paint != nil {
 			w.component.paint(r, w, b)
 		}
+		ui.drawPressable(r, w, b)
 		ui.drawTree(r, w.ID)
 	case ScrollAreaKind:
 		if ui.focused == w.ID && ui.focusVisible {
@@ -784,6 +785,28 @@ func (ui *UI) drawNodeContent(r *Renderer, w *Widget) {
 		})
 	default:
 		ui.drawControl(r, w)
+	}
+}
+
+// drawPressable draws the hover and press wash and the focus ring of a pressable
+// container, over its panel and under its children.
+func (ui *UI) drawPressable(r *Renderer, w *Widget, b Rect) {
+	if !w.pressableContainer() || !ui.enabled(w) {
+		return
+	}
+	radius := r.Theme.Corner(RadiusSM)
+	if w.Variant == Outline {
+		radius = r.Theme.Corner(RadiusLG)
+	}
+	if ui.hover == w.ID {
+		wash := .05
+		if ui.captured == w.ID && ui.pointerPressed {
+			wash = .1
+		}
+		r.Fill(b, radius, alpha(r.Theme.Foreground, wash))
+	}
+	if ui.focused == w.ID && ui.focusVisible {
+		r.Border(b.Inset(-3), radius+3, 3, alpha(r.Theme.Ring, .5))
 	}
 }
 

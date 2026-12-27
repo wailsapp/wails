@@ -1,0 +1,131 @@
+package fluidui
+
+import (
+	"testing"
+	"time"
+)
+
+// A Card, Row or Column given OnClick or Do is used as a button is: by pointer,
+// keyboard and screen reader, and is named by the text inside it.
+func TestPressableContainer(t *testing.T) {
+	clicks := make(chan struct{}, 8) // Do runs its action on another goroutine
+	click := func() { clicks <- struct{}{} }
+	title := func() Element { return Text("Backups").ID("title") }
+	for name, element := range map[string]Element{
+		"Card": Card(title(), Text("Every night").ID("sub")).ID("card").OnClick(click),
+		"Row":  FlexRow(title(), Text("Every night").ID("sub")).ID("card").OnClick(click),
+		"Do":   FlexColumn(title(), Text("Every night").ID("sub")).ID("card").Do(func() error { click(); return nil }),
+	} {
+		t.Run(name, func(t *testing.T) {
+			ui := NewUI()
+			if err := ui.AddTree(element); err != nil {
+				t.Fatal(err)
+			}
+			ui.byID["card"].Bounds = Rect{0, 0, 200, 80}
+			ui.byID["title"].Bounds = Rect{10, 10, 100, 20}
+			used := func(how string) {
+				t.Helper()
+				select {
+				case <-clicks:
+				case <-time.After(5 * time.Second):
+					t.Fatalf("%s did not click", how)
+				}
+			}
+
+			// A press on the text inside is a press on the container.
+			ui.PointerMove(20, 20)
+			if got := ui.Cursor(); got != CursorPointer {
+				t.Fatalf("cursor %v", got)
+			}
+			ui.PointerDown(20, 20)
+			ui.PointerUp(20, 20)
+			used("a press")
+
+			ui.Blur()
+			ui.KeyDown(KeyTab, false)
+			if ui.Focused() != "card" {
+				t.Fatalf("Tab focused %q", ui.Focused())
+			}
+			ui.KeyDown(KeyEnter, false)
+			used("Enter")
+			ui.KeyDown(KeySpace, false)
+			used("Space")
+
+			n := accessibleNode(t, ui, "card")
+			if n.Role != AccessibilityButton || n.Name != "Backups Every night" {
+				t.Fatalf("role %q, name %q", n.Role, n.Name)
+			}
+			if n.Actions&(AccessibilityActivate|AccessibilityFocus) != AccessibilityActivate|AccessibilityFocus {
+				t.Fatalf("actions %v", n.Actions)
+			}
+			if !ui.PerformAccessibilityAction(n.ID, AccessibilityActivate) {
+				t.Fatal("activation refused")
+			}
+			used("activation")
+
+			ui.byID["card"].Disabled = true
+			ui.PointerDown(20, 20)
+			ui.PointerUp(20, 20)
+			time.Sleep(50 * time.Millisecond)
+			if len(clicks) != 0 {
+				t.Fatal("a disabled container was clicked")
+			}
+		})
+	}
+}
+
+// A control inside a pressable container keeps its own clicks, and the container
+// stays a group so that a screen reader still reaches the control.
+func TestPressableContainerWithControls(t *testing.T) {
+	var card, button int
+	ui := NewUI()
+	err := ui.AddTree(Card(
+		Text("Backups").ID("title"),
+		Button("Delete").ID("delete").OnClick(func() { button++ }),
+	).ID("card").OnClick(func() { card++ }))
+	if err != nil {
+		t.Fatal(err)
+	}
+	ui.byID["card"].Bounds = Rect{0, 0, 200, 80}
+	ui.byID["delete"].Bounds = Rect{10, 40, 80, 30}
+	ui.PointerDown(20, 50)
+	ui.PointerUp(20, 50)
+	if button != 1 || card != 0 {
+		t.Fatalf("button %d, card %d", button, card)
+	}
+	n := accessibleNode(t, ui, "card")
+	if n.Role != AccessibilityGroup || n.Name != "Backups" || n.Actions&AccessibilityActivate == 0 {
+		t.Fatalf("role %q, name %q, actions %v", n.Role, n.Name, n.Actions)
+	}
+}
+
+// A container with no click of its own, even one with an event handler, is still
+// only a group that presses pass through.
+func TestPlainContainerIsNotPressable(t *testing.T) {
+	handled := FlexRow(Text("Backups")).ID("card")
+	handled.Widget.OnEvent = func(Event) {}
+	for name, element := range map[string]Element{
+		"plain":   Card(Text("Backups")).ID("card"),
+		"handler": handled,
+		"nil":     Card(Text("Backups")).ID("card").OnClick(nil),
+	} {
+		t.Run(name, func(t *testing.T) {
+			ui := NewUI()
+			if err := ui.AddTree(element); err != nil {
+				t.Fatal(err)
+			}
+			ui.byID["card"].Bounds = Rect{0, 0, 200, 80}
+			ui.PointerMove(150, 60)
+			if got := ui.Cursor(); got != CursorDefault {
+				t.Fatalf("cursor %v", got)
+			}
+			ui.KeyDown(KeyTab, false)
+			if ui.Focused() != "" {
+				t.Fatalf("Tab focused %q", ui.Focused())
+			}
+			if n := accessibleNode(t, ui, "card"); n.Role != AccessibilityGroup || n.Actions != 0 {
+				t.Fatalf("role %q, actions %v", n.Role, n.Actions)
+			}
+		})
+	}
+}

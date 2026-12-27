@@ -105,7 +105,7 @@ func (ui *UI) widgetCursor(w *Widget) Cursor {
 	if w.Draggable {
 		return CursorGrab
 	}
-	if w.pressableItem() {
+	if w.pressable() {
 		return CursorPointer
 	}
 	switch w.Kind {

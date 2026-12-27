@@ -23,7 +23,7 @@ type PointerEvent struct {
 }
 
 func (w *Widget) acceptsInput() bool {
-	return w.customInteractive() || !isDecoration(w.Kind) || w.pressableItem() || w.Draggable || w.OnPointer != nil || w.OnKey != nil ||
+	return w.customInteractive() || !isDecoration(w.Kind) || w.pressable() || w.Draggable || w.OnPointer != nil || w.OnKey != nil ||
 		w.Motion != nil && (w.Motion.Drag != nil || w.Motion.WhileHover.HasAny() || w.Motion.WhileTap.HasAny())
 }
 
@@ -32,6 +32,14 @@ func (w *Widget) acceptsInput() bool {
 func (w *Widget) pressableItem() bool {
 	return w.Kind == ItemKind && (w.OnEvent != nil || w.hasAction)
 }
+
+// pressableContainer is a flex container, such as a Card or a Row, given OnClick or
+// Do. An event handler alone does not make one: containers have them for other events.
+func (w *Widget) pressableContainer() bool {
+	return w.Kind == FlexKind && (w.hasClick || w.hasAction)
+}
+
+func (w *Widget) pressable() bool { return w.pressableItem() || w.pressableContainer() }
 
 func (ui *UI) widgetPointer(target *Widget, phase PointerPhase, x, y float64, modifiers Modifiers) bool {
 	if target == nil {

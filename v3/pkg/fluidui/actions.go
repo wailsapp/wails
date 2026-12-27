@@ -332,6 +332,9 @@ func actionEvent(e Element) (EventType, bool) {
 	}
 	switch elementGroupKind(e) {
 	case "":
+		if e.Widget.Kind == FlexKind {
+			return Click, true
+		}
 		return "", false
 	case BreadcrumbKind:
 		return Click, true

@@ -95,6 +95,13 @@ func (ui *UI) accessibilityNode(w *Widget) (AccessibilityNode, bool) {
 		return AccessibilityNode{}, false
 	}
 	role := accessibilityRole(w)
+	// A button's contents are presentation to many screen readers, so a pressable
+	// container with controls of its own stays a group that can be activated.
+	if role == AccessibilityButton && w.pressableContainer() {
+		if _, controls := ui.containerContent(w); controls {
+			role = AccessibilityGroup
+		}
+	}
 	if role == "" || role == AccessibilityPresentation {
 		return AccessibilityNode{}, false
 	}
@@ -269,9 +276,14 @@ func accessibilityRole(w *Widget) AccessibilityRole {
 			return AccessibilityButton
 		}
 		return AccessibilityText
+	case FlexKind:
+		if w.pressableContainer() {
+			return AccessibilityButton
+		}
+		return AccessibilityGroup
 	case TextKind, LabelKind, BadgeKind, KbdKind, EmptyKind, ButtonGroupTextKind, InputGroupTextKind:
 		return AccessibilityText
-	case FlexKind, CardKind, ScrollAreaKind, CollapsibleKind, CollapsibleContentKind, ButtonGroupKind, ForceGraphKind, honeycombKind, ResizableKind, CommandKind:
+	case CardKind, ScrollAreaKind, CollapsibleKind, CollapsibleContentKind, ButtonGroupKind, ForceGraphKind, honeycombKind, ResizableKind, CommandKind:
 		return AccessibilityGroup
 	}
 	return ""

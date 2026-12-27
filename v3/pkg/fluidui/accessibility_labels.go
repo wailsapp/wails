@@ -13,6 +13,9 @@ func accessibilityLiteralName(w *Widget) string {
 
 func (ui *UI) accessibilityText(w *Widget) (name, description string) {
 	name = accessibilityLiteralName(w)
+	if w.pressableContainer() && name == "" && (w.Accessibility == nil || w.Accessibility.Label == nil) {
+		name, _ = ui.containerContent(w)
+	}
 	if w.Kind == dialogCloseKind && name == "" {
 		name = ui.Locale().Text("close")
 	}
@@ -35,6 +38,35 @@ func (ui *UI) accessibilityText(w *Widget) (name, description string) {
 		description = text
 	}
 	return name, description
+}
+
+// containerContent reads what is inside a pressable container: the text that names
+// it, and whether it holds controls, whose text is theirs and not the container's.
+func (ui *UI) containerContent(root *Widget) (text string, controls bool) {
+	ui.childIndexOn()
+	defer ui.childIndexOff()
+	var parts []string
+	var walk func(*Widget, int)
+	walk = func(parent *Widget, depth int) {
+		if depth > len(ui.widgets) {
+			return
+		}
+		for _, w := range ui.indexedChildrenOf(parent.ID) {
+			if w.Hidden || w.Inert || w.Accessibility != nil && w.Accessibility.Hidden {
+				continue
+			}
+			if w.acceptsInput() {
+				controls = true
+				continue
+			}
+			if part := strings.Join(strings.Fields(accessibilityLiteralName(w)), " "); part != "" {
+				parts = append(parts, part)
+			}
+			walk(w, depth+1)
+		}
+	}
+	walk(root, 0)
+	return strings.Join(parts, " "), controls
 }
 
 // A found but empty label deliberately yields an empty result. If every ID is

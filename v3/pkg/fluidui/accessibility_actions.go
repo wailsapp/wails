@@ -16,7 +16,7 @@ func (ui *UI) accessibilityActions(w *Widget) AccessibilityAction {
 	switch w.Kind {
 	case FlexKind:
 		// A row that triggers a collapsible activates as a button does.
-		if w.Trigger != "" && ui.available(w) {
+		if (w.Trigger != "" || w.pressableContainer()) && ui.available(w) {
 			actions |= AccessibilityActivate
 		}
 	case ItemKind:
