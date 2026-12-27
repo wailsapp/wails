@@ -28,6 +28,17 @@ _/
 
 ## [Unreleased]
 
+## v3.3.0-nightly.20261227 - 2026-12-27
+
+## Fixed
+- emit WindowFileDragging events when EnableFileDrop is enabled in [PR](https://github.com/wailsapp/wails/pull/6827) by @yuga-hashimoto
+- FluidUI StepScroll no longer panics when a List row changes shape in [PR](https://github.com/wailsapp/wails/pull/6843) by @chiliec
+- stop laying out unchanged Markdown again when MaxWidth is set in [PR](https://github.com/wailsapp/wails/pull/6847) by @xenogamer0
+- mount number, tag and color controls in a List row, and keep text as it is in [PR](https://github.com/wailsapp/wails/pull/6848) by @voida6
+- match Windows dialog tests to the non-server build constraint in [PR](https://github.com/wailsapp/wails/pull/6852) by @ws-cczj
+- do not shut services down twice when one quits during startup in [PR](https://github.com/wailsapp/wails/pull/6854) by @Xelus22
+- Native Linux apps no longer load WebKitGTK, or warn about its sandbox, unless they show a web view. in [PR](https://github.com/wailsapp/wails/pull/6859) by @taliesin-ai
+
 ## v3.3.0-nightly.20261226 - 2026-12-26
 
 ## Added
