@@ -213,8 +213,8 @@ func (ui *UI) flexItems(w *Widget, main, cross float64) []*flexItem {
 	s := flexStyle(w)
 	row := horizontal(s.Direction)
 	width, height := dimensions(main, cross, row)
-	children := ui.paintChildren(w.ID)
-	items := make([]*flexItem, 0, len(children))
+	children := ui.flexChildren(w.ID)
+	items := ui.flexItemList(len(children))
 	for _, child := range children {
 		itemStyle := flexStyle(child)
 		// Accordion Bounds describe its trigger; expanded content paints below
@@ -281,7 +281,13 @@ func makeLines(items []*flexItem, available, gap float64, wrap bool) []*flexLine
 		return nil
 	}
 	if !wrap {
-		return []*flexLine{{items: items}}
+		// One allocation for both the line and the list holding it.
+		single := &struct {
+			list [1]*flexLine
+			line flexLine
+		}{line: flexLine{items: items}}
+		single.list[0] = &single.line
+		return single.list[:]
 	}
 	// Each line occupies a contiguous run. Limit capacity to keep adjacent
 	// lines independent if a caller appends to a line.

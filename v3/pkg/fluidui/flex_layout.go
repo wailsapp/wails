@@ -102,7 +102,7 @@ func (ui *UI) layoutFlex(w *Widget) {
 		ui.placeLine(line, s, inner, main, crossPosition, gap)
 		cursor += line.cross + lineGap
 	}
-	for _, child := range ui.paintChildren(w.ID) {
+	for _, child := range ui.flexChildren(w.ID) {
 		if ui.skipLayout(child) {
 			continue
 		}
