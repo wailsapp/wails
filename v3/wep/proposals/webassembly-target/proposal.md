@@ -32,7 +32,8 @@ the events and the runtime bridge.
 `js` becomes a platform like the others, selected by `GOOS`:
 
 1. `application_js.go` and `webview_window_js.go` implement `platformApp` and `webviewWindowImpl`. The window that was
-   made first stands for the page. What a page cannot do does nothing or returns an error, as in server mode.
+   made first stands for the page, and when it closes, the next one takes over. What a page cannot do does nothing or
+   returns an error, as in server mode.
 2. `internal/operatingsystem`, `internal/fileexplorer`, `internal/assetserver`, `internal/browser` and `pkg/updater`
    each get a small `_js.go` file.
 3. `pkg/application/wails_wasm.js` starts the module. It provides `window.wails.invoke` and
@@ -127,6 +128,7 @@ sequenceDiagram
     L->>G: Fetch and start app.wasm
     F->>L: Call a service method
     Note over L: Go is not ready, so the call waits
+    Note over G: Services start, then ApplicationStarted
     G->>L: app.Run() connects
     L->>G: Waiting messages and calls
     Note over G: The message processor runs the method
@@ -142,12 +144,29 @@ sequenceDiagram
 ```
 
 The page can start before Go does. The script queues calls and messages until Go connects, and events until the runtime
-has loaded. If the application cannot start or ends, waiting and running calls are rejected and the page gets a
-`wails:wasm:failed` event. Shutdown hooks finish when the application quits, but not when the user closes or
-reloads the tab, which ends it at once.
+and the scripts of the page have loaded. If the application cannot start or ends, waiting and running calls are
+rejected and the page gets a `wails:wasm:failed` event.
 
 Go calls the event dispatcher directly instead of evaluating script source. A Content-Security-Policy therefore only
 needs `'wasm-unsafe-eval'`, which WebAssembly always does.
+
+### Lifecycle
+
+Inside the application, the lifecycle is that of the desktop, because the shared code runs it: the order in which services
+start and stop, `ApplicationStarted`, `ShouldQuit`, shutdown hooks, cancelling calls, and closing windows. What differs
+comes from the page:
+
+| Situation | In the browser | Compare |
+|---|---|---|
+| The user closes or leaves the page | Go ends at once, without `ShouldQuit` or shutdown hooks | As on Android and iOS |
+| The user reloads the page | Go starts again with empty memory | On the desktop, Go keeps running |
+| The browser freezes the page | Go pauses, and continues with the page | No equivalent |
+| The last window closes | The application keeps running until `app.Quit()` | As in server mode |
+| A second tab opens | It runs its own application, `SingleInstance` has no effect | As on Android and iOS |
+| Go crashes | Calls are rejected, and `wails:wasm:failed` has the exit code | On the desktop, the window is gone |
+
+There is no Go event for a page that is hidden or frozen, as Wails has no common one for mobile either. Applications can
+use the page's `visibilitychange` event.
 
 There is no new Go API, option or CLI command. An application builds with `go build` and copies `wasm_exec.js` and
 `wails_wasm.js` next to its frontend. A frontend that does not bundle `@wailsio/runtime` needs a copy of `runtime.js` too.
@@ -159,12 +178,16 @@ and a new `IsWeb` would be public API for an experiment. Until then, `runtime.GO
 Platform-specific modules need nothing from Wails. Go's own build constraints choose between, for example,
 `store_js.go` and `store_native.go` behind an interface of the application. The guide and the example show this.
 
-Impact on existing platforms: the build constraints of four files learn about `js`. No other existing Go file changes.
+Impact on existing platforms: the build constraints of four files learn about `js`. Three shared files change by a few
+lines:
+
+- `webview_window.go`: a platform can deliver the events of a window without evaluating script. No other one does so yet.
+- `messageprocessor.go`: cancelling a call no longer needs a window, just as the call itself does not.
+- `application.go`: `Run` looks up its cancel function when it returns, so that a failed start can be reported.
 
 ### Implementation steps
 
-1. One PR with the platform, its CI test, the guide and the example. The prototype adds about 1,100 lines and changes
-   four existing Go lines.
+1. One PR with the platform, its CI tests, the guide and the example.
 2. If there is interest, a second PR with a Taskfile task, like `build:server` for server mode.
 
 ## Non-Goals
@@ -172,13 +195,14 @@ Impact on existing platforms: the build constraints of four files learn about `j
 - `wails3 build` and `wails3 dev` support, and templates, in the first PR. These can follow once the target has proved
   itself.
 - Dialogs, clipboard, menus, streams and more than one visible window.
+- Go events for a page that is hidden or frozen.
 - Running Go in a Web Worker. Some APIs, such as those that ask the user for a file or device, only exist on the page.
 - A registry or other mechanism for swapping modules.
 - Requiring or bundling TinyGo.
 
 ## Platform Considerations
 
-- **Windows, macOS, Linux, Android, iOS, server mode**: no change.
+- **Windows, macOS, Linux, Android, iOS, server mode**: no change, except that a call can be cancelled without a window.
 - **Browsers**: meant for current versions of all major browsers. Tested in Chrome 147 so far. APIs that an application
   uses itself may need more, as not every browser has all of them.
 - **TinyGo**: 0.45 also compiles the target. This is a tested bonus, not a promise.
@@ -195,7 +219,7 @@ Pros:
 
 - One codebase for desktop and web, with the same bindings.
 - Static hosting. User data stays on the user's device, unless the application or a script in its page sends it elsewhere.
-- Small and separate: mostly new files, no runtime change, no new API.
+- Small and separate: mostly new files, few shared lines, no runtime change, no new API.
 
 Cons:
 
@@ -216,7 +240,8 @@ Cons:
 
 ## Backwards Compatibility
 
-Nothing that compiles today changes. The target would be an experiment on the same terms as those in the
+Nothing that compiles today stops compiling. On existing platforms, only cancelling a call without a window differs: it
+now works instead of returning an error. The target would be an experiment on the same terms as those in the
 [WEP guide](../../README.md#do-i-need-a-wep), outside the stable compatibility contract. Its behaviour may change, and
 its public API would go through a WEP before it becomes stable.
 
@@ -232,7 +257,10 @@ its public API would go through a WEP before it becomes stable.
 - CI builds `examples/wasm` and runs it in Node with the real frontend runtime: calls made before Go is ready, events, a
   listener that throws, errors, a swapped module, a host that sends the wrong content type, shutdown hooks, and calls
   during and after the end of the application.
-- The existing tests for desktop and server mode pass unchanged.
+- A second application checks the lifecycle there, with `eval` blocked: calls and events before the start, the order of
+  hooks at the start and the end, a failed start, quitting while starting, a refused quit, a crash, and windows that close
+  and take over.
+- The existing tests for desktop and server mode pass. One snapshot changes, for cancelling without a window.
 - By hand in Chrome (done), Firefox and Safari (to do): the example, with a Content-Security-Policy.
 
 ## Reference Implementation
@@ -242,9 +270,9 @@ works with both compilers.
 
 ## Maintenance Plan
 
-The author maintains the target and handles its issues. Its code is in files that only compile for `js`. If it breaks
-and nobody repairs it, maintainers can move its CI step out of the required checks or remove the target, without affecting
-other platforms.
+The author maintains the target and handles its issues. Nearly all of its code is in files that only compile for `js`.
+If it breaks and nobody repairs it, maintainers can move its CI step out of the required checks or remove the target,
+without affecting other platforms.
 
 ## Conclusion
 
