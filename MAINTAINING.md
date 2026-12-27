@@ -6,7 +6,7 @@ For every open issue or pull request we ask: **whose turn is it?** If it is the 
 
 ## When something is closed for inactivity
 
-A daily job, run from a private maintainers' repository, applies these rules.
+The `housekeeping.yml` workflow applies these rules daily, using a script kept in a private maintainers' repository.
 
 > It is currently in **dry run**: it logs what it would do and changes nothing.
 

@@ -6,7 +6,7 @@ prompt or standing policy. Humans edit this file to change how the agent behaves
 changes follow the normal PR process and need a maintainer's approval.
 
 Labelling below is done by the triage agent. The one exception is the
-maintainers' daily housekeeping job, which manages `awaiting feedback`, `merge conflict`
+`housekeeping.yml` workflow, which manages `awaiting feedback`, `merge conflict`
 and `closing soon`; see `MAINTAINING.md`. Adding
 `awaiting feedback` starts a clock that closes the item, so apply it only when the
 next step is the author's.
