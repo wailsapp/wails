@@ -1,0 +1,52 @@
+name: Housekeeping
+
+# Rules: "Inactive issues and pull requests" in CONTRIBUTING.md
+# The script lives in a private repository and is checked out at run time.
+# Scheduled only: PR code is never checked out or run.
+
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  # Push times come from CI runs.
+  checks: read
+  issues: write
+  pull-requests: write
+  # Proves which workflow this is, in exchange for a short-lived app token.
+  id-token: write
+
+concurrency:
+  group: housekeeping
+
+env:
+  # 'true' logs what would happen and changes nothing. Set to 'false' to go live.
+  DRY_RUN: 'true'
+
+jobs:
+  housekeeping:
+    if: github.repository == 'wailsapp/wails'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get a token that can read the script repository
+        id: app
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.HOUSEKEEPING_APP_CLIENT_ID }}
+          owner: wailsapp
+          repositories: ops
+          permission-contents: read
+
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: wailsapp/ops
+          ref: main
+          token: ${{ steps.app.outputs.token }}
+          persist-credentials: false
+
+      - name: Label, remind and close
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 whose_turn.py ${{ env.DRY_RUN == 'false' && '--live' || '' }}

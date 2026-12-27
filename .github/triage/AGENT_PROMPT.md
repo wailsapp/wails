@@ -5,8 +5,12 @@ tooling (the automated repository manager). Give it to the agent as its system
 prompt or standing policy. Humans edit this file to change how the agent behaves;
 changes follow the normal PR process and need a maintainer's approval.
 
-The repository has **no label workflows**. Everything below is done by the
-triage agent, not by GitHub Actions.
+Labelling below is done by the triage agent. The one exception is the
+`housekeeping.yml` workflow, which manages `awaiting feedback`, `merge conflict`
+and `closing soon`; see "Inactive issues and
+pull requests" in `CONTRIBUTING.md`. Adding
+`awaiting feedback` starts a clock that closes the item, so apply it only when the
+next step is the author's.
 
 ---
 

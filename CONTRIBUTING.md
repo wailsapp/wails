@@ -26,6 +26,12 @@ Thanks for your interest in contributing! Wails has two active tracks. Pick the 
 - Follow the existing coding style in the area you're touching.
 - Add tests where it makes sense.
 
+## Inactive issues and pull requests
+
+If we're waiting on you, or your PR has merge conflicts, we'll remind you after 14 quiet days and close it 14 days later. A comment or a push keeps it open, and you're welcome to reopen anything we close.
+
+`v3/UNRELEASED_CHANGELOG.md` has been removed. If it conflicts, merge `master`, then run `git rm v3/UNRELEASED_CHANGELOG.md` and commit.
+
 ## Licence and provenance
 
 Wails is released under the [MIT Licence](LICENSE), and contributions come in
