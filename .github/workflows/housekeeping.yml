@@ -23,7 +23,7 @@ concurrency:
 
 env:
   # 'true' logs what would happen and changes nothing. Set to 'false' to go live.
-  DRY_RUN: 'true'
+  DRY_RUN: 'false'
 
 jobs:
   housekeeping:
