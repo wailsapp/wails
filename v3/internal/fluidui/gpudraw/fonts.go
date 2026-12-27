@@ -269,7 +269,8 @@ func (f *fontFallback) systemSource(location fontscan.Location) *text.GoTextFace
 }
 
 // mayHaveColor reports whether a font has tables for coloured glyphs. It reads only the
-// table directory, so asking is far cheaper than loading the font.
+// table directory, so asking is far cheaper than loading the font. A font that cannot be
+// read may have colour: loading it then reports the error.
 func (f *fontFallback) mayHaveColor(location fontscan.Location) bool {
 	file := FontFile{Path: location.File, Index: int(location.Index)}
 	if color, ok := f.color[file]; ok {
@@ -278,7 +279,7 @@ func (f *fontFallback) mayHaveColor(location fontscan.Location) bool {
 	if f.color == nil {
 		f.color = make(map[FontFile]bool)
 	}
-	color := false
+	color := true
 	if resource, err := openFontFile(file.Path); err == nil {
 		loaders, err := ot.NewLoaders(resource)
 		if err == nil && file.Index < len(loaders) {
@@ -290,7 +291,8 @@ func (f *fontFallback) mayHaveColor(location fontscan.Location) bool {
 	return color
 }
 
-// The renderer also draws PNG glyphs from EBDT and bdat in colour.
+// The renderer also draws PNG glyphs from EBDT and bdat in colour. These tables can hold
+// only black and white bitmaps too; such fonts are loaded and then turned down.
 var colorTables = []ot.Tag{
 	ot.MustNewTag("COLR"), ot.MustNewTag("CBDT"), ot.MustNewTag("EBDT"), ot.MustNewTag("bdat"),
 	ot.MustNewTag("sbix"), ot.MustNewTag("SVG "),

@@ -2,10 +2,12 @@ package gpudraw
 
 import (
 	"bytes"
+	"errors"
 	"io"
 	"log"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/wailsapp/wails/v3/internal/fluidui/typesetting/font"
@@ -52,7 +54,7 @@ func TestMayHaveColor(t *testing.T) {
 		"../gpu/text/testdata/chromacheck-sbix.ttf": true,
 		"../gpu/text/testdata/chromacheck-svg.ttf":  true,
 		"../assets/Inter.ttf":                       false,
-		"missing.ttf":                               false,
+		"missing.ttf":                               true, // loading it reports the error
 	} {
 		location := fontscan.Location{File: path}
 		if got := f.mayHaveColor(location); got != want {
@@ -67,6 +69,34 @@ func TestMayHaveColor(t *testing.T) {
 	}
 	if len(f.color) != 6 {
 		t.Errorf("remembered %d fonts, want 6", len(f.color))
+	}
+}
+
+// A font that cannot be read must be reported, not taken for one without colour.
+func TestEmojiReportsUnreadableFont(t *testing.T) {
+	data, err := os.ReadFile("../assets/Inter.ttf")
+	if err != nil {
+		t.Fatal(err)
+	}
+	f := fallbackTestCache(t).fallback
+	clear(f.files)
+	f.system = fontscan.NewFontMap(log.New(io.Discard, "", 0))
+	dir := t.TempDir()
+	mono, broken := filepath.Join(dir, "mono.ttf"), filepath.Join(dir, "broken.ttf")
+	if err := errors.Join(os.WriteFile(mono, data, 0o600), os.WriteFile(broken, []byte("not a font"), 0o600)); err != nil {
+		t.Fatal(err)
+	}
+	runes := fontscan.RuneSet{}
+	runes.Add('™')
+	for _, path := range []string{mono, broken} {
+		f.footprints = append(f.footprints, fontscan.Footprint{Location: fontscan.Location{File: path}, Runes: runes, Aspect: font.Aspect{Weight: 400}})
+	}
+	source := f.chooseSystem([]rune("™\ufe0f"), "", 400, true)
+	if source == nil || source != f.files[FontFile{Path: mono}] {
+		t.Fatal("the readable font must still be used")
+	}
+	if f.err == nil || !strings.Contains(f.err.Error(), "broken.ttf") {
+		t.Fatalf("the broken font is not reported: %v", f.err)
 	}
 }
 
