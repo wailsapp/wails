@@ -59,7 +59,8 @@ type systemManager struct{}
 //	    // macOS / Windows / Linux
 //	}
 //
-// Exactly one of IsMobile, IsDesktop and IsServer is true for any given build.
+// Exactly one of IsMobile, IsDesktop and IsServer is true for any given build, except
+// in a web page (GOOS=js), where all are false.
 var System systemManager
 
 // IsMobile reports whether the application is running on a mobile OS

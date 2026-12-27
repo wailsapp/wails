@@ -43,6 +43,10 @@ func (w *jsWebviewWindow) close() {
 	app := w.app()
 	app.page = nil
 	if next := app.firstWindow(); next != nil && next.impl != nil && app.app.ctx.Err() == nil {
+		// Scripts for a window that was not shown would now run in the page.
+		next.pendingJSMutex.Lock()
+		next.pendingJS = nil
+		next.pendingJSMutex.Unlock()
 		app.setPage(next)
 	}
 }
@@ -174,6 +178,6 @@ func (w *jsWebviewWindow) attachModal(modalWindow *WebviewWindow)              {
 func (w *jsWebviewWindow) setContentProtection(enabled bool)                   {}
 func (w *jsWebviewWindow) setNonClientHitTestRegions([]nonClientHitTestRegion) {}
 func (w *jsWebviewWindow) getScreen() (*Screen, error)                         { return nil, errNotInBrowser }
-func (w *jsWebviewWindow) startDrag() error                                    { return errNotInBrowser }
-func (w *jsWebviewWindow) startResize(string) error                            { return errNotInBrowser }
+func (w *jsWebviewWindow) startDrag() error                                    { return nil }
+func (w *jsWebviewWindow) startResize(string) error                            { return nil }
 func (w *jsWebviewWindow) print() error                                        { return errNotInBrowser }

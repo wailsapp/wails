@@ -5,7 +5,7 @@ package application
 import "errors"
 
 // errGlobalShortcutsUnsupported is returned on platforms where system-wide
-// global shortcuts are not available (mobile, headless/server builds).
+// global shortcuts are not available (mobile, browser, headless/server builds).
 var errGlobalShortcutsUnsupported = errors.New("global shortcuts are not supported on this platform")
 
 type unsupportedGlobalShortcuts struct{}

@@ -7,20 +7,26 @@ import vm from "node:vm";
 const dist = new URL("../../examples/wasm/dist/", import.meta.url);
 const read = async (name) => String(await readFile(new URL(name, dist)));
 export const sleep = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds));
+export async function until(condition, what) {
+    for (const end = Date.now() + 15_000; !condition(); await sleep(10)) {
+        if (Date.now() > end) throw new Error(`timeout: waiting for ${what ?? condition}`);
+    }
+}
 
 const document = Object.assign(new EventTarget(), {
     title: "",
-    readyState: "complete",
+    readyState: "loading",
     hasFocus: () => true,
     querySelectorAll: () => [],
     body: Object.assign(new EventTarget(), { querySelectorAll: () => [] }),
     documentElement: new EventTarget(),
-    currentScript: { src: "http://localhost/wails_wasm.js", dataset: {} },
+    currentScript: { src: "http://localhost/js/wails_wasm.js", dataset: { app: "go/app.wasm" } },
 });
 globalThis.navigator ??= {}; // Node 20 has none
 const stored = new Map();
 const events = new EventTarget();
 let app = null;
+export const page = { blocksStorage: false };
 Object.assign(globalThis, {
     window: globalThis,
     document,
@@ -29,17 +35,24 @@ Object.assign(globalThis, {
     addEventListener: events.addEventListener.bind(events),
     removeEventListener: events.removeEventListener.bind(events),
     dispatchEvent: events.dispatchEvent.bind(events),
-    localStorage: {
-        setItem: (key, value) => stored.set(key, value),
-        getItem: (key) => stored.get(key) ?? null,
-    },
     // Only the module exists. The runtime also asks for an optional script.
     fetch: async (url) =>
-        String(url) === "http://localhost/app.wasm"
+        String(url) === "http://localhost/js/go/app.wasm" && app.module
             ? new Response(await readFile(new URL(app.module, dist)), {
                   headers: { "Content-Type": app.contentType },
               })
             : new Response(null, { status: 404 }),
+});
+// A browser throws when the page reads the property, if the user blocks storage.
+Object.defineProperty(globalThis, "localStorage", {
+    configurable: true,
+    get() {
+        if (page.blocksStorage) throw new Error("expected: storage is blocked");
+        return {
+            setItem: (key, value) => stored.set(key, value),
+            getItem: (key) => stored.get(key) ?? null,
+        };
+    },
 });
 
 export async function startGo(module = "app.wasm", contentType = "application/wasm") {
@@ -56,5 +69,8 @@ export async function loadRuntime() {
         return await import(runtime);
     } finally {
         rmSync(runtime); // waiting here would let events pass before the caller can listen
+        // A browser does this once the module scripts have run.
+        document.readyState = "interactive";
+        document.dispatchEvent(new Event("DOMContentLoaded"));
     }
 }

@@ -578,6 +578,8 @@
       items:
         - label: "Server Build"
           link: "/guides/server-build/"
+        - label: "WebAssembly Build"
+          link: "/guides/wasm-build/"
         - label: "Custom Templates"
           link: "/guides/advanced/custom-templates/"
         - label: "WML (Wails Markup)"

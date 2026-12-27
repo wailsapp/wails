@@ -31,7 +31,8 @@ func (GreetService) Wait(ctx context.Context, milliseconds int) error {
 	}
 }
 
-// ServiceShutdown runs when the application ends, also in the browser.
+// ServiceShutdown runs when the application quits. In the browser that takes app.Quit():
+// closing the page ends it without this, so save changes when they happen.
 func (GreetService) ServiceShutdown() error {
 	time.Sleep(50 * time.Millisecond) // as if there were something to save
 	log.Print("saved")
@@ -49,6 +50,7 @@ func main() {
 		Name:     "WebAssembly",
 		Services: []application.Service{application.NewService(&GreetService{})},
 		Assets:   assetOptions(),
+		Mac:      application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: true},
 	})
 	app.Window.NewWithOptions(application.WebviewWindowOptions{Title: "WebAssembly"})
 	if err := app.Run(); err != nil {

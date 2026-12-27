@@ -325,16 +325,6 @@ jobs:
             GOOS="${target%/*}" GOARCH="${target#*/}" go build -tags server ./pkg/application
           done
 
-      - name: Build and run in WebAssembly
-        if: matrix.os == 'ubuntu-latest' && matrix.go-version == '1.27'
-        working-directory: v3
-        run: |
-          ./examples/wasm/build-web.sh
-          node test/wasm/smoke.mjs
-          node test/wasm/smoke.mjs application/octet-stream
-          GOOS=js GOARCH=wasm go build -tags production -o examples/wasm/dist/lifecycle.wasm ./test/wasm/lifecycle
-          node test/wasm/lifecycle.mjs
-
       - name: Run tests (ubuntu) - server mode
         if: needs.changes.outputs.full == 'true' && matrix.os == 'ubuntu-latest' && matrix.go-version == '1.27'
         working-directory: v3
@@ -343,6 +333,50 @@ jobs:
       - name: Typecheck binding generator output
         working-directory: v3
         run: task generator:test:check
+
+  # The browser target is an experiment with a job of its own, so that it can leave the
+  # required results without touching anything else.
+  test_wasm:
+    name: Run WebAssembly Tests (Go ${{ matrix.go-version }})
+    needs: [changes]
+    if: needs.changes.outputs.v3 == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        go-version: ['1.26', '1.27']
+    env:
+      GOTOOLCHAIN: local
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+          persist-credentials: false
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: ${{ matrix.go-version }}
+          cache-dependency-path: v3/go.sum
+
+      - name: Vet
+        working-directory: v3
+        env:
+          GOOS: js
+          GOARCH: wasm
+        run: go vet ./pkg/application ./pkg/updater ./internal/browser ./pkg/services/dock ./pkg/services/notifications ./examples/wasm
+
+      - name: Build and run
+        working-directory: v3
+        run: |
+          ./examples/wasm/build-web.sh
+          for type in application/wasm 'application/wasm; charset=utf-8' application/octet-stream; do
+            node test/wasm/smoke.mjs "$type"
+          done
+          GOOS=js GOARCH=wasm go build -tags production -o examples/wasm/dist/lifecycle.wasm ./test/wasm/lifecycle
+          node test/wasm/lifecycle.mjs
 
   # FluidUI is an opt-in experiment with a large test suite of its own, so it runs apart from
   # the general Go tests above (which leave /fluidui packages out). The GPU is Mesa's llvmpipe
@@ -549,7 +583,7 @@ jobs:
     runs-on: ubuntu-latest
     name: v3 Build Results
     permissions: {}
-    needs: [changes, test_go, test_fluidui, test_js, test_templates, test_mac_private_apis, cross-compile, gtk3-menus, msix]
+    needs: [changes, test_go, test_wasm, test_fluidui, test_js, test_templates, test_mac_private_apis, cross-compile, gtk3-menus, msix]
     steps:
       - run: |
           # A failed change check would skip every test job, so it must pass.
@@ -561,7 +595,7 @@ jobs:
             echo "No v3 changes"
             exit 0
           fi
-          for result in "${{ needs.test_go.result }}" "${{ needs.test_fluidui.result }}" "${{ needs.test_js.result }}"; do
+          for result in "${{ needs.test_go.result }}" "${{ needs.test_wasm.result }}" "${{ needs.test_fluidui.result }}" "${{ needs.test_js.result }}"; do
             [[ "$result" == success ]] || exit 1
           done
           for result in "${{ needs.test_templates.result }}" "${{ needs.test_mac_private_apis.result }}" "${{ needs.cross-compile.result }}" "${{ needs.gtk3-menus.result }}" "${{ needs.msix.result }}"; do

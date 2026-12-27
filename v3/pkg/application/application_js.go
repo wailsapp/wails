@@ -35,7 +35,8 @@ type webApp struct {
 	// runtimeReady is set once the frontend has loaded, which it does only once.
 	runtimeReady bool
 
-	running  bool
+	running bool
+	// quitting is set when the application quits before run.
 	quitting bool
 }
 
@@ -46,33 +47,35 @@ func newPlatformApp(app *App) *webApp {
 		pageReady: make(chan struct{}),
 	}
 	// The default transport evaluates script source and fetches large events over
-	// HTTP. Neither is needed here, and there is no server to fetch from.
+	// HTTP. Neither is needed here, and there is no server to fetch from. An application
+	// with a Transport of its own may not have it.
 	app.wailsEventListenerLock.Lock()
+	defer app.wailsEventListenerLock.Unlock()
 	for i, listener := range app.wailsEventListeners {
 		if _, ok := listener.(*EventIPCTransport); ok {
 			app.wailsEventListeners[i] = a
+			return a
 		}
 	}
-	app.wailsEventListenerLock.Unlock()
-
-	// If startup fails, run never gets to tell the page. Run cancels a last time after
-	// it has shut the services down. main may return right after that, so a goroutine
-	// would be too late.
-	cancel := app.cancel
-	app.cancel = func() {
-		cancel()
-		if !a.running && !a.quitting && len(app.options.Services) == 0 {
-			a.disconnect()
-		}
-	}
+	app.wailsEventListeners = append(app.wailsEventListeners, a)
 	return a
+}
+
+func init() {
+	runFailed = func(app *App, err error) {
+		if a, ok := app.impl.(*webApp); ok && a.quitting {
+			app.cleanup()
+			app.waitForCleanup()
+		}
+		disconnect("it could not start: " + err.Error())
+	}
 }
 
 // disconnect tells the page that the application has ended. The page notices by itself
 // when main returns, but not with every compiler's wasm_exec.js.
-func (a *webApp) disconnect() {
-	if !a.bridge.IsUndefined() {
-		a.bridge.Call("disconnect")
+func disconnect(reason string) {
+	if bridge := js.Global().Get("_wailsWasm"); !bridge.IsUndefined() {
+		bridge.Call("disconnect", reason)
 	}
 }
 
@@ -104,6 +107,7 @@ func (a *webApp) run() error {
 	}
 	a.running = true
 	if a.app.ctx.Err() == nil {
+		a.watchTheme()
 		// The page may have calls waiting. Hooks finish, and listeners start, before those run.
 		a.app.Event.handleApplicationEvent(newApplicationEvent(events.Common.ApplicationStarted))
 	}
@@ -117,7 +121,7 @@ func (a *webApp) run() error {
 	// once main returns. This starts them if nothing else did, and waits for the end.
 	a.app.cleanup()
 	a.app.waitForCleanup()
-	a.disconnect()
+	disconnect("it has ended")
 	return nil
 }
 
@@ -153,7 +157,11 @@ func (a *webApp) connect() {
 			// Also without a page: the next window needs to know.
 			a.runtimeReady = a.runtimeReady || text == runtimeReadyMessage
 			if page := a.page; page != nil {
-				windowMessageBuffer <- &windowMessage{windowId: page.ID(), message: text}
+				windowMessageBuffer <- &windowMessage{
+					windowId:   page.ID(),
+					message:    text,
+					originInfo: &OriginInfo{Origin: pageOrigin(), IsMainFrame: true},
+				}
 			}
 		}()
 		return nil
@@ -188,6 +196,10 @@ func (a *webApp) handleRuntimeCall(payload string) string {
 		return fail("runtime call without object or method")
 	}
 
+	if isUnanswered(*call.Object, *call.Method) {
+		return fail(errNotInBrowser.Error())
+	}
+
 	response, err := a.app.messageProcessor.HandleRuntimeCallWithIDs(context.Background(), &RuntimeRequest{
 		Object:            *call.Object,
 		Method:            *call.Method,
@@ -196,14 +208,21 @@ func (a *webApp) handleRuntimeCall(payload string) string {
 		WebviewWindowID:   uint32(a.getCurrentWindowID()), // if there is no name
 		ClientID:          call.ClientID,
 	})
+	// Errors of service methods and empty results look as they do over HTTP.
+	if callError := (*CallError)(nil); errors.As(err, &callError) {
+		return fail(callError.Message)
+	}
 	if err != nil {
 		return fail(err.Error())
 	}
 
 	envelope := map[string]any{"ok": true}
-	if text, ok := response.(string); ok {
-		envelope["text"] = text
-	} else {
+	switch response := response.(type) {
+	case nil:
+		envelope["data"] = struct{}{}
+	case string:
+		envelope["text"] = response
+	default:
 		envelope["data"] = response
 	}
 	b, err := marshalJSON(envelope)
@@ -211,6 +230,26 @@ func (a *webApp) handleRuntimeCall(payload string) string {
 		return fail("unable to encode the response as JSON: " + err.Error())
 	}
 	return string(b)
+}
+
+// isUnanswered tells whether a runtime call needs something that a page does not have, and
+// that the message processor would wait for, or answer with nothing.
+func isUnanswered(object, method int) bool {
+	switch object {
+	case dialogRequest:
+		return method == DialogInfo || method == DialogWarning || method == DialogError || method == DialogQuestion
+	case screensRequest:
+		return method == ScreensGetAll || method == ScreensGetPrimary
+	}
+	return false
+}
+
+func pageOrigin() string {
+	location := js.Global().Get("location")
+	if location.IsUndefined() {
+		return ""
+	}
+	return location.Get("origin").String()
 }
 
 // DispatchWailsEvent implements WailsEventListener.
@@ -224,9 +263,13 @@ func (a *webApp) destroy() {
 	if a.app.ctx.Err() != nil || !a.app.shouldQuit() {
 		return
 	}
-	a.quitting = true
+	if !a.running {
+		// Services are still starting, on this thread. run cleans up when they have.
+		a.quitting = true
+		a.app.cancel()
+		return
+	}
 	a.app.cleanup()
-	a.quitting = false
 }
 
 func (a *webApp) GetFlags(options Options) map[string]any {
@@ -252,16 +295,44 @@ func (a *webApp) isOnMainThread() bool { return true }
 func (a *webApp) name() string         { return a.app.options.Name }
 
 func (a *webApp) getCurrentWindowID() uint {
-	if a.page == nil {
+	page := a.page
+	if page == nil {
+		// An early call can come before the window has started.
+		page = a.firstWindow()
+	}
+	if page == nil {
 		return 0
 	}
-	return a.page.ID()
+	return page.ID()
+}
+
+// darkMode returns the media query for a dark theme, or undefined outside of a page.
+func darkMode() js.Value {
+	matchMedia := js.Global().Get("matchMedia")
+	if matchMedia.IsUndefined() {
+		return js.Undefined()
+	}
+	return matchMedia.Invoke("(prefers-color-scheme: dark)")
 }
 
 func (a *webApp) isDarkMode() bool {
-	matchMedia := js.Global().Get("matchMedia")
-	return !matchMedia.IsUndefined() &&
-		matchMedia.Invoke("(prefers-color-scheme: dark)").Get("matches").Bool()
+	query := darkMode()
+	return !query.IsUndefined() && query.Get("matches").Bool()
+}
+
+func (a *webApp) watchTheme() {
+	query := darkMode()
+	if query.IsUndefined() {
+		return
+	}
+	query.Call("addEventListener", "change", js.FuncOf(func(js.Value, []js.Value) any {
+		go func() {
+			event := newApplicationEvent(events.Common.ThemeChanged)
+			event.Context().setIsDarkMode(a.isDarkMode())
+			applicationEvents <- event
+		}()
+		return nil
+	}))
 }
 
 func (a *webApp) getPrimaryScreen() (*Screen, error)                 { return nil, errNotInBrowser }

@@ -9,15 +9,19 @@
  * needs no other care: classic scripts always run before module scripts.
  *
  * The frontend can start before Go does. Calls and messages wait until Go connects,
- * and events until the runtime and the scripts that import it have loaded.
+ * and events until the runtime and the scripts that import it have loaded. Scripts that
+ * add listeners after a top-level await can miss the first events.
+ *
+ * data-app is relative to this script, not to the page.
  */
 (() => {
-    const waitingCalls = [];
-    const waitingMessages = [];
+    const waiting = []; // calls and messages for Go, in the order the page made them
     const waitingEvents = [];
     const runningCalls = new Set();
+    let runner = null; // the Go object of wasm_exec.js
     let go = null; // what Go passed to connect
     let failure = null;
+    let sending = false;
     let listening = false; // whether the frontend has had the chance to add its listeners
     let delivering = false;
     const parsed = new Promise((resolve) => {
@@ -28,7 +32,7 @@
         }
     });
 
-    // Go calls both of these. An exception in the frontend must not end the application.
+    // An exception must neither end the application nor stop the queues.
     function guarded(work) {
         try {
             work();
@@ -47,6 +51,19 @@
                 answer(id, response, null);
             }
         });
+    }
+
+    // Go can end during any of these. What is still waiting then is left for fail.
+    function send() {
+        if (sending) {
+            return;
+        }
+        sending = true;
+        while (go && !runner.exited && waiting.length > 0) {
+            const { id, payload, message } = waiting.shift();
+            guarded(() => (id === undefined ? go.message(message) : call(id, payload)));
+        }
+        sending = false;
     }
 
     function deliverEvents() {
@@ -70,7 +87,8 @@
         go = null;
         window._wailsWasm.failure = failure; // for those that load after the event
         console.error("[wails]", failure);
-        const unanswered = [...runningCalls, ...waitingCalls.splice(0).map(([id]) => id)];
+        const calls = waiting.splice(0).filter(({ id }) => id !== undefined);
+        const unanswered = [...runningCalls, ...calls.map(({ id }) => id)];
         runningCalls.clear();
         for (const id of unanswered) {
             answer(id, null, failure);
@@ -88,11 +106,10 @@
             if (failure) {
                 // The runtime expects the answer after this returns.
                 queueMicrotask(() => answer(id, null, failure));
-            } else if (go) {
-                call(id, payload);
-            } else {
-                waitingCalls.push([id, payload]);
+                return;
             }
+            waiting.push({ id, payload });
+            send();
         },
         invoke(message) {
             if (message === "wails:runtime:ready") {
@@ -102,10 +119,9 @@
                     deliverEvents();
                 }));
             }
-            if (go) {
-                go.message(message);
-            } else if (!failure) {
-                waitingMessages.push(message);
+            if (!failure) {
+                waiting.push({ message });
+                send();
             }
         },
     };
@@ -113,19 +129,17 @@
     // Used by Go, see application_js.go.
     window._wailsWasm = {
         connect(functions) {
-            go = functions;
             window._wails.environment = functions.environment;
             window._wails.flags = functions.flags;
             window.dispatchEvent(new Event("wails:runtime-config-ready"));
-            for (const message of waitingMessages.splice(0)) {
-                go.message(message);
-            }
-            for (const [id, payload] of waitingCalls.splice(0)) {
-                call(id, payload);
-            }
+            // A call can end Go, which must not happen while Go waits for this to return.
+            queueMicrotask(() => {
+                go = failure ? null : functions;
+                send();
+            });
         },
-        disconnect() {
-            fail("it has ended");
+        disconnect(reason) {
+            fail(reason);
         },
         dispatch(event) {
             if (failure) {
@@ -136,9 +150,33 @@
         },
     };
 
+    // A crash of a TinyGo module is a trap, which its wasm_exec.js does not report. This
+    // passes run an instance with exports that do.
+    function reportTraps(instance) {
+        const exports = { ...instance.exports };
+        for (const [name, value] of Object.entries(exports)) {
+            if (typeof value !== "function") {
+                continue;
+            }
+            exports[name] = (...args) => {
+                try {
+                    return value(...args);
+                } catch (error) {
+                    if (error instanceof WebAssembly.RuntimeError) {
+                        fail(`it crashed: ${error.message}`);
+                    }
+                    throw error;
+                }
+            };
+        }
+        return new Proxy(instance, {
+            get: (target, name) => (name === "exports" ? exports : Reflect.get(target, name)),
+        });
+    }
+
     async function start(script) {
         const url = new URL(script?.dataset.app || "app.wasm", script?.src || document.baseURI);
-        const runner = new Go();
+        runner = new Go();
         // Go's wasm_exec.js passes the exit code to this function, TinyGo's returns it from run.
         let exitCode = 0;
         const { exit } = runner;
@@ -150,12 +188,13 @@
         if (!response.ok) {
             throw new Error(`${url}: HTTP ${response.status}`);
         }
-        // Streaming needs the right content type, which some hosts do not send.
-        const isWasm = response.headers.get("Content-Type")?.startsWith("application/wasm");
-        const { instance } = isWasm && WebAssembly.instantiateStreaming
+        // Streaming needs exactly this content type, without parameters. Not every host sends it.
+        const type = response.headers.get("Content-Type")?.trim().toLowerCase();
+        const { instance } = type === "application/wasm" && WebAssembly.instantiateStreaming
             ? await WebAssembly.instantiateStreaming(response, runner.importObject)
             : await WebAssembly.instantiate(await response.arrayBuffer(), runner.importObject);
-        exitCode = (await runner.run(instance)) || exitCode;
+        // Go reports its own crashes with an exit code.
+        exitCode = (await runner.run(instance.exports.go_scheduler ? reportTraps(instance) : instance)) || exitCode;
         fail(exitCode ? `it ended with exit code ${exitCode}` : "it has ended");
     }
 

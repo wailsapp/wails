@@ -3,19 +3,23 @@
 //
 //   ../../examples/wasm/build-web.sh && node smoke.mjs [content type of app.wasm]
 import assert from "node:assert/strict";
-import { loadRuntime, sleep, startGo } from "./page.mjs";
+import { loadRuntime, page, sleep, startGo } from "./page.mjs";
 
 const output = [];
 const log = console.log;
 console.log = (...args) => output.push(args.join(" "));
 console.error = console.log; // some failures are expected
 setTimeout(() => {
-    log("timeout");
+    log("timeout", output);
     process.exit(1);
 }, 30_000);
+process.on("uncaughtException", (error) => {
+    log("FAILED", error, output);
+    process.exit(1);
+});
 
 await startGo("app.wasm", process.argv[2]);
-const { Application, Call, Events } = await loadRuntime();
+const { Application, Call, Dialogs, Events, Screens, System } = await loadRuntime();
 const call = (method, ...args) => Call.ByName(`main.GreetService.${method}`, ...args);
 
 const greeted = [];
@@ -36,11 +40,26 @@ await call("Greet", "after");
 await sleep(50);
 assert.deepEqual(greeted, ["early", "throws", "after"]);
 
-await assert.rejects(call("Greet", ""), /please enter a name/);
+// Errors and empty results are the same as on the desktop.
+await assert.rejects(call("Greet", ""), { message: "please enter a name" });
+assert.deepEqual(await call("Remember", ""), {});
 assert.equal(await call("Recall"), "");
 await call("Remember", "Ada");
 assert.equal(await call("Recall"), "Ada");
 assert.equal(document.title, "WebAssembly");
+
+page.blocksStorage = true;
+await assert.rejects(call("Recall"), /storage is blocked/);
+page.blocksStorage = false;
+assert.equal(await call("Recall"), "Ada");
+
+// What a page does not have gives an error instead of waiting forever.
+for (const dialog of ["Info", "Warning", "Error", "Question", "OpenFile", "SaveFile"]) {
+    await assert.rejects(Dialogs[dialog]({ Message: "?" }), /not available in the browser/);
+}
+await assert.rejects(Screens.GetAll(), /not available in the browser/);
+await assert.rejects(Screens.GetPrimary(), /not available in the browser/);
+assert.ok(!System.IsAndroid() && !System.IsMobile() && !System.IsDesktop());
 
 // When the application ends, its shutdown hooks finish, and no call waits forever.
 const ended = new Promise((resolve) => addEventListener("wails:wasm:failed", resolve));
