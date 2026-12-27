@@ -16,14 +16,21 @@ func (ui *UI) accessibilityText(w *Widget) (name, description string) {
 	if w.Kind == dialogCloseKind && name == "" {
 		name = ui.Locale().Text("close")
 	}
+	// These draw a description under their title, so it is read with it.
+	switch w.Kind {
+	case AlertKind, EmptyKind, ItemKind:
+		description = w.Content
+	}
 	a := w.Accessibility
 	if a == nil {
-		return name, ""
+		return name, description
 	}
 	if text, found := ui.accessibilityReferencedText(a.LabelledBy); found {
 		name = text
 	}
-	description = a.Description
+	if a.Description != "" {
+		description = a.Description
+	}
 	if text, found := ui.accessibilityReferencedText(a.DescribedBy); found {
 		description = text
 	}
