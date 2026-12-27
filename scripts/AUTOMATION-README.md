@@ -5,7 +5,7 @@ This directory contains automation workflows and scripts to help manage the Wail
 ## GitHub Workflow Files
 
 ### 1. Labeling
-There is no label automation in this repository's workflows. Issues and PRs are labelled by the maintainers' triage tooling, which follows `.github/triage/AGENT_PROMPT.md`.
+Issues and PRs are labelled by the maintainers' triage tooling, which follows `.github/triage/AGENT_PROMPT.md`. The `housekeeping.yml` workflow tracks whose turn it is; see "Inactive issues and pull requests" in `CONTRIBUTING.md`.
 
 ### 2. Issue Triage Automation
 - Performs automated actions for issue triage

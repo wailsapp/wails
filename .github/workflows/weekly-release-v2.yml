@@ -65,7 +65,25 @@ jobs:
       id: should_release
       env:
         HAS_COMMITS: ${{ steps.commit_check.outputs.has_commits }}
+        NEXT_VERSION: ${{ steps.commit_check.outputs.next_version }}
+        GH_TOKEN: ${{ secrets.WAILS_REPO_TOKEN }}
+        DRY_RUN: ${{ github.event.inputs.dry_run }}
       run: |
+        # A tag master cannot reach yet means the last release has not merged.
+        # Queue it again, in case that run failed part way, and release nothing.
+        if git rev-parse -q --verify "refs/tags/${NEXT_VERSION}" >/dev/null; then
+          echo "::warning::${NEXT_VERSION} is tagged but not on master yet"
+          if [ "$DRY_RUN" != "true" ]; then
+            git checkout --detach "refs/tags/${NEXT_VERSION}"
+            bash .github/scripts/queue-automation-pr.sh automation/v2-release-sync \
+              "chore(v2): sync release ${NEXT_VERSION} to master" \
+              "Brings the already tagged ${NEXT_VERSION} back to master."
+            gh release view "$NEXT_VERSION" >/dev/null || echo "::error::${NEXT_VERSION} has no GitHub release; create it by hand"
+          fi
+          echo "proceed=false" >> "$GITHUB_OUTPUT"
+          echo "reason=${NEXT_VERSION} is waiting to merge" >> "$GITHUB_OUTPUT"
+          exit 0
+        fi
         echo "proceed=$HAS_COMMITS" >> "$GITHUB_OUTPUT"
         echo "reason=v2 source changes since the last reachable release" >> "$GITHUB_OUTPUT"
 
@@ -115,6 +133,7 @@ jobs:
         echo "New version: $NEW_VERSION"
 
     - name: Commit, tag, and push
+      id: push_tag
       if: steps.should_release.outputs.proceed == 'true' && github.event.inputs.dry_run != 'true'
       run: |
         NEW_VERSION="${{ steps.new_version.outputs.version }}"
@@ -129,9 +148,10 @@ jobs:
         Automated daily v2 patch release."
 
         git tag -a "${NEW_VERSION}" -m "Release ${NEW_VERSION}"
-        git push --atomic origin HEAD:master "refs/tags/${NEW_VERSION}"
+        # Only the tag is pushed here; the commit reaches master through the queue.
+        git push origin "refs/tags/${NEW_VERSION}"
 
-        echo "Pushed commit and tag ${NEW_VERSION}"
+        echo "Pushed tag ${NEW_VERSION}"
 
     - name: Create GitHub Release
       if: steps.should_release.outputs.proceed == 'true' && github.event.inputs.dry_run != 'true'
@@ -161,6 +181,18 @@ jobs:
           --verify-tag \
           --fail-on-no-commits \
           --latest=false
+
+    # Merged as a merge commit, so the tagged commit becomes reachable from master.
+    - name: Sync release back to master
+      # Runs even if the GitHub release failed, and cannot stop it being made.
+      if: ${{ !cancelled() && steps.push_tag.outcome == 'success' }}
+      env:
+        GH_TOKEN: ${{ secrets.WAILS_REPO_TOKEN }}
+        NEW_VERSION: ${{ steps.new_version.outputs.version }}
+      run: |
+        bash .github/scripts/queue-automation-pr.sh automation/v2-release-sync \
+          "chore(v2): sync release ${NEW_VERSION} to master" \
+          "Opened by the v2 release workflow. ${NEW_VERSION} is tagged; this brings its release commit to master."
 
     - name: Dry run summary
       if: steps.should_release.outputs.proceed == 'true' && github.event.inputs.dry_run == 'true'

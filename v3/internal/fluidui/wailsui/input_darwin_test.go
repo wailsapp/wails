@@ -36,3 +36,19 @@ func TestCommandKeyUpMonitorInstallAndRemove(t *testing.T) {
 	objc.Send[struct{}](objc.ID(objc.GetClass("NSEvent")), sel("removeMonitor:"), s.keyUpMonitor)
 	s.keyUpMonitor = 0
 }
+
+func TestTheContentViewHandlesFileDraggingSelectors(t *testing.T) {
+	if err := registerContentView(); err != nil {
+		t.Fatal(err)
+	}
+	for _, name := range []string{"draggingEntered:", "draggingUpdated:", "draggingExited:", "performDragOperation:"} {
+		if !objc.Send[bool](objc.ID(contentClass), sel("instancesRespondToSelector:"), sel(name)) {
+			t.Errorf("the content view does not handle %s", name)
+		}
+	}
+	if op := dragEntered(0, 0, 0); op != 1 {
+		t.Errorf("dragEntered returned %d, want 1 (NSDragOperationCopy)", op)
+	}
+	// dragExited with unregistered view must be a safe no-op.
+	dragExited(0, 0, 0)
+}

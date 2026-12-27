@@ -150,6 +150,36 @@ func TestAScrollShowsItsRowsBeforeAnyLayout(t *testing.T) {
 	}
 }
 
+// A row of another shape removes widgets while StepScroll is going through them.
+func TestASmoothScrollThroughRowsOfDifferentShapes(t *testing.T) {
+	rows := make([]int, 60)
+	for i := range rows {
+		rows[i] = i
+	}
+	list := List(NewProperty(rows), func(i int) Element {
+		cells := []Element{Text("row").ID("text")}
+		if i%3 == 0 {
+			cells = append(cells, Text("extra").ID("extra"))
+		}
+		return FlexRow(cells...)
+	}).ID("l").Grow(1)
+	view := NewUI()
+	view.MeasureWidget = func(*Widget) (float64, float64) { return 16, 16 }
+	if err := view.AddTree(FlexColumn(list).Height(Px(200))); err != nil {
+		t.Fatal(err)
+	}
+	if err := view.Layout(Rect{W: 400, H: 200}); err != nil {
+		t.Fatal(err)
+	}
+	for range 200 {
+		view.HandleScroll(ScrollInput{X: 20, Y: 100, DeltaY: 90})
+		view.StepScroll(1.0 / 60)
+	}
+	if widget(t, view, "l").ScrollY == 0 {
+		t.Fatal("the list did not scroll")
+	}
+}
+
 func TestARowIsRealAndInteractive(t *testing.T) {
 	notes := NewProperty(someNotes(100))
 	var opened []string
