@@ -17,6 +17,8 @@ The `housekeeping.yml` workflow applies these rules daily, using a script kept i
 
 An item with either label and **14 days** without activity gets a reminder and the `closing soon` label. After **14 more days** it is closed. Any activity resets the count. Closed work can be reopened.
 
+Anything assigned to `leaanthony` or `atterpac` is left completely alone: no labels, comments or closing.
+
 Automation never starts this clock on:
 
 - draft PRs, including WEPs awaiting a decision
