@@ -1,6 +1,6 @@
 name: Housekeeping
 
-# Rules: MAINTAINING.md
+# Rules: "Inactive issues and pull requests" in CONTRIBUTING.md
 # The script lives in a private repository and is checked out at run time.
 # Scheduled only: PR code is never checked out or run.
 

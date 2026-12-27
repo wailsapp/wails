@@ -7,7 +7,8 @@ changes follow the normal PR process and need a maintainer's approval.
 
 Labelling below is done by the triage agent. The one exception is the
 `housekeeping.yml` workflow, which manages `awaiting feedback`, `merge conflict`
-and `closing soon`; see `MAINTAINING.md`. Adding
+and `closing soon`; see "Inactive issues and
+pull requests" in `CONTRIBUTING.md`. Adding
 `awaiting feedback` starts a clock that closes the item, so apply it only when the
 next step is the author's.
 
