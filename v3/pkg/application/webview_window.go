@@ -1625,6 +1625,12 @@ func (w *WebviewWindow) DispatchWailsEvent(event *CustomEvent) {
 		return
 	}
 
+	// A platform that can reach its page without evaluating script does so.
+	if listener, ok := w.impl.(WailsEventListener); ok {
+		listener.DispatchWailsEvent(event)
+		return
+	}
+
 	payload := event.ToJSON()
 	if payload == "" {
 		// The event could not be encoded, and ToJSON has reported why.

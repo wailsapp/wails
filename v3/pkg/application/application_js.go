@@ -35,7 +35,8 @@ type webApp struct {
 	// runtimeReady is set once the frontend has loaded, which it does only once.
 	runtimeReady bool
 
-	running bool
+	running  bool
+	quitting bool
 }
 
 func newPlatformApp(app *App) *webApp {
@@ -54,12 +55,13 @@ func newPlatformApp(app *App) *webApp {
 	}
 	app.wailsEventListenerLock.Unlock()
 
-	// If startup fails, run never gets to tell the page. main may return right after
-	// this, so a goroutine would be too late.
+	// If startup fails, run never gets to tell the page. Run cancels a last time after
+	// it has shut the services down. main may return right after that, so a goroutine
+	// would be too late.
 	cancel := app.cancel
 	app.cancel = func() {
 		cancel()
-		if !a.running {
+		if !a.running && !a.quitting && len(app.options.Services) == 0 {
 			a.disconnect()
 		}
 	}
@@ -89,6 +91,7 @@ func (a *webApp) firstWindow() *WebviewWindow {
 func (a *webApp) setPage(window *WebviewWindow) {
 	a.page = window
 	window.impl.setTitle(window.options.Title)
+	window.emit(events.Common.WindowShow)
 	a.pageOnce.Do(func() { close(a.pageReady) })
 	if a.runtimeReady {
 		go func() { windowMessageBuffer <- &windowMessage{windowId: window.ID(), message: runtimeReadyMessage} }()
@@ -100,8 +103,14 @@ func (a *webApp) run() error {
 		return errors.New("wails_wasm.js is not loaded: it must start the application")
 	}
 	a.running = true
-	a.connect()
-	applicationEvents <- newApplicationEvent(events.Common.ApplicationStarted)
+	if a.app.ctx.Err() == nil {
+		// The page may have calls waiting. Hooks finish, and listeners start, before those run.
+		a.app.Event.handleApplicationEvent(newApplicationEvent(events.Common.ApplicationStarted))
+	}
+	// The application can quit while it starts.
+	if a.app.ctx.Err() == nil {
+		a.connect()
+	}
 	// The page can only call Go while main has not returned.
 	<-a.app.ctx.Done()
 	// Quit cancels the context before it runs the shutdown hooks, and everything stops
@@ -141,8 +150,9 @@ func (a *webApp) connect() {
 			case <-a.app.ctx.Done():
 				return
 			}
+			// Also without a page: the next window needs to know.
+			a.runtimeReady = a.runtimeReady || text == runtimeReadyMessage
 			if page := a.page; page != nil {
-				a.runtimeReady = a.runtimeReady || text == runtimeReadyMessage
 				windowMessageBuffer <- &windowMessage{windowId: page.ID(), message: text}
 			}
 		}()
@@ -210,7 +220,14 @@ func (a *webApp) DispatchWailsEvent(event *CustomEvent) {
 	}
 }
 
-func (a *webApp) destroy() { a.app.cleanup() }
+func (a *webApp) destroy() {
+	if a.app.ctx.Err() != nil || !a.app.shouldQuit() {
+		return
+	}
+	a.quitting = true
+	a.app.cleanup()
+	a.quitting = false
+}
 
 func (a *webApp) GetFlags(options Options) map[string]any {
 	flags := map[string]any{}

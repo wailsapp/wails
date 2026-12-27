@@ -31,7 +31,9 @@ Load the scripts in `index.html` before your frontend:
 
 This is for a frontend that bundles `@wailsio/runtime` from npm. One that loads `/wails/runtime.js` instead needs a copy of that file too, as there is no Wails server to provide it. Do not add `async`, `defer` or `type="module"` to the first two scripts, which must run before the runtime loads.
 
-The frontend can call Go right away. Calls wait until the application has started. If it cannot start, or ends, calls fail and the window gets a `wails:wasm:failed` event whose `detail` is the reason. `window._wailsWasm.failure` has it too, for scripts that load later.
+The frontend can call Go right away. Calls wait until the application has started. If it cannot start, or ends, calls fail and the window gets a `wails:wasm:failed` event. Its `detail` says what happened, including the exit code of a crash. Errors that Go prints are in the browser console. `window._wailsWasm.failure` has the same text, for scripts that load later.
+
+Events wait until the scripts of the page have loaded. Listeners that are added later miss earlier events.
 
 `v3/examples/wasm` is a complete application for the desktop and the web.
 
@@ -69,11 +71,21 @@ Give each `http.Client` a `Transport`, for example `&http.Transport{}`. Without 
 
 A panic outside a service method ends a standard Go application. With TinyGo, the page is not told, and calls may wait forever.
 
+## Lifecycle
+
+Services, `ApplicationStarted`, `ShouldQuit` and shutdown hooks run in the same order as on the desktop. The browser decides about the page, though:
+
+- When the user closes, reloads or leaves the page, `ShouldQuit`, `WindowClosing` hooks and shutdown hooks do not run. Save changes when they happen, or at the latest on the page's `visibilitychange` event.
+- Reloading starts Go again with empty memory. `Window.Reload` does the same.
+- A browser slows down timers in hidden tabs. It may also freeze a page and continue it later, or discard it.
+- Closing the last window does not end the application. Call `app.Quit()` for that.
+- Every tab runs its own application, and all of them share the site's storage. `SingleInstance` has no effect.
+
 ## Limits
 
-- The window that was made first stands for the page. Setting its title and reading its size work. It cannot be resized, and other windows are not shown.
+- The window that was made first stands for the page, even if it is `Hidden`. When it closes, the next one takes over. Only this window runs `ExecJS` and becomes ready. The options `URL`, `HTML`, `JS` and `CSS` have no effect.
+- Setting the title of that window and reading its size work. It cannot be hidden or resized, and there are no events for focus or size.
 - Dialogs, menus, the system tray, the clipboard, screens, streams and global shortcuts are not available.
-- Shutdown hooks run when the application quits, but not when the user closes or reloads the tab. Save changes when they happen.
 - `net/http` uses `fetch`, so other sites must allow requests with CORS headers.
 - A Content-Security-Policy needs `'wasm-unsafe-eval'`, and `'unsafe-eval'` if you call `ExecJS`.
 - Errors from Go reach the frontend as an `Error` with a message, without their type or cause.

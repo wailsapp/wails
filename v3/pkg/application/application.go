@@ -680,7 +680,8 @@ func (a *App) Run() error {
 	a.runLock.Unlock()
 
 	// Ensure application context is cancelled in case of failures.
-	defer a.cancel()
+	// A closure, as the js platform replaces a.cancel to learn when a failed startup is over.
+	defer func() { a.cancel() }()
 
 	// A GPU window that could not open has nobody else to tell.
 	if failure != nil {

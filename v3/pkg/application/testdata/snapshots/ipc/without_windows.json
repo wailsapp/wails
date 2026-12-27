@@ -22,7 +22,7 @@
   "CancelCall": {
     "status": 422,
     "contentType": "text/plain",
-    "body": "Invalid runtime call: window '' not found"
+    "body": "Invalid binding call: missing argument 'call-id'"
   },
   "Clipboard": {
     "status": 422,

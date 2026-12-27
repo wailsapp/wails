@@ -9,7 +9,7 @@
  * needs no other care: classic scripts always run before module scripts.
  *
  * The frontend can start before Go does. Calls and messages wait until Go connects,
- * and events until the runtime has loaded.
+ * and events until the runtime and the scripts that import it have loaded.
  */
 (() => {
     const waitingCalls = [];
@@ -18,6 +18,15 @@
     const runningCalls = new Set();
     let go = null; // what Go passed to connect
     let failure = null;
+    let listening = false; // whether the frontend has had the chance to add its listeners
+    let delivering = false;
+    const parsed = new Promise((resolve) => {
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", resolve, { once: true });
+        } else {
+            resolve();
+        }
+    });
 
     // Go calls both of these. An exception in the frontend must not end the application.
     function guarded(work) {
@@ -41,10 +50,16 @@
     }
 
     function deliverEvents() {
-        while (waitingEvents.length > 0 && window._wails.dispatchWailsEvent) {
+        // A listener can cause another event, which has to wait for its turn.
+        if (!listening || delivering) {
+            return;
+        }
+        delivering = true;
+        while (waitingEvents.length > 0) {
             const event = waitingEvents.shift();
             guarded(() => window._wails.dispatchWailsEvent(JSON.parse(event)));
         }
+        delivering = false;
     }
 
     function fail(error) {
@@ -81,7 +96,11 @@
         },
         invoke(message) {
             if (message === "wails:runtime:ready") {
-                queueMicrotask(deliverEvents);
+                // The runtime sends this while it loads, before those that import it run.
+                parsed.then(() => setTimeout(() => {
+                    listening = true;
+                    deliverEvents();
+                }));
             }
             if (go) {
                 go.message(message);
@@ -109,6 +128,9 @@
             fail("it has ended");
         },
         dispatch(event) {
+            if (failure) {
+                return;
+            }
             waitingEvents.push(event);
             deliverEvents();
         },
@@ -117,6 +139,13 @@
     async function start(script) {
         const url = new URL(script?.dataset.app || "app.wasm", script?.src || document.baseURI);
         const runner = new Go();
+        // Go's wasm_exec.js passes the exit code to this function, TinyGo's returns it from run.
+        let exitCode = 0;
+        const { exit } = runner;
+        runner.exit = (code) => {
+            exitCode = code;
+            exit?.(code);
+        };
         const response = await fetch(url);
         if (!response.ok) {
             throw new Error(`${url}: HTTP ${response.status}`);
@@ -126,8 +155,8 @@
         const { instance } = isWasm && WebAssembly.instantiateStreaming
             ? await WebAssembly.instantiateStreaming(response, runner.importObject)
             : await WebAssembly.instantiate(await response.arrayBuffer(), runner.importObject);
-        await runner.run(instance);
-        fail("it has ended");
+        exitCode = (await runner.run(instance)) || exitCode;
+        fail(exitCode ? `it ended with exit code ${exitCode}` : "it has ended");
     }
 
     start(document.currentScript).catch(fail);

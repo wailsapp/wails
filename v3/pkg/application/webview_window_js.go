@@ -53,6 +53,13 @@ func (w *jsWebviewWindow) setTitle(title string) {
 	}
 }
 
+// DispatchWailsEvent implements WailsEventListener, for events meant for this window only.
+func (w *jsWebviewWindow) DispatchWailsEvent(event *CustomEvent) {
+	if w.isPage() {
+		w.app().DispatchWailsEvent(event)
+	}
+}
+
 // execJS needs a Content-Security-Policy with 'unsafe-eval', if the page has one. Wails
 // itself does not use it in the browser, only applications that call ExecJS.
 func (w *jsWebviewWindow) execJS(source string) {

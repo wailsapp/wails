@@ -3,46 +3,8 @@
 //
 //   ../../examples/wasm/build-web.sh && node smoke.mjs [content type of app.wasm]
 import assert from "node:assert/strict";
-import { copyFile, readFile } from "node:fs/promises";
-import vm from "node:vm";
+import { loadRuntime, sleep, startGo } from "./page.mjs";
 
-const dist = new URL("../../examples/wasm/dist/", import.meta.url);
-const read = async (name) => String(await readFile(new URL(name, dist)));
-const contentType = process.argv[2] ?? "application/wasm";
-const sleep = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds));
-
-const document = Object.assign(new EventTarget(), {
-    title: "",
-    readyState: "complete",
-    hasFocus: () => true,
-    querySelectorAll: () => [],
-    body: Object.assign(new EventTarget(), { querySelectorAll: () => [] }),
-    documentElement: new EventTarget(),
-    currentScript: { src: "http://localhost/wails_wasm.js", dataset: {} },
-});
-globalThis.navigator ??= {}; // Node 20 has none
-const stored = new Map();
-const events = new EventTarget();
-Object.assign(globalThis, {
-    window: globalThis,
-    document,
-    MouseEvent: class extends Event {},
-    location: new URL("http://localhost/"),
-    addEventListener: events.addEventListener.bind(events),
-    removeEventListener: events.removeEventListener.bind(events),
-    dispatchEvent: events.dispatchEvent.bind(events),
-    localStorage: {
-        setItem: (key, value) => stored.set(key, value),
-        getItem: (key) => stored.get(key) ?? null,
-    },
-    // Only app.wasm exists. The runtime also asks for an optional script.
-    fetch: async (url) =>
-        String(url) === "http://localhost/app.wasm"
-            ? new Response(await readFile(new URL("app.wasm", dist)), {
-                  headers: { "Content-Type": contentType },
-              })
-            : new Response(null, { status: 404 }),
-});
 const output = [];
 const log = console.log;
 console.log = (...args) => output.push(args.join(" "));
@@ -52,12 +14,8 @@ setTimeout(() => {
     process.exit(1);
 }, 30_000);
 
-vm.runInThisContext(await read("wasm_exec.js"));
-vm.runInThisContext(await read("wails_wasm.js"));
-// Node needs the .mjs to load it as a module.
-const runtime = new URL("wails/runtime.mjs", dist);
-await copyFile(new URL("wails/runtime.js", dist), runtime);
-const { Application, Call, Events } = await import(runtime);
+await startGo("app.wasm", process.argv[2]);
+const { Application, Call, Events } = await loadRuntime();
 const call = (method, ...args) => Call.ByName(`main.GreetService.${method}`, ...args);
 
 const greeted = [];

@@ -332,6 +332,8 @@ jobs:
           ./examples/wasm/build-web.sh
           node test/wasm/smoke.mjs
           node test/wasm/smoke.mjs application/octet-stream
+          GOOS=js GOARCH=wasm go build -tags production -o examples/wasm/dist/lifecycle.wasm ./test/wasm/lifecycle
+          node test/wasm/lifecycle.mjs
 
       - name: Run tests (ubuntu) - server mode
         if: needs.changes.outputs.full == 'true' && matrix.os == 'ubuntu-latest' && matrix.go-version == '1.27'
