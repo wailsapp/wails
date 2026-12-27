@@ -147,7 +147,8 @@ tools as described below. Mobile targets require CGo and their platform SDKs.
 Go-only compilation does not bundle the destination's system libraries.
 Linux GUI applications, including GUI companion executables, still require the
 GTK/WebKitGTK runtime selected by their build tags. Package dependencies or an
-appropriate deployment environment must provide it. CLI/server-only packages
+appropriate deployment environment must provide it. A native project needs only
+GTK 4, unless a program in it has a web view. CLI/server-only packages
 do not add those GUI dependencies by default; explicit dependency overrides
 remain available.
 
@@ -321,6 +322,9 @@ containing its libraries, compiled schemas and module caches. This is the whole
 root layout, including `usr/`, rather than the `usr/` directory itself. Supply a
 runtime from the oldest Linux distribution you intend to support. Wake reads
 ELF imports and explicit GTK/WebKit profiles without executing target programs.
+The image of a native project takes the GTK profile alone, unless a program in it
+has a web view or another Linux package of the project names WebKitGTK in its
+`dependencies`.
 It bundles the selected closure, not glibc or the dynamic loader. Library and
 resource content hashes invalidate the package cache after runtime updates.
 

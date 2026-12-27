@@ -1,6 +1,10 @@
 package fluidui
 
-import "testing"
+import (
+	"reflect"
+	"runtime"
+	"testing"
+)
 
 func TestSystemWebViewClipsHigherGPUControls(t *testing.T) {
 	u := NewUI()
@@ -72,5 +76,14 @@ func TestSystemWebViewHidesUnsupportedPresentations(t *testing.T) {
 		if len(frame.VisibleRegions) != 0 {
 			t.Fatalf("unsupported native presentation remains clickable: %+v", frame)
 		}
+	}
+}
+
+// wails3 package looks for this name in a Linux program, to tell that it needs WebKitGTK
+// (internal/commands/manifest_linux_webkit.go). A new name has to go there too.
+func TestSystemWebViewKeepsItsName(t *testing.T) {
+	name := runtime.FuncForPC(reflect.ValueOf(NewSystemWebView).Pointer()).Name()
+	if name != "github.com/wailsapp/wails/v3/pkg/fluidui.NewSystemWebView" {
+		t.Fatalf("NewSystemWebView is now %s", name)
 	}
 }

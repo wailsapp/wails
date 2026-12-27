@@ -44,6 +44,31 @@ linux:
 Take a format out and `wails3 package` does not make it. The `.app`, `.exe` and program are always
 made. Each computer reads its own list.
 
+### What Linux packages ask for
+
+A FluidUI window needs GTK 4.12 and nothing of WebKitGTK, so the Linux packages ask for GTK, and
+an AppImage brings it. An application with a [system web view](/experimental/fluidui/components-in-go/)
+in its layout, or one linked with WebKitGTK, gets WebKitGTK as well.
+
+`wails3` cannot see that an application opens a
+[web window](/experimental/fluidui/windows/#web-and-fluidui-windows-together) of its own. Name
+WebKitGTK yourself then, in `wails.yaml`:
+
+```yaml
+packages:
+  deb:
+    dependencies: [libgtk-4-1 (>= 4.12), libwebkitgtk-6.0-4]
+  rpm:
+    dependencies: [gtk4 >= 4.12, webkitgtk6.0]
+  archlinux:
+    dependencies: [gtk4>=4.12, webkitgtk-6.0]
+```
+
+An AppImage has no such list. It brings WebKitGTK as well when one of these names it.
+
+On a computer without WebKitGTK, opening a web window ends the application, with a line in the
+terminal that names the package.
+
 ## Phones and tablets
 
 The same project builds for iOS and Android: `wails3 build --targets ios/arm64` makes
