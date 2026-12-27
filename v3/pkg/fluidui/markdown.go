@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"math"
+	"reflect"
 	"strconv"
 	"strings"
 	"unicode/utf8"
@@ -448,8 +449,9 @@ func (v *MarkdownView) measure(ui *UI, _ *Widget, width, _ float64) (float64, fl
 	if !finite(width) || width <= 0 {
 		width = 640
 	}
+	context := v.measureContext(ui)
 	fits := func(l *markdownLayout) bool {
-		return l != nil && math.Abs(l.width-width) <= .5 && l.textScale == ui.TextScale()
+		return l != nil && math.Abs(l.width-width) <= .5 && l.context == context
 	}
 	if v.dirty {
 		v.layout, v.previous = nil, nil
@@ -679,8 +681,24 @@ type markdownImage struct {
 	err         error
 }
 
+// markdownMeasureContext is what a layout depends on besides the document and
+// the width. A layout is only kept while it stays the same.
+type markdownMeasureContext struct {
+	textScale float64
+	images    uint64
+	measure   reflect.Value
+}
+
+func (v *MarkdownView) measureContext(ui *UI) markdownMeasureContext {
+	c := markdownMeasureContext{textScale: ui.TextScale(), measure: reflect.ValueOf(ui.MeasureWidget)}
+	if v.images != nil {
+		c.images = v.images.currentVersion()
+	}
+	return c
+}
+
 type markdownLayout struct {
-	textScale     float64
+	context       markdownMeasureContext
 	width, height float64
 	boxes         []markdownBox
 	lines         []markdownLine
@@ -737,7 +755,7 @@ type markdownLayoutContext struct {
 }
 
 func (v *MarkdownView) buildLayout(ui *UI, width float64) *markdownLayout {
-	layout := &markdownLayout{width: width, textScale: ui.TextScale(), links: make([]markdownLink, len(v.document.links))}
+	layout := &markdownLayout{width: width, context: v.measureContext(ui), links: make([]markdownLink, len(v.document.links))}
 	for i, link := range v.document.links {
 		layout.links[i] = markdownLink{url: link.url, label: link.label}
 	}

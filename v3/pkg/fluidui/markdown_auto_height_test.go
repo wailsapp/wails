@@ -107,8 +107,13 @@ func TestMarkdownMaxWidthKeepsTheLayoutOfAnUnchangedView(t *testing.T) {
 	if err := ui.SetTextScale(1.5); err != nil {
 		t.Fatal(err)
 	}
-	if layout() == first {
+	scaled := layout()
+	if scaled == first {
 		t.Fatal("the layout of the old text scale was kept")
+	}
+	ui.MeasureWidget = func(w *Widget) (float64, float64) { return float64(len(w.Text)) * 20, 20 }
+	if measured := layout(); measured == scaled || layout() != measured {
+		t.Fatal("the layout of the old measurer was kept, or the new one was not")
 	}
 	if err := view.SetText("One line."); err != nil {
 		t.Fatal(err)
