@@ -10,6 +10,7 @@ import (
 	"unicode/utf8"
 
 	"github.com/wailsapp/wails/v3/internal/fluidui/syntax"
+	"github.com/wailsapp/wails/v3/internal/fluidui/typesetting/segmenter"
 )
 
 // MarkdownViewOptions configures a read-only Markdown document. The viewer
@@ -888,6 +889,93 @@ type markdownToken struct {
 	space bool
 	br    bool
 	image bool
+	// joined marks a word that no line may break before. continues marks one
+	// split off the word before it, which shares its run on the same line.
+	joined    bool
+	continues bool
+}
+
+// markdownBreakable splits words where the Unicode line breaking algorithm
+// (UAX #14) lets a line end, and joins those it does not, such as a comma after
+// a bold word. A line may always end at a space, so only what lies between two
+// spaces is examined.
+func markdownBreakable(tokens []markdownToken) []markdownToken {
+	word := func(i int) bool { return !tokens[i].space && !tokens[i].br && !tokens[i].image }
+	// Most text has nothing to split or join, and keeps the tokens it has.
+	plain := 0
+	for plain < len(tokens) && (!word(plain) || markdownUnbreakable(tokens[plain].text) && (plain == 0 || !word(plain-1))) {
+		plain++
+	}
+	if plain == len(tokens) {
+		return tokens
+	}
+	// The word before the first one of interest may have to be joined to it.
+	if plain > 0 && word(plain-1) {
+		plain--
+	}
+	out := append(make([]markdownToken, 0, len(tokens)+len(tokens)/4), tokens[:plain]...)
+	var segments segmenter.Segmenter
+	for first := plain; first < len(tokens); {
+		last := first + 1
+		if word(first) {
+			for last < len(tokens) && word(last) {
+				last++
+			}
+		}
+		if !word(first) || last == first+1 && markdownUnbreakable(tokens[first].text) {
+			out = append(out, tokens[first])
+			first = last
+			continue
+		}
+		var text []rune
+		for _, token := range tokens[first:last] {
+			text = append(text, []rune(token.text)...)
+		}
+		breaks := make([]bool, len(text)+1)
+		segments.Init(text)
+		for it := segments.LineIterator(); it.Next(); {
+			line := it.Line()
+			breaks[line.Offset+len(line.Text)] = true
+		}
+		at := 0
+		for index := first; index < last; index++ {
+			token := tokens[index]
+			length := utf8.RuneCountInString(token.text)
+			token.joined = index > first && !breaks[at]
+			start := 0
+			for end := 1; end <= length; end++ {
+				if end < length && !breaks[at+end] {
+					continue
+				}
+				piece := token
+				if start > 0 || end < length {
+					piece.text = string(text[at+start : at+end])
+				}
+				if start > 0 {
+					piece.joined, piece.continues = false, true
+				}
+				out = append(out, piece)
+				start = end
+			}
+			at += length
+		}
+		first = last
+	}
+	return out
+}
+
+// markdownUnbreakable recognises an ordinary word, which has nowhere to break,
+// without running the line breaking algorithm: ASCII letters, digits and
+// apostrophes, then any punctuation.
+func markdownUnbreakable(word string) bool {
+	word = strings.TrimRight(word, `.,;:!?")]`)
+	for i := 0; i < len(word); i++ {
+		c := word[i]
+		if (c < 'a' || c > 'z') && (c < 'A' || c > 'Z') && (c < '0' || c > '9') && c != '\'' {
+			return false
+		}
+	}
+	return true
 }
 
 func markdownTokens(spans []markdownInline) []markdownToken {
@@ -982,16 +1070,33 @@ func (c *markdownLayoutContext) imageBox(span markdownInline, width float64) (ma
 }
 
 func (c *markdownLayoutContext) inline(spans []markdownInline, x, y, width, size, lineHeight float64, weight int) float64 {
-	tokens := markdownTokens(spans)
+	tokens := markdownBreakable(markdownTokens(spans))
 	if len(tokens) == 0 {
 		return y
 	}
 	cursor := x
 	lineY := y
 	var runs []markdownRun
+	var extended []int // runs made of more than one word
 	hasContent := false
 	nextBreak := markdownBreakBlock
 	flush := func() {
+		shift := 0.0
+		for i, next := 0, 0; next < len(extended); i++ {
+			runs[i].x += shift
+			if i == extended[next] {
+				whole := c.measure(runs[i].text, runs[i].size, runs[i].weight, runs[i].family)
+				shift += whole - runs[i].w
+				runs[i].w = whole
+				next++
+			}
+			if next == len(extended) {
+				for j := i + 1; j < len(runs); j++ {
+					runs[j].x += shift
+				}
+			}
+		}
+		extended = extended[:0]
 		if len(runs) > 0 {
 			c.layout.lines = append(c.layout.lines, markdownLine{y: lineY, h: lineHeight, runs: runs})
 			c.layout.selectLines = append(c.layout.selectLines, markdownSelectLineForRuns(
@@ -1011,10 +1116,27 @@ func (c *markdownLayoutContext) inline(spans []markdownInline, x, y, width, size
 		hasContent = false
 		nextBreak = markdownBreakHard
 	}
-	add := func(text string, span markdownInline, runWidth float64) {
-		runSize, runWeight, family := markdownRunMetrics(span, size, weight)
+	measureToken := func(token markdownToken) float64 {
+		runSize, runWeight, family := markdownRunMetrics(token.span, size, weight)
+		return c.measure(token.text, runSize, runWeight, family)
+	}
+	// A word split off the one before it extends that run. Line breaking adds
+	// up the parts; flush measures the whole run once.
+	add := func(token markdownToken, runWidth float64) {
+		if token.continues && hasContent {
+			last := len(runs) - 1
+			runs[last].text += token.text
+			runs[last].w += runWidth
+			cursor += runWidth
+			if len(extended) == 0 || extended[len(extended)-1] != last {
+				extended = append(extended, last)
+			}
+			return
+		}
+		runSize, runWeight, family := markdownRunMetrics(token.span, size, weight)
+		span := token.span
 		run := markdownRun{
-			x: cursor, w: runWidth, text: text, size: runSize, weight: runWeight,
+			x: cursor, w: runWidth, text: token.text, size: runSize, weight: runWeight,
 			family: family, italic: span.italic, strike: span.strike, code: span.code,
 			html: span.html, muted: c.muted, linkIndex: span.linkIndex,
 		}
@@ -1022,7 +1144,8 @@ func (c *markdownLayoutContext) inline(spans []markdownInline, x, y, width, size
 		cursor += runWidth
 		hasContent = true
 	}
-	for _, token := range tokens {
+	for index := 0; index < len(tokens); index++ {
+		token := tokens[index]
 		if token.image {
 			if hasContent {
 				flush()
@@ -1041,35 +1164,53 @@ func (c *markdownLayoutContext) inline(spans []markdownInline, x, y, width, size
 			flush()
 			continue
 		}
-		runSize, runWeight, family := markdownRunMetrics(token.span, size, weight)
 		if token.space {
 			if hasContent {
 				// Spaces are runs so copied plain text and selection geometry
 				// include the gaps between words.
-				add(token.text, token.span, c.measure(token.text, runSize, runWeight, family))
+				add(token, measureToken(token))
 			}
 			continue
 		}
-		wordWidth := c.measure(token.text, runSize, runWeight, family)
-		if hasContent && cursor+wordWidth > x+width {
+		// The words up to the next break opportunity move as one.
+		end := index + 1
+		for end < len(tokens) && tokens[end].joined {
+			end++
+		}
+		word := tokens[index:end]
+		index = end - 1
+		firstWidth := measureToken(word[0])
+		total := firstWidth
+		for _, part := range word[1:] {
+			total += measureToken(part)
+		}
+		if hasContent && cursor+total > x+width {
 			flush()
 			nextBreak = markdownBreakJoin
 		}
-		if wordWidth > width && width > 0 {
+		if total > width && width > 0 {
 			// Break an oversized word at grapheme boundaries so it never paints
 			// outside the viewport.
-			for _, r := range token.text {
-				piece := string(r)
-				pieceWidth := c.measure(piece, runSize, runWeight, family)
-				if hasContent && cursor+pieceWidth > x+width {
-					flush()
-					nextBreak = markdownBreakJoin
+			for _, part := range word {
+				boundaries := segmentText(part.text)
+				for i := 1; i < len(boundaries.stops); i++ {
+					piece := part
+					piece.text = string(boundaries.runes[boundaries.stops[i-1]:boundaries.stops[i]])
+					piece.continues = part.continues || i > 1
+					pieceWidth := measureToken(piece)
+					if hasContent && cursor+pieceWidth > x+width {
+						flush()
+						nextBreak = markdownBreakJoin
+					}
+					add(piece, pieceWidth)
 				}
-				add(piece, token.span, pieceWidth)
 			}
 			continue
 		}
-		add(token.text, token.span, wordWidth)
+		add(word[0], firstWidth)
+		for _, part := range word[1:] {
+			add(part, measureToken(part))
+		}
 	}
 	flush()
 	return lineY
@@ -1077,7 +1218,8 @@ func (c *markdownLayoutContext) inline(spans []markdownInline, x, y, width, size
 
 func markdownInlineWidth(spans []markdownInline, size float64, weight int, measure func(string, float64, int, FontFamily) float64) float64 {
 	total := 0.0
-	for _, token := range markdownTokens(spans) {
+	// The same parts inline adds up, so a cell given this width does not wrap.
+	for _, token := range markdownBreakable(markdownTokens(spans)) {
 		if token.br {
 			continue
 		}
@@ -1290,25 +1432,20 @@ func wrapMarkdownCode(source string, width float64, measure func(string, float64
 	if source == "" {
 		return nil
 	}
+	boundaries := segmentText(source)
 	var chunks []markdownCodeChunk
-	start, byteStart := 0, 0
-	for start < len(source) {
-		end, bytes := start, 0
-		for end < len(source) {
-			_, size := utf8.DecodeRuneInString(source[end:])
-			candidate := source[start : end+size]
-			if end > start && measure(candidate, 13, 400, MonospaceFont) > width {
-				break
-			}
-			end += size
-			bytes += size
+	byteStart := 0
+	for first := 0; first < len(boundaries.stops)-1; {
+		start := boundaries.stops[first]
+		// A chunk holds at least one grapheme, even one wider than the block.
+		last := first + 1
+		for last+1 < len(boundaries.stops) && measure(string(boundaries.runes[start:boundaries.stops[last+1]]), 13, 400, MonospaceFont) <= width {
+			last++
 		}
-		if end == start {
-			_, size := utf8.DecodeRuneInString(source[start:])
-			end, bytes = start+size, size
-		}
-		chunks = append(chunks, markdownCodeChunk{text: source[start:end], start: byteStart})
-		start, byteStart = end, byteStart+bytes
+		text := string(boundaries.runes[start:boundaries.stops[last]])
+		chunks = append(chunks, markdownCodeChunk{text: text, start: byteStart})
+		byteStart += len(text)
+		first = last
 	}
 	return chunks
 }
