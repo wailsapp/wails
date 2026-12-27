@@ -273,7 +273,7 @@ func (v *MarkdownView) SetText(text string) error {
 }
 
 func (v *MarkdownView) updateAccessibilityLabel() {
-	v.accessibilityLabel = v.text
+	v.accessibilityLabel = v.document.plainText()
 	if v.content != nil {
 		v.content.Accessibility.Label = &v.accessibilityLabel
 	}
