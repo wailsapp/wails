@@ -9,6 +9,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"regexp"
 	"runtime"
 	"slices"
 	"strings"
@@ -114,20 +115,23 @@ func toolBackend(root string) (flags, environment []string) {
 	return goOnlyBackend(runtime.GOOS, os.Getenv("CGO_ENABLED"), manifest.NativeProject(root))
 }
 
+// goFlag is an entry of GOFLAGS, which may be in quotes.
+var goFlag = regexp.MustCompile(`"[^"]*"|'[^']*'|\S+`)
+
 // goFlagsTags is the build tags in GOFLAGS, from the environment or go env -w. Go drops
 // them when a command has its own -tags. A command that has those only to choose the
 // window host passes these on.
 func goFlagsTags(root string, environment []string) (tags []string) {
-	command := exec.Command("go", "env", "GOFLAGS")
+	command := exec.Command("go", "env", "-json=false", "GOFLAGS") // GOFLAGS may ask for JSON
 	command.Dir, command.Env = root, mergeEnvironment(os.Environ(), environment)
 	output, err := command.Output()
 	if err != nil {
 		return nil // the build itself says what is wrong
 	}
-	for _, flag := range strings.Fields(string(output)) {
-		name, value, _ := strings.Cut(strings.Trim(flag, `'"`), "=")
+	for _, flag := range goFlag.FindAllString(string(output), -1) {
+		name, value, _ := strings.Cut(strings.TrimLeft(flag, `"'`), "=")
 		if name == "-tags" || name == "--tags" {
-			tags = strings.FieldsFunc(value, func(r rune) bool { return r == ',' })
+			tags = strings.FieldsFunc(value, func(r rune) bool { return strings.ContainsRune(`, "'`, r) })
 		}
 	}
 	return tags

@@ -128,7 +128,10 @@ func TestTheTagOfTheWindowHostKeepsThoseInGOFLAGS(t *testing.T) {
 		"-mod=mod":             nil,
 		"-tags=enterprise":     {"enterprise"},
 		"-trimpath --tags=a,b": {"a", "b"},
+		`"-tags=a b"`:          {"a", "b"},
+		"-json -race -tags=a":  {"a"},
 		"'-tags=a' -mod=mod":   {"a"},
+		"-tags='a'":            {"a"},
 	} {
 		t.Setenv("GOFLAGS", flags)
 		assert.Equal(t, want, goFlagsTags(".", nil), flags)
@@ -144,7 +147,14 @@ func TestTheTagOfTheWindowHostKeepsThoseInGOFLAGS(t *testing.T) {
 	root := nativeToolProject(t, "")
 	require.NoError(t, os.WriteFile(filepath.Join(root, "main.go"), []byte("package main\n\nfunc main() { edition() }\n"), 0o644))
 	require.NoError(t, os.WriteFile(filepath.Join(root, "edition.go"), []byte("//go:build enterprise\n\npackage main\n\nfunc edition() {}\n"), 0o644))
-	_, err := (&manifestHandler{root: root}).compile(t.Context(), pipeline.CompileSpec{TargetOS: runtime.GOOS, TargetArch: runtime.GOARCH, Output: ".wails/build/app", Console: true, Tags: []string{"fluidui"}})
+	spec := pipeline.CompileSpec{TargetOS: runtime.GOOS, TargetArch: runtime.GOARCH, Output: ".wails/build/app", Console: true, Tags: []string{"fluidui"}}
+	_, err := (&manifestHandler{root: root}).compile(t.Context(), spec)
+	require.NoError(t, err)
+
+	// The same tag from the environment that wails.yaml gives the program.
+	t.Setenv("GOFLAGS", "")
+	spec.Environment = map[string]string{"GOFLAGS": "-tags=enterprise"}
+	_, err = (&manifestHandler{root: root}).compile(t.Context(), spec)
 	require.NoError(t, err)
 }
 

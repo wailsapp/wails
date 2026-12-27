@@ -1221,6 +1221,9 @@ func (h *manifestHandler) frontend(ctx context.Context, s pipeline.FrontendSpec)
 }
 
 func (h *manifestHandler) compile(ctx context.Context, s pipeline.CompileSpec) (pipeline.RunResult, error) {
+	if slices.Equal(s.Tags, []string{"fluidui"}) { // a development build that asked for no tags
+		s.Tags = append(goFlagsTags(h.root, declaredEnvironment(h.environment, s.Environment)), s.Tags...)
+	}
 	if s.Toolchain == "docker" && s.TargetOS != "android" && s.TargetOS != "ios" {
 		return h.compileDocker(ctx, s)
 	}
@@ -1231,9 +1234,6 @@ func (h *manifestHandler) compile(ctx context.Context, s pipeline.CompileSpec) (
 		return h.compileIOS(ctx, s)
 	}
 	output := filepath.Join(h.root, filepath.FromSlash(s.Output))
-	if slices.Equal(s.Tags, []string{"fluidui"}) { // a development build that asked for no tags
-		s.Tags = append(goFlagsTags(h.root, h.environment), s.Tags...)
-	}
 	tool, args := compileGoArgs(s)
 	if s.TargetOS == "windows" && !s.Console {
 		overlay, err := h.windowsResourceOverlay(s)
