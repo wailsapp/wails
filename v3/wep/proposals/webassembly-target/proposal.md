@@ -37,6 +37,65 @@ the events and the runtime bridge.
 3. `pkg/application/wails_wasm.js` starts the module. It provides `window.wails.invoke` and
    `window.wails.invokeAsync`, the bridge that `@wailsio/runtime` already uses on Android. The runtime does not change.
 
+### Where it fits
+
+The new platform plugs into the two interfaces that every platform implements. Everything above and below it is shared.
+
+```mermaid
+flowchart TB
+    app["<b>Wails application</b><br/>services, events, app.Run()"]
+    core["<b>pkg/application</b><br/>bindings, events, windows, message processor"]
+    native["<b>Existing platforms</b><br/>Windows, macOS, Linux,<br/>Android, iOS, server"]
+    web["<b>Browser, GOOS=js (new)</b><br/>application_js.go<br/>webview_window_js.go"]
+    loader["<b>wails_wasm.js (new)</b><br/>starts app.wasm, queues calls,<br/>reports failures"]
+    runtime["<b>@wailsio/runtime</b><br/>unchanged"]
+    page["<b>Frontend</b><br/>with generated bindings"]
+
+    app <-->|"public Go API, unchanged"| core
+    core <-->|"platformApp, webviewWindowImpl"| native
+    core <-->|"platformApp, webviewWindowImpl"| web
+    web <-->|"window._wailsWasm"| loader
+    native <-->|"existing transports"| runtime
+    loader <-->|"window.wails.invoke, invokeAsync"| runtime
+    runtime <--> page
+
+    classDef new stroke:#d33,stroke-width:3px
+    class web,loader new
+```
+
+### One codebase, two builds
+
+The frontend and the Go services are the same in both builds. Only code that talks to the platform differs, and Go's
+build constraints choose it.
+
+```mermaid
+flowchart LR
+    source["<b>One codebase</b><br/>frontend, services,<br/>bindings"]
+
+    subgraph desktop["go build"]
+        direction TB
+        d1["Frontend in a native webview"]
+        d2["Go in a native process"]
+        d3["store_native.go<br/>files on disk"]
+        d1 <--> d2 <--> d3
+    end
+
+    subgraph browser["GOOS=js GOARCH=wasm go build"]
+        direction TB
+        b1["Frontend in a browser tab"]
+        b2["Go as app.wasm in the same tab"]
+        b3["store_js.go<br/>browser storage"]
+        b1 <--> b2 <--> b3
+    end
+
+    source --> desktop
+    source --> browser
+```
+
+### How it runs
+
+The page loads the scripts in this order:
+
 ```html
 <script src="wasm_exec.js"></script>
 <script src="wails_wasm.js" data-app="app.wasm"></script>
@@ -45,6 +104,30 @@ the events and the runtime bridge.
 
 This depends on names inside the runtime, such as `window._wailsAndroidCallback`. The test in CI runs the real runtime
 bundle, so a change to that bridge that breaks this target does not go unnoticed.
+
+```mermaid
+sequenceDiagram
+    participant F as Frontend
+    participant L as wails_wasm.js
+    participant G as Go (app.wasm)
+
+    Note over L: Loads first and adds window.wails
+    L->>G: Fetch and start app.wasm
+    F->>L: Call a service method
+    Note over L: Go is not ready, so the call waits
+    G->>L: app.Run() connects
+    L->>G: Waiting messages and calls
+    Note over G: The message processor runs the method
+    G-->>L: Result or error
+    L-->>F: The promise settles
+
+    Note over F,G: From here on, calls do not wait
+    G->>L: app.Event.Emit()
+    L->>F: Event listeners run
+
+    Note over F,G: If the application ends or cannot start
+    L-->>F: Open calls fail, wails:wasm:failed event
+```
 
 The page can start before Go does. The script queues calls and messages until Go connects, and events until the runtime
 has loaded. If the application cannot start or ends, waiting and running calls are rejected and the page gets a
