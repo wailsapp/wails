@@ -30,8 +30,8 @@ _/
 
 ## v3.3.0-nightly.20261226 - 2026-12-26
 
-## Breaking Changes
-- add Element.Opacity fluent modifier in [PR](https://github.com/wailsapp/wails/pull/6809) by @zxh126. None. `WithOpacity` remains available with the same behaviour, and no existing API or rendering behaviour changes.
+## Added
+- add Element.Opacity fluent modifier in [PR](https://github.com/wailsapp/wails/pull/6809) by @zxh126
 
 ## Changed
 - reduce FluidUI memory use, speed up macOS startup and smooth scrolling in [PR](https://github.com/wailsapp/wails/pull/6810) by @taliesin-ai
