@@ -288,11 +288,11 @@ func ActionToast(failure *ActionError) ToastOptions {
 		toast.Title, toast.Variant = "Still working", Default
 	}
 	// Formatting survives an Error method that panics.
-	text := []rune(fmt.Sprintf("%v", failure.Err))
-	if len(text) > errorToastLimit {
-		text = append(text[:errorToastLimit], '…')
+	text := fmt.Sprintf("%v", failure.Err)
+	if shown := graphemePrefix(text, errorToastLimit); shown != text {
+		text = shown + "…"
 	}
-	toast.Description = string(text)
+	toast.Description = text
 	return toast
 }
 

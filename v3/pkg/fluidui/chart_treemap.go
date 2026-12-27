@@ -428,15 +428,13 @@ func chartTreemapFit(r *Renderer, label string, size float64, weight int, width 
 	if w, _ := r.Measure(label, size, weight); w <= width {
 		return label
 	}
-	runes := []rune(label)
-	for len(runes) > 0 {
-		runes = runes[:len(runes)-1]
-		candidate := string(runes) + "…"
-		if w, _ := r.Measure(candidate, size, weight); w <= width {
-			return candidate
-		}
+	if w, _ := r.Measure("…", size, weight); w > width {
+		return ""
 	}
-	return ""
+	return longestPrefix(label, func(prefix string) bool {
+		w, _ := r.Measure(prefix+"…", size, weight)
+		return w <= width
+	}) + "…"
 }
 
 type chartSquarifyItem struct {

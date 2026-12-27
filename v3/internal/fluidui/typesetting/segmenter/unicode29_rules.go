@@ -85,8 +85,9 @@ func (cr *cursor) updatePictoSequence() bool {
 		} else if cr.grapheme == ucd.GB_ZWJ {
 			// close the variable part of the sequence with (ZWJ)
 			cr.pictoSequence = seenPictoZWJ
-		} else {
-			// stop the sequence
+		} else if !cr.isExtentedPic {
+			// stop the sequence; another ExtendedPic starts the next one,
+			// so the state is kept for it
 			cr.pictoSequence = noPictoSequence
 		}
 		return false
