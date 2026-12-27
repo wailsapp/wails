@@ -81,7 +81,8 @@ func (h hosted) NewWindow(app *application.App, options application.WebviewWindo
 	view.mu.Lock()
 	view.openWindow = func(name string) error { return view.openIn(app, name) }
 	view.mu.Unlock()
-	view.systemInfo = map[string]string{"debug": strconv.FormatBool(app.Env.Info().Debug)}
+	// app.Env.Info says this too, but loads WebKitGTK on Linux to name its version.
+	view.systemInfo = map[string]string{"debug": strconv.FormatBool(liveViewsAllowed)}
 	if options.Title == "" {
 		options.Title = view.window.Title
 	}
