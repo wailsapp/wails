@@ -13,7 +13,8 @@
 ## Summary
 
 Let a Wails v3 application compile with `GOOS=js GOARCH=wasm` and run inside a web page, without a server. Services,
-generated bindings and events work as on the desktop. The target is experimental.
+generated bindings and events work as on the desktop. The target is experimental and opt-in: only a build with
+`GOOS=js` contains it.
 
 ## Motivation
 
@@ -62,6 +63,17 @@ flowchart TB
     classDef new stroke:#d33,stroke-width:3px
     class web,loader new
 ```
+
+This follows what Wails already does:
+
+- **Mobile** ([#5562](https://github.com/wailsapp/wails/pull/5562)): one `main.go` for every platform, the standard
+  runtime, and a bridge where the HTTP transport does not work. A page without a server has the same problem, so it
+  uses the same bridge.
+- **Server mode** ([#4903](https://github.com/wailsapp/wails/pull/4903)): a build without a native window, in which
+  functions that need one do nothing or return an error.
+- **Transports** ([#4702](https://github.com/wailsapp/wails/pull/4702)): the review asked that developers should not
+  have to copy transport code into their frontend. Here the runtime finds the bridge by itself, so frontend code
+  does not change and needs no `setTransport`.
 
 ### One codebase, two builds
 
@@ -149,9 +161,16 @@ Platform-specific modules need nothing from Wails. Go's own build constraints ch
 
 Impact on existing platforms: the build constraints of four files learn about `js`. No other existing Go file changes.
 
+### Implementation steps
+
+1. One PR with the platform, its CI test, the guide and the example. The prototype adds about 1,100 lines and changes
+   four existing Go lines.
+2. If there is interest, a second PR with a Taskfile task, like `build:server` for server mode.
+
 ## Non-Goals
 
-- `wails3 build` and `wails3 dev` support, and templates. These can follow once the target has proved itself.
+- `wails3 build` and `wails3 dev` support, and templates, in the first PR. These can follow once the target has proved
+  itself.
 - Dialogs, clipboard, menus, streams and more than one visible window.
 - Running Go in a Web Worker. Some APIs, such as those that ask the user for a file or device, only exist on the page.
 - A registry or other mechanism for swapping modules.
@@ -197,7 +216,9 @@ Cons:
 
 ## Backwards Compatibility
 
-Nothing that compiles today changes. While the target is experimental, its behaviour may change.
+Nothing that compiles today changes. The target would be an experiment on the same terms as those in the
+[WEP guide](../../README.md#do-i-need-a-wep), outside the stable compatibility contract. Its behaviour may change, and
+its public API would go through a WEP before it becomes stable.
 
 ## Security and Privacy
 
