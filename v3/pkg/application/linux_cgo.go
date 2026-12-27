@@ -1163,6 +1163,7 @@ func unregisterMenuItemAccelerator(itemId uint) {
 }
 
 func windowNewWebview(parentId uint, gpuPolicy WebviewGpuPolicy) pointer {
+	warnIfWebKitSandboxBlocked(globalApplication)
 	c := NewCalloc()
 	defer c.Free()
 	manager := C.webkit_user_content_manager_new()

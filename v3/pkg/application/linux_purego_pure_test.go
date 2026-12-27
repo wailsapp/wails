@@ -526,6 +526,10 @@ func TestAnApplicationLoadsWithoutWebKit(t *testing.T) {
 	if libWebKit != 0 || libJSC != 0 || libSoup != 0 || webkitVersionText() != "not loaded" {
 		t.Fatal("GTK startup loaded the browser libraries")
 	}
+	newEnvironmentManager(&App{}).HasFocusFollowsMouse()
+	if webKitChecked.Load() {
+		t.Fatal("asking about the mouse loaded WebKit")
+	}
 	var handle uintptr
 	webLibCandidates = []linuxLibCandidate{
 		{&libWebKit, gtk4lib.WebKit}, // found, and still left out with the one that is not
