@@ -1,0 +1,21 @@
+name: Housekeeping tests
+
+on:
+  pull_request:
+    paths:
+      - '.github/scripts/*whose_turn.py'
+      - '.github/scripts/*retire_files.py'
+      - '.github/workflows/housekeeping*.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s .github/scripts -p 'test_whose_turn.py'
+      - run: python3 -m unittest discover -s .github/scripts -p 'test_retire_files.py'
