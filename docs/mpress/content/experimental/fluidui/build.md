@@ -69,6 +69,11 @@ An AppImage has no such list. It brings WebKitGTK as well when one of these name
 On a computer without WebKitGTK, opening a web window ends the application, with a line in the
 terminal that names the package.
 
+The packages do not ask for GStreamer either, which [video](/experimental/fluidui/reference/components/video/)
+needs. Add `gstreamer1.0-plugins-base` (deb), `gstreamer1-plugins-base` (rpm) or `gst-plugins-base`
+(Arch) to the same lists, and the plugins for your kind of video. An AppImage uses the GStreamer of
+the computer it runs on.
+
 ## Phones and tablets
 
 The same project builds for iOS and Android: `wails3 build --targets ios/arm64` makes
