@@ -879,6 +879,7 @@ func unregisterMenuItemAccelerator(itemId uint) {
 
 func windowNewWebview(parentId uint, gpuPolicy WebviewGpuPolicy) pointer {
 	requireWebKit()
+	warnIfWebKitSandboxBlocked(globalApplication)
 	manager := webkit_user_content_manager_new()
 	shim := webkit_user_script_new(linuxBlobBodyFetchShimJS, 0, 0, 0, 0)
 	webkit_user_content_manager_add_script(manager, shim)

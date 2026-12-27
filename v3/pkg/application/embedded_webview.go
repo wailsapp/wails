@@ -74,6 +74,7 @@ func NewEmbeddedWebView(parent *WebviewWindow, options EmbeddedWebViewOptions) (
 		if parent.NativeWindow() == nil {
 			return fmt.Errorf("embedded webview parent has no native window")
 		}
+		warnIfWebKitSandboxBlocked(globalApplication)
 		v.impl, err = newEmbeddedWebView(parent, v)
 		if err != nil {
 			return err
