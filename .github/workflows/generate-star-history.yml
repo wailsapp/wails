@@ -7,7 +7,7 @@ on:
 
 # One run at a time, so an older image cannot replace a newer one.
 concurrency:
-  group: automation-star-history
+  group: automation-star-history-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
