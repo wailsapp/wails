@@ -489,8 +489,6 @@ func (a *App) platformRun() {
 	// startup races.
 	applicationEvents <- newApplicationEvent(events.Android.ActivityCreated)
 
-	// Block forever - Android manages the app lifecycle via JNI callbacks
-	select {}
 }
 
 func (a *App) platformQuit() {
@@ -507,12 +505,15 @@ func (a *App) isWindows() bool {
 
 // Platform-specific app implementation for Android
 type androidApp struct {
-	parent *App
+	parent   *App
+	quitting atomic.Bool
+	stopped  chan struct{}
 }
 
 func newPlatformApp(app *App) *androidApp {
 	return &androidApp{
-		parent: app,
+		parent:  app,
+		stopped: make(chan struct{}),
 	}
 }
 
@@ -520,10 +521,18 @@ func (a *androidApp) run() error {
 	// Wire common events (e.g. map ActivityCreated → Common.ApplicationStarted)
 	a.setupCommonEvents()
 	a.parent.platformRun()
+	<-a.stopped
 	return nil
 }
 
 func (a *androidApp) destroy() {
+	// A shutdown hook can call Quit again. Only the first caller owns cleanup.
+	if !a.quitting.CompareAndSwap(false, true) {
+		return
+	}
+	a.parent.cleanup()
+	androidBridgeVoid("finishApplication")
+	close(a.stopped)
 }
 
 func (a *androidApp) setIcon(_ []byte) {
@@ -724,12 +733,8 @@ func androidActivityRecreated() {
 
 //export Java_com_wails_app_WailsBridge_nativeShutdown
 func Java_com_wails_app_WailsBridge_nativeShutdown(env *C.JNIEnv, obj C.jobject) {
-	globalAppLock.Lock()
-	app := globalApp
-	globalAppLock.Unlock()
-	if app != nil {
-		app.Quit()
-	}
+	// Older Activity templates call this on every onDestroy, including
+	// configuration changes. Detaching an Activity must not quit the process.
 }
 
 //export Java_com_wails_app_WailsBridge_nativeOnStart
