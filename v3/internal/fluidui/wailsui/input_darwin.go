@@ -6,6 +6,7 @@ import (
 	"github.com/ebitengine/purego/objc"
 	"github.com/wailsapp/wails/v3/internal/fluidui/gpu"
 	"github.com/wailsapp/wails/v3/internal/objcblock"
+	"github.com/wailsapp/wails/v3/pkg/events"
 	"math"
 	"sync"
 	"unicode/utf16"
@@ -61,8 +62,9 @@ func registerContentView() error {
 			}},
 			{Cmd: sel("scrollWheel:"), Fn: scrollWheel},
 			{Cmd: sel("magnifyWithEvent:"), Fn: magnify},
-			{Cmd: sel("draggingEntered:"), Fn: dragOperation},
+			{Cmd: sel("draggingEntered:"), Fn: dragEntered},
 			{Cmd: sel("draggingUpdated:"), Fn: dragOperation},
+			{Cmd: sel("draggingExited:"), Fn: dragExited},
 			{Cmd: sel("performDragOperation:"), Fn: performFileDrop},
 			{Cmd: sel("insertText:replacementRange:"), Fn: func(self objc.ID, _ objc.SEL, v objc.ID, _ nsRange) {
 				if s := viewSurface(self); s != nil {
@@ -188,6 +190,21 @@ func (s *surface) titleBarDoubleClick() {
 	}
 }
 
+// dragEntered accepts a drag of files as a copy and emits WindowFileDraggingEntered.
+func dragEntered(self objc.ID, _ objc.SEL, _ objc.ID) uintptr {
+	if s := viewSurface(self); s != nil && s.window != nil {
+		s.window.HandleWindowEvent(uint(events.Mac.WindowFileDraggingEntered))
+	}
+	return 1
+}
+
+// dragExited emits WindowFileDraggingExited when a file drag leaves the view.
+func dragExited(self objc.ID, _ objc.SEL, _ objc.ID) {
+	if s := viewSurface(self); s != nil && s.window != nil {
+		s.window.HandleWindowEvent(uint(events.Mac.WindowFileDraggingExited))
+	}
+}
+
 // dragOperation accepts a drag of files as a copy. Nothing else is registered for.
 func dragOperation(objc.ID, objc.SEL, objc.ID) uintptr { return 1 }
 
@@ -209,6 +226,9 @@ func performFileDrop(self objc.ID, _ objc.SEL, info objc.ID) bool {
 	}
 	if len(paths) == 0 {
 		return false
+	}
+	if s.window != nil {
+		s.window.HandleWindowEvent(uint(events.Mac.WindowFileDraggingPerformed))
 	}
 	at := objc.Send[point](s.view, sel("convertPoint:fromView:"), objc.Send[point](info, sel("draggingLocation")), objc.ID(0))
 	s.session.DropFiles(paths, at.X, at.Y)
