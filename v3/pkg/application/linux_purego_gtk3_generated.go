@@ -70,6 +70,10 @@ func activateLinux(data pointer) {
 	processApplicationEvent(_Ctype_uint(events.Linux.ApplicationStartup), data)
 }
 
+func shutdownLinux(data pointer) {
+	getNativeApplication().mainLoopEnded()
+}
+
 func processApplicationEvent(eventID _Ctype_uint, data pointer) {
 	event := newApplicationEvent(events.ApplicationEventType(eventID))
 
@@ -108,6 +112,9 @@ func appRun(app pointer) error {
 	signal := _Cfunc_CString("activate")
 	defer _Cfunc_free(unsafe.Pointer(signal))
 	_Cfunc_signal_connect(unsafe.Pointer(application), signal, _Cfpvar_fp_activateLinux, 0)
+	shutdownSignal := _Cfunc_CString("shutdown")
+	defer _Cfunc_free(unsafe.Pointer(shutdownSignal))
+	_Cfunc_signal_connect(unsafe.Pointer(application), shutdownSignal, _Cfpvar_fp_shutdownLinux, 0)
 	status := _Cfunc_g_application_run(application, 0, nil)
 
 	webview.DisableMainThreadDispatch()

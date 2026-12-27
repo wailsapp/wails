@@ -1006,6 +1006,7 @@ var _Cfpvar_fp_onKeyReleaseEvent = unsafe.Pointer(purego.NewCallback(onKeyReleas
 var _Cfpvar_fp_onMenuButtonEvent = unsafe.Pointer(purego.NewCallback(onMenuButtonEvent))
 var _Cfpvar_fp_onProcessRequest = unsafe.Pointer(purego.NewCallback(onProcessRequest))
 var _Cfpvar_fp_sendMessageToBackend = unsafe.Pointer(purego.NewCallback(sendMessageToBackend))
+var _Cfpvar_fp_shutdownLinux = unsafe.Pointer(purego.NewCallback(shutdownLinux))
 
 func registerGTK3Functions(lib uintptr, missing *[]string) {
 	bindGTK3Symbol(missing, lib, &_Cfunc_free, "free")

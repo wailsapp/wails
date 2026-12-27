@@ -140,6 +140,13 @@ var activateLinuxPtr = purego.NewCallback(func(app, data uintptr) uintptr {
 	return 0
 })
 
+// Application shutdown
+
+var shutdownLinuxPtr = purego.NewCallback(func(app, data uintptr) uintptr {
+	getNativeApplication().mainLoopEnded()
+	return 0
+})
+
 func processApplicationEvent(eventID uint, _ pointer) {
 	dispatchApplicationEvent(eventID)
 }

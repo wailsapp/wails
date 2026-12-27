@@ -73,6 +73,7 @@ func appRun(app pointer) error {
 	g_application_hold(application)
 
 	signalConnect(application, "activate", activateLinuxPtr, 0)
+	signalConnect(application, "shutdown", shutdownLinuxPtr, 0)
 	status := g_application_run(application, 0, 0)
 	// The GTK main loop has stopped. Tell the asset-server webview layer to stop
 	// marshalling WebKit calls onto it, so any request still being completed on a

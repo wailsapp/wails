@@ -2,6 +2,8 @@
 
 package application
 
+import "github.com/wailsapp/wails/v3/internal/assetserver/webview"
+
 func (a *linuxApp) GetFlags(options Options) map[string]any {
 	if options.Flags == nil {
 		options.Flags = make(map[string]any)
@@ -15,6 +17,16 @@ func (a *linuxApp) destroy() {
 	}
 	globalApplication.cleanup()
 	appDestroy(a.application)
+}
+
+// mainLoopEnded handles the GApplication "shutdown" signal, which GLib emits on
+// the main thread once the main loop has ended. After destroy() there is nothing
+// left to do. GTK also quits the application by itself, for example at the end of
+// a desktop session, and then the shutdown tasks have not run yet. ShouldQuit is
+// not asked, because the application can no longer stay open. See #6774.
+func (a *linuxApp) mainLoopEnded() {
+	globalApplication.cleanup()
+	webview.CloseActiveRequests()
 }
 
 func (a *linuxApp) getAccentColor() string {
