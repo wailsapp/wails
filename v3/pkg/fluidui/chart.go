@@ -242,10 +242,24 @@ func (ui *UI) ChartSelection(id string) (ChartSelection, bool) {
 	return chartSelection(w.Chart, w.Chart.Selection.Index, w.Chart.Selection.Series)
 }
 
+// chartKey moves the selection, and speaks where it went: the chart keeps focus,
+// so a screen reader would otherwise hear nothing.
 func (ui *UI) chartKey(w *Widget, key Key) bool {
 	if w == nil || w.Kind != ChartKind || w.Chart == nil {
 		return false
 	}
+	var before ChartSelection
+	if w.Chart.Selection != nil {
+		before = *w.Chart.Selection
+	}
+	handled := ui.chartMove(w, key)
+	if s := w.Chart.Selection; handled && s != nil && *s != before {
+		ui.Announce(chartSpokenSelection(w.Chart, *s))
+	}
+	return handled
+}
+
+func (ui *UI) chartMove(w *Widget, key Key) bool {
 	c := w.Chart
 	if c.Type == ChartTreemap {
 		return ui.chartTreemapKey(w, key)

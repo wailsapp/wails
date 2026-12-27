@@ -259,7 +259,8 @@ func accessibilityRole(w *Widget) AccessibilityRole {
 		return AccessibilityButton
 	case CalendarKind:
 		return AccessibilityGrid
-	case ImageKind, AvatarKind:
+	// A chart is a picture of its data, which its description reads out.
+	case ImageKind, AvatarKind, ChartKind:
 		return AccessibilityImage
 	case SeparatorKind, resizableHandleKind:
 		return AccessibilitySeparator

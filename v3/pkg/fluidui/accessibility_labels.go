@@ -22,6 +22,16 @@ func (ui *UI) accessibilityText(w *Widget) (name, description string) {
 	if w.Kind == SpinnerKind && name == "" {
 		name = ui.Locale().Text("loading")
 	}
+	if w.Kind == ChartKind && w.Chart != nil {
+		if name == "" && (w.Accessibility == nil || w.Accessibility.Label == nil) {
+			if name = w.Chart.Title; name == "" {
+				name = ui.Locale().Text("chart")
+			}
+		}
+		if w.Accessibility == nil || w.Accessibility.Description == "" {
+			description = ui.chartAccessibilityDescription(w.Chart)
+		}
+	}
 	// These draw a description under their title, so it is read with it.
 	switch w.Kind {
 	case AlertKind, EmptyKind, ItemKind:
