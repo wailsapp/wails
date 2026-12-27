@@ -120,7 +120,7 @@ func (ui *UI) accessibilityNode(w *Widget) (AccessibilityNode, bool) {
 		n.Placeholder = w.Placeholder
 	}
 
-	if w.Loading != nil && w.Loading.Active || w.Accessibility != nil && w.Accessibility.Busy {
+	if w.Kind == SpinnerKind || w.Loading != nil && w.Loading.Active || w.Accessibility != nil && w.Accessibility.Busy {
 		n.Busy = true
 	}
 	if w.Kind == CheckboxKind || w.Kind == SwitchKind || w.Kind == RadioKind {
@@ -267,7 +267,8 @@ func accessibilityRole(w *Widget) AccessibilityRole {
 		return AccessibilityRadio
 	case SliderKind:
 		return AccessibilitySlider
-	case ProgressKind:
+	// A spinner is progress of an unknown amount.
+	case ProgressKind, SpinnerKind:
 		return AccessibilityProgress
 	case SwitchKind:
 		return AccessibilitySwitch

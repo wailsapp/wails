@@ -19,6 +19,9 @@ func (ui *UI) accessibilityText(w *Widget) (name, description string) {
 	if w.Kind == dialogCloseKind && name == "" {
 		name = ui.Locale().Text("close")
 	}
+	if w.Kind == SpinnerKind && name == "" {
+		name = ui.Locale().Text("loading")
+	}
 	// These draw a description under their title, so it is read with it.
 	switch w.Kind {
 	case AlertKind, EmptyKind, ItemKind:
