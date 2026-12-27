@@ -133,6 +133,7 @@ jobs:
         echo "New version: $NEW_VERSION"
 
     - name: Commit, tag, and push
+      id: push_tag
       if: steps.should_release.outputs.proceed == 'true' && github.event.inputs.dry_run != 'true'
       run: |
         NEW_VERSION="${{ steps.new_version.outputs.version }}"
@@ -151,17 +152,6 @@ jobs:
         git push origin "refs/tags/${NEW_VERSION}"
 
         echo "Pushed tag ${NEW_VERSION}"
-
-    # Merged as a merge commit, so the tagged commit becomes reachable from master.
-    - name: Sync release back to master
-      if: steps.should_release.outputs.proceed == 'true' && github.event.inputs.dry_run != 'true'
-      env:
-        GH_TOKEN: ${{ secrets.WAILS_REPO_TOKEN }}
-        NEW_VERSION: ${{ steps.new_version.outputs.version }}
-      run: |
-        bash .github/scripts/queue-automation-pr.sh automation/v2-release-sync \
-          "chore(v2): sync release ${NEW_VERSION} to master" \
-          "Opened by the v2 release workflow after publishing ${NEW_VERSION}. The release is already out."
 
     - name: Create GitHub Release
       if: steps.should_release.outputs.proceed == 'true' && github.event.inputs.dry_run != 'true'
@@ -191,6 +181,18 @@ jobs:
           --verify-tag \
           --fail-on-no-commits \
           --latest=false
+
+    # Merged as a merge commit, so the tagged commit becomes reachable from master.
+    - name: Sync release back to master
+      # Runs even if the GitHub release failed, and cannot stop it being made.
+      if: ${{ !cancelled() && steps.push_tag.outcome == 'success' }}
+      env:
+        GH_TOKEN: ${{ secrets.WAILS_REPO_TOKEN }}
+        NEW_VERSION: ${{ steps.new_version.outputs.version }}
+      run: |
+        bash .github/scripts/queue-automation-pr.sh automation/v2-release-sync \
+          "chore(v2): sync release ${NEW_VERSION} to master" \
+          "Opened by the v2 release workflow. ${NEW_VERSION} is tagged; this brings its release commit to master."
 
     - name: Dry run summary
       if: steps.should_release.outputs.proceed == 'true' && github.event.inputs.dry_run == 'true'
