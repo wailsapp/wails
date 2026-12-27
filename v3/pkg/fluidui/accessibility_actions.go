@@ -19,6 +19,10 @@ func (ui *UI) accessibilityActions(w *Widget) AccessibilityAction {
 		if w.Trigger != "" && ui.available(w) {
 			actions |= AccessibilityActivate
 		}
+	case ItemKind:
+		if w.pressableItem() && ui.available(w) {
+			actions |= AccessibilityActivate
+		}
 	case SliderKind:
 		if accessibilitySliderValid(w) {
 			actions |= AccessibilityIncrement | AccessibilityDecrement | AccessibilitySetValue

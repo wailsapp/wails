@@ -23,8 +23,14 @@ type PointerEvent struct {
 }
 
 func (w *Widget) acceptsInput() bool {
-	return w.customInteractive() || !isDecoration(w.Kind) || w.Draggable || w.OnPointer != nil || w.OnKey != nil ||
+	return w.customInteractive() || !isDecoration(w.Kind) || w.pressableItem() || w.Draggable || w.OnPointer != nil || w.OnKey != nil ||
 		w.Motion != nil && (w.Motion.Drag != nil || w.Motion.WhileHover.HasAny() || w.Motion.WhileTap.HasAny())
+}
+
+// pressableItem is an Item with a callback or an action. It is used as a button is,
+// where a plain Item is only read.
+func (w *Widget) pressableItem() bool {
+	return w.Kind == ItemKind && (w.OnEvent != nil || w.hasAction)
 }
 
 func (ui *UI) widgetPointer(target *Widget, phase PointerPhase, x, y float64, modifiers Modifiers) bool {

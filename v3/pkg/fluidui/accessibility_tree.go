@@ -264,7 +264,12 @@ func accessibilityRole(w *Widget) AccessibilityRole {
 		return AccessibilityProgress
 	case SwitchKind:
 		return AccessibilitySwitch
-	case TextKind, LabelKind, BadgeKind, KbdKind, EmptyKind, ItemKind, ButtonGroupTextKind, InputGroupTextKind:
+	case ItemKind:
+		if w.pressableItem() {
+			return AccessibilityButton
+		}
+		return AccessibilityText
+	case TextKind, LabelKind, BadgeKind, KbdKind, EmptyKind, ButtonGroupTextKind, InputGroupTextKind:
 		return AccessibilityText
 	case FlexKind, CardKind, ScrollAreaKind, CollapsibleKind, CollapsibleContentKind, ButtonGroupKind, ForceGraphKind, honeycombKind, ResizableKind, CommandKind:
 		return AccessibilityGroup

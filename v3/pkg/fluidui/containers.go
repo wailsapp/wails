@@ -855,6 +855,13 @@ func (ui *UI) drawDecoration(r *Renderer, w *Widget, s State) {
 	case EmptyKind:
 		r.EmptyWithIcons(b, w.Text, w.Content, w.componentIcons())
 	case ItemKind:
+		if w.pressableItem() && s.Hovered {
+			wash := .05
+			if ui.captured == w.ID && ui.pointerPressed {
+				wash = .1
+			}
+			r.Fill(b, r.Theme.Corner(RadiusSM), alpha(r.Theme.Foreground, wash))
+		}
 		r.ItemWithIcons(b, w.Text, w.Content, w.Variant, w.componentIcons())
 	case CustomKind:
 		if w.component != nil && w.component.paint != nil {

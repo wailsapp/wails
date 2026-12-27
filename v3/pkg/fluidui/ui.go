@@ -111,6 +111,8 @@ type Widget struct {
 	metrics   *Metrics
 	// pendingBinds are what an Element asked for, to connect once it is registered.
 	pendingBinds []func(view *UI, id string) error
+	// hasAction records that Do or DoWith gave the widget an action.
+	hasAction bool
 	// Source is optional author-supplied Go source metadata for the inspector.
 	Source SourceLocation
 	// TextInputSource supplies native composition for controller-owned editors.

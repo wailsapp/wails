@@ -364,6 +364,8 @@ func idNewEmpty(id, title string, props EmptyProps) Element {
 	return Element{Widget: &Widget{ID: id, Kind: EmptyKind, Text: title, Content: props.Description, Icon: props.Icon}}
 }
 
+// ItemProps configures an Item. An Item given OnClick, Do or an event handler is
+// pressable: it takes focus, answers Space and Enter, and reads as a button.
 type ItemProps struct {
 	Description, Icon string
 	Variant           Variant

@@ -370,6 +370,7 @@ func (e Element) connectAction(action Action) Element {
 	case !ok:
 		e.err = errors.Join(e.err, fmt.Errorf("a %s has no event to act on", e.Widget.Kind))
 	default:
+		e.Widget.hasAction = true
 		e.Widget.pendingBinds = append(e.Widget.pendingBinds, func(view *UI, id string) error {
 			action.Name = id
 			entry := &doEntry{view: view, action: action, event: event}
