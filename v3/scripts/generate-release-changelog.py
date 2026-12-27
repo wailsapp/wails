@@ -18,8 +18,10 @@ BREAKING = 'Breaking Changes'
 BREAKING_LABEL = 'breaking-change'
 INTERNAL = {'build', 'chore', 'ci', 'docs', 'style', 'test'}
 CONVENTIONAL = re.compile(r'^([a-z]+)(?:\([^)]*\))?(!?):\s*(.+)$', re.I)
-# A "## Breaking changes" section that only says there is none.
-NOT_BREAKING = re.compile(r'(?:none|no|n/?a|-)\.?', re.I)
+# A "## Breaking changes" section that only says there is none. A reason can
+# follow after a full stop ("None. `WithOpacity` stays."). After a comma or a
+# dash there is often an exception ("None, except ..."), so that is a note.
+NOT_BREAKING = re.compile(r'(?:none|no(?: breaking changes?)?|n/?a|-)(?:[.!](?:\s|\Z)|\Z)', re.I)
 # An HTML comment, a fenced block or a code span, whichever starts first: each can
 # contain the others as plain text. The closing fence has at least as many marks as
 # the opening; without one the block goes on to the end. A code span ends at the
@@ -168,7 +170,7 @@ def breaking_note(pr, bang):
     labels = {label['name'].lower() for label in pr.get('labels', [])}
     note = one_line(description_section(pr.get('body'), 'Breaking changes?'))
     visible = plain_body(pr.get('body'), fences=False)
-    if NOT_BREAKING.fullmatch(note):
+    if NOT_BREAKING.match(note):
         note = ''
     # A reference link needs its address, which is often at the end of the description.
     for label, address in LINK_ADDRESS.findall(visible) if note else ():
