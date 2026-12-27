@@ -99,6 +99,8 @@ func TestToolsBuildAsWakePlansTheProject(t *testing.T) {
 		t.Skip("Windows builds with cgo off whatever the project says")
 	}
 	t.Setenv("CGO_ENABLED", "") // the default is what a project that says nothing gets
+	t.Setenv("GOENV", "off")
+	t.Setenv("GOFLAGS", "")
 	// A native project that says nothing builds with cgo, as a webview project does. On
 	// Linux it loads GTK rather than linking it.
 	var tags []string
@@ -156,6 +158,10 @@ func TestTheTagOfTheWindowHostKeepsThoseInGOFLAGS(t *testing.T) {
 	spec.Environment = map[string]string{"GOFLAGS": "-tags=enterprise"}
 	_, err = (&manifestHandler{root: root}).compile(t.Context(), spec)
 	require.NoError(t, err)
+
+	// A computer without Go, which builds in a container.
+	t.Setenv("PATH", t.TempDir())
+	assert.Equal(t, []string{"enterprise"}, goFlagsTags(".", []string{"GOFLAGS=-tags=enterprise"}))
 }
 
 func TestToolsFallBackForAProjectWakeCannotPlan(t *testing.T) {

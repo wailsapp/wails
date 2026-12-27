@@ -125,8 +125,8 @@ func goFlagsTags(root string, environment []string) (tags []string) {
 	command := exec.Command("go", "env", "-json=false", "GOFLAGS") // GOFLAGS may ask for JSON
 	command.Dir, command.Env = root, mergeEnvironment(os.Environ(), environment)
 	output, err := command.Output()
-	if err != nil {
-		return nil // the build itself says what is wrong
+	if err != nil { // a build in a container needs no Go here
+		output = []byte(environmentValues(command.Env)["GOFLAGS"])
 	}
 	for _, flag := range goFlag.FindAllString(string(output), -1) {
 		name, value, _ := strings.Cut(strings.TrimLeft(flag, `"'`), "=")
