@@ -27,16 +27,19 @@ xcode-select --install
 Nothing else. No C compiler.
 
 [Linux]
-A C compiler, `pkg-config`, and the GTK 4 and WebKitGTK 6.0 development packages. On
-Ubuntu or Debian:
+A C compiler, and GTK 4, which a desktop already has. On Ubuntu or Debian:
 
 ```sh
-sudo apt install build-essential pkg-config libgtk-4-dev libwebkitgtk-6.0-dev
+sudo apt install build-essential libgtk-4-1
 ```
 
-On another distribution, `wails3 doctor` lists them, once `wails3` is installed.
+On another distribution, `wails3 doctor` says how to install the compiler, once `wails3` is
+installed.
 
 FluidUI windows require GTK 4.12 or newer (for example Debian 13 or Ubuntu 24.04+), so `wails3` refuses `-tags gtk3` in FluidUI projects.
+
+Only an application that shows a web view needs WebKitGTK 6.0 (`libwebkitgtk-6.0-4`), and
+only to run.
 
 @end
 
@@ -176,14 +179,25 @@ copy in the order they are tried.
 You can skip this until you want to build for another system.
 
 `wails3 build`, `wails3 dev` and Constructor build your project with cgo on macOS and
-Linux, as they do a web project, and without it on Windows. A plain `go build` works too.
+Linux, as they do a web project, and without it on Windows. On Linux they also set the
+experimental `fluidui` tag, which has your application load GTK 4 as it starts, and WebKitGTK
+only once it shows a web view. A plain `go build` works too, and on Linux needs that tag from
+you:
+
+```sh
+go build -tags fluidui .
+```
+
+Without the tag, the application is linked with GTK 4 and WebKitGTK as a web project is: it
+needs their development packages to build, and does not start where WebKitGTK is missing.
+
 Building for another system works as it does for a web project: from macOS or Linux with
 Docker or Podman, and from Windows only for Windows, since the containers do not run there.
 Constructor's **Tools** tab says what is missing.
 
-To build without cgo, with no C compiler or development packages, set `CGO_ENABLED: "0"`
-on each macOS and Linux target in `wails.yaml`. Phones always build with cgo, so it goes on
-the desktop targets rather than the whole build:
+To build without cgo, with no C compiler, set `CGO_ENABLED: "0"` on each macOS and Linux
+target in `wails.yaml`. Phones always build with cgo, so it goes on the desktop targets
+rather than the whole build:
 
 ```yaml
 targets:

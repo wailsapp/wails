@@ -60,7 +60,7 @@ wails3 version
 ```
 
 [Linux]
-You also need a C compiler and the GTK 4 and WebKitGTK 6.0 development packages. On Ubuntu or Debian: `sudo apt install build-essential pkg-config libgtk-4-dev libwebkitgtk-6.0-dev`.
+You also need a C compiler, and GTK 4, which a desktop already has. On Ubuntu or Debian: `sudo apt install build-essential libgtk-4-1`.
 
 ```bash
 export PATH="$(go env GOPATH)/bin:$PATH"

@@ -147,6 +147,10 @@ func TestAndroidAndLinuxSDKRequirements(t *testing.T) {
 		out.WriteString("---\n" + requirementLines(got))
 	}
 	golden(t, "sdk-requirements", out.String())
+	loads := pipeline.Plan{Nodes: map[pipeline.NodeKey]pipeline.Node{"a": node("fluidui")}}
+	if got := wakeLinuxSDKRequirements(t.Context(), loads); len(got) != 0 {
+		t.Errorf("a program that loads GTK needs %v to be compiled", got)
+	}
 }
 
 func TestWakeRequirementsHandlerGolden(t *testing.T) {

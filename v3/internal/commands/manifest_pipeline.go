@@ -1231,6 +1231,9 @@ func (h *manifestHandler) compile(ctx context.Context, s pipeline.CompileSpec) (
 		return h.compileIOS(ctx, s)
 	}
 	output := filepath.Join(h.root, filepath.FromSlash(s.Output))
+	if slices.Equal(s.Tags, []string{"fluidui"}) { // a development build that asked for no tags
+		s.Tags = append(goFlagsTags(h.root, h.environment), s.Tags...)
+	}
 	tool, args := compileGoArgs(s)
 	if s.TargetOS == "windows" && !s.Console {
 		overlay, err := h.windowsResourceOverlay(s)

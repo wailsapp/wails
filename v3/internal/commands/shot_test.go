@@ -12,6 +12,7 @@ import (
 
 	"github.com/wailsapp/wails/v3/internal/fluidui/uihost"
 	"github.com/wailsapp/wails/v3/internal/wake/manifest"
+	"github.com/wailsapp/wails/v3/internal/wake/pipeline"
 )
 
 // fakeApplication is a shell script standing in for a built application.
@@ -98,24 +99,53 @@ func TestToolsBuildAsWakePlansTheProject(t *testing.T) {
 		t.Skip("Windows builds with cgo off whatever the project says")
 	}
 	t.Setenv("CGO_ENABLED", "") // the default is what a project that says nothing gets
-	mode, pureGo, ok := plannedBackend(nativeToolProject(t, ""))
-	require.True(t, ok)
-	// A native project that says nothing builds with cgo, as a webview project does.
-	assert.Equal(t, "1", mode)
-	assert.False(t, pureGo)
+	// A native project that says nothing builds with cgo, as a webview project does. On
+	// Linux it loads GTK rather than linking it.
+	var tags []string
+	if runtime.GOOS == "linux" {
+		tags = []string{"-tags", "fluidui"}
+	}
+	for _, extra := range []string{"", "build:\n  environment:\n    CGO_ENABLED: \"1\"\n"} {
+		flags, environment := toolBackend(nativeToolProject(t, extra))
+		assert.Equal(t, tags, flags)
+		assert.Equal(t, []string{"CGO_ENABLED=1"}, environment)
+	}
 	declared := nativeToolProject(t, "build:\n  environment:\n    CGO_ENABLED: \"0\"\n")
-	mode, pureGo, ok = plannedBackend(declared)
+	mode, backend, ok := plannedBackend(declared)
 	require.True(t, ok)
 	assert.Equal(t, "0", mode)
-	assert.True(t, pureGo)
+	assert.Equal(t, "purego", backend)
 	flags, environment := toolBackend(declared)
 	assert.Equal(t, []string{"-tags", "purego"}, flags)
 	assert.Equal(t, []string{"CGO_ENABLED=0"}, environment)
-	if runtime.GOOS == "linux" {
-		mode, pureGo, _ = plannedBackend(nativeToolProject(t, "build:\n  environment:\n    CGO_ENABLED: \"1\"\n"))
-		assert.Equal(t, "1", mode)
-		assert.False(t, pureGo)
+}
+
+// Go drops the tags in GOFLAGS as soon as a command has -tags of its own.
+func TestTheTagOfTheWindowHostKeepsThoseInGOFLAGS(t *testing.T) {
+	t.Setenv("GOENV", "off")
+	for flags, want := range map[string][]string{
+		"":                     nil,
+		"-mod=mod":             nil,
+		"-tags=enterprise":     {"enterprise"},
+		"-trimpath --tags=a,b": {"a", "b"},
+		"'-tags=a' -mod=mod":   {"a"},
+	} {
+		t.Setenv("GOFLAGS", flags)
+		assert.Equal(t, want, goFlagsTags(".", nil), flags)
 	}
+
+	t.Setenv("GOFLAGS", "-tags=enterprise")
+	flags, _ := backendFlags(".", "1", "fluidui")
+	assert.Equal(t, []string{"-tags", "enterprise,fluidui"}, flags)
+	flags, _ = backendFlags(".", "1", "")
+	assert.Nil(t, flags)
+
+	// A development build of a project that does not compile without the tag.
+	root := nativeToolProject(t, "")
+	require.NoError(t, os.WriteFile(filepath.Join(root, "main.go"), []byte("package main\n\nfunc main() { edition() }\n"), 0o644))
+	require.NoError(t, os.WriteFile(filepath.Join(root, "edition.go"), []byte("//go:build enterprise\n\npackage main\n\nfunc edition() {}\n"), 0o644))
+	_, err := (&manifestHandler{root: root}).compile(t.Context(), pipeline.CompileSpec{TargetOS: runtime.GOOS, TargetArch: runtime.GOARCH, Output: ".wails/build/app", Console: true, Tags: []string{"fluidui"}})
+	require.NoError(t, err)
 }
 
 func TestToolsFallBackForAProjectWakeCannotPlan(t *testing.T) {

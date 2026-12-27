@@ -183,7 +183,7 @@ func finalizeTargetPlan(plan Plan, config manifest.Config, request Request, mult
 	if request.SkipBuild {
 		return planPrebuilt(plan, config, request, multiTarget)
 	}
-	if err := resolveCompileModes(&plan, request); err != nil {
+	if err := resolveCompileModes(&plan, request, config.Project.Native); err != nil {
 		return Plan{}, err
 	}
 	refineCompileInputs(&plan, config.Root)

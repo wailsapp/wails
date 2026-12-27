@@ -170,6 +170,28 @@ func TestModernNpmKeepsMissingDependencies(t *testing.T) {
 	}
 }
 
+// A native project is built with a C compiler, but not linked with GTK and WebKitGTK.
+func TestNativeProjectNeedsNoDevelopmentPackages(t *testing.T) {
+	sandbox(t, usernssandbox.Result{})
+	for _, compiler := range []string{" [installed]", ""} {
+		bin := newPath(t)
+		stub(t, bin, "apt", `case "$3" in
+build-essential) echo "$3/stable 12.9 amd64`+compiler+`";;
+*) echo "$3/stable 1.0 amd64";;
+esac`)
+		result, ok := map[string]string{}, true
+		checkPlatformDependencies(result, &ok, true)
+		for _, name := range []string{"gtk4", "webkitgtk-6.0", "pkg-config"} {
+			if !strings.HasPrefix(result[name], notNeededNative) {
+				t.Errorf("%s = %q", name, result[name])
+			}
+		}
+		if ok != (compiler != "") {
+			t.Errorf("ready=%t with gcc = %q", ok, result["gcc"])
+		}
+	}
+}
+
 func TestPlatformDependenciesWithoutPackageManagerPanics(t *testing.T) {
 	newPath(t)
 	defer func() {

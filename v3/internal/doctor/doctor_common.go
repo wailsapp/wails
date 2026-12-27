@@ -12,7 +12,7 @@ import (
 )
 
 // notNeededNative is how a native project (drawn by the GPU, with no web frontend)
-// hears about a tool only web projects and cgo builds use.
+// hears about what only web projects use.
 const notNeededNative = "[Not needed for this native project] "
 
 // checkCommonDependencies records shared dependencies without clearing earlier failures.
