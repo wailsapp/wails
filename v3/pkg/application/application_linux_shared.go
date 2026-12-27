@@ -12,7 +12,13 @@ func (a *linuxApp) GetFlags(options Options) map[string]any {
 }
 
 func (a *linuxApp) destroy() {
-	if !globalApplication.shouldQuit() {
+	// Once cleanup has started the application quits whatever ShouldQuit says, so it
+	// is not asked again: cleanup closes the windows, and closing the last one comes
+	// back here. That is also how a quit that GTK started reaches here.
+	globalApplication.shutdownLock.Lock()
+	quitting := globalApplication.performingShutdown
+	globalApplication.shutdownLock.Unlock()
+	if !quitting && !globalApplication.shouldQuit() {
 		return
 	}
 	globalApplication.cleanup()
