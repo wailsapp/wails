@@ -37,7 +37,9 @@ type Options struct {
 	GTKVersion                                                               int
 	// UpdateInfo is passed to linuxdeploy's AppImage plugin; it must emit a zsync sidecar.
 	UpdateInfo string
-	WebKit     bool
+	// GTK brings GTK and what it opens by itself, which a pure-Go program does not list
+	// among its libraries. WebKit brings GTK and WebKitGTK, with its helper processes.
+	GTK, WebKit bool
 	// GTKPlugin is the existing external plugin artifact, not a native replacement.
 	GTKPlugin  []byte
 	Tools      Tools

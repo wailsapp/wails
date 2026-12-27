@@ -2534,10 +2534,15 @@ func setLinuxExecutableMode(entry map[string]any) {
 	info["mode"] = 0o755
 }
 
-func setLinuxPackageDependencies(config map[string]any, spec pipeline.PackageSpec) {
+// setLinuxPackageDependencies keeps the stock dependencies of a package with a GUI, less
+// WebKitGTK when webKit is false, and replaces them with what the project declares.
+func setLinuxPackageDependencies(config map[string]any, spec pipeline.PackageSpec, webKit bool) {
 	if spec.Config.Dependencies == nil && packageUsesWebView(spec) {
 		if spec.Project.Native {
 			applyFluidUILinuxGTKFloor(config)
+		}
+		if !webKit {
+			removeLinuxWebKit(config)
 		}
 		return
 	}
@@ -2563,6 +2568,24 @@ func applyFluidUILinuxGTKFloor(config map[string]any) {
 	}
 	if arch, ok := overrides["archlinux"].(map[string]any); ok {
 		replaceLinuxDependency(arch, "gtk4", "gtk4>=4.12")
+	}
+}
+
+// removeLinuxWebKit takes WebKitGTK out of the stock dependencies.
+func removeLinuxWebKit(config map[string]any) {
+	removeLinuxDependency(config, "libwebkitgtk-6.0-4")
+	overrides, _ := config["overrides"].(map[string]any)
+	if rpm, ok := overrides["rpm"].(map[string]any); ok {
+		removeLinuxDependency(rpm, "webkitgtk6.0")
+	}
+	if arch, ok := overrides["archlinux"].(map[string]any); ok {
+		removeLinuxDependency(arch, "webkitgtk-6.0")
+	}
+}
+
+func removeLinuxDependency(section map[string]any, name string) {
+	if deps, ok := section["depends"].([]any); ok {
+		section["depends"] = slices.DeleteFunc(slices.Clone(deps), func(dep any) bool { return dep == name })
 	}
 }
 
@@ -2626,7 +2649,7 @@ func (h *manifestHandler) prepareLinuxPackageConfig(s pipeline.PackageSpec) (str
 	if s.Config.Section != "" {
 		config["section"] = s.Config.Section
 	}
-	setLinuxPackageDependencies(config, s)
+	setLinuxPackageDependencies(config, s, h.packageNeedsWebKit(s))
 	// The template lists the hicolor icons by their path in the project
 	// (./build/linux/icons/NxN.png). The project's own files are packaged when
 	// it has them all; otherwise all of them are generated from appicon.png
