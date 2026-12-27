@@ -26,7 +26,6 @@ func TestTypographyIsReadByScreenReaders(t *testing.T) {
 		Element{Widget: custom},
 	)
 	for id, want := range map[string]string{
-		"heading":            "Release notes",
 		"body":               "Everything that changed.",
 		"bubble::text":       "Are we still on?",
 		"message::author":    "Ada",
@@ -63,5 +62,37 @@ func TestTypographyAccessibilityFollowsTheCaller(t *testing.T) {
 	}
 	if _, name, _ := readText(view, "labelled"); name != label {
 		t.Errorf("labelled: name %q, want %q", name, label)
+	}
+}
+
+func TestTypographyHeadingsAreReadAsHeadings(t *testing.T) {
+	override := idNewTypography("override", "Not a heading here", TypographyProps{Style: Heading2})
+	override.Widget.Accessibility = &AccessibilityOptions{Role: AccessibilityText}
+	view := testUI(t,
+		idNewTypography("h1", "Release notes", TypographyProps{Style: Heading1}),
+		idNewTypography("h2", "Fixes", TypographyProps{Style: Heading2}),
+		idNewTypography("h3", "Linux", TypographyProps{Style: Heading3}),
+		idNewTypography("h4", "Wayland", TypographyProps{Style: Heading4}),
+		idNewTypography("lead", "A lead paragraph.", TypographyProps{Style: Lead}),
+		override,
+	)
+	// A theme change clears what typography has wrapped; the level must survive.
+	view.byID["h1"].component.state.(*typographyWrapCache).clear()
+	nodes := map[string]AccessibilityNode{}
+	for _, node := range view.AccessibilityTree() {
+		nodes[node.WidgetID] = node
+	}
+	for id, level := range map[string]int{"h1": 1, "h2": 2, "h3": 3, "h4": 4} {
+		if node := nodes[id]; node.Role != AccessibilityHeading || node.Level != level || node.Name == "" {
+			t.Errorf("%s: read as %q %q at level %d, want a heading at level %d", id, node.Role, node.Name, node.Level, level)
+		}
+	}
+	for _, id := range []string{"lead", "override"} {
+		if node := nodes[id]; node.Role != AccessibilityText || node.Level != 0 {
+			t.Errorf("%s: read as %q at level %d, want plain text", id, node.Role, node.Level)
+		}
+	}
+	if found, err := view.InspectElement("h2"); err != nil || found.Role != AccessibilityHeading {
+		t.Errorf("inspecting h2 gives role %q (%v), want heading", found.Role, err)
 	}
 }

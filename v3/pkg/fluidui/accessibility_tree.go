@@ -117,6 +117,9 @@ func (ui *UI) accessibilityNode(w *Widget) (AccessibilityNode, bool) {
 	}
 	n.Offscreen = n.VisibleBounds.W <= 0 || n.VisibleBounds.H <= 0
 	n.Name, n.Description = ui.accessibilityText(w)
+	if role == AccessibilityHeading {
+		n.Level = typographyHeading(w)
+	}
 	if role == AccessibilityTextField || role == AccessibilityTextArea || role == AccessibilityComboBox {
 		n.Placeholder = w.Placeholder
 	}
@@ -236,6 +239,9 @@ func accessibilityRole(w *Widget) AccessibilityRole {
 	// Typography is painted as a custom widget but is prose to a reader. A custom
 	// element speaks for itself, and blank text has nothing to say.
 	if w.Kind == CustomKind && w.custom == nil && isTypography(w) && strings.TrimSpace(w.Text) != "" {
+		if typographyHeading(w) > 0 {
+			return AccessibilityHeading
+		}
 		return AccessibilityText
 	}
 	switch w.Kind {

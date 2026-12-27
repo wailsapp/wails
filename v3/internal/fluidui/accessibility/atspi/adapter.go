@@ -504,6 +504,8 @@ func nativeRole(role fluidui.AccessibilityRole) (uint32, string) {
 		return 42, "progress bar"
 	case fluidui.AccessibilityText:
 		return 29, "label"
+	case fluidui.AccessibilityHeading:
+		return 83, "heading"
 	case fluidui.AccessibilityGroup:
 		return 39, "panel"
 	default:

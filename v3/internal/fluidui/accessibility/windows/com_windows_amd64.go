@@ -405,6 +405,8 @@ func property(n fluidui.AccessibilityNode, id uint32) (variant, uintptr) {
 		return intVariant(int32(n.SetSize)), sOK
 	case 30154:
 		return intVariant(int32(n.Level)), sOK
+	case 30173:
+		return intVariant(headingLevel(n)), sOK
 	case 30034:
 		return boolVariant(patternIndex(n, 10004) >= 0), sOK
 	case 30035:
