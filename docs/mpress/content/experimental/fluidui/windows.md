@@ -168,6 +168,9 @@ A web window can sit beside these. `app.Window.NewWithOptions` opens one in the 
 application, `app.Event.Emit` reaches both, and `app.Event.On` hears both. Calls that
 need a web page, such as `ExecJS` or `SetURL`, do nothing on a FluidUI window and log a warning.
 
+On Linux a web window needs WebKitGTK, which your packages then have to
+[ask for](/experimental/fluidui/build/#what-linux-packages-ask-for).
+
 ## Beyond the window
 
 Everything around the window is Wails, so the Wails documentation applies. This is a whole

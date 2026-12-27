@@ -121,7 +121,7 @@ func targets(section, key string) []string { return []string{"targets", section,
 
 func dependencies(format string) Field {
 	return Field{ID: format + ".dependencies", Label: "Dependencies", Tip: "Packages this one asks the system for, with commas between", Kind: List,
-		Places: pkg(format, "dependencies"), Global: targets(format, "dependencies"), BuiltIn: "GTK and WebKitGTK"}
+		Places: pkg(format, "dependencies"), Global: targets(format, "dependencies"), BuiltIn: "GTK, and WebKitGTK if used"}
 }
 
 var maintainerPlaces = []Place{
