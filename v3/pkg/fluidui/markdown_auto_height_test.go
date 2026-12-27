@@ -83,6 +83,41 @@ func TestMarkdownAutoHeightMeasuresAgainOnWidthAndText(t *testing.T) {
 	}
 }
 
+func TestMarkdownMaxWidthKeepsTheLayoutOfAnUnchangedView(t *testing.T) {
+	ui := NewUI()
+	var view *MarkdownView
+	message := idNewMarkdownView("md", MarkdownViewOptions{Text: strings.Repeat("Some **Markdown** text. ", 40), AutoHeight: true}).Into(&view)
+	if err := ui.AddTree(idNewMessageScroller("chat", MessageScrollerOptions{MaxWidth: 300, Messages: []Element{message}}).Size(640, 300)); err != nil {
+		t.Fatal(err)
+	}
+	layout := func() *markdownLayout {
+		t.Helper()
+		if err := ui.Layout(Rect{W: 640, H: 300}); err != nil {
+			t.Fatal(err)
+		}
+		if bounds, _ := ui.Bounds("md"); bounds.W != view.layout.width || bounds.H != view.layout.height {
+			t.Fatalf("bounds %v, layout %v x %v", bounds, view.layout.width, view.layout.height)
+		}
+		return view.layout
+	}
+	first := layout()
+	if layout() != first {
+		t.Fatal("an unchanged view was laid out again")
+	}
+	if err := ui.SetTextScale(1.5); err != nil {
+		t.Fatal(err)
+	}
+	if layout() == first {
+		t.Fatal("the layout of the old text scale was kept")
+	}
+	if err := view.SetText("One line."); err != nil {
+		t.Fatal(err)
+	}
+	if changed := layout(); changed == first || changed.height >= first.height {
+		t.Fatalf("after SetText the height is %v, was %v", changed.height, first.height)
+	}
+}
+
 func TestMarkdownAutoHeightKeepsLinksTablesSelectionAndAccessibility(t *testing.T) {
 	backend := &markdownPaintRecorder{recordingGPU: &recordingGPU{width: 480, height: 600, scale: 1, opacity: 1}}
 	r, err := newGPURenderer(480, 600, 1, NeutralLight(), backend)

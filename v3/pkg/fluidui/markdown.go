@@ -48,6 +48,7 @@ type MarkdownView struct {
 	document markdownDocument
 	dirty    bool
 	layout   *markdownLayout
+	previous *markdownLayout // the layout of the width measured before layout's
 	onLink   func(string)
 
 	linkWidgets []*Widget
@@ -447,8 +448,20 @@ func (v *MarkdownView) measure(ui *UI, _ *Widget, width, _ float64) (float64, fl
 	if !finite(width) || width <= 0 {
 		width = 640
 	}
-	if v.dirty || v.layout == nil || math.Abs(v.layout.width-width) > .5 {
-		v.layout = v.buildLayout(ui, width)
+	fits := func(l *markdownLayout) bool {
+		return l != nil && math.Abs(l.width-width) <= .5 && l.textScale == ui.TextScale()
+	}
+	if v.dirty {
+		v.layout, v.previous = nil, nil
+	}
+	if !fits(v.layout) {
+		// A MaxWidth makes each pass measure at the full and at the limited
+		// width. Keeping both layouts saves building them again every time.
+		if fits(v.previous) {
+			v.layout, v.previous = v.previous, v.layout
+		} else {
+			v.layout, v.previous = v.buildLayout(ui, width), v.layout
+		}
 		v.dirty = false
 		v.clampSelection()
 	}
@@ -667,6 +680,7 @@ type markdownImage struct {
 }
 
 type markdownLayout struct {
+	textScale     float64
 	width, height float64
 	boxes         []markdownBox
 	lines         []markdownLine
@@ -723,7 +737,7 @@ type markdownLayoutContext struct {
 }
 
 func (v *MarkdownView) buildLayout(ui *UI, width float64) *markdownLayout {
-	layout := &markdownLayout{width: width, links: make([]markdownLink, len(v.document.links))}
+	layout := &markdownLayout{width: width, textScale: ui.TextScale(), links: make([]markdownLink, len(v.document.links))}
 	for i, link := range v.document.links {
 		layout.links[i] = markdownLink{url: link.url, label: link.label}
 	}
