@@ -1,6 +1,7 @@
 package gpudraw
 
 import (
+	"bytes"
 	"io"
 	"log"
 	"os"
@@ -53,13 +54,62 @@ func TestMayHaveColor(t *testing.T) {
 		"../assets/Inter.ttf":                       false,
 		"missing.ttf":                               false,
 	} {
-		for range 2 { // read, then remembered
-			if got := f.mayHaveColor(fontscan.Location{File: path}); got != want {
-				t.Errorf("%s: %v, want %v", path, got, want)
-			}
+		location := fontscan.Location{File: path}
+		if got := f.mayHaveColor(location); got != want {
+			t.Errorf("%s: %v, want %v", path, got, want)
 		}
+		file := FontFile{Path: path}
+		f.color[file] = !want // the second lookup must return what is remembered
+		if got := f.mayHaveColor(location); got == want {
+			t.Errorf("%s: read again instead of remembered", path)
+		}
+		f.color[file] = want
 	}
 	if len(f.color) != 6 {
 		t.Errorf("remembered %d fonts, want 6", len(f.color))
+	}
+}
+
+// A coloured glyph must win over an earlier font without colour, whichever bitmap tables hold it.
+func TestEmojiPrefersColorBitmaps(t *testing.T) {
+	mono, err := os.ReadFile("../assets/Inter.ttf")
+	if err != nil {
+		t.Fatal(err)
+	}
+	color, err := os.ReadFile("../gpu/text/testdata/chromacheck-cbdt.ttf")
+	if err != nil {
+		t.Fatal(err)
+	}
+	// Move its only character from U+E903 to "™", which Inter has too.
+	segment := []byte("\xe9\x03\xff\xff\x00\x00\xe9\x03\xff\xff\x16\xfe")
+	if bytes.Count(color, segment) != 1 {
+		t.Fatal("the test font has another character map")
+	}
+	color = bytes.Replace(color, segment, []byte("\x21\x22\xff\xff\x00\x00\x21\x22\xff\xff\xde\xdf"), 1)
+	for _, tables := range [][2]string{{"CBLC", "CBDT"}, {"EBLC", "EBDT"}, {"bloc", "bdat"}} {
+		t.Run(tables[1], func(t *testing.T) {
+			renamed := bytes.Replace(color, []byte("CBLC"), []byte(tables[0]), 1)
+			renamed = bytes.Replace(renamed, []byte("CBDT"), []byte(tables[1]), 1)
+			f := fallbackTestCache(t).fallback
+			clear(f.files)
+			f.system = fontscan.NewFontMap(log.New(io.Discard, "", 0))
+			dir := t.TempDir()
+			runes := fontscan.RuneSet{}
+			runes.Add('™')
+			for _, file := range []struct {
+				name string
+				data []byte
+			}{{"mono.ttf", mono}, {"color.ttf", renamed}} {
+				path := filepath.Join(dir, file.name)
+				if err := os.WriteFile(path, file.data, 0o600); err != nil {
+					t.Fatal(err)
+				}
+				f.footprints = append(f.footprints, fontscan.Footprint{Location: fontscan.Location{File: path}, Runes: runes, Aspect: font.Aspect{Weight: 400}})
+			}
+			source := f.chooseSystem([]rune("™\ufe0f"), "", 400, true)
+			if source == nil || source != f.files[FontFile{Path: filepath.Join(dir, "color.ttf")}] {
+				t.Fatal("the coloured glyph was not chosen")
+			}
+		})
 	}
 }

@@ -290,7 +290,11 @@ func (f *fontFallback) mayHaveColor(location fontscan.Location) bool {
 	return color
 }
 
-var colorTables = []ot.Tag{ot.MustNewTag("COLR"), ot.MustNewTag("CBDT"), ot.MustNewTag("sbix"), ot.MustNewTag("SVG ")}
+// The renderer also draws PNG glyphs from EBDT and bdat in colour.
+var colorTables = []ot.Tag{
+	ot.MustNewTag("COLR"), ot.MustNewTag("CBDT"), ot.MustNewTag("EBDT"), ot.MustNewTag("bdat"),
+	ot.MustNewTag("sbix"), ot.MustNewTag("SVG "),
+}
 
 func (f *fontFallback) sourceForSystemFace(face *font.Face) *text.GoTextFaceSource {
 	if face == nil || face.Font == nil {
