@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "name": "Customer",
+  "table": "customers",
+  "fields": [
+    {
+      "id": "id",
+      "name": "ID",
+      "type": "int",
+      "key": true
+    },
+    {
+      "id": "name",
+      "name": "Name",
+      "type": "string",
+      "required": true
+    },
+    {
+      "id": "phone",
+      "name": "Phone",
+      "type": "string"
+    },
+    {
+      "id": "email",
+      "name": "Email",
+      "type": "string"
+    }
+  ],
+  "samples": [
+    {
+      "email": "ada.lovelace@example.com",
+      "id": 1,
+      "name": "Ada Lovelace",
+      "phone": "07700 900001"
+    },
+    {
+      "email": "grace.hopper@example.com",
+      "id": 2,
+      "name": "Grace Hopper",
+      "phone": "07700 900002"
+    },
+    {
+      "email": "alan.turing@example.com",
+      "id": 3,
+      "name": "Alan Turing",
+      "phone": "07700 900003"
+    },
+    {
+      "email": "katherine.johnson@example.com",
+      "id": 4,
+      "name": "Katherine Johnson",
+      "phone": "07700 900004"
+    },
+    {
+      "email": "linus.torvalds@example.com",
+      "id": 5,
+      "name": "Linus Torvalds",
+      "phone": "07700 900005"
+    },
+    {
+      "email": "margaret.hamilton@example.com",
+      "id": 6,
+      "name": "Margaret Hamilton",
+      "phone": "07700 900006"
+    }
+  ]
+}

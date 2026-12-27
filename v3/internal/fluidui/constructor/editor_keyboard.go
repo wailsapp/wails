@@ -9,10 +9,13 @@ func (e *Editor) key(key fluidui.Key, mods fluidui.Modifiers) bool {
 	if e.tour.key(key) {
 		return true
 	}
+	if e.commandPaletteKey(key, mods) {
+		return true
+	}
 	if e.start != nil {
 		return false // nothing here is a document, and Escape must not unzoom the canvas
 	}
-	if e.debug.key(key, mods) || e.stageKey(key, mods) || e.canvasKey(key, mods) || e.codeKey(key, mods) || e.fileKey(key, mods) {
+	if e.debug.key(key, mods) || e.problemKey(key, mods) || e.stageKey(key, mods) || e.canvasKey(key, mods) || e.codeKey(key, mods) || e.fileKey(key, mods) {
 		return true
 	}
 	if key == fluidui.KeyEscape && e.cancelWireDrag() {
@@ -39,7 +42,14 @@ func (e *Editor) key(key fluidui.Key, mods fluidui.Modifiers) bool {
 		return true
 	}
 	if e.Preview {
-		return false
+		// Undo and Redo step through what was done in Preview's data, unless a field
+		// has the focus, whose typing they undo.
+		focus := e.focusedWidget().Kind
+		typing := focus == fluidui.InputKind || focus == fluidui.TextareaKind
+		return primary && !typing && e.previewRun.running() && (key == fluidui.KeyZ || key == fluidui.KeyY) && e.documentShortcut(key, mods.Shift)
+	}
+	if e.canvasTabKey(key, mods) {
+		return true
 	}
 	focus := e.focusedWidget()
 	textInput := focus.Kind == fluidui.InputKind || focus.Kind == fluidui.TextareaKind
@@ -53,6 +63,9 @@ func (e *Editor) key(key fluidui.Key, mods fluidui.Modifiers) bool {
 	canvas := focus.ID == "" || strings.HasPrefix(focus.ID, "design-hit:") || focus.ID == layersTree
 	if !canvas {
 		return false
+	}
+	if e.canvasNavigationKey(key, mods, focus.ID) {
+		return true
 	}
 	if key == fluidui.KeySpace && focus.ID != layersTree && e.onCanvas() && !e.Preview {
 		e.canvas.SetGrab(true)
@@ -110,6 +123,16 @@ func (e *Editor) stageKey(key fluidui.Key, mods fluidui.Modifiers) bool {
 		}
 	}
 	return false
+}
+
+// focusedID is the ID of the widget with focus, or "" when none has it. It asks the
+// interface directly: focusedWidget describes every widget to find the one.
+func (e *Editor) focusedID() string {
+	id := e.UI.Focused()
+	if _, ok := e.UI.Lookup(id); !ok {
+		return ""
+	}
+	return id
 }
 
 func (e *Editor) focusedWidget() fluidui.WidgetInfo {

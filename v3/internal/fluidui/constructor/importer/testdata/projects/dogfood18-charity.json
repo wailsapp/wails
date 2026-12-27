@@ -1,0 +1,562 @@
+{
+  "config": {
+    "currency": "GBP"
+  },
+  "database": {
+    "tables": [
+      {
+        "columns": [
+          {
+            "name": "name",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "format": "money",
+            "min": 0,
+            "name": "target",
+            "required": true,
+            "type": "real"
+          },
+          {
+            "name": "ends_on",
+            "type": "date"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "sum(donations.amount)",
+            "label": "Raised",
+            "name": "raised"
+          },
+          {
+            "computed": "raised / target",
+            "label": "% of target",
+            "name": "percent_of_target"
+          },
+          {
+            "computed": "sum(donations.amount where gift_aid_eligible) * 0.25",
+            "label": "Gift aid",
+            "name": "gift_aid"
+          }
+        ],
+        "id": "campaigns",
+        "sampleRows": [
+          {
+            "name": "Winter Shelter Appeal",
+            "target": 5000,
+            "ends_on": "2026-03-31"
+          },
+          {
+            "name": "Clean Water Wells",
+            "target": 12000,
+            "ends_on": "2026-06-30"
+          },
+          {
+            "name": "Library Books",
+            "target": 2000,
+            "ends_on": "2026-02-28"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "name",
+            "type": "text"
+          },
+          {
+            "name": "email",
+            "type": "text"
+          },
+          {
+            "name": "address",
+            "type": "text"
+          },
+          {
+            "default": "false",
+            "name": "gift_aid_declared",
+            "type": "boolean"
+          }
+        ],
+        "id": "donors",
+        "sampleRows": [
+          {
+            "name": "Ada Lovelace",
+            "email": "ada@example.com",
+            "address": "12 St James Sq, London",
+            "gift_aid_declared": true
+          },
+          {
+            "name": "Grace Hopper",
+            "email": "grace@example.com",
+            "address": "4 Harbour Rd, Bristol",
+            "gift_aid_declared": false
+          },
+          {
+            "name": "Alan Turing",
+            "email": "alan@example.com",
+            "address": "9 Bletchley Ln, Milton Keynes",
+            "gift_aid_declared": true
+          },
+          {
+            "name": "Katherine Johnson",
+            "email": "katherine@example.com",
+            "address": "7 Orbit Way, Leeds",
+            "gift_aid_declared": true
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "donor",
+            "references": "donors",
+            "required": true,
+            "type": "reference"
+          },
+          {
+            "name": "campaign",
+            "references": "campaigns",
+            "type": "reference"
+          },
+          {
+            "exclusiveMin": 0,
+            "format": "money",
+            "name": "amount",
+            "required": true,
+            "type": "real"
+          },
+          {
+            "default": "now",
+            "name": "given_on",
+            "type": "date"
+          },
+          {
+            "default": "false",
+            "name": "gift_aid_eligible",
+            "type": "boolean"
+          },
+          {
+            "default": "false",
+            "name": "thanked",
+            "type": "boolean"
+          }
+        ],
+        "id": "donations",
+        "sampleRows": [
+          {
+            "donor": 1,
+            "campaign": 1,
+            "amount": 250,
+            "given_on": "2026-03-02",
+            "gift_aid_eligible": true,
+            "thanked": true
+          },
+          {
+            "donor": 2,
+            "campaign": 1,
+            "amount": 1000,
+            "given_on": "2026-03-10",
+            "gift_aid_eligible": false,
+            "thanked": false
+          },
+          {
+            "donor": 3,
+            "campaign": 2,
+            "amount": 500,
+            "given_on": "2026-03-12",
+            "gift_aid_eligible": true,
+            "thanked": false
+          },
+          {
+            "donor": 4,
+            "campaign": 2,
+            "amount": 75,
+            "given_on": "2026-03-15",
+            "gift_aid_eligible": true,
+            "thanked": true
+          },
+          {
+            "donor": 1,
+            "campaign": 3,
+            "amount": 120,
+            "given_on": "2026-02-20",
+            "gift_aid_eligible": true,
+            "thanked": true
+          },
+          {
+            "donor": 2,
+            "campaign": 3,
+            "amount": 1500,
+            "given_on": "2026-02-25",
+            "gift_aid_eligible": false,
+            "thanked": true
+          },
+          {
+            "donor": 3,
+            "campaign": 1,
+            "amount": 40,
+            "given_on": "2026-03-17",
+            "gift_aid_eligible": true,
+            "thanked": false
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "donor",
+            "references": "donors",
+            "required": true,
+            "type": "reference"
+          },
+          {
+            "name": "campaign",
+            "references": "campaigns",
+            "type": "reference"
+          },
+          {
+            "exclusiveMin": 0,
+            "format": "money",
+            "name": "amount",
+            "required": true,
+            "type": "real"
+          },
+          {
+            "default": "1",
+            "max": 28,
+            "min": 1,
+            "name": "day_of_month",
+            "type": "integer"
+          },
+          {
+            "default": "true",
+            "name": "active",
+            "type": "boolean"
+          },
+          {
+            "default": "false",
+            "name": "gift_aid_eligible",
+            "type": "boolean"
+          }
+        ],
+        "id": "pledges",
+        "sampleRows": [
+          {
+            "donor": 1,
+            "campaign": 2,
+            "amount": 25,
+            "day_of_month": 5,
+            "active": true,
+            "gift_aid_eligible": true
+          },
+          {
+            "donor": 4,
+            "campaign": 1,
+            "amount": 10,
+            "day_of_month": 20,
+            "active": true,
+            "gift_aid_eligible": true
+          },
+          {
+            "donor": 2,
+            "campaign": 2,
+            "amount": 50,
+            "day_of_month": 1,
+            "active": false,
+            "gift_aid_eligible": false
+          }
+        ]
+      }
+    ]
+  },
+  "events": [],
+  "menus": [],
+  "name": "Blank",
+  "rules": [
+    {
+      "actions": [
+        {
+          "params": {
+            "args": [
+              {
+                "where": "active"
+              }
+            ],
+            "each": true,
+            "method": "FindAll",
+            "service": "pledges"
+          },
+          "then": [
+            {
+              "params": {
+                "args": [
+                  {
+                    "donor": "${row.donor}",
+                    "campaign": "${row.campaign}",
+                    "amount": "${row.amount}",
+                    "given_on": "${= add_days(event.date, row.day_of_month - 1)}",
+                    "gift_aid_eligible": "${row.gift_aid_eligible}",
+                    "thanked": false
+                  }
+                ],
+                "method": "Create",
+                "service": "donations"
+              },
+              "type": "service.call"
+            }
+          ],
+          "type": "service.call"
+        }
+      ],
+      "enabled": true,
+      "id": "rule-1",
+      "name": "Monthly pledges",
+      "trigger": {
+        "params": {
+          "at": "08:00",
+          "every": "month",
+          "on": 1
+        },
+        "type": "schedule"
+      }
+    }
+  ],
+  "services": [],
+  "theme": {
+    "accent": "#5268e8",
+    "radius": 8
+  },
+  "version": 1,
+  "windows": [
+    {
+      "centered": true,
+      "height": 600,
+      "id": "main",
+      "kind": "main",
+      "main": true,
+      "name": "Main",
+      "resizable": true,
+      "root": {
+        "children": [
+          {
+            "id": "heading",
+            "name": "Heading",
+            "props": {
+              "level": 1,
+              "size": "2",
+              "text": "Blank"
+            },
+            "type": "heading"
+          },
+          {
+            "children": [
+              {
+                "id": "stat_1",
+                "name": "Total donated stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "sum",
+                    "column": "amount",
+                    "source": "donations"
+                  },
+                  "label": "Total donated",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_2",
+                "name": "Total gift aid stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "sum",
+                    "column": "gift_aid",
+                    "source": "campaigns"
+                  },
+                  "label": "Total gift aid",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_3",
+                "name": "Donations not thanked stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "count",
+                    "source": "donations",
+                    "where": "not thanked"
+                  },
+                  "label": "Donations not thanked",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              }
+            ],
+            "id": "grid_1",
+            "name": "Grid",
+            "props": {
+              "align": "stretch",
+              "columns": 3,
+              "gap": "12px",
+              "padding": "0"
+            },
+            "type": "grid"
+          },
+          {
+            "id": "table_3",
+            "name": "Pledges table",
+            "props": {
+              "columns": [
+                "Donor",
+                "Campaign",
+                "Amount",
+                "Day of month",
+                "Gift aid eligible"
+              ],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "Monthly pledges",
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortDesc": false,
+              "source": "pledges",
+              "striped": false,
+              "where": "active"
+            },
+            "type": "table"
+          },
+          {
+            "id": "table_1",
+            "name": "Campaigns table",
+            "props": {
+              "columns": [
+                "Campaign = name",
+                "Target",
+                "Raised",
+                "% of target",
+                "Gift aid",
+                "Ends on"
+              ],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "Campaigns",
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortDesc": false,
+              "source": "campaigns",
+              "striped": false
+            },
+            "type": "table"
+          },
+          {
+            "id": "table_2",
+            "name": "Donations table",
+            "props": {
+              "columns": [
+                "Donor",
+                "Campaign",
+                "Amount",
+                "Given on",
+                "Gift aid eligible"
+              ],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "Donations not thanked",
+              "rowActions": [
+                "thanked = Thanked"
+              ],
+              "rowActionsSet": {
+                "thanked": {
+                  "thanked": "true"
+                }
+              },
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortDesc": false,
+              "source": "donations",
+              "striped": false,
+              "where": "not thanked"
+            },
+            "type": "table"
+          },
+          {
+            "id": "database-form_1",
+            "name": "Donations form",
+            "props": {
+              "gap": "12px",
+              "hideSelfFilling": true,
+              "prefill": true,
+              "source": "donations",
+              "submitLabel": "Record",
+              "title": "Record a donation"
+            },
+            "type": "database-form"
+          },
+          {
+            "id": "database-form_2",
+            "name": "Campaigns form",
+            "props": {
+              "gap": "12px",
+              "hideSelfFilling": true,
+              "prefill": true,
+              "source": "campaigns",
+              "submitLabel": "Add campaign",
+              "title": "New campaign"
+            },
+            "type": "database-form"
+          },
+          {
+            "id": "database-form_3",
+            "name": "Donors form",
+            "props": {
+              "gap": "12px",
+              "hideSelfFilling": true,
+              "prefill": true,
+              "source": "donors",
+              "submitLabel": "Add donor",
+              "title": "New donor"
+            },
+            "type": "database-form"
+          },
+          {
+            "id": "database-form_4",
+            "name": "Pledges form",
+            "props": {
+              "gap": "12px",
+              "hideSelfFilling": true,
+              "prefill": true,
+              "source": "pledges",
+              "submitLabel": "Add pledge",
+              "title": "New pledge"
+            },
+            "type": "database-form"
+          }
+        ],
+        "id": "page",
+        "name": "Page",
+        "props": {
+          "gap": "16px",
+          "padding": "32px"
+        },
+        "type": "page"
+      },
+      "title": "Blank",
+      "width": 800
+    }
+  ]
+}

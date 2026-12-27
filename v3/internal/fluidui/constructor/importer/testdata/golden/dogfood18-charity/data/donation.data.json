@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "name": "Donation",
+  "table": "donations",
+  "fields": [
+    {
+      "id": "id",
+      "name": "ID",
+      "type": "int",
+      "key": true
+    },
+    {
+      "id": "donor",
+      "name": "Donor",
+      "type": "int",
+      "references": "donor",
+      "required": true
+    },
+    {
+      "id": "campaign",
+      "name": "Campaign",
+      "type": "int",
+      "references": "campaign"
+    },
+    {
+      "id": "amount",
+      "name": "Amount",
+      "type": "money",
+      "required": true,
+      "currency": "GBP",
+      "exclusiveMin": 0
+    },
+    {
+      "id": "given_on",
+      "name": "GivenOn",
+      "type": "time",
+      "default": "today"
+    },
+    {
+      "id": "gift_aid_eligible",
+      "name": "GiftAidEligible",
+      "type": "bool",
+      "default": "false"
+    },
+    {
+      "id": "thanked",
+      "name": "Thanked",
+      "type": "bool",
+      "default": "false"
+    }
+  ],
+  "samples": [
+    {
+      "amount": 250,
+      "campaign": 1,
+      "donor": 1,
+      "gift_aid_eligible": true,
+      "given_on": "2026-03-02",
+      "id": 1,
+      "thanked": true
+    },
+    {
+      "amount": 1000,
+      "campaign": 1,
+      "donor": 2,
+      "gift_aid_eligible": false,
+      "given_on": "2026-03-10",
+      "id": 2,
+      "thanked": false
+    },
+    {
+      "amount": 500,
+      "campaign": 2,
+      "donor": 3,
+      "gift_aid_eligible": true,
+      "given_on": "2026-03-12",
+      "id": 3,
+      "thanked": false
+    },
+    {
+      "amount": 75,
+      "campaign": 2,
+      "donor": 4,
+      "gift_aid_eligible": true,
+      "given_on": "2026-03-15",
+      "id": 4,
+      "thanked": true
+    },
+    {
+      "amount": 120,
+      "campaign": 3,
+      "donor": 1,
+      "gift_aid_eligible": true,
+      "given_on": "2026-02-20",
+      "id": 5,
+      "thanked": true
+    },
+    {
+      "amount": 1500,
+      "campaign": 3,
+      "donor": 2,
+      "gift_aid_eligible": false,
+      "given_on": "2026-02-25",
+      "id": 6,
+      "thanked": true
+    },
+    {
+      "amount": 40,
+      "campaign": 1,
+      "donor": 3,
+      "gift_aid_eligible": true,
+      "given_on": "2026-03-17",
+      "id": 7,
+      "thanked": false
+    }
+  ]
+}

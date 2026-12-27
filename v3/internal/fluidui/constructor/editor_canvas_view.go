@@ -32,6 +32,7 @@ func (e *Editor) mountCanvas(host string) error {
 	root.DropTypes, root.CanDrop = nodeDropTypes, e.canvasAccepts
 	e.canvas, e.widgets[canvasScroll] = canvas, root
 	firm(root)
+	named(root, "Design canvas") // it takes focus for its keys, so a screen reader says what it is
 	e.canvasFitted = true
 	box := &fluidui.Widget{ID: canvasWindow, Parent: canvasScroll, Kind: fluidui.FlexKind, Flex: &fluidui.FlexStyle{}}
 	if err := e.UI.Add(box); err != nil {

@@ -31,6 +31,9 @@ type FieldRules struct {
 	Format string
 	// Number accepts only numbers, as Min, Max and Step need.
 	Number bool
+	// Whole accepts only whole numbers, as an int field does: 1.5 is refused, where
+	// it would otherwise wait unsaved for the fraction to go.
+	Whole bool
 	// Pattern must match. Anchor it to match the whole value.
 	Pattern              *regexp.Regexp
 	MinLength, MaxLength int
@@ -67,13 +70,15 @@ func (r FieldRules) Problem(value string) string {
 	case r.MaxLength > 0 && utf8.RuneCountInString(value) > r.MaxLength:
 		return fmt.Sprintf("Use at most %d characters.", r.MaxLength)
 	}
-	if !r.Number {
+	if !r.Number && !r.Whole {
 		return ""
 	}
 	number, ok := ParseFieldNumber(trimmed)
 	switch {
 	case !ok:
 		return "Enter a number."
+	case r.Whole && number != math.Trunc(number):
+		return "Enter a whole number."
 	case r.Min != nil && number < *r.Min:
 		return "Enter " + formatFieldNumber(*r.Min) + " or more."
 	case r.Max != nil && number > *r.Max:
@@ -286,6 +291,28 @@ func (f *Forms) SetFieldMessage(control, message string) {
 	field.set = message
 	if message != "" || field.message == previous {
 		f.show(field, message)
+	}
+}
+
+// ClearMessages takes away every message the fields of form show, its rules' and those
+// set from outside, as a form that starts on another record does: what was refused of
+// the last one says nothing of the next. Its fields are checked again once they are
+// next left or submitted.
+func (f *Forms) ClearMessages(form string) {
+	for _, field := range f.fields {
+		if field.form != nil && field.form.id == form {
+			field.set, field.armed = "", false
+			f.show(field, "")
+		}
+	}
+}
+
+// WholeNumbers makes a field refuse a fraction, as one bound to an int is: what is
+// typed there waits unsaved until it is a whole number, and this says why. A control
+// that is no form's field is left as it is.
+func (f *Forms) WholeNumbers(control string) {
+	if field := f.fields[control]; field != nil {
+		field.rules.Whole = true
 	}
 }
 

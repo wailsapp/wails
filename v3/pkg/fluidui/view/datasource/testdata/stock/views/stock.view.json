@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "name": "Stock",
+  "requires": [
+    "wails.native-views/1"
+  ],
+  "theme": {
+    "family": "borealis",
+    "mode": "system"
+  },
+  "windows": [
+    {
+      "id": "main",
+      "name": "Stock",
+      "title": "Stock",
+      "width": 720,
+      "height": 640,
+      "root": {
+        "id": "content",
+        "type": "page",
+        "props": {
+          "gap": "16px",
+          "padding": "24px",
+          "scroll": true
+        },
+        "children": [
+          {
+            "id": "products",
+            "type": "data-source",
+            "props": {
+              "object": "product",
+              "name": "products",
+              "order": "name"
+            }
+          },
+          {
+            "id": "title",
+            "type": "heading",
+            "props": {
+              "level": 2,
+              "text": "Stock"
+            }
+          },
+          {
+            "id": "products_table",
+            "type": "table",
+            "props": {
+              "columns": ["Name", "Qty", "Price", "Value"]
+            },
+            "bindings": {
+              "rows": {"source": "products.rows", "mode": "oneWay"}
+            }
+          },
+          {
+            "id": "add_product",
+            "type": "form",
+            "events": {"submit": "products.save"},
+            "children": [
+              {
+                "id": "name",
+                "type": "input",
+                "props": {"label": "Name"},
+                "bindings": {"value": {"source": "products.current.name", "mode": "twoWay"}}
+              },
+              {
+                "id": "qty",
+                "type": "input",
+                "props": {"label": "Qty"},
+                "bindings": {"value": {"source": "products.current.qty", "mode": "twoWay"}}
+              },
+              {
+                "id": "price",
+                "type": "input",
+                "props": {"label": "Price"},
+                "bindings": {"value": {"source": "products.current.price", "mode": "twoWay"}}
+              },
+              {
+                "id": "add",
+                "type": "button",
+                "props": {"label": "Add", "buttonType": "submit"}
+              }
+            ]
+          },
+          {
+            "id": "new",
+            "type": "button",
+            "props": {"label": "New product"},
+            "events": {"click": "products.new"}
+          },
+          {
+            "id": "toasts",
+            "type": "toaster"
+          }
+        ]
+      }
+    }
+  ]
+}

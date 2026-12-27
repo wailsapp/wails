@@ -1,0 +1,27 @@
+{
+	"machine": {
+		"cpu": "AMD Ryzen 9 3950X 16-Core Processor",
+		"go": "go1.27.5",
+		"goarch": "amd64"
+	},
+	"rows": {
+		"AlternateLayout/flex/renderer": 2230992,
+		"AlternateLayout/flex/stub": 1869239,
+		"AlternateLayout/prose/renderer": 55994006,
+		"AlternateLayout/prose/stub": 43738286,
+		"AlternateLayout/table-200/renderer": 32644645,
+		"AlternateLayout/table-200/stub": 23978962,
+		"Layout/flex/renderer": 2237083,
+		"Layout/flex/stub": 1909726,
+		"Layout/prose/renderer": 53941432,
+		"Layout/prose/stub": 42861950,
+		"Layout/table-200/renderer": 17491588,
+		"Layout/table-200/stub": 13121998,
+		"ResizeLayout/flex/renderer": 2226289,
+		"ResizeLayout/flex/stub": 1878885,
+		"ResizeLayout/prose/renderer": 54254358,
+		"ResizeLayout/prose/stub": 42949014,
+		"ResizeLayout/table-200/renderer": 17452419,
+		"ResizeLayout/table-200/stub": 13216675
+	}
+}

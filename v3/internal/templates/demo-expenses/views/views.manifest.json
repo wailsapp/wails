@@ -1,0 +1,192 @@
+{
+  "version": 1,
+  "properties": [
+    {
+      "name": "expenses.choices.category",
+      "type": "[]string"
+    },
+    {
+      "name": "expenses.choices.paidWith",
+      "type": "[]string"
+    },
+    {
+      "name": "expenses.current",
+      "type": "Expense",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "go": "ID"
+        },
+        {
+          "name": "date",
+          "type": "time.Time"
+        },
+        {
+          "name": "description",
+          "type": "string"
+        },
+        {
+          "name": "category",
+          "type": "string"
+        },
+        {
+          "name": "amount",
+          "type": "float64"
+        },
+        {
+          "name": "paidWith",
+          "type": "string"
+        },
+        {
+          "name": "reimbursed",
+          "type": "bool"
+        },
+        {
+          "name": "reimbursedOn",
+          "type": "time.Time"
+        }
+      ]
+    },
+    {
+      "name": "expenses.current.amount",
+      "type": "float64"
+    },
+    {
+      "name": "expenses.current.category",
+      "type": "string"
+    },
+    {
+      "name": "expenses.current.date",
+      "type": "string"
+    },
+    {
+      "name": "expenses.current.description",
+      "type": "string"
+    },
+    {
+      "name": "expenses.current.id",
+      "type": "string"
+    },
+    {
+      "name": "expenses.current.paidWith",
+      "type": "string"
+    },
+    {
+      "name": "expenses.current.reimbursed",
+      "type": "bool"
+    },
+    {
+      "name": "expenses.current.reimbursedOn",
+      "type": "string"
+    },
+    {
+      "name": "expenses.rows",
+      "type": "[]Expense",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "go": "ID"
+        },
+        {
+          "name": "date",
+          "type": "time.Time"
+        },
+        {
+          "name": "description",
+          "type": "string"
+        },
+        {
+          "name": "category",
+          "type": "string"
+        },
+        {
+          "name": "amount",
+          "type": "float64"
+        },
+        {
+          "name": "paidWith",
+          "type": "string"
+        },
+        {
+          "name": "reimbursed",
+          "type": "bool"
+        },
+        {
+          "name": "reimbursedOn",
+          "type": "time.Time"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    "expenses.delete",
+    "expenses.exportCSV",
+    "expenses.importCSV",
+    "expenses.new",
+    "expenses.remove",
+    "expenses.save"
+  ],
+  "actionArgs": {
+    "expenses.remove": "Expense"
+  },
+  "snapshots": [
+    "expenses.delete",
+    "expenses.save"
+  ],
+  "structs": [
+    {
+      "name": "Expense",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "go": "ID"
+        },
+        {
+          "name": "date",
+          "type": "time.Time"
+        },
+        {
+          "name": "description",
+          "type": "string"
+        },
+        {
+          "name": "category",
+          "type": "string"
+        },
+        {
+          "name": "amount",
+          "type": "float64"
+        },
+        {
+          "name": "paidWith",
+          "type": "string"
+        },
+        {
+          "name": "reimbursed",
+          "type": "bool"
+        },
+        {
+          "name": "reimbursedOn",
+          "type": "time.Time"
+        }
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "object": "expense",
+      "struct": "Expense",
+      "table": "expense",
+      "key": "id"
+    }
+  ],
+  "sources": [
+    {
+      "name": "expenses",
+      "object": "expense"
+    }
+  ]
+}

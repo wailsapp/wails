@@ -132,10 +132,7 @@ func orderedObject(fields map[string]json.RawMessage, keys []string) ([]byte, er
 	return out.Bytes(), nil
 }
 
-func (p Project) MarshalJSON() ([]byte, error) {
-	type plain Project
-	return encodePreserved(plain(p), p.Extra, projectKeys)
-}
+func (p Project) MarshalJSON() ([]byte, error) { return encodeProject(&p) } // model_encode.go
 func (p *Project) UnmarshalJSON(data []byte) error {
 	type plain Project
 	var value plain
@@ -146,10 +143,7 @@ func (p *Project) UnmarshalJSON(data []byte) error {
 	}
 	return err
 }
-func (w Window) MarshalJSON() ([]byte, error) {
-	type plain Window
-	return encodePreserved(plain(w), w.Extra, windowKeys)
-}
+func (w Window) MarshalJSON() ([]byte, error) { return encodeWindow(&w) }
 func (w *Window) UnmarshalJSON(data []byte) error {
 	type plain Window
 	var value plain
@@ -160,10 +154,7 @@ func (w *Window) UnmarshalJSON(data []byte) error {
 	}
 	return err
 }
-func (n Node) MarshalJSON() ([]byte, error) {
-	type plain Node
-	return encodePreserved(plain(n), n.Extra, nodeKeys)
-}
+func (n Node) MarshalJSON() ([]byte, error) { return encodeNode(&n) }
 func (n *Node) UnmarshalJSON(data []byte) error {
 	type plain Node
 	var value plain

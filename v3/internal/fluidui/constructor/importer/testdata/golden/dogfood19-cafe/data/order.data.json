@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "name": "Order",
+  "table": "orders",
+  "fields": [
+    {
+      "id": "id",
+      "name": "ID",
+      "type": "int",
+      "key": true
+    },
+    {
+      "id": "table",
+      "name": "Table",
+      "type": "int",
+      "references": "table"
+    },
+    {
+      "id": "booking",
+      "name": "Booking",
+      "type": "int",
+      "references": "booking"
+    },
+    {
+      "id": "ordered_at",
+      "name": "OrderedAt",
+      "type": "time",
+      "default": "now"
+    },
+    {
+      "id": "status",
+      "name": "Status",
+      "type": "string",
+      "choices": [
+        "Open",
+        "Paid"
+      ],
+      "default": "Open"
+    }
+  ],
+  "computed": [
+    {
+      "id": "total",
+      "name": "Total",
+      "expr": "sum(order_lines.line_total)"
+    }
+  ],
+  "samples": [
+    {
+      "booking": 1,
+      "id": 1,
+      "ordered_at": "2026-12-26 09:20",
+      "status": "Paid",
+      "table": 2
+    },
+    {
+      "booking": 3,
+      "id": 2,
+      "ordered_at": "2026-12-26 13:05",
+      "status": "Open",
+      "table": 4
+    },
+    {
+      "id": 3,
+      "ordered_at": "2026-12-26 10:40",
+      "status": "Paid",
+      "table": 5
+    },
+    {
+      "id": 4,
+      "ordered_at": "2026-12-25 15:00",
+      "status": "Paid",
+      "table": 1
+    }
+  ]
+}

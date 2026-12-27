@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "name": "Donor",
+  "table": "donors",
+  "fields": [
+    {
+      "id": "id",
+      "name": "ID",
+      "type": "int",
+      "key": true
+    },
+    {
+      "id": "name",
+      "name": "Name",
+      "type": "string"
+    },
+    {
+      "id": "email",
+      "name": "Email",
+      "type": "string"
+    },
+    {
+      "id": "address",
+      "name": "Address",
+      "type": "string"
+    },
+    {
+      "id": "gift_aid_declared",
+      "name": "GiftAidDeclared",
+      "type": "bool",
+      "default": "false"
+    }
+  ],
+  "samples": [
+    {
+      "address": "12 St James Sq, London",
+      "email": "ada@example.com",
+      "gift_aid_declared": true,
+      "id": 1,
+      "name": "Ada Lovelace"
+    },
+    {
+      "address": "4 Harbour Rd, Bristol",
+      "email": "grace@example.com",
+      "gift_aid_declared": false,
+      "id": 2,
+      "name": "Grace Hopper"
+    },
+    {
+      "address": "9 Bletchley Ln, Milton Keynes",
+      "email": "alan@example.com",
+      "gift_aid_declared": true,
+      "id": 3,
+      "name": "Alan Turing"
+    },
+    {
+      "address": "7 Orbit Way, Leeds",
+      "email": "katherine@example.com",
+      "gift_aid_declared": true,
+      "id": 4,
+      "name": "Katherine Johnson"
+    }
+  ]
+}

@@ -1,0 +1,541 @@
+{
+  "config": {},
+  "database": {
+    "seedSampleRows": true,
+    "tables": [
+      {
+        "columns": [
+          {
+            "name": "name",
+            "required": true,
+            "type": "text",
+            "unique": true
+          },
+          {
+            "name": "email",
+            "type": "text"
+          }
+        ],
+        "id": "customers",
+        "sampleRows": [
+          {
+            "name": "Acme Pty Ltd",
+            "email": "accounts@acme.example"
+          },
+          {
+            "name": "Blue Fern Studio",
+            "email": "hello@bluefern.example"
+          },
+          {
+            "name": "Harbour Cafe",
+            "email": "owner@harbourcafe.example"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "number",
+            "required": true,
+            "type": "text",
+            "unique": true
+          },
+          {
+            "name": "customer",
+            "references": "customers",
+            "required": true,
+            "type": "reference"
+          },
+          {
+            "default": "now",
+            "name": "issued_on",
+            "type": "date"
+          },
+          {
+            "default": "issued_on + 30d",
+            "name": "due_on",
+            "required": true,
+            "type": "date"
+          },
+          {
+            "choices": [
+              "Draft",
+              "Sent",
+              "Paid"
+            ],
+            "default": "Draft",
+            "name": "status",
+            "type": "text"
+          }
+        ],
+        "id": "invoices",
+        "sampleRows": [
+          {
+            "number": "INV-1001",
+            "customer": 1,
+            "issued_on": "2026-10-02",
+            "due_on": "2026-11-01",
+            "status": "Paid"
+          },
+          {
+            "number": "INV-1002",
+            "customer": 2,
+            "issued_on": "2026-11-10",
+            "due_on": "2026-12-10",
+            "status": "Sent"
+          },
+          {
+            "number": "INV-1003",
+            "customer": 1,
+            "issued_on": "2026-12-01",
+            "due_on": "2026-12-31",
+            "status": "Sent"
+          },
+          {
+            "number": "INV-1004",
+            "customer": 3,
+            "issued_on": "2026-12-20",
+            "due_on": "2027-01-19",
+            "status": "Draft"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "invoice",
+            "references": "invoices",
+            "required": true,
+            "type": "reference"
+          },
+          {
+            "name": "description",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "name": "qty",
+            "required": true,
+            "type": "real"
+          },
+          {
+            "min": 0,
+            "name": "unit_price",
+            "required": true,
+            "type": "real"
+          },
+          {
+            "label": "Amount",
+            "name": "amount",
+            "type": "real"
+          }
+        ],
+        "id": "line_items",
+        "sampleRows": [
+          {
+            "invoice": 1,
+            "description": "Logo design",
+            "qty": 1,
+            "unit_price": 1200,
+            "amount": 1200
+          },
+          {
+            "invoice": 1,
+            "description": "Business cards",
+            "qty": 500,
+            "unit_price": 0.4,
+            "amount": 200
+          },
+          {
+            "invoice": 2,
+            "description": "Website build",
+            "qty": 40,
+            "unit_price": 95,
+            "amount": 3800
+          },
+          {
+            "invoice": 2,
+            "description": "Hosting (12 months)",
+            "qty": 12,
+            "unit_price": 15,
+            "amount": 180
+          },
+          {
+            "invoice": 3,
+            "description": "Retainer, December",
+            "qty": 10,
+            "unit_price": 110,
+            "amount": 1100
+          },
+          {
+            "invoice": 4,
+            "description": "Menu redesign",
+            "qty": 1,
+            "unit_price": 650,
+            "amount": 650
+          },
+          {
+            "invoice": 4,
+            "description": "Photography",
+            "qty": 3,
+            "unit_price": 180,
+            "amount": 540
+          }
+        ]
+      }
+    ]
+  },
+  "events": [],
+  "menus": [],
+  "name": "Blank",
+  "rules": [
+    {
+      "actions": [
+        {
+          "params": {
+            "args": [
+              "${event.id}",
+              {
+                "amount": "${= event.qty * event.unit_price}"
+              }
+            ],
+            "method": "Update",
+            "service": "line_items"
+          },
+          "type": "service.call"
+        }
+      ],
+      "enabled": true,
+      "id": "rule-1",
+      "name": "Work out the amount",
+      "trigger": {
+        "params": {
+          "node": "database-form_1"
+        },
+        "type": "form.submitted"
+      }
+    },
+    {
+      "actions": [
+        {
+          "params": {
+            "node": "database-form_1"
+          },
+          "type": "form.new"
+        },
+        {
+          "params": {
+            "node": "dialog_1"
+          },
+          "type": "element.show"
+        }
+      ],
+      "enabled": true,
+      "id": "rule-2",
+      "name": "Add line",
+      "trigger": {
+        "params": {
+          "dom": "click",
+          "node": "button_1"
+        },
+        "type": "element"
+      }
+    }
+  ],
+  "services": [],
+  "theme": {
+    "accent": "#5268e8",
+    "radius": 8
+  },
+  "version": 1,
+  "windows": [
+    {
+      "centered": true,
+      "height": 760,
+      "id": "main",
+      "kind": "main",
+      "main": true,
+      "name": "Main",
+      "resizable": true,
+      "root": {
+        "children": [
+          {
+            "id": "heading",
+            "name": "Heading",
+            "props": {
+              "level": 1,
+              "size": "2",
+              "text": "Invoices"
+            },
+            "type": "heading"
+          },
+          {
+            "children": [
+              {
+                "id": "stat_1",
+                "name": "Unpaid stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "sum",
+                    "column": "amount",
+                    "format": "currency",
+                    "source": "line_items",
+                    "where": "invoice.status != 'Paid'"
+                  },
+                  "label": "Unpaid",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_2",
+                "name": "Overdue invoices stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "count",
+                    "source": "invoices",
+                    "where": "due_on \u003c now.date and status != 'Paid'"
+                  },
+                  "label": "Overdue invoices",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "chart_1",
+                "name": "Revenue by month",
+                "props": {
+                  "axes": true,
+                  "bucket": "month",
+                  "format": "currency",
+                  "kind": "bar",
+                  "series": [
+                    {
+                      "aggregate": "sum",
+                      "expression": "sum(line_items.amount)",
+                      "label": "Paid"
+                    }
+                  ],
+                  "showTable": false,
+                  "source": "invoices",
+                  "title": "Revenue by month",
+                  "where": "status = 'Paid'",
+                  "x": "issued_on"
+                },
+                "style": {
+                  "flex": "1"
+                },
+                "type": "chart"
+              }
+            ],
+            "id": "row_1",
+            "name": "Summary row",
+            "nameSet": true,
+            "props": {
+              "align": "center",
+              "gap": "12px",
+              "justify": "start",
+              "padding": "0",
+              "wrap": false
+            },
+            "style": {
+              "gap": "16px"
+            },
+            "type": "row"
+          },
+          {
+            "children": [
+              {
+                "id": "table_1",
+                "name": "Invoices table",
+                "nameSet": true,
+                "props": {
+                  "columnFormats": {
+                    "Total": "currency"
+                  },
+                  "columns": [
+                    "Number=number",
+                    "Customer=customer",
+                    "Due=due_on",
+                    "Status=status",
+                    "Total = sum(line_items.amount)"
+                  ],
+                  "compact": false,
+                  "emptyText": "No data",
+                  "filterOp": "equals",
+                  "heading": "Invoices",
+                  "highlight": [
+                    {
+                      "label": "Overdue",
+                      "tone": "danger",
+                      "where": "due_on \u003c now.date and status != 'Paid'"
+                    }
+                  ],
+                  "rowDelete": false,
+                  "rowEdit": false,
+                  "rowLimit": 0,
+                  "rowToggle": false,
+                  "sortDesc": false,
+                  "source": "invoices",
+                  "striped": false
+                },
+                "style": {
+                  "flex": "3"
+                },
+                "type": "table"
+              },
+              {
+                "children": [
+                  {
+                    "id": "button_1",
+                    "name": "Add line button",
+                    "props": {
+                      "buttonType": "button",
+                      "disabled": false,
+                      "fullWidth": false,
+                      "icon": "plus",
+                      "label": "Add line",
+                      "size": "md",
+                      "variant": "primary"
+                    },
+                    "type": "button"
+                  },
+                  {
+                    "id": "table_2",
+                    "name": "Lines table",
+                    "nameSet": true,
+                    "props": {
+                      "columnFormats": {
+                        "amount": "currency",
+                        "unit_price": "currency"
+                      },
+                      "columns": [
+                        "Description=description",
+                        "Qty=qty",
+                        "Unit price=unit_price",
+                        "Amount=amount"
+                      ],
+                      "compact": false,
+                      "emptyText": "No data",
+                      "filterBy": "invoice",
+                      "filterEmpty": "none",
+                      "filterEmptyText": "Choose an invoice",
+                      "filterOp": "equals",
+                      "filterValueFrom": "table_1",
+                      "heading": "Line items for the chosen invoice",
+                      "rowDelete": true,
+                      "rowEdit": false,
+                      "rowLimit": 0,
+                      "rowToggle": false,
+                      "sortDesc": false,
+                      "source": "line_items",
+                      "striped": false
+                    },
+                    "type": "table"
+                  }
+                ],
+                "id": "column_1",
+                "name": "Lines column",
+                "nameSet": true,
+                "props": {
+                  "align": "stretch",
+                  "gap": "12px",
+                  "justify": "start",
+                  "padding": "0",
+                  "wrap": false
+                },
+                "style": {
+                  "flex": "2",
+                  "gap": "8px"
+                },
+                "type": "column"
+              }
+            ],
+            "id": "row_2",
+            "name": "Invoices and lines",
+            "nameSet": true,
+            "props": {
+              "align": "start",
+              "gap": "12px",
+              "justify": "start",
+              "padding": "0",
+              "wrap": false
+            },
+            "style": {
+              "gap": "16px"
+            },
+            "type": "row"
+          },
+          {
+            "children": [
+              {
+                "id": "database-form_1",
+                "name": "Line items form",
+                "props": {
+                  "checks": [
+                    {
+                      "message": "Quantity must be more than 0",
+                      "where": "form.qty \u003c= 0"
+                    }
+                  ],
+                  "fields": [
+                    {
+                      "auto": "${node.table_1.selected}",
+                      "column": "invoice",
+                      "hidden": true
+                    },
+                    {
+                      "column": "description"
+                    },
+                    {
+                      "column": "qty",
+                      "label": "Quantity"
+                    },
+                    {
+                      "column": "unit_price",
+                      "label": "Unit price"
+                    },
+                    {
+                      "column": "amount",
+                      "hidden": true
+                    }
+                  ],
+                  "gap": "12px",
+                  "hideSelfFilling": true,
+                  "prefill": true,
+                  "source": "line_items",
+                  "submitLabel": "Create",
+                  "title": ""
+                },
+                "type": "database-form"
+              }
+            ],
+            "id": "dialog_1",
+            "name": "Add line dialog",
+            "props": {
+              "closeButton": true,
+              "description": "",
+              "gap": "12px",
+              "open": false,
+              "outsideClose": true,
+              "size": "md",
+              "title": "Add line"
+            },
+            "type": "dialog"
+          }
+        ],
+        "id": "page",
+        "name": "Page",
+        "props": {
+          "gap": "16px",
+          "padding": "32px"
+        },
+        "type": "page"
+      },
+      "title": "Invoices",
+      "width": 1100
+    }
+  ]
+}

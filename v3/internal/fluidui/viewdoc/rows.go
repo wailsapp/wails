@@ -6,8 +6,10 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"time"
 	"unicode"
 
+	"github.com/wailsapp/wails/v3/internal/dataobject"
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
 )
 
@@ -65,8 +67,19 @@ func RowField(row any, name string) (string, bool) {
 	if !field.IsValid() || !field.CanInterface() {
 		return "", false
 	}
-	if list, ok := field.Interface().([]string); ok {
-		return strings.Join(list, ", "), true
+	switch value := field.Interface().(type) {
+	case []string:
+		return strings.Join(value, ", "), true
+	case time.Time:
+		// As a form's field shows it, and a data file's samples spell it.
+		return dataobject.FormatTime(value), true
+	case bool:
+		// As the canvas and Preview show a data file's yes or no; an expression reads
+		// Yes and No as yes and no.
+		if value {
+			return "Yes", true
+		}
+		return "No", true
 	}
 	return fmt.Sprint(field.Interface()), true
 }
@@ -302,9 +315,13 @@ func rowValue(typeName string, field PropertySpec, text string) (any, string) {
 		}
 		value = number
 	case "bool":
+		// Yes and No too, as RowField gives a bool field and a data file spells one.
 		flag, err := strconv.ParseBool(text)
 		if err != nil {
-			return nil, fmt.Sprintf("%q is not true or false", text)
+			var isBool bool
+			if flag, isBool = tickValue(text); !isBool {
+				return nil, fmt.Sprintf("%q is not true or false", text)
+			}
 		}
 		value = flag
 	case "list", "json":
@@ -447,6 +464,23 @@ func (b *widgetCompiler) rowList(n *Node, w *fluidui.Widget, p Props) {
 		return
 	}
 	samples, _ := p["sampleRows"].([]any)
+	bindings, _ := n.Bindings()
+	if rows := b.options.BoundRows[bindings["rows"].Source]; rows != nil && len(rows) == 0 && b.options.Waiting[bindings["rows"].Source] != "" {
+		// Its rows follow a record nothing has chosen: it says what to choose, as the
+		// app's list does.
+		b.waitingText(w, b.options.Waiting[bindings["rows"].Source])
+		return
+	}
+	if b.options.BoundRows[bindings["rows"].Source] != nil {
+		samples = samples[:0:0]
+		for _, row := range b.options.BoundRows[bindings["rows"].Source] {
+			values := map[string]any{}
+			for name, value := range row {
+				values[name] = value
+			}
+			samples = append(samples, values)
+		}
+	}
 	count := sampleRows
 	if len(samples) > 0 {
 		count = min(len(samples), maxSampleRows)
@@ -484,6 +518,9 @@ func (b *widgetCompiler) rowList(n *Node, w *fluidui.Widget, p Props) {
 		if _, err := b.node(copied, w.ID); err != nil {
 			b.issueOn(n, "", err.Error())
 			return
+		}
+		if bound := b.options.BoundRows[bindings["rows"].Source]; !b.design && b.options.Rows != nil && i < len(bound) {
+			b.options.Rows(WidgetID(copied.ID), bindings["rows"].Source, bound[i])
 		}
 	}
 }

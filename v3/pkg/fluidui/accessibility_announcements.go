@@ -21,6 +21,7 @@ type accessibilityState struct {
 	children           map[accessibilityChildKey]accessibilityChildEntry
 	building           map[accessibilityChildKey]accessibilityChildEntry
 	announcements      []AccessibilityAnnouncement
+	liveWords          map[AccessibilityID]string // each live region's words at the last snapshot (accessibility_live.go)
 }
 
 // Announce queues polite speech without moving focus. Call on the UI goroutine.

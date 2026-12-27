@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "name": "Member",
+  "table": "member",
+  "fields": [
+    {
+      "id": "id",
+      "name": "ID",
+      "type": "string",
+      "key": true
+    },
+    {
+      "id": "name",
+      "name": "Name",
+      "type": "string",
+      "required": true,
+      "maxLength": 40
+    },
+    {
+      "id": "email",
+      "name": "Email",
+      "type": "string",
+      "unique": true
+    },
+    {
+      "id": "level",
+      "name": "Level",
+      "type": "string",
+      "choices": [
+        "Junior",
+        "Adult",
+        "Senior"
+      ],
+      "default": "Adult"
+    },
+    {
+      "id": "visits",
+      "name": "Visits",
+      "type": "int",
+      "default": "0",
+      "min": 0
+    },
+    {
+      "id": "joined",
+      "name": "Joined",
+      "type": "time",
+      "default": "today"
+    },
+    {
+      "id": "seen",
+      "name": "Seen",
+      "type": "time",
+      "label": "Last seen",
+      "onUpdate": "now"
+    }
+  ],
+  "samples": [
+    {
+      "name": "Ada",
+      "email": "ada@example.com",
+      "level": "Senior",
+      "visits": 12,
+      "joined": "2024-03-01"
+    },
+    {
+      "name": "Grace",
+      "email": "grace@example.com",
+      "level": "Junior"
+    }
+  ],
+  "seed": true
+}

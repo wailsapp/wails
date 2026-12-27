@@ -36,7 +36,7 @@ func (e *Editor) appendSimulationPanel(parent string, width, y float64, defs *[]
 	if e.simulationPlatform == "" {
 		e.simulationPlatform = defaultSimulationPlatform()
 	}
-	*defs = append(*defs, &fluidui.Widget{ID: "logic:simulation:platform", Parent: parent, Kind: fluidui.SelectKind, Choice: e.simulationPlatform, Options: logicConditionPlatforms, Tooltip: "Choose the operating system used by platform conditions in simulation and preview", Flex: absolute(0, y, width, 30), OnEvent: func(ev fluidui.Event) {
+	*defs = append(*defs, &fluidui.Widget{ID: "logic:simulation:platform", Parent: parent, Kind: fluidui.SelectKind, Choice: e.simulationPlatform, Options: logicConditionPlatforms, Tooltip: "Choose the operating system used by platform conditions in simulation and preview", Accessibility: &fluidui.AccessibilityOptions{Label: ptr("Target platform")}, Flex: absolute(0, y, width, 30), OnEvent: func(ev fluidui.Event) {
 		if ev.Type == fluidui.Change {
 			platform := strings.ToLower(strings.TrimSpace(fmt.Sprint(ev.Value)))
 			if viewdoc.SupportedLogicPlatform(platform) {
@@ -78,7 +78,7 @@ func (e *Editor) appendSimulationPanel(parent string, width, y float64, defs *[]
 		if !found {
 			e.simulationEvent = options[0].Value
 		}
-		*defs = append(*defs, &fluidui.Widget{ID: "logic:simulation:event", Parent: parent, Kind: fluidui.SelectKind, Choice: e.simulationEvent, Options: options, Tooltip: "Choose a declared custom event to simulate", Flex: absolute(0, y, width, 30), OnEvent: func(ev fluidui.Event) {
+		*defs = append(*defs, &fluidui.Widget{ID: "logic:simulation:event", Parent: parent, Kind: fluidui.SelectKind, Choice: e.simulationEvent, Options: options, Tooltip: "Choose a declared custom event to simulate", Accessibility: &fluidui.AccessibilityOptions{Label: ptr("Event to simulate")}, Flex: absolute(0, y, width, 30), OnEvent: func(ev fluidui.Event) {
 			if ev.Type == fluidui.Change {
 				e.simulationEvent = fmt.Sprint(ev.Value)
 				e.invalidateSimulation("logic:simulation:event")
@@ -90,7 +90,7 @@ func (e *Editor) appendSimulationPanel(parent string, width, y float64, defs *[]
 	y += 34
 	*defs = append(*defs, &fluidui.Widget{ID: "logic:simulation:payload-label", Parent: parent, Kind: fluidui.TextKind, Text: "Sample event data · JSON", Size: 10, Weight: 500, Flex: absolute(0, y, width, 18)})
 	y += 20
-	*defs = append(*defs, &fluidui.Widget{ID: "logic:simulation:payload", Parent: parent, Kind: fluidui.TextareaKind, Text: e.simulationPayload, Tooltip: "Editable sample payload used by event conditions; this does not edit the project", Flex: absolute(0, y, width, 64), OnEvent: func(ev fluidui.Event) {
+	*defs = append(*defs, &fluidui.Widget{ID: "logic:simulation:payload", Parent: parent, Kind: fluidui.TextareaKind, Text: e.simulationPayload, Tooltip: "Editable sample payload used by event conditions; this does not edit the project", Accessibility: &fluidui.AccessibilityOptions{Label: ptr("Sample event data")}, Flex: absolute(0, y, width, 64), OnEvent: func(ev fluidui.Event) {
 		if ev.Type == fluidui.Change {
 			e.simulationPayload = fmt.Sprint(ev.Value)
 			e.invalidateSimulation("logic:simulation:payload")
@@ -211,7 +211,7 @@ func (e *Editor) buildLogicInspector(parent string, width float64) error {
 			e.logicDraft[section] = text
 		}
 		id := "logic:" + section
-		defs = append(defs, &fluidui.Widget{ID: id, Parent: root.ID, Kind: fluidui.TextareaKind, Text: text, Tooltip: "Edit the " + section + " array in constructor.json; unknown fields are preserved", Flex: absolute(0, y, width, 104), OnEvent: func(ev fluidui.Event) {
+		defs = append(defs, &fluidui.Widget{ID: id, Parent: root.ID, Kind: fluidui.TextareaKind, Text: text, Tooltip: "Edit the " + section + " array in constructor.json; unknown fields are preserved", Accessibility: &fluidui.AccessibilityOptions{Label: ptr(label + " JSON")}, Flex: absolute(0, y, width, 104), OnEvent: func(ev fluidui.Event) {
 			if ev.Type == fluidui.Change {
 				e.logicDraft[section] = fmt.Sprint(ev.Value)
 				e.invalidateSimulation(id)

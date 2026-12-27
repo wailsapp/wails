@@ -132,7 +132,8 @@ func TestMount(t *testing.T) {
 	}
 }
 `)
-	cmd := exec.Command("go", "test", ".")
+	// A tour that hangs fails in minutes, and go test prints every goroutine.
+	cmd := exec.Command("go", "test", "-timeout=2m", ".")
 	cmd.Dir = project
 	cmd.Env = childGoEnv()
 	if output, err := cmd.CombinedOutput(); err != nil {
@@ -193,7 +194,8 @@ func TestPages(t *testing.T) {
 `), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	cmd := exec.Command("go", "test", ".")
+	// A tour that hangs fails in minutes, and go test prints every goroutine.
+	cmd := exec.Command("go", "test", "-timeout=2m", ".")
 	cmd.Dir = project
 	cmd.Env = childGoEnv()
 	if output, err := cmd.CombinedOutput(); err != nil {

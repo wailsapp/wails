@@ -11,7 +11,38 @@ package fluidui
 // Scroll reveal reserves four local logical pixels for built-in focus indicators,
 // subject to content limits. Tight viewports prioritise the control body. Repeating
 // a request reveals the target again without emitting a duplicate Focus event.
-func (ui *UI) FocusWidget(id string) bool { return ui.focusWidget(id, true) }
+//
+// With QuietProgrammaticFocus set, focus moved by FocusWidget shows the focus
+// ring but does not open the control's tooltip; NavigateFocus always opens it.
+func (ui *UI) FocusWidget(id string) bool {
+	quiet := ui.quietFocusTooltip
+	ui.quietFocusTooltip = quiet || ui.QuietProgrammaticFocus
+	defer func() { ui.quietFocusTooltip = quiet }()
+	return ui.focusWidget(id, true)
+}
+
+// FocusWithoutRing moves focus like FocusWidget but leaves the focus ring
+// hidden, as a pointer press does, until a key press shows it again. Use it
+// when code moves focus to something that is not a control, such as the
+// scroll area of a window that has no controls when it opens: the arrow keys
+// scroll it, and a ring around the whole page would be noise.
+func (ui *UI) FocusWithoutRing(id string) bool {
+	quiet := ui.quietFocusTooltip
+	ui.quietFocusTooltip = true
+	defer func() { ui.quietFocusTooltip = quiet }()
+	return ui.focusWidget(id, false)
+}
+
+// NavigateFocus moves focus like FocusWidget, as keyboard navigation does: the
+// focus ring shows and the control's tooltip opens, as after Tab, whatever
+// QuietProgrammaticFocus says. Use it when a key press the application handles
+// moves focus (F6 between panels, say).
+func (ui *UI) NavigateFocus(id string) bool {
+	quiet := ui.quietFocusTooltip
+	ui.quietFocusTooltip = false
+	defer func() { ui.quietFocusTooltip = quiet }()
+	return ui.focusWidget(id, true)
+}
 
 // RestoreFocus returns focus to a control that was rebuilt, shown as it was: focus
 // the pointer gave comes back without a ring or a tooltip, and a tooltip already

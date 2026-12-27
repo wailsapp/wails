@@ -1,0 +1,239 @@
+{
+  "version": 1,
+  "name": "Orders",
+  "requires": [
+    "wails.native-views/1"
+  ],
+  "theme": {
+    "family": "borealis",
+    "mode": "system"
+  },
+  "windows": [
+    {
+      "id": "main",
+      "name": "Orders",
+      "title": "Orders",
+      "width": 760,
+      "height": 820,
+      "root": {
+        "id": "content",
+        "type": "page",
+        "props": {
+          "gap": "16px",
+          "padding": "24px",
+          "scroll": true
+        },
+        "children": [
+          {
+            "id": "orders",
+            "type": "data-source",
+            "props": {
+              "object": "order",
+              "name": "orders",
+              "order": "number"
+            }
+          },
+          {
+            "id": "lines",
+            "type": "data-source",
+            "props": {
+              "object": "line",
+              "name": "lines",
+              "order": "product"
+            }
+          },
+          {
+            "id": "order_lines",
+            "type": "data-source",
+            "props": {
+              "object": "line",
+              "name": "orderLines",
+              "order": "product",
+              "follows": "orders"
+            }
+          },
+          {
+            "id": "title",
+            "type": "heading",
+            "props": {
+              "level": 2,
+              "text": "Orders"
+            }
+          },
+          {
+            "id": "orders_table",
+            "type": "table",
+            "props": {
+              "columns": [
+                "Number",
+                "Customer",
+                "Tier",
+                "Items",
+                "Total"
+              ],
+              "rowKey": "id"
+            },
+            "bindings": {
+              "rows": {
+                "source": "orders.rows",
+                "mode": "oneWay"
+              },
+              "selected": {
+                "source": "orders.current",
+                "mode": "twoWay"
+              }
+            }
+          },
+          {
+            "id": "add_line",
+            "type": "form",
+            "events": {
+              "submit": "lines.save"
+            },
+            "children": [
+              {
+                "id": "order",
+                "type": "select",
+                "props": {
+                  "label": "Order",
+                  "placeholder": "Choose an order"
+                },
+                "bindings": {
+                  "items": {
+                    "source": "lines.options.order",
+                    "mode": "oneWay"
+                  },
+                  "value": {
+                    "source": "lines.current.order",
+                    "mode": "twoWay"
+                  }
+                }
+              },
+              {
+                "id": "product",
+                "type": "input",
+                "props": {
+                  "label": "Product"
+                },
+                "bindings": {
+                  "value": {
+                    "source": "lines.current.product",
+                    "mode": "twoWay"
+                  }
+                }
+              },
+              {
+                "id": "amounts",
+                "type": "row",
+                "props": {
+                  "gap": "12px"
+                },
+                "children": [
+                  {
+                    "id": "qty",
+                    "type": "input",
+                    "props": {
+                      "label": "Qty"
+                    },
+                    "bindings": {
+                      "value": {
+                        "source": "lines.current.qty",
+                        "mode": "twoWay"
+                      }
+                    }
+                  },
+                  {
+                    "id": "price",
+                    "type": "input",
+                    "props": {
+                      "label": "Price"
+                    },
+                    "bindings": {
+                      "value": {
+                        "source": "lines.current.price",
+                        "mode": "twoWay"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "actions",
+                "type": "row",
+                "props": {
+                  "gap": "12px"
+                },
+                "children": [
+                  {
+                    "id": "add",
+                    "type": "button",
+                    "props": {
+                      "label": "Add line",
+                      "buttonType": "submit"
+                    }
+                  },
+                  {
+                    "id": "new",
+                    "type": "button",
+                    "props": {
+                      "label": "New line",
+                      "variant": "outline"
+                    },
+                    "events": {
+                      "click": "lines.new"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "lines_heading",
+            "type": "heading",
+            "props": {
+              "level": 3,
+              "text": "Lines of the order chosen"
+            }
+          },
+          {
+            "id": "lines_table",
+            "type": "table",
+            "props": {
+              "columns": [
+                "Product",
+                "Qty",
+                "Price",
+                "Amount"
+              ],
+              "rowKey": "id"
+            },
+            "bindings": {
+              "rows": {
+                "source": "orderLines.rows",
+                "mode": "oneWay"
+              }
+            }
+          },
+          {
+            "id": "lines_count",
+            "type": "stat",
+            "props": {
+              "label": "Lines of the order",
+              "aggregate": "count"
+            },
+            "bindings": {
+              "rows": {
+                "source": "orderLines.rows",
+                "mode": "oneWay"
+              }
+            }
+          },
+          {
+            "id": "toasts",
+            "type": "toaster"
+          }
+        ]
+      }
+    }
+  ]
+}

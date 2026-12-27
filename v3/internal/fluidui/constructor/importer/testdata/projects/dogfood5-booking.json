@@ -1,0 +1,509 @@
+{
+  "config": {},
+  "database": {
+    "tables": [
+      {
+        "columns": [
+          {
+            "maxLength": 60,
+            "name": "name",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "name": "booked_for",
+            "required": true,
+            "type": "date"
+          },
+          {
+            "max": 12,
+            "min": 1,
+            "name": "party_size",
+            "required": true,
+            "type": "integer"
+          }
+        ],
+        "id": "bookings",
+        "sampleRows": [
+          {
+            "name": "Ada Lovelace",
+            "booked_for": "2026-12-27",
+            "party_size": 2
+          },
+          {
+            "name": "Grace Hopper",
+            "booked_for": "2026-12-28",
+            "party_size": 4
+          },
+          {
+            "name": "Alan Turing",
+            "booked_for": "2026-12-31",
+            "party_size": 6
+          }
+        ]
+      }
+    ]
+  },
+  "events": [
+    {
+      "dataType": "object",
+      "description": "Declared with the menus",
+      "name": "booking:cancel",
+      "source": "declared"
+    }
+  ],
+  "menus": [
+    {
+      "id": "file",
+      "name": "File",
+      "items": [
+        {
+          "id": "file-new-booking",
+          "type": "item",
+          "label": "New booking\u2026",
+          "accelerator": "CmdOrCtrl+N"
+        },
+        {
+          "type": "separator"
+        },
+        {
+          "type": "role",
+          "role": "quit"
+        }
+      ]
+    },
+    {
+      "id": "edit",
+      "name": "Edit",
+      "items": [
+        {
+          "id": "edit-cancel-booking",
+          "type": "item",
+          "label": "Cancel booking",
+          "accelerator": "CmdOrCtrl+D",
+          "event": "booking:cancel"
+        }
+      ]
+    }
+  ],
+  "name": "Blank",
+  "rules": [
+    {
+      "actions": [
+        {
+          "params": {
+            "window": "new-booking"
+          },
+          "type": "window.show"
+        }
+      ],
+      "enabled": true,
+      "id": "rule-1",
+      "name": "Open new booking",
+      "trigger": {
+        "params": {
+          "dom": "click",
+          "node": "button_1"
+        },
+        "type": "element"
+      }
+    },
+    {
+      "actions": [
+        {
+          "params": {
+            "args": [
+              {
+                "name": "${node.input_1.value}",
+                "booked_for": "${node.date_1.value}",
+                "party_size": "${node.slider_1.value}"
+              }
+            ],
+            "method": "Create",
+            "service": "bookings"
+          },
+          "type": "service.call"
+        },
+        {
+          "params": {
+            "node": "input_1"
+          },
+          "type": "element.clear"
+        },
+        {
+          "params": {
+            "window": "new-booking"
+          },
+          "type": "window.hide"
+        }
+      ],
+      "enabled": true,
+      "id": "rule-2",
+      "name": "Save booking",
+      "trigger": {
+        "params": {
+          "dom": "click",
+          "node": "button_3"
+        },
+        "type": "element"
+      }
+    },
+    {
+      "actions": [
+        {
+          "params": {
+            "window": "new-booking"
+          },
+          "type": "window.hide"
+        }
+      ],
+      "enabled": true,
+      "id": "rule-3",
+      "name": "Close new booking",
+      "trigger": {
+        "params": {
+          "dom": "click",
+          "node": "button_2"
+        },
+        "type": "element"
+      }
+    },
+    {
+      "actions": [
+        {
+          "params": {
+            "window": "new-booking"
+          },
+          "type": "window.show"
+        }
+      ],
+      "enabled": true,
+      "id": "rule-4",
+      "name": "Open new booking from menu",
+      "trigger": {
+        "params": {
+          "item": "file-new-booking"
+        },
+        "type": "menu"
+      }
+    },
+    {
+      "actions": [
+        {
+          "params": {
+            "name": "booking:cancel"
+          },
+          "type": "event.emit"
+        }
+      ],
+      "enabled": true,
+      "id": "rule-5",
+      "name": "Cancel booking button",
+      "trigger": {
+        "params": {
+          "dom": "click",
+          "node": "button_4"
+        },
+        "type": "element"
+      }
+    },
+    {
+      "actions": [
+        {
+          "else": [
+            {
+              "params": {
+                "message": "Kept the booking for ${node.table_1.selectedRow.name}"
+              },
+              "type": "log"
+            }
+          ],
+          "params": {
+            "kind": "question",
+            "message": "Cancel the booking for ${node.table_1.selectedRow.name}?",
+            "title": "Cancel this booking?"
+          },
+          "then": [
+            {
+              "params": {
+                "args": [
+                  "${node.table_1.selected}"
+                ],
+                "method": "Delete",
+                "service": "bookings"
+              },
+              "type": "service.call"
+            }
+          ],
+          "type": "dialog.message"
+        }
+      ],
+      "conditions": [
+        {
+          "left": "${node.table_1.selected}",
+          "type": "truthy"
+        }
+      ],
+      "enabled": true,
+      "id": "rule-6",
+      "name": "Confirm cancel",
+      "trigger": {
+        "params": {
+          "name": "booking:cancel"
+        },
+        "type": "event"
+      }
+    }
+  ],
+  "services": [],
+  "theme": {
+    "accent": "#5268e8",
+    "radius": 8
+  },
+  "version": 1,
+  "windows": [
+    {
+      "centered": true,
+      "height": 600,
+      "id": "main",
+      "kind": "main",
+      "main": true,
+      "name": "Main",
+      "resizable": true,
+      "root": {
+        "children": [
+          {
+            "id": "heading",
+            "name": "Heading",
+            "props": {
+              "level": 1,
+              "size": "2",
+              "text": "Bookings"
+            },
+            "type": "heading"
+          },
+          {
+            "children": [
+              {
+                "id": "button_1",
+                "name": "New booking button",
+                "props": {
+                  "buttonType": "button",
+                  "disabled": false,
+                  "fullWidth": false,
+                  "icon": "plus",
+                  "label": "New booking",
+                  "size": "md",
+                  "variant": "primary"
+                },
+                "type": "button"
+              },
+              {
+                "id": "button_4",
+                "name": "Cancel booking button",
+                "props": {
+                  "buttonType": "button",
+                  "disabled": false,
+                  "enabledWhen": {
+                    "node": "table_1",
+                    "value": "!= ''"
+                  },
+                  "fullWidth": false,
+                  "label": "Cancel booking",
+                  "size": "md",
+                  "variant": "danger"
+                },
+                "tooltip": "Cancel the chosen booking",
+                "type": "button"
+              }
+            ],
+            "id": "row_1",
+            "name": "Row",
+            "props": {
+              "align": "center",
+              "gap": "12px",
+              "justify": "start",
+              "padding": "0",
+              "wrap": false
+            },
+            "type": "row"
+          },
+          {
+            "id": "table_1",
+            "name": "Bookings table",
+            "props": {
+              "columns": [
+                "Name=name",
+                "Date=booked_for",
+                "Party=party_size"
+              ],
+              "compact": false,
+              "emptyText": "No bookings yet",
+              "filterOp": "equals",
+              "heading": "Bookings",
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "booked_for",
+              "sortDesc": false,
+              "source": "bookings",
+              "striped": false
+            },
+            "type": "table"
+          }
+        ],
+        "id": "page",
+        "name": "Page",
+        "props": {
+          "gap": "16px",
+          "padding": "32px"
+        },
+        "type": "page"
+      },
+      "title": "Blank",
+      "width": 800
+    },
+    {
+      "alwaysOnTop": false,
+      "centered": true,
+      "frameless": false,
+      "height": 440,
+      "hidden": true,
+      "hideOnClose": true,
+      "id": "new-booking",
+      "kind": "dialog",
+      "main": false,
+      "minHeight": 200,
+      "minWidth": 320,
+      "modal": true,
+      "name": "New booking",
+      "resizable": false,
+      "root": {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "id": "input_1",
+                    "name": "Name input",
+                    "props": {
+                      "disabled": false,
+                      "inputType": "text",
+                      "label": "Name",
+                      "placeholder": "Who is coming?",
+                      "readonly": false,
+                      "required": false
+                    },
+                    "type": "input"
+                  },
+                  {
+                    "id": "date_1",
+                    "name": "Date date picker",
+                    "props": {
+                      "disabled": false,
+                      "label": "Date",
+                      "mode": "date",
+                      "required": false
+                    },
+                    "type": "date"
+                  },
+                  {
+                    "id": "slider_1",
+                    "name": "Party size slider",
+                    "props": {
+                      "disabled": false,
+                      "label": "Party size",
+                      "max": 12,
+                      "min": 1,
+                      "remember": true,
+                      "showValue": true,
+                      "step": 1,
+                      "value": 2
+                    },
+                    "type": "slider"
+                  }
+                ],
+                "id": "column_2",
+                "name": "Dialog body",
+                "props": {
+                  "align": "stretch",
+                  "gap": "6px",
+                  "justify": "start",
+                  "padding": "0",
+                  "wrap": false
+                },
+                "type": "column"
+              },
+              {
+                "children": [
+                  {
+                    "id": "button_2",
+                    "name": "Cancel button",
+                    "props": {
+                      "buttonType": "button",
+                      "disabled": false,
+                      "fullWidth": false,
+                      "label": "Cancel",
+                      "size": "md",
+                      "variant": "secondary"
+                    },
+                    "type": "button"
+                  },
+                  {
+                    "id": "button_3",
+                    "name": "Save booking button",
+                    "props": {
+                      "buttonType": "button",
+                      "disabled": false,
+                      "fullWidth": false,
+                      "label": "Save booking",
+                      "size": "md",
+                      "variant": "primary"
+                    },
+                    "type": "button"
+                  }
+                ],
+                "id": "row_2",
+                "name": "Dialog actions",
+                "props": {
+                  "align": "center",
+                  "gap": "8px",
+                  "justify": "end",
+                  "padding": "0",
+                  "wrap": false
+                },
+                "type": "row"
+              }
+            ],
+            "id": "column_1",
+            "name": "Dialog layout",
+            "props": {
+              "align": "stretch",
+              "gap": "12px",
+              "justify": "between",
+              "padding": "0",
+              "wrap": false
+            },
+            "style": {
+              "height": "100%"
+            },
+            "type": "column"
+          }
+        ],
+        "id": "page_1",
+        "name": "Page 2",
+        "props": {
+          "center": false,
+          "gap": "12px",
+          "padding": "24px",
+          "scroll": true
+        },
+        "type": "page"
+      },
+      "title": "New booking",
+      "width": 440
+    }
+  ]
+}

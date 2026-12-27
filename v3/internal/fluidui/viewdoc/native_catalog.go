@@ -11,12 +11,22 @@ func applyNativeCatalog(components []ComponentSpec) []ComponentSpec {
 		case "table":
 			components[i].Props = append(components[i].Props, PropertySpec{
 				Key: "rowEdit", Label: "Edit button", Type: "bool", Group: "Behaviour", Default: false,
-				Help: "When source names a declared table, add an Edit button that opens the matching Database form.",
+				Help: "Add an Edit button to every row, which puts the row in the form that edits its data-source's current record.",
 			})
 			if components[i].Defaults == nil {
 				components[i].Defaults = make(map[string]any)
 			}
 			components[i].Defaults["rowEdit"] = false
+			tableViewProperties(&components[i]) // table_view.go
+			groupViewProperties(&components[i]) // table_groups.go
+		case "stat":
+			statViewProperties(&components[i]) // stat.go
+		case "search":
+			// A search field is named by its label, as an input is: the accessibility
+			// check asks for one, and a placeholder is not a name.
+			components[i].Props = append(components[i].Props,
+				PropertySpec{Key: "label", Label: "Label", Type: "string", Group: "Content", Default: ""},
+				PropertySpec{Key: "helpText", Label: "Help text", Type: "string", Group: "Content", Default: ""})
 		case "list":
 			// A child is the row, repeated for each value bound to rows.
 			components[i].Container = true
@@ -32,6 +42,16 @@ func applyNativeCatalog(components []ComponentSpec) []ComponentSpec {
 			}
 			components[i].Defaults["rowKey"] = ""
 			components[i].Defaults["sampleRows"] = []any{}
+			listViewProperties(&components[i])  // list.go
+			groupViewProperties(&components[i]) // table_groups.go
+		case "sidebar":
+			if index := slices.IndexFunc(components[i].Props, func(field PropertySpec) bool { return field.Key == "side" }); index >= 0 {
+				components[i].Props[index].Help = "Right puts the sidebar at the end of the row it is in, wherever it is placed. Left keeps it where it is placed."
+			}
+		case "grid":
+			// Column shares, after Columns (grid_columns.go).
+			at := slices.IndexFunc(components[i].Props, func(field PropertySpec) bool { return field.Key == "columns" }) + 1
+			components[i].Props = slices.Insert(components[i].Props, at, gridColumnWidthsProperty())
 		case "card":
 			// The compiler draws this beneath the title.
 			components[i].Props = append(components[i].Props, PropertySpec{Key: "description", Label: "Description", Type: "string", Group: "Content", Default: ""})
@@ -52,7 +72,13 @@ func applyNativeCatalog(components []ComponentSpec) []ComponentSpec {
 			components[i].Props[slices.IndexFunc(components[i].Props, func(field PropertySpec) bool { return field.Key == "maxItems" })].Min = &least
 		}
 	}
-	return markRuntime(append(append(append(components, layoutCatalog()...), nativeCatalog()...), interactiveCatalog()...))
+	layout := layoutCatalog()
+	for i := range layout {
+		if layout[i].Type == "chart" {
+			chartViewProperties(&layout[i]) // chart.go
+		}
+	}
+	return markRuntime(append(append(append(components, layout...), nativeCatalog()...), interactiveCatalog()...))
 }
 
 func setDefault(spec *ComponentSpec, key string, value any) {

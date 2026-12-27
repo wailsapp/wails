@@ -1,0 +1,309 @@
+{
+  "config": {},
+  "database": {
+    "tables": [
+      {
+        "columns": [
+          {
+            "name": "amount",
+            "required": true,
+            "type": "real"
+          },
+          {
+            "name": "category",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "name": "date",
+            "required": true,
+            "type": "date"
+          },
+          {
+            "name": "note",
+            "type": "text"
+          }
+        ],
+        "id": "expenses",
+        "sampleRows": [
+          {
+            "amount": 12.5,
+            "category": "Food",
+            "date": "2026-12-01",
+            "note": "Lunch"
+          },
+          {
+            "amount": 30,
+            "category": "Transport",
+            "date": "2026-12-03",
+            "note": "Train pass"
+          },
+          {
+            "amount": 1250,
+            "category": "Housing",
+            "date": "2026-12-05",
+            "note": "Rent"
+          },
+          {
+            "amount": 4.75,
+            "category": "Food",
+            "date": "2026-12-08",
+            "note": "Coffee"
+          }
+        ]
+      }
+    ]
+  },
+  "events": [
+    {
+      "dataType": "object",
+      "description": "The expenses table changed",
+      "name": "db:expenses:changed",
+      "source": "declared"
+    }
+  ],
+  "menus": [],
+  "name": "Expenses",
+  "rules": [
+    {
+      "actions": [
+        {
+          "params": {
+            "body": "Saved expense #${event.id}.",
+            "title": "Expense added"
+          },
+          "type": "notification.send"
+        }
+      ],
+      "conditions": [
+        {
+          "left": "${event.action}",
+          "right": "create",
+          "type": "equals"
+        }
+      ],
+      "enabled": true,
+      "id": "expense-added",
+      "name": "Confirm a new expense",
+      "trigger": {
+        "params": {
+          "name": "db:expenses:changed"
+        },
+        "type": "event"
+      }
+    }
+  ],
+  "services": [],
+  "theme": {
+    "accent": "#5268e8",
+    "radius": 8
+  },
+  "version": 1,
+  "windows": [
+    {
+      "centered": true,
+      "height": 760,
+      "id": "main",
+      "kind": "main",
+      "main": true,
+      "name": "Expenses",
+      "resizable": true,
+      "root": {
+        "children": [
+          {
+            "id": "heading",
+            "name": "Heading",
+            "props": {
+              "level": 1,
+              "size": "2",
+              "text": "Expenses"
+            },
+            "type": "heading"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "id": "database-form_1",
+                    "name": "Expenses form",
+                    "props": {
+                      "gap": "12px",
+                      "hideSelfFilling": true,
+                      "prefill": true,
+                      "source": "expenses",
+                      "submitLabel": "Add expense",
+                      "title": "Add expense"
+                    },
+                    "type": "database-form"
+                  }
+                ],
+                "id": "column_1",
+                "name": "Add expense",
+                "nameSet": true,
+                "props": {
+                  "align": "stretch",
+                  "gap": "12px",
+                  "justify": "start",
+                  "padding": "0",
+                  "wrap": false
+                },
+                "style": {
+                  "width": "320px"
+                },
+                "type": "column"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "id": "stat_1",
+                        "name": "Total spent stat",
+                        "props": {
+                          "binding": {
+                            "aggregate": "sum",
+                            "column": "amount",
+                            "format": "currency",
+                            "source": "expenses"
+                          },
+                          "label": "Total spent",
+                          "trend": "none",
+                          "value": "$0.00"
+                        },
+                        "type": "stat"
+                      },
+                      {
+                        "id": "stat_2",
+                        "name": "Expenses stat",
+                        "props": {
+                          "binding": {
+                            "aggregate": "count",
+                            "source": "expenses"
+                          },
+                          "label": "Expenses",
+                          "trend": "none",
+                          "value": "0"
+                        },
+                        "type": "stat"
+                      },
+                      {
+                        "id": "stat_3",
+                        "name": "Average expense stat",
+                        "props": {
+                          "binding": {
+                            "aggregate": "avg",
+                            "column": "amount",
+                            "format": "currency",
+                            "source": "expenses"
+                          },
+                          "label": "Average expense",
+                          "trend": "none",
+                          "value": "—"
+                        },
+                        "type": "stat"
+                      }
+                    ],
+                    "id": "grid_1",
+                    "name": "Grid",
+                    "props": {
+                      "align": "stretch",
+                      "columns": 2,
+                      "gap": "16px",
+                      "minColumnWidth": "160px",
+                      "padding": "0"
+                    },
+                    "type": "grid"
+                  },
+                  {
+                    "id": "select_1",
+                    "name": "Category filter",
+                    "nameSet": true,
+                    "props": {
+                      "disabled": false,
+                      "label": "Category",
+                      "options": [
+                        "All",
+                        "Food",
+                        "Transport",
+                        "Housing",
+                        "Other"
+                      ],
+                      "value": "All"
+                    },
+                    "type": "select"
+                  },
+                  {
+                    "id": "table_1",
+                    "name": "Expenses table",
+                    "props": {
+                      "columnFormats": {
+                        "amount": "currency"
+                      },
+                      "columns": [
+                        "Date=date",
+                        "Category=category",
+                        "Amount=amount",
+                        "Note=note"
+                      ],
+                      "compact": false,
+                      "emptyText": "No expenses here yet. Add one with the form.",
+                      "filterBy": "category",
+                      "filterOp": "equals",
+                      "filterValueFrom": "select_1",
+                      "rowDelete": true,
+                      "rowEdit": false,
+                      "rowLimit": 0,
+                      "rowToggle": false,
+                      "sortBy": "date",
+                      "sortDesc": true,
+                      "source": "expenses",
+                      "striped": true
+                    },
+                    "type": "table"
+                  }
+                ],
+                "id": "column_2",
+                "name": "Expense list",
+                "nameSet": true,
+                "props": {
+                  "align": "stretch",
+                  "gap": "16px",
+                  "justify": "start",
+                  "padding": "0",
+                  "wrap": false
+                },
+                "style": {
+                  "flex-grow": "1"
+                },
+                "type": "column"
+              }
+            ],
+            "id": "row_1",
+            "name": "Row",
+            "props": {
+              "align": "start",
+              "gap": "20px",
+              "justify": "start",
+              "padding": "0",
+              "wrap": false
+            },
+            "style": {
+              "align-items": "flex-start"
+            },
+            "type": "row"
+          }
+        ],
+        "id": "page",
+        "name": "Page",
+        "props": {
+          "gap": "18px",
+          "padding": "28px"
+        },
+        "type": "page"
+      },
+      "title": "Expenses",
+      "width": 1040
+    }
+  ]
+}

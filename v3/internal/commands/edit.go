@@ -12,9 +12,11 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/wailsapp/wails/v3/internal/debug"
 	"github.com/wailsapp/wails/v3/internal/features"
+	"github.com/wailsapp/wails/v3/internal/hangguard"
 	"github.com/wailsapp/wails/v3/internal/templates"
 	"github.com/wailsapp/wails/v3/internal/viewgen"
 )
@@ -228,6 +230,10 @@ func selectView(name string) (string, error) {
 	return filepath.Abs(view)
 }
 
+// viewToolLimit, when set, is how long a toolkit command may run before it is asked
+// for its goroutines and stopped. Tests set it, so a hung shot fails in minutes.
+var viewToolLimit time.Duration
+
 // viewTool runs a toolkit command in the project, so that its replace lines
 // choose the toolkit. Generated files are refreshed first, so it sees current names.
 func viewTool(args ...string) error {
@@ -252,11 +258,18 @@ func viewTool(args ...string) error {
 	cmd.Stdin, cmd.Stdout = os.Stdin, os.Stdout
 	var output bytes.Buffer
 	cmd.Stderr = &output
-	err = cmd.Run()
+	if viewToolLimit > 0 {
+		err = hangguard.Run(cmd, viewToolLimit)
+	} else {
+		err = cmd.Run()
+	}
 	for _, line := range strings.Split(output.String(), "\n") {
 		if !toolNoise(line) {
 			fmt.Fprintln(os.Stderr, line)
 		}
+	}
+	if errors.Is(err, hangguard.ErrDeadline) {
+		return err
 	}
 	if err != nil {
 		// The tool has already said what is wrong, so only the status remains.

@@ -96,6 +96,9 @@ func assertTextBackspaceNativeCase(t *testing.T, f, reference *textGraphemeNativ
 		x := f.x(string([]rune(tc.Text)[:tc.Caret]))
 		// Keep independent pointer checks outside the double-click interval.
 		f.ui.AnimationTime += 1
+		// Cases click near the same x in turn. Move the clock past the
+		// double-click interval so each is one press, not a double-click that
+		// selects the whole single-line field.
 		f.ui.PointerDown(x, 38)
 		f.ui.PointerUp(x, 38)
 		f.expectSelection(t, tc.Anchor, tc.Caret)

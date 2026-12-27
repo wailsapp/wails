@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "name": "Task",
+  "table": "task",
+  "fields": [
+    {
+      "id": "id",
+      "name": "ID",
+      "type": "string",
+      "key": true
+    },
+    {
+      "id": "title",
+      "name": "Title",
+      "type": "string",
+      "required": true
+    },
+    {
+      "id": "stage",
+      "name": "Stage",
+      "type": "string"
+    },
+    {
+      "id": "done",
+      "name": "Done",
+      "type": "bool"
+    },
+    {
+      "id": "finished",
+      "name": "Finished",
+      "type": "string"
+    }
+  ],
+  "rules": [
+    {
+      "id": "start",
+      "name": "Start a new task",
+      "on": [
+        "create"
+      ],
+      "actions": [
+        {
+          "type": "record.set",
+          "params": {
+            "field": "stage",
+            "value": "To do"
+          }
+        }
+      ]
+    },
+    {
+      "id": "finish",
+      "name": "Finish a task",
+      "on": [
+        "create",
+        "update"
+      ],
+      "conditions": [
+        {
+          "type": "equals",
+          "left": "${event.done}",
+          "right": "true"
+        },
+        {
+          "type": "notEquals",
+          "left": "${event.before.done}",
+          "right": "true"
+        }
+      ],
+      "actions": [
+        {
+          "type": "record.set",
+          "params": {
+            "field": "stage",
+            "value": "Done"
+          }
+        },
+        {
+          "type": "record.set",
+          "params": {
+            "field": "finished",
+            "expr": "now.date"
+          }
+        },
+        {
+          "type": "record.create",
+          "params": {
+            "object": "history",
+            "values": {
+              "task": "${event.id}",
+              "note": "${event.title} is done"
+            }
+          }
+        },
+        {
+          "type": "notification.send",
+          "params": {
+            "title": "Task done",
+            "body": "${event.title} is done."
+          }
+        }
+      ]
+    },
+    {
+      "id": "stay-done",
+      "name": "A done task stays done",
+      "on": [
+        "update"
+      ],
+      "conditions": [
+        {
+          "type": "equals",
+          "left": "${event.before.done}",
+          "right": "true"
+        },
+        {
+          "type": "notEquals",
+          "left": "${event.done}",
+          "right": "true"
+        }
+      ],
+      "actions": [
+        {
+          "type": "record.refuse",
+          "params": {
+            "field": "done",
+            "message": "${event.title} is done, and stays done."
+          }
+        }
+      ]
+    }
+  ]
+}

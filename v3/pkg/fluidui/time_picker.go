@@ -74,6 +74,10 @@ type TimePickerOptions struct {
 	Hour12            bool
 	Format            func(TimeOfDay) string
 	Parse             func(string) (TimeOfDay, error)
+	// MinuteStep, from 2 to 1440 at minute precision, is the minutes Up and
+	// Down step by, to the next multiple of it: 10:07 steps up to 10:15
+	// and down to 10:00 with 15.
+	MinuteStep int
 }
 
 func (o *TimePickerOptions) precision() TimePrecision {
@@ -307,7 +311,7 @@ func (ui *UI) stepTimePicker(w *Widget, delta int, commit bool) {
 		unit = 1
 	}
 	seconds := w.TimePicker.Value.Hour*3600 + w.TimePicker.Value.Minute*60 + w.TimePicker.Value.Second
-	seconds = (seconds + delta*unit) % 86400
+	seconds = timePickerStepped(w.TimePicker, seconds, delta, unit) % 86400 // time_picker_step.go
 	if seconds < 0 {
 		seconds += 86400
 	}

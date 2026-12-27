@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "name": "Order",
+  "table": "orders",
+  "fields": [
+    {"id": "id", "name": "ID", "type": "string", "key": true},
+    {"id": "number", "name": "Number", "type": "string", "required": true},
+    {"id": "customer", "name": "Customer", "type": "string", "references": "customer", "display": "name"}
+  ],
+  "computed": [
+    {"id": "tier", "name": "Tier", "expr": "customer.tier"},
+    {"id": "items", "name": "Items", "expr": "count(lines)"},
+    {"id": "total", "name": "Total", "expr": "sum(lines.amount)"}
+  ],
+  "samples": [
+    {"id": "o1", "number": "A-100", "customer": "c1"},
+    {"id": "o2", "number": "A-101", "customer": "c2"}
+  ],
+  "seed": true
+}

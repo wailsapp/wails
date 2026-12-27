@@ -145,7 +145,7 @@ func validateNode(n *Node, filled func(string) bool) []Issue {
 			report(key, "%s", message)
 		}
 	}
-	return issues
+	return append(issues, UnboundRowsIssues(n)...) // table_bound.go
 }
 
 func empty(value any) bool { return value == nil || value == "" }
@@ -157,6 +157,9 @@ func unknownProperty(spec ComponentSpec, key string) string {
 	names := make([]string, len(offered))
 	for i, field := range offered {
 		names[i] = field.Key
+	}
+	if said, ok := nodeKeyProblem(key, names); ok {
+		return said
 	}
 	if hint := hints.DidYouMean(key, names); hint != "" {
 		return "unknown property" + hint
@@ -171,6 +174,9 @@ func unknownProperty(spec ComponentSpec, key string) string {
 func valueProblem(typeName string, field PropertySpec, value any) string {
 	if empty(value) {
 		return "" // Unset: the component uses its default.
+	}
+	if typeName == "grid" && field.Key == GridColumnWidths {
+		return columnWidthsProblem(value) // grid_columns.go: text or a list of numbers
 	}
 	switch field.Type {
 	case "bool":
@@ -196,8 +202,17 @@ func valueProblem(typeName string, field PropertySpec, value any) string {
 	case "css":
 		return cssProblem(field, value)
 	case "list":
+		if message, ours := tableViewProblem(typeName, field.Key, value); ours { // table_view.go
+			return message
+		}
 		return listProblem(value)
 	case "json":
+		if message, ours := tableViewProblem(typeName, field.Key, value); ours { // table_view.go
+			return message
+		}
+		if message, ours := conditionProblem(field.Key, value); ours { // conditions_build.go
+			return message
+		}
 		return rowsProblem(value)
 	}
 	return ""
@@ -430,7 +445,7 @@ func styleProblem(typeName, key, value string) string {
 		}
 	case "flex":
 	default:
-		return "unknown style property" + hints.DidYouMean(key, StyleProperties())
+		return "unknown style property" + styleHint(key)
 	}
 	return ""
 }
@@ -480,7 +495,7 @@ func (c ProjectComponents) CheckComponent(component *ProjectComponent) []Issue {
 			return true
 		}
 		if _, known := componentByType[node.Type]; !known {
-			issues = append(issues, Issue{NodeID: named.ID, Property: "type", Message: fmt.Sprintf("unknown component %q%s", node.Type, hints.DidYouMean(node.Type, append(ComponentTypes(), sortedStringKeys(c)...)))})
+			issues = append(issues, Issue{NodeID: named.ID, Property: "type", Message: fmt.Sprintf("unknown component %q%s", node.Type, ComponentTypeHint(node.Type, sortedStringKeys(c)...))})
 			return true
 		}
 		if !RuntimeSupported(node.Type) {

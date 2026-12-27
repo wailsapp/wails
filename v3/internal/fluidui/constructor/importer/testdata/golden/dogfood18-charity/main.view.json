@@ -1,0 +1,693 @@
+{
+  "version": 1,
+  "name": "Main",
+  "requires": [
+    "wails.native-views/1"
+  ],
+  "theme": {
+    "family": "australis",
+    "primary": "#5268e8",
+    "radius": 8
+  },
+  "windows": [
+    {
+      "id": "main",
+      "name": "Main",
+      "title": "Blank",
+      "width": 800,
+      "height": 600,
+      "root": {
+        "id": "page",
+        "type": "page",
+        "name": "Page",
+        "props": {
+          "gap": "16px",
+          "padding": "32px"
+        },
+        "children": [
+          {
+            "id": "data-campaign",
+            "type": "data-source",
+            "props": {
+              "name": "campaigns",
+              "object": "campaign"
+            }
+          },
+          {
+            "id": "data-donation",
+            "type": "data-source",
+            "props": {
+              "name": "donations",
+              "object": "donation"
+            }
+          },
+          {
+            "id": "data-donor",
+            "type": "data-source",
+            "props": {
+              "name": "donors",
+              "object": "donor"
+            }
+          },
+          {
+            "id": "data-pledge",
+            "type": "data-source",
+            "props": {
+              "name": "pledges",
+              "object": "pledge"
+            }
+          },
+          {
+            "id": "heading",
+            "type": "heading",
+            "name": "Heading",
+            "props": {
+              "level": 1,
+              "text": "Blank"
+            },
+            "style": {
+              "font-size": "28px"
+            }
+          },
+          {
+            "id": "grid_1",
+            "type": "grid",
+            "name": "Grid",
+            "props": {
+              "align": "stretch",
+              "columns": 3,
+              "gap": "12px",
+              "padding": "0"
+            },
+            "children": [
+              {
+                "id": "stat_1",
+                "type": "stat",
+                "name": "Total donated stat",
+                "props": {
+                  "aggregate": "sum",
+                  "column": "amount",
+                  "label": "Total donated",
+                  "trend": "none"
+                },
+                "bindings": {
+                  "rows": {
+                    "mode": "oneWay",
+                    "source": "donations.rows"
+                  }
+                }
+              },
+              {
+                "id": "stat_2",
+                "type": "stat",
+                "name": "Total gift aid stat",
+                "props": {
+                  "aggregate": "sum",
+                  "column": "gift_aid",
+                  "label": "Total gift aid",
+                  "trend": "none"
+                },
+                "bindings": {
+                  "rows": {
+                    "mode": "oneWay",
+                    "source": "campaigns.rows"
+                  }
+                }
+              },
+              {
+                "id": "stat_3",
+                "type": "stat",
+                "name": "Donations not thanked stat",
+                "props": {
+                  "aggregate": "count",
+                  "label": "Donations not thanked",
+                  "trend": "none",
+                  "where": "not thanked"
+                },
+                "bindings": {
+                  "rows": {
+                    "mode": "oneWay",
+                    "source": "donations.rows"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "table_3-group",
+            "type": "column",
+            "props": {
+              "gap": "8px"
+            },
+            "children": [
+              {
+                "id": "table_3-heading",
+                "type": "heading",
+                "props": {
+                  "level": 2,
+                  "text": "Monthly pledges"
+                },
+                "style": {
+                  "font-size": "24px"
+                }
+              },
+              {
+                "id": "table_3",
+                "type": "table",
+                "name": "Pledges table",
+                "props": {
+                  "columns": [
+                    "Donor",
+                    "Campaign",
+                    "Amount",
+                    "Day of month",
+                    "Gift aid eligible"
+                  ],
+                  "compact": false,
+                  "emptyText": "No data",
+                  "filterOp": "equals",
+                  "rowDelete": false,
+                  "rowEdit": false,
+                  "rowLimit": 0,
+                  "rowToggle": false,
+                  "sortDesc": false,
+                  "striped": false,
+                  "where": "active"
+                },
+                "bindings": {
+                  "rows": {
+                    "mode": "oneWay",
+                    "source": "pledges.rows"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "table_1-group",
+            "type": "column",
+            "props": {
+              "gap": "8px"
+            },
+            "children": [
+              {
+                "id": "table_1-heading",
+                "type": "heading",
+                "props": {
+                  "level": 2,
+                  "text": "Campaigns"
+                },
+                "style": {
+                  "font-size": "24px"
+                }
+              },
+              {
+                "id": "table_1",
+                "type": "table",
+                "name": "Campaigns table",
+                "props": {
+                  "columnFormats": {
+                    "ends_on": "short"
+                  },
+                  "columns": [
+                    "Name",
+                    "Target",
+                    "Raised",
+                    "Percent of target",
+                    "Gift aid",
+                    "Ends on"
+                  ],
+                  "compact": false,
+                  "emptyText": "No data",
+                  "filterOp": "equals",
+                  "rowDelete": false,
+                  "rowEdit": false,
+                  "rowLimit": 0,
+                  "rowToggle": false,
+                  "sortDesc": false,
+                  "striped": false
+                },
+                "bindings": {
+                  "rows": {
+                    "mode": "oneWay",
+                    "source": "campaigns.rows"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "table_2-group",
+            "type": "column",
+            "props": {
+              "gap": "8px"
+            },
+            "children": [
+              {
+                "id": "table_2-heading",
+                "type": "heading",
+                "props": {
+                  "level": 2,
+                  "text": "Donations not thanked"
+                },
+                "style": {
+                  "font-size": "24px"
+                }
+              },
+              {
+                "id": "table_2",
+                "type": "table",
+                "name": "Donations table",
+                "props": {
+                  "columnFormats": {
+                    "given_on": "short"
+                  },
+                  "columns": [
+                    "Donor",
+                    "Campaign",
+                    "Amount",
+                    "Given on",
+                    "Gift aid eligible"
+                  ],
+                  "compact": false,
+                  "emptyText": "No data",
+                  "filterOp": "equals",
+                  "rowActions": [
+                    "thanked = Thanked"
+                  ],
+                  "rowActionsSet": {
+                    "thanked": {
+                      "thanked": "true"
+                    }
+                  },
+                  "rowDelete": false,
+                  "rowEdit": false,
+                  "rowLimit": 0,
+                  "rowToggle": false,
+                  "sortDesc": false,
+                  "striped": false,
+                  "where": "not thanked"
+                },
+                "bindings": {
+                  "rows": {
+                    "mode": "oneWay",
+                    "source": "donations.rows"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "database-form_1",
+            "type": "form",
+            "name": "Donations form",
+            "props": {
+              "gap": "12px",
+              "reset": true,
+              "summary": true
+            },
+            "events": {
+              "submit": "donations.save"
+            },
+            "children": [
+              {
+                "id": "database-form_1-heading",
+                "type": "heading",
+                "props": {
+                  "level": 2,
+                  "text": "Record a donation"
+                },
+                "style": {
+                  "font-size": "24px"
+                }
+              },
+              {
+                "id": "database-form_1-donor",
+                "type": "select",
+                "props": {
+                  "label": "Donor",
+                  "placeholder": "Choose donor"
+                },
+                "bindings": {
+                  "items": {
+                    "source": "donations.options.donor",
+                    "mode": "oneWay"
+                  },
+                  "value": {
+                    "source": "donations.current.donor",
+                    "mode": "twoWay"
+                  }
+                }
+              },
+              {
+                "id": "database-form_1-campaign",
+                "type": "select",
+                "props": {
+                  "label": "Campaign",
+                  "placeholder": "Choose campaign"
+                },
+                "bindings": {
+                  "items": {
+                    "source": "donations.options.campaign",
+                    "mode": "oneWay"
+                  },
+                  "value": {
+                    "source": "donations.current.campaign",
+                    "mode": "twoWay"
+                  }
+                }
+              },
+              {
+                "id": "database-form_1-amount",
+                "type": "input",
+                "props": {
+                  "label": "Amount",
+                  "placeholder": "£0.00",
+                  "required": true
+                },
+                "bindings": {
+                  "value": {
+                    "source": "donations.current.amount",
+                    "mode": "twoWay"
+                  }
+                }
+              },
+              {
+                "id": "database-form_1-gift-aid-eligible",
+                "type": "checkbox",
+                "props": {
+                  "label": "Gift aid eligible"
+                },
+                "bindings": {
+                  "checked": {
+                    "mode": "twoWay",
+                    "source": "donations.current.giftAidEligible"
+                  }
+                }
+              },
+              {
+                "id": "database-form_1-submit",
+                "type": "button",
+                "props": {
+                  "buttonType": "submit",
+                  "label": "Record"
+                }
+              }
+            ]
+          },
+          {
+            "id": "database-form_2",
+            "type": "form",
+            "name": "Campaigns form",
+            "props": {
+              "gap": "12px",
+              "reset": true,
+              "summary": true
+            },
+            "events": {
+              "submit": "campaigns.save"
+            },
+            "children": [
+              {
+                "id": "database-form_2-heading",
+                "type": "heading",
+                "props": {
+                  "level": 2,
+                  "text": "New campaign"
+                },
+                "style": {
+                  "font-size": "24px"
+                }
+              },
+              {
+                "id": "database-form_2-name",
+                "type": "input",
+                "props": {
+                  "label": "Name",
+                  "required": true
+                },
+                "bindings": {
+                  "value": {
+                    "mode": "twoWay",
+                    "source": "campaigns.current.name"
+                  }
+                }
+              },
+              {
+                "id": "database-form_2-target",
+                "type": "input",
+                "props": {
+                  "label": "Target",
+                  "placeholder": "£0.00",
+                  "required": true
+                },
+                "bindings": {
+                  "value": {
+                    "source": "campaigns.current.target",
+                    "mode": "twoWay"
+                  }
+                }
+              },
+              {
+                "id": "database-form_2-ends-on",
+                "type": "date",
+                "props": {
+                  "label": "Ends on",
+                  "mode": "date"
+                },
+                "bindings": {
+                  "value": {
+                    "mode": "twoWay",
+                    "source": "campaigns.current.endsOn"
+                  }
+                }
+              },
+              {
+                "id": "database-form_2-submit",
+                "type": "button",
+                "props": {
+                  "buttonType": "submit",
+                  "label": "Add campaign"
+                }
+              }
+            ]
+          },
+          {
+            "id": "database-form_3",
+            "type": "form",
+            "name": "Donors form",
+            "props": {
+              "gap": "12px",
+              "reset": true,
+              "summary": true
+            },
+            "events": {
+              "submit": "donors.save"
+            },
+            "children": [
+              {
+                "id": "database-form_3-heading",
+                "type": "heading",
+                "props": {
+                  "level": 2,
+                  "text": "New donor"
+                },
+                "style": {
+                  "font-size": "24px"
+                }
+              },
+              {
+                "id": "database-form_3-name",
+                "type": "input",
+                "props": {
+                  "label": "Name"
+                },
+                "bindings": {
+                  "value": {
+                    "mode": "twoWay",
+                    "source": "donors.current.name"
+                  }
+                }
+              },
+              {
+                "id": "database-form_3-email",
+                "type": "input",
+                "props": {
+                  "label": "Email"
+                },
+                "bindings": {
+                  "value": {
+                    "mode": "twoWay",
+                    "source": "donors.current.email"
+                  }
+                }
+              },
+              {
+                "id": "database-form_3-address",
+                "type": "input",
+                "props": {
+                  "label": "Address"
+                },
+                "bindings": {
+                  "value": {
+                    "mode": "twoWay",
+                    "source": "donors.current.address"
+                  }
+                }
+              },
+              {
+                "id": "database-form_3-gift-aid-declared",
+                "type": "checkbox",
+                "props": {
+                  "label": "Gift aid declared"
+                },
+                "bindings": {
+                  "checked": {
+                    "mode": "twoWay",
+                    "source": "donors.current.giftAidDeclared"
+                  }
+                }
+              },
+              {
+                "id": "database-form_3-submit",
+                "type": "button",
+                "props": {
+                  "buttonType": "submit",
+                  "label": "Add donor"
+                }
+              }
+            ]
+          },
+          {
+            "id": "database-form_4",
+            "type": "form",
+            "name": "Pledges form",
+            "props": {
+              "gap": "12px",
+              "reset": true,
+              "summary": true
+            },
+            "events": {
+              "submit": "pledges.save"
+            },
+            "children": [
+              {
+                "id": "database-form_4-heading",
+                "type": "heading",
+                "props": {
+                  "level": 2,
+                  "text": "New pledge"
+                },
+                "style": {
+                  "font-size": "24px"
+                }
+              },
+              {
+                "id": "database-form_4-donor",
+                "type": "select",
+                "props": {
+                  "label": "Donor",
+                  "placeholder": "Choose donor"
+                },
+                "bindings": {
+                  "items": {
+                    "source": "pledges.options.donor",
+                    "mode": "oneWay"
+                  },
+                  "value": {
+                    "source": "pledges.current.donor",
+                    "mode": "twoWay"
+                  }
+                }
+              },
+              {
+                "id": "database-form_4-campaign",
+                "type": "select",
+                "props": {
+                  "label": "Campaign",
+                  "placeholder": "Choose campaign"
+                },
+                "bindings": {
+                  "items": {
+                    "source": "pledges.options.campaign",
+                    "mode": "oneWay"
+                  },
+                  "value": {
+                    "source": "pledges.current.campaign",
+                    "mode": "twoWay"
+                  }
+                }
+              },
+              {
+                "id": "database-form_4-amount",
+                "type": "input",
+                "props": {
+                  "label": "Amount",
+                  "placeholder": "£0.00",
+                  "required": true
+                },
+                "bindings": {
+                  "value": {
+                    "source": "pledges.current.amount",
+                    "mode": "twoWay"
+                  }
+                }
+              },
+              {
+                "id": "database-form_4-day-of-month",
+                "type": "input",
+                "props": {
+                  "inputType": "number",
+                  "label": "Day of month",
+                  "max": "28",
+                  "min": "1",
+                  "step": "1"
+                },
+                "bindings": {
+                  "value": {
+                    "mode": "twoWay",
+                    "source": "pledges.current.dayOfMonth"
+                  }
+                }
+              },
+              {
+                "id": "database-form_4-active",
+                "type": "checkbox",
+                "props": {
+                  "label": "Active"
+                },
+                "bindings": {
+                  "checked": {
+                    "mode": "twoWay",
+                    "source": "pledges.current.active"
+                  }
+                }
+              },
+              {
+                "id": "database-form_4-gift-aid-eligible",
+                "type": "checkbox",
+                "props": {
+                  "label": "Gift aid eligible"
+                },
+                "bindings": {
+                  "checked": {
+                    "mode": "twoWay",
+                    "source": "pledges.current.giftAidEligible"
+                  }
+                }
+              },
+              {
+                "id": "database-form_4-submit",
+                "type": "button",
+                "props": {
+                  "buttonType": "submit",
+                  "label": "Add pledge"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

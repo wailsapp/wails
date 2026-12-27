@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "name": "OrderLine",
+  "table": "order_lines",
+  "fields": [
+    {
+      "id": "id",
+      "name": "ID",
+      "type": "int",
+      "key": true
+    },
+    {
+      "id": "order",
+      "name": "Order",
+      "type": "int",
+      "references": "order",
+      "required": true
+    },
+    {
+      "id": "item",
+      "name": "Item",
+      "type": "int",
+      "references": "menu-item",
+      "required": true
+    },
+    {
+      "id": "qty",
+      "name": "Qty",
+      "type": "int",
+      "default": "1",
+      "min": 1
+    },
+    {
+      "id": "unit_price",
+      "name": "UnitPrice",
+      "type": "float64"
+    }
+  ],
+  "computed": [
+    {
+      "id": "qty_times_unit_price",
+      "name": "QtyTimesUnitPrice",
+      "expr": "qty * unit_price"
+    }
+  ],
+  "samples": [
+    {
+      "id": 1,
+      "item": 3,
+      "order": 2,
+      "qty": 1,
+      "unit_price": 8.5
+    },
+    {
+      "id": 2,
+      "item": 2,
+      "order": 1,
+      "qty": 2,
+      "unit_price": 2.6
+    },
+    {
+      "id": 3,
+      "item": 1,
+      "order": 1,
+      "qty": 1,
+      "unit_price": 3.4
+    },
+    {
+      "id": 4,
+      "item": 1,
+      "order": 3,
+      "qty": 3,
+      "unit_price": 3.4
+    },
+    {
+      "id": 5,
+      "item": 3,
+      "order": 2,
+      "qty": 1,
+      "unit_price": 8.5
+    }
+  ]
+}

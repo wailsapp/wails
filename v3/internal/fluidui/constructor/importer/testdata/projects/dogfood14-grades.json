@@ -1,0 +1,641 @@
+{
+  "config": {},
+  "database": {
+    "tables": [
+      {
+        "columns": [
+          {
+            "name": "name",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "name": "email",
+            "type": "text"
+          },
+          {
+            "min": 1,
+            "name": "year",
+            "type": "integer"
+          }
+        ],
+        "id": "students",
+        "sampleRows": [
+          {
+            "name": "Ada Lovelace",
+            "email": "ada@school.example",
+            "year": 11
+          },
+          {
+            "name": "Alan Turing",
+            "email": "alan@school.example",
+            "year": 11
+          },
+          {
+            "name": "Grace Hopper",
+            "email": "grace@school.example",
+            "year": 12
+          },
+          {
+            "name": "Katherine Johnson",
+            "email": "katherine@school.example",
+            "year": 12
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "title",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "name": "teacher",
+            "type": "text"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "count(assignments where due_on \u003c now.date)",
+            "label": "Past due",
+            "name": "past_due"
+          }
+        ],
+        "id": "courses",
+        "sampleRows": [
+          {
+            "title": "Algebra",
+            "teacher": "Ms Noether"
+          },
+          {
+            "title": "Physics",
+            "teacher": "Mr Feynman"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "student",
+            "references": "students",
+            "required": true,
+            "type": "reference"
+          },
+          {
+            "name": "course",
+            "references": "courses",
+            "required": true,
+            "type": "reference"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "if(sum(grades.weight) \u003e 0, round(sum(grades.points) / sum(grades.weight), 1), 0)",
+            "label": "Weighted average",
+            "name": "average"
+          },
+          {
+            "computed": "course.past_due - count(grades where assignment.due_on \u003c now.date)",
+            "label": "Missing",
+            "name": "missing"
+          },
+          {
+            "computed": "count(grades where late)",
+            "label": "Late",
+            "name": "late"
+          }
+        ],
+        "id": "enrolments",
+        "sampleRows": [
+          {
+            "student": 1,
+            "course": 1
+          },
+          {
+            "student": 2,
+            "course": 1
+          },
+          {
+            "student": 3,
+            "course": 1
+          },
+          {
+            "student": 1,
+            "course": 2
+          },
+          {
+            "student": 4,
+            "course": 2
+          },
+          {
+            "student": 3,
+            "course": 2
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "course",
+            "references": "courses",
+            "required": true,
+            "type": "reference"
+          },
+          {
+            "name": "title",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "default": "10",
+            "min": 0,
+            "name": "weight",
+            "type": "integer"
+          },
+          {
+            "name": "due_on",
+            "required": true,
+            "type": "date"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "avg(grades.score)",
+            "label": "Class average",
+            "name": "average"
+          },
+          {
+            "computed": "count(grades)",
+            "label": "Graded",
+            "name": "graded"
+          }
+        ],
+        "id": "assignments",
+        "sampleRows": [
+          {
+            "course": 1,
+            "title": "Homework 1",
+            "weight": 20,
+            "due_on": "2027-05-14"
+          },
+          {
+            "course": 1,
+            "title": "Midterm",
+            "weight": 30,
+            "due_on": "2027-05-28"
+          },
+          {
+            "course": 1,
+            "title": "Project",
+            "weight": 50,
+            "due_on": "2027-06-11"
+          },
+          {
+            "course": 2,
+            "title": "Lab report",
+            "weight": 40,
+            "due_on": "2027-06-04"
+          },
+          {
+            "course": 2,
+            "title": "Final exam",
+            "weight": 60,
+            "due_on": "2027-06-25"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "enrolment",
+            "references": "enrolments",
+            "required": true,
+            "type": "reference"
+          },
+          {
+            "name": "assignment",
+            "references": "assignments",
+            "required": true,
+            "type": "reference"
+          },
+          {
+            "max": 100,
+            "min": 0,
+            "name": "score",
+            "type": "real"
+          },
+          {
+            "default": "now",
+            "name": "submitted_on",
+            "type": "date"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "assignment.weight",
+            "label": "Weight",
+            "name": "weight"
+          },
+          {
+            "computed": "score * weight",
+            "label": "Points",
+            "name": "points"
+          },
+          {
+            "computed": "submitted_on \u003e assignment.due_on",
+            "label": "Late",
+            "name": "late"
+          }
+        ],
+        "id": "grades",
+        "sampleRows": [
+          {
+            "enrolment": 1,
+            "assignment": 1,
+            "score": 90,
+            "submitted_on": "2027-05-13"
+          },
+          {
+            "enrolment": 1,
+            "assignment": 2,
+            "score": 85,
+            "submitted_on": "2027-05-28"
+          },
+          {
+            "enrolment": 1,
+            "assignment": 3,
+            "score": 95,
+            "submitted_on": "2027-06-12"
+          },
+          {
+            "enrolment": 2,
+            "assignment": 1,
+            "score": 70,
+            "submitted_on": "2027-05-14"
+          },
+          {
+            "enrolment": 2,
+            "assignment": 2,
+            "score": 60,
+            "submitted_on": "2027-05-27"
+          },
+          {
+            "enrolment": 3,
+            "assignment": 1,
+            "score": 100,
+            "submitted_on": "2027-05-10"
+          },
+          {
+            "enrolment": 3,
+            "assignment": 2,
+            "score": 92,
+            "submitted_on": "2027-05-30"
+          },
+          {
+            "enrolment": 3,
+            "assignment": 3,
+            "score": 88,
+            "submitted_on": "2027-06-10"
+          },
+          {
+            "enrolment": 4,
+            "assignment": 4,
+            "score": 80,
+            "submitted_on": "2027-06-03"
+          },
+          {
+            "enrolment": 5,
+            "assignment": 4,
+            "score": 75,
+            "submitted_on": "2027-06-06"
+          }
+        ]
+      }
+    ]
+  },
+  "events": [],
+  "menus": [],
+  "name": "Blank",
+  "rules": [
+    {
+      "actions": [
+        {
+          "params": {
+            "target": "table_2"
+          },
+          "type": "details.show"
+        }
+      ],
+      "enabled": true,
+      "id": "rule-1",
+      "name": "Show the chosen row's grades",
+      "trigger": {
+        "params": {
+          "dom": "rowClick",
+          "node": "table_1"
+        },
+        "type": "element"
+      }
+    }
+  ],
+  "services": [],
+  "theme": {
+    "accent": "#5268e8",
+    "radius": 8
+  },
+  "version": 1,
+  "windows": [
+    {
+      "centered": true,
+      "height": 900,
+      "id": "main",
+      "kind": "main",
+      "main": true,
+      "name": "Main",
+      "resizable": true,
+      "root": {
+        "children": [
+          {
+            "id": "heading",
+            "name": "Heading",
+            "props": {
+              "level": 1,
+              "size": "2",
+              "text": "Gradebook"
+            },
+            "type": "heading"
+          },
+          {
+            "children": [
+              {
+                "id": "stat_1",
+                "name": "Students stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "count",
+                    "source": "students"
+                  },
+                  "label": "Students",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_2",
+                "name": "Missing work stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "sum",
+                    "column": "missing",
+                    "source": "enrolments"
+                  },
+                  "label": "Missing work",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_3",
+                "name": "Late work stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "count",
+                    "source": "grades",
+                    "where": "late"
+                  },
+                  "label": "Late work",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              }
+            ],
+            "id": "row_1",
+            "name": "Summary",
+            "nameSet": true,
+            "props": {
+              "align": "center",
+              "gap": "12px",
+              "justify": "start",
+              "padding": "0",
+              "wrap": false
+            },
+            "style": {
+              "gap": "16px"
+            },
+            "type": "row"
+          },
+          {
+            "id": "table_1",
+            "name": "Gradebook",
+            "nameSet": true,
+            "props": {
+              "columns": [
+                "Student=student",
+                "Course=course",
+                "Weighted average=average",
+                "Missing=missing",
+                "Late=late"
+              ],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "Gradebook",
+              "highlight": [
+                {
+                  "label": "Missing work",
+                  "tone": "danger",
+                  "where": "missing \u003e 0"
+                },
+                {
+                  "label": "Below 65",
+                  "tone": "warning",
+                  "where": "average \u003e 0 and average \u003c 65"
+                }
+              ],
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "course",
+              "sortDesc": false,
+              "source": "enrolments",
+              "striped": false
+            },
+            "type": "table"
+          },
+          {
+            "id": "table_2",
+            "name": "Student grades",
+            "nameSet": true,
+            "props": {
+              "columnFormats": {
+                "submitted_on": "short"
+              },
+              "columns": [
+                "Course=assignment.course",
+                "Assignment=assignment",
+                "Score=score",
+                "Weight=weight",
+                "Submitted=submitted_on",
+                "Late=late"
+              ],
+              "compact": false,
+              "emptyText": "No data",
+              "filterBy": "enrolment",
+              "filterEmptyText": "Choose a row in the gradebook to see its grades",
+              "filterOp": "equals",
+              "heading": "Grades",
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortDesc": false,
+              "source": "grades",
+              "striped": false
+            },
+            "type": "table"
+          },
+          {
+            "id": "table_3",
+            "name": "Missing work",
+            "nameSet": true,
+            "props": {
+              "columns": [
+                "Student=student",
+                "Course=course",
+                "Missing=missing"
+              ],
+              "compact": false,
+              "emptyText": "Nothing missing",
+              "filterOp": "equals",
+              "heading": "Missing work",
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortDesc": false,
+              "source": "enrolments",
+              "striped": false,
+              "where": "missing \u003e 0"
+            },
+            "type": "table"
+          },
+          {
+            "id": "table_4",
+            "name": "Late work",
+            "nameSet": true,
+            "props": {
+              "columnFormats": {
+                "submitted_on": "short"
+              },
+              "columns": [
+                "Student=enrolment.student",
+                "Assignment=assignment",
+                "Due=assignment.due_on",
+                "Submitted=submitted_on",
+                "Score=score"
+              ],
+              "compact": false,
+              "emptyText": "Nothing late",
+              "filterOp": "equals",
+              "heading": "Late work",
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "submitted_on",
+              "sortDesc": false,
+              "source": "grades",
+              "striped": false,
+              "where": "late"
+            },
+            "type": "table"
+          },
+          {
+            "id": "table_5",
+            "name": "Assignments",
+            "nameSet": true,
+            "props": {
+              "columnFormats": {
+                "due_on": "short"
+              },
+              "columns": [
+                "Course=course",
+                "Assignment=title",
+                "Weight=weight",
+                "Due=due_on",
+                "Graded=graded",
+                "Class average=average"
+              ],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "Assignments",
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "due_on",
+              "sortDesc": false,
+              "source": "assignments",
+              "striped": false
+            },
+            "type": "table"
+          },
+          {
+            "id": "database-form_1",
+            "name": "Grades form",
+            "props": {
+              "checks": [
+                {
+                  "message": "That assignment is for another course.",
+                  "where": "form.assignment.course != form.enrolment.course"
+                },
+                {
+                  "message": "That student already has a grade for it.",
+                  "where": "enrolment = form.enrolment and assignment = form.assignment"
+                }
+              ],
+              "fields": [
+                {
+                  "column": "enrolment",
+                  "label": "Student and course"
+                },
+                {
+                  "column": "assignment"
+                },
+                {
+                  "column": "score"
+                },
+                {
+                  "column": "submitted_on",
+                  "label": "Handed in"
+                }
+              ],
+              "gap": "12px",
+              "hideSelfFilling": true,
+              "prefill": true,
+              "source": "grades",
+              "submitLabel": "Save grade",
+              "title": "Enter a grade"
+            },
+            "type": "database-form"
+          }
+        ],
+        "id": "page",
+        "name": "Page",
+        "props": {
+          "gap": "16px",
+          "padding": "32px"
+        },
+        "type": "page"
+      },
+      "title": "Gradebook",
+      "width": 1200
+    }
+  ]
+}

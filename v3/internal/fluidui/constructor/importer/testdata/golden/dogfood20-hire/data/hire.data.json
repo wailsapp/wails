@@ -1,0 +1,147 @@
+{
+  "version": 1,
+  "name": "Hire",
+  "table": "hires",
+  "fields": [
+    {
+      "id": "id",
+      "name": "ID",
+      "type": "int",
+      "key": true
+    },
+    {
+      "id": "item",
+      "name": "Item",
+      "type": "int",
+      "references": "item",
+      "required": true
+    },
+    {
+      "id": "customer",
+      "name": "Customer",
+      "type": "int",
+      "references": "customer",
+      "required": true
+    },
+    {
+      "id": "out_on",
+      "name": "OutOn",
+      "type": "time",
+      "required": true,
+      "default": "today"
+    },
+    {
+      "id": "days",
+      "name": "Days",
+      "type": "int",
+      "required": true,
+      "default": "1",
+      "min": 1
+    },
+    {
+      "id": "returned_on",
+      "name": "ReturnedOn",
+      "type": "time"
+    },
+    {
+      "id": "deposit_returned",
+      "name": "DepositReturned",
+      "type": "bool",
+      "default": "false"
+    },
+    {
+      "id": "notes",
+      "name": "Notes",
+      "type": "string"
+    }
+  ],
+  "computed": [
+    {
+      "id": "due_back",
+      "name": "DueBack",
+      "expr": "add_days(out_on, days)"
+    },
+    {
+      "id": "days_late",
+      "name": "DaysLate",
+      "expr": "max(0, days(due_back, if(returned_on, returned_on, now.date)))"
+    },
+    {
+      "id": "cost",
+      "name": "Cost",
+      "expr": "days * item.daily_rate"
+    },
+    {
+      "id": "late_fee",
+      "name": "LateFee",
+      "expr": "days_late * item.daily_rate"
+    },
+    {
+      "id": "deposit_held",
+      "name": "DepositHeld",
+      "expr": "if(deposit_returned, 0, item.deposit)"
+    }
+  ],
+  "samples": [
+    {
+      "customer": 1,
+      "days": 2,
+      "deposit_returned": false,
+      "id": 1,
+      "item": 1,
+      "out_on": "2026-12-26"
+    },
+    {
+      "customer": 2,
+      "days": 2,
+      "deposit_returned": false,
+      "id": 2,
+      "item": 2,
+      "out_on": "2026-12-25"
+    },
+    {
+      "customer": 3,
+      "days": 3,
+      "deposit_returned": false,
+      "id": 3,
+      "item": 6,
+      "notes": "Called on the 24th, no answer",
+      "out_on": "2026-12-20"
+    },
+    {
+      "customer": 4,
+      "days": 1,
+      "deposit_returned": true,
+      "id": 4,
+      "item": 3,
+      "out_on": "2026-12-22",
+      "returned_on": "2026-12-23"
+    },
+    {
+      "customer": 5,
+      "days": 2,
+      "deposit_returned": true,
+      "id": 5,
+      "item": 5,
+      "out_on": "2026-12-14",
+      "returned_on": "2026-12-18"
+    },
+    {
+      "customer": 6,
+      "days": 7,
+      "deposit_returned": false,
+      "id": 6,
+      "item": 4,
+      "out_on": "2026-12-19"
+    },
+    {
+      "customer": 2,
+      "days": 1,
+      "deposit_returned": true,
+      "id": 7,
+      "item": 7,
+      "out_on": "2026-12-12",
+      "returned_on": "2026-12-13"
+    }
+  ]
+}

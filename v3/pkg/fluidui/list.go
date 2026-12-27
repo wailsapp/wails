@@ -56,10 +56,46 @@ func (l ListElement[T]) Select(r Ref[T]) ListElement[T] {
 	return l
 }
 
+// Choosable says which rows can be chosen, such as a table's rows and not the
+// headings of the groups among them. The arrow keys, Page Up and Down, Home, End
+// and typing pass over a row it reports false for, a press on one chooses nothing,
+// and it is not announced as a row that can be selected. Without it every row can be.
+func (l ListElement[T]) Choosable(choosable func(T) bool) ListElement[T] {
+	l.list.choosable = choosable
+	return l
+}
+
 // OnRow runs action with a row when it is chosen by pointer or keyboard. It runs on
 // the window's action queue, off the UI thread, with the row as it was when chosen.
 func (l ListElement[T]) OnRow(action func(T) error) ListElement[T] {
 	l.list.onRow = action
+	return l
+}
+
+// RowPadding sets the room between the edges of each row and what its row function
+// built, in place of a List's 4 above and below and 10 at the sides. Rows that keep
+// their own padding and dividers, as a table's do, take none, so that they line up
+// with a heading outside the list and are as far apart as they are tall.
+func (l ListElement[T]) RowPadding(padding Edges) ListElement[T] {
+	if pool := l.list.pool; pool != nil {
+		pool.options.padding = padding
+		for _, slot := range pool.slots {
+			slot.root.Flex.Padding = padding
+		}
+	}
+	return l
+}
+
+// FitColumns sizes a table's columns by their content, as an HTML table does,
+// instead of sharing its width evenly: sizing says how each column, in order,
+// takes its width (see Columns and ColumnSizing). A value that does not fit ends
+// in "…", unless its column wraps (Words, Yield or BreakAfterComma). Columns with
+// a Fold leave a table too narrow for them, and its heading counts them, "+2",
+// while a menu on each row shows their values. A List ignores it.
+func (l ListElement[T]) FitColumns(sizing ...ColumnSizing) ListElement[T] {
+	if l.list.fit != nil {
+		l.list.fit(l.Element, sizing)
+	}
 	return l
 }
 
@@ -73,7 +109,8 @@ func (l ListElement[T]) OnRow(action func(T) error) ListElement[T] {
 // that are reused as it scrolls, so setting a slice of ten thousand costs what the
 // visible rows cost. row runs on the UI thread for each row that comes into view or
 // changes, and should build from its argument alone. IDs in a row need only be
-// unique within the row. Rows are all one height, that of the tallest yet shown.
+// unique within the row. Rows are all one height, that of the tallest yet shown at
+// the list's width: a list measures its rows again when its width changes.
 // The events of a
 // control in a row carry an ID made from the slot and the row's own ID, so act on
 // the value row was given rather than on Event.ID.
@@ -108,12 +145,15 @@ type typedList[T any] struct {
 	key      func(T) string
 	selected Ref[T]
 	onRow    func(T) error
-	pool     *rowPool
-	values   []T
-	keys     []string
-	arrange  func([]T) []T // a table's order, if it has one
-	label    func(T) string
-	source   []T // the values before arrange
+	// choosable, if set, says which rows can be chosen: see Choosable.
+	choosable func(T) bool
+	pool      *rowPool
+	values    []T
+	keys      []string
+	arrange   func([]T) []T                 // a table's order, if it has one
+	fit       func(Element, []ColumnSizing) // a table's FitColumns, if it has one
+	label     func(T) string
+	source    []T // the values before arrange
 }
 
 func (l *typedList[T]) connect(view *UI, id string) error {
@@ -213,6 +253,10 @@ func (l *typedList[T]) clearChoice() {
 
 func (l *typedList[T]) selectable() bool { return l.selected != nil || l.onRow != nil }
 
+func (l *typedList[T]) rowChoosable(i int) bool {
+	return l.choosable == nil || l.choosable(l.values[i])
+}
+
 func (l *typedList[T]) rowLabel(i int) string {
 	value := l.values[i]
 	if l.label != nil {
@@ -256,6 +300,8 @@ type rowSource interface {
 	rowValue(i int) any
 	rowElement(i int) Element
 	rowLabel(i int) string
+	// rowChoosable reports whether row i can be chosen and moved to (Choosable).
+	rowChoosable(i int) bool
 	findRow(key string) int
 	choose(i int, cause uint64)
 	clearChoice()
@@ -279,6 +325,7 @@ type rowPool struct {
 	outer         *Widget // what is sized in the page: the root, or a table around it
 	slots         []*rowSlot
 	rowHeight     float64
+	measuredWidth float64 // the list's width when rowHeight was measured
 	laidOut       bool
 	sized         bool // given a height of its own
 	scale         float64
@@ -348,12 +395,14 @@ func (p *rowPool) element(connect func(*UI, string) error) Element {
 	p.root.component = &componentHooks{
 		tabStop:      func(*UI, *Widget) bool { return false },
 		beforeLayout: func(*UI, *Widget) { p.prepare() },
-		afterLayout:  func(*UI, *Widget) { p.laidOut = true },
+		afterLayout:  func(*UI, *Widget) { p.afterLayout() },
 		step:         func(*UI, *Widget) bool { return p.step() },
 		scrollContent: func() float64 {
 			return float64(p.source.rowCount()) * max(p.rowHeight, rowHeightFloor)
 		},
-		stepPending: func(*UI, *Widget) bool { return false },
+		// A relayout still to come, such as one to measure the rows again at a new
+		// width, keeps an idle window stepping until it has been laid out.
+		stepPending: func(*UI, *Widget) bool { return p.relayout },
 		accessible: func(_ *UI, _ *Widget, n *AccessibilityNode) {
 			n.SetSize, n.RowCount = p.source.rowCount(), p.source.rowCount()
 		},
@@ -387,6 +436,8 @@ func (p *rowPool) prepare() {
 		if i := p.source.findRow(p.selected); i >= 0 && p.selectionKnown {
 			p.reveal(i) // chosen before there was a height to scroll by
 		}
+	} else if p.measured() && p.laidOut && p.root.Bounds.W != p.measuredWidth {
+		p.remeasure()
 	}
 	p.hug()
 	if p.measured() && (p.stale || p.windowMoved()) {
@@ -459,8 +510,34 @@ func (p *rowPool) measure() {
 	}
 	p.flushMounts()
 	p.rebuilt = p.rebuilt[:0]
-	p.rowHeight = max(p.naturalHeight(slot), rowHeightFloor)
+	p.rowHeight, p.measuredWidth = max(p.naturalHeight(slot), rowHeightFloor), p.root.Bounds.W
 	p.setExtent()
+}
+
+// afterLayout notes that the list has a width of its own. A width other than the one
+// its rows were measured at takes another layout, which measures them again.
+func (p *rowPool) afterLayout() {
+	p.laidOut = true
+	if p.measured() && p.root.Bounds.W != p.measuredWidth {
+		p.relayout = true
+	}
+}
+
+// remeasure takes the row height again from the rows in slots, at the width the list
+// has now. A row whose text wraps is taller in a narrower list and shorter in a wider
+// one, and before its first layout a list has only a stand-in width, so the height
+// rows had at another width, however tall, is not kept.
+func (p *rowPool) remeasure() {
+	p.flushMounts()
+	p.rebuilt = p.rebuilt[:0]
+	tallest := 0.0
+	for _, slot := range p.slots {
+		if slot.index >= 0 {
+			tallest = max(tallest, p.naturalHeight(slot))
+		}
+	}
+	p.measuredWidth = p.root.Bounds.W
+	p.resize(max(tallest, rowHeightFloor))
 }
 
 // naturalHeight measures the row in a slot, whatever height the slot has been given.
@@ -480,11 +557,17 @@ func (p *rowPool) growRows() {
 		tallest = max(tallest, p.naturalHeight(slot))
 	}
 	p.rebuilt = p.rebuilt[:0]
-	if tallest == p.rowHeight {
+	p.resize(tallest)
+}
+
+// resize gives every row a new height. The list holds its place in the slice, so the
+// rows in view stay in view.
+func (p *rowPool) resize(height float64) {
+	if height == p.rowHeight {
 		return
 	}
-	offset := p.root.ScrollY * tallest / p.rowHeight
-	p.rowHeight = tallest
+	offset := p.root.ScrollY * height / p.rowHeight
+	p.rowHeight = height
 	p.setExtent()
 	p.scrollAnchored(offset)
 	for _, slot := range p.slots {
@@ -633,7 +716,7 @@ func (p *rowPool) newSlot(n int) *rowSlot {
 		text:    func(_ *UI, _ *Widget, text string, _ Modifiers) { p.typed(slot, text) },
 		accessible: func(_ *UI, _ *Widget, n *AccessibilityNode) {
 			n.PositionInSet, n.SetSize, n.RowIndex = slot.index+1, p.source.rowCount(), slot.index
-			if p.source.selectable() {
+			if p.source.selectable() && slot.index >= 0 && slot.index < p.source.rowCount() && p.source.rowChoosable(slot.index) {
 				n.Selected = accessibilityBoolean(slot.selected)
 				n.Actions |= AccessibilitySelect
 			}
@@ -925,9 +1008,10 @@ func (p *rowPool) limitTabStops(slot *rowSlot, w *Widget) {
 	w.component = &hooks
 }
 
-// tabRow is the slot a Tab into the list lands on.
+// tabRow is the slot a Tab into the list lands on: the active row, or else the
+// first in view that can be chosen, or else the first in view.
 func (p *rowPool) tabRow() *rowSlot {
-	var first *rowSlot
+	var first, firstChoosable *rowSlot
 	for _, slot := range p.slots {
 		if slot.index < 0 {
 			continue
@@ -938,6 +1022,12 @@ func (p *rowPool) tabRow() *rowSlot {
 		if first == nil || slot.index < first.index {
 			first = slot
 		}
+		if slot.index < p.source.rowCount() && p.source.rowChoosable(slot.index) && (firstChoosable == nil || slot.index < firstChoosable.index) {
+			firstChoosable = slot
+		}
+	}
+	if firstChoosable != nil {
+		return firstChoosable
 	}
 	return first
 }
@@ -1100,7 +1190,7 @@ func (p *rowPool) pick(i int) {
 		return
 	}
 	key := p.source.rowKey(i)
-	if !p.source.selectable() || key == p.selected && p.selectionKnown {
+	if !p.source.selectable() || !p.source.rowChoosable(i) || key == p.selected && p.selectionKnown {
 		return
 	}
 	p.markSelected(key)
@@ -1109,13 +1199,16 @@ func (p *rowPool) pick(i int) {
 	p.view.emit(p.root, Change, key)
 }
 
-// moveTo takes focus to row i, and chooses it.
-func (p *rowPool) moveTo(i int) {
+// moveTo takes focus to row i, and chooses it. A row that cannot be chosen is passed
+// over in the direction of step, the way the move was going.
+func (p *rowPool) moveTo(i, step int) {
 	count := p.source.rowCount()
 	if count == 0 {
 		return
 	}
-	i = max(0, min(count-1, i))
+	if i = p.choosableFrom(max(0, min(count-1, i)), step); i < 0 {
+		return
+	}
 	p.reveal(i)
 	p.refresh()
 	slot := p.slotAt(i)
@@ -1127,6 +1220,24 @@ func (p *rowPool) moveTo(i int) {
 	p.pick(i)
 }
 
+// choosableFrom is the first row from i, going by step, that can be chosen, or else
+// the nearest going back the other way, as at the end of the rows. It is -1 when no
+// row can be.
+func (p *rowPool) choosableFrom(i, step int) int {
+	count := p.source.rowCount()
+	for j := i; j >= 0 && j < count; j += step {
+		if p.source.rowChoosable(j) {
+			return j
+		}
+	}
+	for j := i - step; j >= 0 && j < count; j -= step {
+		if p.source.rowChoosable(j) {
+			return j
+		}
+	}
+	return -1
+}
+
 func (p *rowPool) rowKeyDown(slot *rowSlot, key Key, mods Modifiers) bool {
 	if p.view.focused != slot.root.ID || mods.Control || mods.Meta || mods.Alt {
 		return false
@@ -1134,17 +1245,17 @@ func (p *rowPool) rowKeyDown(slot *rowSlot, key Key, mods Modifiers) bool {
 	page := max(1, int(p.view.scrollViewport(p.root).H/p.rowHeight)-1)
 	switch key {
 	case KeyDown:
-		p.moveTo(slot.index + 1)
+		p.moveTo(slot.index+1, 1)
 	case KeyUp:
-		p.moveTo(slot.index - 1)
+		p.moveTo(slot.index-1, -1)
 	case KeyPageDown:
-		p.moveTo(slot.index + page)
+		p.moveTo(slot.index+page, 1)
 	case KeyPageUp:
-		p.moveTo(slot.index - page)
+		p.moveTo(slot.index-page, -1)
 	case KeyHome:
-		p.moveTo(0)
+		p.moveTo(0, 1)
 	case KeyEnd:
-		p.moveTo(p.source.rowCount() - 1)
+		p.moveTo(p.source.rowCount()-1, -1)
 	case KeyEnter:
 		p.pick(slot.index)
 	case KeySpace:
@@ -1176,8 +1287,8 @@ func (p *rowPool) typed(slot *rowSlot, text string) {
 	}
 	for step := range count {
 		i := (from + step) % count
-		if strings.HasPrefix(strings.ToLower(p.source.rowLabel(i)), search) {
-			p.moveTo(i)
+		if p.source.rowChoosable(i) && strings.HasPrefix(strings.ToLower(p.source.rowLabel(i)), search) {
+			p.moveTo(i, 1)
 			return
 		}
 	}

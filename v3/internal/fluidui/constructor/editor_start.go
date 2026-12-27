@@ -269,7 +269,8 @@ func (e *Editor) layoutStart(bounds fluidui.Rect) {
 func (e *Editor) mountStart() error {
 	for _, w := range []*fluidui.Widget{
 		{ID: startBack, Kind: fluidui.CustomKind, Paint: func(r *fluidui.Renderer, b fluidui.Rect) { r.Fill(b, 0, e.Theme.Background) }},
-		{ID: startPage, Kind: fluidui.ScrollAreaKind, ScrollArea: workspaces.Firm(), Bounds: fluidui.Rect{W: 4, H: 4}},
+		// The page takes the keyboard to scroll, so a screen reader says what it is.
+		{ID: startPage, Kind: fluidui.ScrollAreaKind, ScrollArea: workspaces.Firm(), Bounds: fluidui.Rect{W: 4, H: 4}, Accessibility: &fluidui.AccessibilityOptions{Label: ptr("Start")}},
 		{ID: startList, Parent: startPage, Kind: fluidui.FlexKind, Flex: &fluidui.FlexStyle{Position: fluidui.Absolute}},
 	} {
 		if err := e.add(w); err != nil {

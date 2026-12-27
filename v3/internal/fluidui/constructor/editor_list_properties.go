@@ -27,6 +27,12 @@ func (e *Editor) listPropertyWidgets(parent string, node *viewdoc.Node, spec vie
 	fields := fluidui.ListEditorWidgets(id, parent, fluidui.ListEditorOptions{Columns: columns, Rows: rows, Disabled: e.Document.IsLocked(nodeID), OnChange: func(edit fluidui.ListEdit) {
 		e.editListProperty(nodeID, spec, edit)
 	}})
+	for _, field := range fields {
+		if field.ID == id+":add" {
+			// A component can have more than one list, each with its own Add item.
+			named(field, field.Text+" to "+spec.Label)
+		}
+	}
 	fields[0].Flex = absolute(0, *y, width, fluidui.ListEditorHeight(len(items)))
 	fields[0].Flex.Direction = fluidui.Column
 	fields[0].Flex.Gap = 8

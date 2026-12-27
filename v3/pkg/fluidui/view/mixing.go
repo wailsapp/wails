@@ -3,6 +3,7 @@ package view
 import (
 	"fmt"
 	"strings"
+	"sync/atomic"
 
 	"github.com/wailsapp/wails/v3/internal/fluidui/reactive"
 	"github.com/wailsapp/wails/v3/internal/fluidui/uihost"
@@ -67,13 +68,29 @@ func (v *View) embed(host *fluidui.UI, parent string) error {
 	scope := reactive.New()
 	v.native, v.scope = &window.View{UI: host, Theme: theme}, scope
 	v.embedded = parent
+	// The handlers hold the view only while it shows: the UI outlives it, and a view
+	// that has gone neither hears its events nor stays in memory through them.
+	var showing atomic.Pointer[View]
+	showing.Store(v)
+	v.unhook = func() { showing.Store(nil) }
 	around := host.OnEvent
 	host.OnEvent = func(event fluidui.Event) {
 		if around != nil {
 			around(event)
 		}
-		owner, _, _ := strings.Cut(event.ID, "::")
-		v.deliver(owner, event)
+		if v := showing.Load(); v != nil {
+			owner, _, _ := strings.Cut(event.ID, "::")
+			v.deliver(owner, event)
+		}
+	}
+	// A refusal a form of the view's shows by its field, as in a window of its own;
+	// every other failure is the host's to show.
+	aroundFailure := host.OnActionError
+	host.OnActionError = func(failure *fluidui.ActionError) bool {
+		if v := showing.Load(); v != nil && v.refuseField(failure) {
+			return true
+		}
+		return aroundFailure != nil && aroundFailure(failure)
 	}
 	host.AddFlush(uihost.Key{}, func() bool { return !scope.Closed() && scope.Flush() > 0 })
 	if err := v.populate(theme); err != nil {
@@ -86,6 +103,7 @@ func (v *View) embed(host *fluidui.UI, parent string) error {
 	}
 	root.Flex.Width, root.Flex.Height, root.Flex.Grow = fluidui.Percent(100), fluidui.Length{}, 1
 	root.Surface, root.SurfaceParts = nil, 0
+	v.unsubscribe = v.source.bindings.subscribeToasts(v.toastIfShown)
 	_, err := host.OnRemove(parent, v.dispose)
 	return err
 }

@@ -1,0 +1,43 @@
+# {{.ProjectName}}
+
+An address book. Search by name, company or group, press **Edit** on a row to change a
+contact in the form beside the table, and **New contact** to add one. Favourites are
+marked in the table. Wails draws it with the GPU, with no web frontend, and the first run
+starts with five sample contacts.
+
+![The application](docs/preview.png)
+
+## What to look at
+
+- `views/data/contact.data.json` is the data object: its fields, the groups a contact can
+  be in, the checks (a name, at most 60 characters, no two contacts with one email), the
+  day a contact was added, and a rule that confirms each new contact. `wails3 constructor`
+  edits it on the **Data** tab.
+- `views/contacts.view.json` holds the page. Its `data-source` node gives the table its
+  rows and the form its record, with no Go: the table's `searchBox`, `rowEdit` and
+  `highlight` say how it searches, edits and marks favourites.
+- `views/contact_gen.go` and `views/views_gen.go` are written by `wails3 edit sync` from
+  the data file and the view. A hook such as `BeforeSave` goes on `Contact` in a file of
+  your own beside them.
+- Contacts are stored in a database in your configuration folder. The samples are only
+  copied in when the table is first made.
+
+## Commands
+
+```sh
+wails3 dev          # run, with a change to views/ shown straight away
+wails3 constructor  # edit the interface
+wails3 build        # the application, in bin/
+wails3 package      # what you hand to someone, in bin/
+```
+
+`AGENTS.md` explains the project to AI agents.
+
+## Editors and plain go commands
+
+`wails3 build` and `wails3 dev` build this project with cgo on macOS and Linux, as a plain
+`go build` does: on Linux that needs a C compiler and the GTK 4 and WebKitGTK 6.0
+development packages, which `wails3 doctor` lists. To build without cgo, set
+`CGO_ENABLED: "0"` on each macOS and Linux target under `targets:` in `wails.yaml`, since phones build with cgo. The settings in `.vscode/`
+and `.zed/` give gopls the experimental `fluidui` tag, so the editor works without those
+packages too. For another editor, give gopls `buildFlags` of `-tags=fluidui`.

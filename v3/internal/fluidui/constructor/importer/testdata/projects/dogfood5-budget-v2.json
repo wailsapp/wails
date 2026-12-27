@@ -1,0 +1,283 @@
+{
+  "config": {},
+  "database": {
+    "tables": [
+      {
+        "columns": [
+          {
+            "maxLength": 80,
+            "name": "description",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "min": 0,
+            "name": "amount",
+            "required": true,
+            "type": "real"
+          },
+          {
+            "name": "category",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "default": "now",
+            "name": "spent_on",
+            "type": "date"
+          }
+        ],
+        "id": "expenses",
+        "sampleRows": [
+          {
+            "description": "Groceries",
+            "amount": 82.5,
+            "category": "Food",
+            "spent_on": "2026-12-02"
+          },
+          {
+            "description": "Bus pass",
+            "amount": 45,
+            "category": "Transport",
+            "spent_on": "2026-12-05"
+          },
+          {
+            "description": "Dinner out",
+            "amount": 64.2,
+            "category": "Food",
+            "spent_on": "2026-12-11"
+          },
+          {
+            "description": "Electricity",
+            "amount": 120,
+            "category": "Bills",
+            "spent_on": "2026-12-15"
+          },
+          {
+            "description": "Coffee beans",
+            "amount": 18.3,
+            "category": "Food",
+            "spent_on": "2026-12-20"
+          },
+          {
+            "description": "Taxi",
+            "amount": 27,
+            "category": "Transport",
+            "spent_on": "2026-11-28"
+          },
+          {
+            "description": "Internet",
+            "amount": 60,
+            "category": "Bills",
+            "spent_on": "2026-11-15"
+          }
+        ]
+      }
+    ]
+  },
+  "events": [],
+  "menus": [],
+  "name": "Blank",
+  "rules": [],
+  "services": [],
+  "theme": {
+    "accent": "#5268e8",
+    "radius": 8
+  },
+  "version": 1,
+  "windows": [
+    {
+      "centered": true,
+      "height": 600,
+      "id": "main",
+      "kind": "main",
+      "main": true,
+      "name": "Main",
+      "resizable": true,
+      "root": {
+        "children": [
+          {
+            "id": "heading",
+            "name": "Heading",
+            "props": {
+              "level": 1,
+              "size": "2",
+              "text": "Budget"
+            },
+            "type": "heading"
+          },
+          {
+            "id": "slider_1",
+            "name": "Monthly budget slider",
+            "props": {
+              "disabled": false,
+              "label": "Monthly budget",
+              "max": 5000,
+              "min": 0,
+              "remember": true,
+              "showValue": true,
+              "step": 50,
+              "value": 1500
+            },
+            "type": "slider"
+          },
+          {
+            "children": [
+              {
+                "id": "stat_1",
+                "name": "Spent this month stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "sum",
+                    "column": "amount",
+                    "format": "currency",
+                    "source": "expenses",
+                    "where": "spent_on \u003e= now.monthStart"
+                  },
+                  "label": "Spent this month",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_2",
+                "name": "Remaining stat",
+                "props": {
+                  "binding": {
+                    "compute": "node.slider_1.value - node.stat_1.total",
+                    "format": "currency"
+                  },
+                  "label": "Remaining",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_3",
+                "name": "Category this month stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "sum",
+                    "column": "amount",
+                    "filterBy": "category",
+                    "filterValue": "",
+                    "filterValueFrom": "select_1",
+                    "format": "currency",
+                    "source": "expenses",
+                    "where": "spent_on \u003e= now.monthStart"
+                  },
+                  "label": "Category this month",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              }
+            ],
+            "id": "grid_1",
+            "name": "Grid",
+            "props": {
+              "align": "stretch",
+              "columns": 2,
+              "gap": "12px",
+              "padding": "0"
+            },
+            "style": {
+              "grid-template-columns": "1fr 1fr"
+            },
+            "type": "grid"
+          },
+          {
+            "id": "select_1",
+            "name": "Category select",
+            "props": {
+              "disabled": false,
+              "label": "Category",
+              "options": [
+                "All",
+                "Food",
+                "Transport",
+                "Bills"
+              ],
+              "value": "All"
+            },
+            "type": "select"
+          },
+          {
+            "id": "table_1",
+            "name": "Expenses table",
+            "props": {
+              "columnFormats": {
+                "amount": "currency"
+              },
+              "columns": [
+                "Date=spent_on",
+                "Description=description",
+                "Category=category",
+                "Amount=amount"
+              ],
+              "compact": false,
+              "emptyText": "No expenses yet",
+              "filterBy": "category",
+              "filterOp": "equals",
+              "filterValueFrom": "select_1",
+              "rowDelete": true,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "spent_on",
+              "sortDesc": true,
+              "source": "expenses",
+              "striped": false
+            },
+            "type": "table"
+          },
+          {
+            "id": "database-form_1",
+            "name": "Expenses form",
+            "props": {
+              "fields": [
+                {
+                  "column": "description"
+                },
+                {
+                  "column": "amount"
+                },
+                {
+                  "column": "category",
+                  "control": "select",
+                  "options": [
+                    "Food",
+                    "Transport",
+                    "Bills"
+                  ]
+                },
+                {
+                  "column": "spent_on",
+                  "label": "Date"
+                }
+              ],
+              "gap": "12px",
+              "hideSelfFilling": true,
+              "prefill": true,
+              "source": "expenses",
+              "submitLabel": "Add",
+              "title": "Add expense"
+            },
+            "type": "database-form"
+          }
+        ],
+        "id": "page",
+        "name": "Page",
+        "props": {
+          "gap": "16px",
+          "padding": "32px"
+        },
+        "type": "page"
+      },
+      "title": "Blank",
+      "width": 800
+    }
+  ]
+}

@@ -102,6 +102,23 @@ func With[T any](r Ref[T], f func(T) error) Snapshot {
 	}}
 }
 
+// Filtered is s with each error its action returns passed through filter, on the
+// action's own goroutine. What filter returns is the action's error, so nil says the
+// error has been dealt with and nothing reports it. A view's form uses it to put a
+// *FieldError on its field rather than in a toast.
+func (s Snapshot) Filtered(filter func(error) error) Snapshot {
+	if s.capture == nil || filter == nil {
+		return s
+	}
+	return Snapshot{capture: func() capturedAction {
+		captured := s.capture()
+		if run := captured.run; run != nil {
+			captured.run = func() error { return filter(run()) }
+		}
+		return captured
+	}}
+}
+
 // captured reads the action's argument, if it has one, on the UI thread.
 func (action Action) captured() capturedAction {
 	if action.With.capture != nil {

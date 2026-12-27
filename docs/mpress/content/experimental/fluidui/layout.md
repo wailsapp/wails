@@ -168,6 +168,65 @@ fluidui.NewGrid(fluidui.GridStyle{
 `ContentTrack` as wide as its content. `InGrid` places one child. Columns count from one, and
 a `ColumnSpan` of `-1` runs to the last column.
 
+**Tables.** A grid's columns are as wide as you say. A table of records needs columns as wide as what
+they hold, and its rows are often separate rows, made as they scroll into view. `TableOf`
+sizes its columns by their content when you call `FitColumns`, the way a browser sizes an
+HTML table:
+
+```go
+fluidui.TableOf(tickets).Key(ticketID).FitColumns(
+	fluidui.ColumnSizing{Words: 2},     // Subject: two words a line
+	fluidui.ColumnSizing{Fold: 1},      // Owner
+	fluidui.ColumnSizing{Fold: 2},      // Due
+	fluidui.ColumnSizing{Number: true}, // Total
+)
+```
+
+- While every value fits, the columns share the width in proportion to what they hold.
+- When the values don't fit, each column keeps its longest word. Short headings and short
+  values, such as "Ada Lovelace", stay on one line while there is room, and the rest goes
+  to the columns that wrap.
+- A value that does not fit ends in "…", and gives way down to its first eight characters.
+  `Number` keeps a column's values whole.
+- `Words` keeps that many words a line, and `BreakAfterComma` wraps a date and time,
+  "18 Mar 2026, 07:00", only after its comma.
+- In a table too narrow even for that, the columns with a `Fold` leave it, the highest
+  first. The heading counts them, "+2", and a menu on each row shows their values.
+
+Without `FitColumns`, a `TableOf` shares its width evenly, as it always has.
+
+For rows of your own, make a `Columns` for the table and put each cell in it with
+`Column`. Every row is laid out with the same widths, so the columns line up:
+
+```go
+columns := fluidui.NewColumns(fluidui.ColumnSizing{}, fluidui.ColumnSizing{Number: true})
+row := func(name, total string) fluidui.Element {
+	return fluidui.FlexRow(
+		fluidui.Text(name).Column(columns, 0),
+		fluidui.Text(total).Column(columns, 1),
+		fluidui.NewButton("Edit", fluidui.ButtonProps{Icons: fluidui.IconSlots{Leading: lucide.Pencil}}).
+			Width(fluidui.Px(80)).CompactWidth(36),
+	)
+}
+```
+
+The first row is the table's heading. `CompactWidth` lets a row's button narrow to its icon
+before a value has to wrap. `FoldMenu` marks the item that shows in place of folded
+columns, and `Columns.Folded` says which they are.
+
+A row's actions can fold too. Mark each action button with `Folds()`, and in a row too
+narrow even for its compact items and its columns' shortest widths, they all leave the row
+for its `FoldMenu` at once, before any column with a `Fold`. A heading row keeps the room
+of its rows' actions in one item that `Folds()`, so that it folds as they do. `KeepWidth(w)`
+keeps one item, such as the button for a record's next step, labelled at that width in a
+crowded row: the row folds its `Folds()` items first, and narrows that one to its
+`CompactWidth` only when the columns still do not fit. Give every row's kept item the same
+width, so the columns line up. A row without a `FoldMenu` never folds its actions.
+
+Rows of your own in a `fluidui.List` keep their own padding and dividers, as a table's do,
+when the list's `RowPadding` is `fluidui.Edges{}`, so they line up with a heading above the
+list. A list's rows otherwise have 4 above and below and 10 at the sides.
+
 ## Scrolling
 
 A window does not scroll by itself. Put what may not fit in a `fluidui.ScrollArea`:

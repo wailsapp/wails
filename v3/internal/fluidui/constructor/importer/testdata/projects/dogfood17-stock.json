@@ -1,0 +1,622 @@
+{
+  "config": {
+    "currency": "GBP",
+    "locale": "en-GB"
+  },
+  "database": {
+    "tables": [
+      {
+        "columns": [
+          {
+            "name": "name",
+            "type": "text"
+          },
+          {
+            "name": "email",
+            "type": "text"
+          },
+          {
+            "name": "phone",
+            "type": "text"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "count(purchase_orders where status = 'Ordered')",
+            "label": "Open orders",
+            "name": "ordered"
+          }
+        ],
+        "id": "suppliers",
+        "sampleRows": [
+          {
+            "name": "Harbour Electronics",
+            "email": "orders@harbour-electronics.example",
+            "phone": "020 7946 0101"
+          },
+          {
+            "name": "Kestrel Cables",
+            "email": "sales@kestrelcables.example",
+            "phone": "0161 496 0202"
+          },
+          {
+            "name": "Oakridge Office",
+            "email": "hello@oakridge-office.example",
+            "phone": "0113 496 0303"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "sku",
+            "type": "text"
+          },
+          {
+            "name": "name",
+            "type": "text"
+          },
+          {
+            "name": "reorder_level",
+            "type": "integer"
+          },
+          {
+            "format": "money",
+            "min": 0,
+            "name": "price",
+            "type": "real"
+          },
+          {
+            "name": "supplier",
+            "references": "suppliers",
+            "type": "reference"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "sum(stock_movements.qty where direction = 'In') - sum(stock_movements.qty where direction = 'Out')",
+            "label": "On hand",
+            "name": "on_hand"
+          }
+        ],
+        "id": "products",
+        "sampleRows": [
+          {
+            "sku": "WM-1001",
+            "name": "Wireless mouse",
+            "reorder_level": 10,
+            "price": 24.99,
+            "supplier": 1
+          },
+          {
+            "sku": "MK-1002",
+            "name": "Mechanical keyboard",
+            "reorder_level": 5,
+            "price": 89,
+            "supplier": 1
+          },
+          {
+            "sku": "UC-2001",
+            "name": "USB-C cable 1m",
+            "reorder_level": 20,
+            "price": 9.5,
+            "supplier": 2
+          },
+          {
+            "sku": "HD-2002",
+            "name": "HDMI cable 2m",
+            "reorder_level": 15,
+            "price": 12,
+            "supplier": 2
+          },
+          {
+            "sku": "MS-3001",
+            "name": "Monitor stand",
+            "reorder_level": 4,
+            "price": 45,
+            "supplier": 3
+          },
+          {
+            "sku": "DL-3002",
+            "name": "Desk lamp",
+            "reorder_level": 6,
+            "price": 32,
+            "supplier": 3
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "product",
+            "references": "products",
+            "type": "reference"
+          },
+          {
+            "min": 1,
+            "name": "qty",
+            "type": "integer"
+          },
+          {
+            "choices": [
+              "In",
+              "Out"
+            ],
+            "name": "direction",
+            "type": "text"
+          },
+          {
+            "name": "moved_on",
+            "type": "date"
+          }
+        ],
+        "id": "stock_movements",
+        "sampleRows": [
+          {
+            "product": 1,
+            "qty": 40,
+            "direction": "In",
+            "moved_on": "2027-02-01"
+          },
+          {
+            "product": 1,
+            "qty": 18,
+            "direction": "Out",
+            "moved_on": "2027-02-20"
+          },
+          {
+            "product": 1,
+            "qty": 10,
+            "direction": "Out",
+            "moved_on": "2027-03-10"
+          },
+          {
+            "product": 2,
+            "qty": 12,
+            "direction": "In",
+            "moved_on": "2027-01-15"
+          },
+          {
+            "product": 2,
+            "qty": 9,
+            "direction": "Out",
+            "moved_on": "2027-03-03"
+          },
+          {
+            "product": 3,
+            "qty": 100,
+            "direction": "In",
+            "moved_on": "2027-01-10"
+          },
+          {
+            "product": 3,
+            "qty": 60,
+            "direction": "Out",
+            "moved_on": "2027-02-14"
+          },
+          {
+            "product": 3,
+            "qty": 25,
+            "direction": "Out",
+            "moved_on": "2027-03-15"
+          },
+          {
+            "product": 4,
+            "qty": 50,
+            "direction": "In",
+            "moved_on": "2027-01-10"
+          },
+          {
+            "product": 4,
+            "qty": 20,
+            "direction": "Out",
+            "moved_on": "2027-03-01"
+          },
+          {
+            "product": 5,
+            "qty": 8,
+            "direction": "In",
+            "moved_on": "2027-02-05"
+          },
+          {
+            "product": 5,
+            "qty": 8,
+            "direction": "Out",
+            "moved_on": "2027-03-12"
+          },
+          {
+            "product": 6,
+            "qty": 10,
+            "direction": "In",
+            "moved_on": "2027-02-05"
+          },
+          {
+            "product": 6,
+            "qty": 3,
+            "direction": "Out",
+            "moved_on": "2027-03-16"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "supplier",
+            "references": "suppliers",
+            "type": "reference"
+          },
+          {
+            "name": "product",
+            "references": "products",
+            "type": "reference"
+          },
+          {
+            "min": 1,
+            "name": "quantity",
+            "type": "integer"
+          },
+          {
+            "choices": [
+              "Ordered",
+              "Received",
+              "Cancelled"
+            ],
+            "default": "Ordered",
+            "name": "status",
+            "type": "text"
+          },
+          {
+            "default": "now",
+            "name": "ordered_on",
+            "type": "date"
+          }
+        ],
+        "id": "purchase_orders",
+        "sampleRows": [
+          {
+            "supplier": 1,
+            "product": 2,
+            "quantity": 10,
+            "status": "Ordered",
+            "ordered_on": "2027-03-15"
+          },
+          {
+            "supplier": 2,
+            "product": 3,
+            "quantity": 100,
+            "status": "Ordered",
+            "ordered_on": "2027-03-16"
+          },
+          {
+            "supplier": 3,
+            "product": 5,
+            "quantity": 6,
+            "status": "Ordered",
+            "ordered_on": "2027-03-16"
+          },
+          {
+            "supplier": 1,
+            "product": 1,
+            "quantity": 40,
+            "status": "Received",
+            "ordered_on": "2027-01-28"
+          },
+          {
+            "supplier": 2,
+            "product": 4,
+            "quantity": 50,
+            "status": "Received",
+            "ordered_on": "2027-01-05"
+          },
+          {
+            "supplier": 3,
+            "product": 6,
+            "quantity": 10,
+            "status": "Cancelled",
+            "ordered_on": "2027-02-20"
+          },
+          {
+            "supplier": 2,
+            "product": 4,
+            "quantity": 20,
+            "status": "Ordered",
+            "ordered_on": "2027-03-10"
+          }
+        ]
+      }
+    ]
+  },
+  "events": [],
+  "menus": [],
+  "name": "Blank",
+  "rules": [],
+  "services": [],
+  "theme": {
+    "accent": "#5268e8",
+    "radius": 8
+  },
+  "version": 1,
+  "windows": [
+    {
+      "centered": true,
+      "height": 900,
+      "id": "main",
+      "kind": "main",
+      "main": true,
+      "name": "Main",
+      "resizable": true,
+      "root": {
+        "children": [
+          {
+            "id": "heading",
+            "name": "Heading",
+            "props": {
+              "level": 1,
+              "size": "2",
+              "text": "Stock tracker"
+            },
+            "type": "heading"
+          },
+          {
+            "children": [
+              {
+                "id": "stat_1",
+                "name": "Low stock stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "count",
+                    "source": "products",
+                    "where": "on_hand \u003c= reorder_level"
+                  },
+                  "label": "Low stock",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_2",
+                "name": "Open orders stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "count",
+                    "source": "purchase_orders",
+                    "where": "status = 'Ordered'"
+                  },
+                  "label": "Open orders",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_3",
+                "name": "Units on hand stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "sum",
+                    "column": "on_hand",
+                    "source": "products"
+                  },
+                  "label": "Units on hand",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              }
+            ],
+            "id": "row_1",
+            "name": "Summary",
+            "nameSet": true,
+            "props": {
+              "align": "center",
+              "gap": "12px",
+              "justify": "start",
+              "padding": "0",
+              "wrap": false
+            },
+            "style": {
+              "gap": "16px"
+            },
+            "type": "row"
+          },
+          {
+            "id": "table_1",
+            "name": "Stock",
+            "nameSet": true,
+            "props": {
+              "columns": [
+                "SKU=sku",
+                "Product=name",
+                "Supplier=supplier",
+                "Price=price",
+                "Reorder at=reorder_level",
+                "On hand=on_hand"
+              ],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "Stock on hand",
+              "highlight": [
+                {
+                  "label": "Out of stock",
+                  "tone": "danger",
+                  "where": "on_hand \u003c= 0"
+                },
+                {
+                  "label": "Low stock",
+                  "tone": "warning",
+                  "where": "on_hand \u003c= reorder_level"
+                }
+              ],
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "sku",
+              "sortDesc": false,
+              "source": "products",
+              "striped": false
+            },
+            "type": "table"
+          },
+          {
+            "id": "table_2",
+            "name": "Low",
+            "nameSet": true,
+            "props": {
+              "columns": [
+                "SKU=sku",
+                "Product=name",
+                "Supplier=supplier",
+                "Reorder at=reorder_level",
+                "On hand=on_hand"
+              ],
+              "compact": false,
+              "emptyText": "Nothing is low",
+              "filterOp": "equals",
+              "heading": "Low stock",
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "on_hand",
+              "sortDesc": false,
+              "source": "products",
+              "striped": false,
+              "where": "on_hand \u003c= reorder_level"
+            },
+            "type": "table"
+          },
+          {
+            "id": "table_3",
+            "name": "Suppliers",
+            "nameSet": true,
+            "props": {
+              "columns": [
+                "Supplier=name",
+                "Phone=phone",
+                "Email=email",
+                "Open orders=ordered"
+              ],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "Suppliers",
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "name",
+              "sortDesc": false,
+              "source": "suppliers",
+              "striped": false
+            },
+            "type": "table"
+          },
+          {
+            "id": "table_4",
+            "name": "Open orders",
+            "nameSet": true,
+            "props": {
+              "columns": [
+                "Ordered=ordered_on",
+                "Product=product",
+                "Quantity=quantity",
+                "Status=status"
+              ],
+              "compact": false,
+              "emptyText": "No open orders",
+              "filterBy": "supplier",
+              "filterEmpty": "none",
+              "filterEmptyText": "Choose a supplier",
+              "filterOp": "equals",
+              "filterValueFrom": "table_3",
+              "heading": "Open orders",
+              "rowActions": [
+                "received = Receive",
+                "cancelled = Cancel"
+              ],
+              "rowActionsAdd": {
+                "received": {
+                  "set": {
+                    "direction": "'In'",
+                    "moved_on": "now.date",
+                    "product": "product",
+                    "qty": "quantity"
+                  },
+                  "table": "stock_movements"
+                }
+              },
+              "rowActionsSet": {
+                "cancelled": {
+                  "status": "'Cancelled'"
+                },
+                "received": {
+                  "status": "'Received'"
+                }
+              },
+              "rowActionsShowWhen": {
+                "cancelled": "status = 'Ordered'",
+                "received": "status = 'Ordered'"
+              },
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "ordered_on",
+              "sortDesc": false,
+              "source": "purchase_orders",
+              "striped": false,
+              "where": "status = 'Ordered'"
+            },
+            "type": "table"
+          },
+          {
+            "id": "database-form_1",
+            "name": "Purchase orders form",
+            "props": {
+              "checks": [
+                {
+                  "message": "That product comes from another supplier.",
+                  "where": "form.product and form.product.supplier != form.supplier"
+                }
+              ],
+              "fields": [
+                {
+                  "column": "supplier"
+                },
+                {
+                  "column": "product"
+                },
+                {
+                  "column": "quantity"
+                },
+                {
+                  "auto": "now",
+                  "column": "ordered_on"
+                }
+              ],
+              "gap": "12px",
+              "hideSelfFilling": true,
+              "prefill": true,
+              "source": "purchase_orders",
+              "submitLabel": "Order",
+              "title": "Order stock"
+            },
+            "type": "database-form"
+          }
+        ],
+        "id": "page",
+        "name": "Page",
+        "props": {
+          "gap": "16px",
+          "padding": "32px"
+        },
+        "type": "page"
+      },
+      "title": "Stock tracker",
+      "width": 1200
+    }
+  ]
+}

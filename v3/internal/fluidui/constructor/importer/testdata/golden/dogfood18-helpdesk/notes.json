@@ -1,0 +1,129 @@
+[
+  {
+    "kind": "needs-data",
+    "property": "table customers onDelete",
+    "reason": "deleting a customer was refused while tickets named it (onDelete \"restrict\", the default). Data files have no onDelete, so the delete goes through and leaves those tickets naming a customer that is gone. To refuse it instead, give customer the computed value has_tickets, \"count(tickets) \u003e 0\", and a rule on delete whose condition is truthy ${event.has_tickets} and whose action is record.refuse, with a message such as \"Move its tickets first\""
+  },
+  {
+    "kind": "needs-data",
+    "property": "table support_agents onDelete",
+    "reason": "deleting a support agent was refused while tickets named it (onDelete \"restrict\", the default). Data files have no onDelete, so the delete goes through and leaves those tickets naming a support agent that is gone. To refuse it instead, give support-agent the computed value has_tickets, \"count(tickets) \u003e 0\", and a rule on delete whose condition is truthy ${event.has_tickets} and whose action is record.refuse, with a message such as \"Move its tickets first\""
+  },
+  {
+    "kind": "needs-data",
+    "property": "table priorities onDelete",
+    "reason": "deleting a priority was refused while tickets named it (onDelete \"restrict\", the default). Data files have no onDelete, so the delete goes through and leaves those tickets naming a priority that is gone. To refuse it instead, give priority the computed value has_tickets, \"count(tickets) \u003e 0\", and a rule on delete whose condition is truthy ${event.has_tickets} and whose action is record.refuse, with a message such as \"Move its tickets first\""
+  },
+  {
+    "kind": "converted",
+    "view": "main.view.json",
+    "node": "heading",
+    "component": "heading",
+    "property": "size",
+    "reason": "its size step 2 is a font-size of 28px; its level stays 1"
+  },
+  {
+    "kind": "converted",
+    "view": "main.view.json",
+    "node": "stat_1",
+    "component": "stat",
+    "property": "binding",
+    "reason": "it shows the count of the rows of the data-source tickets"
+  },
+  {
+    "kind": "converted",
+    "view": "main.view.json",
+    "node": "stat_2",
+    "component": "stat",
+    "property": "binding",
+    "reason": "it shows the count of the rows of the data-source tickets"
+  },
+  {
+    "kind": "converted",
+    "view": "main.view.json",
+    "node": "stat_3",
+    "component": "stat",
+    "property": "binding",
+    "reason": "it shows the sum of reopened_count of the rows of the data-source tickets"
+  },
+  {
+    "kind": "converted",
+    "view": "main.view.json",
+    "node": "table_1",
+    "component": "table",
+    "property": "source",
+    "reason": "it shows the rows of the data-source tickets, of ticket.data.json"
+  },
+  {
+    "kind": "converted",
+    "view": "main.view.json",
+    "node": "table_1",
+    "component": "table",
+    "property": "columns",
+    "reason": "the heading \"Response due\" is \"First response due\": a view's heading names the field it shows"
+  },
+  {
+    "kind": "converted",
+    "view": "main.view.json",
+    "node": "table_1",
+    "component": "table",
+    "property": "heading",
+    "reason": "it is the heading table_1-heading above it, in the column table_1-group"
+  },
+  {
+    "kind": "converted",
+    "view": "main.view.json",
+    "node": "table_2",
+    "component": "table",
+    "property": "source",
+    "reason": "it shows the rows of the data-source tickets, of ticket.data.json"
+  },
+  {
+    "kind": "converted",
+    "view": "main.view.json",
+    "node": "table_2",
+    "component": "table",
+    "property": "heading",
+    "reason": "it is the heading table_2-heading above it, in the column table_2-group"
+  },
+  {
+    "kind": "converted",
+    "view": "main.view.json",
+    "node": "table_3",
+    "component": "table",
+    "property": "source",
+    "reason": "it shows the rows of the data-source supportAgents, of support-agent.data.json"
+  },
+  {
+    "kind": "converted",
+    "view": "main.view.json",
+    "node": "table_3",
+    "component": "table",
+    "property": "columns",
+    "reason": "the heading \"Agent\" is \"Name\": a view's heading names the field it shows"
+  },
+  {
+    "kind": "converted",
+    "view": "main.view.json",
+    "node": "table_3",
+    "component": "table",
+    "property": "heading",
+    "reason": "it is the heading table_3-heading above it, in the column table_3-group"
+  },
+  {
+    "kind": "needs-data",
+    "view": "main.view.json",
+    "node": "database-form_1",
+    "component": "database-form",
+    "property": "fields first_response_at",
+    "reason": "the field takes a date; a time of day with it needs a date and time field, which views do not have yet"
+  },
+  {
+    "kind": "needs-data",
+    "view": "main.view.json",
+    "node": "database-form_1",
+    "component": "database-form",
+    "property": "prefill",
+    "reason": "a field starting on today or its first choice needs its default in the data file, which data files cannot give yet"
+  }
+]

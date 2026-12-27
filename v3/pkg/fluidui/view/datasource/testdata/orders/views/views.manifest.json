@@ -1,0 +1,350 @@
+{
+  "version": 1,
+  "properties": [
+    {
+      "name": "lines.current",
+      "type": "Line",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "go": "ID"
+        },
+        {
+          "name": "order",
+          "type": "string"
+        },
+        {
+          "name": "product",
+          "type": "string"
+        },
+        {
+          "name": "qty",
+          "type": "float64"
+        },
+        {
+          "name": "price",
+          "type": "float64"
+        }
+      ]
+    },
+    {
+      "name": "lines.current.id",
+      "type": "string"
+    },
+    {
+      "name": "lines.current.order",
+      "type": "string"
+    },
+    {
+      "name": "lines.current.price",
+      "type": "float64"
+    },
+    {
+      "name": "lines.current.product",
+      "type": "string"
+    },
+    {
+      "name": "lines.current.qty",
+      "type": "float64"
+    },
+    {
+      "name": "lines.options.order",
+      "type": "[]string"
+    },
+    {
+      "name": "lines.rows",
+      "type": "[]Line",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "go": "ID"
+        },
+        {
+          "name": "order",
+          "type": "string"
+        },
+        {
+          "name": "product",
+          "type": "string"
+        },
+        {
+          "name": "qty",
+          "type": "float64"
+        },
+        {
+          "name": "price",
+          "type": "float64"
+        }
+      ]
+    },
+    {
+      "name": "orderLines.current",
+      "type": "Line",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "go": "ID"
+        },
+        {
+          "name": "order",
+          "type": "string"
+        },
+        {
+          "name": "product",
+          "type": "string"
+        },
+        {
+          "name": "qty",
+          "type": "float64"
+        },
+        {
+          "name": "price",
+          "type": "float64"
+        }
+      ]
+    },
+    {
+      "name": "orderLines.current.id",
+      "type": "string"
+    },
+    {
+      "name": "orderLines.current.order",
+      "type": "string"
+    },
+    {
+      "name": "orderLines.current.price",
+      "type": "float64"
+    },
+    {
+      "name": "orderLines.current.product",
+      "type": "string"
+    },
+    {
+      "name": "orderLines.current.qty",
+      "type": "float64"
+    },
+    {
+      "name": "orderLines.options.order",
+      "type": "[]string"
+    },
+    {
+      "name": "orderLines.rows",
+      "type": "[]Line",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "go": "ID"
+        },
+        {
+          "name": "order",
+          "type": "string"
+        },
+        {
+          "name": "product",
+          "type": "string"
+        },
+        {
+          "name": "qty",
+          "type": "float64"
+        },
+        {
+          "name": "price",
+          "type": "float64"
+        }
+      ]
+    },
+    {
+      "name": "orderLines.waiting",
+      "type": "string"
+    },
+    {
+      "name": "orders.current",
+      "type": "Order",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "go": "ID"
+        },
+        {
+          "name": "number",
+          "type": "string"
+        },
+        {
+          "name": "customer",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "orders.current.customer",
+      "type": "string"
+    },
+    {
+      "name": "orders.current.id",
+      "type": "string"
+    },
+    {
+      "name": "orders.current.number",
+      "type": "string"
+    },
+    {
+      "name": "orders.options.customer",
+      "type": "[]string"
+    },
+    {
+      "name": "orders.rows",
+      "type": "[]Order",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "go": "ID"
+        },
+        {
+          "name": "number",
+          "type": "string"
+        },
+        {
+          "name": "customer",
+          "type": "string"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    "lines.delete",
+    "lines.exportCSV",
+    "lines.importCSV",
+    "lines.new",
+    "lines.remove",
+    "lines.save",
+    "orderLines.delete",
+    "orderLines.exportCSV",
+    "orderLines.importCSV",
+    "orderLines.new",
+    "orderLines.remove",
+    "orderLines.save",
+    "orders.delete",
+    "orders.exportCSV",
+    "orders.importCSV",
+    "orders.new",
+    "orders.remove",
+    "orders.save"
+  ],
+  "actionArgs": {
+    "lines.remove": "Line",
+    "orderLines.remove": "Line",
+    "orders.remove": "Order"
+  },
+  "snapshots": [
+    "lines.delete",
+    "lines.save",
+    "orderLines.delete",
+    "orderLines.save",
+    "orders.delete",
+    "orders.save"
+  ],
+  "structs": [
+    {
+      "name": "Customer",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "go": "ID"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "tier",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Line",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "go": "ID"
+        },
+        {
+          "name": "order",
+          "type": "string"
+        },
+        {
+          "name": "product",
+          "type": "string"
+        },
+        {
+          "name": "qty",
+          "type": "float64"
+        },
+        {
+          "name": "price",
+          "type": "float64"
+        }
+      ]
+    },
+    {
+      "name": "Order",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "go": "ID"
+        },
+        {
+          "name": "number",
+          "type": "string"
+        },
+        {
+          "name": "customer",
+          "type": "string"
+        }
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "object": "customer",
+      "struct": "Customer",
+      "table": "customer",
+      "key": "id"
+    },
+    {
+      "object": "line",
+      "struct": "Line",
+      "table": "line",
+      "key": "id"
+    },
+    {
+      "object": "order",
+      "struct": "Order",
+      "table": "orders",
+      "key": "id"
+    }
+  ],
+  "sources": [
+    {
+      "name": "orders",
+      "object": "order"
+    },
+    {
+      "name": "lines",
+      "object": "line"
+    },
+    {
+      "name": "orderLines",
+      "object": "line"
+    }
+  ]
+}

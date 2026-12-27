@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "name": "Table",
+  "table": "tables",
+  "fields": [
+    {
+      "id": "id",
+      "name": "ID",
+      "type": "int",
+      "key": true
+    },
+    {
+      "id": "label",
+      "name": "Label",
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    {
+      "id": "seats",
+      "name": "Seats",
+      "type": "int",
+      "default": "2",
+      "min": 1
+    },
+    {
+      "id": "area",
+      "name": "Area",
+      "type": "string",
+      "choices": [
+        "Inside",
+        "Window",
+        "Terrace"
+      ]
+    }
+  ],
+  "computed": [
+    {
+      "id": "no_shows",
+      "name": "NoShows",
+      "label": "No-shows",
+      "expr": "count(bookings where status = 'No-show')"
+    }
+  ],
+  "samples": [
+    {
+      "area": "Inside",
+      "id": 1,
+      "label": "Atlas",
+      "seats": 8
+    },
+    {
+      "area": "Window",
+      "id": 2,
+      "label": "Beacon",
+      "seats": 4
+    },
+    {
+      "area": "Terrace",
+      "id": 3,
+      "label": "Cedar",
+      "seats": 12
+    },
+    {
+      "area": "Inside",
+      "id": 4,
+      "label": "Delta",
+      "seats": 6
+    },
+    {
+      "area": "Window",
+      "id": 5,
+      "label": "Ember",
+      "seats": 20
+    }
+  ]
+}

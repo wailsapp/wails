@@ -69,6 +69,7 @@ const typographyName = "typography"
 
 // NewTypography creates wrapped prose as a retained layout leaf. BindText shows a Ref,
 // and Tone recolours it. Use an Input or Textarea when users need editing and selection.
+// A screen reader hears a heading style as a heading at its level, and the others as text.
 func NewTypography(text string, props TypographyProps) Element {
 	return idNewTypography(placeholderID(), text, props)
 }
@@ -83,6 +84,7 @@ func idNewTypography(id, text string, props TypographyProps) Element {
 func newTypography(id, text string, props TypographyProps, size, line float64, weight int) Element {
 	pad := typographyInset(props.Style)
 	w := &Widget{ID: id, Kind: CustomKind, Text: text, Flex: &FlexStyle{NoShrink: true}, Baseline: &TextBaseline{Size: size, Weight: weight, LineHeight: line, Top: pad}}
+	w.Accessibility = typographyAccessibility(props.Style) // accessibility_roles.go
 	cache := &typographyWrapCache{}
 	if props.Style == InlineCode || props.Style == CodeBlock {
 		w.FontFamily = MonospaceFont

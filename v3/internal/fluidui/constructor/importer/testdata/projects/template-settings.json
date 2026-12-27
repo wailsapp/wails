@@ -1,0 +1,231 @@
+{
+  "config": {},
+  "events": [],
+  "menus": [],
+  "name": "Starter",
+  "rules": [],
+  "services": [],
+  "theme": {
+    "accent": "#0d9488",
+    "radius": 8
+  },
+  "version": 1,
+  "windows": [
+    {
+      "centered": true,
+      "height": 640,
+      "id": "main",
+      "kind": "main",
+      "main": true,
+      "name": "Main",
+      "resizable": true,
+      "root": {
+        "children": [
+          {
+            "children": [
+              {
+                "id": "heading",
+                "name": "Heading",
+                "props": {
+                  "level": 1,
+                  "size": "2",
+                  "text": "Settings"
+                },
+                "type": "heading"
+              },
+              {
+                "id": "subtitle",
+                "name": "Subtitle",
+                "props": {
+                  "muted": true,
+                  "text": "Changes apply after you save."
+                },
+                "type": "text"
+              }
+            ],
+            "id": "header",
+            "name": "Header",
+            "props": {
+              "gap": "4px"
+            },
+            "type": "column"
+          },
+          {
+            "children": [
+              {
+                "id": "display-name",
+                "name": "Display name",
+                "props": {
+                  "label": "Display name",
+                  "value": "Alex Morgan"
+                },
+                "templateName": true,
+                "type": "input"
+              },
+              {
+                "id": "language",
+                "name": "Language",
+                "props": {
+                  "label": "Language",
+                  "options": [
+                    "English",
+                    "Deutsch",
+                    "Español",
+                    "Français",
+                    "日本語"
+                  ],
+                  "value": "English"
+                },
+                "templateName": true,
+                "type": "select"
+              },
+              {
+                "id": "theme",
+                "name": "Appearance",
+                "props": {
+                  "direction": "horizontal",
+                  "label": "Appearance",
+                  "options": [
+                    "System",
+                    "Light",
+                    "Dark"
+                  ],
+                  "value": "System"
+                },
+                "templateName": true,
+                "type": "radio-group"
+              }
+            ],
+            "id": "general",
+            "name": "General",
+            "props": {
+              "gap": "14px",
+              "padding": "20px",
+              "title": "General"
+            },
+            "templateName": true,
+            "type": "card"
+          },
+          {
+            "children": [
+              {
+                "id": "notify-desktop",
+                "name": "Desktop notifications",
+                "props": {
+                  "checked": true,
+                  "label": "Desktop notifications"
+                },
+                "templateName": true,
+                "type": "switch"
+              },
+              {
+                "id": "notify-sound",
+                "name": "Play a sound",
+                "props": {
+                  "checked": false,
+                  "label": "Play a sound"
+                },
+                "templateName": true,
+                "type": "switch"
+              },
+              {
+                "id": "notify-digest",
+                "name": "Weekly digest email",
+                "props": {
+                  "checked": true,
+                  "label": "Weekly digest email"
+                },
+                "templateName": true,
+                "type": "switch"
+              }
+            ],
+            "id": "notifications",
+            "name": "Notifications",
+            "props": {
+              "gap": "12px",
+              "padding": "20px",
+              "title": "Notifications"
+            },
+            "templateName": true,
+            "type": "card"
+          },
+          {
+            "children": [
+              {
+                "id": "cache-size",
+                "name": "Cache size",
+                "props": {
+                  "label": "Cache size (MB)",
+                  "max": 2048,
+                  "min": 64,
+                  "showValue": true,
+                  "step": 64,
+                  "value": 512
+                },
+                "type": "slider"
+              },
+              {
+                "id": "telemetry",
+                "name": "Share usage data",
+                "props": {
+                  "checked": false,
+                  "label": "Share anonymous usage data"
+                },
+                "type": "checkbox"
+              }
+            ],
+            "id": "advanced",
+            "name": "Advanced",
+            "props": {
+              "gap": "14px",
+              "padding": "20px",
+              "title": "Advanced"
+            },
+            "templateName": true,
+            "type": "card"
+          },
+          {
+            "children": [
+              {
+                "id": "reset",
+                "name": "Reset to defaults",
+                "props": {
+                  "label": "Reset to defaults",
+                  "variant": "ghost"
+                },
+                "templateName": true,
+                "type": "button"
+              },
+              {
+                "id": "save",
+                "name": "Save changes",
+                "props": {
+                  "label": "Save changes"
+                },
+                "templateName": true,
+                "type": "button"
+              }
+            ],
+            "id": "save-bar",
+            "name": "Save bar",
+            "props": {
+              "gap": "10px",
+              "justify": "end"
+            },
+            "type": "row"
+          }
+        ],
+        "id": "page",
+        "name": "Page",
+        "props": {
+          "gap": "16px",
+          "padding": "28px",
+          "scroll": true
+        },
+        "type": "page"
+      },
+      "title": "Starter",
+      "width": 800
+    }
+  ]
+}

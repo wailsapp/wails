@@ -292,8 +292,8 @@ func (ui *UI) skinSurface(r *Renderer, s *SurfacePaint) bool {
 	return ui.skin != nil && ui.skin.PaintSurface(r, s)
 }
 
-func (ui *UI) drawScrim(r *Renderer) {
-	b := ui.modalViewport(r)
+func (ui *UI) drawScrim(r *Renderer, w *Widget) {
+	b := ui.modalViewport(r, w)
 	if !ui.skinSurface(r, &SurfacePaint{Kind: SurfaceScrim, Bounds: b}) {
 		r.DialogOverlay(b)
 	}

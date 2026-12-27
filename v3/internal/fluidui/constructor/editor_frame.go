@@ -167,7 +167,8 @@ func (e *Editor) mountFrameControls(host string) error {
 	}}); err != nil {
 		return err
 	}
-	if err := e.add(&fluidui.Widget{ID: frameControl, Parent: host, Kind: fluidui.SelectKind, Options: frameOptions, Tooltip: "The frame shown around the design here. It is not part of the design", OnEvent: func(ev fluidui.Event) {
+	frameName := "Device frame"
+	if err := e.add(&fluidui.Widget{ID: frameControl, Parent: host, Kind: fluidui.SelectKind, Options: frameOptions, Tooltip: "The frame shown around the design here. It is not part of the design", Accessibility: &fluidui.AccessibilityOptions{Label: &frameName}, OnEvent: func(ev fluidui.Event) {
 		if ev.Type == fluidui.Change {
 			e.chooseFrame(func(c *frameChoice) { c.Platform = fmt.Sprint(ev.Value) })
 		}

@@ -96,7 +96,7 @@ func (d *Document) Gesture(key string, edit func()) {
 		d.undo = d.undo[:len(d.undo)-1]
 	}
 	d.gesture = key
-	if now, err := json.Marshal(d.Project); err == nil && bytes.Equal(now, d.undo[len(d.undo)-1].data) {
+	if now, err := d.encoding(); err == nil && bytes.Equal(now, d.undo[len(d.undo)-1].data) {
 		d.undo = d.undo[:len(d.undo)-1]
 		d.gesture = ""
 	}

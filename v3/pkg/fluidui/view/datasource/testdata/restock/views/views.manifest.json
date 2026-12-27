@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "properties": [
+    {
+      "name": "products.current",
+      "type": "Product",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "go": "ID"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "qty",
+          "type": "float64"
+        },
+        {
+          "name": "price",
+          "type": "float64"
+        }
+      ]
+    },
+    {
+      "name": "products.current.id",
+      "type": "string"
+    },
+    {
+      "name": "products.current.name",
+      "type": "string"
+    },
+    {
+      "name": "products.current.price",
+      "type": "float64"
+    },
+    {
+      "name": "products.current.qty",
+      "type": "float64"
+    },
+    {
+      "name": "products.rows",
+      "type": "[]Product",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "go": "ID"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "qty",
+          "type": "float64"
+        },
+        {
+          "name": "price",
+          "type": "float64"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    "products.delete",
+    "products.new",
+    "products.remove",
+    "products.save"
+  ],
+  "actionArgs": {
+    "products.remove": "Product"
+  },
+  "snapshots": [
+    "products.delete",
+    "products.save"
+  ],
+  "structs": [
+    {
+      "name": "Product",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "go": "ID"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "qty",
+          "type": "float64"
+        },
+        {
+          "name": "price",
+          "type": "float64"
+        }
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "object": "product",
+      "struct": "Product",
+      "table": "product",
+      "key": "id"
+    }
+  ],
+  "sources": [
+    {
+      "name": "products",
+      "object": "product"
+    }
+  ]
+}

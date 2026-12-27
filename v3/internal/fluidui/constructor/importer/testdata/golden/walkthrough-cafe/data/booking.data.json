@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "name": "Booking",
+  "table": "bookings",
+  "fields": [
+    {
+      "id": "id",
+      "name": "ID",
+      "type": "int",
+      "key": true
+    },
+    {
+      "id": "guest",
+      "name": "Guest",
+      "type": "string",
+      "required": true
+    },
+    {
+      "id": "phone",
+      "name": "Phone",
+      "type": "string"
+    },
+    {
+      "id": "party_size",
+      "name": "PartySize",
+      "type": "int",
+      "required": true,
+      "min": 1
+    },
+    {
+      "id": "table",
+      "name": "Table",
+      "type": "int",
+      "references": "table",
+      "required": true
+    },
+    {
+      "id": "starts_at",
+      "name": "StartsAt",
+      "type": "time",
+      "required": true
+    },
+    {
+      "id": "status",
+      "name": "Status",
+      "type": "string",
+      "choices": [
+        "Booked",
+        "Seated",
+        "Completed",
+        "No-show",
+        "Cancelled"
+      ],
+      "default": "Booked"
+    }
+  ],
+  "samples": [
+    {
+      "guest": "Ada Lovelace",
+      "id": 1,
+      "party_size": 2,
+      "phone": "07700 900001",
+      "starts_at": "2026-03-19 09:15",
+      "status": "Booked",
+      "table": 2
+    },
+    {
+      "guest": "Grace Hopper",
+      "id": 2,
+      "party_size": 4,
+      "phone": "07700 900002",
+      "starts_at": "2026-03-18 10:15",
+      "status": "Seated",
+      "table": 2
+    },
+    {
+      "guest": "Alan Turing",
+      "id": 3,
+      "party_size": 2,
+      "phone": "07700 900003",
+      "starts_at": "2026-03-16 11:00",
+      "status": "No-show",
+      "table": 1
+    },
+    {
+      "guest": "Katherine Johnson",
+      "id": 4,
+      "party_size": 3,
+      "phone": "07700 900004",
+      "starts_at": "2026-03-12 16:45",
+      "status": "Completed",
+      "table": 4
+    },
+    {
+      "guest": "Linus Torvalds",
+      "id": 5,
+      "party_size": 2,
+      "phone": "07700 900005",
+      "starts_at": "2026-03-21 10:30",
+      "status": "Cancelled",
+      "table": 2
+    }
+  ]
+}

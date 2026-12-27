@@ -1,0 +1,48 @@
+page flex "" (laid out)
+  data-campaign flex "" (hidden)
+  data-donation flex "" (hidden)
+  data-donor flex "" (hidden)
+  data-pledge flex "" (hidden)
+  heading custom "Blank" (laid out)
+  grid_1 flex "" (laid out)
+    stat_1 flex "" (laid out) shows "Total donated | £3,485.00"
+    stat_2 flex "" (laid out) shows "Total gift aid | £246.25"
+    stat_3 flex "" (laid out) shows "Donations not thanked | 3"
+  table_3-group flex "" (laid out)
+    table_3-heading custom "Monthly pledges" (laid out)
+    table_3 flex "" (laid out) shows "Donor | Campaign | Amount | Day of month | Gift aid eligible | Ada Lovelace | Clean Water Wells | £25.00 | 5 | Yes | Ka…"
+  table_1-group flex "" (laid out)
+    table_1-heading custom "Campaigns" (laid out)
+    table_1 flex "" (laid out) shows "Name | Target | Raised | Percent of target | Gift aid | Ends on | Winter Shelter Appeal | £5,000.00 | £1,290.00 | 0.258…"
+  table_2-group flex "" (laid out)
+    table_2-heading custom "Donations not thanked" (laid out)
+    table_2 flex "" (laid out) shows "Donor | Campaign | Amount | Given on | Gift aid eligible | Grace Hopper | Winter Shelter Appeal | £1,000.00 | 10 Mar 20…"
+  database-form_1 flex "" (laid out)
+    database-form_1-heading custom "Record a donation" (laid out)
+    database-form_1-donor flex "" (laid out) shows "Donor"
+    database-form_1-campaign flex "" (laid out) shows "Campaign"
+    database-form_1-amount flex "" (laid out) shows "Amount * | 0.00"
+    database-form_1-gift-aid-eligible flex "" (laid out) shows "Gift aid eligible"
+    database-form_1-submit button "Record" (laid out)
+  database-form_2 flex "" (laid out)
+    database-form_2-heading custom "New campaign" (laid out)
+    database-form_2-name flex "" (laid out) shows "Name *"
+    database-form_2-target flex "" (laid out) shows "Target * | 0.00"
+    database-form_2-ends-on flex "" (laid out) shows "Ends on"
+    database-form_2-submit button "Add campaign" (laid out)
+  database-form_3 flex "" (laid out)
+    database-form_3-heading custom "New donor" (laid out)
+    database-form_3-name flex "" (laid out) shows "Name"
+    database-form_3-email flex "" (laid out) shows "Email"
+    database-form_3-address flex "" (laid out) shows "Address"
+    database-form_3-gift-aid-declared flex "" (laid out) shows "Gift aid declared"
+    database-form_3-submit button "Add donor" (laid out)
+  database-form_4 flex "" (laid out)
+    database-form_4-heading custom "New pledge" (laid out)
+    database-form_4-donor flex "" (laid out) shows "Donor"
+    database-form_4-campaign flex "" (laid out) shows "Campaign"
+    database-form_4-amount flex "" (laid out) shows "Amount * | 0.00"
+    database-form_4-day-of-month flex "" (laid out) shows "Day of month | 1"
+    database-form_4-active flex "" (laid out) shows "Active"
+    database-form_4-gift-aid-eligible flex "" (laid out) shows "Gift aid eligible"
+    database-form_4-submit button "Add pledge" (laid out)

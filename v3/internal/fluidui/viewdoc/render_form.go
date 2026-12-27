@@ -22,8 +22,12 @@ func formProperties(spec *ComponentSpec) {
 	switch spec.Type {
 	case "form":
 		spec.Props = append(spec.Props, PropertySpec{Key: "reset", Label: "Clear after submit", Type: "bool", Group: "Behaviour", Default: false,
-			Help: "After a successful submit, empty the form's text fields and the values bound two-way inside it."})
-		spec.Defaults["reset"] = false
+			Help: "After a successful submit, empty the form's text fields and the values bound two-way inside it. A form that saves a data-source's record starts a new one."},
+			PropertySpec{Key: "summary", Label: "List problems above the fields", Type: "bool", Group: "Behaviour", Default: false,
+				Help: "When a save refuses values, list why above the fields, as well as on each field."},
+			PropertySpec{Key: "closeDialogOnSubmit", Label: "Close its dialog after saving", Type: "bool", Group: "Behaviour", Default: true,
+				Help: "For a form in a Dialog or Sheet that saves a data-source's record: once the save stores it, the dialog closes. A save that refuses a value keeps it open. Turn off to keep it open for the next record."})
+		spec.Defaults["reset"], spec.Defaults["summary"] = false, false
 	case "button":
 		spec.Props[slices.IndexFunc(spec.Props, func(field PropertySpec) bool { return field.Key == "buttonType" })].Help =
 			"In a form, submit sends it. With no submit button, the form's last primary button sends it."
@@ -60,6 +64,9 @@ func (b *widgetCompiler) enterForm(n *Node, p Props) (leave func()) {
 	if b.live() {
 		scope.form = b.options.Forms.Form(n.ID, p.flag("reset"))
 	}
+	if p.flag("summary") {
+		b.formSummary(n)
+	}
 	b.form = scope
 	return func() {
 		b.form = outer
@@ -87,18 +94,28 @@ func (b *widgetCompiler) field(n *Node, w, control *fluidui.Widget, p Props) {
 		b.formButton(n, control, p)
 		return
 	case "input", "search", "textarea", "date":
+	case "select":
+		// A select has no rules of its own, but a save can refuse its value.
+		if !DataFormField(n) {
+			return
+		}
 	default:
 		return
 	}
 	checked := validated(n, p)
+	// A field of a data-source's record can show an error too, because a save can
+	// refuse its value. It has no rules of its own to break as the person types, so
+	// its message lies over the gap under it, as in a short window, and the form
+	// keeps the shape it had: see DataFormField.
+	refusable := !checked && control != w && DataFormField(n)
 	var rules fluidui.FieldRules
 	errorID := ""
-	if checked {
+	if checked || refusable {
 		rules = b.fieldRules(n, p)
 		errorID = w.ID + "::error"
 		message := fluidui.NewFieldError("").ID(errorID).Widget
 		message.Parent = w.ID
-		if b.short {
+		if b.short || refusable {
 			// Taking a line would push the form's buttons out of the window, just as
 			// the person goes to press one. The gap below the field can hold it.
 			message.Flex = &fluidui.FlexStyle{Position: fluidui.Absolute, Left: fluidui.Px(0), Right: fluidui.Px(0), Top: fluidui.Percent(100)}
@@ -116,7 +133,7 @@ func (b *widgetCompiler) field(n *Node, w, control *fluidui.Widget, p Props) {
 	if b.form != nil {
 		form = b.form.form
 	}
-	if b.live() && (checked || form != nil) {
+	if b.live() && (checked || refusable || form != nil) {
 		b.options.Forms.Field(form, control, errorID, rules)
 	}
 }

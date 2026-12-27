@@ -139,6 +139,9 @@ func (g *Stage) frameWidth() int {
 func firstDifference(a, b []byte, width int, area image.Rectangle) (x, y, n int) {
 	x, y = -1, -1
 	for py := area.Min.Y; py < area.Max.Y; py++ {
+		if rowsAlike(a, b, width, py, area) { // (most rows of a checked frame are)
+			continue
+		}
 		for px := area.Min.X; px < area.Max.X; px++ {
 			i := 4 * (py*width + px)
 			if i < 0 || i+4 > len(a) || i+4 > len(b) {

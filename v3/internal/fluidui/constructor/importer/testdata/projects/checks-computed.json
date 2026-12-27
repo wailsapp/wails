@@ -1,0 +1,168 @@
+{
+  "config": {},
+  "database": {
+    "seedSampleRows": true,
+    "tables": [
+      {
+        "columns": [
+          {
+            "name": "name",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "name": "capacity",
+            "type": "integer"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "count(bookings where status = 'Booked')",
+            "name": "booked"
+          },
+          {
+            "computed": "capacity - booked",
+            "label": "Places left",
+            "name": "places_left"
+          }
+        ],
+        "id": "classes",
+        "sampleRows": [
+          {
+            "capacity": 2,
+            "name": "Yoga"
+          },
+          {
+            "capacity": 2,
+            "name": "HIIT"
+          },
+          {
+            "capacity": 10,
+            "name": "Spin"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "member",
+            "type": "text"
+          },
+          {
+            "name": "class",
+            "references": "classes",
+            "type": "reference"
+          },
+          {
+            "choices": [
+              "Booked",
+              "Waitlisted"
+            ],
+            "name": "status",
+            "type": "text"
+          }
+        ],
+        "id": "bookings",
+        "sampleRows": [
+          {
+            "class": 1,
+            "member": "Ada",
+            "status": "Booked"
+          },
+          {
+            "class": 2,
+            "member": "Grace",
+            "status": "Booked"
+          },
+          {
+            "class": 2,
+            "member": "Alan",
+            "status": "Booked"
+          },
+          {
+            "class": 2,
+            "member": "Edsger",
+            "status": "Waitlisted"
+          }
+        ]
+      }
+    ]
+  },
+  "events": [],
+  "menus": [],
+  "name": "Workspace",
+  "rules": [],
+  "services": [],
+  "theme": {
+    "accent": "#5268e8",
+    "radius": 8
+  },
+  "version": 1,
+  "windows": [
+    {
+      "centered": true,
+      "height": 540,
+      "id": "main",
+      "kind": "main",
+      "main": true,
+      "name": "Preferences",
+      "resizable": true,
+      "root": {
+        "children": [
+          {
+            "id": "classes_table",
+            "props": {
+              "columns": [
+                "Class=name",
+                "Places left=places_left"
+              ],
+              "source": "classes"
+            },
+            "type": "table"
+          },
+          {
+            "id": "book",
+            "props": {
+              "checks": [
+                {
+                  "message": "This class is full.",
+                  "where": "form.class.places_left < 0"
+                }
+              ],
+              "source": "bookings"
+            },
+            "type": "database-form"
+          },
+          {
+            "id": "edit_class",
+            "props": {
+              "checks": [
+                {
+                  "message": "Fewer places than bookings.",
+                  "where": "form.places_left < 0"
+                },
+                {
+                  "message": "The gym can't offer more than 20 places.",
+                  "where": "sum(classes.places_left) > 20"
+                }
+              ],
+              "source": "classes"
+            },
+            "type": "database-form"
+          }
+        ],
+        "id": "page",
+        "name": "Page",
+        "props": {
+          "center": false,
+          "gap": "14px",
+          "padding": "32px",
+          "scroll": true
+        },
+        "type": "page"
+      },
+      "title": "Preferences",
+      "width": 640
+    }
+  ]
+}

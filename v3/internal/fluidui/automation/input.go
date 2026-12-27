@@ -29,6 +29,10 @@ type InputEvent struct {
 	// DurationMS eases a move from the previous virtual pointer position over
 	// update ticks. Zero moves instantly; the first position always snaps.
 	DurationMS int `json:"duration_ms,omitempty"`
+	// Target names a widget by ID instead of giving X and Y: a pointer event
+	// goes to the widget's hit point as the tree stands when the event runs
+	// (input_target.go).
+	Target string `json:"target,omitempty"`
 }
 
 // Dispatch sends one synthetic event through the ordinary UI input path.
@@ -39,6 +43,10 @@ func Dispatch(app *fluidui.UI, event InputEvent) error {
 	}
 	if event.DurationMS != 0 {
 		return fmt.Errorf("timed input requires an automation session")
+	}
+	event, err := resolveTarget(app, event)
+	if err != nil {
+		return err
 	}
 	return dispatchInput(app, event)
 }
@@ -77,6 +85,9 @@ func parseInput(raw json.RawMessage) ([]InputEvent, string, error) {
 }
 
 func (e InputEvent) validate() error {
+	if err := e.validateTarget(); err != nil {
+		return err
+	}
 	if e.DurationMS < 0 || e.DurationMS > 3000 {
 		return fmt.Errorf("duration_ms must be between 0 and 3,000")
 	}

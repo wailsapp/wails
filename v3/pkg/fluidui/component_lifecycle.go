@@ -99,15 +99,26 @@ func (ui *UI) Blur() { ui.setFocus(nil, false) }
 
 // Remove removes a component subtree and cancels interaction with its children.
 // Other widgets keep their identity and state. IDs can be reused after removal.
-func (ui *UI) Remove(id string) error {
-	if ui.byID[id] == nil {
-		return fmt.Errorf("unknown widget %q", id)
+func (ui *UI) Remove(id string) error { return ui.RemoveAll(id) }
+
+// RemoveAll removes each of ids and its descendants as Remove does, in one pass over
+// the widgets: removing many widgets one at a time looks at every widget each time.
+// Nothing is removed when one of ids is unknown.
+func (ui *UI) RemoveAll(ids ...string) error {
+	for _, id := range ids {
+		if ui.byID[id] == nil {
+			return fmt.Errorf("unknown widget %q", id)
+		}
+	}
+	if len(ids) == 0 {
+		return nil
 	}
 	removed := make(map[string]*Widget)
 	var removedWidgets []*Widget
 	var observers []*removalObserver
+	inside := ui.descendants(ids...)
 	for _, w := range ui.widgets {
-		if ui.descendant(w, id) {
+		if inside(w) {
 			removed[w.ID] = w
 			removedWidgets = append(removedWidgets, w)
 			observers = append(observers, ui.takeRemovalObservers(w)...)
@@ -243,6 +254,11 @@ func (ui *UI) detachRemovedWidgets(removed, closing map[string]*Widget) []*Widge
 	clear(ui.widgets[len(remaining):])
 	ui.widgets = remaining
 	ui.widgetsGen++
+	for id := range ui.raised {
+		if removed[id] != nil {
+			delete(ui.raised, id)
+		}
+	}
 	var closed []*Widget
 	for i := len(ui.overlays) - 1; i >= 0; i-- {
 		if w := closing[ui.overlays[i]]; w != nil {

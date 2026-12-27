@@ -1,0 +1,810 @@
+{
+  "config": {},
+  "events": [
+    {
+      "dataType": "object",
+      "description": "Start or resume the focus timer",
+      "name": "timer:start",
+      "source": "declared"
+    },
+    {
+      "dataType": "object",
+      "description": "Pause the timer",
+      "name": "timer:pause",
+      "source": "declared"
+    },
+    {
+      "dataType": "object",
+      "description": "Reset the timer to a full session",
+      "name": "timer:reset",
+      "source": "declared"
+    },
+    {
+      "dataType": "object",
+      "description": "Open the settings window",
+      "name": "app:settings",
+      "source": "declared"
+    },
+    {
+      "dataType": "object",
+      "description": "The settings were saved",
+      "name": "settings:saved",
+      "source": "declared"
+    }
+  ],
+  "menus": [
+    {
+      "id": "timer",
+      "name": "Timer",
+      "items": [
+        {
+          "id": "timer-start",
+          "type": "item",
+          "label": "Start",
+          "accelerator": "CmdOrCtrl+Enter",
+          "event": "timer:start"
+        },
+        {
+          "id": "timer-pause",
+          "type": "item",
+          "label": "Pause",
+          "accelerator": "CmdOrCtrl+P",
+          "event": "timer:pause"
+        },
+        {
+          "id": "timer-reset",
+          "type": "item",
+          "label": "Reset",
+          "accelerator": "CmdOrCtrl+R",
+          "event": "timer:reset"
+        },
+        {
+          "type": "separator"
+        },
+        {
+          "id": "timer-settings",
+          "type": "item",
+          "label": "Settings…",
+          "accelerator": "CmdOrCtrl+,",
+          "event": "app:settings"
+        },
+        {
+          "type": "separator"
+        },
+        {
+          "type": "role",
+          "role": "quit"
+        }
+      ]
+    }
+  ],
+  "name": "Pomodoro",
+  "rules": [
+    {
+      "actions": [
+        {
+          "params": {
+            "name": "timer:start"
+          },
+          "type": "event.emit"
+        }
+      ],
+      "enabled": true,
+      "id": "start-click",
+      "name": "Start button",
+      "trigger": {
+        "params": {
+          "dom": "click",
+          "node": "button_1"
+        },
+        "type": "element"
+      }
+    },
+    {
+      "actions": [
+        {
+          "params": {
+            "name": "timer:pause"
+          },
+          "type": "event.emit"
+        }
+      ],
+      "enabled": true,
+      "id": "pause-click",
+      "name": "Pause button",
+      "trigger": {
+        "params": {
+          "dom": "click",
+          "node": "button_2"
+        },
+        "type": "element"
+      }
+    },
+    {
+      "actions": [
+        {
+          "params": {
+            "name": "timer:reset"
+          },
+          "type": "event.emit"
+        }
+      ],
+      "enabled": true,
+      "id": "reset-click",
+      "name": "Reset button",
+      "trigger": {
+        "params": {
+          "dom": "click",
+          "node": "button_3"
+        },
+        "type": "element"
+      }
+    },
+    {
+      "actions": [
+        {
+          "params": {
+            "name": "app:settings"
+          },
+          "type": "event.emit"
+        }
+      ],
+      "enabled": true,
+      "id": "settings-click",
+      "name": "Settings button",
+      "trigger": {
+        "params": {
+          "dom": "click",
+          "node": "button_4"
+        },
+        "type": "element"
+      }
+    },
+    {
+      "actions": [
+        {
+          "params": {
+            "durationMs": "${node.slider_1.value}",
+            "durationUnit": "minutes",
+            "timer": "focus"
+          },
+          "type": "timer.start"
+        },
+        {
+          "params": {
+            "node": "text_2",
+            "value": "Focusing. Stay on task."
+          },
+          "type": "element.setText"
+        },
+        {
+          "params": {
+            "node": "button_1"
+          },
+          "type": "element.disable"
+        },
+        {
+          "params": {
+            "node": "button_2"
+          },
+          "type": "element.enable"
+        }
+      ],
+      "enabled": true,
+      "id": "on-start",
+      "name": "Timer started",
+      "trigger": {
+        "params": {
+          "name": "timer:start"
+        },
+        "type": "event"
+      }
+    },
+    {
+      "actions": [
+        {
+          "params": {
+            "timer": "focus"
+          },
+          "type": "timer.pause"
+        },
+        {
+          "params": {
+            "node": "text_2",
+            "value": "Paused"
+          },
+          "type": "element.setText"
+        },
+        {
+          "params": {
+            "node": "button_1"
+          },
+          "type": "element.enable"
+        },
+        {
+          "params": {
+            "node": "button_2"
+          },
+          "type": "element.disable"
+        }
+      ],
+      "enabled": true,
+      "id": "on-pause",
+      "name": "Timer paused",
+      "trigger": {
+        "params": {
+          "name": "timer:pause"
+        },
+        "type": "event"
+      }
+    },
+    {
+      "actions": [
+        {
+          "params": {
+            "timer": "focus"
+          },
+          "type": "timer.reset"
+        },
+        {
+          "params": {
+            "node": "progress_1",
+            "value": "0"
+          },
+          "type": "element.setValue"
+        },
+        {
+          "params": {
+            "node": "text_2",
+            "value": "Ready to focus"
+          },
+          "type": "element.setText"
+        },
+        {
+          "params": {
+            "node": "button_1"
+          },
+          "type": "element.enable"
+        },
+        {
+          "params": {
+            "node": "button_2"
+          },
+          "type": "element.disable"
+        }
+      ],
+      "enabled": true,
+      "id": "on-reset",
+      "name": "Timer reset",
+      "trigger": {
+        "params": {
+          "name": "timer:reset"
+        },
+        "type": "event"
+      }
+    },
+    {
+      "actions": [
+        {
+          "params": {
+            "node": "progress_1",
+            "value": "${event.percent}"
+          },
+          "type": "element.setValue"
+        }
+      ],
+      "enabled": true,
+      "id": "on-tick",
+      "name": "Show the session's progress",
+      "trigger": {
+        "params": {
+          "timer": "focus"
+        },
+        "type": "timer.tick"
+      }
+    },
+    {
+      "actions": [
+        {
+          "params": {
+            "body": "Nice work. Time for a short break.",
+            "title": "Session complete"
+          },
+          "type": "notification.send"
+        },
+        {
+          "params": {
+            "node": "text_2",
+            "value": "Session complete"
+          },
+          "type": "element.setText"
+        },
+        {
+          "params": {
+            "node": "button_1"
+          },
+          "type": "element.enable"
+        },
+        {
+          "params": {
+            "node": "button_2"
+          },
+          "type": "element.disable"
+        }
+      ],
+      "enabled": true,
+      "id": "on-ended",
+      "name": "Session finished",
+      "trigger": {
+        "params": {
+          "timer": "focus"
+        },
+        "type": "timer.done"
+      }
+    },
+    {
+      "actions": [
+        {
+          "params": {
+            "window": "settings"
+          },
+          "type": "window.show"
+        }
+      ],
+      "enabled": true,
+      "id": "open-settings",
+      "name": "Open settings",
+      "trigger": {
+        "params": {
+          "name": "app:settings"
+        },
+        "type": "event"
+      }
+    },
+    {
+      "actions": [
+        {
+          "params": {
+            "window": "settings"
+          },
+          "type": "window.hide"
+        }
+      ],
+      "enabled": true,
+      "id": "settings-cancel",
+      "name": "Cancel settings",
+      "trigger": {
+        "params": {
+          "dom": "click",
+          "node": "button_5"
+        },
+        "type": "element"
+      }
+    },
+    {
+      "actions": [
+        {
+          "params": {
+            "name": "settings:saved",
+            "payload": {
+              "focusMinutes": "${node.slider_1.value}",
+              "shortBreakMinutes": "${node.slider_2.value}",
+              "longBreakMinutes": "${node.slider_3.value}",
+              "autoStartBreaks": "${node.switch_1.checked}"
+            }
+          },
+          "type": "event.emit"
+        },
+        {
+          "params": {
+            "node": "text_3",
+            "value": "Focus for ${node.slider_1.value} minutes, then take a ${node.slider_2.value} minute break."
+          },
+          "type": "element.setText"
+        },
+        {
+          "params": {
+            "window": "settings"
+          },
+          "type": "window.hide"
+        },
+        {
+          "params": {
+            "body": "Focus ${node.slider_1.value} min, short break ${node.slider_2.value} min, long break ${node.slider_3.value} min.",
+            "title": "Settings saved"
+          },
+          "type": "notification.send"
+        }
+      ],
+      "enabled": true,
+      "id": "settings-save",
+      "name": "Save settings",
+      "trigger": {
+        "params": {
+          "dom": "click",
+          "node": "button_6"
+        },
+        "type": "element"
+      }
+    }
+  ],
+  "services": [],
+  "theme": {
+    "accent": "#5268e8",
+    "radius": 8
+  },
+  "timers": [
+    {
+      "durationMs": 1500000,
+      "id": "focus",
+      "intervalMs": 1000,
+      "label": "Focus"
+    }
+  ],
+  "version": 1,
+  "windows": [
+    {
+      "centered": true,
+      "height": 600,
+      "id": "main",
+      "kind": "main",
+      "main": true,
+      "name": "Pomodoro",
+      "resizable": true,
+      "root": {
+        "children": [
+          {
+            "id": "heading",
+            "name": "Heading",
+            "props": {
+              "level": 1,
+              "size": "2",
+              "text": "Pomodoro"
+            },
+            "type": "heading"
+          },
+          {
+            "children": [
+              {
+                "id": "badge_1",
+                "name": "Badge",
+                "props": {
+                  "size": "md",
+                  "text": "Focus",
+                  "variant": "accent"
+                },
+                "type": "badge"
+              },
+              {
+                "id": "text_1",
+                "name": "Time left",
+                "nameSet": true,
+                "props": {
+                  "align": "center",
+                  "muted": false,
+                  "size": "md",
+                  "text": "25:00",
+                  "timer": "focus",
+                  "weight": "bold"
+                },
+                "style": {
+                  "font-size": "72px"
+                },
+                "type": "text"
+              },
+              {
+                "id": "progress_1",
+                "name": "Progress",
+                "props": {
+                  "indeterminate": false,
+                  "label": "Session progress",
+                  "max": 100,
+                  "showValue": true,
+                  "value": 0
+                },
+                "type": "progress"
+              },
+              {
+                "id": "text_2",
+                "name": "Status",
+                "nameSet": true,
+                "props": {
+                  "align": "center",
+                  "muted": true,
+                  "size": "md",
+                  "text": "Ready to focus",
+                  "weight": "normal"
+                },
+                "type": "text"
+              },
+              {
+                "children": [
+                  {
+                    "id": "button_1",
+                    "name": "Start button",
+                    "props": {
+                      "buttonType": "button",
+                      "disabled": false,
+                      "fullWidth": false,
+                      "icon": "play",
+                      "label": "Start",
+                      "size": "md",
+                      "variant": "primary"
+                    },
+                    "type": "button"
+                  },
+                  {
+                    "id": "button_2",
+                    "name": "Pause button",
+                    "props": {
+                      "buttonType": "button",
+                      "disabled": true,
+                      "fullWidth": false,
+                      "icon": "pause",
+                      "label": "Pause",
+                      "size": "md",
+                      "variant": "outline"
+                    },
+                    "type": "button"
+                  },
+                  {
+                    "id": "button_3",
+                    "name": "Reset button",
+                    "props": {
+                      "buttonType": "button",
+                      "disabled": false,
+                      "fullWidth": false,
+                      "icon": "rotate-ccw",
+                      "label": "Reset",
+                      "size": "md",
+                      "variant": "ghost"
+                    },
+                    "type": "button"
+                  }
+                ],
+                "id": "row_1",
+                "name": "Controls",
+                "nameSet": true,
+                "props": {
+                  "align": "center",
+                  "gap": "10px",
+                  "justify": "center",
+                  "padding": "0",
+                  "wrap": false
+                },
+                "type": "row"
+              }
+            ],
+            "id": "card_1",
+            "name": "Timer",
+            "nameSet": true,
+            "props": {
+              "bordered": true,
+              "elevated": true,
+              "gap": "16px",
+              "padding": "28px"
+            },
+            "type": "card"
+          },
+          {
+            "children": [
+              {
+                "id": "text_3",
+                "name": "Sessions",
+                "nameSet": true,
+                "props": {
+                  "align": "left",
+                  "muted": true,
+                  "size": "sm",
+                  "text": "Focus for 25 minutes, then take a short break.",
+                  "weight": "normal"
+                },
+                "type": "text"
+              },
+              {
+                "id": "button_4",
+                "name": "Settings button",
+                "props": {
+                  "buttonType": "button",
+                  "disabled": false,
+                  "fullWidth": false,
+                  "icon": "settings",
+                  "label": "Settings",
+                  "size": "sm",
+                  "variant": "outline"
+                },
+                "type": "button"
+              }
+            ],
+            "id": "row_2",
+            "name": "Footer",
+            "nameSet": true,
+            "props": {
+              "align": "center",
+              "gap": "10px",
+              "justify": "between",
+              "padding": "0",
+              "wrap": false
+            },
+            "type": "row"
+          }
+        ],
+        "id": "page",
+        "name": "Page",
+        "props": {
+          "gap": "20px",
+          "padding": "32px"
+        },
+        "type": "page"
+      },
+      "title": "Pomodoro",
+      "width": 520
+    },
+    {
+      "alwaysOnTop": false,
+      "centered": true,
+      "frameless": false,
+      "height": 440,
+      "hidden": true,
+      "hideOnClose": true,
+      "id": "settings",
+      "kind": "dialog",
+      "main": false,
+      "minHeight": 200,
+      "minWidth": 320,
+      "modal": true,
+      "name": "Settings",
+      "resizable": false,
+      "root": {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "id": "text_4",
+                    "name": "Dialog message",
+                    "props": {
+                      "align": "left",
+                      "muted": true,
+                      "size": "md",
+                      "text": "Durations are in minutes. Changes apply to the next session.",
+                      "weight": "normal"
+                    },
+                    "type": "text"
+                  },
+                  {
+                    "id": "slider_1",
+                    "name": "Focus slider",
+                    "props": {
+                      "disabled": false,
+                      "label": "Focus",
+                      "max": 60,
+                      "min": 5,
+                      "showValue": true,
+                      "step": 5,
+                      "value": 25
+                    },
+                    "type": "slider"
+                  },
+                  {
+                    "id": "slider_2",
+                    "name": "Short break slider",
+                    "props": {
+                      "disabled": false,
+                      "label": "Short break",
+                      "max": 15,
+                      "min": 1,
+                      "showValue": true,
+                      "step": 1,
+                      "value": 5
+                    },
+                    "type": "slider"
+                  },
+                  {
+                    "id": "slider_3",
+                    "name": "Long break slider",
+                    "props": {
+                      "disabled": false,
+                      "label": "Long break",
+                      "max": 45,
+                      "min": 5,
+                      "showValue": true,
+                      "step": 5,
+                      "value": 15
+                    },
+                    "type": "slider"
+                  },
+                  {
+                    "id": "switch_1",
+                    "name": "Start breaks automatically switch",
+                    "props": {
+                      "checked": false,
+                      "disabled": false,
+                      "label": "Start breaks automatically"
+                    },
+                    "type": "switch"
+                  }
+                ],
+                "id": "column_2",
+                "name": "Dialog body",
+                "props": {
+                  "align": "stretch",
+                  "gap": "14px",
+                  "justify": "start",
+                  "padding": "0",
+                  "wrap": false
+                },
+                "type": "column"
+              },
+              {
+                "children": [
+                  {
+                    "id": "button_5",
+                    "name": "Cancel button",
+                    "props": {
+                      "buttonType": "button",
+                      "disabled": false,
+                      "fullWidth": false,
+                      "label": "Cancel",
+                      "size": "md",
+                      "variant": "secondary"
+                    },
+                    "type": "button"
+                  },
+                  {
+                    "id": "button_6",
+                    "name": "Save button",
+                    "props": {
+                      "buttonType": "button",
+                      "disabled": false,
+                      "fullWidth": false,
+                      "label": "Save",
+                      "size": "md",
+                      "variant": "primary"
+                    },
+                    "type": "button"
+                  }
+                ],
+                "id": "row_3",
+                "name": "Dialog actions",
+                "props": {
+                  "align": "center",
+                  "gap": "8px",
+                  "justify": "end",
+                  "padding": "0",
+                  "wrap": false
+                },
+                "type": "row"
+              }
+            ],
+            "id": "column_1",
+            "name": "Dialog layout",
+            "props": {
+              "align": "stretch",
+              "gap": "12px",
+              "justify": "between",
+              "padding": "0",
+              "wrap": false
+            },
+            "style": {
+              "height": "100%"
+            },
+            "type": "column"
+          }
+        ],
+        "id": "page_1",
+        "name": "Page 2",
+        "props": {
+          "center": false,
+          "gap": "12px",
+          "padding": "24px",
+          "scroll": true
+        },
+        "type": "page"
+      },
+      "title": "Timer settings",
+      "width": 420
+    }
+  ]
+}

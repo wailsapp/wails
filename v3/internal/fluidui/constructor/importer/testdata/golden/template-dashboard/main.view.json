@@ -1,0 +1,348 @@
+{
+  "version": 1,
+  "name": "Main",
+  "requires": [
+    "wails.native-views/1"
+  ],
+  "theme": {
+    "family": "australis",
+    "primary": "#7c3aed",
+    "radius": 8
+  },
+  "windows": [
+    {
+      "id": "main",
+      "name": "Main",
+      "title": "Starter",
+      "width": 1024,
+      "height": 768,
+      "root": {
+        "id": "page",
+        "type": "page",
+        "name": "Page",
+        "props": {
+          "gap": "0",
+          "padding": "0"
+        },
+        "children": [
+          {
+            "id": "shell",
+            "type": "row",
+            "name": "Shell",
+            "props": {
+              "align": "stretch",
+              "gap": "0"
+            },
+            "style": {
+              "align-items": "stretch",
+              "min-height": "100%"
+            },
+            "children": [
+              {
+                "id": "sidebar",
+                "type": "sidebar",
+                "name": "Sidebar",
+                "props": {
+                  "gap": "4px",
+                  "padding": "16px",
+                  "width": "200px"
+                },
+                "children": [
+                  {
+                    "id": "brand",
+                    "type": "heading",
+                    "name": "Brand",
+                    "props": {
+                      "level": 2,
+                      "text": "Starter"
+                    },
+                    "style": {
+                      "font-size": "20px"
+                    }
+                  },
+                  {
+                    "id": "nav-overview",
+                    "type": "button",
+                    "name": "Overview",
+                    "props": {
+                      "fullWidth": true,
+                      "icon": "layout-dashboard",
+                      "label": "Overview",
+                      "variant": "secondary"
+                    }
+                  },
+                  {
+                    "id": "nav-orders",
+                    "type": "button",
+                    "name": "Orders",
+                    "props": {
+                      "fullWidth": true,
+                      "icon": "shopping-cart",
+                      "label": "Orders",
+                      "variant": "ghost"
+                    }
+                  },
+                  {
+                    "id": "nav-customers",
+                    "type": "button",
+                    "name": "Customers",
+                    "props": {
+                      "fullWidth": true,
+                      "icon": "users",
+                      "label": "Customers",
+                      "variant": "ghost"
+                    }
+                  },
+                  {
+                    "id": "nav-reports",
+                    "type": "button",
+                    "name": "Reports",
+                    "props": {
+                      "fullWidth": true,
+                      "icon": "chart-bar",
+                      "label": "Reports",
+                      "variant": "ghost"
+                    }
+                  },
+                  {
+                    "id": "nav-spacer",
+                    "type": "spacer",
+                    "name": "Spacer",
+                    "props": {
+                      "grow": true
+                    }
+                  },
+                  {
+                    "id": "nav-settings",
+                    "type": "button",
+                    "name": "Settings",
+                    "props": {
+                      "fullWidth": true,
+                      "icon": "settings",
+                      "label": "Settings",
+                      "variant": "ghost"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "main",
+                "type": "column",
+                "name": "Main",
+                "props": {
+                  "gap": "20px",
+                  "padding": "24px"
+                },
+                "style": {
+                  "flex": "1"
+                },
+                "children": [
+                  {
+                    "id": "header",
+                    "type": "row",
+                    "name": "Header",
+                    "props": {
+                      "align": "center",
+                      "justify": "between"
+                    },
+                    "children": [
+                      {
+                        "id": "header-text",
+                        "type": "column",
+                        "name": "Header text",
+                        "props": {
+                          "gap": "4px"
+                        },
+                        "children": [
+                          {
+                            "id": "title",
+                            "type": "heading",
+                            "name": "Title",
+                            "props": {
+                              "level": 1,
+                              "text": "Overview"
+                            },
+                            "style": {
+                              "font-size": "28px"
+                            }
+                          },
+                          {
+                            "id": "subtitle",
+                            "type": "text",
+                            "name": "Subtitle",
+                            "props": {
+                              "muted": true,
+                              "text": "How the business is doing this month."
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "export",
+                        "type": "button",
+                        "name": "Export",
+                        "props": {
+                          "icon": "download",
+                          "label": "Export",
+                          "variant": "outline"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "stats",
+                    "type": "grid",
+                    "name": "Stats",
+                    "props": {
+                      "columns": 3,
+                      "gap": "16px"
+                    },
+                    "children": [
+                      {
+                        "id": "stat-revenue",
+                        "type": "stat",
+                        "name": "Revenue",
+                        "props": {
+                          "delta": "+12.4%",
+                          "label": "Revenue",
+                          "trend": "up",
+                          "value": "$48,290"
+                        }
+                      },
+                      {
+                        "id": "stat-orders",
+                        "type": "stat",
+                        "name": "Orders",
+                        "props": {
+                          "delta": "+3.1%",
+                          "label": "Orders",
+                          "trend": "up",
+                          "value": "1,284"
+                        }
+                      },
+                      {
+                        "id": "stat-refunds",
+                        "type": "stat",
+                        "name": "Refund rate",
+                        "props": {
+                          "delta": "-0.3%",
+                          "label": "Refund rate",
+                          "trend": "down",
+                          "value": "1.8%"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "insights",
+                    "type": "grid",
+                    "name": "Insights",
+                    "props": {
+                      "columnWidths": "2:3",
+                      "columns": 2,
+                      "gap": "16px"
+                    },
+                    "children": [
+                      {
+                        "id": "revenue",
+                        "type": "card",
+                        "name": "Revenue by month",
+                        "props": {
+                          "gap": "8px",
+                          "padding": "16px",
+                          "title": "Revenue by month"
+                        },
+                        "children": [
+                          {
+                            "id": "revenue-chart",
+                            "type": "chart",
+                            "name": "Revenue chart",
+                            "props": {
+                              "axes": true,
+                              "chartType": "bar",
+                              "format": "currency",
+                              "items": [
+                                "Jul: 31200",
+                                "Aug: 34800",
+                                "Sep: 33150",
+                                "Oct: 39900",
+                                "Nov: 42600",
+                                "Dec: 48290"
+                              ],
+                              "legend": false,
+                              "series": [
+                                "Revenue"
+                              ],
+                              "showTable": false,
+                              "title": ""
+                            },
+                            "style": {
+                              "height": "280px"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "recent",
+                        "type": "card",
+                        "name": "Recent orders",
+                        "props": {
+                          "gap": "12px",
+                          "padding": "16px",
+                          "title": "Recent orders"
+                        },
+                        "children": [
+                          {
+                            "id": "orders",
+                            "type": "table",
+                            "name": "Orders table",
+                            "props": {
+                              "columns": [
+                                "Order",
+                                "Customer",
+                                "Status",
+                                "Total"
+                              ],
+                              "compact": true,
+                              "rows": [
+                                [
+                                  "#1042",
+                                  "Ada Lovelace",
+                                  "Paid",
+                                  "$320.00"
+                                ],
+                                [
+                                  "#1041",
+                                  "Grace Hopper",
+                                  "Shipped",
+                                  "$89.50"
+                                ],
+                                [
+                                  "#1040",
+                                  "Alan Turing",
+                                  "Pending",
+                                  "$1,204.00"
+                                ],
+                                [
+                                  "#1039",
+                                  "Katherine Johnson",
+                                  "Paid",
+                                  "$45.00"
+                                ]
+                              ],
+                              "striped": true
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

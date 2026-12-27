@@ -17,6 +17,7 @@ var realConfigDir string
 // TestMain keeps every editor in this package away from the user's Start screen.
 func TestMain(m *testing.M) {
 	realConfigDir, _ = os.UserConfigDir()
+	verifyDocumentEncoding = true // document_encoding.go; benchmarks turn it off
 	base, err := os.MkdirTemp("", "constructor-config-")
 	if err != nil {
 		fmt.Fprintln(os.Stderr, err)

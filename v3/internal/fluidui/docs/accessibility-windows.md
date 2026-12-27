@@ -77,6 +77,8 @@ properties. Child runtime IDs include the entire 64-bit `AccessibilityID`.
 | Checkbox, switch, pressed button | Toggle and current checked/pressed state |
 | Disclosure button | ExpandCollapse; repeated Expand/Collapse requests are idempotent |
 | Slider/range | Writable RangeValue when supported, minimum, maximum, current value |
+| Heading, status | Text with `HeadingLevel`; StatusBar with `LiveSetting` (alerts are assertive, statuses polite) |
+| Menu bar, list box | MenuBar of MenuItems with ExpandCollapse; List of ListItems with Selection |
 | Notifications | Structure invalidation, layout, focus, and changed supported properties |
 
 Callbacks read a detached snapshot protected by a mutex. They do not retain

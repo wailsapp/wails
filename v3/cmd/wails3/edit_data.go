@@ -27,7 +27,17 @@ func addEditDataCommands(edit *clir.Command) {
 		return commands.EditDataNew(&newOptions, create.OtherArgs()[0])
 	})
 
-	data.NewSubCommandFunction("list", "List the objects as JSON", func(*commands.EditListOptions) error { return commands.EditDataList() })
+	link := data.NewSubCommand("link", "Link two objects, for many-to-many: wails3 edit data link [--name <object>] <object> <other>")
+	var linkOptions commands.EditDataLinkOptions
+	link.AddFlags(&linkOptions)
+	link.Action(func() error {
+		if err := usage("link [--name enrolment] <object> <other>", 2, link.OtherArgs()); err != nil {
+			return err
+		}
+		return commands.EditDataLink(&linkOptions, link.OtherArgs()[0], link.OtherArgs()[1])
+	})
+
+	data.NewSubCommandFunction("list", "List the objects as JSON: wails3 edit data list [--json]", func(*commands.EditListOptions) error { return commands.EditDataList() })
 
 	show := data.NewSubCommand("show", "Print an object's data file: wails3 edit data show <object>")
 	show.Action(func() error {
@@ -73,6 +83,150 @@ func addEditDataCommands(edit *clir.Command) {
 			return err
 		}
 		return commands.EditDataScaffold(&scaffoldOptions, scaffold.OtherArgs()[0])
+	})
+
+	setField := data.NewSubCommand("set-field", "Change a field's label, type, key or required, and what its values may be: wails3 edit data set-field [--label <text>|--no-label] [--type <type>] [--key] [--required|--optional] [--choices <a,b>] [--default <value>] [--on-update now] [--unique|--not-unique] [--min|--max|--exclusive-min|--exclusive-max <n>] [--max-length <n>] [--currency <code>] [--references <object> [--display <field>]] [--clear <keys>] <object> <field>")
+	var setFieldOptions commands.EditDataSetFieldOptions
+	setField.AddFlags(&setFieldOptions)
+	setField.Action(func() error {
+		if err := usage("set-field [--label <text>|--no-label] [--type <type>] [--key] [--required|--optional] [--choices <a,b>] [--default <value>] [--on-update now] [--unique|--not-unique] [--min|--max|--exclusive-min|--exclusive-max <n>] [--max-length <n>] [--currency <code>] [--references <object> [--display <field>]] [--clear <keys>] <object> <field>", 2, setField.OtherArgs()); err != nil {
+			return err
+		}
+		return commands.EditDataSetField(&setFieldOptions, setField.OtherArgs()[0], setField.OtherArgs()[1])
+	})
+
+	exportCSV := data.NewSubCommand("export-csv", "Print a CSV file of an object's records, from the development database or else the samples, as JSON, or write it to a new file: wails3 edit data export-csv [--samples] [--out <file.csv>] <object>")
+	var exportCSVOptions commands.EditDataExportCSVOptions
+	exportCSV.AddFlags(&exportCSVOptions)
+	exportCSV.Action(func() error {
+		if err := usage("export-csv [--samples] [--out <file.csv>] <object>", 1, exportCSV.OtherArgs()); err != nil {
+			return err
+		}
+		return commands.EditDataExportCSV(&exportCSVOptions, exportCSV.OtherArgs()[0])
+	})
+
+	importCSV := data.NewSubCommand("import-csv", "Import a CSV file's rows, or - to read them, into an object's records, through its defaults, rules and checks: the development database's, or else the samples: wails3 edit data import-csv [--samples] <object> <file.csv>")
+	var importCSVOptions commands.EditDataImportCSVOptions
+	importCSV.AddFlags(&importCSVOptions)
+	importCSV.Action(func() error {
+		if err := usage("import-csv [--samples] <object> <file.csv>", 2, importCSV.OtherArgs()); err != nil {
+			return err
+		}
+		return commands.EditDataImportCSV(&importCSVOptions, importCSV.OtherArgs()[0], importCSV.OtherArgs()[1])
+	})
+
+	setObject := data.NewSubCommand("set-object", "Change what an object sets for itself: the locale its numbers and money are written in: wails3 edit data set-object --locale <tag>|--no-locale <object>")
+	var setObjectOptions commands.EditDataSetObjectOptions
+	setObject.AddFlags(&setObjectOptions)
+	setObject.Action(func() error {
+		if err := usage("set-object --locale <tag>|--no-locale <object>", 1, setObject.OtherArgs()); err != nil {
+			return err
+		}
+		return commands.EditDataSetObject(&setObjectOptions, setObject.OtherArgs()[0])
+	})
+
+	computed := data.NewSubCommand("computed", "Add a computed value, or change one's expression, checked by the code the app runs: wails3 edit data computed [--label <text>|--no-label] <object> <name> <expression>")
+	var computedOptions commands.EditDataComputedOptions
+	computed.AddFlags(&computedOptions)
+	computed.Action(func() error {
+		if err := usage("computed [--label <text>|--no-label] <object> <name> <expression>", 3, computed.OtherArgs()); err != nil {
+			return err
+		}
+		return commands.EditDataComputed(&computedOptions, computed.OtherArgs()[0], computed.OtherArgs()[1], computed.OtherArgs()[2])
+	})
+
+	renameComputed := data.NewSubCommand("rename-computed", "Rename a computed value and keep its ID, and change the views that name it: wails3 edit data rename-computed <object> <name> <new name>")
+	renameComputed.Action(func() error {
+		if err := usage("rename-computed <object> <name> <new name>", 3, renameComputed.OtherArgs()); err != nil {
+			return err
+		}
+		return commands.EditDataRenameComputed(renameComputed.OtherArgs()[0], renameComputed.OtherArgs()[1], renameComputed.OtherArgs()[2])
+	})
+
+	removeComputed := data.NewSubCommand("remove-computed", "Take a computed value out, refused while a view names it or a rule reads it: wails3 edit data remove-computed [--force] <object> <name>")
+	var removeComputedOptions commands.EditDataRemoveComputedOptions
+	removeComputed.AddFlags(&removeComputedOptions)
+	removeComputed.Action(func() error {
+		if err := usage("remove-computed [--force] <object> <name>", 2, removeComputed.OtherArgs()); err != nil {
+			return err
+		}
+		return commands.EditDataRemoveComputed(&removeComputedOptions, removeComputed.OtherArgs()[0], removeComputed.OtherArgs()[1])
+	})
+
+	samples := data.NewSubCommand("samples", "Replace the samples with a JSON list of records, or - to read it, or add records made to fit: wails3 edit data samples [--seed|--no-seed] <object> <json> | --suggest <count> <object>")
+	var samplesOptions commands.EditDataSamplesOptions
+	samples.AddFlags(&samplesOptions)
+	samples.Action(func() error {
+		if samplesOptions.Suggest != 0 {
+			if err := usage("samples --suggest <count> [--seed|--no-seed] <object>", 1, samples.OtherArgs()); err != nil {
+				return err
+			}
+			return commands.EditDataSamples(&samplesOptions, samples.OtherArgs()[0], "")
+		}
+		if err := usage("samples [--seed|--no-seed] <object> <json> | --suggest <count> [--seed|--no-seed] <object>", 2, samples.OtherArgs()); err != nil {
+			return err
+		}
+		return commands.EditDataSamples(&samplesOptions, samples.OtherArgs()[0], samples.OtherArgs()[1])
+	})
+
+	rule := data.NewSubCommand("rule", "Add a rule from JSON, or - to read it, or replace the one with its id, checked by the code the app runs: wails3 edit data rule <object> <json>")
+	rule.Action(func() error {
+		if err := usage("rule <object> <json>", 2, rule.OtherArgs()); err != nil {
+			return err
+		}
+		return commands.EditDataRule(rule.OtherArgs()[0], rule.OtherArgs()[1])
+	})
+
+	removeRule := data.NewSubCommand("remove-rule", "Take a rule out, by its id: wails3 edit data remove-rule <object> <id>")
+	removeRule.Action(func() error {
+		if err := usage("remove-rule <object> <id>", 2, removeRule.OtherArgs()); err != nil {
+			return err
+		}
+		return commands.EditDataRemoveRule(removeRule.OtherArgs()[0], removeRule.OtherArgs()[1])
+	})
+
+	schedule := data.NewSubCommand("schedule", "Add a schedule from JSON, or - to read it, or replace the one with its id, checked by the code the app runs: wails3 edit data schedule <object> <json>")
+	schedule.Action(func() error {
+		if err := usage("schedule <object> <json>", 2, schedule.OtherArgs()); err != nil {
+			return err
+		}
+		return commands.EditDataSchedule(schedule.OtherArgs()[0], schedule.OtherArgs()[1])
+	})
+
+	removeSchedule := data.NewSubCommand("remove-schedule", "Take a schedule out, by its id: wails3 edit data remove-schedule <object> <id>")
+	removeSchedule.Action(func() error {
+		if err := usage("remove-schedule <object> <id>", 2, removeSchedule.OtherArgs()); err != nil {
+			return err
+		}
+		return commands.EditDataRemoveSchedule(removeSchedule.OtherArgs()[0], removeSchedule.OtherArgs()[1])
+	})
+
+	preview := data.NewSubCommand("preview", "Print the samples with their computed values worked out, as JSON: wails3 edit data preview [--name <name> --expr <expression>] <object>")
+	var previewOptions commands.EditDataPreviewOptions
+	preview.AddFlags(&previewOptions)
+	preview.Action(func() error {
+		if err := usage("preview [--name <name> --expr <expression>] <object>", 1, preview.OtherArgs()); err != nil {
+			return err
+		}
+		return commands.EditDataPreview(&previewOptions, preview.OtherArgs()[0])
+	})
+
+	simulate := data.NewSubCommand("simulate", "Print what a write would do on the samples, through the checks and rules the app runs, as JSON; nothing is written: wails3 edit data simulate [--write create|update|save|delete] [--values <json>|-] [--now <time>] <object>")
+	var simulateOptions commands.EditDataSimulateOptions
+	simulate.AddFlags(&simulateOptions)
+	simulate.Action(func() error {
+		if err := usage("simulate [--write create|update|save|delete] [--values <json>|-] [--now <time>] <object>", 1, simulate.OtherArgs()); err != nil {
+			return err
+		}
+		return commands.EditDataSimulate(&simulateOptions, simulate.OtherArgs()[0])
+	})
+
+	suggest := data.NewSubCommand("suggest", "Print the fields a new object of a name usually has, shaped by the project's other objects, as JSON; nothing is written: wails3 edit data suggest <name>")
+	suggest.Action(func() error {
+		if err := usage("suggest <name>", 1, suggest.OtherArgs()); err != nil {
+			return err
+		}
+		return commands.EditDataSuggest(suggest.OtherArgs()[0])
 	})
 
 	hook := data.NewSubCommand("hook", "Add a hook's stub in handwritten Go: wails3 edit data hook <object> <BeforeSave|BeforeDelete>")

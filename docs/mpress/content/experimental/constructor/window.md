@@ -62,7 +62,8 @@ What each panel holds:
   Right-click a control for Cut, Copy, Paste, Duplicate, Move earlier, Move later,
   Delete and **Make component…**.
 - **Inspector**: the selected control's **Properties**, **Style** and **Motion**, the
-  **Project** tab for the look and theme, and **History**.
+  **Data** and **Rules** tabs for the project's data objects, the **Project** tab for the
+  look and theme, and **History**.
 - **Files**: the project's files. Double-click one to open it in the Editor. The
   drop-down switches to **Project**.
 - **Editor**: Go files in tabs, with completion and find.

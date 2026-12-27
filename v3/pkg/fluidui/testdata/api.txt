@@ -24,6 +24,7 @@ pkg/fluidui AccessibilityNode.Focused bool
 pkg/fluidui AccessibilityNode.ID AccessibilityID
 pkg/fluidui AccessibilityNode.Invalid bool
 pkg/fluidui AccessibilityNode.Level int
+pkg/fluidui AccessibilityNode.Live AccessibilityLive
 pkg/fluidui AccessibilityNode.Modal bool
 pkg/fluidui AccessibilityNode.MultiSelectable bool
 pkg/fluidui AccessibilityNode.Name string
@@ -53,6 +54,8 @@ pkg/fluidui AccessibilityOptions.FormatValue func(float64) string
 pkg/fluidui AccessibilityOptions.Hidden bool
 pkg/fluidui AccessibilityOptions.Label *string
 pkg/fluidui AccessibilityOptions.LabelledBy []string
+pkg/fluidui AccessibilityOptions.Level int
+pkg/fluidui AccessibilityOptions.Live AccessibilityLive
 pkg/fluidui AccessibilityOptions.Role AccessibilityRole
 pkg/fluidui AccessibilityOptions.TextSource AccessibilityTextSource
 pkg/fluidui AccessibilityProvider.AccessibilityTree() []AccessibilityNode
@@ -234,6 +237,7 @@ pkg/fluidui CalendarOptions.Formatters CalendarFormatters
 pkg/fluidui CalendarOptions.HideNavigation bool
 pkg/fluidui CalendarOptions.HideOutsideDays bool
 pkg/fluidui CalendarOptions.ISOWeek bool
+pkg/fluidui CalendarOptions.KeepOnReselect bool
 pkg/fluidui CalendarOptions.MaxDate time.Time
 pkg/fluidui CalendarOptions.MinDate time.Time
 pkg/fluidui CalendarOptions.Mode CalendarSelectionMode
@@ -299,6 +303,7 @@ pkg/fluidui ChartNode.Label string
 pkg/fluidui ChartNode.Value float64
 pkg/fluidui ChartOptions.Colors []color.NRGBA
 pkg/fluidui ChartOptions.Description string
+pkg/fluidui ChartOptions.EmptyText string
 pkg/fluidui ChartOptions.HideAxes bool
 pkg/fluidui ChartOptions.HideLegend bool
 pkg/fluidui ChartOptions.HideTooltip bool
@@ -309,6 +314,7 @@ pkg/fluidui ChartOptions.Nodes []ChartNode
 pkg/fluidui ChartOptions.Selection *ChartSelection
 pkg/fluidui ChartOptions.Series []ChartSeries
 pkg/fluidui ChartOptions.Title string
+pkg/fluidui ChartOptions.TooltipFormat func(float64) string
 pkg/fluidui ChartOptions.Type ChartType
 pkg/fluidui ChartOptions.ValueFormat func(float64) string
 pkg/fluidui ChartProps.OnChange func(ChartSelection)
@@ -347,6 +353,14 @@ pkg/fluidui ColorPickerOptions.OnCommit func(color.NRGBA)
 pkg/fluidui ColorStop.Color color.NRGBA
 pkg/fluidui ColorStop.Offset float64
 pkg/fluidui ColorStop.Theme ThemeColor
+pkg/fluidui ColumnSizing.BreakAfterComma bool
+pkg/fluidui ColumnSizing.Fold int
+pkg/fluidui ColumnSizing.Max float64
+pkg/fluidui ColumnSizing.Min float64
+pkg/fluidui ColumnSizing.Number bool
+pkg/fluidui ColumnSizing.Words int
+pkg/fluidui ColumnSizing.WordsMax float64
+pkg/fluidui ColumnSizing.Yield float64
 pkg/fluidui ComboboxOption.Disabled bool
 pkg/fluidui ComboboxOption.Icons IconSlots
 pkg/fluidui ComboboxOption.Keywords []string
@@ -599,6 +613,7 @@ pkg/fluidui DataTableState.SelectedIDs []string
 pkg/fluidui DataTableState.Sort DataTableSort
 pkg/fluidui DataTableState.TotalRows int
 pkg/fluidui DatePickerOptions.Calendar CalendarOptions
+pkg/fluidui DatePickerOptions.Clearable bool
 pkg/fluidui DatePickerOptions.Format func(CalendarSelection) string
 pkg/fluidui DatePickerOptions.KeepOpen bool
 pkg/fluidui DatePickerProps.Disabled bool
@@ -873,6 +888,7 @@ pkg/fluidui FieldRules.Pattern *regexp.Regexp
 pkg/fluidui FieldRules.Required bool
 pkg/fluidui FieldRules.RequiredMessage string
 pkg/fluidui FieldRules.Step *float64
+pkg/fluidui FieldRules.Whole bool
 pkg/fluidui Filter.Blur float64
 pkg/fluidui Filter.Brightness float64
 pkg/fluidui Filter.Contrast float64
@@ -1582,6 +1598,11 @@ pkg/fluidui NumberValue.Empty bool
 pkg/fluidui NumberValue.Keyword string
 pkg/fluidui NumberValue.Number float64
 pkg/fluidui NumberValue.Unit string
+pkg/fluidui OpenMenuRow.Depth int
+pkg/fluidui OpenMenuRow.Filter string
+pkg/fluidui OpenMenuRow.Index int
+pkg/fluidui OpenMenuRow.Label string
+pkg/fluidui OpenMenuRow.Value string
 pkg/fluidui OutlineRow.Close string
 pkg/fluidui OutlineRow.CloseSpans []TextSpan
 pkg/fluidui OutlineRow.Expandable bool
@@ -1718,6 +1739,8 @@ pkg/fluidui PlanCardProps.Buttons []PlanAction
 pkg/fluidui PlanCardProps.Expanded bool
 pkg/fluidui PlanCardProps.OnAction func(value string)
 pkg/fluidui PlanCardProps.Text string
+pkg/fluidui Point.X float64
+pkg/fluidui Point.Y float64
 pkg/fluidui PointerEvent.Bounds Rect
 pkg/fluidui PointerEvent.Modifiers Modifiers
 pkg/fluidui PointerEvent.Phase PointerPhase
@@ -1929,6 +1952,7 @@ pkg/fluidui SearchFieldProps.OnPrevious func()
 pkg/fluidui SearchFieldProps.Placeholder string
 pkg/fluidui SelectOption.Checked bool
 pkg/fluidui SelectOption.Children []SelectOption
+pkg/fluidui SelectOption.Detail string
 pkg/fluidui SelectOption.Disabled bool
 pkg/fluidui SelectOption.Group string
 pkg/fluidui SelectOption.Icons IconSlots
@@ -2250,6 +2274,7 @@ pkg/fluidui TimeOfDay.Second int
 pkg/fluidui TimePickerOptions.Format func(TimeOfDay) string
 pkg/fluidui TimePickerOptions.Hour12 bool
 pkg/fluidui TimePickerOptions.HourCycleExplicit bool
+pkg/fluidui TimePickerOptions.MinuteStep int
 pkg/fluidui TimePickerOptions.Parse func(string) (TimeOfDay, error)
 pkg/fluidui TimePickerOptions.Precision TimePrecision
 pkg/fluidui TimePickerOptions.Value TimeOfDay
@@ -2260,8 +2285,10 @@ pkg/fluidui TimePickerProps.OnCommit func(TimeOfDay)
 pkg/fluidui TimePickerProps.Options TimePickerOptions
 pkg/fluidui ToastOptions.ActionLabel string
 pkg/fluidui ToastOptions.Description string
+pkg/fluidui ToastOptions.Details string
 pkg/fluidui ToastOptions.Duration time.Duration
 pkg/fluidui ToastOptions.ID string
+pkg/fluidui ToastOptions.Live AccessibilityLive
 pkg/fluidui ToastOptions.OnAction func()
 pkg/fluidui ToastOptions.OnDismiss func()
 pkg/fluidui ToastOptions.Persistent bool
@@ -2376,14 +2403,17 @@ pkg/fluidui TreeViewState.Focused string
 pkg/fluidui TreeViewState.Selected string
 pkg/fluidui TypographyProps.Style TypographyStyle
 pkg/fluidui UI.AnimationTime float64
+pkg/fluidui UI.ArrangeFocusOrder func(ids []string) []string
 pkg/fluidui UI.Clipboard Clipboard
 pkg/fluidui UI.MeasureTextBaseline func(FontFamily, float64, int, float64) float64
 pkg/fluidui UI.MeasureWidget func(*Widget) (float64, float64)
+pkg/fluidui UI.ModalArea func(w *Widget) (area Rect, ok bool)
 pkg/fluidui UI.Motion *MotionTheme
 pkg/fluidui UI.OnActionError func(*ActionError) bool
 pkg/fluidui UI.OnEvent func(Event)
 pkg/fluidui UI.OnKey func(Key, Modifiers) bool
 pkg/fluidui UI.OnKeyUp func(Key, Modifiers)
+pkg/fluidui UI.QuietProgrammaticFocus bool
 pkg/fluidui UI.ReducedMotion bool
 pkg/fluidui UI.ReportsSecondaryRelease bool
 pkg/fluidui UI.Scrollbars ScrollbarStyle
@@ -2476,6 +2506,7 @@ pkg/fluidui Widget.AccentColor color.NRGBA
 pkg/fluidui Widget.Accessibility *AccessibilityOptions
 pkg/fluidui Widget.AlertDialog *AlertDialogOptions
 pkg/fluidui Widget.AllowResize bool
+pkg/fluidui Widget.Aside string
 pkg/fluidui Widget.Baseline *TextBaseline
 pkg/fluidui Widget.Bounds Rect
 pkg/fluidui Widget.ButtonGroup *ButtonGroupOptions
@@ -2513,6 +2544,7 @@ pkg/fluidui Widget.Draggable bool
 pkg/fluidui Widget.DropOnSelf bool
 pkg/fluidui Widget.DropTypes []string
 pkg/fluidui Widget.EditCommands func() EditCommand
+pkg/fluidui Widget.FilterMenu bool
 pkg/fluidui Widget.Flex *FlexStyle
 pkg/fluidui Widget.Flow *FlowOptions
 pkg/fluidui Widget.FontFamily FontFamily
@@ -2552,6 +2584,7 @@ pkg/fluidui Widget.LineNumbers bool
 pkg/fluidui Widget.Loading *LoadingOptions
 pkg/fluidui Widget.Map *MapOptions
 pkg/fluidui Widget.Max float64
+pkg/fluidui Widget.MenuOptions func() []SelectOption
 pkg/fluidui Widget.Min float64
 pkg/fluidui Widget.Motion *MotionSpec
 pkg/fluidui Widget.Multiple bool
@@ -2572,6 +2605,7 @@ pkg/fluidui Widget.PaintKey func() uint64
 pkg/fluidui Widget.PaintsPanel bool
 pkg/fluidui Widget.Parent string
 pkg/fluidui Widget.Password bool
+pkg/fluidui Widget.PillWidth float64
 pkg/fluidui Widget.Placeholder string
 pkg/fluidui Widget.Popover *PopoverOptions
 pkg/fluidui Widget.PopupAnimation PopupAnimation
@@ -2585,9 +2619,11 @@ pkg/fluidui Widget.SceneKey string
 pkg/fluidui Widget.ScrollArea *ScrollAreaOptions
 pkg/fluidui Widget.ScrollX float64
 pkg/fluidui Widget.ScrollY float64
+pkg/fluidui Widget.SelectOnFocus bool
 pkg/fluidui Widget.Sheet *SheetOptions
 pkg/fluidui Widget.ShowAs *ShownState
 pkg/fluidui Widget.Size float64
+pkg/fluidui Widget.SkipTab bool
 pkg/fluidui Widget.Source SourceLocation
 pkg/fluidui Widget.StateProvider ComponentStateProvider
 pkg/fluidui Widget.Step float64
@@ -2620,6 +2656,7 @@ pkg/fluidui WidgetInfo.Checked bool
 pkg/fluidui WidgetInfo.Disabled bool
 pkg/fluidui WidgetInfo.Focused bool
 pkg/fluidui WidgetInfo.Hidden bool
+pkg/fluidui WidgetInfo.HitPoint Point
 pkg/fluidui WidgetInfo.Hovered bool
 pkg/fluidui WidgetInfo.ID string
 pkg/fluidui WidgetInfo.Indeterminate bool
@@ -2668,16 +2705,23 @@ pkg/fluidui const AccessibilityFalse AccessibilityBoolean
 pkg/fluidui const AccessibilityFocus AccessibilityAction
 pkg/fluidui const AccessibilityGrid AccessibilityRole
 pkg/fluidui const AccessibilityGroup AccessibilityRole
+pkg/fluidui const AccessibilityHeading AccessibilityRole
 pkg/fluidui const AccessibilityImage AccessibilityRole
 pkg/fluidui const AccessibilityIncrement
 pkg/fluidui const AccessibilityLink AccessibilityRole
 pkg/fluidui const AccessibilityList AccessibilityRole
+pkg/fluidui const AccessibilityListBox AccessibilityRole
 pkg/fluidui const AccessibilityListItem AccessibilityRole
+pkg/fluidui const AccessibilityLiveAssertive AccessibilityLive
+pkg/fluidui const AccessibilityLivePolite AccessibilityLive
 pkg/fluidui const AccessibilityMenu AccessibilityRole
+pkg/fluidui const AccessibilityMenuBar AccessibilityRole
+pkg/fluidui const AccessibilityMenuBarItem AccessibilityRole
 pkg/fluidui const AccessibilityMenuItem AccessibilityRole
 pkg/fluidui const AccessibilityMenuItemCheckbox AccessibilityRole
 pkg/fluidui const AccessibilityMenuItemRadio AccessibilityRole
 pkg/fluidui const AccessibilityMixed AccessibilityBoolean
+pkg/fluidui const AccessibilityOption AccessibilityRole
 pkg/fluidui const AccessibilityPasteText
 pkg/fluidui const AccessibilityPresentation AccessibilityRole
 pkg/fluidui const AccessibilityProgress AccessibilityRole
@@ -2695,6 +2739,7 @@ pkg/fluidui const AccessibilitySetText
 pkg/fluidui const AccessibilitySetValue
 pkg/fluidui const AccessibilitySlider AccessibilityRole
 pkg/fluidui const AccessibilitySpinButton AccessibilityRole
+pkg/fluidui const AccessibilityStatus AccessibilityRole
 pkg/fluidui const AccessibilitySwitch AccessibilityRole
 pkg/fluidui const AccessibilityTab AccessibilityRole
 pkg/fluidui const AccessibilityTabList AccessibilityRole
@@ -3399,6 +3444,7 @@ pkg/fluidui func (*ColorPicker) Element(id string) Element
 pkg/fluidui func (*ColorPicker) Open()
 pkg/fluidui func (*ColorPicker) SetColor(value color.NRGBA)
 pkg/fluidui func (*ColorPicker) Widgets(app *UI, id, parent string) []*Widget
+pkg/fluidui func (*Columns) Folded() []int
 pkg/fluidui func (*ComponentMorph) Part(id string) *ComponentMorphPart
 pkg/fluidui func (*Composer) Busy() bool
 pkg/fluidui func (*Composer) Disabled() bool
@@ -3549,10 +3595,12 @@ pkg/fluidui func (*ForceGraph) SetData(nodes []ForceGraphNode, edges []ForceGrap
 pkg/fluidui func (*ForceGraph) SetSelected(id string) error
 pkg/fluidui func (*ForceGraph) State() ForceGraphState
 pkg/fluidui func (*Form) Button(button *Widget)
+pkg/fluidui func (*Forms) ClearMessages(form string)
 pkg/fluidui func (*Forms) Field(form *Form, control *Widget, errorID string, rules FieldRules)
 pkg/fluidui func (*Forms) Form(id string, reset bool) *Form
 pkg/fluidui func (*Forms) Revalidate(control string)
 pkg/fluidui func (*Forms) SetFieldMessage(control, message string)
+pkg/fluidui func (*Forms) WholeNumbers(control string)
 pkg/fluidui func (*HoldToConfirm) Holding() bool
 pkg/fluidui func (*HoldToConfirm) Progress() float64
 pkg/fluidui func (*HoldToConfirm) Root() *Widget
@@ -3925,6 +3973,7 @@ pkg/fluidui func (*Toaster) Add(options ToastOptions) (string, error)
 pkg/fluidui func (*Toaster) Dismiss(id string) error
 pkg/fluidui func (*Toaster) KeepFootClear(height float64)
 pkg/fluidui func (*Toaster) Root() *Widget
+pkg/fluidui func (*Toaster) SetArea(area func() Rect)
 pkg/fluidui func (*Toaster) State() []ToastState
 pkg/fluidui func (*Toaster) Update(id string, options ToastOptions) error
 pkg/fluidui func (*ToolCall) Open() bool
@@ -4004,6 +4053,7 @@ pkg/fluidui func (*UI) BeginReorder(dragged string, items []string, options Reor
 pkg/fluidui func (*UI) BeginTextInput() *TextInputSession
 pkg/fluidui func (*UI) Blur()
 pkg/fluidui func (*UI) Bounds(id string) (Rect, bool)
+pkg/fluidui func (*UI) CalendarDateBounds(id string, date time.Time) (Rect, bool)
 pkg/fluidui func (*UI) CalendarSelection(id string) (CalendarSelection, error)
 pkg/fluidui func (*UI) CanDispatchEditCommand(target EditCommandTarget, command EditCommand) bool
 pkg/fluidui func (*UI) CanDrawSurface(r *Renderer, id string) bool
@@ -4056,11 +4106,13 @@ pkg/fluidui func (*UI) Flush() bool
 pkg/fluidui func (*UI) FlushPosted(_ uihost.Key) bool
 pkg/fluidui func (*UI) Focus(id string) error
 pkg/fluidui func (*UI) FocusWidget(id string) bool
+pkg/fluidui func (*UI) FocusWithoutRing(id string) bool
 pkg/fluidui func (*UI) Focused() string
 pkg/fluidui func (*UI) GroupValue(group string) (string, bool)
 pkg/fluidui func (*UI) HandleScroll(in ScrollInput) bool
 pkg/fluidui func (*UI) HasPendingSurfaceUpdates() bool
 pkg/fluidui func (*UI) HasPendingTimers() bool
+pkg/fluidui func (*UI) HitPoint(id string) (x, y float64, ok bool)
 pkg/fluidui func (*UI) HoneycombSelection(id string) (HoneycombSelection, bool)
 pkg/fluidui func (*UI) HostAccessibilityTree(_ uihost.Key, storage []AccessibilityNode) []AccessibilityNode
 pkg/fluidui func (*UI) HostCommitComposition(_ uihost.Key, id uint64) bool
@@ -4090,6 +4142,7 @@ pkg/fluidui func (*UI) KeyUpWithModifiers(key Key, modifiers Modifiers) bool
 pkg/fluidui func (*UI) Layout(viewport Rect) error
 pkg/fluidui func (*UI) Locale() Locale
 pkg/fluidui func (*UI) Lookup(id string) (*Widget, bool)
+pkg/fluidui func (*UI) LowerLayer(id string)
 pkg/fluidui func (*UI) MorphComponent(root string, target ComponentMorph, timing Transition) error
 pkg/fluidui func (*UI) MorphState(root string) (string, bool)
 pkg/fluidui func (*UI) MorphStructuralState(root, name string, timing Transition) error
@@ -4097,14 +4150,18 @@ pkg/fluidui func (*UI) MorphStructure(root string, target StructuralMorph, timin
 pkg/fluidui func (*UI) MorphToState(root, name string) error
 pkg/fluidui func (*UI) NameEvents(source string, name func(Event) (EventName, bool))
 pkg/fluidui func (*UI) NaturalSize(_ uihost.Key, width, height float64) (float64, float64)
+pkg/fluidui func (*UI) NavigateFocus(id string) bool
 pkg/fluidui func (*UI) OnRemove(id string, fn func()) (func(), error)
 pkg/fluidui func (*UI) OpenCombobox(id string) error
 pkg/fluidui func (*UI) OpenContextMenu(id string, x, y float64) error
 pkg/fluidui func (*UI) OpenDatePicker(id string) error
 pkg/fluidui func (*UI) OpenHoverCard(id string) error
 pkg/fluidui func (*UI) OpenMenu(id string) error
+pkg/fluidui func (*UI) OpenMenuRow() (OpenMenuRow, bool)
 pkg/fluidui func (*UI) OpenOverlay(id string) error
 pkg/fluidui func (*UI) OpenSelect(id string) error
+pkg/fluidui func (*UI) OpenTooltip() string
+pkg/fluidui func (*UI) OverlayStack() []string
 pkg/fluidui func (*UI) PartBounds(id string, local Rect) (Rect, bool)
 pkg/fluidui func (*UI) Paste(id string) error
 pkg/fluidui func (*UI) PerformAccessibilityAction(id AccessibilityID, action AccessibilityAction) bool
@@ -4118,11 +4175,14 @@ pkg/fluidui func (*UI) PointerUp(x, y float64)
 pkg/fluidui func (*UI) PopupPresence(id string) (amount float64, ok bool)
 pkg/fluidui func (*UI) Post(fn func()) bool
 pkg/fluidui func (*UI) Quietly(fn func())
+pkg/fluidui func (*UI) RaiseLayer(id string) error
+pkg/fluidui func (*UI) RaisedLayer(id string) bool
 pkg/fluidui func (*UI) ReadClipboardText(done func(string, error))
 pkg/fluidui func (*UI) Redo(id string) bool
 pkg/fluidui func (*UI) RegisterMorphStates(root string, states MorphStates) error
 pkg/fluidui func (*UI) RegisterStructuralStates(root string, states StructuralStates) error
 pkg/fluidui func (*UI) Remove(id string) error
+pkg/fluidui func (*UI) RemoveAll(ids ...string) error
 pkg/fluidui func (*UI) RemoveAnimated(id string) error
 pkg/fluidui func (*UI) RemoveTree(id string) error
 pkg/fluidui func (*UI) Replace(id string, widgets ...*Widget) error
@@ -4186,6 +4246,7 @@ pkg/fluidui func (*UI) SetTabsValue(id, value string) error
 pkg/fluidui func (*UI) SetTextScale(scale float64) error
 pkg/fluidui func (*UI) SetTimePickerValue(id string, value TimeOfDay) error
 pkg/fluidui func (*UI) SetTransitionShaderValidator(validate func(*TransitionShader) error) error
+pkg/fluidui func (*UI) SetTypeaheadClock(now func() time.Time)
 pkg/fluidui func (*UI) SetWake(wake func())
 pkg/fluidui func (*UI) SetWindowFocused(focused bool)
 pkg/fluidui func (*UI) ShowBound(_ uihost.Key, id, name string)
@@ -4205,6 +4266,7 @@ pkg/fluidui func (*UI) SurfaceBlocker(r *Renderer, id string) string
 pkg/fluidui func (*UI) SurfaceHits() int
 pkg/fluidui func (*UI) SurfaceRegion(r *Renderer, id string) Rect
 pkg/fluidui func (*UI) SystemWebViews() []SystemWebViewFrame
+pkg/fluidui func (*UI) TabStops() []string
 pkg/fluidui func (*UI) TabsValue(id string) (string, error)
 pkg/fluidui func (*UI) TakeSurfaceInput() bool
 pkg/fluidui func (*UI) TextInput(text string)
@@ -4223,10 +4285,12 @@ pkg/fluidui func (*UI) Undo(id string) bool
 pkg/fluidui func (*UI) UnprojectPoint(id string, x, y float64) (float64, float64, bool)
 pkg/fluidui func (*UI) Update(elapsed time.Duration) bool
 pkg/fluidui func (*UI) UpdateSurfaceOnly() bool
+pkg/fluidui func (*UI) UpdateWidgets(definitions ...*Widget) error
 pkg/fluidui func (*UI) UseSkinMotion()
 pkg/fluidui func (*UI) ValidateComponentMorph(root string, target ComponentMorph, timing Transition) error
 pkg/fluidui func (*UI) Visible(id string) bool
 pkg/fluidui func (*UI) Wheel(x, y, dx, dy float64)
+pkg/fluidui func (*UI) WidgetsGeneration() uint64
 pkg/fluidui func (*UI) WindowDragAt(_ uihost.Key, x, y float64) bool
 pkg/fluidui func (*UI) WindowDragDenied(_ uihost.Key, x, y float64) bool
 pkg/fluidui func (*Video) Bind(ui *UI) error
@@ -4339,6 +4403,8 @@ pkg/fluidui func (Element) ClipContent(on ...bool) Element
 pkg/fluidui func (Element) CloseTarget(id string) Element
 pkg/fluidui func (Element) Collapsible(v ...bool) Element
 pkg/fluidui func (Element) Color(c color.NRGBA) Element
+pkg/fluidui func (Element) Column(columns *Columns, index int) Element
+pkg/fluidui func (Element) CompactWidth(width float64) Element
 pkg/fluidui func (Element) ContentID(id string) Element
 pkg/fluidui func (Element) ContentSize(width, height float64) Element
 pkg/fluidui func (Element) Description(s string) Element
@@ -4355,6 +4421,8 @@ pkg/fluidui func (Element) Fallback(s string) Element
 pkg/fluidui func (Element) Fill() Element
 pkg/fluidui func (Element) Fit(fit ImageFit) Element
 pkg/fluidui func (Element) Fluid() Element
+pkg/fluidui func (Element) FoldMenu() Element
+pkg/fluidui func (Element) Folds() Element
 pkg/fluidui func (Element) FontSize(size float64) Element
 pkg/fluidui func (Element) FooterID(id string) Element
 pkg/fluidui func (Element) For(controlID string) Element
@@ -4373,6 +4441,7 @@ pkg/fluidui func (Element) InGrid(cell GridCell) Element
 pkg/fluidui func (Element) Into(target any) Element
 pkg/fluidui func (Element) Invalid(v ...bool) Element
 pkg/fluidui func (Element) Justify(j FlexJustify) Element
+pkg/fluidui func (Element) KeepWidth(width float64) Element
 pkg/fluidui func (Element) Label(s string) Element
 pkg/fluidui func (Element) Manual() Element
 pkg/fluidui func (Element) Margin(v ...float64) Element
@@ -4412,6 +4481,7 @@ pkg/fluidui func (Element) SceneBetween(a, b string, scene SceneTransition) Elem
 pkg/fluidui func (Element) SceneKey(key string) Element
 pkg/fluidui func (Element) Section(value, title string, children ...Element) Element
 pkg/fluidui func (Element) SectionDescription(text string) Element
+pkg/fluidui func (Element) SelectOnFocus(v ...bool) Element
 pkg/fluidui func (Element) Shadow(shadows ...BoxShadow) Element
 pkg/fluidui func (Element) Shimmer(on bool) Element
 pkg/fluidui func (Element) Size(width, height float64) Element
@@ -4468,9 +4538,12 @@ pkg/fluidui func (Filter) WithSaturation(v float64) Filter
 pkg/fluidui func (Filter) WithSepia(v float64) Filter
 pkg/fluidui func (FontSmoothing) Valid() bool
 pkg/fluidui func (ImagePaint) Tile(box Rect) Rect
+pkg/fluidui func (ListElement[T]) Choosable(choosable func(T) bool) ListElement[T]
+pkg/fluidui func (ListElement[T]) FitColumns(sizing ...ColumnSizing) ListElement[T]
 pkg/fluidui func (ListElement[T]) ID(id string) ListElement[T]
 pkg/fluidui func (ListElement[T]) Key(key func(T) string) ListElement[T]
 pkg/fluidui func (ListElement[T]) OnRow(action func(T) error) ListElement[T]
+pkg/fluidui func (ListElement[T]) RowPadding(padding Edges) ListElement[T]
 pkg/fluidui func (ListElement[T]) Select(r Ref[T]) ListElement[T]
 pkg/fluidui func (Locale) Date(value time.Time) string
 pkg/fluidui func (Locale) Number(value any) string
@@ -4503,6 +4576,7 @@ pkg/fluidui func (RichTextDocument) TextLength() int
 pkg/fluidui func (RichTextMark) Has(mark RichTextMark) bool
 pkg/fluidui func (RichTextMark) String() string
 pkg/fluidui func (RichTextMark) Toggle(mark RichTextMark) RichTextMark
+pkg/fluidui func (Snapshot) Filtered(filter func(error) error) Snapshot
 pkg/fluidui func (SourceLocation) String() string
 pkg/fluidui func (State) DisabledOpacity(endpoint float64) float64
 pkg/fluidui func (SystemPreferences) Merge(next SystemPreferences) SystemPreferences
@@ -4535,6 +4609,7 @@ pkg/fluidui func (VectorPath) Transform(m VectorMatrix) VectorPath
 pkg/fluidui func (WindowFrame) Around(page Rect, scale float64) Rect
 pkg/fluidui func (WindowFrame) Outline(scale float64) SurfaceStyle
 pkg/fluidui func (WindowFrame) ScreenInsets() (top, bottom float64)
+pkg/fluidui func AccessibilityRoles() []AccessibilityRole
 pkg/fluidui func Accordion() Element
 pkg/fluidui func ActionToast(failure *ActionError) ToastOptions
 pkg/fluidui func AdoptMenubar(_ uihost.Key, root *Widget, options MenubarOptions) (*Menubar, []*Widget, error)
@@ -4593,6 +4668,8 @@ pkg/fluidui func List[T any](rows Ref[[]T], row func(T) Element) ListElement[T]
 pkg/fluidui func LoadBitmap(path string) (*Bitmap, error)
 pkg/fluidui func Mapped[A, B any](r Ref[A], get func(A) B, set func(B) A) Ref[B]
 pkg/fluidui func MarkupColors(t Theme) MarkupPalette
+pkg/fluidui func MenuFilterMatches(option SelectOption, filter string) bool
+pkg/fluidui func MenuFilterStart(options []SelectOption, filter string) int
 pkg/fluidui func MinTrack(minimum float64, track GridTrack) GridTrack
 pkg/fluidui func MixTheme(first, second Theme, t float64) Theme
 pkg/fluidui func NeutralDark() Theme
@@ -4625,6 +4702,7 @@ pkg/fluidui func NewCheckbox(props CheckboxProps) Element
 pkg/fluidui func NewCollapsible(props CollapsibleProps, children ...Element) Element
 pkg/fluidui func NewCollapsibleContent(children ...Element) Element
 pkg/fluidui func NewColorPicker(options ColorPickerOptions) *ColorPicker
+pkg/fluidui func NewColumns(sizing ...ColumnSizing) *Columns
 pkg/fluidui func NewCombobox(props ComboboxProps) Element
 pkg/fluidui func NewCommand(props CommandProps) Element
 pkg/fluidui func NewComposer(props ComposerProps) Element
@@ -4801,6 +4879,7 @@ pkg/fluidui type AccessibilityID uint64
 pkg/fluidui type AccessibilityInvocation struct
 pkg/fluidui type AccessibilityInvocationPublication struct
 pkg/fluidui type AccessibilityInvocationSource interface
+pkg/fluidui type AccessibilityLive string
 pkg/fluidui type AccessibilityNode struct
 pkg/fluidui type AccessibilityOptions struct
 pkg/fluidui type AccessibilityProvider interface
@@ -4878,6 +4957,8 @@ pkg/fluidui type CollapsibleProps struct
 pkg/fluidui type ColorPicker struct
 pkg/fluidui type ColorPickerOptions struct
 pkg/fluidui type ColorStop struct
+pkg/fluidui type ColumnSizing struct
+pkg/fluidui type Columns struct
 pkg/fluidui type ComboboxOption struct
 pkg/fluidui type ComboboxOptions struct
 pkg/fluidui type ComboboxProps struct
@@ -5131,6 +5212,7 @@ pkg/fluidui type NumberInput struct
 pkg/fluidui type NumberInputOptions struct
 pkg/fluidui type NumberUnit struct
 pkg/fluidui type NumberValue struct
+pkg/fluidui type OpenMenuRow struct
 pkg/fluidui type OutlineRow struct
 pkg/fluidui type OutlineSource interface
 pkg/fluidui type OutlineView struct
@@ -5160,6 +5242,7 @@ pkg/fluidui type PixelGridSelection struct
 pkg/fluidui type PlanAction struct
 pkg/fluidui type PlanCard struct
 pkg/fluidui type PlanCardProps struct
+pkg/fluidui type Point struct
 pkg/fluidui type PointerEvent struct
 pkg/fluidui type PointerPhase string
 pkg/fluidui type PopoverAlign = HoverCardAlign
@@ -8319,27 +8402,46 @@ pkg/fluidui/syntax const TypeScript Language
 pkg/fluidui/syntax func (Language) Valid() bool
 pkg/fluidui/syntax func ForFilename(name string) Language
 pkg/fluidui/syntax type Language string
+pkg/fluidui/view CSVColumn.Field string
+pkg/fluidui/view CSVColumn.Label string
+pkg/fluidui/view CSVExport.Columns []CSVColumn
+pkg/fluidui/view CSVExport.Pick func(count int, field func(row int, name string) (string, bool)) []int
 pkg/fluidui/view ComponentEvent.Component string
 pkg/fluidui/view ComponentEvent.Event string
 pkg/fluidui/view ComponentEvent.Node string
 pkg/fluidui/view DataProvider.Prepare(files fs.FS, folder string, sources []DataSource, production bool) []Diagnostic
+pkg/fluidui/view DataSource.Follows string
+pkg/fluidui/view DataSource.FollowsBy string
 pkg/fluidui/view DataSource.Limit int
 pkg/fluidui/view DataSource.Name string
 pkg/fluidui/view DataSource.Node string
 pkg/fluidui/view DataSource.Object string
 pkg/fluidui/view DataSource.Order []string
+pkg/fluidui/view DataSource.Where string
 pkg/fluidui/view Diagnostic.Message string
 pkg/fluidui/view Diagnostic.Node string
 pkg/fluidui/view Diagnostic.Property string
 pkg/fluidui/view Diagnostic.Warning bool
+pkg/fluidui/view Picks.Options fluidui.Ref[[]string]
+pkg/fluidui/view Picks.Picked *fluidui.Property[string]
+pkg/fluidui/view Source.Choices map[string][]string
+pkg/fluidui/view Source.Computed func(row T, name string) (text string, known bool)
 pkg/fluidui/view Source.Current *fluidui.Property[T]
 pkg/fluidui/view Source.Delete func(T) error
+pkg/fluidui/view Source.ExportCSV func(CSVExport) error
+pkg/fluidui/view Source.ImportCSV func() error
 pkg/fluidui/view Source.Kind string
+pkg/fluidui/view Source.Locale string
+pkg/fluidui/view Source.Money map[string]string
 pkg/fluidui/view Source.Name string
 pkg/fluidui/view Source.New func() error
+pkg/fluidui/view Source.Options map[string]fluidui.Ref[[]string]
+pkg/fluidui/view Source.Picks map[string]Picks
 pkg/fluidui/view Source.Rows fluidui.Ref[[]T]
 pkg/fluidui/view Source.Save func(T) error
 pkg/fluidui/view Source.Shape reflect.Type
+pkg/fluidui/view Source.Version fluidui.Ref[uint64]
+pkg/fluidui/view Source.Waiting fluidui.Ref[string]
 pkg/fluidui/view Toast.Description string
 pkg/fluidui/view Toast.Destructive bool
 pkg/fluidui/view Toast.Title string
@@ -8357,6 +8459,7 @@ pkg/fluidui/view func (*Bindings) Action(name string, action func() error)
 pkg/fluidui/view func (*Bindings) ActionWith(name string, action fluidui.Snapshot)
 pkg/fluidui/view func (*Bindings) RegisterComponent(name string, data []byte) error
 pkg/fluidui/view func (*Bindings) Slot(name string, build func() fluidui.Element)
+pkg/fluidui/view func (*Bindings) Toast(toast Toast)
 pkg/fluidui/view func (*Bindings) UseData(provider DataProvider)
 pkg/fluidui/view func (*View) Element(id string) fluidui.Element
 pkg/fluidui/view func (*View) OnAppearanceChange(fn func(dark bool))
@@ -8384,32 +8487,58 @@ pkg/fluidui/view func NewBindings() *Bindings
 pkg/fluidui/view func OnError(f func(error)) Option
 pkg/fluidui/view type Appearance int
 pkg/fluidui/view type Bindings struct
+pkg/fluidui/view type CSVColumn struct
+pkg/fluidui/view type CSVExport struct
 pkg/fluidui/view type ComponentEvent struct
 pkg/fluidui/view type DataProvider interface
 pkg/fluidui/view type DataSource struct
 pkg/fluidui/view type Diagnostic struct
 pkg/fluidui/view type Option func(*settings)
+pkg/fluidui/view type Picks struct
 pkg/fluidui/view type Source[T any] struct
 pkg/fluidui/view type Toast struct
 pkg/fluidui/view type View struct
 pkg/fluidui/view type ViewError struct
 pkg/fluidui/view var ErrDisabled
+pkg/fluidui/view/datasource CSVImport.Imported int
+pkg/fluidui/view/datasource CSVImport.Notices []string
+pkg/fluidui/view/datasource CSVImport.Object string
+pkg/fluidui/view/datasource CSVImport.Refused string
+pkg/fluidui/view/datasource CSVImport.Skipped []CSVSkip
+pkg/fluidui/view/datasource CSVSkip.Problem string
+pkg/fluidui/view/datasource CSVSkip.Row int
+pkg/fluidui/view/datasource Options.Follows string
+pkg/fluidui/view/datasource Options.FollowsBy string
 pkg/fluidui/view/datasource Options.Limit int
 pkg/fluidui/view/datasource Options.Order []string
+pkg/fluidui/view/datasource Options.Where string
+pkg/fluidui/view/datasource ScheduleClock.Every time.Duration
+pkg/fluidui/view/datasource ScheduleClock.Now func() time.Time
+pkg/fluidui/view/datasource ScheduleClock.Ticks <-chan time.Time
 pkg/fluidui/view/datasource Source.Current *fluidui.Property[T]
 pkg/fluidui/view/datasource Source.Rows *data.Rows[T]
 pkg/fluidui/view/datasource Source.Store *data.Store[T]
+pkg/fluidui/view/datasource const ScheduleFile
+pkg/fluidui/view/datasource func (*Project) CheckSchedules()
 pkg/fluidui/view/datasource func (*Project) Connect(name, object string, options Options)
+pkg/fluidui/view/datasource func (*Project) NextSchedule() time.Time
 pkg/fluidui/view/datasource func (*Project) Prepare(files fs.FS, folder string, sources []view.DataSource, production bool) []view.Diagnostic
+pkg/fluidui/view/datasource func (*Project) StopSchedules()
 pkg/fluidui/view/datasource func (*Source[T]) Delete(value T) error
 pkg/fluidui/view/datasource func (*Source[T]) NewRecord() error
 pkg/fluidui/view/datasource func (*Source[T]) Save(value T) error
+pkg/fluidui/view/datasource func (CSVImport) Summary() string
 pkg/fluidui/view/datasource func Bind[T any](b *view.Bindings, name string, s *Source[T])
 pkg/fluidui/view/datasource func Define[T any](p *Project, file, table string)
+pkg/fluidui/view/datasource func ExportCSV(db *data.DB, files fs.FS, folder, object string) ([]byte, int, error)
+pkg/fluidui/view/datasource func ImportCSV(db *data.DB, files fs.FS, folder, object string, content []byte) (CSVImport, error)
 pkg/fluidui/view/datasource func New[T any](store *data.Store[T], queries ...data.Query) (*Source[T], error)
 pkg/fluidui/view/datasource func Open(b *view.Bindings, app string, models ...any) *Project
+pkg/fluidui/view/datasource type CSVImport struct
+pkg/fluidui/view/datasource type CSVSkip struct
 pkg/fluidui/view/datasource type Options struct
 pkg/fluidui/view/datasource type Project struct
+pkg/fluidui/view/datasource type ScheduleClock struct
 pkg/fluidui/view/datasource type Source[T any] struct
 pkg/fluidui/window DragDrop.CanLeave func(x, y float64) bool
 pkg/fluidui/window DragDrop.Drop func(token string, x, y float64) bool

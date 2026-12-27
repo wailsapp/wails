@@ -79,3 +79,22 @@ func TestFocusWidgetRevealsAndRejectsUnavailable(t *testing.T) {
 		t.Fatal("clear focus failed")
 	}
 }
+
+// A cell's words are its value, so without a name of its own a screen reader read
+// "Alpha" and no more, and every row's Label cell was alike to an agent.
+func TestListEditorCellsAreNamedForTheirRow(t *testing.T) {
+	app, _ := listEditorFixture(t, false)
+	names := map[string]string{}
+	for _, n := range app.AccessibilityTree() {
+		names[n.WidgetID] = n.Name
+	}
+	for id, want := range map[string]string{
+		"list:row:0:cell:0": "Item 1 Label",
+		"list:row:0:cell:1": "Item 1 Value",
+		"list:row:1:cell:0": "Item 2 Label",
+	} {
+		if names[id] != want {
+			t.Errorf("%s is named %q, want %q", id, names[id], want)
+		}
+	}
+}

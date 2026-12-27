@@ -672,6 +672,13 @@ func Install(options *flags.Init) (*Template, error) {
 		if err := viewgen.EnsureFolders(views); err != nil {
 			return nil, err
 		}
+		// A template with data objects names its database after the project's module,
+		// which is only known now, so its generated files are written again.
+		if isDirectory(filepath.Join(views, "data")) {
+			if _, err := viewgen.Sync(views); err != nil {
+				return nil, fmt.Errorf("generate the data objects: %w", err)
+			}
+		}
 	}
 	if options.TemplateName == blankViewsTemplate {
 		if err := titleBlankWindow(templateData.ProjectDir, options.ProjectName); err != nil {

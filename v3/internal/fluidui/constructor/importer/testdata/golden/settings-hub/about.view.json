@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "name": "About Control Room",
+  "requires": [
+    "wails.native-views/1"
+  ],
+  "theme": {
+    "family": "australis",
+    "mode": "system",
+    "primary": "#3b82f6",
+    "radius": 10
+  },
+  "windows": [
+    {
+      "id": "about",
+      "name": "About Control Room",
+      "title": "About Control Room",
+      "width": 380,
+      "height": 360,
+      "root": {
+        "id": "hub_n39",
+        "type": "page",
+        "name": "Page",
+        "children": [
+          {
+            "id": "hub_n38",
+            "type": "column",
+            "props": {
+              "gap": "12px"
+            },
+            "style": {
+              "align-items": "center",
+              "padding": "24px",
+              "text-align": "center"
+            },
+            "children": [
+              {
+                "id": "hub_n32",
+                "type": "icon",
+                "props": {
+                  "name": "rocket"
+                }
+              },
+              {
+                "id": "hub_n33",
+                "type": "heading",
+                "props": {
+                  "level": 2,
+                  "text": "Control Room"
+                }
+              },
+              {
+                "id": "hub_n34",
+                "type": "text",
+                "props": {
+                  "muted": true,
+                  "text": "Version 1.0.0"
+                },
+                "style": {
+                  "opacity": "0.7"
+                }
+              },
+              {
+                "id": "hub_n35",
+                "type": "text",
+                "props": {
+                  "text": "A showcase of event-driven multi-window apps built with the Wails Application Constructor."
+                }
+              },
+              {
+                "id": "hub_n36",
+                "type": "system-info"
+              },
+              {
+                "id": "hub_n37",
+                "type": "button",
+                "name": "CloseAboutBtn",
+                "props": {
+                  "label": "Close",
+                  "variant": "primary"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -103,6 +103,7 @@ func buildMenubar(root *Widget, options MenubarOptions) (*Menubar, Element, erro
 		style = *options.Flex
 	}
 	root.Kind, root.Flex, root.Variant = FlexKind, &style, Outline
+	root.Accessibility = withAccessibilityRole(root.Accessibility, AccessibilityMenuBar) // accessibility_roles.go
 	root.component = &componentHooks{key: m.key, pointer: m.pointer}
 	tree := Element{Widget: root}
 	for i, item := range options.Menus {
@@ -113,6 +114,7 @@ func buildMenubar(root *Widget, options MenubarOptions) (*Menubar, Element, erro
 			m.active = i
 		}
 		w := &Widget{ID: options.ID + "::" + item.ID, Kind: DropdownKind, Text: item.Label, Options: cloneSelectOptions(item.Items), Disabled: item.Disabled, Variant: Ghost, Flex: &FlexStyle{AlignSelf: AlignStretch, NoShrink: true}}
+		w.Accessibility = &AccessibilityOptions{Role: AccessibilityMenuBarItem}
 		w.component = &componentHooks{tabStop: func(ui *UI, _ *Widget) bool {
 			m.attach(ui)
 			return i == navigationTabIndex(ui, m.menus, m.active)

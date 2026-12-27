@@ -87,3 +87,29 @@ func (v *treeValidator) constraints(n, parent *Node) error {
 	}
 	return nil
 }
+
+// DesignCheck looks over a whole project for what would make it worse to use without
+// stopping it from loading, such as a control a screen reader cannot name. Unlike
+// CheckProject it refuses nothing: what it finds is listed, by CheckDesign, for a
+// person or an agent to fix. A check reads the project and changes nothing.
+type DesignCheck func(project *Project, context *DesignContext) []Problem
+
+// designChecks are the registered checks, in the order they report.
+var designChecks []namedDesignCheck
+
+type namedDesignCheck struct {
+	name  string
+	check DesignCheck
+}
+
+// RegisterDesignCheck adds a check that CheckDesign runs, after those registered
+// before it. Each check has its own name, and a second check under a name is a
+// programming mistake.
+func RegisterDesignCheck(name string, check DesignCheck) {
+	for _, registered := range designChecks {
+		if registered.name == name {
+			panic("viewdoc: design check " + name + " is registered twice")
+		}
+	}
+	designChecks = append(designChecks, namedDesignCheck{name, check})
+}

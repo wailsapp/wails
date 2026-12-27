@@ -53,7 +53,7 @@ func TestImageAppliesFitRadiusOpacityAndSemantics(t *testing.T) {
 		t.Fatalf("opacity = %v, want %v", image.Widget.Opacity, opacity)
 	}
 	options := image.Widget.Accessibility
-	if options == nil || options.Role != fluidui.AccessibilityText ||
+	if options == nil || options.Role != fluidui.AccessibilityImage ||
 		options.Label == nil || *options.Label != "A red square" ||
 		options.Description != "Used to verify image semantics" {
 		t.Fatalf("accessibility = %#v", options)
@@ -131,7 +131,7 @@ func TestImageAccessibilityTreeExposesLabel(t *testing.T) {
 		if node.WidgetID != "image" {
 			continue
 		}
-		if node.Role != fluidui.AccessibilityText || node.Name != "Project preview" || node.Description != "A generated gradient" {
+		if node.Role != fluidui.AccessibilityImage || node.Name != "Project preview" || node.Description != "A generated gradient" {
 			t.Fatalf("node = %#v", node)
 		}
 		return

@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "name": "MenuItem",
+  "table": "menu_items",
+  "fields": [
+    {
+      "id": "id",
+      "name": "ID",
+      "type": "int",
+      "key": true
+    },
+    {
+      "id": "name",
+      "name": "Name",
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    {
+      "id": "category",
+      "name": "Category",
+      "type": "string"
+    },
+    {
+      "id": "price",
+      "name": "Price",
+      "type": "money",
+      "required": true,
+      "currency": "GBP",
+      "min": 0
+    }
+  ],
+  "samples": [
+    {
+      "category": "Coffee",
+      "id": 1,
+      "name": "Flat white",
+      "price": 3.4
+    },
+    {
+      "category": "Tea",
+      "id": 2,
+      "name": "English breakfast tea",
+      "price": 2.6
+    },
+    {
+      "category": "Food",
+      "id": 3,
+      "name": "Avocado toast",
+      "price": 8.5
+    },
+    {
+      "category": "Cakes",
+      "id": 4,
+      "name": "Carrot cake",
+      "price": 3.9
+    },
+    {
+      "category": "Soft drinks",
+      "id": 5,
+      "name": "Lemonade",
+      "price": 2.95
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "name": "Preferences",
+  "requires": [
+    "wails.native-views/1"
+  ],
+  "theme": {
+    "family": "australis",
+    "mode": "system",
+    "primary": "#3b82f6",
+    "radius": 10
+  },
+  "windows": [
+    {
+      "id": "settings",
+      "name": "Preferences",
+      "title": "Preferences",
+      "width": 480,
+      "height": 420,
+      "root": {
+        "id": "hub_n31",
+        "type": "page",
+        "name": "Page",
+        "children": [
+          {
+            "id": "hub_n30",
+            "type": "column",
+            "props": {
+              "gap": "12px"
+            },
+            "style": {
+              "height": "100%",
+              "padding": "20px"
+            },
+            "children": [
+              {
+                "id": "hub_n25",
+                "type": "heading",
+                "props": {
+                  "level": 2,
+                  "text": "Preferences"
+                }
+              },
+              {
+                "id": "hub_n26",
+                "type": "tabs",
+                "children": [
+                  {
+                    "id": "hub_n23",
+                    "type": "tab",
+                    "props": {
+                      "label": "General"
+                    },
+                    "children": [
+                      {
+                        "id": "hub_n17",
+                        "type": "radio-group",
+                        "name": "ThemeChoice",
+                        "props": {
+                          "label": "Appearance",
+                          "options": [
+                            "auto",
+                            "light",
+                            "dark"
+                          ],
+                          "value": "auto"
+                        }
+                      },
+                      {
+                        "id": "hub_n18",
+                        "type": "select",
+                        "name": "AccentChoice",
+                        "props": {
+                          "label": "Accent",
+                          "options": [
+                            "blue",
+                            "green",
+                            "purple",
+                            "orange"
+                          ],
+                          "value": "blue"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hub_n24",
+                    "type": "tab",
+                    "props": {
+                      "label": "Behaviour"
+                    },
+                    "children": [
+                      {
+                        "id": "hub_n19",
+                        "type": "switch",
+                        "name": "NotifSwitch",
+                        "props": {
+                          "checked": true,
+                          "label": "Enable notifications"
+                        }
+                      },
+                      {
+                        "id": "hub_n20",
+                        "type": "switch",
+                        "name": "StartupSwitch",
+                        "props": {
+                          "checked": false,
+                          "label": "Launch at login"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "hub_n27",
+                "type": "spacer"
+              },
+              {
+                "id": "hub_n29",
+                "type": "row",
+                "props": {
+                  "align": "center",
+                  "gap": "12px"
+                },
+                "children": [
+                  {
+                    "id": "hub_n28",
+                    "type": "spacer"
+                  },
+                  {
+                    "id": "hub_n22",
+                    "type": "button",
+                    "name": "ClosePrefsBtn",
+                    "props": {
+                      "label": "Close",
+                      "variant": "ghost"
+                    }
+                  },
+                  {
+                    "id": "hub_n21",
+                    "type": "button",
+                    "name": "ApplyBtn",
+                    "props": {
+                      "label": "Apply",
+                      "variant": "primary"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

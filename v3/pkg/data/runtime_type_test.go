@@ -408,3 +408,25 @@ func TestATableOfRowsFromARuntimeStore(t *testing.T) {
 		t.Fatal("a table of any with nothing to say what it holds was accepted")
 	}
 }
+
+// Has tells a table that was never made from one that is empty.
+func TestHasTellsANewTableFromAnEmptyOne(t *testing.T) {
+	type kept struct {
+		ID    string
+		Title string
+	}
+	db, _ := testDB(t)
+	if has, err := db.Has("kept"); err != nil || has {
+		t.Fatalf("a new database has kept: %v, %v", has, err)
+	}
+	store := storeOf[kept](t, db)
+	if has, err := db.Has("Kept"); err != nil || !has {
+		t.Fatalf("once opened, the table is not there: %v, %v", has, err)
+	}
+	record, err := store.Save(kept{Title: "One"})
+	must(t, err)
+	must(t, store.Delete(record))
+	if has, err := db.Has("kept"); err != nil || !has {
+		t.Fatalf("an emptied table is not there: %v, %v", has, err)
+	}
+}

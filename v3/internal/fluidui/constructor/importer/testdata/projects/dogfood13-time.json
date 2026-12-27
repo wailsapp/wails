@@ -1,0 +1,706 @@
+{
+  "config": {},
+  "database": {
+    "tables": [
+      {
+        "columns": [
+          {
+            "name": "name",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "name": "email",
+            "type": "text"
+          },
+          {
+            "default": "30",
+            "min": 0,
+            "name": "payment_days",
+            "type": "integer"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "sum(invoices.total where status = 'Sent')",
+            "label": "Unpaid",
+            "name": "unpaid"
+          }
+        ],
+        "id": "clients",
+        "sampleRows": [
+          {
+            "name": "Northwind Traders",
+            "email": "accounts@northwind.example",
+            "payment_days": 30
+          },
+          {
+            "name": "Acme Studio",
+            "email": "billing@acme.example",
+            "payment_days": 14
+          },
+          {
+            "name": "Bluebird Café",
+            "email": "hello@bluebird.example",
+            "payment_days": 30
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "name",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "name": "client",
+            "references": "clients",
+            "required": true,
+            "type": "reference"
+          },
+          {
+            "default": "100",
+            "format": "money",
+            "min": 0,
+            "name": "hourly_rate",
+            "type": "real"
+          },
+          {
+            "choices": [
+              "Active",
+              "Done"
+            ],
+            "default": "Active",
+            "name": "status",
+            "type": "text"
+          }
+        ],
+        "id": "projects",
+        "sampleRows": [
+          {
+            "name": "Website redesign",
+            "client": 1,
+            "hourly_rate": 120,
+            "status": "Active"
+          },
+          {
+            "name": "Brand refresh",
+            "client": 2,
+            "hourly_rate": 95,
+            "status": "Active"
+          },
+          {
+            "name": "Menu app",
+            "client": 3,
+            "hourly_rate": 110,
+            "status": "Active"
+          },
+          {
+            "name": "Support retainer",
+            "client": 1,
+            "hourly_rate": 90,
+            "status": "Active"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "number",
+            "required": true,
+            "type": "text",
+            "unique": true
+          },
+          {
+            "name": "client",
+            "references": "clients",
+            "required": true,
+            "type": "reference"
+          },
+          {
+            "default": "now",
+            "name": "issued_on",
+            "type": "date"
+          },
+          {
+            "choices": [
+              "Draft",
+              "Sent",
+              "Paid"
+            ],
+            "default": "Draft",
+            "name": "status",
+            "type": "text"
+          },
+          {
+            "name": "sent_on",
+            "type": "date"
+          },
+          {
+            "name": "paid_on",
+            "type": "date"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "add_days(issued_on, client.payment_days)",
+            "label": "Due",
+            "name": "due_on"
+          },
+          {
+            "computed": "sum(time_entries.hours)",
+            "label": "Hours",
+            "name": "hours"
+          },
+          {
+            "computed": "sum(time_entries.amount)",
+            "label": "Total",
+            "name": "total"
+          }
+        ],
+        "id": "invoices",
+        "sampleRows": [
+          {
+            "number": "INV-001",
+            "client": 1,
+            "issued_on": "2027-04-20",
+            "status": "Paid",
+            "sent_on": "2027-04-20",
+            "paid_on": "2027-05-12"
+          },
+          {
+            "number": "INV-002",
+            "client": 2,
+            "issued_on": "2027-05-10",
+            "status": "Sent",
+            "sent_on": "2027-05-10"
+          },
+          {
+            "number": "INV-003",
+            "client": 1,
+            "issued_on": "2027-05-31",
+            "status": "Sent",
+            "sent_on": "2027-05-31"
+          },
+          {
+            "number": "INV-004",
+            "client": 3,
+            "issued_on": "2027-05-14",
+            "status": "Paid",
+            "sent_on": "2027-05-14",
+            "paid_on": "2027-06-08"
+          },
+          {
+            "number": "INV-005",
+            "client": 2,
+            "issued_on": "2027-06-15",
+            "status": "Draft"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "project",
+            "references": "projects",
+            "required": true,
+            "type": "reference"
+          },
+          {
+            "name": "description",
+            "type": "text"
+          },
+          {
+            "name": "starts_at",
+            "required": true,
+            "type": "datetime"
+          },
+          {
+            "name": "ends_at",
+            "required": true,
+            "type": "datetime"
+          },
+          {
+            "name": "invoice",
+            "references": "invoices",
+            "type": "reference"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "hours(starts_at, ends_at)",
+            "label": "Hours",
+            "name": "hours"
+          },
+          {
+            "computed": "hours * project.hourly_rate",
+            "label": "Amount",
+            "name": "amount"
+          }
+        ],
+        "id": "time_entries",
+        "sampleRows": [
+          {
+            "project": 1,
+            "description": "Wireframes",
+            "starts_at": "2027-04-12 09:00",
+            "ends_at": "2027-04-12 13:00",
+            "invoice": 1
+          },
+          {
+            "project": 1,
+            "description": "Homepage build",
+            "starts_at": "2027-04-14 10:00",
+            "ends_at": "2027-04-14 16:30",
+            "invoice": 1
+          },
+          {
+            "project": 2,
+            "description": "Logo concepts",
+            "starts_at": "2027-05-03 09:00",
+            "ends_at": "2027-05-03 12:00",
+            "invoice": 2
+          },
+          {
+            "project": 2,
+            "description": "Logo revisions",
+            "starts_at": "2027-05-06 13:00",
+            "ends_at": "2027-05-06 15:30",
+            "invoice": 2
+          },
+          {
+            "project": 1,
+            "description": "Checkout page",
+            "starts_at": "2027-05-24 09:00",
+            "ends_at": "2027-05-24 17:00",
+            "invoice": 3
+          },
+          {
+            "project": 4,
+            "description": "Support calls",
+            "starts_at": "2027-05-28 14:00",
+            "ends_at": "2027-05-28 15:00",
+            "invoice": 3
+          },
+          {
+            "project": 3,
+            "description": "Menu screens",
+            "starts_at": "2027-05-04 09:00",
+            "ends_at": "2027-05-04 12:30",
+            "invoice": 4
+          },
+          {
+            "project": 3,
+            "description": "Ordering flow",
+            "starts_at": "2027-05-11 09:00",
+            "ends_at": "2027-05-11 14:00",
+            "invoice": 4
+          },
+          {
+            "project": 2,
+            "description": "Style guide",
+            "starts_at": "2027-06-14 09:30",
+            "ends_at": "2027-06-14 12:00",
+            "invoice": 5
+          },
+          {
+            "project": 1,
+            "description": "Bug fixes",
+            "starts_at": "2027-06-14 13:00",
+            "ends_at": "2027-06-14 15:00"
+          },
+          {
+            "project": 3,
+            "description": "Loyalty card",
+            "starts_at": "2027-06-15 10:00",
+            "ends_at": "2027-06-15 13:15"
+          },
+          {
+            "project": 4,
+            "description": "Support calls",
+            "starts_at": "2027-06-16 09:00",
+            "ends_at": "2027-06-16 10:30"
+          }
+        ]
+      }
+    ]
+  },
+  "events": [],
+  "menus": [],
+  "name": "Blank",
+  "rules": [],
+  "services": [],
+  "theme": {
+    "accent": "#5268e8",
+    "radius": 8
+  },
+  "version": 1,
+  "windows": [
+    {
+      "centered": true,
+      "height": 900,
+      "id": "main",
+      "kind": "main",
+      "main": true,
+      "name": "Main",
+      "resizable": true,
+      "root": {
+        "children": [
+          {
+            "id": "heading",
+            "name": "Heading",
+            "props": {
+              "level": 1,
+              "size": "2",
+              "text": "Time and invoices"
+            },
+            "type": "heading"
+          },
+          {
+            "children": [
+              {
+                "id": "stat_1",
+                "name": "Hours this week stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "sum",
+                    "column": "hours",
+                    "source": "time_entries",
+                    "where": "starts_at \u003e= now.weekStart and days(now.weekStart, starts_at) \u003c 7"
+                  },
+                  "label": "Hours this week",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_2",
+                "name": "Income this month stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "sum",
+                    "column": "total",
+                    "format": "currency",
+                    "source": "invoices",
+                    "where": "status = 'Paid' and paid_on \u003e= now.monthStart"
+                  },
+                  "label": "Income this month",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_3",
+                "name": "Unpaid stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "sum",
+                    "column": "total",
+                    "format": "currency",
+                    "source": "invoices",
+                    "where": "status = 'Sent'"
+                  },
+                  "label": "Unpaid",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_4",
+                "name": "Overdue stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "count",
+                    "source": "invoices",
+                    "where": "status = 'Sent' and due_on \u003c now.date"
+                  },
+                  "label": "Overdue",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              }
+            ],
+            "id": "row_1",
+            "name": "Summary",
+            "nameSet": true,
+            "props": {
+              "align": "center",
+              "gap": "12px",
+              "justify": "start",
+              "padding": "0",
+              "wrap": false
+            },
+            "style": {
+              "gap": "16px"
+            },
+            "type": "row"
+          },
+          {
+            "id": "table_1",
+            "name": "Overdue",
+            "nameSet": true,
+            "props": {
+              "columnFormats": {
+                "due_on": "short",
+                "total": "currency"
+              },
+              "columns": [
+                "Invoice=number",
+                "Client=client",
+                "Due=due_on",
+                "Days late = days(due_on, now.date)",
+                "Total=total"
+              ],
+              "compact": false,
+              "emptyText": "Nothing overdue",
+              "filterOp": "equals",
+              "heading": "Overdue invoices",
+              "rowActions": [
+                "paid = Mark paid"
+              ],
+              "rowActionsSet": {
+                "paid": {
+                  "paid_on": "now.date",
+                  "status": "'Paid'"
+                }
+              },
+              "rowActionsShowWhen": {
+                "paid": "status = 'Draft' or status = 'Sent'"
+              },
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "due_on",
+              "sortDesc": false,
+              "source": "invoices",
+              "striped": false,
+              "where": "status = 'Sent' and due_on \u003c now.date"
+            },
+            "type": "table"
+          },
+          {
+            "id": "table_2",
+            "name": "Invoices",
+            "nameSet": true,
+            "props": {
+              "columnFormats": {
+                "due_on": "short",
+                "issued_on": "short",
+                "total": "currency"
+              },
+              "columns": [
+                "Invoice=number",
+                "Client=client",
+                "Issued=issued_on",
+                "Due=due_on",
+                "Hours=hours",
+                "Total=total",
+                "Status=status"
+              ],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "Invoices",
+              "highlight": [
+                {
+                  "label": "Overdue",
+                  "tone": "danger",
+                  "where": "status = 'Sent' and due_on \u003c now.date"
+                },
+                {
+                  "label": "Draft",
+                  "tone": "muted",
+                  "where": "status = 'Draft'"
+                }
+              ],
+              "rowActions": [
+                "send = Mark sent",
+                "paid = Mark paid"
+              ],
+              "rowActionsSet": {
+                "paid": {
+                  "paid_on": "now.date",
+                  "status": "'Paid'"
+                },
+                "send": {
+                  "sent_on": "now.date",
+                  "status": "'Sent'"
+                }
+              },
+              "rowActionsShowWhen": {
+                "paid": "status = 'Sent'",
+                "send": "status = 'Draft'"
+              },
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "issued_on",
+              "sortDesc": true,
+              "source": "invoices",
+              "striped": false
+            },
+            "type": "table"
+          },
+          {
+            "id": "table_3",
+            "name": "This week",
+            "nameSet": true,
+            "props": {
+              "columnFormats": {
+                "amount": "currency",
+                "starts_at": "short"
+              },
+              "columns": [
+                "Started=starts_at",
+                "Project=project",
+                "Client=project.client",
+                "What=description",
+                "Hours=hours",
+                "Amount=amount"
+              ],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "This week",
+              "rowDelete": true,
+              "rowEdit": true,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "starts_at",
+              "sortDesc": false,
+              "source": "time_entries",
+              "striped": false,
+              "where": "starts_at \u003e= now.weekStart and days(now.weekStart, starts_at) \u003c 7"
+            },
+            "type": "table"
+          },
+          {
+            "id": "table_4",
+            "name": "Not invoiced",
+            "nameSet": true,
+            "props": {
+              "columnFormats": {
+                "amount": "currency"
+              },
+              "columns": [
+                "Project=project",
+                "Client=project.client",
+                "What=description",
+                "Hours=hours",
+                "Amount=amount"
+              ],
+              "compact": false,
+              "emptyText": "Everything is invoiced",
+              "filterOp": "equals",
+              "heading": "Not invoiced yet",
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "starts_at",
+              "sortDesc": false,
+              "source": "time_entries",
+              "striped": false,
+              "where": "not invoice"
+            },
+            "type": "table"
+          },
+          {
+            "id": "database-form_1",
+            "name": "Time entries form",
+            "props": {
+              "checks": [
+                {
+                  "message": "It finishes before it starts.",
+                  "where": "form.ends_at \u003c= form.starts_at"
+                },
+                {
+                  "message": "You've already logged time then.",
+                  "where": "starts_at \u003c form.ends_at and ends_at \u003e form.starts_at"
+                },
+                {
+                  "message": "That invoice is for another client.",
+                  "where": "form.invoice and form.invoice.client != form.project.client"
+                },
+                {
+                  "message": "That invoice has already been sent.",
+                  "where": "form.invoice and form.invoice.status != 'Draft'"
+                }
+              ],
+              "fields": [
+                {
+                  "column": "project"
+                },
+                {
+                  "column": "description",
+                  "label": "What",
+                  "placeholder": "What did you work on?"
+                },
+                {
+                  "column": "starts_at",
+                  "label": "Started"
+                },
+                {
+                  "column": "ends_at",
+                  "label": "Finished"
+                },
+                {
+                  "column": "invoice",
+                  "placeholder": "Not invoiced yet"
+                }
+              ],
+              "gap": "12px",
+              "hideSelfFilling": true,
+              "prefill": true,
+              "source": "time_entries",
+              "submitLabel": "Log time",
+              "title": "Log time"
+            },
+            "type": "database-form"
+          },
+          {
+            "id": "database-form_2",
+            "name": "Invoices form",
+            "props": {
+              "fields": [
+                {
+                  "column": "number",
+                  "placeholder": "INV-006"
+                },
+                {
+                  "column": "client"
+                },
+                {
+                  "column": "issued_on"
+                }
+              ],
+              "gap": "12px",
+              "hideSelfFilling": true,
+              "prefill": true,
+              "source": "invoices",
+              "submitLabel": "Create invoice",
+              "title": "New invoice"
+            },
+            "type": "database-form"
+          }
+        ],
+        "id": "page",
+        "name": "Page",
+        "props": {
+          "gap": "16px",
+          "padding": "32px"
+        },
+        "type": "page"
+      },
+      "title": "Time and invoices",
+      "width": 1200
+    }
+  ]
+}

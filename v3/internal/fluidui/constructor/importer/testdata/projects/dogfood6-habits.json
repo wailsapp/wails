@@ -1,0 +1,436 @@
+{
+  "config": {},
+  "database": {
+    "tables": [
+      {
+        "columns": [
+          {
+            "maxLength": 40,
+            "name": "habit",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "default": "now",
+            "name": "done_on",
+            "required": true,
+            "type": "date"
+          }
+        ],
+        "id": "checkins",
+        "sampleRows": [
+          {
+            "habit": "Run",
+            "done_on": "2026-11-30"
+          },
+          {
+            "habit": "Read",
+            "done_on": "2026-12-01"
+          },
+          {
+            "habit": "Run",
+            "done_on": "2026-12-03"
+          },
+          {
+            "habit": "Read",
+            "done_on": "2026-12-08"
+          },
+          {
+            "habit": "Run",
+            "done_on": "2026-12-09"
+          },
+          {
+            "habit": "Run",
+            "done_on": "2026-12-10"
+          },
+          {
+            "habit": "Read",
+            "done_on": "2026-12-14"
+          },
+          {
+            "habit": "Run",
+            "done_on": "2026-12-16"
+          },
+          {
+            "habit": "Read",
+            "done_on": "2026-12-17"
+          },
+          {
+            "habit": "Run",
+            "done_on": "2026-12-18"
+          },
+          {
+            "habit": "Run",
+            "done_on": "2026-12-21"
+          },
+          {
+            "habit": "Read",
+            "done_on": "2026-12-22"
+          },
+          {
+            "habit": "Run",
+            "done_on": "2026-12-23"
+          },
+          {
+            "habit": "Read",
+            "done_on": "2026-12-24"
+          }
+        ]
+      }
+    ]
+  },
+  "events": [],
+  "menus": [
+    {
+      "id": "file",
+      "items": [
+        {
+          "id": "quit",
+          "role": "quit",
+          "type": "role"
+        }
+      ],
+      "name": "File"
+    },
+    {
+      "id": "view",
+      "items": [
+        {
+          "accelerator": "CmdOrCtrl+Y",
+          "enabledWhen": {
+            "count": "\u003e 0",
+            "source": "checkins"
+          },
+          "id": "show-history",
+          "label": "Show history…",
+          "type": "item"
+        }
+      ],
+      "name": "View"
+    }
+  ],
+  "name": "Blank",
+  "rules": [
+    {
+      "actions": [
+        {
+          "params": {
+            "args": [
+              {
+                "habit": "${node.select_1.value}",
+                "done_on": "${now.date}"
+              }
+            ],
+            "method": "Create",
+            "service": "checkins"
+          },
+          "type": "service.call"
+        }
+      ],
+      "enabled": true,
+      "id": "rule-1",
+      "name": "Check in",
+      "trigger": {
+        "params": {
+          "dom": "click",
+          "node": "button_1"
+        },
+        "type": "element"
+      }
+    },
+    {
+      "actions": [
+        {
+          "params": {
+            "window": "history"
+          },
+          "type": "window.hide"
+        }
+      ],
+      "enabled": true,
+      "id": "rule-2",
+      "name": "Close history",
+      "trigger": {
+        "params": {
+          "dom": "click",
+          "node": "button_3"
+        },
+        "type": "element"
+      }
+    },
+    {
+      "actions": [
+        {
+          "params": {
+            "window": "history"
+          },
+          "type": "window.show"
+        }
+      ],
+      "enabled": true,
+      "id": "rule-3",
+      "name": "Show history",
+      "trigger": {
+        "params": {
+          "item": "show-history"
+        },
+        "type": "menu"
+      }
+    }
+  ],
+  "services": [],
+  "theme": {
+    "accent": "#5268e8",
+    "radius": 8
+  },
+  "version": 1,
+  "windows": [
+    {
+      "centered": true,
+      "height": 600,
+      "id": "main",
+      "kind": "main",
+      "main": true,
+      "name": "Main",
+      "resizable": true,
+      "root": {
+        "children": [
+          {
+            "id": "heading",
+            "name": "Heading",
+            "props": {
+              "level": 1,
+              "size": "2",
+              "text": "Habits"
+            },
+            "type": "heading"
+          },
+          {
+            "children": [
+              {
+                "id": "select_1",
+                "name": "Habit select",
+                "props": {
+                  "disabled": false,
+                  "label": "Habit",
+                  "options": [
+                    "Run",
+                    "Read",
+                    "Meditate"
+                  ],
+                  "remember": true,
+                  "value": "Run"
+                },
+                "type": "select"
+              },
+              {
+                "id": "button_1",
+                "name": "Check in today button",
+                "props": {
+                  "buttonType": "button",
+                  "disabled": false,
+                  "fullWidth": false,
+                  "icon": "check",
+                  "label": "Check in today",
+                  "size": "md",
+                  "variant": "primary"
+                },
+                "type": "button"
+              }
+            ],
+            "id": "row_1",
+            "name": "Row",
+            "props": {
+              "align": "end",
+              "gap": "12px",
+              "justify": "start",
+              "padding": "0",
+              "wrap": false
+            },
+            "type": "row"
+          },
+          {
+            "children": [
+              {
+                "id": "stat_1",
+                "name": "This week stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "count",
+                    "source": "checkins",
+                    "where": "done_on \u003e= now.weekStart"
+                  },
+                  "label": "This week",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_2",
+                "name": "This month stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "count",
+                    "source": "checkins",
+                    "where": "done_on \u003e= now.monthStart"
+                  },
+                  "label": "This month",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              }
+            ],
+            "id": "grid_1",
+            "name": "Grid",
+            "props": {
+              "align": "stretch",
+              "columns": 2,
+              "gap": "12px",
+              "padding": "0"
+            },
+            "type": "grid"
+          },
+          {
+            "id": "chart_1",
+            "name": "Check-ins per week",
+            "props": {
+              "axes": true,
+              "bucket": "week",
+              "kind": "line",
+              "series": [
+                {
+                  "aggregate": "count",
+                  "label": "Check-ins"
+                }
+              ],
+              "showTable": false,
+              "source": "checkins",
+              "title": "Check-ins per week",
+              "x": "done_on"
+            },
+            "type": "chart"
+          }
+        ],
+        "id": "page",
+        "name": "Page",
+        "props": {
+          "gap": "16px",
+          "padding": "32px"
+        },
+        "type": "page"
+      },
+      "title": "Blank",
+      "width": 800
+    },
+    {
+      "alwaysOnTop": false,
+      "centered": true,
+      "frameless": false,
+      "height": 420,
+      "hidden": true,
+      "hideOnClose": true,
+      "id": "history",
+      "kind": "dialog",
+      "main": false,
+      "minHeight": 200,
+      "minWidth": 320,
+      "modal": true,
+      "name": "History",
+      "resizable": false,
+      "root": {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "id": "table_1",
+                    "name": "Checkins table",
+                    "props": {
+                      "columns": [],
+                      "compact": true,
+                      "emptyText": "No data",
+                      "filterOp": "equals",
+                      "heading": "Checkins",
+                      "rowDelete": false,
+                      "rowEdit": false,
+                      "rowLimit": 0,
+                      "rowToggle": false,
+                      "sortDesc": false,
+                      "source": "checkins",
+                      "striped": false
+                    },
+                    "type": "table"
+                  }
+                ],
+                "id": "column_2",
+                "name": "Dialog body",
+                "props": {
+                  "align": "stretch",
+                  "gap": "6px",
+                  "justify": "start",
+                  "padding": "0",
+                  "wrap": false
+                },
+                "type": "column"
+              },
+              {
+                "children": [
+                  {
+                    "id": "button_3",
+                    "name": "Close button",
+                    "props": {
+                      "buttonType": "button",
+                      "disabled": false,
+                      "fullWidth": false,
+                      "label": "Close",
+                      "size": "md",
+                      "variant": "primary"
+                    },
+                    "type": "button"
+                  }
+                ],
+                "id": "row_2",
+                "name": "Dialog actions",
+                "props": {
+                  "align": "center",
+                  "gap": "8px",
+                  "justify": "end",
+                  "padding": "0",
+                  "wrap": false
+                },
+                "type": "row"
+              }
+            ],
+            "id": "column_1",
+            "name": "Dialog layout",
+            "props": {
+              "align": "stretch",
+              "gap": "12px",
+              "justify": "between",
+              "padding": "0",
+              "wrap": false
+            },
+            "style": {
+              "height": "100%"
+            },
+            "type": "column"
+          }
+        ],
+        "id": "page_1",
+        "name": "Page 2",
+        "props": {
+          "center": false,
+          "gap": "12px",
+          "padding": "24px",
+          "scroll": true
+        },
+        "type": "page"
+      },
+      "title": "History",
+      "width": 480
+    }
+  ]
+}

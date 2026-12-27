@@ -49,14 +49,22 @@ type ChartOptions struct {
 	// sum of its positive children, or by its own Value when that is larger.
 	// Nonpositive leaves are omitted; negative values are rejected. Colors
 	// optionally supplies the top-level palette.
-	Nodes                             []ChartNode
-	Title, Description                string
+	Nodes              []ChartNode
+	Title, Description string
+	// EmptyText is what a chart with no data says in its plot, muted;
+	// empty means "No data". A chart waiting for a choice says what to
+	// choose ("Choose a project").
+	EmptyText                         string
 	HideAxes, HideLegend, HideTooltip bool
 	Min, Max                          *float64
 	Colors                            []color.NRGBA
 	ValueFormat                       func(float64) string
-	Selection                         *ChartSelection
-	hover                             *ChartSelection
+	// TooltipFormat formats the value a tooltip shows; nil uses
+	// ValueFormat. A chart whose axis ticks are compact ("£4.5k") can show
+	// the hovered value in full ("£4,500.00").
+	TooltipFormat func(float64) string
+	Selection     *ChartSelection
+	hover         *ChartSelection
 }
 
 // ChartSelection identifies an actual value, not a screen coordinate. The
@@ -144,6 +152,16 @@ func validateChart(w *Widget) error {
 }
 
 func chartDomain(c *ChartOptions) (lo, hi float64) {
+	lo, hi = chartDataDomain(c)
+	if c.Min == nil && c.Max == nil && !chartCircular(c) && c.Type != ChartTreemap {
+		lo, hi, _ = chartNiceDomain(lo, hi, chartWholeData(c)) // chart_ticks.go
+	}
+	return lo, hi
+}
+
+// chartDataDomain is the range the chart's values and zero span, or the
+// Min and Max given.
+func chartDataDomain(c *ChartOptions) (lo, hi float64) {
 	for _, s := range c.Series {
 		for _, value := range s.Values {
 			lo, hi = min(lo, value), max(hi, value)
@@ -343,6 +361,13 @@ func chartLayoutFor(b Rect, c *ChartOptions) chartLayout {
 		plot.X += 44
 		plot.W -= 48
 		plot.H -= 24
+		if c.Title != "" && c.Description == "" {
+			// The top tick's label is centred on the top gridline: keep
+			// it clear of the title. A description already leaves room
+			// for it.
+			plot.Y += chartTitleClearance
+			plot.H -= chartTitleClearance
+		}
 	}
 	plot.W, plot.H = max(0, plot.W), max(0, plot.H)
 	return chartLayout{plot: plot, legend: legend}
@@ -470,6 +495,15 @@ func chartColor(c *ChartOptions, t Theme, index int) color.NRGBA {
 	return chartPalette(t, index)
 }
 
+// chartTooltipFormat is value as a tooltip shows it: TooltipFormat when
+// set, else as the axis does.
+func chartTooltipFormat(c *ChartOptions, value float64) string {
+	if c.TooltipFormat != nil {
+		return c.TooltipFormat(value)
+	}
+	return chartFormat(c, value)
+}
+
 func chartFormat(c *ChartOptions, value float64) string {
 	if c.ValueFormat != nil {
 		return c.ValueFormat(value)
@@ -508,13 +542,17 @@ func (r *Renderer) chartContent(b Rect, c *ChartOptions) {
 	if c.Description != "" {
 		r.Text(Rect{b.X + 16, y, b.W - 32, 20}, c.Description, 12, 400, r.Theme.MutedForeground, false)
 	}
+	empty := c.EmptyText
+	if empty == "" {
+		empty = "No data"
+	}
 	if c.Type == ChartTreemap {
 		if len(c.Nodes) == 0 {
-			r.Text(layout.plot, "No data", 14, 400, r.Theme.MutedForeground, true)
+			r.Text(layout.plot, empty, 14, 400, r.Theme.MutedForeground, true)
 			return
 		}
 	} else if len(c.Labels) == 0 || len(c.Series) == 0 {
-		r.Text(layout.plot, "No data", 14, 400, r.Theme.MutedForeground, true)
+		r.Text(layout.plot, empty, 14, 400, r.Theme.MutedForeground, true)
 		return
 	}
 	if layout.plot.W <= 0 || layout.plot.H <= 0 {
@@ -623,8 +661,7 @@ func chartAreaPolygons(points [][2]float64, base float64) [][][2]float64 {
 }
 
 func (r *Renderer) chartAxes(c *ChartOptions, plot Rect, lo, hi float64) {
-	for i := 0; i <= 4; i++ {
-		value := lo + (hi-lo)*float64(i)/4
+	for _, value := range chartTicks(c, lo, hi) {
 		y := chartY(value, lo, hi, plot)
 		r.line([][2]float64{{plot.X, y}, {plot.X + plot.W, y}}, 1, r.Theme.Border)
 		label := chartFormat(c, value)
@@ -633,14 +670,14 @@ func (r *Renderer) chartAxes(c *ChartOptions, plot Rect, lo, hi float64) {
 			r.Text(Rect{plot.X - 6 - width, y - 9, width, 18}, label, 11, 400, r.Theme.MutedForeground, false)
 		})
 	}
-	stride := max(1, int(math.Ceil(float64(len(c.Labels))/max(1, plot.W/60))))
+	stride, box := r.chartXLabelStride(c, plot)
 	for i, label := range c.Labels {
 		if i%stride != 0 {
 			continue
 		}
 		x := chartX(c, plot, i)
-		r.clip(Rect{x - 30, plot.Y + 5 + plot.H, 60, 18}, 0, func() {
-			r.Text(Rect{x - 30, plot.Y + 5 + plot.H, 60, 18}, label, 11, 400, r.Theme.MutedForeground, true)
+		r.clip(Rect{x - box/2, plot.Y + 5 + plot.H, box, 18}, 0, func() {
+			r.Text(Rect{x - box/2, plot.Y + 5 + plot.H, box, 18}, label, 11, 400, r.Theme.MutedForeground, true)
 		})
 	}
 }
@@ -754,9 +791,9 @@ func (r *Renderer) chartLegend(c *ChartOptions, b Rect) {
 
 func (r *Renderer) chartTooltip(c *ChartOptions, b, plot Rect, s ChartSelection) {
 	label := s.Label
-	line := chartFormat(c, s.Value)
+	line := chartTooltipFormat(c, s.Value)
 	if c.Type != ChartTreemap {
-		line = chartSeriesLabel(c.Series[s.Series]) + "  " + chartFormat(c, s.Value)
+		line = chartSeriesLabel(c.Series[s.Series]) + "  " + chartTooltipFormat(c, s.Value)
 	}
 	index := s.Series
 	ink := chartColor(c, r.Theme, index)

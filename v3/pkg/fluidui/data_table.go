@@ -301,11 +301,17 @@ func (t *DataTable) makeCell(id, parent string, column DataTableColumn, weight i
 	w.Paint = func(r *Renderer, b Rect) {
 		r.clip(b, 0, func() {
 			text := Rect{X: b.X + 8, Y: b.Y, W: max(0, b.W-16), H: b.H}
+			// A value wider than its cell ends in "…", never cut off mid-character.
+			label := w.Text
+			width, _ := r.Measure(label, 14, weight)
+			if width > text.W {
+				label = r.ellipsize(label, 14, weight, text.W)
+				width, _ = r.Measure(label, 14, weight)
+			}
 			if column.Right {
-				width, _ := r.Measure(w.Text, 14, weight)
 				text.X = b.X + b.W - 8 - width
 			}
-			r.Text(text, w.Text, 14, weight, r.Theme.Foreground, false)
+			r.Text(text, label, 14, weight, r.Theme.Foreground, false)
 		})
 	}
 	return w

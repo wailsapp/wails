@@ -1054,7 +1054,7 @@ func (e *Editor) codeKey(key fluidui.Key, mods fluidui.Modifiers) bool {
 	if e.code.panel == nil {
 		return false
 	}
-	focused := e.focusedWidget().ID
+	focused := e.focusedID()
 	if focused == codeSource && e.completionKey(key) {
 		return true
 	}

@@ -1,0 +1,226 @@
+{
+  "config": {},
+  "database": {
+    "seedSampleRows": true,
+    "tables": [
+      {
+        "columns": [
+          {
+            "name": "name",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "name": "reorder_level",
+            "type": "integer"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "sum(movements.qty where direction = 'In') - sum(movements.qty where direction = 'Out')",
+            "label": "On hand",
+            "name": "on_hand"
+          },
+          {
+            "computed": "on_hand \u003c reorder_level",
+            "name": "to_reorder"
+          }
+        ],
+        "id": "products",
+        "sampleRows": [
+          {
+            "name": "Cable",
+            "reorder_level": 5
+          },
+          {
+            "name": "Mouse",
+            "reorder_level": 3
+          },
+          {
+            "name": "Stand",
+            "reorder_level": 2
+          },
+          {
+            "name": "Hub",
+            "reorder_level": 1
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "product",
+            "references": "products",
+            "type": "reference"
+          },
+          {
+            "name": "qty",
+            "type": "integer"
+          },
+          {
+            "choices": [
+              "In",
+              "Out"
+            ],
+            "name": "direction",
+            "type": "text"
+          }
+        ],
+        "id": "movements",
+        "sampleRows": [
+          {
+            "product": 1,
+            "qty": 10,
+            "direction": "In"
+          },
+          {
+            "product": 1,
+            "qty": 3,
+            "direction": "Out"
+          },
+          {
+            "product": 2,
+            "qty": 4,
+            "direction": "In"
+          },
+          {
+            "product": 2,
+            "qty": 3,
+            "direction": "Out"
+          },
+          {
+            "product": 3,
+            "qty": 6,
+            "direction": "In"
+          }
+        ]
+      }
+    ]
+  },
+  "events": [],
+  "menus": [],
+  "name": "Workspace",
+  "rules": [],
+  "services": [],
+  "theme": {
+    "accent": "#5268e8",
+    "radius": 8
+  },
+  "version": 1,
+  "windows": [
+    {
+      "centered": true,
+      "height": 540,
+      "id": "main",
+      "kind": "main",
+      "main": true,
+      "name": "Preferences",
+      "resizable": true,
+      "root": {
+        "children": [
+          {
+            "id": "lowest",
+            "name": "lowest",
+            "props": {
+              "binding": {
+                "aggregate": "min",
+                "column": "on_hand",
+                "source": "products"
+              },
+              "label": "lowest",
+              "value": ""
+            },
+            "type": "stat"
+          },
+          {
+            "id": "reorder_count",
+            "name": "reorder_count",
+            "props": {
+              "binding": {
+                "aggregate": "count",
+                "source": "products",
+                "where": "on_hand \u003c reorder_level"
+              },
+              "label": "reorder_count",
+              "value": ""
+            },
+            "type": "stat"
+          },
+          {
+            "id": "flagged",
+            "name": "flagged",
+            "props": {
+              "binding": {
+                "aggregate": "count",
+                "source": "products",
+                "where": "to_reorder"
+              },
+              "label": "flagged",
+              "value": ""
+            },
+            "type": "stat"
+          },
+          {
+            "id": "products_table",
+            "name": "products_table",
+            "props": {
+              "columns": [
+                "Name",
+                "On hand=on_hand"
+              ],
+              "highlight": [
+                {
+                  "label": "Reorder",
+                  "tone": "warning",
+                  "where": "on_hand \u003c reorder_level"
+                }
+              ],
+              "sortBy": "on_hand",
+              "source": "products"
+            },
+            "type": "table"
+          },
+          {
+            "id": "record",
+            "name": "record",
+            "props": {
+              "checks": [
+                {
+                  "message": "Not enough stock",
+                  "where": "form.direction = 'Out' and form.product.on_hand \u003c 0"
+                }
+              ],
+              "source": "movements"
+            },
+            "type": "database-form"
+          },
+          {
+            "id": "add_product",
+            "name": "add_product",
+            "props": {
+              "checks": [
+                {
+                  "message": "That product is stocked already",
+                  "where": "name = form.name and on_hand \u003e 0"
+                }
+              ],
+              "source": "products"
+            },
+            "type": "database-form"
+          }
+        ],
+        "id": "page",
+        "name": "Page",
+        "props": {
+          "center": false,
+          "gap": "14px",
+          "padding": "32px",
+          "scroll": true
+        },
+        "type": "page"
+      },
+      "title": "Preferences",
+      "width": 640
+    }
+  ]
+}

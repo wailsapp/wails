@@ -1,0 +1,172 @@
+{
+  "version": 1,
+  "properties": [
+    {
+      "name": "members.choices.level",
+      "type": "[]string"
+    },
+    {
+      "name": "members.current",
+      "type": "Member",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "go": "ID"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "email",
+          "type": "string"
+        },
+        {
+          "name": "level",
+          "type": "string"
+        },
+        {
+          "name": "visits",
+          "type": "int"
+        },
+        {
+          "name": "joined",
+          "type": "time.Time"
+        },
+        {
+          "name": "seen",
+          "type": "time.Time"
+        }
+      ]
+    },
+    {
+      "name": "members.current.email",
+      "type": "string"
+    },
+    {
+      "name": "members.current.id",
+      "type": "string"
+    },
+    {
+      "name": "members.current.joined",
+      "type": "string"
+    },
+    {
+      "name": "members.current.level",
+      "type": "string"
+    },
+    {
+      "name": "members.current.name",
+      "type": "string"
+    },
+    {
+      "name": "members.current.seen",
+      "type": "string"
+    },
+    {
+      "name": "members.current.visits",
+      "type": "float64"
+    },
+    {
+      "name": "members.rows",
+      "type": "[]Member",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "go": "ID"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "email",
+          "type": "string"
+        },
+        {
+          "name": "level",
+          "type": "string"
+        },
+        {
+          "name": "visits",
+          "type": "int"
+        },
+        {
+          "name": "joined",
+          "type": "time.Time"
+        },
+        {
+          "name": "seen",
+          "type": "time.Time"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    "members.delete",
+    "members.exportCSV",
+    "members.importCSV",
+    "members.new",
+    "members.remove",
+    "members.save"
+  ],
+  "actionArgs": {
+    "members.remove": "Member"
+  },
+  "snapshots": [
+    "members.delete",
+    "members.save"
+  ],
+  "structs": [
+    {
+      "name": "Member",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "go": "ID"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "email",
+          "type": "string"
+        },
+        {
+          "name": "level",
+          "type": "string"
+        },
+        {
+          "name": "visits",
+          "type": "int"
+        },
+        {
+          "name": "joined",
+          "type": "time.Time"
+        },
+        {
+          "name": "seen",
+          "type": "time.Time"
+        }
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "object": "member",
+      "struct": "Member",
+      "table": "member",
+      "key": "id"
+    }
+  ],
+  "sources": [
+    {
+      "name": "members",
+      "object": "member"
+    }
+  ]
+}

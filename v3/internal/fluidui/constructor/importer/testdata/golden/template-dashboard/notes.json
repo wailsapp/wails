@@ -1,0 +1,23 @@
+[
+  {
+    "kind": "in-go",
+    "property": "rules Export clicked",
+    "reason": "a rule a view's element starts is an action: name it in the view's events and register it in Go, with view.Bind"
+  },
+  {
+    "kind": "converted",
+    "view": "main.view.json",
+    "node": "brand",
+    "component": "heading",
+    "property": "size",
+    "reason": "its size step 4 is a font-size of 20px; its level stays 2"
+  },
+  {
+    "kind": "converted",
+    "view": "main.view.json",
+    "node": "title",
+    "component": "heading",
+    "property": "size",
+    "reason": "its size step 2 is a font-size of 28px; its level stays 1"
+  }
+]

@@ -1,0 +1,866 @@
+{
+  "config": {
+    "currency": "GBP",
+    "productName": "Recruitment"
+  },
+  "database": {
+    "tables": [
+      {
+        "columns": [
+          {
+            "name": "title",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "name": "department",
+            "type": "text"
+          },
+          {
+            "choices": [
+              "Open",
+              "Closed"
+            ],
+            "default": "Open",
+            "name": "status",
+            "type": "text"
+          },
+          {
+            "default": "now",
+            "name": "opened_on",
+            "type": "date"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "count(applications where stage != 'Rejected' and stage != 'Withdrawn' and stage != 'Hired')",
+            "label": "Open applications",
+            "name": "open_applications"
+          }
+        ],
+        "id": "roles",
+        "sampleRows": [
+          {
+            "title": "Atlas",
+            "department": "Errands",
+            "status": "Open",
+            "opened_on": "2026-12-26"
+          },
+          {
+            "title": "Beacon",
+            "department": "Home",
+            "status": "Closed",
+            "opened_on": "2026-12-25"
+          },
+          {
+            "title": "Cedar",
+            "department": "Work",
+            "status": "Open",
+            "opened_on": "2026-12-23"
+          },
+          {
+            "title": "Delta",
+            "department": "Work",
+            "status": "Closed",
+            "opened_on": "2026-12-20"
+          },
+          {
+            "title": "Ember",
+            "department": "Home",
+            "status": "Closed",
+            "opened_on": "2026-12-18"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "name",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "name": "email",
+            "type": "text",
+            "unique": true
+          },
+          {
+            "name": "phone",
+            "type": "text"
+          },
+          {
+            "choices": [
+              "Referral",
+              "Job board",
+              "Agency",
+              "Website"
+            ],
+            "name": "source",
+            "type": "text"
+          }
+        ],
+        "id": "candidates",
+        "sampleRows": [
+          {
+            "name": "Ada Lovelace",
+            "email": "ada.lovelace@example.com",
+            "phone": "07700 900001",
+            "source": "Referral"
+          },
+          {
+            "name": "Grace Hopper",
+            "email": "grace.hopper@example.com",
+            "phone": "07700 900002",
+            "source": "Job board"
+          },
+          {
+            "name": "Alan Turing",
+            "email": "alan.turing@example.com",
+            "phone": "07700 900003",
+            "source": "Agency"
+          },
+          {
+            "name": "Katherine Johnson",
+            "email": "katherine.johnson@example.com",
+            "phone": "07700 900004",
+            "source": "Website"
+          },
+          {
+            "name": "Linus Torvalds",
+            "email": "linus.torvalds@example.com",
+            "phone": "07700 900005",
+            "source": "Referral"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "candidate",
+            "references": "candidates",
+            "required": true,
+            "type": "reference"
+          },
+          {
+            "name": "role",
+            "references": "roles",
+            "required": true,
+            "type": "reference"
+          },
+          {
+            "choices": [
+              "Applied",
+              "Screening",
+              "Interview",
+              "Offer",
+              "Hired",
+              "Rejected",
+              "Withdrawn"
+            ],
+            "default": "Applied",
+            "name": "stage",
+            "type": "text"
+          },
+          {
+            "default": "now",
+            "name": "applied_on",
+            "type": "date"
+          },
+          {
+            "default": "now",
+            "name": "stage_since",
+            "type": "date"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "avg(interviews.score)",
+            "label": "Average score",
+            "name": "average_score"
+          },
+          {
+            "computed": "days(stage_since, now.date)",
+            "label": "Days in stage",
+            "name": "days_in_stage"
+          }
+        ],
+        "id": "applications",
+        "sampleRows": [
+          {
+            "candidate": 2,
+            "role": 3,
+            "stage": "Applied",
+            "applied_on": "2026-12-26",
+            "stage_since": "2026-12-26"
+          },
+          {
+            "candidate": 1,
+            "role": 2,
+            "stage": "Screening",
+            "applied_on": "2026-12-25",
+            "stage_since": "2026-12-25"
+          },
+          {
+            "candidate": 1,
+            "role": 1,
+            "stage": "Interview",
+            "applied_on": "2026-12-23",
+            "stage_since": "2026-12-23"
+          },
+          {
+            "candidate": 3,
+            "role": 1,
+            "stage": "Offer",
+            "applied_on": "2026-12-20",
+            "stage_since": "2026-12-20"
+          },
+          {
+            "candidate": 2,
+            "role": 4,
+            "stage": "Hired",
+            "applied_on": "2026-12-18",
+            "stage_since": "2026-12-18"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "application",
+            "references": "applications",
+            "required": true,
+            "type": "reference"
+          },
+          {
+            "name": "interviewer",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "name": "starts_at",
+            "required": true,
+            "type": "datetime"
+          },
+          {
+            "max": 5,
+            "min": 1,
+            "name": "score",
+            "type": "real"
+          },
+          {
+            "name": "notes",
+            "type": "text"
+          }
+        ],
+        "id": "interviews",
+        "sampleRows": [
+          {
+            "application": 2,
+            "interviewer": "Interviewer 1",
+            "starts_at": "2026-12-26 09:15:00",
+            "score": 1,
+            "notes": "Discussed in Monday's meeting."
+          },
+          {
+            "application": 1,
+            "interviewer": "Interviewer 2",
+            "starts_at": "2026-12-25 14:30:00",
+            "score": 3,
+            "notes": "Low priority, but nice to have."
+          },
+          {
+            "application": 1,
+            "interviewer": "Interviewer 3",
+            "starts_at": "2026-12-23 11:00:00",
+            "score": 5,
+            "notes": "Short and to the point."
+          },
+          {
+            "application": 3,
+            "interviewer": "Interviewer 4",
+            "starts_at": "2026-12-20 16:45:00",
+            "score": 2,
+            "notes": "Needs a second look before Friday."
+          },
+          {
+            "application": 2,
+            "interviewer": "Interviewer 5",
+            "starts_at": "2026-12-18 10:30:00",
+            "score": 4,
+            "notes": "Waiting on feedback from the team."
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "application",
+            "references": "applications",
+            "required": true,
+            "type": "reference"
+          },
+          {
+            "format": "money",
+            "min": 0,
+            "name": "salary",
+            "required": true,
+            "type": "real"
+          },
+          {
+            "default": "now",
+            "name": "offered_on",
+            "type": "date"
+          },
+          {
+            "choices": [
+              "Pending",
+              "Accepted",
+              "Declined"
+            ],
+            "default": "Pending",
+            "name": "status",
+            "type": "text"
+          }
+        ],
+        "id": "offers",
+        "sampleRows": [
+          {
+            "application": 2,
+            "salary": 1200,
+            "offered_on": "2026-12-26",
+            "status": "Pending"
+          },
+          {
+            "application": 1,
+            "salary": 4500,
+            "offered_on": "2026-12-25",
+            "status": "Accepted"
+          },
+          {
+            "application": 1,
+            "salary": 850,
+            "offered_on": "2026-12-23",
+            "status": "Declined"
+          },
+          {
+            "application": 3,
+            "salary": 12000,
+            "offered_on": "2026-12-20",
+            "status": "Pending"
+          },
+          {
+            "application": 2,
+            "salary": 3200,
+            "offered_on": "2026-12-18",
+            "status": "Accepted"
+          }
+        ]
+      }
+    ]
+  },
+  "events": [],
+  "menus": [],
+  "name": "Blank",
+  "rules": [
+    {
+      "actions": [
+        {
+          "params": {
+            "args": [
+              {
+                "show": "interviewer, time(starts_at)",
+                "sortBy": "starts_at",
+                "where": "days(now.date, starts_at) = 1"
+              }
+            ],
+            "method": "FindAll",
+            "service": "interviews"
+          },
+          "type": "service.call"
+        },
+        {
+          "params": {
+            "body": "${result.counted} tomorrow: ${result.list}",
+            "title": "Interviews tomorrow"
+          },
+          "type": "notification.send"
+        }
+      ],
+      "enabled": true,
+      "id": "rule-1",
+      "name": "Remind the day before: interviews",
+      "trigger": {
+        "params": {
+          "at": "08:00",
+          "every": "day"
+        },
+        "type": "schedule"
+      }
+    }
+  ],
+  "services": [],
+  "theme": {
+    "accent": "#5268e8",
+    "radius": 8
+  },
+  "version": 1,
+  "windows": [
+    {
+      "centered": true,
+      "height": 600,
+      "id": "main",
+      "kind": "main",
+      "main": true,
+      "name": "Main",
+      "resizable": true,
+      "root": {
+        "children": [
+          {
+            "id": "heading",
+            "name": "Heading",
+            "props": {
+              "level": 1,
+              "size": "2",
+              "text": "Recruitment"
+            },
+            "type": "heading"
+          },
+          {
+            "children": [
+              {
+                "id": "stat_1",
+                "name": "Open roles stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "count",
+                    "filterBy": "status",
+                    "filterValue": "Open",
+                    "source": "roles"
+                  },
+                  "label": "Open roles",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_2",
+                "name": "Active applications stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "count",
+                    "source": "applications",
+                    "where": "stage != 'Hired' and stage != 'Rejected' and stage != 'Withdrawn'"
+                  },
+                  "label": "Active applications",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_3",
+                "name": "Interviews tomorrow stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "count",
+                    "source": "interviews",
+                    "where": "days(now.date, starts_at) = 1"
+                  },
+                  "label": "Interviews tomorrow",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_4",
+                "name": "Pending offers stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "count",
+                    "source": "offers",
+                    "where": "status = 'Pending'"
+                  },
+                  "label": "Pending offers",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              }
+            ],
+            "id": "grid_1",
+            "name": "Grid",
+            "props": {
+              "align": "stretch",
+              "columns": 4,
+              "gap": "12px",
+              "padding": "0"
+            },
+            "type": "grid"
+          },
+          {
+            "id": "chart_1",
+            "name": "Candidates per stage",
+            "props": {
+              "axes": true,
+              "kind": "bar",
+              "order": [
+                "Applied",
+                "Screening",
+                "Interview",
+                "Offer",
+                "Hired",
+                "Rejected",
+                "Withdrawn"
+              ],
+              "series": [
+                {
+                  "aggregate": "count",
+                  "label": "Candidates"
+                }
+              ],
+              "showTable": false,
+              "source": "applications",
+              "title": "Candidates per stage",
+              "x": "stage"
+            },
+            "type": "chart"
+          },
+          {
+            "id": "table_1",
+            "name": "Applications table",
+            "props": {
+              "columns": [
+                "Candidate = candidate",
+                "Role = role",
+                "Stage = stage",
+                "Days in stage = days_in_stage",
+                "Average score = average_score",
+                "Applied = applied_on"
+              ],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "Applications",
+              "highlight": [
+                {
+                  "label": "Rejected",
+                  "tone": "danger",
+                  "where": "stage = 'Rejected'"
+                },
+                {
+                  "label": "Withdrawn",
+                  "tone": "muted",
+                  "where": "stage = 'Withdrawn'"
+                },
+                {
+                  "label": "Hired",
+                  "tone": "success",
+                  "where": "stage = 'Hired'"
+                }
+              ],
+              "rowActions": [
+                "next = Next stage",
+                "rejected = Reject",
+                "withdrawn = Withdraw"
+              ],
+              "rowActionsSet": {
+                "next": {
+                  "stage": "@next",
+                  "stage_since": "now.date"
+                },
+                "rejected": {
+                  "stage": "'Rejected'",
+                  "stage_since": "now.date"
+                },
+                "withdrawn": {
+                  "stage": "'Withdrawn'",
+                  "stage_since": "now.date"
+                }
+              },
+              "rowActionsShowWhen": {
+                "next": "stage = 'Applied' or stage = 'Screening' or stage = 'Interview' or stage = 'Offer'",
+                "rejected": "stage = 'Applied' or stage = 'Screening' or stage = 'Interview' or stage = 'Offer'",
+                "withdrawn": "stage = 'Applied' or stage = 'Screening' or stage = 'Interview' or stage = 'Offer'"
+              },
+              "rowDelete": false,
+              "rowEdit": true,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortDesc": false,
+              "source": "applications",
+              "striped": false
+            },
+            "type": "table"
+          },
+          {
+            "id": "table_2",
+            "name": "Interviews table",
+            "props": {
+              "columns": [
+                "Time = starts_at",
+                "Interviewer = interviewer",
+                "Application = application",
+                "Candidate = application.candidate",
+                "Role = application.role",
+                "Score = score"
+              ],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "Interviews tomorrow",
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "starts_at",
+              "sortDesc": false,
+              "source": "interviews",
+              "striped": false,
+              "where": "days(now.date, starts_at) = 1"
+            },
+            "type": "table"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "id": "database-form_1",
+                    "name": "Roles form",
+                    "props": {
+                      "gap": "12px",
+                      "hideSelfFilling": true,
+                      "prefill": true,
+                      "source": "roles",
+                      "submitLabel": "Create",
+                      "title": "New role"
+                    },
+                    "type": "database-form"
+                  }
+                ],
+                "id": "tab_1",
+                "name": "Tab General",
+                "props": {
+                  "gap": "10px",
+                  "label": "Add role",
+                  "padding": "12px 0"
+                },
+                "type": "tab"
+              },
+              {
+                "children": [
+                  {
+                    "id": "database-form_2",
+                    "name": "Candidates form",
+                    "props": {
+                      "gap": "12px",
+                      "hideSelfFilling": true,
+                      "prefill": true,
+                      "source": "candidates",
+                      "submitLabel": "Add candidate",
+                      "title": "New candidate"
+                    },
+                    "type": "database-form"
+                  }
+                ],
+                "id": "tab_2",
+                "name": "Tab Advanced",
+                "props": {
+                  "gap": "10px",
+                  "label": "Add candidate",
+                  "padding": "12px 0"
+                },
+                "type": "tab"
+              },
+              {
+                "children": [
+                  {
+                    "id": "database-form_3",
+                    "name": "Applications form",
+                    "props": {
+                      "checks": [
+                        {
+                          "message": "An application moves forward through Applied, Screening, Interview, Offer and Hired, or to Rejected or Withdrawn; Hired, Rejected and Withdrawn are final.",
+                          "on": "update",
+                          "where": "form.stage != was.stage and (was.stage = 'Hired' or was.stage = 'Rejected' or was.stage = 'Withdrawn' or (was.stage = 'Screening' and form.stage = 'Applied') or (was.stage = 'Interview' and (form.stage = 'Applied' or form.stage = 'Screening')) or (was.stage = 'Offer' and (form.stage = 'Applied' or form.stage = 'Screening' or form.stage = 'Interview')))"
+                        }
+                      ],
+                      "gap": "12px",
+                      "hideSelfFilling": true,
+                      "prefill": true,
+                      "source": "applications",
+                      "submitLabel": "Add application",
+                      "title": "New application"
+                    },
+                    "type": "database-form"
+                  }
+                ],
+                "id": "tab_3",
+                "name": "Add application tab",
+                "props": {
+                  "gap": "10px",
+                  "label": "Add application",
+                  "padding": "12px 0"
+                },
+                "type": "tab"
+              },
+              {
+                "children": [
+                  {
+                    "id": "database-form_4",
+                    "name": "Interviews form",
+                    "props": {
+                      "gap": "12px",
+                      "hideSelfFilling": true,
+                      "prefill": true,
+                      "source": "interviews",
+                      "submitLabel": "Add interview",
+                      "title": "New interview"
+                    },
+                    "type": "database-form"
+                  }
+                ],
+                "id": "tab_4",
+                "name": "Schedule interview tab",
+                "props": {
+                  "gap": "10px",
+                  "label": "Schedule interview",
+                  "padding": "12px 0"
+                },
+                "type": "tab"
+              },
+              {
+                "children": [
+                  {
+                    "id": "database-form_5",
+                    "name": "Offers form",
+                    "props": {
+                      "gap": "12px",
+                      "hideSelfFilling": true,
+                      "prefill": true,
+                      "source": "offers",
+                      "submitLabel": "Add offer",
+                      "title": "New offer"
+                    },
+                    "type": "database-form"
+                  }
+                ],
+                "id": "tab_5",
+                "name": "Make offer tab",
+                "props": {
+                  "gap": "10px",
+                  "label": "Make offer",
+                  "padding": "12px 0"
+                },
+                "type": "tab"
+              }
+            ],
+            "id": "tabs_1",
+            "name": "Tabs",
+            "props": {
+              "active": 0,
+              "align": "start",
+              "variant": "underline"
+            },
+            "type": "tabs"
+          },
+          {
+            "id": "table_3",
+            "name": "Roles table",
+            "props": {
+              "columns": [
+                "Title = title",
+                "Department = department",
+                "Status = status",
+                "Open applications = open_applications",
+                "Opened = opened_on"
+              ],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "Roles",
+              "highlight": [
+                {
+                  "label": "Closed",
+                  "tone": "muted",
+                  "where": "status = 'Closed'"
+                }
+              ],
+              "rowActions": [
+                "closed = Close"
+              ],
+              "rowActionsSet": {
+                "closed": {
+                  "status": "'Closed'"
+                }
+              },
+              "rowActionsShowWhen": {
+                "closed": "status = 'Open'"
+              },
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortDesc": false,
+              "source": "roles",
+              "striped": false
+            },
+            "type": "table"
+          },
+          {
+            "id": "table_4",
+            "name": "Offers table",
+            "props": {
+              "columns": [
+                "Candidate = application.candidate",
+                "Role = application.role",
+                "Salary = salary",
+                "Offered = offered_on",
+                "Status = status"
+              ],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "Offers",
+              "rowActions": [
+                "accepted = Accept",
+                "declined = Decline"
+              ],
+              "rowActionsSet": {
+                "accepted": {
+                  "status": "'Accepted'"
+                },
+                "declined": {
+                  "status": "'Declined'"
+                }
+              },
+              "rowActionsShowWhen": {
+                "accepted": "status = 'Pending'",
+                "declined": "status = 'Pending'"
+              },
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortDesc": false,
+              "source": "offers",
+              "striped": false
+            },
+            "type": "table"
+          }
+        ],
+        "id": "page",
+        "name": "Page",
+        "props": {
+          "gap": "16px",
+          "padding": "32px"
+        },
+        "type": "page"
+      },
+      "title": "Recruitment",
+      "width": 800
+    }
+  ]
+}

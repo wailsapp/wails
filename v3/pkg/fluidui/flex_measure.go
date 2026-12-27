@@ -111,7 +111,10 @@ func (r *Renderer) measureLabelWidget(w *Widget) (float64, float64) {
 	default:
 		return width + padding, height
 	}
-	return width + padding + w.componentIcons().extraWidth(w.Text, style.iconSize, style.gap), height
+	if pill, ok := badgeOwnPill(w); ok {
+		return pill + r.badgeAsideRoom(w), height
+	}
+	return width + padding + w.componentIcons().extraWidth(w.Text, style.iconSize, style.gap) + r.badgeAsideRoom(w), height
 }
 
 // TextLineHeight is the height of one line of text of the given size, in whole

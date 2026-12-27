@@ -14,7 +14,7 @@ const (
 	canvasHeaderSpace = "canvas:header:space"
 )
 
-var canvasHeaderOrder = map[string]int{"editor:undo": 1, "editor:redo": 2, "editor:zoom": 3, "editor:preview": 4}
+var canvasHeaderOrder = map[string]int{"editor:undo": 1, "editor:redo": 2, "editor:zoom": 3, problemsButtonID: 4, "editor:preview": 5}
 
 // inCanvasHeader puts one of the canvas's commands in its header, when it has one.
 func (e *Editor) inCanvasHeader(w *fluidui.Widget) {
@@ -43,8 +43,11 @@ func (e *Editor) inCanvasHeader(w *fluidui.Widget) {
 	}
 	w.Parent = header
 	width := 28.
-	if w.ID == "editor:zoom" {
+	switch w.ID {
+	case "editor:zoom":
 		width = 82
+	case problemsButtonID:
+		width = problemsButtonWide
 	}
 	w.Flex = &fluidui.FlexStyle{Width: fluidui.Px(width), Height: fluidui.Px(26), NoShrink: true, Order: order}
 }

@@ -1,0 +1,702 @@
+{
+  "config": {
+    "currency": "GBP",
+    "productName": "Sports Club"
+  },
+  "database": {
+    "tables": [
+      {
+        "columns": [
+          {
+            "name": "name",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "name": "email",
+            "type": "text",
+            "unique": true
+          },
+          {
+            "name": "phone",
+            "type": "text"
+          },
+          {
+            "choices": [
+              "Adult",
+              "Junior",
+              "Family",
+              "Concession"
+            ],
+            "default": "Adult",
+            "name": "membership",
+            "type": "text"
+          },
+          {
+            "default": "now",
+            "name": "joined_on",
+            "type": "date"
+          },
+          {
+            "name": "renews_on",
+            "required": true,
+            "type": "date"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "count(bookings where attended) / count(bookings where session.starts_at \u003c now.datetime)",
+            "format": "percent",
+            "label": "Attendance",
+            "name": "attendance_rate"
+          },
+          {
+            "computed": "days(now.date, renews_on)",
+            "label": "Renews in (days)",
+            "name": "renews_in"
+          }
+        ],
+        "id": "members",
+        "sampleRows": [
+          {
+            "name": "Olivia Brown",
+            "email": "olivia.brown@example.com",
+            "phone": "07700 900001",
+            "membership": "Adult",
+            "joined_on": "2026-12-26",
+            "renews_on": "2027-07-14"
+          },
+          {
+            "name": "Liam Taylor",
+            "email": "liam.taylor@example.com",
+            "phone": "07700 900002",
+            "membership": "Junior",
+            "joined_on": "2026-12-25",
+            "renews_on": "2027-02-09"
+          },
+          {
+            "name": "Emma Wilson",
+            "email": "emma.wilson@example.com",
+            "phone": "07700 900003",
+            "membership": "Family",
+            "joined_on": "2026-12-23",
+            "renews_on": "2027-11-11"
+          },
+          {
+            "name": "James Martin",
+            "email": "james.martin@example.com",
+            "phone": "07700 900004",
+            "membership": "Concession",
+            "joined_on": "2026-12-20",
+            "renews_on": "2026-12-20"
+          },
+          {
+            "name": "Ava Clarke",
+            "email": "ava.clarke@example.com",
+            "phone": "07700 900005",
+            "membership": "Adult",
+            "joined_on": "2026-12-18",
+            "renews_on": "2027-04-25"
+          },
+          {
+            "name": "Lucas Walker",
+            "email": "lucas.walker@example.com",
+            "phone": "07700 900006",
+            "membership": "Junior",
+            "joined_on": "2026-12-14",
+            "renews_on": "2027-09-02"
+          },
+          {
+            "name": "Mia Wright",
+            "email": "mia.wright@example.com",
+            "phone": "07700 900007",
+            "membership": "Family",
+            "joined_on": "2026-12-11",
+            "renews_on": "2027-01-10"
+          },
+          {
+            "name": "Ethan Hughes",
+            "email": "ethan.hughes@example.com",
+            "phone": "07700 900008",
+            "membership": "Concession",
+            "joined_on": "2026-12-07",
+            "renews_on": "2027-12-26"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "title",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "name": "coach",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "name": "starts_at",
+            "required": true,
+            "type": "datetime"
+          },
+          {
+            "default": "12",
+            "min": 1,
+            "name": "capacity",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "choices": [
+              "All levels",
+              "Beginner",
+              "Improver",
+              "Advanced"
+            ],
+            "default": "All levels",
+            "name": "level",
+            "type": "text"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "capacity - count(bookings)",
+            "label": "Places left",
+            "name": "places_left"
+          },
+          {
+            "computed": "count(bookings)",
+            "label": "Booked",
+            "name": "booked"
+          }
+        ],
+        "id": "sessions",
+        "sampleRows": [
+          {
+            "title": "Junior football",
+            "coach": "Jordan Novak",
+            "starts_at": "2026-12-27 09:15:00",
+            "capacity": 16,
+            "level": "Beginner"
+          },
+          {
+            "title": "Spin class",
+            "coach": "Riley Silva",
+            "starts_at": "2026-12-29 18:30:00",
+            "capacity": 4,
+            "level": "All levels"
+          },
+          {
+            "title": "Yoga",
+            "coach": "Casey Kowalski",
+            "starts_at": "2026-12-24 11:00:00",
+            "capacity": 12,
+            "level": "All levels"
+          },
+          {
+            "title": "Swim squad",
+            "coach": "Morgan Moreau",
+            "starts_at": "2027-01-01 07:00:00",
+            "capacity": 6,
+            "level": "Advanced"
+          },
+          {
+            "title": "Tennis drills",
+            "coach": "Alex Lindqvist",
+            "starts_at": "2026-12-22 17:30:00",
+            "capacity": 8,
+            "level": "Improver"
+          },
+          {
+            "title": "Circuit training",
+            "coach": "Jamie Petrov",
+            "starts_at": "2026-12-26 18:00:00",
+            "capacity": 2,
+            "level": "All levels"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "member",
+            "references": "members",
+            "required": true,
+            "type": "reference"
+          },
+          {
+            "name": "session",
+            "references": "sessions",
+            "required": true,
+            "type": "reference"
+          },
+          {
+            "default": "false",
+            "name": "attended",
+            "type": "boolean"
+          },
+          {
+            "default": "now",
+            "name": "booked_at",
+            "type": "datetime"
+          }
+        ],
+        "id": "bookings",
+        "sampleRows": [
+          {
+            "member": 1,
+            "session": 3,
+            "attended": true,
+            "booked_at": "2026-12-20 10:00:00"
+          },
+          {
+            "member": 2,
+            "session": 3,
+            "attended": false,
+            "booked_at": "2026-12-21 12:00:00"
+          },
+          {
+            "member": 3,
+            "session": 3,
+            "attended": true,
+            "booked_at": "2026-12-22 08:30:00"
+          },
+          {
+            "member": 1,
+            "session": 5,
+            "attended": true,
+            "booked_at": "2026-12-18 19:00:00"
+          },
+          {
+            "member": 4,
+            "session": 5,
+            "attended": false,
+            "booked_at": "2026-12-19 09:00:00"
+          },
+          {
+            "member": 2,
+            "session": 1,
+            "attended": false,
+            "booked_at": "2026-12-24 15:00:00"
+          },
+          {
+            "member": 6,
+            "session": 1,
+            "attended": false,
+            "booked_at": "2026-12-25 11:00:00"
+          },
+          {
+            "member": 5,
+            "session": 2,
+            "attended": false,
+            "booked_at": "2026-12-26 09:30:00"
+          },
+          {
+            "member": 7,
+            "session": 6,
+            "attended": false,
+            "booked_at": "2026-12-23 17:00:00"
+          },
+          {
+            "member": 8,
+            "session": 6,
+            "attended": false,
+            "booked_at": "2026-12-24 18:00:00"
+          }
+        ]
+      }
+    ]
+  },
+  "events": [],
+  "menus": [],
+  "name": "Blank",
+  "rules": [
+    {
+      "actions": [
+        {
+          "params": {
+            "args": [
+              {
+                "show": "name, membership",
+                "sortBy": "renews_on",
+                "where": "days(now.date, renews_on) = 30"
+              }
+            ],
+            "method": "FindAll",
+            "service": "members"
+          },
+          "type": "service.call"
+        },
+        {
+          "params": {
+            "body": "${result.counted} renewing in 30 days: ${result.list}",
+            "title": "Renewals in 30 days"
+          },
+          "type": "notification.send"
+        }
+      ],
+      "enabled": true,
+      "id": "rule-1",
+      "name": "Renewal reminders",
+      "trigger": {
+        "params": {
+          "at": "08:00",
+          "every": "day"
+        },
+        "type": "schedule"
+      }
+    }
+  ],
+  "services": [],
+  "theme": {
+    "accent": "#5268e8",
+    "radius": 8
+  },
+  "version": 1,
+  "windows": [
+    {
+      "centered": true,
+      "height": 600,
+      "id": "main",
+      "kind": "main",
+      "main": true,
+      "name": "Main",
+      "resizable": true,
+      "root": {
+        "children": [
+          {
+            "id": "heading",
+            "name": "Heading",
+            "props": {
+              "level": 1,
+              "size": "2",
+              "text": "Sports Club"
+            },
+            "type": "heading"
+          },
+          {
+            "children": [
+              {
+                "id": "stat_1",
+                "name": "Members stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "count",
+                    "source": "members",
+                    "where": "renews_on \u003e= now.date"
+                  },
+                  "label": "Members",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_2",
+                "name": "Sessions this week stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "count",
+                    "source": "sessions",
+                    "where": "starts_at \u003e= now.weekStart and days(now.weekStart, starts_at) \u003c 7"
+                  },
+                  "label": "Sessions this week",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_3",
+                "name": "Renewals due in 30 days stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "count",
+                    "source": "members",
+                    "where": "renews_on \u003e= now.date and days(now.date, renews_on) \u003c= 30"
+                  },
+                  "label": "Renewals due in 30 days",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_4",
+                "name": "Average attendance stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "avg",
+                    "column": "attendance_rate",
+                    "source": "members"
+                  },
+                  "label": "Average attendance",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              }
+            ],
+            "id": "grid_1",
+            "name": "Grid",
+            "props": {
+              "align": "stretch",
+              "columns": 4,
+              "gap": "12",
+              "padding": "0"
+            },
+            "type": "grid"
+          },
+          {
+            "id": "table_1",
+            "name": "Sessions table",
+            "props": {
+              "columns": [
+                "Session = title",
+                "Coach = coach",
+                "Starts = starts_at",
+                "Level = level",
+                "Booked = booked",
+                "Places left = places_left"
+              ],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "This week's sessions",
+              "highlight": [
+                {
+                  "label": "Full",
+                  "tone": "danger",
+                  "where": "places_left \u003c= 0"
+                },
+                {
+                  "label": "Past",
+                  "tone": "muted",
+                  "where": "starts_at \u003c now.datetime"
+                }
+              ],
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "starts_at",
+              "sortDesc": false,
+              "source": "sessions",
+              "striped": false,
+              "where": "starts_at \u003e= now.weekStart and days(now.weekStart, starts_at) \u003c 7"
+            },
+            "type": "table"
+          },
+          {
+            "id": "table_2",
+            "name": "Members table",
+            "props": {
+              "columns": [
+                "Member = name",
+                "Membership = membership",
+                "Renews on = renews_on",
+                "Attendance = attendance_rate",
+                "Phone = phone"
+              ],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "Renewals due in 30 days",
+              "rowActions": [
+                "renew = Renew a year"
+              ],
+              "rowActionsSet": {
+                "renew": {
+                  "renews_on": "add_months(renews_on, 12)"
+                }
+              },
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "renews_on",
+              "sortDesc": false,
+              "source": "members",
+              "striped": false,
+              "where": "renews_on \u003e= now.date and days(now.date, renews_on) \u003c= 30"
+            },
+            "type": "table"
+          },
+          {
+            "id": "table_3",
+            "name": "Bookings table",
+            "props": {
+              "columns": [
+                "Member = member",
+                "Session = session",
+                "Starts = session.starts_at",
+                "Attended = attended"
+              ],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "Bookings this week",
+              "rowActions": [
+                "attended = Mark attended"
+              ],
+              "rowActionsSet": {
+                "attended": {
+                  "attended": true
+                }
+              },
+              "rowActionsShowWhen": {
+                "attended": "not attended and session.starts_at \u003c= now.datetime"
+              },
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "session",
+              "sortDesc": false,
+              "source": "bookings",
+              "striped": false,
+              "where": "session.starts_at \u003e= now.weekStart and days(now.weekStart, session.starts_at) \u003c 7"
+            },
+            "type": "table"
+          },
+          {
+            "id": "table_4",
+            "name": "Members table 2",
+            "props": {
+              "columns": [
+                "Member = name",
+                "Membership = membership",
+                "Renews on = renews_on",
+                "Booked = count(bookings)",
+                "Attendance = attendance_rate"
+              ],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "Members",
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "name",
+              "sortDesc": false,
+              "source": "members",
+              "striped": false
+            },
+            "type": "table"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "id": "database-form_1",
+                    "name": "Bookings form",
+                    "props": {
+                      "checks": [
+                        {
+                          "label": "No more bookings than Capacity for the same session",
+                          "message": "That session is already full.",
+                          "where": "count(bookings where session = form.session) \u003e form.session.capacity"
+                        },
+                        {
+                          "label": "Already booked",
+                          "message": "That member is already booked on this session.",
+                          "where": "member = form.member and session = form.session"
+                        }
+                      ],
+                      "gap": "12px",
+                      "hideSelfFilling": true,
+                      "prefill": true,
+                      "source": "bookings",
+                      "submitLabel": "Book",
+                      "title": "Make a booking"
+                    },
+                    "type": "database-form"
+                  }
+                ],
+                "id": "tab_1",
+                "name": "Tab General",
+                "props": {
+                  "gap": "10px",
+                  "label": "Book a session",
+                  "padding": "12px 0"
+                },
+                "type": "tab"
+              },
+              {
+                "children": [
+                  {
+                    "id": "database-form_2",
+                    "name": "Members form",
+                    "props": {
+                      "gap": "12px",
+                      "hideSelfFilling": true,
+                      "prefill": true,
+                      "source": "members",
+                      "submitLabel": "Add member",
+                      "title": "Add a member"
+                    },
+                    "type": "database-form"
+                  }
+                ],
+                "id": "tab_2",
+                "name": "Tab Advanced",
+                "props": {
+                  "gap": "10px",
+                  "label": "Add member",
+                  "padding": "12px 0"
+                },
+                "type": "tab"
+              },
+              {
+                "children": [
+                  {
+                    "id": "database-form_3",
+                    "name": "Sessions form",
+                    "props": {
+                      "gap": "12px",
+                      "hideSelfFilling": true,
+                      "prefill": true,
+                      "source": "sessions",
+                      "submitLabel": "Add session",
+                      "title": "Add a session"
+                    },
+                    "type": "database-form"
+                  }
+                ],
+                "id": "tab_3",
+                "name": "Add session tab",
+                "props": {
+                  "gap": "10px",
+                  "label": "Add session",
+                  "padding": "12px 0"
+                },
+                "type": "tab"
+              }
+            ],
+            "id": "tabs_1",
+            "name": "Tabs",
+            "props": {
+              "active": 0,
+              "align": "start",
+              "variant": "underline"
+            },
+            "type": "tabs"
+          }
+        ],
+        "id": "page",
+        "name": "Page",
+        "props": {
+          "gap": "16px",
+          "padding": "32px"
+        },
+        "type": "page"
+      },
+      "title": "Sports Club",
+      "width": 800
+    }
+  ]
+}

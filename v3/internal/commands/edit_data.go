@@ -18,7 +18,7 @@ import (
 
 // EditDataNewOptions gives a new object its fields.
 type EditDataNewOptions struct {
-	Fields string `name:"fields" description:"Fields with commas, such as title!,body:text,done:bool. A ! makes one required. Types are string, text, bool, int, float64, time and []string"`
+	Fields string `name:"fields" description:"Fields with commas, such as title!,body:text,done:bool. A ! makes one required. Types are string, text, bool, int, float64, time, []string, money and timeOfDay"`
 }
 
 // EditDataAddFieldOptions says more about a new field.
@@ -207,6 +207,9 @@ func EditDataRemoveField(options *EditDataRemoveFieldOptions, object, name strin
 // only when there is a database to ask.
 func removeField(root, object, name string, force bool) (viewgen.Change, error) {
 	views := filepath.Join(root, viewsDirectory)
+	if err := removeFieldLogic(root, object, name); err != nil {
+		return viewgen.Change{}, err
+	}
 	return viewgen.RemoveField(views, object, name, force, func(table, id string) (int, error) {
 		path, err := viewgen.DatabasePath(views)
 		if err != nil {

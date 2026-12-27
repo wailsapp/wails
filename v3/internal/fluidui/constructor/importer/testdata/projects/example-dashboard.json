@@ -1,0 +1,331 @@
+{
+  "version": 1,
+  "name": "Dashboard",
+  "config": {
+    "productName": "Dashboard",
+    "version": "1.0.0",
+    "description": "Key numbers at a glance."
+  },
+  "theme": {
+    "accent": "#0f766e",
+    "radius": 10
+  },
+  "windows": [
+    {
+      "id": "main",
+      "name": "Overview",
+      "title": "Dashboard",
+      "width": 1100,
+      "height": 760,
+      "main": true,
+      "root": {
+        "id": "page",
+        "type": "page",
+        "props": {
+          "padding": "28px",
+          "gap": "20px",
+          "scroll": true
+        },
+        "children": [
+          {
+            "id": "header",
+            "type": "row",
+            "props": {
+              "justify": "between",
+              "align": "center"
+            },
+            "children": [
+              {
+                "id": "title",
+                "type": "heading",
+                "props": {
+                  "text": "Overview",
+                  "level": 1
+                }
+              },
+              {
+                "id": "open-settings",
+                "type": "button",
+                "props": {
+                  "label": "Settings",
+                  "icon": "settings",
+                  "variant": "outline"
+                }
+              }
+            ]
+          },
+          {
+            "id": "stats",
+            "type": "grid",
+            "props": {
+              "minColumnWidth": "220px",
+              "gap": "16px"
+            },
+            "children": [
+              {
+                "id": "stat-1",
+                "type": "stat",
+                "props": {
+                  "label": "Active users",
+                  "value": "1,284",
+                  "delta": "+12%",
+                  "trend": "up",
+                  "icon": "users"
+                }
+              },
+              {
+                "id": "stat-2",
+                "type": "stat",
+                "props": {
+                  "label": "Revenue",
+                  "value": "$48.2k",
+                  "delta": "+4.1%",
+                  "trend": "up",
+                  "icon": "dollar-sign"
+                }
+              },
+              {
+                "id": "stat-3",
+                "type": "stat",
+                "props": {
+                  "label": "Open tickets",
+                  "value": "37",
+                  "delta": "-8",
+                  "trend": "down",
+                  "icon": "inbox"
+                }
+              },
+              {
+                "id": "stat-4",
+                "type": "stat",
+                "props": {
+                  "label": "Uptime",
+                  "value": "99.97%",
+                  "delta": "",
+                  "trend": "none",
+                  "icon": "activity"
+                }
+              }
+            ]
+          },
+          {
+            "id": "lower",
+            "type": "grid",
+            "props": {
+              "columns": 2,
+              "gap": "16px"
+            },
+            "children": [
+              {
+                "id": "goals-card",
+                "type": "card",
+                "props": {
+                  "gap": "14px"
+                },
+                "children": [
+                  {
+                    "id": "goals-title",
+                    "type": "heading",
+                    "props": {
+                      "text": "Quarterly goals",
+                      "level": 2
+                    }
+                  },
+                  {
+                    "id": "goal-1",
+                    "type": "progress",
+                    "props": {
+                      "label": "New customers",
+                      "value": 72,
+                      "max": 100,
+                      "showValue": true
+                    }
+                  },
+                  {
+                    "id": "goal-2",
+                    "type": "progress",
+                    "props": {
+                      "label": "Support response time",
+                      "value": 55,
+                      "max": 100,
+                      "showValue": true
+                    }
+                  },
+                  {
+                    "id": "goal-3",
+                    "type": "progress",
+                    "props": {
+                      "label": "Feature launches",
+                      "value": 90,
+                      "max": 100,
+                      "showValue": true
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "activity-card",
+                "type": "card",
+                "props": {
+                  "gap": "10px"
+                },
+                "children": [
+                  {
+                    "id": "activity-title",
+                    "type": "heading",
+                    "props": {
+                      "text": "Recent activity",
+                      "level": 2
+                    }
+                  },
+                  {
+                    "id": "activity",
+                    "type": "table",
+                    "props": {
+                      "columns": [
+                        "When",
+                        "What",
+                        "Who"
+                      ],
+                      "rows": [
+                        [
+                          "09:12",
+                          "Deployed v2.4",
+                          "Ada"
+                        ],
+                        [
+                          "08:40",
+                          "Closed ticket #311",
+                          "Grace"
+                        ],
+                        [
+                          "Yesterday",
+                          "Added 3 customers",
+                          "Linus"
+                        ]
+                      ],
+                      "striped": true,
+                      "compact": true
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "settings",
+      "name": "Settings",
+      "title": "Settings",
+      "width": 480,
+      "height": 440,
+      "root": {
+        "id": "settings-page",
+        "type": "page",
+        "props": {
+          "padding": "24px",
+          "gap": "18px"
+        },
+        "children": [
+          {
+            "id": "settings-title",
+            "type": "heading",
+            "props": {
+              "text": "Settings",
+              "level": 1
+            }
+          },
+          {
+            "id": "appearance-label",
+            "type": "label",
+            "props": {
+              "text": "Appearance",
+              "for": "theme"
+            }
+          },
+          {
+            "id": "theme",
+            "type": "theme-toggle",
+            "props": {
+              "variant": "segmented"
+            }
+          },
+          {
+            "id": "email-reports",
+            "type": "switch",
+            "props": {
+              "label": "Email me a weekly report",
+              "checked": true
+            }
+          },
+          {
+            "id": "refresh",
+            "type": "select",
+            "props": {
+              "label": "Refresh every",
+              "options": [
+                "1|1 minute",
+                "5|5 minutes",
+                "15|15 minutes"
+              ],
+              "value": "5"
+            }
+          },
+          {
+            "id": "close-settings",
+            "type": "button",
+            "props": {
+              "label": "Done"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "open-settings-rule",
+      "name": "Open settings",
+      "enabled": true,
+      "trigger": {
+        "type": "element",
+        "params": {
+          "dom": "click",
+          "node": "open-settings"
+        }
+      },
+      "actions": [
+        {
+          "id": "show-settings",
+          "type": "window.show",
+          "params": {
+            "window": "settings"
+          }
+        }
+      ]
+    },
+    {
+      "id": "close-settings-rule",
+      "name": "Close settings",
+      "enabled": true,
+      "trigger": {
+        "type": "element",
+        "params": {
+          "dom": "click",
+          "node": "close-settings"
+        }
+      },
+      "actions": [
+        {
+          "id": "hide-settings",
+          "type": "window.hide",
+          "params": {
+            "window": "settings"
+          }
+        }
+      ]
+    }
+  ]
+}

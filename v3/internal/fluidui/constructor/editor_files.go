@@ -191,6 +191,7 @@ func (e *Editor) reloadDocument() error {
 
 func (e *Editor) replaceDocument(next *Document) {
 	e.Document = next
+	e.attachHeadings()
 	e.revision = next.Revision
 	e.invalidateSimulation("")
 	e.projectWidgetsChanged()

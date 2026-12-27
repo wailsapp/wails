@@ -506,6 +506,22 @@ func nativeRole(role fluidui.AccessibilityRole) (uint32, string) {
 		return 29, "label"
 	case fluidui.AccessibilityGroup:
 		return 39, "panel"
+	case fluidui.AccessibilityHeading:
+		return 83, "heading"
+	case fluidui.AccessibilityMenuBar:
+		return 34, "menu bar"
+	case fluidui.AccessibilityMenuBarItem:
+		// GTK publishes a menu bar's titles, each of which opens a menu, as
+		// menus, and Orca reads them as "File menu".
+		return 33, "menu"
+	case fluidui.AccessibilityListBox:
+		// A select's open list, as GTK 4 publishes a drop-down's popup.
+		return 98, "list box"
+	case fluidui.AccessibilityOption:
+		return 32, "list item"
+	case fluidui.AccessibilityStatus:
+		// A polite live region, as GTK 4 publishes GTK_ACCESSIBLE_ROLE_STATUS.
+		return 54, "status bar"
 	default:
 		return 0, ""
 	}

@@ -1,0 +1,681 @@
+{
+  "version": 1,
+  "name": "Row alignment",
+  "config": {},
+  "theme": {
+    "accent": "#2563eb",
+    "radius": 8
+  },
+  "windows": [
+    {
+      "id": "main",
+      "name": "Main",
+      "title": "Row alignment",
+      "width": 900,
+      "height": 1700,
+      "main": true,
+      "kind": "window",
+      "root": {
+        "type": "page",
+        "id": "page",
+        "props": {
+          "gap": "10px",
+          "padding": "24px",
+          "scroll": true
+        },
+        "children": [
+          {
+            "type": "heading",
+            "id": "heading",
+            "props": {
+              "level": 1,
+              "size": "2",
+              "text": "Rows of fields"
+            }
+          },
+          {
+            "type": "text",
+            "id": "r1-t",
+            "props": {
+              "text": "1 select + search + button",
+              "muted": true
+            }
+          },
+          {
+            "type": "row",
+            "id": "r1",
+            "props": {
+              "align": "center",
+              "gap": "12px"
+            },
+            "children": [
+              {
+                "type": "select",
+                "id": "r1s",
+                "props": {
+                  "label": "Category",
+                  "options": [
+                    "All",
+                    "A"
+                  ],
+                  "value": "All"
+                },
+                "style": {
+                  "flex": "1"
+                }
+              },
+              {
+                "type": "search",
+                "id": "r1q",
+                "props": {
+                  "label": "Search",
+                  "placeholder": "Search items"
+                },
+                "style": {
+                  "flex": "1"
+                }
+              },
+              {
+                "type": "button",
+                "id": "r1b",
+                "props": {
+                  "label": "New item"
+                }
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "id": "r2-t",
+            "props": {
+              "text": "2 input + nested row of buttons",
+              "muted": true
+            }
+          },
+          {
+            "type": "row",
+            "id": "r2",
+            "props": {
+              "align": "center",
+              "gap": "12px"
+            },
+            "children": [
+              {
+                "type": "input",
+                "id": "r2i",
+                "props": {
+                  "label": "Name",
+                  "placeholder": "Type\u2026"
+                },
+                "style": {
+                  "flex": "1"
+                }
+              },
+              {
+                "type": "row",
+                "id": "r2r",
+                "props": {
+                  "align": "center",
+                  "gap": "8px"
+                },
+                "children": [
+                  {
+                    "type": "button",
+                    "id": "r2b1",
+                    "props": {
+                      "label": "Save"
+                    }
+                  },
+                  {
+                    "type": "button",
+                    "id": "r2b2",
+                    "props": {
+                      "label": "Cancel",
+                      "variant": "outline"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "id": "r3-t",
+            "props": {
+              "text": "3 input + text",
+              "muted": true
+            }
+          },
+          {
+            "type": "row",
+            "id": "r3",
+            "props": {
+              "align": "center",
+              "gap": "12px"
+            },
+            "children": [
+              {
+                "type": "input",
+                "id": "r3i",
+                "props": {
+                  "label": "Quantity",
+                  "placeholder": "Type\u2026"
+                },
+                "style": {
+                  "flex": "1"
+                }
+              },
+              {
+                "type": "text",
+                "id": "r3t",
+                "props": {
+                  "text": "units"
+                }
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "id": "r4-t",
+            "props": {
+              "text": "4 input + icon",
+              "muted": true
+            }
+          },
+          {
+            "type": "row",
+            "id": "r4",
+            "props": {
+              "align": "center",
+              "gap": "12px"
+            },
+            "children": [
+              {
+                "type": "input",
+                "id": "r4i",
+                "props": {
+                  "label": "Email",
+                  "placeholder": "Type\u2026"
+                },
+                "style": {
+                  "flex": "1"
+                }
+              },
+              {
+                "type": "icon",
+                "id": "r4c",
+                "props": {
+                  "name": "mail"
+                }
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "id": "r5-t",
+            "props": {
+              "text": "5 wrapped label + button (narrow)",
+              "muted": true
+            }
+          },
+          {
+            "type": "row",
+            "id": "r5",
+            "props": {
+              "align": "center",
+              "gap": "12px"
+            },
+            "style": {
+              "width": "300px"
+            },
+            "children": [
+              {
+                "type": "input",
+                "id": "r5i",
+                "props": {
+                  "label": "A very long label that needs two lines here",
+                  "placeholder": "Type\u2026"
+                },
+                "style": {
+                  "flex": "1"
+                }
+              },
+              {
+                "type": "button",
+                "id": "r5b",
+                "props": {
+                  "label": "Go"
+                }
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "id": "r6-t",
+            "props": {
+              "text": "6 labelled slider + button",
+              "muted": true
+            }
+          },
+          {
+            "type": "row",
+            "id": "r6",
+            "props": {
+              "align": "center",
+              "gap": "12px"
+            },
+            "children": [
+              {
+                "type": "slider",
+                "id": "r6s",
+                "props": {
+                  "label": "Volume",
+                  "value": 40,
+                  "min": 0,
+                  "max": 100
+                },
+                "style": {
+                  "flex": "1"
+                }
+              },
+              {
+                "type": "button",
+                "id": "r6b",
+                "props": {
+                  "label": "Reset"
+                }
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "id": "r7-t",
+            "props": {
+              "text": "7 input + checkbox + switch + badge",
+              "muted": true
+            }
+          },
+          {
+            "type": "row",
+            "id": "r7",
+            "props": {
+              "align": "center",
+              "gap": "12px"
+            },
+            "children": [
+              {
+                "type": "input",
+                "id": "r7i",
+                "props": {
+                  "label": "Title",
+                  "placeholder": "Type\u2026"
+                },
+                "style": {
+                  "flex": "1"
+                }
+              },
+              {
+                "type": "checkbox",
+                "id": "r7c",
+                "props": {
+                  "label": "Done"
+                }
+              },
+              {
+                "type": "switch",
+                "id": "r7w",
+                "props": {
+                  "label": "Pinned"
+                }
+              },
+              {
+                "type": "badge",
+                "id": "r7g",
+                "props": {
+                  "text": "New"
+                }
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "id": "r8-t",
+            "props": {
+              "text": "8 input + textarea + button",
+              "muted": true
+            }
+          },
+          {
+            "type": "row",
+            "id": "r8",
+            "props": {
+              "align": "center",
+              "gap": "12px"
+            },
+            "children": [
+              {
+                "type": "input",
+                "id": "r8i",
+                "props": {
+                  "label": "Short",
+                  "placeholder": "Type\u2026"
+                },
+                "style": {
+                  "flex": "1"
+                }
+              },
+              {
+                "type": "textarea",
+                "id": "r8a",
+                "props": {
+                  "label": "Notes",
+                  "rows": 3
+                },
+                "style": {
+                  "flex": "1"
+                }
+              },
+              {
+                "type": "button",
+                "id": "r8b",
+                "props": {
+                  "label": "Add"
+                }
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "id": "r9-t",
+            "props": {
+              "text": "9 input + link + avatar + spinner",
+              "muted": true
+            }
+          },
+          {
+            "type": "row",
+            "id": "r9",
+            "props": {
+              "align": "center",
+              "gap": "12px"
+            },
+            "children": [
+              {
+                "type": "input",
+                "id": "r9i",
+                "props": {
+                  "label": "User",
+                  "placeholder": "Type\u2026"
+                },
+                "style": {
+                  "flex": "1"
+                }
+              },
+              {
+                "type": "link",
+                "id": "r9l",
+                "props": {
+                  "text": "Details",
+                  "href": "#"
+                }
+              },
+              {
+                "type": "avatar",
+                "id": "r9v",
+                "props": {
+                  "name": "Ada Lovelace"
+                }
+              },
+              {
+                "type": "spinner",
+                "id": "r9p",
+                "props": {}
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "id": "r10-t",
+            "props": {
+              "text": "10 input + icon button + small button",
+              "muted": true
+            }
+          },
+          {
+            "type": "row",
+            "id": "r10",
+            "props": {
+              "align": "center",
+              "gap": "12px"
+            },
+            "children": [
+              {
+                "type": "input",
+                "id": "r10i",
+                "props": {
+                  "label": "Find",
+                  "placeholder": "Type\u2026"
+                },
+                "style": {
+                  "flex": "1"
+                }
+              },
+              {
+                "type": "iconbutton",
+                "id": "r10ib",
+                "props": {
+                  "icon": "x",
+                  "label": "Clear",
+                  "title": "Clear"
+                }
+              },
+              {
+                "type": "button",
+                "id": "r10sb",
+                "props": {
+                  "label": "Small",
+                  "size": "sm"
+                }
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "id": "r11-t",
+            "props": {
+              "text": "11 label column + button",
+              "muted": true
+            }
+          },
+          {
+            "type": "row",
+            "id": "r11",
+            "props": {
+              "align": "center",
+              "gap": "12px"
+            },
+            "children": [
+              {
+                "type": "column",
+                "id": "r11c",
+                "props": {
+                  "gap": "8px"
+                },
+                "style": {
+                  "flex": "1"
+                },
+                "children": [
+                  {
+                    "type": "label",
+                    "id": "r11l",
+                    "props": {
+                      "text": "City",
+                      "for": "r11f"
+                    }
+                  },
+                  {
+                    "type": "input",
+                    "id": "r11f",
+                    "props": {
+                      "placeholder": "Paris"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "button",
+                "id": "r11b",
+                "props": {
+                  "label": "Look up"
+                }
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "id": "r12-t",
+            "props": {
+              "text": "12 input with help text + button",
+              "muted": true
+            }
+          },
+          {
+            "type": "row",
+            "id": "r12",
+            "props": {
+              "align": "center",
+              "gap": "12px"
+            },
+            "children": [
+              {
+                "type": "input",
+                "id": "r12i",
+                "props": {
+                  "label": "Code",
+                  "placeholder": "Type\u2026",
+                  "helpText": "Six letters from your email"
+                },
+                "style": {
+                  "flex": "1"
+                }
+              },
+              {
+                "type": "button",
+                "id": "r12b",
+                "props": {
+                  "label": "Verify"
+                }
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "id": "r13",
+            "props": {
+              "align": "center",
+              "gap": "12px"
+            },
+            "children": [
+              {
+                "type": "radio-group",
+                "id": "r13g",
+                "props": {
+                  "label": "Size",
+                  "options": [
+                    "S",
+                    "M",
+                    "L"
+                  ],
+                  "value": "M"
+                }
+              },
+              {
+                "type": "toggle-group",
+                "id": "r13t",
+                "props": {
+                  "label": "View",
+                  "options": [
+                    "List",
+                    "Grid"
+                  ],
+                  "value": "List"
+                }
+              },
+              {
+                "type": "dropdown",
+                "id": "r13d",
+                "props": {
+                  "label": "More",
+                  "items": [
+                    "A"
+                  ]
+                }
+              },
+              {
+                "type": "button",
+                "id": "r13b",
+                "props": {
+                  "label": "Apply"
+                }
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "id": "r14",
+            "props": {
+              "align": "center",
+              "gap": "12px"
+            },
+            "children": [
+              {
+                "type": "input",
+                "id": "r14a",
+                "props": {
+                  "label": "With label",
+                  "placeholder": "x"
+                },
+                "style": {
+                  "flex": "1"
+                }
+              },
+              {
+                "type": "input",
+                "id": "r14b",
+                "props": {
+                  "placeholder": "no label"
+                },
+                "style": {
+                  "flex": "1"
+                }
+              },
+              {
+                "type": "textarea",
+                "id": "r14c",
+                "props": {
+                  "placeholder": "no label textarea",
+                  "rows": 2
+                },
+                "style": {
+                  "flex": "1"
+                }
+              },
+              {
+                "type": "button",
+                "id": "r14d",
+                "props": {
+                  "label": "Large",
+                  "size": "lg"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "events": [],
+  "menus": [],
+  "rules": [],
+  "services": []
+}

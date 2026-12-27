@@ -1,0 +1,76 @@
+[
+  {
+    "kind": "no-equivalent",
+    "property": "theme.base",
+    "reason": "the zinc neutral palette has no equivalent; a family's own neutrals apply"
+  },
+  {
+    "kind": "in-go",
+    "property": "rules Show the chosen contact",
+    "reason": "a rule a view's element starts is an action: name it in the view's events and register it in Go, with view.Bind"
+  },
+  {
+    "kind": "converted",
+    "view": "main.view.json",
+    "node": "heading_1",
+    "component": "heading",
+    "property": "size",
+    "reason": "its size step 3 is a font-size of 24px; its level stays 1"
+  },
+  {
+    "kind": "ignored",
+    "view": "main.view.json",
+    "node": "label_1",
+    "component": "label",
+    "property": "for",
+    "reason": "use the label property of the control itself"
+  },
+  {
+    "kind": "converted",
+    "view": "main.view.json",
+    "node": "list_1",
+    "component": "list",
+    "property": "source",
+    "reason": "it lists the rows of the data-source contacts, each showing its name"
+  },
+  {
+    "kind": "needs-data",
+    "view": "main.view.json",
+    "node": "list_1",
+    "component": "list",
+    "property": "searchBox",
+    "reason": "it reads or writes the project's tables or rules, which become data objects"
+  },
+  {
+    "kind": "needs-data",
+    "view": "main.view.json",
+    "node": "list_1",
+    "component": "list",
+    "property": "sortBy",
+    "reason": "it reads or writes the project's tables or rules, which become data objects"
+  },
+  {
+    "kind": "converted",
+    "view": "main.view.json",
+    "node": "list_1",
+    "component": "list",
+    "property": "heading",
+    "reason": "it is the heading list_1-heading above it, in the column list_1-group"
+  },
+  {
+    "kind": "converted",
+    "view": "main.view.json",
+    "node": "table_1",
+    "component": "table",
+    "property": "source",
+    "reason": "it shows the rows of the data-source contacts, of contact.data.json"
+  },
+  {
+    "kind": "converted",
+    "view": "main.view.json",
+    "node": "table_1",
+    "component": "table",
+    "property": "heading",
+    "reason": "it is the heading table_1-heading above it, in the column table_1-group"
+  }
+]

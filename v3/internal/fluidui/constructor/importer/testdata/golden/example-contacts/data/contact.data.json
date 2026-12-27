@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "name": "Contact",
+  "table": "contacts",
+  "fields": [
+    {
+      "id": "id",
+      "name": "ID",
+      "type": "int",
+      "key": true
+    },
+    {
+      "id": "name",
+      "name": "Name",
+      "type": "string",
+      "required": true
+    },
+    {
+      "id": "email",
+      "name": "Email",
+      "type": "string"
+    },
+    {
+      "id": "phone",
+      "name": "Phone",
+      "type": "string"
+    },
+    {
+      "id": "company",
+      "name": "Company",
+      "type": "string"
+    },
+    {
+      "id": "notes",
+      "name": "Notes",
+      "type": "string"
+    }
+  ],
+  "samples": [
+    {
+      "company": "Analytical Engines",
+      "email": "ada@example.com",
+      "id": 1,
+      "name": "Ada Lovelace",
+      "notes": "Prefers email",
+      "phone": "555-0100"
+    },
+    {
+      "company": "US Navy",
+      "email": "grace@example.com",
+      "id": 2,
+      "name": "Grace Hopper",
+      "notes": "Ask about COBOL",
+      "phone": "555-0101"
+    },
+    {
+      "company": "NASA",
+      "email": "katherine@example.com",
+      "id": 3,
+      "name": "Katherine Johnson",
+      "notes": "",
+      "phone": "555-0102"
+    },
+    {
+      "company": "Linux Foundation",
+      "email": "linus@example.com",
+      "id": 4,
+      "name": "Linus Torvalds",
+      "notes": "Time zone: UTC-8",
+      "phone": "555-0103"
+    }
+  ]
+}

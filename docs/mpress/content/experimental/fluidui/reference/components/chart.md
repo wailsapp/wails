@@ -68,13 +68,21 @@ type ChartOptions struct {
 	// sum of its positive children, or by its own Value when that is larger.
 	// Nonpositive leaves are omitted; negative values are rejected. Colors
 	// optionally supplies the top-level palette.
-	Nodes                             []ChartNode
-	Title, Description                string
+	Nodes              []ChartNode
+	Title, Description string
+	// EmptyText is what a chart with no data says in its plot, muted;
+	// empty means "No data". A chart waiting for a choice says what to
+	// choose ("Choose a project").
+	EmptyText                         string
 	HideAxes, HideLegend, HideTooltip bool
 	Min, Max                          *float64
 	Colors                            []color.NRGBA
 	ValueFormat                       func(float64) string
-	Selection                         *ChartSelection
+	// TooltipFormat formats the value a tooltip shows; nil uses
+	// ValueFormat. A chart whose axis ticks are compact ("£4.5k") can show
+	// the hovered value in full ("£4,500.00").
+	TooltipFormat func(float64) string
+	Selection     *ChartSelection
 
 }
 ```

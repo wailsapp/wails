@@ -34,7 +34,8 @@ func (e *Editor) mountPanelViews(panel string, views []panelView, chosen string,
 	for _, v := range views {
 		width = max(width, e.naturalWidth(fluidui.ButtonKind, v.label))
 	}
-	w := &fluidui.Widget{ID: panelViewID(panel), Parent: header, Kind: fluidui.SelectKind, Options: options, Choice: chosen, Tooltip: "Show something else here",
+	viewName := "Show in this panel"
+	w := &fluidui.Widget{ID: panelViewID(panel), Parent: header, Kind: fluidui.SelectKind, Options: options, Choice: chosen, Tooltip: "Show something else here", Accessibility: &fluidui.AccessibilityOptions{Label: &viewName},
 		// Short of room, beside tabs, it gives way to its icon and chevron.
 		Flex: &fluidui.FlexStyle{Basis: fluidui.Px(width + 30), Height: fluidui.Px(26), Shrink: 1, MinWidth: fluidui.Px(44)},
 		PaintControl: func(r *fluidui.Renderer, w *fluidui.Widget, s fluidui.ControlState) bool {

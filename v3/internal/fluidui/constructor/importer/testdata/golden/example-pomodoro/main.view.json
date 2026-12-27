@@ -1,0 +1,200 @@
+{
+  "version": 1,
+  "name": "Pomodoro",
+  "requires": [
+    "wails.native-views/1"
+  ],
+  "theme": {
+    "family": "australis",
+    "primary": "#5268e8",
+    "radius": 8
+  },
+  "windows": [
+    {
+      "id": "main",
+      "name": "Pomodoro",
+      "title": "Pomodoro",
+      "width": 520,
+      "height": 600,
+      "root": {
+        "id": "page",
+        "type": "page",
+        "name": "Page",
+        "props": {
+          "gap": "20px",
+          "padding": "32px"
+        },
+        "children": [
+          {
+            "id": "heading",
+            "type": "heading",
+            "name": "Heading",
+            "props": {
+              "level": 1,
+              "text": "Pomodoro"
+            },
+            "style": {
+              "font-size": "28px"
+            }
+          },
+          {
+            "id": "card_1",
+            "type": "card",
+            "name": "Timer",
+            "props": {
+              "gap": "16px",
+              "padding": "28px"
+            },
+            "children": [
+              {
+                "id": "badge_1",
+                "type": "badge",
+                "name": "Badge",
+                "props": {
+                  "size": "md",
+                  "text": "Focus",
+                  "variant": "accent"
+                }
+              },
+              {
+                "id": "text_1",
+                "type": "text",
+                "name": "Time left",
+                "props": {
+                  "align": "center",
+                  "muted": false,
+                  "size": "md",
+                  "text": "25:00",
+                  "weight": "bold"
+                },
+                "style": {
+                  "font-size": "72px"
+                }
+              },
+              {
+                "id": "progress_1",
+                "type": "progress",
+                "name": "Progress",
+                "props": {
+                  "indeterminate": false,
+                  "label": "Session progress",
+                  "max": 100,
+                  "showValue": true,
+                  "value": 0
+                }
+              },
+              {
+                "id": "text_2",
+                "type": "text",
+                "name": "Status",
+                "props": {
+                  "align": "center",
+                  "muted": true,
+                  "size": "md",
+                  "text": "Ready to focus",
+                  "weight": "normal"
+                }
+              },
+              {
+                "id": "row_1",
+                "type": "row",
+                "name": "Controls",
+                "props": {
+                  "align": "center",
+                  "gap": "10px",
+                  "justify": "center",
+                  "padding": "0",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "button_1",
+                    "type": "button",
+                    "name": "Start button",
+                    "props": {
+                      "buttonType": "button",
+                      "disabled": false,
+                      "fullWidth": false,
+                      "icon": "play",
+                      "label": "Start",
+                      "size": "md",
+                      "variant": "primary"
+                    }
+                  },
+                  {
+                    "id": "button_2",
+                    "type": "button",
+                    "name": "Pause button",
+                    "props": {
+                      "buttonType": "button",
+                      "disabled": true,
+                      "fullWidth": false,
+                      "icon": "pause",
+                      "label": "Pause",
+                      "size": "md",
+                      "variant": "outline"
+                    }
+                  },
+                  {
+                    "id": "button_3",
+                    "type": "button",
+                    "name": "Reset button",
+                    "props": {
+                      "buttonType": "button",
+                      "disabled": false,
+                      "fullWidth": false,
+                      "icon": "rotate-ccw",
+                      "label": "Reset",
+                      "size": "md",
+                      "variant": "ghost"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "row_2",
+            "type": "row",
+            "name": "Footer",
+            "props": {
+              "align": "center",
+              "gap": "10px",
+              "justify": "between",
+              "padding": "0",
+              "wrap": false
+            },
+            "children": [
+              {
+                "id": "text_3",
+                "type": "text",
+                "name": "Sessions",
+                "props": {
+                  "align": "left",
+                  "muted": true,
+                  "size": "sm",
+                  "text": "Focus for 25 minutes, then take a short break.",
+                  "weight": "normal"
+                }
+              },
+              {
+                "id": "button_4",
+                "type": "button",
+                "name": "Settings button",
+                "props": {
+                  "buttonType": "button",
+                  "disabled": false,
+                  "fullWidth": false,
+                  "icon": "settings",
+                  "label": "Settings",
+                  "size": "sm",
+                  "variant": "outline"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

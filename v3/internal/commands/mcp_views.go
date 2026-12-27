@@ -47,7 +47,8 @@ func (s *mcpServer) addViewTools(server *mcp.Server) {
 	mcp.AddTool(server, &mcp.Tool{Name: "wails_view_files", Description: "List the project's view, component and theme files.", Annotations: readOnly}, s.viewFiles)
 	mcp.AddTool(server, &mcp.Tool{Name: "wails_view_read", Description: "Read a view, component or theme file.", Annotations: readOnly}, s.viewRead)
 	mcp.AddTool(server, &mcp.Tool{Name: "wails_view_write", Description: "Write a whole view, component or theme file. A running wails3 dev application redraws straight away, keeping its state, so a new component is usable as soon as a view names its type. Its events fire with no Go written; new bindable state needs Go. The file is written even if it does not validate, and the result carries what wails_view_check would say: ok and problems.", Annotations: &mcp.ToolAnnotations{OpenWorldHint: boolPtr(false), DestructiveHint: boolPtr(true)}}, s.viewWrite)
-	mcp.AddTool(server, &mcp.Tool{Name: "wails_view_check", Description: "Validate the project's views, components and themes, including each node's motion. Returns each problem with its file, node and property.", Annotations: readOnly}, s.viewCheck)
+	mcp.AddTool(server, &mcp.Tool{Name: "wails_view_check", Description: "Validate the project's views, components and themes, including each node's motion, and check each view's design for what a screen reader cannot name, headings that skip a level and text without enough contrast. Returns each problem with its file, node, property and severity: error, warning, or info for a note. A design problem also has an id, a code and the fixes wails_view_apply_fix can apply.", Annotations: readOnly}, s.viewCheck)
+	mcp.AddTool(server, &mcp.Tool{Name: "wails_view_apply_fix", Description: "Apply one of the fixes wails_view_check offers for a problem in a view, and write the view. Name the problem by its id, or by the node or window it is about when one problem there offers the fix. A fix with a value, such as set-alt, needs the words in value: what the image shows. all applies a fix that needs no value to every problem of its kind. Returns what it did and the design problems left in the view.", Annotations: &mcp.ToolAnnotations{DestructiveHint: boolPtr(false), OpenWorldHint: boolPtr(false)}}, s.viewApplyFix)
 	mcp.AddTool(server, &mcp.Tool{Name: "wails_view_shot", Description: "Draw a view and return it as a PNG, in a window off the screen. Bound text shows its property name; run wails3 shot in the project for real values. It draws the end of any motion, not the movement; to watch motion, use start_video on the running application.", Annotations: readOnly}, s.viewShot)
 	s.addViewCodeTools(server)
 	s.addDataTools(server)
@@ -201,6 +202,55 @@ func (s *mcpServer) checkViews(ctx context.Context, path string) (bool, any, err
 		return false, nil, fmt.Errorf("check views: %w: %s", err, result)
 	}
 	return err == nil, problems, nil
+}
+
+type mcpViewFixInput struct {
+	mcpAuthInput
+	Path    string `json:"path,omitempty" jsonschema:"Project directory within the allowed root"`
+	File    string `json:"file" jsonschema:"views/<name>.view.json"`
+	Fix     string `json:"fix" jsonschema:"The fix's id from the problem's fixes, such as set-alt"`
+	Problem string `json:"problem,omitempty" jsonschema:"The problem's id from wails_view_check"`
+	Node    string `json:"node,omitempty" jsonschema:"The node the problem is about, instead of its id"`
+	Window  string `json:"window,omitempty" jsonschema:"The window the problem is about, for a problem with no node"`
+	Value   string `json:"value,omitempty" jsonschema:"The words a fix with a value needs"`
+	All     bool   `json:"all,omitempty" jsonschema:"Apply a fix that needs no value to every problem of its kind"`
+}
+
+// viewFixFile matches the files a fix can change: views, not components or themes.
+var viewFixFile = regexp.MustCompile(`^views/[a-z0-9-]+\.view\.json$`)
+
+func (s *mcpServer) viewApplyFix(ctx context.Context, _ *mcp.CallToolRequest, in mcpViewFixInput) (*mcp.CallToolResult, map[string]any, error) {
+	if err := s.authorize(in.Token); err != nil {
+		return nil, nil, err
+	}
+	if in.Fix == "" {
+		return nil, nil, errors.New("name the fix to apply, from the problem's fixes in wails_view_check")
+	}
+	if !viewFixFile.MatchString(in.File) {
+		return nil, nil, fmt.Errorf("%q is not a view file; a fix changes views/<name>.view.json", in.File)
+	}
+	directory, _, err := s.viewPath(in.Path, in.File)
+	if err != nil {
+		return nil, nil, err
+	}
+	args := []string{"edit", "fix", "--view", filepath.Base(in.File), "--fix", in.Fix}
+	for _, pair := range [][2]string{{"--problem", in.Problem}, {"--node", in.Node}, {"--window", in.Window}, {"--value", in.Value}} {
+		if pair[1] != "" {
+			args = append(args, pair[0], pair[1])
+		}
+	}
+	if in.All {
+		args = append(args, "--all")
+	}
+	output, err := s.runSync(ctx, directory, args...)
+	if err != nil {
+		return nil, nil, fmt.Errorf("apply fix: %w: %s", err, strings.TrimSpace(output))
+	}
+	result, decoded := decodeMCPJSON(output).(map[string]any)
+	if !decoded {
+		return nil, nil, fmt.Errorf("apply fix: wails3 edit fix did not say what it did: %s", strings.TrimSpace(output))
+	}
+	return nil, result, nil
 }
 
 // viewShotFailure is the reason a view could not be drawn. Everything that ends a

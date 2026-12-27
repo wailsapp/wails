@@ -56,6 +56,63 @@ func DidYouMean(name string, candidates []string) string {
 	return ""
 }
 
+// NearestNames returns up to three candidates near name, for a name that is not one:
+// what aliases maps it to first, as the name another toolkit gives a thing, then the
+// candidates a typo away, nearest first, then those that contain name or that name
+// contains, as date in date-picker. Case, underscores and spaces are ignored, and a
+// candidate that is name itself is never returned.
+func NearestNames(name string, candidates []string, aliases map[string]string) []string {
+	normal := func(text string) string {
+		return strings.NewReplacer("_", "-", " ", "-").Replace(strings.ToLower(strings.TrimSpace(text)))
+	}
+	key := normal(name)
+	if key == "" {
+		return nil
+	}
+	var near []string
+	add := func(candidate string) {
+		if candidate != "" && normal(candidate) != key && !slices.Contains(near, candidate) && len(near) < 3 {
+			near = append(near, candidate)
+		}
+	}
+	if alias, ok := aliases[key]; ok && slices.Contains(candidates, alias) {
+		add(alias)
+	}
+	limit := max(2, len([]rune(key))/3)
+	type typo struct {
+		name     string
+		distance int
+	}
+	var typos []typo
+	for _, candidate := range candidates {
+		if distance := editDistance(key, normal(candidate)); distance <= limit && 2*distance < len([]rune(key)) {
+			typos = append(typos, typo{candidate, distance})
+		}
+	}
+	slices.SortStableFunc(typos, func(a, b typo) int { return a.distance - b.distance })
+	for _, found := range typos {
+		add(found.name)
+	}
+	for _, candidate := range candidates {
+		if c := normal(candidate); len(c) >= 3 && (strings.Contains(key, c) || len(key) >= 3 && strings.Contains(c, key)) {
+			add(candidate)
+		}
+	}
+	return near
+}
+
+// DidYouMeanAny is the end of a message naming the names near: "; did you mean date?",
+// "; did you mean input or text?", or "" when there are none.
+func DidYouMeanAny(names []string) string {
+	switch len(names) {
+	case 0:
+		return ""
+	case 1:
+		return "; did you mean " + names[0] + "?"
+	}
+	return "; did you mean " + strings.Join(names[:len(names)-1], ", ") + " or " + names[len(names)-1] + "?"
+}
+
 // editDistance is the Levenshtein distance, counting a swap of neighbours as one.
 func editDistance(a, b string) int {
 	x, y := []rune(a), []rune(b)

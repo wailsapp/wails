@@ -12,10 +12,13 @@ import (
 	"io/fs"
 	"os"
 	"path"
+	"path/filepath"
 	"slices"
 	"sort"
 	"strings"
 
+	"github.com/wailsapp/wails/v3/internal/datalogic"
+	"github.com/wailsapp/wails/v3/internal/dataobject"
 	"github.com/wailsapp/wails/v3/internal/fluidui/uihost"
 	"github.com/wailsapp/wails/v3/internal/fluidui/viewdoc"
 	"github.com/wailsapp/wails/v3/pkg/application"
@@ -36,13 +39,47 @@ func main() {
 	width := flag.Int("width", 0, "window width for -shot; defaults to the view's")
 	height := flag.Int("height", 0, "window height for -shot; defaults to the view's")
 	held := flag.String("held", "", "print how many records of the -db file hold a value in this table.field")
-	database := flag.String("db", "", "the database file -held reads")
+	database := flag.String("db", "", "the database file -held, -export-csv and -import-csv read")
+	importFrom := flag.String("import-constructor", "", "convert the Constructor project in this folder into files of the -dir folder")
+	fix := flag.String("fix", "", "apply this fix, from -check -json, to the -view file")
+	fixView := flag.String("view", "", "the view file -fix changes")
+	fixProblem := flag.String("problem", "", "the problem -fix fixes, by its ID")
+	fixNode := flag.String("node", "", "the node -fix is about, when one problem there offers the fix")
+	fixWindow := flag.String("window", "", "the window -fix is about, when one problem there offers the fix")
+	fixValue := flag.String("value", "", "the words a -fix needs, such as an image's alternative text")
+	fixAll := flag.Bool("all", false, "apply -fix to every problem of its kind that offers it")
+	dataLogic := flag.String("data-logic", "", "check this data object's computed values and rules, and print its samples with them worked out, as JSON")
+	dataSamples := flag.String("data-samples", "", "make -count sample records for this data object, through its logic, and print them as JSON")
+	sampleCount := flag.Int("count", 5, "how many records -data-samples makes")
+	sampleDomain := flag.String("domain", "", "what the application is about, such as its name, for -data-samples")
+	dataInput := flag.Bool("stdin", false, "read -data-logic's data file from standard input, to try a change before it is written")
+	simulate := flag.String("simulate", "", "run one -write of this data object's records on the samples, through its checks and rules, and print what it did as JSON; nothing is written")
+	simulateWrite := flag.String("write", "save", "the write -simulate runs: create, update, save or delete")
+	simulateValues := flag.String("values", "{}", "the record's fields -simulate writes, as a JSON object; an update names the key and what changes")
+	simulateNow := flag.String("now", "", "the time -simulate runs at, as 2027-01-15 or 2027-01-15 09:30: what its defaults, stamps, rules and computed values read as now; the time of day when left out")
+	exportCSV := flag.String("export-csv", "", "print a CSV file of this data object's records, those of the -db file or else its samples, as JSON")
+	importCSV := flag.String("import-csv", "", "import the -csv file's rows into this data object's records, those of the -db file or else its samples, and print what it did as JSON")
+	csvFile := flag.String("csv", "-", "the CSV file -import-csv reads, or - for standard input")
 	flag.Parse()
 	files := os.DirFS(*folder)
 	var err error
 	switch {
+	case *importFrom != "":
+		err = runImport(*importFrom, *folder, *asJSON, os.Stdout)
+	case *fix != "":
+		err = runFix(*folder, *fixView, viewdoc.FixRequest{Problem: *fixProblem, Node: *fixNode, Window: *fixWindow, Fix: *fix, Value: *fixValue, All: *fixAll})
+	case *exportCSV != "":
+		err = runExportCSV(*folder, *exportCSV, *database, os.Stdout)
+	case *importCSV != "":
+		err = runImportCSV(*folder, *importCSV, *csvFile, *database, os.Stdin, os.Stdout)
 	case *held != "":
 		err = runHeld(*database, *held)
+	case *simulate != "":
+		err = runSimulate(*folder, *simulate, *simulateWrite, *simulateValues, *simulateNow, os.Stdout)
+	case *dataSamples != "":
+		err = runDataSamples(*folder, *dataSamples, *sampleCount, *sampleDomain, os.Stdout)
+	case *dataLogic != "":
+		err = runDataLogic(*folder, *dataLogic, *dataInput, os.Stdin, os.Stdout)
 	case *check:
 		err = runCheck(files, *asJSON)
 	case *list:
@@ -52,7 +89,7 @@ func main() {
 	case *eject != "":
 		err = runEject(files, *eject)
 	default:
-		err = errors.New("choose -check, -list, -shot, -eject or -held")
+		err = errors.New("choose -check, -fix, -list, -shot, -eject, -held, -data-logic, -data-samples, -simulate, -export-csv, -import-csv or -import-constructor")
 	}
 	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
@@ -80,19 +117,115 @@ func runHeld(path, target string) error {
 	return nil
 }
 
-// The severities of a finding. Only an error makes check fail.
+// The severities of a finding. Only an error makes check fail, and a note is worth
+// knowing but changes nothing.
 const (
-	severityError   = "error"
-	severityWarning = "warning"
+	severityError   = viewdoc.SeverityError
+	severityWarning = viewdoc.SeverityWarning
+	severityInfo    = viewdoc.SeverityInfo
 )
 
-// problem is one finding, in the file that needs changing.
+// problem is one finding, in the file that needs changing. The design checks' findings
+// have an ID, a code and the fixes -fix can apply.
 type problem struct {
-	File     string `json:"file"`
-	Node     string `json:"node,omitempty"`
-	Property string `json:"property,omitempty"`
-	Message  string `json:"message"`
-	Severity string `json:"severity"`
+	ID       string        `json:"id,omitempty"`
+	Code     string        `json:"code,omitempty"`
+	File     string        `json:"file"`
+	Window   string        `json:"window,omitempty"`
+	Node     string        `json:"node,omitempty"`
+	Property string        `json:"property,omitempty"`
+	Message  string        `json:"message"`
+	Severity string        `json:"severity"`
+	Fixes    []viewdoc.Fix `json:"fixes,omitempty"`
+}
+
+// designProblems are what the design checks find in a view file, such as a control a
+// screen reader cannot name. What compiling it says, the view's own load reports.
+func designProblems(files fs.FS, file string) []problem {
+	project, err := readView(files, file)
+	if err != nil {
+		return nil
+	}
+	var found []problem
+	for _, p := range viewdoc.CheckDesign(project, viewdoc.DesignOptions{Views: true, Data: files}) {
+		found = append(found, problem{ID: p.ID, Code: p.Code, File: file, Window: p.Window, Node: p.Node, Property: p.Property, Message: p.Message, Severity: p.Severity, Fixes: p.Fixes})
+	}
+	return found
+}
+
+func readView(files fs.FS, file string) (*viewdoc.Project, error) {
+	data, err := fs.ReadFile(files, file)
+	if err != nil {
+		return nil, err
+	}
+	var project viewdoc.Project
+	if err := json.Unmarshal(data, &project); err != nil {
+		return nil, err
+	}
+	return &project, nil
+}
+
+// fixResult is what -fix prints: what it did, and what is left in the view.
+type fixResult struct {
+	viewdoc.FixResult
+	File     string    `json:"file"`
+	Problems []problem `json:"problems"`
+}
+
+// runFix applies one fix to a view file and writes it back, formatted as Constructor
+// writes it.
+func runFix(folder, file string, request viewdoc.FixRequest) error {
+	if file == "" {
+		return errors.New("-fix needs the -view file it changes")
+	}
+	files := os.DirFS(folder)
+	project, err := readView(files, file)
+	if err != nil {
+		return err
+	}
+	next, result, err := viewdoc.ApplyFix(project, viewdoc.DesignOptions{Views: true, Data: files}, request)
+	if err != nil {
+		return err
+	}
+	data, err := json.MarshalIndent(next, "", "  ")
+	if err != nil {
+		return err
+	}
+	target := path.Join(folder, file)
+	info, err := os.Stat(target)
+	if err != nil {
+		return err
+	}
+	if err := replaceFile(target, append(data, '\n'), info.Mode().Perm()); err != nil {
+		return err
+	}
+	encoded, err := json.MarshalIndent(fixResult{FixResult: result, File: file, Problems: designProblems(files, file)}, "", "  ")
+	if err != nil {
+		return err
+	}
+	fmt.Println(string(encoded))
+	return nil
+}
+
+// replaceFile writes data beside path and renames it over path, so a write that fails
+// leaves the view as it was, and a watcher never reads half a file.
+func replaceFile(path string, data []byte, mode os.FileMode) error {
+	temporary, err := os.CreateTemp(filepath.Dir(path), ".fix-*")
+	if err != nil {
+		return err
+	}
+	defer os.Remove(temporary.Name())
+	if _, err := temporary.Write(data); err != nil {
+		temporary.Close()
+		return err
+	}
+	if err := temporary.Close(); err != nil {
+		return err
+	}
+	if err := os.Chmod(temporary.Name(), mode); err != nil {
+		return err
+	}
+	return os.Rename(temporary.Name(), path)
 }
 
 func fileProblem(file, message string) problem {
@@ -109,8 +242,11 @@ func diagnosticProblem(file string, diagnostic view.Diagnostic) problem {
 
 func (p problem) String() string {
 	line := p.File
-	if p.Severity == severityWarning {
+	switch p.Severity {
+	case severityWarning:
 		line = "warning: " + line
+	case severityInfo:
+		line = "note: " + line
 	}
 	if p.Node != "" {
 		line += " node " + p.Node
@@ -180,6 +316,7 @@ func runCheck(files fs.FS, asJSON bool) error {
 			problems = append(problems, fileProblem(file, err.Error()))
 		}
 	}
+	problems = append(problems, checkData(files)...)
 	views, err := fs.Glob(files, "*.view.json")
 	if err != nil {
 		return err
@@ -202,6 +339,7 @@ func runCheck(files fs.FS, asJSON bool) error {
 				problems = append(problems, diagnosticProblem(file, diagnostic))
 			}
 		}
+		problems = append(problems, designProblems(files, file)...)
 	}
 	if asJSON {
 		encoded, err := json.MarshalIndent(problems, "", "  ")
@@ -420,6 +558,11 @@ func runShot(files fs.FS, file, out string, dark bool, width, height int) error 
 	if err != nil {
 		return err
 	}
+	done, err := shotData(files, bindings)
+	if err != nil {
+		return err
+	}
+	defer done()
 	page, err := view.LoadView(files, file, bindings)
 	if err != nil {
 		return err
@@ -450,3 +593,69 @@ func runShot(files fs.FS, file, out string, dark bool, width, height int) error 
 	}
 	return nil
 }
+
+// checkData reads the data files as an application does, computed values and rules
+// included, so a mistake in one is found before the application runs into it.
+func checkData(files fs.FS) []problem {
+	paths, err := fs.Glob(files, path.Join(dataobject.Folder, "*"+dataobject.Extension))
+	if err != nil {
+		return []problem{fileProblem(dataobject.Folder, err.Error())}
+	}
+	var problems []problem
+	report := func(file string, err error) {
+		for _, line := range strings.Split(err.Error(), "\n") {
+			problems = append(problems, fileProblem(file, line))
+		}
+	}
+	var objects []*dataobject.Object
+	byName := map[string]string{}
+	for _, file := range paths {
+		content, err := fs.ReadFile(files, file)
+		var object *dataobject.Object
+		if err == nil {
+			object, err = dataobject.Parse(strings.TrimSuffix(path.Base(file), dataobject.Extension), content)
+		}
+		if err == nil {
+			err = object.Validate()
+		}
+		if err != nil {
+			report(file, err)
+			continue
+		}
+		objects = append(objects, object)
+		byName[object.File] = file
+	}
+	// A reference or a total reads other files, so what they say is checked together,
+	// and each problem is put on the file that has it.
+	if err := dataobject.Check(objects); err != nil {
+		for _, line := range strings.Split(err.Error(), "\n") {
+			at := dataobject.Folder
+			if name, _, found := strings.Cut(line, dataobject.Extension+": "); found && byName[name] != "" {
+				at = byName[name]
+			}
+			problems = append(problems, fileProblem(at, line))
+		}
+	}
+	set, _ := datalogic.CompileSet(objects)
+	for _, object := range objects {
+		if err := set.Problem(object.File); err != nil {
+			report(byName[object.File], err)
+		}
+	}
+	if err := datalogic.CheckRules(objects); err != nil {
+		for _, line := range strings.Split(err.Error(), "\n") {
+			problems = append(problems, fileProblem(dataobject.Folder, line))
+		}
+	}
+	// A rule that is written well but cannot do what it means is a warning: the file
+	// reads, and every write the rule follows would be undone.
+	for _, advice := range datalogic.AdviseRules(objects) {
+		problems = append(problems, problem{File: path.Join(dataobject.Folder, advice.Object+dataobject.Extension), Code: CodeRuleCreateLeavesOut,
+			Message: advice.Message, Severity: severityWarning})
+	}
+	return problems
+}
+
+// CodeRuleCreateLeavesOut is a rule creating a record without a field its object
+// requires.
+const CodeRuleCreateLeavesOut = "data.rule-create-leaves-out"

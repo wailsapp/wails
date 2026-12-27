@@ -4,7 +4,7 @@ import "fmt"
 
 func (ui *UI) topOverlay() *Widget {
 	for i := len(ui.overlays) - 1; i >= 0; i-- {
-		if w := ui.byID[ui.overlays[i]]; ui.visible(w) {
+		if w := ui.byID[ui.overlays[i]]; ui.visible(w) && !ui.raised[w.ID] {
 			return w
 		}
 	}
@@ -88,7 +88,7 @@ func (ui *UI) OpenOverlay(id string) error {
 		return nil
 	}
 	if isModalPanel(w) {
-		ui.layoutModalPanel(w, ui.Viewport)
+		ui.layoutModalPanel(w, ui.modalArea(w))
 	}
 	if anchoredPopover(w) {
 		if !ui.popoverAnchorAvailable(w) {
@@ -111,11 +111,16 @@ func (ui *UI) OpenOverlay(id string) error {
 	if !ui.visible(w) || !ui.enabled(w) || !ui.carouselAvailable(w) || anchoredPopover(w) && !ui.popoverAnchorAvailable(w) {
 		return ui.CloseOverlay(id)
 	}
+	// Opening moves focus by code: with QuietProgrammaticFocus the first
+	// control gets the focus ring, not its tooltip.
+	quiet := ui.quietFocusTooltip
+	ui.quietFocusTooltip = quiet || ui.QuietProgrammaticFocus
+	defer func() { ui.quietFocusTooltip = quiet }()
 	if ui.focusModalPanel(w) {
 		return nil
 	}
 	for _, child := range ui.focusOrder() {
-		if ui.descendant(child, id) && ui.tabStop(child) {
+		if ui.descendant(child, id) && ui.inTabOrder(child) {
 			ui.setFocus(child, true)
 			return nil
 		}
@@ -185,7 +190,7 @@ func (ui *UI) CloseOverlay(id string) error {
 
 func (ui *UI) overlayPointerDown(x, y float64) bool {
 	w := ui.topOverlay()
-	if w == nil || w.Kind == HoverCardKind || ui.containsPoint(w, x, y) || ui.comboboxAnchorContains(w, x, y) {
+	if w == nil || w.Kind == HoverCardKind || ui.containsPoint(w, x, y) || ui.comboboxAnchorContains(w, x, y) || ui.raisedTakesPress(w, x, y) {
 		return false
 	}
 	if hit := ui.hit(x, y); hit != nil && ui.inGuide(hit) {
@@ -205,6 +210,13 @@ func (ui *UI) overlayKey(key Key) bool {
 	if w := ui.tooltipOwner(); w != nil {
 		ui.dismissTooltip(w)
 		return true
+	}
+	if ui.raisedOnTop() {
+		// A layer raised on top: its owner takes Escape (OnKey), unless
+		// focus is in the overlay below it, which closes as usual.
+		if top := ui.topOverlay(); top == nil || !ui.overlayHasFocus(top.ID) {
+			return false
+		}
 	}
 	if w := ui.topOverlay(); w != nil {
 		_ = ui.CloseOverlay(w.ID)

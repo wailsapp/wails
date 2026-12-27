@@ -1,0 +1,24 @@
+page flex "" (laid out)
+  data-contact flex "" (hidden)
+  row_1 flex "" (laid out)
+    sidebar_1 flex "" (laid out)
+      heading_1 custom "Contacts" (laid out)
+      label_1 custom "Search contacts" (laid out)
+      search_1 input "" (laid out)
+      list_1-group flex "" (laid out)
+        list_1-heading custom "Contacts" (laid out)
+        list_1 flex "" (laid out) shows "Ada Lovelace | Grace Hopper | Katherine Johnson | Linus Torvalds"
+    column_1 flex "" (laid out)
+      heading_2 custom "Details" (laid out)
+      text_1 custom "Choose a contact on the left to open it in the form below, where Save contact updates it. Search narrows the list and the table to the contacts that match." (laid out)
+      table_1-group flex "" (laid out)
+        table_1-heading custom "Contacts" (laid out)
+        table_1 flex "" (laid out) shows "Name | Email | Phone | Company | Notes | Ada Lovelace | ada@example.com | 555-0100 | Analytical Engines | Prefers email…"
+      database-form_1 flex "" (laid out)
+        database-form_1-heading custom "Contact details" (laid out)
+        database-form_1-name flex "" (laid out) shows "Name *"
+        database-form_1-email flex "" (laid out) shows "Email"
+        database-form_1-phone flex "" (laid out) shows "Phone"
+        database-form_1-company flex "" (laid out) shows "Company"
+        database-form_1-notes flex "" (laid out) shows "Notes"
+        database-form_1-submit button "Save contact" (laid out)

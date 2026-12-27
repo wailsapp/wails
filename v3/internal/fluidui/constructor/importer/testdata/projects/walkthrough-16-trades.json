@@ -1,0 +1,526 @@
+{
+  "config": {},
+  "database": {
+    "tables": [
+      {
+        "columns": [
+          {
+            "name": "name",
+            "type": "text"
+          },
+          {
+            "name": "email",
+            "type": "text"
+          },
+          {
+            "name": "phone",
+            "type": "text"
+          },
+          {
+            "name": "address",
+            "type": "text"
+          }
+        ],
+        "id": "customers",
+        "sampleRows": [
+          {
+            "name": "Ada Lovelace",
+            "email": "ada.lovelace@example.com",
+            "phone": "07700 900001",
+            "address": "31 Church Street"
+          },
+          {
+            "name": "Grace Hopper",
+            "email": "grace.hopper@example.com",
+            "phone": "07700 900002",
+            "address": "12 High Street"
+          },
+          {
+            "name": "Alan Turing",
+            "email": "alan.turing@example.com",
+            "phone": "07700 900003",
+            "address": "4 Station Road"
+          },
+          {
+            "name": "Katherine Johnson",
+            "email": "katherine.johnson@example.com",
+            "phone": "07700 900004",
+            "address": "88 Park Lane"
+          },
+          {
+            "name": "Linus Torvalds",
+            "email": "linus.torvalds@example.com",
+            "phone": "07700 900005",
+            "address": "7 Mill Road"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "customer",
+            "references": "customers",
+            "type": "reference"
+          },
+          {
+            "name": "title",
+            "type": "text"
+          },
+          {
+            "choices": [
+              "Draft",
+              "Sent",
+              "Accepted",
+              "Declined"
+            ],
+            "default": "Draft",
+            "name": "status",
+            "type": "text"
+          },
+          {
+            "default": "now",
+            "name": "issued_on",
+            "type": "date"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "sum(quote_items.quantity * quote_items.unit_price)",
+            "name": "total"
+          }
+        ],
+        "id": "quotes",
+        "sampleRows": [
+          {
+            "customer": 1,
+            "title": "INV-1001",
+            "status": "Draft",
+            "issued_on": "2026-03-18"
+          },
+          {
+            "customer": 2,
+            "title": "INV-1002",
+            "status": "Sent",
+            "issued_on": "2026-03-15"
+          },
+          {
+            "customer": 1,
+            "title": "INV-1003",
+            "status": "Accepted",
+            "issued_on": "2026-02-11"
+          },
+          {
+            "customer": 3,
+            "title": "INV-1004",
+            "status": "Declined",
+            "issued_on": "2026-01-15"
+          },
+          {
+            "customer": 2,
+            "title": "INV-1005",
+            "status": "Draft",
+            "issued_on": "2025-12-18"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "quote",
+            "references": "quotes",
+            "type": "reference"
+          },
+          {
+            "name": "description",
+            "type": "text"
+          },
+          {
+            "default": "1",
+            "min": 1,
+            "name": "quantity",
+            "type": "integer"
+          },
+          {
+            "format": "money",
+            "min": 0,
+            "name": "unit_price",
+            "type": "real"
+          }
+        ],
+        "id": "quote_items",
+        "sampleRows": [
+          {
+            "quote": 1,
+            "description": "Ready to ship once tests pass.",
+            "quantity": 14,
+            "unit_price": 24.99
+          },
+          {
+            "quote": 1,
+            "description": "Discussed in Monday's meeting.",
+            "quantity": 3,
+            "unit_price": 12.5
+          },
+          {
+            "quote": 1,
+            "description": "Low priority, but nice to have.",
+            "quantity": 22,
+            "unit_price": 39
+          },
+          {
+            "quote": 2,
+            "description": "Short and to the point.",
+            "quantity": 7,
+            "unit_price": 89
+          },
+          {
+            "quote": 3,
+            "description": "Needs a second look before Friday.",
+            "quantity": 1,
+            "unit_price": 45
+          },
+          {
+            "quote": 3,
+            "description": "Waiting on feedback from the team.",
+            "quantity": 11,
+            "unit_price": 129
+          },
+          {
+            "quote": 3,
+            "description": "Ready to ship once tests pass. 2",
+            "quantity": 5,
+            "unit_price": 59.99
+          },
+          {
+            "quote": 4,
+            "description": "Discussed in Monday's meeting. 2",
+            "quantity": 18,
+            "unit_price": 19.99
+          },
+          {
+            "quote": 4,
+            "description": "Low priority, but nice to have. 2",
+            "quantity": 2,
+            "unit_price": 8.5
+          },
+          {
+            "quote": 5,
+            "description": "Short and to the point. 2",
+            "quantity": 9,
+            "unit_price": 199
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "customer",
+            "references": "customers",
+            "type": "reference"
+          },
+          {
+            "name": "quote",
+            "references": "quotes",
+            "type": "reference"
+          },
+          {
+            "name": "title",
+            "type": "text"
+          },
+          {
+            "name": "scheduled_on",
+            "type": "date"
+          },
+          {
+            "choices": [
+              "Scheduled",
+              "In progress",
+              "Done",
+              "Cancelled"
+            ],
+            "default": "Scheduled",
+            "name": "status",
+            "type": "text"
+          }
+        ],
+        "id": "jobs",
+        "sampleRows": [
+          {
+            "customer": 1,
+            "quote": 1,
+            "title": "Atlas",
+            "scheduled_on": "2026-03-18",
+            "status": "Scheduled"
+          },
+          {
+            "customer": 2,
+            "quote": 2,
+            "title": "Beacon",
+            "scheduled_on": "2026-03-18",
+            "status": "In progress"
+          },
+          {
+            "customer": 1,
+            "quote": 1,
+            "title": "Cedar",
+            "scheduled_on": "2026-03-19",
+            "status": "Done"
+          },
+          {
+            "customer": 3,
+            "quote": 4,
+            "title": "Delta",
+            "scheduled_on": "2026-03-19",
+            "status": "Cancelled"
+          },
+          {
+            "customer": 2,
+            "quote": 5,
+            "title": "Ember",
+            "scheduled_on": "2026-03-20",
+            "status": "In progress"
+          },
+          {
+            "customer": 1,
+            "quote": 3,
+            "title": "Falcon",
+            "scheduled_on": "2026-03-20",
+            "status": "Done"
+          },
+          {
+            "customer": 1,
+            "quote": 3,
+            "title": "Granite",
+            "scheduled_on": "2026-03-21",
+            "status": "Cancelled"
+          },
+          {
+            "customer": 3,
+            "quote": 4,
+            "title": "Harbor",
+            "scheduled_on": "2026-03-21",
+            "status": "Done"
+          },
+          {
+            "customer": 2,
+            "quote": 2,
+            "title": "Iris",
+            "scheduled_on": "2026-03-22",
+            "status": "In progress"
+          },
+          {
+            "customer": 1,
+            "quote": 1,
+            "title": "Juniper",
+            "scheduled_on": "2026-03-22",
+            "status": "Done"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "customer",
+            "references": "customers",
+            "type": "reference"
+          },
+          {
+            "name": "job",
+            "references": "jobs",
+            "type": "reference"
+          },
+          {
+            "default": "now",
+            "name": "issued_on",
+            "type": "date"
+          },
+          {
+            "default": "issued_on + 30d",
+            "name": "due_on",
+            "type": "date"
+          },
+          {
+            "format": "money",
+            "min": 0,
+            "name": "total",
+            "type": "real"
+          }
+        ],
+        "id": "invoices",
+        "sampleRows": [
+          {
+            "customer": 2,
+            "job": 2,
+            "issued_on": "2026-03-18",
+            "due_on": "2026-04-17",
+            "total": 9.5
+          },
+          {
+            "customer": 1,
+            "job": 1,
+            "issued_on": "2026-03-15",
+            "due_on": "2026-04-14",
+            "total": 46.75
+          },
+          {
+            "customer": 3,
+            "job": 4,
+            "issued_on": "2026-02-11",
+            "due_on": "2026-03-13",
+            "total": 84
+          },
+          {
+            "customer": 2,
+            "job": 5,
+            "issued_on": "2026-01-15",
+            "due_on": "2026-02-14",
+            "total": 121.25
+          },
+          {
+            "customer": 1,
+            "job": 3,
+            "issued_on": "2025-12-18",
+            "due_on": "2026-01-17",
+            "total": 157.5
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "invoice",
+            "references": "invoices",
+            "type": "reference"
+          },
+          {
+            "format": "money",
+            "min": 0,
+            "name": "amount",
+            "type": "real"
+          },
+          {
+            "default": "now",
+            "name": "paid_on",
+            "type": "date"
+          }
+        ],
+        "id": "payments",
+        "sampleRows": [
+          {
+            "invoice": 1,
+            "amount": 9.5,
+            "paid_on": "2026-03-18"
+          },
+          {
+            "invoice": 1,
+            "amount": 46.75,
+            "paid_on": "2026-03-15"
+          },
+          {
+            "invoice": 1,
+            "amount": 84,
+            "paid_on": "2026-02-11"
+          },
+          {
+            "invoice": 2,
+            "amount": 121.25,
+            "paid_on": "2026-01-15"
+          },
+          {
+            "invoice": 3,
+            "amount": 157.5,
+            "paid_on": "2025-12-18"
+          },
+          {
+            "invoice": 3,
+            "amount": 194.75,
+            "paid_on": "2025-11-20"
+          },
+          {
+            "invoice": 3,
+            "amount": 42,
+            "paid_on": "2025-10-23"
+          },
+          {
+            "invoice": 4,
+            "amount": 79.25,
+            "paid_on": "2025-09-24"
+          },
+          {
+            "invoice": 4,
+            "amount": 115.5,
+            "paid_on": "2025-08-27"
+          },
+          {
+            "invoice": 5,
+            "amount": 152.75,
+            "paid_on": "2025-07-30"
+          }
+        ]
+      }
+    ]
+  },
+  "events": [],
+  "menus": [],
+  "name": "Trades business",
+  "rules": [],
+  "services": [],
+  "theme": {
+    "accent": "#5268e8",
+    "radius": 8
+  },
+  "version": 1,
+  "windows": [
+    {
+      "centered": true,
+      "height": 600,
+      "id": "main",
+      "kind": "main",
+      "main": true,
+      "name": "Main",
+      "resizable": true,
+      "root": {
+        "children": [
+          {
+            "id": "heading",
+            "name": "Heading",
+            "props": {
+              "level": 1,
+              "size": "2",
+              "text": "Trades business"
+            },
+            "type": "heading"
+          },
+          {
+            "id": "table_1",
+            "name": "Quotes table",
+            "props": {
+              "columns": [],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "Total per quote",
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortDesc": false,
+              "source": "quotes",
+              "striped": false
+            },
+            "type": "table"
+          }
+        ],
+        "id": "page",
+        "name": "Page",
+        "props": {
+          "gap": "16px",
+          "padding": "32px"
+        },
+        "type": "page"
+      },
+      "title": "Trades business",
+      "width": 800
+    }
+  ]
+}

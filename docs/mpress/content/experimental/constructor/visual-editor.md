@@ -70,6 +70,39 @@ Select the Save button and open Properties in the Inspector. **Events** shows th
 `click` runs `preferences.save`, and **Bindings** connects properties to Go state, so
 you can wire up an interface without touching JSON.
 
+**Edit data in the Data and Rules tabs.** The Inspector's **Data** tab edits the project's data objects, the files in `views/data/`,
+and writes what `wails3 edit data` writes. **New object** takes a name, offers the fields an
+object of that name usually has, and makes it in one step, or takes fields after a colon.
+Each object lists its fields, and a field's page has its label, type and key, and these
+sections:
+
+- the checks: a text field's choices and the most characters it may hold, a number's
+  bounds, and **No two records share it**;
+- what a new record starts with, typed or chosen from now, today, the choices, or yes and
+  no, and **Set to now on every change**;
+- a money field's currency, and for a field with choices, **Only moves forward through its
+  choices**;
+- **Holds a record of**, which makes the field a reference to another object, and **Shows**,
+  which of that object's fields stands for the record. A field named after another object,
+  such as a line's customer, offers **Make it a reference to Customer** in one press. Taking
+  a reference away is refused while a computed value reads through it;
+- **Used by**: every view, computed value and rule that names the field, with a
+  **Go to rule** button for each rule. Remove is off while anything does.
+
+The object itself has its locale, its computed values with the ones its fields and the
+records that refer to it suggest, its samples with **Suggest samples**, which adds five that
+fit, and its schedules, each read as a sentence. It lists the links its records pick many
+through, such as **Picks many Course records through Enrolment**, each opening the link
+object, whose page says what it links, and **Link to…** makes a new link object to another
+object. With a form on a data-source selected, the Inspector's **Form** tab lists the fields
+it saves and the control that edits each, offers **Add …** for each field it leaves out, and
+**Pick many: Courses** for each link it does not pick through yet. Each adds the control
+`wails3 edit data scaffold` would write, before the form's buttons. The **Rules** tab, beside **Data**, holds the object's rules, each as a sentence
+with the controls that set it off.
+[A notes app from a data file](/experimental/constructor/notes-app/) says what each of these
+does. Each change is one step of Undo, and one the application would refuse is not written
+and says why.
+
 ## Debug with the Timeline
 
 Run records what the application does, and the Console says so. Open the **Timeline** tab

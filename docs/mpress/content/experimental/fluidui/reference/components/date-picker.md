@@ -61,7 +61,11 @@ type DatePickerOptions struct {
 	Calendar CalendarOptions
 	Format   func(CalendarSelection) string
 	KeepOpen bool
-	// contains filtered or unexported fields
+	// Clearable shows a small Clear button at the trigger's end while a date
+	// is chosen and the calendar isn't Required, so a mouse can empty the
+	// field too (date_picker_clear.go).
+	Clearable bool
+
 }
 ```
 

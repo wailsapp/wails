@@ -1,0 +1,528 @@
+{
+  "config": {},
+  "database": {
+    "tables": [
+      {
+        "columns": [
+          {
+            "name": "name",
+            "type": "text"
+          },
+          {
+            "name": "email",
+            "type": "text"
+          },
+          {
+            "name": "phone",
+            "type": "text"
+          },
+          {
+            "name": "address",
+            "type": "text"
+          }
+        ],
+        "id": "customers",
+        "sampleRows": [
+          {
+            "name": "Northwind Ltd",
+            "email": "it@northwind.example",
+            "phone": "020 7946 0011",
+            "address": "1 High St, London"
+          },
+          {
+            "name": "Bluebird Cafe",
+            "email": "owner@bluebird.example",
+            "phone": "0161 496 0022",
+            "address": "8 Mill Lane, Manchester"
+          },
+          {
+            "name": "Kestrel Legal",
+            "email": "office@kestrel.example",
+            "phone": "0113 496 0033",
+            "address": "22 Park Row, Leeds"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "name",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "name": "email",
+            "type": "text",
+            "unique": true
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "count(tickets where status != 'Resolved' and status != 'Closed')",
+            "label": "Open tickets",
+            "name": "open_tickets"
+          }
+        ],
+        "id": "support_agents",
+        "sampleRows": [
+          {
+            "name": "Priya Shah",
+            "email": "priya@helpdesk.example"
+          },
+          {
+            "name": "Tom Becker",
+            "email": "tom@helpdesk.example"
+          },
+          {
+            "name": "Ana Ruiz",
+            "email": "ana@helpdesk.example"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "name",
+            "required": true,
+            "type": "text",
+            "unique": true
+          },
+          {
+            "min": 1,
+            "name": "sla_hours",
+            "required": true,
+            "type": "real"
+          }
+        ],
+        "id": "priorities",
+        "sampleRows": [
+          {
+            "name": "Urgent",
+            "sla_hours": 2
+          },
+          {
+            "name": "High",
+            "sla_hours": 4
+          },
+          {
+            "name": "Normal",
+            "sla_hours": 8
+          },
+          {
+            "name": "Low",
+            "sla_hours": 24
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "subject",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "name": "customer",
+            "references": "customers",
+            "required": true,
+            "type": "reference"
+          },
+          {
+            "name": "agent",
+            "references": "support_agents",
+            "type": "reference"
+          },
+          {
+            "name": "priority",
+            "references": "priorities",
+            "required": true,
+            "type": "reference"
+          },
+          {
+            "choices": [
+              "New",
+              "Open",
+              "Waiting",
+              "Resolved",
+              "Closed"
+            ],
+            "default": "New",
+            "name": "status",
+            "type": "text"
+          },
+          {
+            "default": "now",
+            "name": "created_at",
+            "type": "datetime"
+          },
+          {
+            "name": "first_response_at",
+            "type": "datetime"
+          },
+          {
+            "default": "0",
+            "min": 0,
+            "name": "reopened_count",
+            "type": "integer"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "add_hours(created_at, priority.sla_hours)",
+            "label": "First response due",
+            "name": "first_response_due"
+          },
+          {
+            "computed": "if(first_response_at, hours(created_at, first_response_at) \u003e priority.sla_hours, hours(created_at, now.datetime) \u003e priority.sla_hours)",
+            "label": "SLA breached",
+            "name": "breached"
+          }
+        ],
+        "id": "tickets",
+        "sampleRows": [
+          {
+            "subject": "VPN drops every hour",
+            "customer": 1,
+            "agent": 1,
+            "priority": 1,
+            "status": "Open",
+            "created_at": "2026-03-18T07:00:00",
+            "reopened_count": 0
+          },
+          {
+            "subject": "Printer offline",
+            "customer": 2,
+            "agent": 2,
+            "priority": 3,
+            "status": "New",
+            "created_at": "2026-03-18T09:00:00",
+            "reopened_count": 0
+          },
+          {
+            "subject": "Password reset",
+            "customer": 3,
+            "agent": 3,
+            "priority": 2,
+            "status": "Resolved",
+            "created_at": "2026-03-17T14:00:00",
+            "first_response_at": "2026-03-17T15:00:00",
+            "reopened_count": 0
+          },
+          {
+            "subject": "Email bounces",
+            "customer": 1,
+            "agent": 1,
+            "priority": 2,
+            "status": "Waiting",
+            "created_at": "2026-03-17T09:00:00",
+            "first_response_at": "2026-03-17T15:30:00",
+            "reopened_count": 0
+          },
+          {
+            "subject": "New laptop setup",
+            "customer": 2,
+            "priority": 4,
+            "status": "New",
+            "created_at": "2026-03-18T08:00:00",
+            "reopened_count": 0
+          },
+          {
+            "subject": "Invoice portal error",
+            "customer": 3,
+            "agent": 2,
+            "priority": 1,
+            "status": "Open",
+            "created_at": "2026-03-16T10:00:00",
+            "first_response_at": "2026-03-16T10:45:00",
+            "reopened_count": 1
+          },
+          {
+            "subject": "Shared drive slow",
+            "customer": 1,
+            "agent": 3,
+            "priority": 3,
+            "status": "Closed",
+            "created_at": "2026-03-10T09:00:00",
+            "first_response_at": "2026-03-10T11:00:00",
+            "reopened_count": 2
+          }
+        ]
+      }
+    ]
+  },
+  "events": [],
+  "menus": [],
+  "name": "Blank",
+  "rules": [],
+  "services": [],
+  "theme": {
+    "accent": "#5268e8",
+    "radius": 8
+  },
+  "version": 1,
+  "windows": [
+    {
+      "centered": true,
+      "height": 600,
+      "id": "main",
+      "kind": "main",
+      "main": true,
+      "name": "Main",
+      "resizable": true,
+      "root": {
+        "children": [
+          {
+            "id": "heading",
+            "name": "Heading",
+            "props": {
+              "level": 1,
+              "size": "2",
+              "text": "Blank"
+            },
+            "type": "heading"
+          },
+          {
+            "children": [
+              {
+                "id": "stat_1",
+                "name": "Open tickets stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "count",
+                    "source": "tickets",
+                    "where": "status != 'Resolved' and status != 'Closed'"
+                  },
+                  "label": "Open tickets",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_2",
+                "name": "SLA breached tickets stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "count",
+                    "source": "tickets",
+                    "where": "breached"
+                  },
+                  "label": "SLA breached tickets",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_3",
+                "name": "Times reopened stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "sum",
+                    "column": "reopened_count",
+                    "source": "tickets"
+                  },
+                  "label": "Times reopened",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              }
+            ],
+            "id": "grid_1",
+            "name": "Grid",
+            "props": {
+              "align": "stretch",
+              "columns": 3,
+              "gap": "12px",
+              "padding": "0"
+            },
+            "type": "grid"
+          },
+          {
+            "id": "table_1",
+            "name": "Tickets table",
+            "props": {
+              "columns": [
+                "Subject",
+                "Customer",
+                "Agent",
+                "Priority",
+                "Status",
+                "Created at",
+                "Response due = first_response_due"
+              ],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "All tickets",
+              "highlight": [
+                {
+                  "label": "SLA breached",
+                  "tone": "danger",
+                  "where": "breached"
+                }
+              ],
+              "rowActionIcons": {
+                "open": "play"
+              },
+              "rowActions": [
+                "open = Open",
+                "waiting = Waiting",
+                "resolved = Resolved",
+                "closed = Closed",
+                "reopen = Reopen"
+              ],
+              "rowActionsSet": {
+                "closed": {
+                  "status": "'Closed'"
+                },
+                "open": {
+                  "first_response_at": "if(first_response_at, first_response_at, now.datetime)",
+                  "status": "'Open'"
+                },
+                "reopen": {
+                  "reopened_count": "reopened_count + 1",
+                  "status": "'Open'"
+                },
+                "resolved": {
+                  "status": "'Resolved'"
+                },
+                "waiting": {
+                  "status": "'Waiting'"
+                }
+              },
+              "rowActionsShowWhen": {
+                "closed": "status = 'Resolved'",
+                "open": "status = 'New' or status = 'Waiting'",
+                "reopen": "status = 'Resolved' or status = 'Closed'",
+                "resolved": "status = 'Open' or status = 'Waiting'",
+                "waiting": "status = 'Open'"
+              },
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortDesc": false,
+              "source": "tickets",
+              "striped": false
+            },
+            "type": "table"
+          },
+          {
+            "id": "table_2",
+            "name": "Tickets table 2",
+            "props": {
+              "columns": [
+                "Subject",
+                "Customer",
+                "Agent",
+                "Priority",
+                "Status",
+                "Created at",
+                "First response at"
+              ],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "SLA breached tickets",
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortDesc": false,
+              "source": "tickets",
+              "striped": false,
+              "where": "breached"
+            },
+            "type": "table"
+          },
+          {
+            "id": "table_3",
+            "name": "Support agents table",
+            "props": {
+              "columns": [
+                "Agent = name",
+                "Open tickets"
+              ],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "Open tickets per agent",
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "open_tickets",
+              "sortDesc": true,
+              "source": "support_agents",
+              "striped": false
+            },
+            "type": "table"
+          },
+          {
+            "id": "database-form_1",
+            "name": "Tickets form",
+            "props": {
+              "gap": "12px",
+              "hideSelfFilling": true,
+              "prefill": true,
+              "source": "tickets",
+              "submitLabel": "Create",
+              "title": "New ticket"
+            },
+            "type": "database-form"
+          },
+          {
+            "id": "database-form_2",
+            "name": "Customers form",
+            "props": {
+              "gap": "12px",
+              "hideSelfFilling": true,
+              "prefill": true,
+              "source": "customers",
+              "submitLabel": "Add customer",
+              "title": "New customer"
+            },
+            "type": "database-form"
+          },
+          {
+            "id": "database-form_3",
+            "name": "Support agents form",
+            "props": {
+              "gap": "12px",
+              "hideSelfFilling": true,
+              "prefill": true,
+              "source": "support_agents",
+              "submitLabel": "Add support agent",
+              "title": "New support agent"
+            },
+            "type": "database-form"
+          },
+          {
+            "id": "database-form_4",
+            "name": "Priorities form",
+            "props": {
+              "gap": "12px",
+              "hideSelfFilling": true,
+              "prefill": true,
+              "source": "priorities",
+              "submitLabel": "Add priority",
+              "title": "New priority"
+            },
+            "type": "database-form"
+          }
+        ],
+        "id": "page",
+        "name": "Page",
+        "props": {
+          "gap": "16px",
+          "padding": "32px"
+        },
+        "type": "page"
+      },
+      "title": "Blank",
+      "width": 800
+    }
+  ]
+}

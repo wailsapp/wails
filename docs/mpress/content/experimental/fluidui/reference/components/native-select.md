@@ -69,8 +69,14 @@ type SelectOption struct {
 	// the whole menu tree so Click and Change identify a single item.
 	Children     []SelectOption
 	SubmenuWidth float64
-	Shortcut     string
-	Inset        bool
+	// Shortcut is shown at the item's end, "Ctrl+N" or "⌘⇧S"; while the menu is
+	// open, pressing it chooses the item (menu_shortcut.go).
+	Shortcut string
+	Inset    bool
+	// Detail is muted secondary text after the label, such as the
+	// expression a preset writes (menu_detail.go). Filtering and walkthrough
+	// paths read Label only.
+	Detail string
 }
 ```
 

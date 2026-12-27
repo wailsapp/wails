@@ -96,6 +96,7 @@ The implementation provides AT-SPI `Accessible`, `Application`, `Component`,
 | --- | --- |
 | Button, checkbox, radio, slider, progress, text, group | Push button, check box, radio button, slider, progress bar, label, panel roles |
 | Switch | Check box role with checked state |
+| Heading, menu bar, menu bar item, list box, option, status | Heading (with a `level` attribute), menu bar, menu, list box, list item and status bar roles |
 | Name, description, application widget ID | Accessible properties |
 | Parent and reading order | Parent references, indexed children, bulk cache |
 | Disabled, focused, offscreen, busy, invalid | Enabled/sensitive, focused, showing, busy, invalid-entry states |

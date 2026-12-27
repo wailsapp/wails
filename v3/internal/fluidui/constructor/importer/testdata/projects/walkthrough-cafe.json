@@ -1,0 +1,613 @@
+{
+  "config": {
+    "currency": "GBP"
+  },
+  "database": {
+    "tables": [
+      {
+        "columns": [
+          {
+            "name": "label",
+            "required": true,
+            "type": "text",
+            "unique": true
+          },
+          {
+            "default": "2",
+            "min": 1,
+            "name": "seats",
+            "type": "integer"
+          }
+        ],
+        "id": "tables",
+        "sampleRows": [
+          {
+            "label": "Table 1",
+            "seats": 2
+          },
+          {
+            "label": "Table 2",
+            "seats": 4
+          },
+          {
+            "label": "Table 3",
+            "seats": 2
+          },
+          {
+            "label": "Table 4",
+            "seats": 6
+          },
+          {
+            "label": "Table 5",
+            "seats": 4
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "name",
+            "required": true,
+            "type": "text",
+            "unique": true
+          },
+          {
+            "name": "category",
+            "type": "text"
+          },
+          {
+            "format": "money",
+            "min": 0,
+            "name": "price",
+            "required": true,
+            "type": "real"
+          }
+        ],
+        "id": "menu_items",
+        "sampleRows": [
+          {
+            "name": "Flat white",
+            "category": "Coffee",
+            "price": 3.4
+          },
+          {
+            "name": "English breakfast tea",
+            "category": "Tea",
+            "price": 2.6
+          },
+          {
+            "name": "Avocado toast",
+            "category": "Food",
+            "price": 8.5
+          },
+          {
+            "name": "Carrot cake",
+            "category": "Cakes",
+            "price": 3.9
+          },
+          {
+            "name": "Lemonade",
+            "category": "Soft drinks",
+            "price": 2.95
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "guest",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "name": "phone",
+            "type": "text"
+          },
+          {
+            "min": 1,
+            "name": "party_size",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "name": "table",
+            "references": "tables",
+            "required": true,
+            "type": "reference"
+          },
+          {
+            "name": "starts_at",
+            "required": true,
+            "type": "datetime"
+          },
+          {
+            "choices": [
+              "Booked",
+              "Seated",
+              "Completed",
+              "No-show",
+              "Cancelled"
+            ],
+            "default": "Booked",
+            "name": "status",
+            "type": "text"
+          }
+        ],
+        "id": "bookings",
+        "sampleRows": [
+          {
+            "guest": "Ada Lovelace",
+            "phone": "07700 900001",
+            "party_size": 2,
+            "table": 2,
+            "starts_at": "2026-03-19 09:15:00",
+            "status": "Booked"
+          },
+          {
+            "guest": "Grace Hopper",
+            "phone": "07700 900002",
+            "party_size": 4,
+            "table": 2,
+            "starts_at": "2026-03-18 10:15:00",
+            "status": "Seated"
+          },
+          {
+            "guest": "Alan Turing",
+            "phone": "07700 900003",
+            "party_size": 2,
+            "table": 1,
+            "starts_at": "2026-03-16 11:00:00",
+            "status": "No-show"
+          },
+          {
+            "guest": "Katherine Johnson",
+            "phone": "07700 900004",
+            "party_size": 3,
+            "table": 4,
+            "starts_at": "2026-03-12 16:45:00",
+            "status": "Completed"
+          },
+          {
+            "guest": "Linus Torvalds",
+            "phone": "07700 900005",
+            "party_size": 2,
+            "table": 2,
+            "starts_at": "2026-03-21 10:30:00",
+            "status": "Cancelled"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "table",
+            "references": "tables",
+            "type": "reference"
+          },
+          {
+            "name": "booking",
+            "references": "bookings",
+            "type": "reference"
+          },
+          {
+            "default": "now",
+            "name": "ordered_at",
+            "type": "datetime"
+          },
+          {
+            "choices": [
+              "Open",
+              "Paid"
+            ],
+            "default": "Open",
+            "name": "status",
+            "type": "text"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "sum(order_lines.qty_times_unit_price)",
+            "name": "total_qty_times_unit_price"
+          }
+        ],
+        "id": "orders",
+        "sampleRows": [
+          {
+            "table": 2,
+            "booking": 2,
+            "ordered_at": "2026-03-18 10:25:00",
+            "status": "Open"
+          },
+          {
+            "table": 4,
+            "booking": 4,
+            "ordered_at": "2026-03-12 17:10:00",
+            "status": "Paid"
+          },
+          {
+            "table": 1,
+            "ordered_at": "2026-03-18 10:15:00",
+            "status": "Paid"
+          },
+          {
+            "table": 1,
+            "ordered_at": "2026-03-17 16:45:00",
+            "status": "Paid"
+          },
+          {
+            "table": 2,
+            "ordered_at": "2026-03-17 10:30:00",
+            "status": "Paid"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "order",
+            "references": "orders",
+            "required": true,
+            "type": "reference"
+          },
+          {
+            "name": "item",
+            "references": "menu_items",
+            "required": true,
+            "type": "reference"
+          },
+          {
+            "default": "1",
+            "min": 1,
+            "name": "qty",
+            "type": "integer"
+          },
+          {
+            "default": "item.price",
+            "name": "unit_price",
+            "type": "real"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "qty * unit_price",
+            "name": "qty_times_unit_price"
+          }
+        ],
+        "id": "order_lines",
+        "sampleRows": [
+          {
+            "order": 2,
+            "item": 3,
+            "qty": 1,
+            "unit_price": 8.5
+          },
+          {
+            "order": 1,
+            "item": 2,
+            "qty": 2,
+            "unit_price": 2.6
+          },
+          {
+            "order": 1,
+            "item": 1,
+            "qty": 1,
+            "unit_price": 3.4
+          },
+          {
+            "order": 3,
+            "item": 1,
+            "qty": 3,
+            "unit_price": 3.4
+          },
+          {
+            "order": 2,
+            "item": 3,
+            "qty": 1,
+            "unit_price": 8.5
+          }
+        ]
+      }
+    ]
+  },
+  "events": [],
+  "menus": [],
+  "name": "Café",
+  "rules": [],
+  "services": [],
+  "theme": {
+    "accent": "#5268e8",
+    "radius": 8
+  },
+  "version": 1,
+  "windows": [
+    {
+      "centered": true,
+      "height": 600,
+      "id": "main",
+      "kind": "main",
+      "main": true,
+      "name": "Main",
+      "resizable": true,
+      "root": {
+        "children": [
+          {
+            "id": "heading",
+            "name": "Heading",
+            "props": {
+              "level": 1,
+              "size": "2",
+              "text": "Café"
+            },
+            "type": "heading"
+          },
+          {
+            "id": "table_1",
+            "name": "Bookings table",
+            "props": {
+              "columns": [],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "Today's bookings",
+              "rowActions": [
+                "seated = Mark seated",
+                "completed = Complete",
+                "no-show = Mark no-show",
+                "cancelled = Cancel"
+              ],
+              "rowActionsSet": {
+                "cancelled": {
+                  "status": "'Cancelled'"
+                },
+                "completed": {
+                  "status": "'Completed'"
+                },
+                "no-show": {
+                  "status": "'No-show'"
+                },
+                "seated": {
+                  "status": "'Seated'"
+                }
+              },
+              "rowActionsShowWhen": {
+                "cancelled": "status = 'Booked' or status = 'Seated'",
+                "completed": "status = 'Booked' or status = 'Seated'",
+                "no-show": "status = 'Booked'",
+                "seated": "status = 'Booked'"
+              },
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "starts_at",
+              "sortDesc": false,
+              "source": "bookings",
+              "striped": false,
+              "where": "days(now.date, starts_at) = 0"
+            },
+            "type": "table"
+          },
+          {
+            "id": "table_2",
+            "name": "Bookings table 2",
+            "props": {
+              "columns": [],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "No-show bookings",
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortDesc": false,
+              "source": "bookings",
+              "striped": false,
+              "where": "status = 'No-show'"
+            },
+            "type": "table"
+          },
+          {
+            "id": "table_3",
+            "name": "Orders table",
+            "props": {
+              "columns": [],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "Open orders",
+              "rowActions": [
+                "paid = Mark paid"
+              ],
+              "rowActionsSet": {
+                "paid": {
+                  "status": "'Paid'"
+                }
+              },
+              "rowActionsShowWhen": {
+                "paid": "status = 'Open'"
+              },
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortDesc": false,
+              "source": "orders",
+              "striped": false,
+              "where": "status = 'Open'"
+            },
+            "type": "table"
+          },
+          {
+            "id": "table_4",
+            "name": "Order lines table",
+            "props": {
+              "columns": [],
+              "compact": false,
+              "emptyText": "No data",
+              "filterBy": "order",
+              "filterEmpty": "none",
+              "filterOp": "equals",
+              "filterValueFrom": "table_3",
+              "heading": "Order lines for the chosen order",
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortDesc": false,
+              "source": "order_lines",
+              "striped": false
+            },
+            "type": "table"
+          },
+          {
+            "children": [
+              {
+                "id": "stat_1",
+                "name": "Today's takings stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "sum",
+                    "column": "total_qty_times_unit_price",
+                    "source": "orders",
+                    "where": "status = 'Paid' and days(now.date, ordered_at) = 0"
+                  },
+                  "label": "Today's takings",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_2",
+                "name": "Bookings today stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "count",
+                    "source": "bookings",
+                    "where": "days(now.date, starts_at) = 0"
+                  },
+                  "label": "Bookings today",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_3",
+                "name": "Covers today stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "sum",
+                    "column": "party_size",
+                    "source": "bookings",
+                    "where": "days(now.date, starts_at) = 0 and status != 'No-show' and status != 'Cancelled'"
+                  },
+                  "label": "Covers today",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_4",
+                "name": "No-show bookings this week stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "count",
+                    "source": "bookings",
+                    "where": "status = 'No-show' and starts_at \u003e= now.weekStart and days(now.weekStart, starts_at) \u003c 7"
+                  },
+                  "label": "No-show bookings this week",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              }
+            ],
+            "id": "grid_1",
+            "name": "Grid",
+            "props": {
+              "align": "stretch",
+              "columns": 4,
+              "gap": "12px",
+              "padding": "0"
+            },
+            "type": "grid"
+          },
+          {
+            "id": "database-form_1",
+            "name": "Bookings form",
+            "props": {
+              "checks": [
+                {
+                  "label": "Party fits its table",
+                  "message": "That party is bigger than the table's seats.",
+                  "where": "form.party_size \u003e form.table.seats"
+                }
+              ],
+              "gap": "12px",
+              "hideSelfFilling": true,
+              "prefill": true,
+              "source": "bookings",
+              "submitLabel": "Book",
+              "title": "Make a booking"
+            },
+            "type": "database-form"
+          },
+          {
+            "id": "database-form_2",
+            "name": "Orders form",
+            "props": {
+              "gap": "12px",
+              "hideSelfFilling": true,
+              "prefill": true,
+              "source": "orders",
+              "submitLabel": "Add order",
+              "title": "New order"
+            },
+            "type": "database-form"
+          },
+          {
+            "id": "database-form_3",
+            "name": "Order lines form",
+            "props": {
+              "fields": [
+                {
+                  "auto": "${node.table_3.selected}",
+                  "column": "order",
+                  "hidden": true
+                },
+                {
+                  "column": "item"
+                },
+                {
+                  "column": "qty"
+                },
+                {
+                  "column": "unit_price"
+                }
+              ],
+              "gap": "12px",
+              "hideSelfFilling": true,
+              "prefill": true,
+              "source": "order_lines",
+              "submitLabel": "Add order line",
+              "title": "New order line"
+            },
+            "type": "database-form"
+          }
+        ],
+        "id": "page",
+        "name": "Page",
+        "props": {
+          "gap": "16px",
+          "padding": "32px"
+        },
+        "type": "page"
+      },
+      "title": "Café",
+      "width": 800
+    }
+  ]
+}

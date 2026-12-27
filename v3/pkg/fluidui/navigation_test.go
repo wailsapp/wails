@@ -60,6 +60,7 @@ func TestDropdownContentWidthRespectsBounds(t *testing.T) {
 	}
 	ui.Viewport.W = 800
 	w.Kind = SelectKind
+	w.Options = []SelectOption{{Value: "short", Label: "Short"}} // a long label grows a select's menu too (select_menu_fit.go)
 	if got := ui.selectBounds(w); got.W != 128 {
 		t.Fatalf("dropdown sizing changed select width: %+v", got)
 	}

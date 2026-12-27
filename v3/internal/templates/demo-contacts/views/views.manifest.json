@@ -1,0 +1,204 @@
+{
+  "version": 1,
+  "properties": [
+    {
+      "name": "contacts.choices.group",
+      "type": "[]string"
+    },
+    {
+      "name": "contacts.current",
+      "type": "Contact",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "go": "ID"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "email",
+          "type": "string"
+        },
+        {
+          "name": "phone",
+          "type": "string"
+        },
+        {
+          "name": "company",
+          "type": "string"
+        },
+        {
+          "name": "group",
+          "type": "string"
+        },
+        {
+          "name": "favourite",
+          "type": "bool"
+        },
+        {
+          "name": "notes",
+          "type": "string"
+        },
+        {
+          "name": "added",
+          "type": "time.Time"
+        }
+      ]
+    },
+    {
+      "name": "contacts.current.added",
+      "type": "string"
+    },
+    {
+      "name": "contacts.current.company",
+      "type": "string"
+    },
+    {
+      "name": "contacts.current.email",
+      "type": "string"
+    },
+    {
+      "name": "contacts.current.favourite",
+      "type": "bool"
+    },
+    {
+      "name": "contacts.current.group",
+      "type": "string"
+    },
+    {
+      "name": "contacts.current.id",
+      "type": "string"
+    },
+    {
+      "name": "contacts.current.name",
+      "type": "string"
+    },
+    {
+      "name": "contacts.current.notes",
+      "type": "string"
+    },
+    {
+      "name": "contacts.current.phone",
+      "type": "string"
+    },
+    {
+      "name": "contacts.rows",
+      "type": "[]Contact",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "go": "ID"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "email",
+          "type": "string"
+        },
+        {
+          "name": "phone",
+          "type": "string"
+        },
+        {
+          "name": "company",
+          "type": "string"
+        },
+        {
+          "name": "group",
+          "type": "string"
+        },
+        {
+          "name": "favourite",
+          "type": "bool"
+        },
+        {
+          "name": "notes",
+          "type": "string"
+        },
+        {
+          "name": "added",
+          "type": "time.Time"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    "contacts.delete",
+    "contacts.exportCSV",
+    "contacts.importCSV",
+    "contacts.new",
+    "contacts.remove",
+    "contacts.save"
+  ],
+  "actionArgs": {
+    "contacts.remove": "Contact"
+  },
+  "snapshots": [
+    "contacts.delete",
+    "contacts.save"
+  ],
+  "structs": [
+    {
+      "name": "Contact",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "go": "ID"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "email",
+          "type": "string"
+        },
+        {
+          "name": "phone",
+          "type": "string"
+        },
+        {
+          "name": "company",
+          "type": "string"
+        },
+        {
+          "name": "group",
+          "type": "string"
+        },
+        {
+          "name": "favourite",
+          "type": "bool"
+        },
+        {
+          "name": "notes",
+          "type": "string"
+        },
+        {
+          "name": "added",
+          "type": "time.Time"
+        }
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "object": "contact",
+      "struct": "Contact",
+      "table": "contact",
+      "key": "id"
+    }
+  ],
+  "sources": [
+    {
+      "name": "contacts",
+      "object": "contact"
+    }
+  ]
+}

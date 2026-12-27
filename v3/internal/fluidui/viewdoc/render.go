@@ -70,6 +70,50 @@ type RenderOptions struct {
 	// names. A row's picture is then no file to load or to report, and shows the
 	// placeholder.
 	StandInRows bool
+	// BoundRows are what the canvas shows for a list or table bound to rows, by the
+	// name it binds, as products.rows: a data file's samples, by the names a row uses.
+	// A node without them shows its sampleRows, or stand-ins.
+	BoundRows map[string][]map[string]string
+	// BoundFormats are the formats of the fields of rows bound by the same name, from
+	// a data file: money as money in its currency, and numbers in its locale. A view's
+	// own format wins. See FieldFormats.
+	BoundFormats map[string]map[string]CellFormat
+	// BoundLists are what the canvas shows for a select's items bound to a list, by
+	// the name bound, such as a data file's choices: members.choices.level.
+	BoundLists map[string][]string
+	// Waiting is what a table or list bound to rows says in place of them while they
+	// follow a record nothing has chosen, by the name it binds: lines.rows says Choose
+	// an invoice. See datalogic.PreviewWaiting.
+	Waiting map[string]string
+	// Expressions works out what a table bound to rows says in expressions: its where,
+	// its highlight and its row buttons. Without it they hold for every row.
+	Expressions Expressions
+	// Remembered are the values components with remember set kept from an earlier
+	// launch, by node ID: see remembered.go.
+	Remembered map[string]any
+	// View is the view's name, settings for settings.view.json, which a window
+	// condition names the view by, as open:settings does. Empty is the window's ID,
+	// as a project of several windows names them.
+	View string
+	// TableColumns keeps, by node ID, the Columns that line up a bound table's heading
+	// with the rows a running view puts in. One is made for a table that has none.
+	TableColumns map[string]*fluidui.Columns
+	// Now is the time relative dates are counted from, the clock's when nil.
+	Now func() time.Time
+	// TableFilters is what the controls a table's filterValueFrom or searchBox names
+	// hold on the canvas, by the control's ID. Without them the table shows its rows as
+	// it does while those controls are empty.
+	TableFilters map[string]string
+	// RowButtons hears, outside a design, which row and button each row button of a
+	// table bound to rows is, by the control's widget ID: the name the rows are bound
+	// by (tasks.rows), the row as it is shown and the button. A preview that runs the
+	// view's data does what the button does when that control is clicked, on its own
+	// thread, as the canvas's other events are. Without it a row button does nothing.
+	RowButtons func(id, rows string, row map[string]string, button RowButton)
+	// Rows hears, outside a design, which row each row of a table or list bound to rows
+	// is, by the row's widget ID, as RowButtons does: a preview that runs the view's
+	// data chooses the record a row is pressed on, as the app does.
+	Rows func(id, rows string, row map[string]string)
 }
 
 // DatabaseActions supplies a host's table operations.
@@ -133,6 +177,8 @@ func BuildWidgetsWithOptions(window *Window, parent string, options RenderOption
 		root.Surface.BorderWidth = 1
 		root.Surface.Border.Color = b.theme().Border
 	}
+	b.applyConditions(window) // conditions_build.go
+	nameControls(b.widgets)   // render_names.go
 	b.orderParents()
 	return b.widgets, b.issues, nil
 }
@@ -169,6 +215,8 @@ type widgetCompiler struct {
 	// rowPictures are the nodes of the canvas's sample rows whose picture a row's
 	// field names. A stand-in for a field is no file, which is not a problem to report.
 	rowPictures map[*Node]bool
+	// liveRows is the rows a running view shows a node bound to rows with (table_bound.go).
+	liveRows *RowReader
 }
 
 // DatabaseForms retains live form controls across data-view refreshes.
@@ -258,6 +306,7 @@ func (b *widgetCompiler) node(n *Node, parent string) (*fluidui.Widget, error) {
 	for k, v := range n.Props {
 		p[k] = v
 	}
+	b.remembered(n, p) // remembered.go
 	if n.Type == "form" {
 		defer b.enterForm(n, p)()
 	}
@@ -290,6 +339,7 @@ func (b *widgetCompiler) node(n *Node, parent string) (*fluidui.Widget, error) {
 	if err := b.nodeChildren(n, w, p, childParent); err != nil {
 		return nil, err
 	}
+	b.alignWithFields(n, w, p) // render_row_fields.go
 	return w, nil
 }
 
@@ -308,6 +358,27 @@ func (b *widgetCompiler) hugChild(child *Node, w *fluidui.Widget, parent string)
 		}
 	}
 }
+
+// sidebarSide puts a right-hand sidebar at the end of the row it is in, wherever
+// the file places it, so a layout can say which side its navigation is on. A
+// left-hand one stays where it is placed, as it always has, so a file that put
+// its sidebar after the content keeps it there.
+func (b *widgetCompiler) sidebarSide(child *Node, w *fluidui.Widget, parent string) {
+	if child.Type != "sidebar" || Props(child.Props).str("side") != "right" {
+		return
+	}
+	for _, candidate := range b.widgets {
+		if candidate.ID == parent && candidate.Flex != nil {
+			if direction := candidate.Flex.Direction; direction == fluidui.Row || direction == fluidui.RowReverse {
+				w.Flex.Order = rowEnd
+			}
+			return
+		}
+	}
+}
+
+// rowEnd is the flex order that puts an item after every other in its row.
+const rowEnd = 1000
 
 // wrapInRow lets text narrow and wrap in a row, instead of pushing what follows
 // it out of the row, and the same goes for a column of things with text in them. In
@@ -357,6 +428,7 @@ func (b *widgetCompiler) nodeChildren(n *Node, w *fluidui.Widget, p Props, child
 		}
 		b.hugChild(child, cw, parent)
 		b.wrapInRow(child, cw, parent)
+		b.sidebarSide(child, cw, parent)
 		if pinned && child.Type == "titlebar" {
 			b.before(cw, w.ID+"::viewport")
 		}
@@ -373,7 +445,7 @@ func (b *widgetCompiler) nodeChildren(n *Node, w *fluidui.Widget, p Props, child
 		if value := strings.TrimSpace(p.str("minColumnWidth")); value != "" {
 			b.issueOn(n, "minColumnWidth", "Grid minColumnWidth auto-fit is not supported; preview uses the configured column count")
 		}
-		b.grid(w, p)
+		b.grid(n, w, p)
 	}
 	if spec, ok := Component(n.Type); ok && spec.Container && len(n.Children) == 0 && b.design {
 		w.Flex.MinHeight = fluidui.Px(48)
@@ -424,15 +496,39 @@ func (b *widgetCompiler) before(w *fluidui.Widget, sibling string) {
 	}
 }
 
-func (b *widgetCompiler) page(_ *Node, w *fluidui.Widget, p Props) string {
+func (b *widgetCompiler) page(n *Node, w *fluidui.Widget, p Props) string {
 	if p.flag("center") {
 		w.Flex.AlignItems = fluidui.AlignCenter
 		w.Flex.Justify = fluidui.JustifyCenter
 	}
+	body := w
 	if p.flag("scroll") {
-		return b.pageViewport(w)
+		body = b.pageViewport(w)
 	}
-	return w.ID
+	return b.pageWidth(n, body, p.str("maxWidth")).ID
+}
+
+// pageWidth holds a page's content in a column no wider than maxWidth, centred
+// in the page, which still reaches the window's edges with its background and
+// scroll bar. Empty is the page's whole width.
+func (b *widgetCompiler) pageWidth(n *Node, body *fluidui.Widget, maxWidth string) *fluidui.Widget {
+	if strings.TrimSpace(maxWidth) == "" {
+		return body
+	}
+	width, ok := parseLength(maxWidth)
+	if !ok || width.Value <= 0 {
+		b.issueOn(n, "maxWidth", fmt.Sprintf("Max content width %q is not a length such as 720px; the page uses its whole width", maxWidth))
+		return body
+	}
+	frame := b.part(body, "frame", fluidui.FlexKind, "", 0)
+	frame.Flex.Height = fluidui.Length{}
+	frame.Flex.Width, frame.Flex.MaxWidth = fluidui.Percent(100), width
+	frame.Flex.AlignSelf = fluidui.AlignCenter
+	frame.Flex.Direction = fluidui.Column
+	frame.Flex.Gap, frame.Flex.AlignItems, frame.Flex.Justify = body.Flex.Gap, body.Flex.AlignItems, body.Flex.Justify
+	frame.Flex.Grow = 1
+	body.Flex.AlignItems = fluidui.AlignStretch
+	return frame
 }
 
 // card is fluidui.NewCard, with a title and description that wrap.
@@ -470,8 +566,11 @@ func (b *widgetCompiler) emptyState(_ *Node, w *fluidui.Widget, p Props) string 
 
 // tabs holds a row of buttons, which its tab nodes add. It is parts and not
 // fluidui.NewTabs: a tab's panel is a node of its own, with an ID the file gave it, and
-// the head's size is the catalogue's.
+// the head's size is the catalogue's. The panels fill the tabs' width, as the
+// buttons fill their row, whatever align a file holds (it is not offered: see
+// runtimeIgnored), so a table or form in a tab is as wide as the tabs.
 func (b *widgetCompiler) tabs(_ *Node, w *fluidui.Widget, _ Props) string {
+	w.Flex.AlignItems = fluidui.AlignStretch
 	head := b.part(w, "tabs", fluidui.FlexKind, "", 36)
 	head.Flex.Direction = fluidui.Row
 	head.Flex.Gap = 4
@@ -557,7 +656,7 @@ func (b *widgetCompiler) accordionGroup(w *fluidui.Widget, group string) {
 	}
 }
 
-func (b *widgetCompiler) pageViewport(w *fluidui.Widget) string {
+func (b *widgetCompiler) pageViewport(w *fluidui.Widget) *fluidui.Widget {
 	viewport := b.part(w, "viewport", fluidui.ScrollAreaKind, "", 0)
 	viewport.Bounds = fluidui.Rect{W: 320, H: 240}
 	viewport.Flex.Height = fluidui.Length{}
@@ -577,7 +676,7 @@ func (b *widgetCompiler) pageViewport(w *fluidui.Widget) string {
 	w.Flex.AlignItems = fluidui.AlignStretch
 	w.Flex.Justify = fluidui.JustifyStart
 	w.Flex.Gap = 0
-	return body.ID
+	return body
 }
 
 func (b *widgetCompiler) modal(n *Node, w *fluidui.Widget, p Props) string {
@@ -677,9 +776,8 @@ func (b *widgetCompiler) wrapTabContents(panel *fluidui.Widget) {
 	b.add(body)
 }
 
-func (b *widgetCompiler) grid(w *fluidui.Widget, p Props) {
-	columns := int(p.num("columns", 2))
-	columns = max(1, min(columns, 12))
+func (b *widgetCompiler) grid(n *Node, w *fluidui.Widget, p Props) {
+	columns, widths := b.gridColumns(n, p) // grid_columns.go
 	var children []*fluidui.Widget
 	for _, candidate := range b.widgets {
 		if candidate.Parent == w.ID {
@@ -700,16 +798,16 @@ func (b *widgetCompiler) grid(w *fluidui.Widget, p Props) {
 		if align != fluidui.AlignAuto {
 			row.Flex.AlignItems = align
 		}
-		for _, child := range children[i:min(i+columns, len(children))] {
+		for j, child := range children[i:min(i+columns, len(children))] {
 			child.Parent = row.ID
-			child.Flex.Grow = 1
+			child.Flex.Grow = share(widths, j)
 			child.Flex.Basis = fluidui.Px(0)
 			child.Flex.NoShrink = false
 		}
 		for j := min(i+columns, len(children)); j < i+columns; j++ {
 			spacer := b.part(row, fmt.Sprintf("empty%d", j), fluidui.FlexKind, "", 0)
 			spacer.Flex.Height = fluidui.Length{}
-			spacer.Flex.Grow = 1
+			spacer.Flex.Grow = share(widths, j-i)
 			spacer.Flex.Basis = fluidui.Px(0)
 		}
 	}
@@ -755,6 +853,7 @@ func (b *widgetCompiler) text(n *Node, w *fluidui.Widget, p Props) {
 		levels := []float64{34, 28, 24, 20, 18, 16}
 		w.Size = levels[max(0, min(5, int(p.num("level", 2))-1))]
 		w.Weight = 600
+		w.Accessibility = &fluidui.AccessibilityOptions{Role: fluidui.AccessibilityHeading, Level: int(p.num("level", 2))}
 	}
 	if n.Type == "label" {
 		w.Weight = 500
@@ -998,7 +1097,12 @@ func (b *widgetCompiler) configureInput(n *Node, control *fluidui.Widget, p Prop
 			b.adopt(control, fluidui.NewInput(text).ID(control.ID))
 			break
 		}
-		options := fluidui.DatePickerOptions{}
+		// Picking the day the field holds again keeps it, so Enter on today confirms a
+		// field that starts on today rather than emptying it, as a toggle would.
+		// Backspace or Delete empties it. A required field is not a calendar that must
+		// hold a day: it starts empty on a new record, and its form says it is
+		// required when it is sent, as it does of any field.
+		options := fluidui.DatePickerOptions{Calendar: fluidui.CalendarOptions{KeepOnReselect: true}}
 		if !date.IsZero() {
 			options.Calendar.Selected = []time.Time{date}
 		}
@@ -1022,6 +1126,9 @@ func (b *widgetCompiler) selectControl(n *Node, w *fluidui.Widget, p Props) {
 		if !b.design {
 			fluidui.Element{Widget: caption}.For(control.ID)
 		}
+		// A select of a record's field, such as the customer a booking is for, shows
+		// what a save refuses of it by it, as a field does: Customer is required.
+		defer b.field(n, w, control, p)
 		w = control
 	}
 	if n.Type == "dropdown" {
@@ -1031,7 +1138,7 @@ func (b *widgetCompiler) selectControl(n *Node, w *fluidui.Widget, p Props) {
 		w.Icons.Leading = renderIcon(p.str("icon"))
 		w.Icons.Trailing = lucide.ChevronDown
 	} else {
-		b.adopt(w, fluidui.NewSelect(fluidui.SelectProps{Value: p.str("value"), Placeholder: p.str("placeholder"), Options: selectOptions(n.Type, p.list("options"))}).ID(w.ID))
+		b.adopt(w, fluidui.NewSelect(fluidui.SelectProps{Value: p.str("value"), Placeholder: p.str("placeholder"), Options: selectOptions(n.Type, b.boundList(n, "items", p.list("options")))}).ID(w.ID))
 		w.Flex.Height = fluidui.Px(skinSize(b.metrics().ControlHeight, 36))
 	}
 	w.Choice = p.str("value")
@@ -1039,6 +1146,15 @@ func (b *widgetCompiler) selectControl(n *Node, w *fluidui.Widget, p Props) {
 	if w.Choice == "" {
 		w.Choice = firstChoice(w)
 	}
+}
+
+// boundList is what a node shows for a list property bound to one of BoundLists, or
+// else what its file says.
+func (b *widgetCompiler) boundList(n *Node, property string, list []string) []string {
+	if bindings, _ := n.Bindings(); b.options.BoundLists[bindings[property].Source] != nil {
+		return b.options.BoundLists[bindings[property].Source]
+	}
+	return list
 }
 
 func selectOptions(typeName string, list []string) []fluidui.SelectOption {
@@ -1072,8 +1188,16 @@ func (b *widgetCompiler) choiceGroup(n *Node, w *fluidui.Widget, p Props) {
 	// A caption sits above the options, which then need a parent of their own.
 	// Their IDs stay beneath the node, so SetChoice finds them either way.
 	host := w
+	if n.Type == "radio-group" {
+		// A screen reader hears the group as one, as fluidui.NewRadioGroup's is, and by
+		// its caption: "Plan, radio group" before "Free, radio button".
+		w.Accessibility = &fluidui.AccessibilityOptions{Role: fluidui.AccessibilityRadioGroup}
+	}
 	if label := p.str("label"); label != "" {
-		b.part(w, "caption", fluidui.LabelKind, label, 22)
+		caption := b.part(w, "caption", fluidui.LabelKind, label, 22)
+		if w.Accessibility != nil {
+			w.Accessibility.LabelledBy = []string{caption.ID}
+		}
 		host = b.part(w, "options", fluidui.FlexKind, "", 0)
 		host.Flex.Height = fluidui.Length{}
 		host.Flex.Direction = fluidui.Column
@@ -1087,7 +1211,11 @@ func (b *widgetCompiler) choiceGroup(n *Node, w *fluidui.Widget, p Props) {
 	if toggleHeight == 0 {
 		toggleHeight = 32
 	}
-	for i, item := range p.list("options") {
+	choices := p.list("options")
+	if n.Type == "toggle-group" {
+		choices = b.boundList(n, "items", choices) // the canvas shows the records it can pick
+	}
+	for i, item := range choices {
 		value, label := OptionParts(item)
 		kind := fluidui.RadioKind
 		if n.Type == "toggle-group" {
@@ -1416,21 +1544,6 @@ func (b *widgetCompiler) skeleton(w *fluidui.Widget, p Props) {
 	}
 }
 
-// stat is a caption, a big value and a change. A bound value or change is shown on
-// its own part, so a bound change has its line even while it is empty.
-func (b *widgetCompiler) stat(n *Node, w *fluidui.Widget, p Props) {
-	w.Variant = fluidui.Outline
-	w.Flex.Padding = fluidui.AllEdges(20)
-	b.part(w, "label", fluidui.LabelKind, p.str("label"), 22)
-	value := b.part(w, "value", fluidui.TextKind, p.str("value"), 44)
-	value.Size = 32
-	value.Weight = 600
-	bindings, _ := n.Bindings()
-	if _, bound := bindings["delta"]; bound || p.str("delta") != "" {
-		b.part(w, "delta", fluidui.TextKind, p.str("delta"), 20)
-	}
-}
-
 // applyDatabaseView filters, sorts, and limits a bound table snapshot using
 // the existing Table/List data-source properties.
 func applyDatabaseView(p Props, data DatabaseRows) DatabaseRows {
@@ -1529,66 +1642,13 @@ func databaseCompareValues(left, right string) (float64, float64, bool) {
 	return float64(strings.Compare(strings.ToLower(left), strings.ToLower(right))), 0, false
 }
 
-func (b *widgetCompiler) list(n *Node, w *fluidui.Widget, p Props) {
-	if len(n.Children) > 0 {
-		b.rowList(n, w, p)
-		return
-	}
-	w.Flex.Gap = 0
-	items := p.list("items")
-	if source := strings.TrimSpace(p.str("source")); source != "" {
-		items = nil
-		if rows, ok := b.options.DatabaseRows[source]; ok {
-			rows = applyDatabaseView(p, rows)
-			column := strings.TrimSpace(p.str("itemColumn"))
-			index := 0
-			if column != "" {
-				_, index = rows.ColumnIndex(column)
-			}
-			if index >= 0 {
-				for _, row := range rows.Rows {
-					items = append(items, rows.Cell(row, index))
-				}
-			}
-		}
-	}
-	if len(items) == 0 {
-		b.part(w, "empty", fluidui.TextKind, p.str("emptyText"), 40)
-	}
-	if p.flag("selectable") {
-		w.Accessibility = &fluidui.AccessibilityOptions{Role: fluidui.AccessibilityList}
-	}
-	for i, label := range items {
-		if p.flag("ordered") {
-			label = fmt.Sprintf("%d. %s", i+1, label)
-		}
-		kind := fluidui.TextKind
-		if p.flag("selectable") {
-			kind = fluidui.ButtonKind
-		}
-		item := b.part(w, fmt.Sprintf("item%d", i), kind, label, 36)
-		item.Choice = items[i]
-		item.Variant = fluidui.Ghost
-		item.LabelStart = true
-		if p.flag("selectable") {
-			item.Accessibility = &fluidui.AccessibilityOptions{Role: fluidui.AccessibilityListItem}
-			// A row shows it was chosen whether or not anything is bound to hear it.
-			list, choice := w.ID, item.Choice
-			item.OnEvent = func(ev fluidui.Event) {
-				if ev.Type == fluidui.Click && b.options.UI != nil {
-					setListChoice(b.options.UI, list, choice)
-				}
-			}
-		}
-		if p.flag("dividers") && i < len(items)-1 {
-			b.part(w, fmt.Sprintf("divider%d", i), fluidui.SeparatorKind, "", 1)
-		}
-	}
-}
-
 func (b *widgetCompiler) table(n *Node, w *fluidui.Widget, p Props) {
 	w.Flex.Gap = 0
 	w.Variant = fluidui.Outline
+	if bindings, _ := n.Bindings(); bindings["rows"].Source != "" {
+		b.boundTable(n, w, p, bindings["rows"].Source)
+		return
+	}
 	columns := p.list("columns")
 	rows := [][]string{columns}
 	var rowIDs []int64
@@ -1646,12 +1706,10 @@ func (b *widgetCompiler) table(n *Node, w *fluidui.Widget, p Props) {
 	if p.flag("compact") {
 		rowHeight = 32
 	}
+	lined := TableColumnsOf(b.options, n)
 	for i, cells := range rows {
 		row := b.part(w, fmt.Sprintf("row%d", i), fluidui.FlexKind, "", rowHeight)
-		row.Flex.Direction = fluidui.Row
-		row.Flex.Padding = fluidui.Edges{Left: 12, Right: 12}
-		row.Flex.AlignItems = fluidui.AlignCenter
-		row.Flex.Gap = 12
+		tableRowStyle(row, rowHeight < 40)
 		if p.flag("striped") && i > 0 && i%2 == 0 {
 			// Painted, not a surface, so it follows the theme when that changes.
 			stripe := b.part(row, "stripe", fluidui.CustomKind, "", 0)
@@ -1663,13 +1721,9 @@ func (b *widgetCompiler) table(n *Node, w *fluidui.Widget, p Props) {
 			if col < len(cells) {
 				label = cells[col]
 			}
-			cell := b.part(row, fmt.Sprintf("cell%d", col), fluidui.TextKind, label, 22)
-			cell.Flex.Grow = 1
-			cell.Flex.Basis = fluidui.Px(0)
-			cell.Flex.NoShrink = false
-			if i == 0 {
-				cell.Weight = 600
-			}
+			cell := b.part(row, fmt.Sprintf("cell%d", col), fluidui.TextKind, label, 0)
+			tableCellStyle(cell, i == 0)
+			fluidui.Element{Widget: cell}.Column(lined, col) // table_rows.go
 		}
 		if i < len(rows)-1 {
 			b.part(w, fmt.Sprintf("divider%d", i), fluidui.SeparatorKind, "", 1)
@@ -2113,6 +2167,9 @@ func renderIcon(name string) lucide.Icon {
 	if alias := aliases[name]; alias != "" {
 		name = alias
 	}
-	glyph, _ := lucide.Lookup(name)
+	glyph, ok := lucide.Lookup(name)
+	if !ok {
+		glyph, _ = lucide.Lookup(lucideRenamed[name]) // icons_renamed.go
+	}
 	return glyph
 }

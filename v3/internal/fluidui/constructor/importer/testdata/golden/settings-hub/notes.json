@@ -1,0 +1,259 @@
+[
+  {
+    "kind": "in-go",
+    "property": "rules Menu: Preferences...",
+    "reason": "a rule a view's menu starts is an action: name it in the view's events and register it in Go, with view.Bind"
+  },
+  {
+    "kind": "in-go",
+    "property": "rules Button: open preferences",
+    "reason": "a rule a view's element starts is an action: name it in the view's events and register it in Go, with view.Bind"
+  },
+  {
+    "kind": "in-go",
+    "property": "rules Dialog appears when 'settings:open' is published",
+    "reason": "it follows the event settings:open, which is emitted and listened for in Go: listen with app.Event.On and do what the rule does there"
+  },
+  {
+    "kind": "in-go",
+    "property": "rules Apply settings",
+    "reason": "a rule a view's element starts is an action: name it in the view's events and register it in Go, with view.Bind"
+  },
+  {
+    "kind": "in-go",
+    "property": "rules Apply theme",
+    "reason": "it follows the event settings:changed, which is emitted and listened for in Go: listen with app.Event.On and do what the rule does there"
+  },
+  {
+    "kind": "in-go",
+    "property": "rules Close preferences",
+    "reason": "a rule a view's element starts is an action: name it in the view's events and register it in Go, with view.Bind"
+  },
+  {
+    "kind": "in-go",
+    "property": "rules Menu: About",
+    "reason": "a rule a view's menu starts is an action: name it in the view's events and register it in Go, with view.Bind"
+  },
+  {
+    "kind": "in-go",
+    "property": "rules Button: About",
+    "reason": "a rule a view's element starts is an action: name it in the view's events and register it in Go, with view.Bind"
+  },
+  {
+    "kind": "in-go",
+    "property": "rules Close about",
+    "reason": "a rule a view's element starts is an action: name it in the view's events and register it in Go, with view.Bind"
+  },
+  {
+    "kind": "in-go",
+    "property": "rules Preferences closed",
+    "reason": "a rule a view's window.event starts is an action: name it in the view's events and register it in Go, with view.Bind"
+  },
+  {
+    "kind": "in-go",
+    "property": "events settings:open",
+    "reason": "a custom event is emitted and listened for in Go, with app.Event.Emit and app.Event.On"
+  },
+  {
+    "kind": "in-go",
+    "property": "events settings:changed",
+    "reason": "a custom event is emitted and listened for in Go, with app.Event.Emit and app.Event.On"
+  },
+  {
+    "kind": "in-go",
+    "property": "config.binaryName",
+    "reason": "an application setting, which a views project keeps in build/config.yml or main.go"
+  },
+  {
+    "kind": "in-go",
+    "property": "config.companyName",
+    "reason": "set info.companyName in build/config.yml to \"Wails Examples\""
+  },
+  {
+    "kind": "in-go",
+    "property": "config.copyright",
+    "reason": "set info.copyright in build/config.yml to \"(c) 2026, Wails Examples\""
+  },
+  {
+    "kind": "in-go",
+    "property": "config.description",
+    "reason": "set info.description in build/config.yml to \"Preferences-centric multi-window app\""
+  },
+  {
+    "kind": "in-go",
+    "property": "config.devTools",
+    "reason": "an application setting, which a views project keeps in build/config.yml or main.go"
+  },
+  {
+    "kind": "in-go",
+    "property": "config.disableDefaultContextMenu",
+    "reason": "an application setting, which a views project keeps in build/config.yml or main.go"
+  },
+  {
+    "kind": "in-go",
+    "property": "config.frontend",
+    "reason": "an application setting, which a views project keeps in build/config.yml or main.go"
+  },
+  {
+    "kind": "in-go",
+    "property": "config.goModule",
+    "reason": "an application setting, which a views project keeps in build/config.yml or main.go"
+  },
+  {
+    "kind": "in-go",
+    "property": "config.linux",
+    "reason": "an application setting, which a views project keeps in build/config.yml or main.go"
+  },
+  {
+    "kind": "in-go",
+    "property": "config.logLevel",
+    "reason": "an application setting, which a views project keeps in build/config.yml or main.go"
+  },
+  {
+    "kind": "in-go",
+    "property": "config.mac",
+    "reason": "an application setting, which a views project keeps in build/config.yml or main.go"
+  },
+  {
+    "kind": "in-go",
+    "property": "config.platforms",
+    "reason": "an application setting, which a views project keeps in build/config.yml or main.go"
+  },
+  {
+    "kind": "in-go",
+    "property": "config.productIdentifier",
+    "reason": "set info.productIdentifier in build/config.yml to \"com.example.controlroom\""
+  },
+  {
+    "kind": "in-go",
+    "property": "config.productName",
+    "reason": "set info.productName in build/config.yml to \"Control Room\""
+  },
+  {
+    "kind": "in-go",
+    "property": "config.quitOnLastWindowClosed",
+    "reason": "an application setting, which a views project keeps in build/config.yml or main.go"
+  },
+  {
+    "kind": "in-go",
+    "property": "config.singleInstance",
+    "reason": "an application setting, which a views project keeps in build/config.yml or main.go"
+  },
+  {
+    "kind": "in-go",
+    "property": "config.version",
+    "reason": "set info.version in build/config.yml to \"0.1.0\""
+  },
+  {
+    "kind": "in-go",
+    "property": "config.windows",
+    "reason": "an application setting, which a views project keeps in build/config.yml or main.go"
+  },
+  {
+    "kind": "in-go",
+    "property": "menus",
+    "reason": "an application menu is made in main.go, with app.NewMenu and app.Menu.Set"
+  },
+  {
+    "kind": "in-go",
+    "view": "main.view.json",
+    "property": "minHeight",
+    "reason": "minHeight is 240 here; for a views window, set MinHeight in its application.FluidUIWindowOptions"
+  },
+  {
+    "kind": "in-go",
+    "view": "main.view.json",
+    "property": "minWidth",
+    "reason": "minWidth is 360 here; for a views window, set MinWidth in its application.FluidUIWindowOptions"
+  },
+  {
+    "kind": "in-go",
+    "view": "settings.view.json",
+    "property": "disableMaximise",
+    "reason": "disableMaximise is true here; for a views window, set MaximiseButtonState in its application.FluidUIWindowOptions"
+  },
+  {
+    "kind": "in-go",
+    "view": "settings.view.json",
+    "property": "disableMinimise",
+    "reason": "disableMinimise is true here; for a views window, set MinimiseButtonState in its application.FluidUIWindowOptions"
+  },
+  {
+    "kind": "in-go",
+    "view": "settings.view.json",
+    "property": "hidden",
+    "reason": "hidden is true here; for a views window, set Hidden in its application.FluidUIWindowOptions, and call Show when it is wanted"
+  },
+  {
+    "kind": "in-go",
+    "view": "settings.view.json",
+    "property": "hideOnClose",
+    "reason": "hideOnClose is true here; for a views window, add a WindowClosing hook that hides the window and cancels the close"
+  },
+  {
+    "kind": "in-go",
+    "view": "settings.view.json",
+    "property": "minHeight",
+    "reason": "minHeight is 240 here; for a views window, set MinHeight in its application.FluidUIWindowOptions"
+  },
+  {
+    "kind": "in-go",
+    "view": "settings.view.json",
+    "property": "minWidth",
+    "reason": "minWidth is 360 here; for a views window, set MinWidth in its application.FluidUIWindowOptions"
+  },
+  {
+    "kind": "in-go",
+    "view": "settings.view.json",
+    "property": "modal",
+    "reason": "modal is true here; for a views window, views have no modal windows: open it from the window it belongs to"
+  },
+  {
+    "kind": "in-go",
+    "view": "settings.view.json",
+    "property": "resizable",
+    "reason": "resizable is false here; for a views window, set DisableResize in its application.FluidUIWindowOptions"
+  },
+  {
+    "kind": "in-go",
+    "view": "about.view.json",
+    "property": "disableMaximise",
+    "reason": "disableMaximise is true here; for a views window, set MaximiseButtonState in its application.FluidUIWindowOptions"
+  },
+  {
+    "kind": "in-go",
+    "view": "about.view.json",
+    "property": "disableMinimise",
+    "reason": "disableMinimise is true here; for a views window, set MinimiseButtonState in its application.FluidUIWindowOptions"
+  },
+  {
+    "kind": "in-go",
+    "view": "about.view.json",
+    "property": "hidden",
+    "reason": "hidden is true here; for a views window, set Hidden in its application.FluidUIWindowOptions, and call Show when it is wanted"
+  },
+  {
+    "kind": "in-go",
+    "view": "about.view.json",
+    "property": "hideOnClose",
+    "reason": "hideOnClose is true here; for a views window, add a WindowClosing hook that hides the window and cancels the close"
+  },
+  {
+    "kind": "in-go",
+    "view": "about.view.json",
+    "property": "minHeight",
+    "reason": "minHeight is 240 here; for a views window, set MinHeight in its application.FluidUIWindowOptions"
+  },
+  {
+    "kind": "in-go",
+    "view": "about.view.json",
+    "property": "minWidth",
+    "reason": "minWidth is 360 here; for a views window, set MinWidth in its application.FluidUIWindowOptions"
+  },
+  {
+    "kind": "in-go",
+    "view": "about.view.json",
+    "property": "resizable",
+    "reason": "resizable is false here; for a views window, set DisableResize in its application.FluidUIWindowOptions"
+  }
+]

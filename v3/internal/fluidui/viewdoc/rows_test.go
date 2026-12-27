@@ -159,3 +159,34 @@ func TestTwinRow(t *testing.T) {
 		t.Fatalf("got %q", got)
 	}
 }
+
+// TestARowsYesOrNoFieldTicksABox: a struct's bool field reads Yes or No, and a row
+// template's box or button bound to it follows it rather than losing the property.
+func TestARowsYesOrNoFieldTicksABox(t *testing.T) {
+	type task struct {
+		Title  string
+		Done   bool
+		Locked bool
+	}
+	template := &Node{ID: "row", Type: "row", Children: []*Node{
+		{ID: "done", Type: "checkbox", Props: map[string]any{"label": "{row.title}", "checked": "{row.done}"}},
+		{ID: "open", Type: "button", Props: map[string]any{"label": "Open", "disabled": "{row.locked}"}},
+	}}
+	theme := fluidui.NeutralLight()
+	for _, row := range []task{{Title: "Milk", Done: true, Locked: true}, {Title: "Eggs"}} {
+		compiled, issues, err := CompileRow(template, func(name string) (string, bool) { return RowField(row, name) },
+			RenderOptions{Theme: &theme, UI: fluidui.NewUI()})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(issues) > 0 {
+			t.Errorf("%s: %v", row.Title, issues)
+		}
+		if box := compiled.Control("done").Widget; box.Checked != row.Done {
+			t.Errorf("%s: the box is ticked %v, the row is done %v", row.Title, box.Checked, row.Done)
+		}
+		if button := compiled.Control("open").Widget; button.Disabled != row.Locked {
+			t.Errorf("%s: the button is disabled %v, the row is locked %v", row.Title, button.Disabled, row.Locked)
+		}
+	}
+}

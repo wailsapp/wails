@@ -1,0 +1,614 @@
+{
+  "config": {
+    "currency": "GBP"
+  },
+  "database": {
+    "tables": [
+      {
+        "columns": [
+          {
+            "name": "name",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "format": "money",
+            "min": 0,
+            "name": "monthly_price",
+            "type": "real"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "count(members)",
+            "label": "Members",
+            "name": "members_count"
+          }
+        ],
+        "id": "plans",
+        "sampleRows": [
+          {
+            "name": "Basic",
+            "monthly_price": 30
+          },
+          {
+            "name": "Standard",
+            "monthly_price": 45
+          },
+          {
+            "name": "Premium",
+            "monthly_price": 70
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "name",
+            "type": "text"
+          },
+          {
+            "name": "email",
+            "type": "text"
+          },
+          {
+            "name": "joined_on",
+            "type": "date"
+          },
+          {
+            "name": "plan",
+            "references": "plans",
+            "type": "reference"
+          },
+          {
+            "name": "phone",
+            "type": "text"
+          }
+        ],
+        "id": "members",
+        "sampleRows": [
+          {
+            "name": "Alice Brown",
+            "email": "alice@example.org",
+            "joined_on": "2026-03-01",
+            "plan": 2,
+            "phone": "07700 900201"
+          },
+          {
+            "name": "Bilal Khan",
+            "email": "bilal@example.org",
+            "joined_on": "2027-01-15",
+            "plan": 1,
+            "phone": "07700 900202"
+          },
+          {
+            "name": "Carla Diaz",
+            "email": "carla@example.org",
+            "joined_on": "2025-09-10",
+            "plan": 3,
+            "phone": "07700 900203"
+          },
+          {
+            "name": "Dmitri Ivanov",
+            "email": "dmitri@example.org",
+            "joined_on": "2027-06-01",
+            "plan": 2,
+            "phone": "07700 900204"
+          },
+          {
+            "name": "Erin Walsh",
+            "email": "erin@example.org",
+            "joined_on": "2026-11-20",
+            "plan": 1,
+            "phone": "07700 900205"
+          },
+          {
+            "name": "Farah Ali",
+            "email": "farah@example.org",
+            "joined_on": "2027-08-05",
+            "plan": 3,
+            "phone": "07700 900206"
+          },
+          {
+            "name": "George Lee",
+            "email": "george@example.org",
+            "joined_on": "2025-02-12",
+            "plan": 2,
+            "phone": "07700 900207"
+          },
+          {
+            "name": "Hana Sato",
+            "email": "hana@example.org",
+            "joined_on": "2027-04-01",
+            "plan": 1,
+            "phone": "07700 900208"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "member",
+            "references": "members",
+            "required": true,
+            "type": "reference"
+          },
+          {
+            "name": "plan",
+            "references": "plans",
+            "required": true,
+            "type": "reference"
+          },
+          {
+            "name": "starts_on",
+            "required": true,
+            "type": "date"
+          },
+          {
+            "name": "ends_on",
+            "required": true,
+            "type": "date"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "sum(payments.amount)",
+            "label": "Paid",
+            "name": "paid"
+          },
+          {
+            "computed": "plan.monthly_price - sum(payments.amount)",
+            "label": "Owed",
+            "name": "owed"
+          }
+        ],
+        "id": "renewals",
+        "sampleRows": [
+          {
+            "member": 1,
+            "plan": 2,
+            "starts_on": "2027-11-01",
+            "ends_on": "2027-11-30"
+          },
+          {
+            "member": 2,
+            "plan": 1,
+            "starts_on": "2027-10-15",
+            "ends_on": "2027-11-14"
+          },
+          {
+            "member": 2,
+            "plan": 1,
+            "starts_on": "2027-11-15",
+            "ends_on": "2027-12-14"
+          },
+          {
+            "member": 3,
+            "plan": 3,
+            "starts_on": "2027-11-10",
+            "ends_on": "2027-12-09"
+          },
+          {
+            "member": 4,
+            "plan": 2,
+            "starts_on": "2027-11-01",
+            "ends_on": "2027-11-30"
+          },
+          {
+            "member": 5,
+            "plan": 1,
+            "starts_on": "2027-10-20",
+            "ends_on": "2027-11-19"
+          },
+          {
+            "member": 6,
+            "plan": 3,
+            "starts_on": "2027-11-05",
+            "ends_on": "2027-12-04"
+          },
+          {
+            "member": 7,
+            "plan": 2,
+            "starts_on": "2027-08-01",
+            "ends_on": "2027-08-31"
+          },
+          {
+            "member": 8,
+            "plan": 1,
+            "starts_on": "2027-10-01",
+            "ends_on": "2027-10-31"
+          },
+          {
+            "member": 5,
+            "plan": 1,
+            "starts_on": "2027-11-20",
+            "ends_on": "2027-12-19"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "default": "now",
+            "name": "paid_on",
+            "type": "date"
+          },
+          {
+            "name": "member",
+            "references": "members",
+            "required": true,
+            "type": "reference"
+          },
+          {
+            "name": "renewal",
+            "references": "renewals",
+            "type": "reference"
+          },
+          {
+            "format": "money",
+            "min": 0,
+            "name": "amount",
+            "type": "real"
+          }
+        ],
+        "id": "payments",
+        "sampleRows": [
+          {
+            "paid_on": "2027-11-01",
+            "member": 1,
+            "renewal": 1,
+            "amount": 45
+          },
+          {
+            "paid_on": "2027-10-15",
+            "member": 2,
+            "renewal": 2,
+            "amount": 30
+          },
+          {
+            "paid_on": "2027-11-10",
+            "member": 3,
+            "renewal": 4,
+            "amount": 70
+          },
+          {
+            "paid_on": "2027-11-02",
+            "member": 4,
+            "renewal": 5,
+            "amount": 45
+          },
+          {
+            "paid_on": "2027-10-20",
+            "member": 5,
+            "renewal": 6,
+            "amount": 30
+          },
+          {
+            "paid_on": "2027-11-06",
+            "member": 6,
+            "renewal": 7,
+            "amount": 35
+          },
+          {
+            "paid_on": "2027-08-01",
+            "member": 7,
+            "renewal": 8,
+            "amount": 45
+          },
+          {
+            "paid_on": "2027-10-01",
+            "member": 8,
+            "renewal": 9,
+            "amount": 30
+          },
+          {
+            "paid_on": "2027-07-01",
+            "member": 7,
+            "amount": 45
+          }
+        ]
+      }
+    ]
+  },
+  "events": [],
+  "menus": [],
+  "name": "Blank",
+  "rules": [
+    {
+      "actions": [
+        {
+          "params": {
+            "body": "${node.stat_4.total} renewals are unpaid. Ask the members to pay.",
+            "title": "Payments overdue"
+          },
+          "type": "notification.send"
+        }
+      ],
+      "conditions": [
+        {
+          "left": "${= node.stat_4.total \u003e 0}",
+          "type": "truthy"
+        }
+      ],
+      "enabled": true,
+      "id": "rule-1",
+      "name": "Remind about overdue payments",
+      "trigger": {
+        "type": "app.start"
+      }
+    }
+  ],
+  "services": [],
+  "theme": {
+    "accent": "#5268e8",
+    "radius": 8
+  },
+  "version": 1,
+  "windows": [
+    {
+      "centered": true,
+      "height": 900,
+      "id": "main",
+      "kind": "main",
+      "main": true,
+      "name": "Main",
+      "resizable": true,
+      "root": {
+        "children": [
+          {
+            "id": "heading",
+            "name": "Heading",
+            "props": {
+              "level": 1,
+              "size": "2",
+              "text": "Membership club"
+            },
+            "type": "heading"
+          },
+          {
+            "children": [
+              {
+                "id": "stat_1",
+                "name": "Revenue this month stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "sum",
+                    "column": "amount",
+                    "source": "payments",
+                    "where": "paid_on \u003e= now.monthStart and days(paid_on, now.monthEnd) \u003e= 0"
+                  },
+                  "label": "Revenue this month",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_2",
+                "name": "Revenue this quarter stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "sum",
+                    "column": "amount",
+                    "source": "payments",
+                    "where": "paid_on \u003e= now.quarterStart and days(paid_on, now.quarterEnd) \u003e= 0"
+                  },
+                  "label": "Revenue this quarter",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_3",
+                "name": "Lapsed members stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "count",
+                    "source": "members",
+                    "where": "count(renewals where starts_on \u003c= now.date and ends_on \u003e= now.date) = 0"
+                  },
+                  "label": "Lapsed members",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_4",
+                "name": "Payments overdue stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "count",
+                    "source": "renewals",
+                    "where": "starts_on \u003c= now.date and owed \u003e 0"
+                  },
+                  "label": "Payments overdue",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              }
+            ],
+            "id": "row_1",
+            "name": "Summary",
+            "nameSet": true,
+            "props": {
+              "align": "center",
+              "gap": "12px",
+              "justify": "start",
+              "padding": "0",
+              "wrap": false
+            },
+            "style": {
+              "gap": "16px"
+            },
+            "type": "row"
+          },
+          {
+            "id": "table_1",
+            "name": "Due",
+            "nameSet": true,
+            "props": {
+              "columns": [
+                "Member=member",
+                "Phone=member.phone",
+                "Plan=plan",
+                "Ends=ends_on"
+              ],
+              "compact": false,
+              "emptyText": "No renewals due this month",
+              "filterOp": "equals",
+              "heading": "Renewals due this month",
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "ends_on",
+              "sortDesc": false,
+              "source": "renewals",
+              "striped": false,
+              "where": "ends_on \u003e= now.date and days(ends_on, now.monthEnd) \u003e= 0 and count(renewals where member = this.member and starts_on \u003e this.ends_on) = 0"
+            },
+            "type": "table"
+          },
+          {
+            "id": "table_2",
+            "name": "Overdue",
+            "nameSet": true,
+            "props": {
+              "columns": [
+                "Member=member",
+                "Phone=member.phone",
+                "Plan=plan",
+                "Started=starts_on",
+                "Paid=paid",
+                "Owed=owed"
+              ],
+              "compact": false,
+              "emptyText": "Nobody owes anything",
+              "filterOp": "equals",
+              "heading": "Payments overdue",
+              "highlight": [
+                {
+                  "label": "Over a week",
+                  "tone": "danger",
+                  "where": "days(starts_on, now.date) \u003e 7"
+                }
+              ],
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "starts_on",
+              "sortDesc": false,
+              "source": "renewals",
+              "striped": false,
+              "where": "starts_on \u003c= now.date and owed \u003e 0"
+            },
+            "type": "table"
+          },
+          {
+            "id": "table_3",
+            "name": "Lapsed",
+            "nameSet": true,
+            "props": {
+              "columns": [
+                "Member=name",
+                "Email=email",
+                "Phone=phone",
+                "Plan=plan"
+              ],
+              "compact": false,
+              "emptyText": "Every member is current",
+              "filterOp": "equals",
+              "heading": "Lapsed members",
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "name",
+              "sortDesc": false,
+              "source": "members",
+              "striped": false,
+              "where": "count(renewals where starts_on \u003c= now.date and ends_on \u003e= now.date) = 0"
+            },
+            "type": "table"
+          },
+          {
+            "id": "table_4",
+            "name": "Plans",
+            "nameSet": true,
+            "props": {
+              "columns": [
+                "Plan=name",
+                "Monthly price=monthly_price",
+                "Members=members_count"
+              ],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "Members per plan",
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "monthly_price",
+              "sortDesc": false,
+              "source": "plans",
+              "striped": false
+            },
+            "type": "table"
+          },
+          {
+            "id": "database-form_1",
+            "name": "Payments form",
+            "props": {
+              "checks": [
+                {
+                  "message": "That renewal is another member's.",
+                  "where": "form.renewal and form.renewal.member != form.member"
+                },
+                {
+                  "message": "That is more than the renewal owes.",
+                  "where": "form.renewal.owed \u003c 0"
+                }
+              ],
+              "fields": [
+                {
+                  "column": "member"
+                },
+                {
+                  "column": "renewal"
+                },
+                {
+                  "column": "amount"
+                },
+                {
+                  "auto": "now",
+                  "column": "paid_on"
+                }
+              ],
+              "gap": "12px",
+              "hideSelfFilling": true,
+              "prefill": true,
+              "source": "payments",
+              "submitLabel": "Record",
+              "title": "Record a payment"
+            },
+            "type": "database-form"
+          }
+        ],
+        "id": "page",
+        "name": "Page",
+        "props": {
+          "gap": "16px",
+          "padding": "32px"
+        },
+        "type": "page"
+      },
+      "title": "Membership club",
+      "width": 1200
+    }
+  ]
+}

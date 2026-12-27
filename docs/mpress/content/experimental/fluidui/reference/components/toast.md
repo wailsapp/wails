@@ -82,6 +82,12 @@ func (t *Toaster) Root() *Widget
 ```
 
 ```go
+func (t *Toaster) SetArea(area func() Rect)
+```
+
+SetArea stacks the toaster's toasts in a corner of the rectangle area returns, in the window's coordinates, instead of the window's. nil, or an empty rectangle, means the whole window.
+
+```go
 func (t *Toaster) State() []ToastState
 ```
 
@@ -97,6 +103,13 @@ type ToastOptions struct {
 	ActionLabel            string
 	OnAction               func()
 	OnDismiss              func()
+	// Details is longer text the notification keeps folded under a "Show
+	// details" button: a disclosure, so assistive technology hears whether
+	// it is open. The button reads "Hide details" while it is.
+	Details string
+	// Live is how a screen reader announces the toast as it appears: polite
+	// by default, assertive for a Destructive toast.
+	Live AccessibilityLive
 }
 ```
 

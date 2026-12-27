@@ -95,7 +95,10 @@ func (d *Document) Cut(ids []string) ([]json.RawMessage, error) {
 // Paste adds copies of a clip as one step to undo, and selects them. They go into
 // targetID at its end when inside is set or the target is a window's root, and after
 // it among its siblings otherwise. Each copy has IDs and names of its own, as a
-// duplicate has; its bindings and events come along as they were written.
+// duplicate has, unless nothing in the project has the ones it came with, as after
+// Cut, when it keeps them; what the pasted components name among themselves (a
+// Label's control, a Table's search box) names them. Their bindings and events come
+// along as they were written.
 func (d *Document) Paste(clip []json.RawMessage, targetID string, inside bool) ([]string, error) {
 	var added []string
 	label := "Paste component"
@@ -117,6 +120,7 @@ func (d *Document) Paste(clip []json.RawMessage, targetID string, inside bool) (
 			index = slices.Index(parent.Children, target) + 1
 		}
 		added = added[:0]
+		nodes := make([]*viewdoc.Node, 0, len(clip))
 		for _, data := range clip {
 			var n viewdoc.Node
 			if err := json.Unmarshal(data, &n); err != nil {
@@ -125,9 +129,14 @@ func (d *Document) Paste(clip []json.RawMessage, targetID string, inside bool) (
 			if err := next.accepts(parent, n.Type); err != nil {
 				return err
 			}
-			// Each goes in before the next is named, so that two never share an ID.
-			next.assignFreshIDsAndNames(&n)
-			if err := insertNode(parent, &n, index); err != nil {
+			nodes = append(nodes, &n)
+		}
+		// All are named at once, so that two never share an ID, what one names in
+		// another names the copy, and what was cut comes back as it was where nothing
+		// else has taken its ID since (document_copy.go).
+		next.renameCopies(true, nodes...)
+		for _, n := range nodes {
+			if err := insertNode(parent, n, index); err != nil {
 				return err
 			}
 			index++
@@ -141,4 +150,33 @@ func (d *Document) Paste(clip []json.RawMessage, targetID string, inside bool) (
 		return nil, err
 	}
 	return added, nil
+}
+
+// AddNode adds a component written as JSON into parentID at index, or at its end for
+// -1, as one step to undo called label, and selects it. It is named as a pasted copy
+// is, so its ID is free, and the ID it has is returned.
+func (d *Document) AddNode(label, parentID string, index int, data json.RawMessage) (string, error) {
+	var added string
+	err := d.edit(label, func(next *Document) error {
+		parent, _ := next.activeNode(parentID)
+		if parent == nil {
+			return fmt.Errorf("component %q is not in this window", parentID)
+		}
+		var n viewdoc.Node
+		if err := json.Unmarshal(data, &n); err != nil {
+			return err
+		}
+		if err := next.accepts(parent, n.Type); err != nil {
+			return err
+		}
+		next.renameCopies(true, &n)
+		if err := insertNode(parent, &n, index); err != nil {
+			return err
+		}
+		added = n.ID
+		next.Selection = []string{n.ID}
+		next.Selected = n.ID
+		return nil
+	})
+	return added, err
 }

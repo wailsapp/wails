@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "name": "Task",
+  "table": "task",
+  "fields": [
+    {"id": "id", "name": "ID", "type": "int", "key": true},
+    {"id": "title", "name": "Title", "type": "string", "required": true},
+    {"id": "stage", "name": "Stage", "type": "string"},
+    {"id": "done", "name": "Done", "type": "bool"},
+    {"id": "hours", "name": "Hours", "type": "int", "max": 40}
+  ],
+  "samples": [
+    {"id": 1, "title": "Book the venue", "stage": "To do", "done": false, "hours": 2},
+    {"id": 2, "title": "Send invites", "stage": "To do", "done": false, "hours": 1}
+  ],
+  "rules": [
+    {"id": "start", "name": "Start a new task", "on": ["create"],
+     "actions": [{"type": "record.set", "params": {"field": "stage", "value": "To do"}}]},
+    {"id": "finish", "name": "Finish a task", "on": ["update"],
+     "conditions": [
+       {"type": "equals", "left": "${event.done}", "right": "true"},
+       {"type": "notEquals", "left": "${event.before.done}", "right": "true"}
+     ],
+     "actions": [
+       {"type": "record.set", "params": {"field": "stage", "value": "Done"}},
+       {"type": "record.create", "params": {"object": "history", "values": {"note": "${event.title} is done"}}},
+       {"type": "notification.send", "params": {"title": "Task done", "body": "${event.title} is done."}}
+     ]},
+    {"id": "stay-done", "name": "A done task stays done", "on": ["update"],
+     "conditions": [
+       {"type": "equals", "left": "${event.before.done}", "right": "true"},
+       {"type": "notEquals", "left": "${event.done}", "right": "true"}
+     ],
+     "actions": [{"type": "record.refuse", "params": {"field": "done", "message": "${event.title} is done, and stays done."}}]}
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "version": 1,
+  "properties": [
+    {
+      "name": "history.current",
+      "type": "History",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "go": "ID"
+        },
+        {
+          "name": "task",
+          "type": "string"
+        },
+        {
+          "name": "note",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "history.current.id",
+      "type": "string"
+    },
+    {
+      "name": "history.current.note",
+      "type": "string"
+    },
+    {
+      "name": "history.current.task",
+      "type": "string"
+    },
+    {
+      "name": "history.rows",
+      "type": "[]History",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "go": "ID"
+        },
+        {
+          "name": "task",
+          "type": "string"
+        },
+        {
+          "name": "note",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "tasks.current",
+      "type": "Task",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "go": "ID"
+        },
+        {
+          "name": "title",
+          "type": "string"
+        },
+        {
+          "name": "stage",
+          "type": "string"
+        },
+        {
+          "name": "done",
+          "type": "bool"
+        },
+        {
+          "name": "finished",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "tasks.current.done",
+      "type": "bool"
+    },
+    {
+      "name": "tasks.current.finished",
+      "type": "string"
+    },
+    {
+      "name": "tasks.current.id",
+      "type": "string"
+    },
+    {
+      "name": "tasks.current.stage",
+      "type": "string"
+    },
+    {
+      "name": "tasks.current.title",
+      "type": "string"
+    },
+    {
+      "name": "tasks.rows",
+      "type": "[]Task",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "go": "ID"
+        },
+        {
+          "name": "title",
+          "type": "string"
+        },
+        {
+          "name": "stage",
+          "type": "string"
+        },
+        {
+          "name": "done",
+          "type": "bool"
+        },
+        {
+          "name": "finished",
+          "type": "string"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    "history.delete",
+    "history.exportCSV",
+    "history.importCSV",
+    "history.new",
+    "history.remove",
+    "history.save",
+    "tasks.delete",
+    "tasks.exportCSV",
+    "tasks.importCSV",
+    "tasks.new",
+    "tasks.remove",
+    "tasks.save"
+  ],
+  "actionArgs": {
+    "history.remove": "History",
+    "tasks.remove": "Task"
+  },
+  "snapshots": [
+    "history.delete",
+    "history.save",
+    "tasks.delete",
+    "tasks.save"
+  ],
+  "structs": [
+    {
+      "name": "Task",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "go": "ID"
+        },
+        {
+          "name": "title",
+          "type": "string"
+        },
+        {
+          "name": "stage",
+          "type": "string"
+        },
+        {
+          "name": "done",
+          "type": "bool"
+        },
+        {
+          "name": "finished",
+          "type": "string"
+        }
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "object": "history",
+      "struct": "History",
+      "table": "history",
+      "key": "id"
+    },
+    {
+      "object": "task",
+      "struct": "Task",
+      "table": "task",
+      "key": "id"
+    }
+  ],
+  "sources": [
+    {
+      "name": "tasks",
+      "object": "task"
+    },
+    {
+      "name": "history",
+      "object": "history"
+    }
+  ]
+}

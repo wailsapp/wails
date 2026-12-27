@@ -1,0 +1,25 @@
+page flex "" (laid out)
+  shell flex "" (laid out)
+    sidebar flex "" (laid out)
+      brand custom "Starter" (laid out)
+      nav-overview button "Overview" (laid out)
+      nav-orders button "Orders" (laid out)
+      nav-customers button "Customers" (laid out)
+      nav-reports button "Reports" (laid out)
+      nav-spacer flex "" (laid out)
+      nav-settings button "Settings" (laid out)
+    main flex "" (laid out)
+      header flex "" (laid out)
+        header-text flex "" (laid out)
+          title custom "Overview" (laid out)
+          subtitle custom "How the business is doing this month." (laid out)
+        export button "Export" (laid out)
+      stats flex "" (laid out)
+        stat-revenue flex "" (laid out) shows "Revenue | $48,290 | +12.4%"
+        stat-orders flex "" (laid out) shows "Orders | 1,284 | +3.1%"
+        stat-refunds flex "" (laid out) shows "Refund rate | 1.8% | -0.3%"
+      insights flex "" (laid out)
+        revenue flex "" (laid out) shows "Revenue by month"
+          revenue-chart chart "" (laid out)
+        recent flex "" (laid out) shows "Recent orders"
+          orders flex "" (laid out) shows "Order | Customer | Status | Total | #1042 | Ada Lovelace | Paid | $320.00 | #1041 | Grace Hopper | Shipped | $89.50 | #…"

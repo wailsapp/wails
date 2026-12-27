@@ -27,6 +27,13 @@ func (e Element) Truncate(v ...bool) Element {
 	return e.mutate(func(w *Widget) { w.Truncate = flag(v) })
 }
 
+// SelectOnFocus makes a single-line field select all of its text when it takes
+// focus, by keyboard or by a press, so that typing replaces what it shows: a
+// number or a date that a form starts with. SelectOnFocus(false) turns it off.
+func (e Element) SelectOnFocus(v ...bool) Element {
+	return e.mutate(func(w *Widget) { w.SelectOnFocus = flag(v) })
+}
+
 // A Text wraps at the width layout gives it, measured with the same functions and
 // cache as typography and MeasureWrappedText, and paints one line per row. Text that
 // fits measures and paints exactly as one line always has: its width is the text's,
@@ -97,20 +104,40 @@ func (ui *UI) widestParagraph(w *Widget) float64 {
 	})
 }
 
+// wrapSource is the text a Text wraps: its own, with the spaces it must not break
+// at joined, in a table column that wraps only after its commas.
+func (w *Widget) wrapSource() string {
+	if w.commaBreaks {
+		return breakAfterCommaText(w.Text)
+	}
+	return w.Text
+}
+
 // textLines wraps a Text for layout, through the layout's measurer.
 func (ui *UI) textLines(w *Widget, width float64) []string {
 	size, weight := w.textSize(), w.Weight
-	key := typographyWrapKey{text: w.Text, width: width, family: widgetFontFamily(w), direction: widgetDirection(w), ui: ui, scale: ui.TextScale(), size: size, weight: weight}
+	text := w.wrapSource()
+	key := typographyWrapKey{text: text, width: width, family: widgetFontFamily(w), direction: widgetDirection(w), ui: ui, scale: ui.TextScale(), size: size, weight: weight}
 	return w.textWrapState().measured.lines(key, func() []string {
-		return componentTextLinesForWidget(ui, w, w.Text, width+textWrapSlack, size, weight)
+		return componentTextLinesForWidget(ui, w, text, width+textWrapSlack, size, weight)
 	})
 }
 
 // paintedTextLines wraps a Text for the renderer, at what it paints in.
 func (r *Renderer) paintedTextLines(w *Widget, width, size float64, weight int) []string {
-	key := typographyWrapKey{text: w.Text, width: width, family: r.textFamily, direction: r.textDirection, renderer: r, font: r.Font, scale: r.scale * r.TextScale(), size: size, weight: weight}
+	text := w.wrapSource()
+	key := typographyWrapKey{text: text, width: width, family: r.textFamily, direction: r.textDirection, renderer: r, font: r.Font, scale: r.scale * r.TextScale(), size: size, weight: weight}
 	return w.textWrapState().painted.lines(key, func() []string {
-		return r.WrapText(w.Text, width+textWrapSlack, size, weight)
+		lines := r.WrapText(text, width+textWrapSlack, size, weight)
+		if w.commaBreaks {
+			// The joined spaces are spaces again once the lines are found.
+			spaced := make([]string, len(lines))
+			for i, line := range lines {
+				spaced[i] = strings.ReplaceAll(line, "\u00a0", " ")
+			}
+			return spaced
+		}
+		return lines
 	})
 }
 

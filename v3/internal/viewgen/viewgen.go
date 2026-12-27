@@ -415,6 +415,20 @@ func plainField(kind string) bool {
 	return kind == "string" || kind == "bool" || kind == "float64" || kind == "[]string"
 }
 
+// boundKind is how a view binds a struct's field of a Go type: as itself, an int as
+// a number, and a time as its text. ok is false for a field a view cannot bind.
+func boundKind(kind string) (bound string, ok bool) {
+	switch {
+	case plainField(kind):
+		return kind, true
+	case kind == "int":
+		return "float64", true
+	case kind == "time.Time":
+		return "string", true
+	}
+	return "", false
+}
+
 // fieldsOf finds the fields of a property's kind, which is Note or []Note.
 func (m *model) fieldsOf(kind string) []Field {
 	return m.structs[strings.TrimPrefix(kind, "[]")]
@@ -533,6 +547,16 @@ func manifestFor(models []*model, plan dataPlan) ([]byte, error) {
 	}
 	for _, source := range plan.sources {
 		manifest.Sources = append(manifest.Sources, ManifestSource{source.name, source.object})
+		for _, object := range plan.objects {
+			if object.File != source.object {
+				continue
+			}
+			for _, field := range object.Fields {
+				if len(field.Choices) > 0 {
+					manifest.Properties = append(manifest.Properties, Property{Name: source.name + ".choices." + fieldName(field.Name), Type: "[]string"})
+				}
+			}
+		}
 	}
 	for _, m := range models {
 		prefix := lowerFirst(m.name) + "."
@@ -543,8 +567,8 @@ func manifestFor(models []*model, plan dataPlan) ([]byte, error) {
 				continue
 			}
 			for _, field := range m.fieldsOf(kind) {
-				if plainField(field.Type) {
-					manifest.Properties = append(manifest.Properties, Property{Name: prefix + property.name + "." + field.Name, Type: field.Type})
+				if bound, ok := boundKind(field.Type); ok {
+					manifest.Properties = append(manifest.Properties, Property{Name: prefix + property.name + "." + field.Name, Type: bound})
 				}
 			}
 		}

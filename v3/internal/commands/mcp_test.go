@@ -366,8 +366,38 @@ func TestMCPToolsAreAllInTheGuide(t *testing.T) {
 	tools, err := client.ListTools(t.Context(), nil)
 	require.NoError(t, err)
 	require.NotEmpty(t, tools.Tools)
+	groups := map[string]int{}
 	for _, tool := range tools.Tools {
 		require.Contains(t, string(guide), "`"+tool.Name+"`", "constructor/agents.md does not name %s", tool.Name)
+		switch {
+		case strings.HasPrefix(tool.Name, "wails_view_"):
+			groups["are for views"]++
+		case strings.HasPrefix(tool.Name, "wails_data_"):
+			groups["are for data objects"]++
+		default:
+			groups["make and run projects"]++
+		}
 	}
 	require.Contains(t, string(guide), fmt.Sprintf("It has %d tools.", len(tools.Tools)))
+	// The guide counts each group in words, as "Fifteen are for views", so a tool added
+	// to one group changes its number there as well as the total.
+	text := strings.Join(strings.Fields(string(guide)), " ")
+	for group, count := range groups {
+		require.Contains(t, text, countInWords(count)+" "+group, "constructor/agents.md does not say %d %s", count, group)
+	}
+}
+
+// countInWords writes a tool count as the guide does, with a capital: Fifteen, Twenty-one.
+func countInWords(n int) string {
+	ones := []string{"", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+		"eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"}
+	tens := []string{"", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"}
+	word := ones[n%20]
+	if n >= 20 { // the guide's groups stay under a hundred
+		word = tens[n/10]
+		if n%10 != 0 {
+			word += "-" + ones[n%10]
+		}
+	}
+	return strings.ToUpper(word[:1]) + word[1:]
 }

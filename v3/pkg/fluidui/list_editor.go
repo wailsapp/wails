@@ -72,25 +72,32 @@ func listEditorRow(id string, row int, values []string, options ListEditorOption
 		}
 	}}, {ID: rowID + ":actions", Parent: rowID, Kind: FlexKind, Flex: &FlexStyle{Height: Px(24), Direction: Row, Gap: 2, NoShrink: true}}}
 	actions := rowID + ":actions"
+	handleName := fmt.Sprintf("Drag item %d to reorder", row+1)
 	widgets = append(widgets,
-		&Widget{ID: rowID + ":handle", Parent: actions, Kind: ButtonKind, Variant: Ghost, Icons: IconSlots{Leading: lucide.GripVertical}, Tooltip: fmt.Sprintf("Drag item %d to reorder", row+1), Flex: &FlexStyle{Width: Px(24), Height: Px(24), NoShrink: true}, Draggable: true, DragType: dragType, DragData: row, DragWithin: id},
+		&Widget{ID: rowID + ":handle", Parent: actions, Kind: ButtonKind, Variant: Ghost, Icons: IconSlots{Leading: lucide.GripVertical}, Tooltip: handleName, Accessibility: &AccessibilityOptions{Label: &handleName}, Flex: &FlexStyle{Width: Px(24), Height: Px(24), NoShrink: true}, Draggable: true, DragType: dragType, DragData: row, DragWithin: id},
 		&Widget{ID: rowID + ":number", Parent: actions, Kind: TextKind, Text: fmt.Sprintf("%d", row+1), Size: 11, Flex: &FlexStyle{Grow: 1, Height: Px(24)}})
 	for _, action := range []struct {
-		name, tip string
-		icon      lucide.Icon
-		edit      ListEdit
-		disabled  bool
+		name, tip, label string
+		icon             lucide.Icon
+		edit             ListEdit
+		disabled         bool
 	}{
-		{"up", "Move item up", lucide.ChevronUp, ListEdit{Action: ListRowMove, Row: row, To: row - 1}, row == 0},
-		{"down", "Move item down", lucide.ChevronDown, ListEdit{Action: ListRowMove, Row: row, To: row + 1}, row == len(options.Rows)-1},
-		{"remove", "Remove item", lucide.X, ListEdit{Action: ListRowRemove, Row: row}, false},
+		{"up", "Move item up", fmt.Sprintf("Move item %d up", row+1), lucide.ChevronUp, ListEdit{Action: ListRowMove, Row: row, To: row - 1}, row == 0},
+		{"down", "Move item down", fmt.Sprintf("Move item %d down", row+1), lucide.ChevronDown, ListEdit{Action: ListRowMove, Row: row, To: row + 1}, row == len(options.Rows)-1},
+		{"remove", "Remove item", fmt.Sprintf("Remove item %d", row+1), lucide.X, ListEdit{Action: ListRowRemove, Row: row}, false},
 	} {
-		widgets = append(widgets, &Widget{ID: rowID + ":" + action.name, Parent: actions, Kind: ButtonKind, Variant: Ghost, Icons: IconSlots{Leading: action.icon}, Tooltip: action.tip, Disabled: action.disabled, Flex: &FlexStyle{Width: Px(24), Height: Px(24), NoShrink: true}, OnEvent: listEditorAction(options, action.edit)})
+		// The icon buttons are named for the row they act on: every row has
+		// a "Remove item" button.
+		label := action.label
+		widgets = append(widgets, &Widget{ID: rowID + ":" + action.name, Parent: actions, Kind: ButtonKind, Variant: Ghost, Icons: IconSlots{Leading: action.icon}, Tooltip: action.tip, Accessibility: &AccessibilityOptions{Label: &label}, Disabled: action.disabled, Flex: &FlexStyle{Width: Px(24), Height: Px(24), NoShrink: true}, OnEvent: listEditorAction(options, action.edit)})
 	}
 	fields := rowID + ":fields"
 	widgets = append(widgets, &Widget{ID: fields, Parent: rowID, Kind: FlexKind, Flex: &FlexStyle{Direction: Row, Gap: 6, Height: Px(50), NoShrink: true}})
 	for column, label := range options.Columns {
 		cell := fmt.Sprintf("%s:cell:%d", rowID, column)
+		// Every row has a cell under each heading, so a cell is named for its row too:
+		// a field's words are its value, never its name.
+		name := fmt.Sprintf("Item %d %s", row+1, label)
 		value := ""
 		if column < len(values) {
 			value = values[column]
@@ -98,7 +105,7 @@ func listEditorRow(id string, row int, values []string, options ListEditorOption
 		widgets = append(widgets,
 			&Widget{ID: cell + ":group", Parent: fields, Kind: FlexKind, Flex: &FlexStyle{Direction: Column, Gap: 2, Grow: 1, Basis: Px(0)}},
 			&Widget{ID: cell + ":label", Parent: cell + ":group", Kind: TextKind, Text: label, Size: 10, Flex: &FlexStyle{Height: Px(14), NoShrink: true}},
-			&Widget{ID: cell, Parent: cell + ":group", Kind: InputKind, Text: value, Placeholder: label, Tooltip: fmt.Sprintf("Item %d %s", row+1, label), Flex: &FlexStyle{Height: Px(32), NoShrink: true}, OnEvent: func(e Event) {
+			&Widget{ID: cell, Parent: cell + ":group", Kind: InputKind, Text: value, Placeholder: label, Tooltip: name, Accessibility: &AccessibilityOptions{Label: &name}, Flex: &FlexStyle{Height: Px(32), NoShrink: true}, OnEvent: func(e Event) {
 				if e.Type == Change && options.OnChange != nil {
 					options.OnChange(ListEdit{Action: ListCellChange, Row: row, Column: column, Value: fmt.Sprint(e.Value)})
 				}

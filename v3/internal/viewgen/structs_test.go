@@ -59,7 +59,8 @@ func notesProject(t *testing.T) string {
 }
 
 // The Go struct is the truth, read once: the manifest says what it holds, and the
-// fields a view can bind by name are listed as properties of their own.
+// fields a view can bind by name are listed as properties of their own, as a view
+// binds them: an int as a number.
 func TestAStructIsReadFromItsGoSource(t *testing.T) {
 	dir := notesProject(t)
 	data, err := os.ReadFile(filepath.Join(dir, ManifestFile))
@@ -73,8 +74,8 @@ func TestAStructIsReadFromItsGoSource(t *testing.T) {
 	fields := []Field{{Name: "id", Type: "string", Go: "ID"}, {Name: "title", Type: "string"}, {Name: "words", Type: "float64"}, {Name: "tags", Type: "[]string"}, {Name: "done", Type: "bool"}, {Name: "stamp", Type: "int"}}
 	want := []Property{
 		{Name: "notes.current", Type: "Note", Fields: fields},
-		{Name: "notes.current.done", Type: "bool"}, {Name: "notes.current.id", Type: "string"}, {Name: "notes.current.tags", Type: "[]string"},
-		{Name: "notes.current.title", Type: "string"}, {Name: "notes.current.words", Type: "float64"},
+		{Name: "notes.current.done", Type: "bool"}, {Name: "notes.current.id", Type: "string"}, {Name: "notes.current.stamp", Type: "float64"},
+		{Name: "notes.current.tags", Type: "[]string"}, {Name: "notes.current.title", Type: "string"}, {Name: "notes.current.words", Type: "float64"},
 		{Name: "notes.filter", Type: "string"},
 		{Name: "notes.items", Type: "[]Note", Fields: fields},
 	}

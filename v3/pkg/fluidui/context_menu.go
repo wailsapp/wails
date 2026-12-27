@@ -195,6 +195,7 @@ func (ui *UI) menuNaturalWidth(options []SelectOption, fontSize float64) float64
 		if option.Shortcut != "" {
 			padding += 16 + float64(len([]rune(option.Shortcut)))*max(1, fontSize-2)*ui.TextScale()*1.05
 		}
+		padding += ui.menuDetailWidth(option, fontSize) // menu_detail.go
 		width = max(width, label+padding)
 	}
 	return width
@@ -259,7 +260,8 @@ func (ui *UI) menuPanelBounds(depth int) Rect {
 	if width <= 0 {
 		width = ui.menuNaturalWidth(options[index].Children, ui.menuFontSize(w))
 	}
-	return ui.placeSideMenu(row, width, ui.menuOptionsHeight(options[index].Children), 0)
+	// A filtered submenu is as tall as the rows it keeps (menu_filter.go).
+	return ui.placeSideMenu(row, width, ui.menuOptionsHeight(menu.options(w, depth)), 0)
 }
 
 func (ui *UI) menuHit(x, y float64) (depth, index int) {
@@ -290,15 +292,16 @@ func (ui *UI) menuHit(x, y float64) (depth, index int) {
 
 func (ui *UI) trimMenuPath() {
 	menu := ui.selectMenu
-	options := ui.byID[menu.owner].Options
+	w := ui.byID[menu.owner]
 	for depth, panel := range menu.levels {
+		// A level's rows are as it shows them, filtered (menu_filter.go).
+		options := menu.options(w, depth)
 		if panel.trigger < 0 || panel.trigger >= len(options) || !optionSelectable(options[panel.trigger]) || len(options[panel.trigger].Children) == 0 {
 			ui.trimAnimatedMenu(depth)
 			menu.focusDepth = min(menu.focusDepth, depth)
 			menu.hoverPending = false
 			return
 		}
-		options = options[panel.trigger].Children
 	}
 }
 
@@ -347,6 +350,7 @@ func (ui *UI) openSubmenu(depth, index int, keyboard bool) bool {
 	if depth == len(menu.levels) || menu.levels[depth].trigger != index {
 		ui.trimAnimatedMenu(depth)
 		menu.levels = append(menu.levels, menuPanel{trigger: index, active: -1})
+		ui.inheritMenuFilter(w, depth, options[index])
 		changed = true
 	}
 	menu.hoverPending = false

@@ -37,6 +37,8 @@ func (e *Editor) colorPropertyWidgets(parent string, node *viewdoc.Node, spec vi
 	for _, field := range fields {
 		if field.ID == id+":hex" {
 			e.typedColor(field, nodeID, spec, style, propertyText(value))
+			// A page can have several colours, so each hex field says whose it is.
+			named(field, spec.Label+" hex colour")
 		}
 	}
 	defs = append(defs, fields...)

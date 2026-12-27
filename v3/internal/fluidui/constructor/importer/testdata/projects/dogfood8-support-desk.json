@@ -1,0 +1,533 @@
+{
+  "config": {},
+  "database": {
+    "seedSampleRows": true,
+    "tables": [
+      {
+        "columns": [
+          {
+            "name": "name",
+            "required": true,
+            "type": "text",
+            "unique": true
+          },
+          {
+            "name": "email",
+            "type": "text"
+          }
+        ],
+        "id": "agents",
+        "sampleRows": [
+          {
+            "name": "Priya Shah",
+            "email": "priya@desk.example"
+          },
+          {
+            "name": "Tom Becker",
+            "email": "tom@desk.example"
+          },
+          {
+            "name": "Mei Lin",
+            "email": "mei@desk.example"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "title",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "name": "agent",
+            "onDelete": "setNull",
+            "references": "agents",
+            "type": "reference"
+          },
+          {
+            "choices": [
+              "Low",
+              "Normal",
+              "High",
+              "Urgent"
+            ],
+            "default": "Normal",
+            "name": "priority",
+            "type": "text"
+          },
+          {
+            "choiceRenames": [
+              {
+                "from": "Waiting",
+                "to": "On hold"
+              }
+            ],
+            "choices": [
+              "Open",
+              "On hold",
+              "Closed"
+            ],
+            "default": "Open",
+            "name": "status",
+            "type": "text"
+          },
+          {
+            "default": "now",
+            "name": "created_at",
+            "type": "datetime"
+          },
+          {
+            "name": "due_by",
+            "type": "datetime"
+          }
+        ],
+        "id": "tickets",
+        "sampleRows": [
+          {
+            "title": "Plan the launch",
+            "agent": 3,
+            "priority": "Low",
+            "status": "Open",
+            "created_at": "2026-12-25 05:45:00",
+            "due_by": "2026-12-25 17:00:00"
+          },
+          {
+            "title": "Review the design",
+            "agent": 2,
+            "priority": "Normal",
+            "status": "On hold",
+            "created_at": "2026-12-24 05:30:00",
+            "due_by": "2026-12-28 17:00:00"
+          },
+          {
+            "title": "Write release notes",
+            "agent": 1,
+            "priority": "High",
+            "status": "Closed",
+            "created_at": "2026-12-22 05:15:00",
+            "due_by": "2026-12-23 17:00:00"
+          },
+          {
+            "title": "Fix the login bug",
+            "agent": 1,
+            "priority": "Urgent",
+            "status": "Open",
+            "created_at": "2026-12-19 05:00:00",
+            "due_by": "2027-01-04 17:00:00"
+          },
+          {
+            "title": "Call the printer",
+            "agent": 2,
+            "priority": "Low",
+            "status": "On hold",
+            "created_at": "2026-12-17 05:45:00",
+            "due_by": "2026-12-26 17:00:00"
+          },
+          {
+            "title": "Book team lunch",
+            "agent": 1,
+            "priority": "Normal",
+            "status": "Closed",
+            "created_at": "2026-12-13 05:30:00",
+            "due_by": "2027-01-15 17:00:00"
+          },
+          {
+            "title": "Update the roadmap",
+            "agent": 3,
+            "priority": "High",
+            "status": "Open",
+            "created_at": "2026-12-10 05:15:00",
+            "due_by": "2026-12-20 17:00:00"
+          },
+          {
+            "title": "Prepare the demo",
+            "agent": 2,
+            "priority": "Urgent",
+            "status": "On hold",
+            "created_at": "2026-12-06 05:00:00",
+            "due_by": "2027-01-01 17:00:00"
+          },
+          {
+            "title": "Renew the domain",
+            "agent": 1,
+            "priority": "Low",
+            "status": "Closed",
+            "created_at": "2026-12-02 05:45:00",
+            "due_by": "2027-01-08 17:00:00"
+          }
+        ]
+      }
+    ]
+  },
+  "events": [],
+  "menus": [],
+  "name": "Blank",
+  "rules": [
+    {
+      "actions": [
+        {
+          "params": {
+            "node": "database-form_1"
+          },
+          "type": "form.new"
+        },
+        {
+          "params": {
+            "node": "dialog_1"
+          },
+          "type": "element.show"
+        }
+      ],
+      "enabled": true,
+      "id": "rule-1",
+      "name": "New ticket",
+      "trigger": {
+        "params": {
+          "dom": "click",
+          "node": "button_1"
+        },
+        "type": "element"
+      }
+    },
+    {
+      "actions": [
+        {
+          "params": {
+            "fileName": "my-queue.csv",
+            "node": "table_1"
+          },
+          "type": "table.exportCSV"
+        }
+      ],
+      "enabled": true,
+      "id": "rule-2",
+      "name": "Export my queue",
+      "trigger": {
+        "params": {
+          "dom": "click",
+          "node": "button_2"
+        },
+        "type": "element"
+      }
+    },
+    {
+      "actions": [
+        {
+          "params": {
+            "args": [
+              {
+                "sortBy": "count(tickets via agent where status != 'Closed')"
+              }
+            ],
+            "method": "First",
+            "service": "agents"
+          },
+          "type": "service.call"
+        },
+        {
+          "params": {
+            "body": "Assigned to ${result.name}",
+            "title": "Urgent ticket"
+          },
+          "type": "notification.send"
+        },
+        {
+          "params": {
+            "args": [
+              "${event.id}",
+              {
+                "agent": "${result.id}"
+              }
+            ],
+            "method": "Update",
+            "service": "tickets"
+          },
+          "type": "service.call"
+        }
+      ],
+      "conditions": [
+        {
+          "left": "${event.action}",
+          "right": "create",
+          "type": "equals"
+        },
+        {
+          "left": "${event.priority}",
+          "right": "Urgent",
+          "type": "equals"
+        },
+        {
+          "left": "${= not event.agent}",
+          "type": "truthy"
+        }
+      ],
+      "enabled": true,
+      "id": "rule-3",
+      "name": "Assign urgent tickets",
+      "trigger": {
+        "params": {
+          "node": "database-form_1"
+        },
+        "type": "form.submitted"
+      }
+    },
+    {
+      "actions": [
+        {
+          "params": {
+            "message": "Ticket ${event.id} is waiting on the customer"
+          },
+          "type": "log"
+        }
+      ],
+      "conditions": [
+        {
+          "left": "${event.status}",
+          "right": "On hold",
+          "type": "equals"
+        }
+      ],
+      "enabled": true,
+      "id": "rule-4",
+      "name": "Note waiting tickets",
+      "trigger": {
+        "params": {
+          "node": "database-form_1"
+        },
+        "type": "form.submitted"
+      }
+    }
+  ],
+  "services": [],
+  "theme": {
+    "accent": "#5268e8",
+    "radius": 8
+  },
+  "version": 1,
+  "windows": [
+    {
+      "centered": true,
+      "height": 720,
+      "id": "main",
+      "kind": "main",
+      "main": true,
+      "name": "Main",
+      "resizable": true,
+      "root": {
+        "children": [
+          {
+            "id": "heading",
+            "name": "Heading",
+            "props": {
+              "level": 1,
+              "size": "2",
+              "text": "Support desk"
+            },
+            "type": "heading"
+          },
+          {
+            "children": [
+              {
+                "id": "list_1",
+                "name": "Agents list",
+                "nameSet": true,
+                "props": {
+                  "dividers": true,
+                  "emptyText": "Nothing here yet",
+                  "filterOp": "equals",
+                  "heading": "Agents",
+                  "itemColumn": "name",
+                  "ordered": false,
+                  "rowLimit": 0,
+                  "selectable": true,
+                  "sortDesc": false,
+                  "source": "agents"
+                },
+                "style": {
+                  "width": "220px"
+                },
+                "type": "list"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "id": "button_1",
+                        "name": "New ticket button",
+                        "props": {
+                          "buttonType": "button",
+                          "disabled": false,
+                          "fullWidth": false,
+                          "icon": "plus",
+                          "label": "New ticket",
+                          "size": "md",
+                          "variant": "primary"
+                        },
+                        "type": "button"
+                      },
+                      {
+                        "id": "button_2",
+                        "name": "Export CSV button",
+                        "props": {
+                          "buttonType": "button",
+                          "disabled": false,
+                          "fullWidth": false,
+                          "icon": "download",
+                          "label": "Export CSV",
+                          "size": "md",
+                          "variant": "outline"
+                        },
+                        "type": "button"
+                      }
+                    ],
+                    "id": "row_2",
+                    "name": "Queue toolbar",
+                    "nameSet": true,
+                    "props": {
+                      "align": "center",
+                      "gap": "12px",
+                      "justify": "start",
+                      "padding": "0",
+                      "wrap": false
+                    },
+                    "style": {
+                      "gap": "8px"
+                    },
+                    "type": "row"
+                  },
+                  {
+                    "id": "table_1",
+                    "name": "My queue",
+                    "nameSet": true,
+                    "props": {
+                      "columns": [
+                        "Title=title",
+                        "Priority=priority",
+                        "Status=status",
+                        "Due by=due_by"
+                      ],
+                      "compact": false,
+                      "emptyText": "No data",
+                      "filterEmptyText": "Choose who you are",
+                      "filterOp": "equals",
+                      "heading": "Tickets for the chosen agent not closed",
+                      "highlight": [
+                        {
+                          "label": "Overdue",
+                          "tone": "danger",
+                          "where": "due_by \u003c now"
+                        },
+                        {
+                          "label": "Waiting on the customer",
+                          "tone": "muted",
+                          "where": "status = 'On hold'"
+                        }
+                      ],
+                      "rowDelete": false,
+                      "rowEdit": true,
+                      "rowLimit": 0,
+                      "rowToggle": false,
+                      "sortBy": "due_by",
+                      "sortDesc": false,
+                      "source": "tickets",
+                      "striped": false,
+                      "where": "agent = node.list_1.value and status != 'Closed'"
+                    },
+                    "type": "table"
+                  }
+                ],
+                "id": "column_1",
+                "name": "Queue column",
+                "nameSet": true,
+                "props": {
+                  "align": "stretch",
+                  "gap": "12px",
+                  "justify": "start",
+                  "padding": "0",
+                  "wrap": false
+                },
+                "style": {
+                  "flex": "1",
+                  "gap": "8px"
+                },
+                "type": "column"
+              }
+            ],
+            "id": "row_1",
+            "name": "Desk row",
+            "nameSet": true,
+            "props": {
+              "align": "start",
+              "gap": "12px",
+              "justify": "start",
+              "padding": "0",
+              "wrap": false
+            },
+            "style": {
+              "gap": "16px"
+            },
+            "type": "row"
+          },
+          {
+            "children": [
+              {
+                "id": "database-form_1",
+                "name": "Tickets form",
+                "props": {
+                  "fields": [
+                    {
+                      "column": "title"
+                    },
+                    {
+                      "column": "priority"
+                    },
+                    {
+                      "column": "agent"
+                    },
+                    {
+                      "column": "due_by",
+                      "label": "Due by"
+                    },
+                    {
+                      "column": "status"
+                    }
+                  ],
+                  "gap": "12px",
+                  "hideSelfFilling": true,
+                  "prefill": true,
+                  "source": "tickets",
+                  "submitLabel": "Create",
+                  "title": ""
+                },
+                "type": "database-form"
+              }
+            ],
+            "id": "dialog_1",
+            "name": "Ticket dialog",
+            "props": {
+              "closeButton": true,
+              "description": "",
+              "gap": "12px",
+              "open": false,
+              "outsideClose": true,
+              "size": "md",
+              "title": "Ticket"
+            },
+            "type": "dialog"
+          }
+        ],
+        "id": "page",
+        "name": "Page",
+        "props": {
+          "gap": "16px",
+          "padding": "32px"
+        },
+        "type": "page"
+      },
+      "title": "Support desk",
+      "width": 1100
+    }
+  ]
+}

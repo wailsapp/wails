@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "name": "OrderLine",
+  "table": "order_lines",
+  "fields": [
+    {
+      "id": "id",
+      "name": "ID",
+      "type": "int",
+      "key": true
+    },
+    {
+      "id": "order",
+      "name": "Order",
+      "type": "int",
+      "references": "order",
+      "required": true
+    },
+    {
+      "id": "item",
+      "name": "Item",
+      "type": "int",
+      "references": "menu-item",
+      "required": true
+    },
+    {
+      "id": "qty",
+      "name": "Qty",
+      "type": "int",
+      "default": "1",
+      "min": 1
+    }
+  ],
+  "computed": [
+    {
+      "id": "line_total",
+      "name": "LineTotal",
+      "expr": "qty * item.price"
+    }
+  ],
+  "samples": [
+    {
+      "id": 1,
+      "item": 1,
+      "order": 1,
+      "qty": 2
+    },
+    {
+      "id": 2,
+      "item": 3,
+      "order": 1,
+      "qty": 1
+    },
+    {
+      "id": 3,
+      "item": 1,
+      "order": 2,
+      "qty": 3
+    },
+    {
+      "id": 4,
+      "item": 4,
+      "order": 2,
+      "qty": 2
+    },
+    {
+      "id": 5,
+      "item": 2,
+      "order": 3,
+      "qty": 1
+    },
+    {
+      "id": 6,
+      "item": 5,
+      "order": 3,
+      "qty": 2
+    },
+    {
+      "id": 7,
+      "item": 3,
+      "order": 4,
+      "qty": 2
+    }
+  ]
+}

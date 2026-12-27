@@ -357,6 +357,14 @@ func (ui *UI) textPointerDown(w *Widget, x, y float64, extend bool) bool {
 	ui.textEditResetColumn(w)
 	ui.textSelectAll = ""
 	clicks := ui.textClickCount(w, x, y)
+	if w.SelectOnFocus && !extend && ui.pressGaveFocus == w.ID && isSingleLineEditor(w) {
+		// the press that focused the field selects all of it, as Tab does
+		ui.pressGaveFocus = ""
+		w.selectionAnchor, w.cursor = 0, len([]rune(w.Text))
+		ui.textSelecting, ui.textSelectAll = w.ID, w.ID
+		ui.textEditReveal(w)
+		return true
+	}
 	if clicks >= 2 && !extend && isSingleLineEditor(w) {
 		// a double-click in a single-line field selects all of its text
 		w.selectionAnchor, w.cursor = 0, len([]rune(w.Text))

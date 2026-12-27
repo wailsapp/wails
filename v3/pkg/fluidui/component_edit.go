@@ -22,13 +22,22 @@ type WidgetInfo struct {
 	Disabled      bool    `json:"disabled"`
 	Hidden        bool    `json:"hidden"`
 	Bounds        Rect    `json:"bounds"`
-	Focused       bool    `json:"focused"`
-	Hovered       bool    `json:"hovered"`
+	// HitPoint is where a press on the widget lands, in the coordinates of
+	// Bounds (UI.HitPoint). Tools that press a widget by its ID press there.
+	HitPoint Point `json:"hit_point"`
+	Focused  bool  `json:"focused"`
+	Hovered  bool  `json:"hovered"`
 	// Scroll areas only: the content offset the area is heading for, and whether
 	// smooth scrolling is still moving it. Bounds follow the offset as it moves.
 	ScrollX   float64 `json:"scroll_x,omitempty"`
 	ScrollY   float64 `json:"scroll_y,omitempty"`
 	Scrolling bool    `json:"scrolling,omitempty"`
+}
+
+// Point is a position in logical pixels.
+type Point struct {
+	X float64 `json:"x"`
+	Y float64 `json:"y"`
 }
 
 // Inspect returns widgets in insertion order, including generated children.
@@ -43,7 +52,7 @@ func (ui *UI) Inspect() []WidgetInfo {
 			ID: w.ID, Kind: w.Kind, Parent: w.Parent, Text: inspectedText(w),
 			Placeholder: w.Placeholder, Checked: w.Checked, Indeterminate: w.Kind == CheckboxKind && w.Indeterminate, Value: w.Value,
 			Open: w.Open, Disabled: !ui.enabled(w), Hidden: !ui.visible(w),
-			Bounds: ui.screenBounds(w), Focused: ui.focused == w.ID, Hovered: ui.hover == w.ID,
+			Bounds: ui.screenBounds(w), HitPoint: ui.hitPoint(w), Focused: ui.focused == w.ID, Hovered: ui.hover == w.ID,
 		}
 		if w.Kind == ScrollAreaKind {
 			info.ScrollX, info.ScrollY, info.Scrolling = w.ScrollX, w.ScrollY, scrollMoving(w)
@@ -556,6 +565,11 @@ func (ui *UI) clearRemovedInteraction(removed map[string]bool) {
 	if removed[ui.captured] {
 		ui.captured, ui.resizing, ui.pointerPressed = "", false, false
 		ui.scrollTouch = nil
+	}
+	for id := range ui.raised {
+		if removed[id] {
+			delete(ui.raised, id)
+		}
 	}
 	ui.overlays = slices.DeleteFunc(ui.overlays, func(id string) bool { return removed[id] })
 	ui.exiting = slices.DeleteFunc(ui.exiting, func(id string) bool { return removed[id] })

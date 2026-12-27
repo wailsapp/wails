@@ -1,0 +1,607 @@
+{
+  "config": {},
+  "database": {
+    "seedSampleRows": true,
+    "tables": [
+      {
+        "columns": [
+          {
+            "name": "title",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "name": "starts_at",
+            "required": true,
+            "type": "datetime"
+          },
+          {
+            "name": "room",
+            "type": "text"
+          },
+          {
+            "min": 1,
+            "name": "capacity",
+            "required": true,
+            "type": "integer"
+          }
+        ],
+        "id": "sessions",
+        "sampleRows": [
+          {
+            "title": "Opening keynote",
+            "starts_at": "2027-02-10 09:00",
+            "room": "Hall A",
+            "capacity": 6
+          },
+          {
+            "title": "Hands-on: charts",
+            "starts_at": "2027-02-10 11:00",
+            "room": "Room 2",
+            "capacity": 3
+          },
+          {
+            "title": "Panel: shipping desktop apps",
+            "starts_at": "2027-02-10 14:00",
+            "room": "Hall A",
+            "capacity": 5
+          },
+          {
+            "title": "Workshop: native UI",
+            "starts_at": "2027-02-11 10:00",
+            "room": "Room 2",
+            "capacity": 2
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "session",
+            "references": "sessions",
+            "required": true,
+            "type": "reference"
+          },
+          {
+            "name": "name",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "name": "email",
+            "type": "text"
+          },
+          {
+            "choices": [
+              "Booked",
+              "Waitlisted",
+              "Cancelled"
+            ],
+            "default": "Booked",
+            "name": "status",
+            "type": "text"
+          },
+          {
+            "default": "now",
+            "name": "signed_up",
+            "type": "datetime"
+          }
+        ],
+        "id": "attendees",
+        "sampleRows": [
+          {
+            "session": 1,
+            "name": "Ada Lovelace",
+            "email": "ada@example.com",
+            "status": "Booked",
+            "signed_up": "2027-01-05 10:00"
+          },
+          {
+            "session": 1,
+            "name": "Grace Hopper",
+            "email": "grace@example.com",
+            "status": "Booked",
+            "signed_up": "2027-01-06 09:30"
+          },
+          {
+            "session": 2,
+            "name": "Alan Turing",
+            "email": "alan@example.com",
+            "status": "Booked",
+            "signed_up": "2027-01-05 11:00"
+          },
+          {
+            "session": 2,
+            "name": "Katherine Johnson",
+            "email": "kj@example.com",
+            "status": "Booked",
+            "signed_up": "2027-01-06 12:00"
+          },
+          {
+            "session": 2,
+            "name": "Linus Pauling",
+            "email": "linus@example.com",
+            "status": "Booked",
+            "signed_up": "2027-01-07 08:15"
+          },
+          {
+            "session": 2,
+            "name": "Mary Jackson",
+            "email": "mary@example.com",
+            "status": "Waitlisted",
+            "signed_up": "2027-01-08 14:00"
+          },
+          {
+            "session": 2,
+            "name": "Edsger Dijkstra",
+            "email": "edsger@example.com",
+            "status": "Waitlisted",
+            "signed_up": "2027-01-09 16:20"
+          },
+          {
+            "session": 3,
+            "name": "Barbara Liskov",
+            "email": "barbara@example.com",
+            "status": "Cancelled",
+            "signed_up": "2027-01-04 10:10"
+          },
+          {
+            "session": 4,
+            "name": "Donald Knuth",
+            "email": "don@example.com",
+            "status": "Booked",
+            "signed_up": "2027-01-05 09:00"
+          },
+          {
+            "session": 4,
+            "name": "Frances Allen",
+            "email": "frances@example.com",
+            "status": "Booked",
+            "signed_up": "2027-01-10 13:00"
+          }
+        ]
+      }
+    ]
+  },
+  "events": [],
+  "menus": [],
+  "name": "Blank",
+  "rules": [
+    {
+      "actions": [
+        {
+          "params": {
+            "node": "database-form_1"
+          },
+          "type": "form.new"
+        },
+        {
+          "params": {
+            "node": "dialog_1"
+          },
+          "type": "element.show"
+        }
+      ],
+      "enabled": true,
+      "id": "rule-1",
+      "name": "Sign up",
+      "trigger": {
+        "params": {
+          "dom": "click",
+          "node": "button_1"
+        },
+        "type": "element"
+      }
+    },
+    {
+      "actions": [
+        {
+          "params": {
+            "args": [
+              "${node.table_2.selected}",
+              {
+                "status": "Cancelled"
+              }
+            ],
+            "method": "Update",
+            "service": "attendees"
+          },
+          "type": "service.call"
+        },
+        {
+          "params": {
+            "args": [
+              {
+                "where": "session = node.table_1.value and status = 'Waitlisted'",
+                "sortBy": "signed_up"
+              }
+            ],
+            "method": "First",
+            "service": "attendees"
+          },
+          "type": "service.call"
+        },
+        {
+          "params": {
+            "body": "${result.name} now has a place",
+            "title": "Off the waitlist"
+          },
+          "type": "notification.send"
+        },
+        {
+          "params": {
+            "args": [
+              "${result.id}",
+              {
+                "status": "Booked"
+              }
+            ],
+            "method": "Update",
+            "service": "attendees"
+          },
+          "type": "service.call"
+        }
+      ],
+      "conditions": [
+        {
+          "left": "${node.table_2.selectedRow.status}",
+          "right": "Booked",
+          "type": "equals"
+        }
+      ],
+      "enabled": true,
+      "id": "rule-2",
+      "name": "Cancel booking and promote",
+      "trigger": {
+        "params": {
+          "dom": "click",
+          "node": "button_2"
+        },
+        "type": "element"
+      }
+    }
+  ],
+  "services": [],
+  "theme": {
+    "accent": "#5268e8",
+    "radius": 8
+  },
+  "version": 1,
+  "windows": [
+    {
+      "centered": true,
+      "height": 760,
+      "id": "main",
+      "kind": "main",
+      "main": true,
+      "name": "Main",
+      "resizable": true,
+      "root": {
+        "children": [
+          {
+            "id": "heading",
+            "name": "Heading",
+            "props": {
+              "level": 1,
+              "size": "2",
+              "text": "Event sign-ups"
+            },
+            "type": "heading"
+          },
+          {
+            "children": [
+              {
+                "id": "stat_1",
+                "name": "Booked stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "count",
+                    "source": "attendees",
+                    "where": "status = 'Booked'"
+                  },
+                  "label": "Booked",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_2",
+                "name": "Waitlisted stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "count",
+                    "source": "attendees",
+                    "where": "status = 'Waitlisted'"
+                  },
+                  "label": "Waitlisted",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_3",
+                "name": "Places left stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "sum",
+                    "expression": "capacity - count(attendees where status = 'Booked')",
+                    "source": "sessions"
+                  },
+                  "label": "Places left",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              }
+            ],
+            "id": "row_1",
+            "name": "Summary row",
+            "nameSet": true,
+            "props": {
+              "align": "center",
+              "gap": "12px",
+              "justify": "start",
+              "padding": "0",
+              "wrap": false
+            },
+            "style": {
+              "gap": "16px"
+            },
+            "type": "row"
+          },
+          {
+            "children": [
+              {
+                "id": "table_1",
+                "name": "Agenda",
+                "nameSet": true,
+                "props": {
+                  "columnFormats": {
+                    "starts_at": "time"
+                  },
+                  "columns": [
+                    "Session=title",
+                    "Time=starts_at",
+                    "Room=room",
+                    "Booked = count(attendees where status = 'Booked')",
+                    "Places left = capacity - count(attendees where status = 'Booked')"
+                  ],
+                  "compact": false,
+                  "emptyText": "No data",
+                  "filterOp": "equals",
+                  "groupBy": "starts_at",
+                  "groupByPeriod": "day",
+                  "heading": "Sessions",
+                  "highlight": [
+                    {
+                      "label": "Full",
+                      "tone": "danger",
+                      "where": "count(attendees where status = 'Booked') \u003e= capacity"
+                    }
+                  ],
+                  "rowDelete": false,
+                  "rowEdit": false,
+                  "rowLimit": 0,
+                  "rowToggle": false,
+                  "sortBy": "starts_at",
+                  "sortDesc": false,
+                  "source": "sessions",
+                  "striped": false
+                },
+                "style": {
+                  "flex": "3"
+                },
+                "type": "table"
+              },
+              {
+                "children": [
+                  {
+                    "id": "stat_4",
+                    "name": "Places left in this session stat",
+                    "props": {
+                      "binding": {
+                        "aggregate": "sum",
+                        "expression": "capacity - count(attendees where status = 'Booked')",
+                        "source": "sessions",
+                        "where": "id = node.table_1.value"
+                      },
+                      "label": "Places left in this session",
+                      "trend": "none",
+                      "value": "1,284"
+                    },
+                    "type": "stat"
+                  },
+                  {
+                    "children": [
+                      {
+                        "id": "button_1",
+                        "name": "Sign up button",
+                        "props": {
+                          "buttonType": "button",
+                          "disabled": false,
+                          "fullWidth": false,
+                          "icon": "user-plus",
+                          "label": "Sign up",
+                          "size": "md",
+                          "variant": "primary"
+                        },
+                        "type": "button"
+                      },
+                      {
+                        "id": "button_2",
+                        "name": "Cancel booking button",
+                        "props": {
+                          "buttonType": "button",
+                          "disabled": false,
+                          "fullWidth": false,
+                          "icon": "user-x",
+                          "label": "Cancel booking",
+                          "size": "md",
+                          "variant": "outline"
+                        },
+                        "type": "button"
+                      }
+                    ],
+                    "id": "row_3",
+                    "name": "Attendee actions",
+                    "nameSet": true,
+                    "props": {
+                      "align": "center",
+                      "gap": "12px",
+                      "justify": "start",
+                      "padding": "0",
+                      "wrap": false
+                    },
+                    "style": {
+                      "gap": "8px"
+                    },
+                    "type": "row"
+                  },
+                  {
+                    "id": "table_2",
+                    "name": "Attendees",
+                    "nameSet": true,
+                    "props": {
+                      "columnFormats": {
+                        "signed_up": "relative"
+                      },
+                      "columns": [
+                        "Name=name",
+                        "Status=status",
+                        "Signed up=signed_up"
+                      ],
+                      "compact": false,
+                      "emptyText": "No data",
+                      "filterBy": "session",
+                      "filterEmpty": "none",
+                      "filterEmptyText": "Choose a session",
+                      "filterOp": "equals",
+                      "filterValueFrom": "table_1",
+                      "heading": "Attendees for the chosen session",
+                      "highlight": [
+                        {
+                          "label": "Waitlisted",
+                          "tone": "warning",
+                          "where": "status = 'Waitlisted'"
+                        },
+                        {
+                          "label": "Cancelled",
+                          "tone": "muted",
+                          "where": "status = 'Cancelled'"
+                        }
+                      ],
+                      "rowDelete": false,
+                      "rowEdit": false,
+                      "rowLimit": 0,
+                      "rowToggle": false,
+                      "sortBy": "signed_up",
+                      "sortDesc": false,
+                      "source": "attendees",
+                      "striped": false
+                    },
+                    "type": "table"
+                  }
+                ],
+                "id": "column_1",
+                "name": "Attendees column",
+                "nameSet": true,
+                "props": {
+                  "align": "stretch",
+                  "gap": "12px",
+                  "justify": "start",
+                  "padding": "0",
+                  "wrap": false
+                },
+                "style": {
+                  "flex": "2",
+                  "gap": "8px"
+                },
+                "type": "column"
+              }
+            ],
+            "id": "row_2",
+            "name": "Agenda and attendees",
+            "nameSet": true,
+            "props": {
+              "align": "start",
+              "gap": "12px",
+              "justify": "start",
+              "padding": "0",
+              "wrap": false
+            },
+            "style": {
+              "gap": "16px"
+            },
+            "type": "row"
+          },
+          {
+            "children": [
+              {
+                "id": "database-form_1",
+                "name": "Attendees form",
+                "props": {
+                  "checks": [
+                    {
+                      "message": "This session is full. Put them on the waitlist.",
+                      "where": "count(attendees where session = form.session and status = 'Booked') \u003e form.session.capacity"
+                    }
+                  ],
+                  "fields": [
+                    {
+                      "auto": "${node.table_1.selected}",
+                      "column": "session",
+                      "hidden": true
+                    },
+                    {
+                      "column": "name"
+                    },
+                    {
+                      "column": "email"
+                    },
+                    {
+                      "column": "status"
+                    },
+                    {
+                      "column": "signed_up",
+                      "hidden": true
+                    }
+                  ],
+                  "gap": "12px",
+                  "hideSelfFilling": true,
+                  "prefill": true,
+                  "source": "attendees",
+                  "submitLabel": "Sign up",
+                  "title": ""
+                },
+                "type": "database-form"
+              }
+            ],
+            "id": "dialog_1",
+            "name": "Sign up dialog",
+            "props": {
+              "closeButton": true,
+              "description": "",
+              "gap": "12px",
+              "open": false,
+              "outsideClose": true,
+              "size": "md",
+              "title": "Sign up"
+            },
+            "type": "dialog"
+          }
+        ],
+        "id": "page",
+        "name": "Page",
+        "props": {
+          "gap": "16px",
+          "padding": "32px"
+        },
+        "type": "page"
+      },
+      "title": "Event sign-ups",
+      "width": 1100
+    }
+  ]
+}

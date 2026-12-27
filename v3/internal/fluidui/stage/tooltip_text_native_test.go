@@ -90,6 +90,7 @@ func newTooltipTextNativeFixture(t *testing.T, theme fluidui.Theme, scale float6
 func (f *tooltipTextNativeFixture) frame(width int) *image.RGBA {
 	f.ui.StepTooltips()
 	f.renderer.Clear()
+	f.ui.StepTooltips() // as the game loop does before each draw
 	f.ui.DrawViewport(f.renderer, fluidui.Rect{W: float64(width), H: 360})
 	frame := image.NewRGBA(f.backend.Image().Bounds())
 	f.backend.Image().ReadPixels(frame.Pix)
@@ -200,8 +201,11 @@ func assertTooltipTextNativeReflowInput(t *testing.T, f *tooltipTextNativeFixtur
 	}
 	// The first move out of the content opens a pointer-grace polygon (as in Radix); the next
 	// move outside it closes the tooltip.
+	// The leaving move keeps the tooltip for its grace area, as in the browser
+	// fixtures (testdata/tooltip-interaction.json); the next one closes it.
 	f.ui.PointerMove(0, 350)
 	f.ui.PointerMove(0, 349)
+	f.ui.PointerMove(0, 351)
 	f.ui.PointerDown(x, y)
 	f.ui.PointerUp(x, y)
 	if f.clicks != 1 {

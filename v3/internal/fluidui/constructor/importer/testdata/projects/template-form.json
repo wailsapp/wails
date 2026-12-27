@@ -1,0 +1,220 @@
+{
+  "config": {},
+  "events": [],
+  "menus": [],
+  "name": "Starter",
+  "rules": [
+    {
+      "id": "form_r1",
+      "name": "Send message",
+      "enabled": true,
+      "trigger": {
+        "type": "element",
+        "params": {
+          "dom": "click",
+          "node": "submit"
+        }
+      },
+      "actions": [
+        {
+          "id": "form_a1",
+          "type": "dialog.message",
+          "params": {
+            "kind": "info",
+            "title": "Message sent",
+            "message": "Thanks! We'll be in touch soon."
+          }
+        }
+      ]
+    }
+  ],
+  "services": [],
+  "theme": {
+    "accent": "#2563eb",
+    "radius": 8
+  },
+  "version": 1,
+  "windows": [
+    {
+      "centered": true,
+      "height": 600,
+      "id": "main",
+      "kind": "main",
+      "main": true,
+      "name": "Main",
+      "resizable": true,
+      "root": {
+        "children": [
+          {
+            "id": "heading",
+            "name": "Heading",
+            "props": {
+              "level": 1,
+              "size": "2",
+              "text": "Get in touch"
+            },
+            "type": "heading"
+          },
+          {
+            "id": "intro",
+            "name": "Introduction",
+            "props": {
+              "muted": true,
+              "text": "Tell us what you need and we'll get back to you within one working day."
+            },
+            "type": "text"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "id": "first-name",
+                        "name": "First name",
+                        "props": {
+                          "label": "First name",
+                          "placeholder": "Ada",
+                          "required": true
+                        },
+                        "style": {
+                          "flex": "1"
+                        },
+                        "templateName": true,
+                        "type": "input"
+                      },
+                      {
+                        "id": "last-name",
+                        "name": "Last name",
+                        "props": {
+                          "label": "Last name",
+                          "placeholder": "Lovelace",
+                          "required": true
+                        },
+                        "style": {
+                          "flex": "1"
+                        },
+                        "templateName": true,
+                        "type": "input"
+                      }
+                    ],
+                    "id": "name-row",
+                    "name": "Name row",
+                    "props": {
+                      "align": "start",
+                      "gap": "12px"
+                    },
+                    "type": "row"
+                  },
+                  {
+                    "id": "email",
+                    "name": "Email",
+                    "props": {
+                      "inputType": "email",
+                      "label": "Email",
+                      "placeholder": "ada@example.com",
+                      "required": true
+                    },
+                    "templateName": true,
+                    "type": "input"
+                  },
+                  {
+                    "id": "topic",
+                    "name": "Topic",
+                    "props": {
+                      "label": "Topic",
+                      "options": [
+                        "General question",
+                        "Billing",
+                        "Technical support",
+                        "Partnerships"
+                      ],
+                      "value": "General question"
+                    },
+                    "templateName": true,
+                    "type": "select"
+                  },
+                  {
+                    "id": "message",
+                    "name": "Message",
+                    "props": {
+                      "label": "Message",
+                      "placeholder": "How can we help?",
+                      "rows": 5
+                    },
+                    "templateName": true,
+                    "type": "textarea"
+                  },
+                  {
+                    "id": "subscribe",
+                    "name": "Subscribe",
+                    "props": {
+                      "checked": false,
+                      "label": "Send me product updates"
+                    },
+                    "type": "checkbox"
+                  },
+                  {
+                    "children": [
+                      {
+                        "id": "reset",
+                        "name": "Reset",
+                        "props": {
+                          "label": "Reset",
+                          "variant": "outline"
+                        },
+                        "templateName": true,
+                        "type": "button"
+                      },
+                      {
+                        "id": "submit",
+                        "name": "Send message",
+                        "props": {
+                          "buttonType": "submit",
+                          "label": "Send message"
+                        },
+                        "templateName": true,
+                        "type": "button"
+                      }
+                    ],
+                    "id": "actions",
+                    "name": "Actions",
+                    "props": {
+                      "gap": "10px",
+                      "justify": "end"
+                    },
+                    "type": "row"
+                  }
+                ],
+                "id": "contact-form",
+                "name": "Contact form",
+                "props": {
+                  "gap": "14px"
+                },
+                "type": "form"
+              }
+            ],
+            "id": "contact-card",
+            "name": "Contact card",
+            "props": {
+              "gap": "16px",
+              "padding": "24px"
+            },
+            "type": "card"
+          }
+        ],
+        "id": "page",
+        "name": "Page",
+        "props": {
+          "gap": "14px",
+          "padding": "32px",
+          "scroll": true
+        },
+        "type": "page"
+      },
+      "title": "Starter",
+      "width": 800
+    }
+  ]
+}

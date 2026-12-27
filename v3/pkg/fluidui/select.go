@@ -2,7 +2,6 @@ package fluidui
 
 import (
 	"fmt"
-	"time"
 )
 
 // SelectOption separates the value delivered to Go from its displayed label.
@@ -19,8 +18,14 @@ type SelectOption struct {
 	// the whole menu tree so Click and Change identify a single item.
 	Children     []SelectOption
 	SubmenuWidth float64
-	Shortcut     string
-	Inset        bool
+	// Shortcut is shown at the item's end, "Ctrl+N" or "⌘⇧S"; while the menu is
+	// open, pressing it chooses the item (menu_shortcut.go).
+	Shortcut string
+	Inset    bool
+	// Detail is muted secondary text after the label, such as the
+	// expression a preset writes (menu_detail.go). Filtering and walkthrough
+	// paths read Label only.
+	Detail string
 }
 
 type MenuItemKind string
@@ -76,6 +81,7 @@ func menuOptionsHeight(options []SelectOption) float64 {
 type menuPanel struct {
 	presence tween
 	typeaheadSearch
+	filter  string // a FilterMenu level's typed filter (menu_filter.go)
 	trigger int
 	active  int
 	scroll  float64
@@ -107,13 +113,13 @@ func (m *selectMenu) panel(depth int) *menuPanel {
 }
 
 func (m *selectMenu) options(w *Widget, depth int) []SelectOption {
-	options := w.Options
+	options := m.filtered(w, w.Options, 0)
 	for i := 0; i < depth; i++ {
 		index := m.levels[i].trigger
 		if index < 0 || index >= len(options) {
 			return nil
 		}
-		options = options[index].Children
+		options = m.filtered(w, options[index].Children, i+1)
 	}
 	return options
 }
@@ -122,7 +128,8 @@ func validateSelect(w *Widget) error {
 	if w.Kind == ContextMenuKind && (!finite(w.PopupBounds.W) || !finite(w.PopupBounds.H) || w.PopupBounds.W < 0 || w.PopupBounds.H < 0) {
 		return fmt.Errorf("context menu dimensions must be finite and nonnegative")
 	}
-	seen := make(map[string]bool)
+	seen := make(map[string]bool, len(w.Options)) // sized: pickers can list thousands
+	submenus := map[string]bool{}
 	var validate func([]SelectOption, int) error
 	validate = func(options []SelectOption, depth int) error {
 		if depth > 32 {
@@ -137,7 +144,9 @@ func validateSelect(w *Widget) error {
 			if !finite(option.SubmenuWidth) || option.SubmenuWidth < 0 {
 				return fmt.Errorf("submenu width must be finite and nonnegative")
 			}
-			if len(option.Children) > 0 && (w.Kind == SelectKind || option.Kind != MenuItem) {
+			// A Select's option opens a submenu of choices as an action
+			// does (select_nested.go).
+			if len(option.Children) > 0 && option.Kind != MenuItem {
 				return fmt.Errorf("only menu actions can contain submenus")
 			}
 			if option.Kind == MenuSeparator || option.Kind == MenuLabel {
@@ -147,6 +156,9 @@ func validateSelect(w *Widget) error {
 				return fmt.Errorf("select options require unique, nonempty values")
 			}
 			seen[option.Value] = true
+			if len(option.Children) > 0 {
+				submenus[option.Value] = true
+			}
 			if err := validate(option.Children, depth+1); err != nil {
 				return err
 			}
@@ -159,14 +171,15 @@ func validateSelect(w *Widget) error {
 	if w.Kind == SelectKind && w.Choice != "" && !seen[w.Choice] {
 		return fmt.Errorf("select value %q has no option", w.Choice)
 	}
+	if w.Kind == SelectKind && submenus[w.Choice] {
+		return fmt.Errorf("select value %q opens a submenu; choose one of its options", w.Choice)
+	}
 	return nil
 }
 
 func selectLabel(w *Widget) string {
-	for _, option := range w.Options {
-		if option.Value == w.Choice {
-			return option.Label
-		}
+	if label, ok := selectPathLabel(w.Options, w.Choice); ok { // select_nested.go
+		return label
 	}
 	return w.Placeholder
 }
@@ -216,10 +229,21 @@ func (ui *UI) openMenuState(w *Widget, menu *selectMenu) {
 	if ui.selectMenu != nil || !ui.available(w) {
 		return
 	}
+	if w.MenuOptions != nil {
+		options := w.MenuOptions()
+		if err := validateSelect(&Widget{Kind: w.Kind, Options: options}); err != nil {
+			return
+		}
+		w.Options = options
+	}
 	w.selectSearch = nil
 	active := -1
+	chosen := -1
+	if w.Kind == SelectKind {
+		chosen = selectChoiceIndex(w) // the row a nested choice is under (select_nested.go)
+	}
 	for i, option := range w.Options {
-		if optionSelectable(option) && (active < 0 || (w.Kind == SelectKind && option.Value == w.Choice)) {
+		if optionSelectable(option) && (active < 0 || i == chosen) {
 			active = i
 		}
 	}
@@ -294,6 +318,9 @@ func (ui *UI) selectBounds(w *Widget) Rect {
 	}
 	copy := *w
 	copy.Bounds = ui.screenBounds(w)
+	if ui.menuFilters(w) {
+		copy.Options = ui.selectMenu.options(w, 0) // a filtered menu is as tall as its rows
+	}
 	b := selectBounds(&copy)
 	if w.PopupBounds.H <= 0 {
 		b.H = ui.menuOptionsHeight(w.Options)
@@ -301,6 +328,7 @@ func (ui *UI) selectBounds(w *Widget) Rect {
 	if w.Kind == DropdownKind && (w.PopupBounds.W <= 0 || w.PopupBounds.H <= 0) {
 		b.W = max(b.W, ui.menuNaturalWidth(w.Options, ui.menuFontSize(w)))
 	}
+	b.W = ui.selectMenuFitWidth(w, b.W) // as wide as its labels (select_menu_fit.go)
 	view := ui.Viewport
 	if view.W <= 0 || view.H <= 0 {
 		return b
@@ -411,7 +439,7 @@ func (ui *UI) commitSelectChoice(w *Widget, options []SelectOption, index int) {
 		return
 	}
 	old := w.Choice
-	w.Choice = w.Options[index].Value
+	w.Choice = options[index].Value
 	// Callbacks see the committed choice and the dismissed menu together.
 	ui.CloseSelect()
 	if w.Choice != old {
@@ -419,7 +447,7 @@ func (ui *UI) commitSelectChoice(w *Widget, options []SelectOption, index int) {
 	}
 }
 
-func (ui *UI) selectKey(key Key) {
+func (ui *UI) selectKey(key Key, modifiers Modifiers) {
 	menu := ui.selectMenu
 	w := ui.byID[menu.owner]
 	if !ui.available(w) {
@@ -428,6 +456,12 @@ func (ui *UI) selectKey(key Key) {
 	}
 	ui.trimMenuPath()
 	menu.hoverPending = false
+	if ui.menuShortcut(key, modifiers) {
+		return
+	}
+	if ui.menuFilters(w) && ui.menuFilterKey(key) {
+		return
+	}
 	panel := menu.panel(menu.focusDepth)
 	switch key {
 	case KeyEscape:
@@ -435,7 +469,7 @@ func (ui *UI) selectKey(key Key) {
 	case KeyEnter:
 		ui.chooseSelect(panel.active)
 	case KeySpace:
-		if !panel.typeaheadSearch.active(time.Now()) {
+		if !panel.typeaheadSearch.active(ui.typeaheadTime()) {
 			ui.chooseSelect(panel.active)
 		}
 	case KeyRight:
@@ -455,7 +489,7 @@ func (ui *UI) selectKey(key Key) {
 }
 
 func (ui *UI) closedSelectKey(w *Widget, key Key) {
-	if key == KeySpace && w.selectSearch.active(time.Now()) {
+	if key == KeySpace && w.selectSearch.active(ui.typeaheadTime()) {
 		return
 	}
 	switch key {
@@ -499,9 +533,13 @@ func (ui *UI) selectTypeahead(text string) {
 		return
 	}
 	ui.trimMenuPath()
+	if ui.menuFilters(w) {
+		ui.menuFilterText(text)
+		return
+	}
 	panel := menu.panel(menu.focusDepth)
 	menu.hoverPending = false
-	if index := panel.typeaheadSearch.match(menu.options(w, menu.focusDepth), panel.active, text, time.Now()); index >= 0 {
+	if index := panel.typeaheadSearch.match(menu.options(w, menu.focusDepth), panel.active, text, ui.typeaheadTime()); index >= 0 {
 		panel.active = index
 		ui.trimAnimatedMenu(menu.focusDepth)
 		ui.revealSelectOption()

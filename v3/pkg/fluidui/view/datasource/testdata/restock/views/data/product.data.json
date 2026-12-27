@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "name": "Product",
+  "table": "product",
+  "fields": [
+    {
+      "id": "id",
+      "name": "ID",
+      "type": "string",
+      "key": true
+    },
+    {
+      "id": "name",
+      "name": "Name",
+      "type": "string",
+      "required": true
+    },
+    {
+      "id": "qty",
+      "name": "Qty",
+      "type": "float64"
+    },
+    {
+      "id": "price",
+      "name": "Price",
+      "type": "float64"
+    }
+  ],
+  "computed": [
+    {
+      "id": "value",
+      "name": "Value",
+      "expr": "round(qty * price, 2)"
+    }
+  ],
+  "rules": [
+    {
+      "id": "product-added",
+      "name": "Confirm a new product",
+      "on": [
+        "create"
+      ],
+      "actions": [
+        {
+          "type": "notification.send",
+          "params": {
+            "title": "Product added",
+            "body": "Added ${event.name}."
+          }
+        }
+      ]
+    }
+  ],
+  "schedules": [
+    {
+      "id": "reorder",
+      "name": "Reorder what has run out",
+      "at": "08:00",
+      "where": "qty = 0",
+      "order": [
+        "name"
+      ],
+      "each": true,
+      "actions": [
+        {
+          "type": "record.create",
+          "params": {
+            "object": "product",
+            "values": {
+              "name": "Reorder ${event.name} on ${event.date}",
+              "price": "${event.price}",
+              "qty": 1
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "samples": [
+    {
+      "name": "Cable",
+      "price": 4.5,
+      "qty": 12
+    },
+    {
+      "name": "Mouse",
+      "price": 19.99,
+      "qty": 3
+    },
+    {
+      "name": "Hub",
+      "price": 32,
+      "qty": 0
+    }
+  ],
+  "seed": true
+}

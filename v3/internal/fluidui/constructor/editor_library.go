@@ -52,6 +52,7 @@ func (e *Editor) buildLibrary() error {
 	} else {
 		children, height = e.paletteWidgets(root.ID, width)
 	}
+	e.paletteBuilt = e.paletteKey()
 	for _, w := range children {
 		if w.Parent != root.ID {
 			continue
@@ -61,7 +62,7 @@ func (e *Editor) buildLibrary() error {
 		w.Flex.Width = fluidui.Length{}
 	}
 	root.Flex.Height = fluidui.Px(max(height, 1))
-	focus := e.focusedWidget().ID
+	focus := e.focusedID()
 	if err := e.UI.Replace(root.ID, append([]*fluidui.Widget{root}, children...)...); err != nil {
 		return err
 	}
@@ -157,7 +158,8 @@ func (e *Editor) libraryShift() float64 {
 }
 
 func (e *Editor) mountLibrarySearchField(parent string, width, shift float64) error {
-	if err := e.add(&fluidui.Widget{ID: "editor:search", Parent: parent, Kind: fluidui.InputKind, Placeholder: "Search components", Bounds: fluidui.Rect{X: 12, Y: 6 + shift, W: width, H: 32}, OnEvent: func(ev fluidui.Event) {
+	searchName := "Search components"
+	if err := e.add(&fluidui.Widget{ID: "editor:search", Parent: parent, Kind: fluidui.InputKind, Placeholder: "Search components", Bounds: fluidui.Rect{X: 12, Y: 6 + shift, W: width, H: 32}, Accessibility: &fluidui.AccessibilityOptions{Label: &searchName}, OnEvent: func(ev fluidui.Event) {
 		if ev.Type == fluidui.Change {
 			e.filter = fmt.Sprint(ev.Value)
 			e.libraryDirty = true

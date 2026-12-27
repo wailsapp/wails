@@ -42,7 +42,7 @@ type ComponentSpec struct {
 	Runtime bool `json:"-"`
 }
 
-var componentCatalog = applyNativeCatalog(readCatalog())
+var componentCatalog = rememberProperties(conditionProperties(applyNativeCatalog(readCatalog()))) // conditions_build.go, remembered.go
 var componentByType = func() map[string]ComponentSpec {
 	index := make(map[string]ComponentSpec, len(componentCatalog))
 	for _, spec := range componentCatalog {
@@ -107,7 +107,7 @@ func CanContain(parentType, childType string) bool {
 func NewNode(typeName, id string) (*Node, error) {
 	spec, ok := Component(typeName)
 	if !ok {
-		return nil, fmt.Errorf("unknown component %q", typeName)
+		return nil, fmt.Errorf("unknown component %q%s", typeName, ComponentTypeHint(typeName))
 	}
 	if id == "" {
 		return nil, fmt.Errorf("component ID is empty")

@@ -1,0 +1,660 @@
+{
+  "config": {},
+  "database": {
+    "tables": [
+      {
+        "columns": [
+          {
+            "name": "name",
+            "required": true,
+            "type": "text"
+          }
+        ],
+        "id": "skills",
+        "sampleRows": [
+          {
+            "name": "First aid"
+          },
+          {
+            "name": "Driving"
+          },
+          {
+            "name": "Cooking"
+          },
+          {
+            "name": "Heavy lifting"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "name",
+            "type": "text"
+          },
+          {
+            "name": "email",
+            "type": "text"
+          },
+          {
+            "name": "phone",
+            "type": "text"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "sum(signups.hours where shift.starts_at \u003e= now.quarterStart and days(shift.starts_at, now.quarterEnd) \u003e= 0)",
+            "label": "Hours this quarter",
+            "name": "hours_this_quarter"
+          }
+        ],
+        "id": "volunteers",
+        "sampleRows": [
+          {
+            "name": "Ada Brooks",
+            "email": "ada@example.org",
+            "phone": "07700 900201"
+          },
+          {
+            "name": "Ben Cho",
+            "email": "ben@example.org",
+            "phone": "07700 900202"
+          },
+          {
+            "name": "Cara Diaz",
+            "email": "cara@example.org",
+            "phone": "07700 900203"
+          },
+          {
+            "name": "Dev Iyer",
+            "email": "dev@example.org",
+            "phone": "07700 900204"
+          },
+          {
+            "name": "Ema Fox",
+            "email": "ema@example.org",
+            "phone": "07700 900205"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "volunteer",
+            "references": "volunteers",
+            "required": true,
+            "type": "reference"
+          },
+          {
+            "name": "skill",
+            "references": "skills",
+            "required": true,
+            "type": "reference"
+          }
+        ],
+        "id": "volunteer_skills",
+        "sampleRows": [
+          {
+            "volunteer": 1,
+            "skill": 1
+          },
+          {
+            "volunteer": 1,
+            "skill": 3
+          },
+          {
+            "volunteer": 2,
+            "skill": 2
+          },
+          {
+            "volunteer": 2,
+            "skill": 4
+          },
+          {
+            "volunteer": 3,
+            "skill": 1
+          },
+          {
+            "volunteer": 4,
+            "skill": 3
+          },
+          {
+            "volunteer": 5,
+            "skill": 2
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "title",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "name": "held_on",
+            "required": true,
+            "type": "date"
+          },
+          {
+            "name": "location",
+            "type": "text"
+          }
+        ],
+        "id": "events",
+        "sampleRows": [
+          {
+            "title": "Food bank Saturday",
+            "held_on": "2027-09-18",
+            "location": "Church hall"
+          },
+          {
+            "title": "Park clean-up",
+            "held_on": "2027-09-16",
+            "location": "Riverside"
+          },
+          {
+            "title": "Summer fair",
+            "held_on": "2027-08-14",
+            "location": "Village green"
+          },
+          {
+            "title": "Spring market",
+            "held_on": "2027-05-08",
+            "location": "Market square"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "event",
+            "references": "events",
+            "required": true,
+            "type": "reference"
+          },
+          {
+            "name": "role",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "name": "starts_at",
+            "required": true,
+            "type": "datetime"
+          },
+          {
+            "name": "ends_at",
+            "required": true,
+            "type": "datetime"
+          },
+          {
+            "default": "1",
+            "min": 1,
+            "name": "needed",
+            "type": "integer"
+          },
+          {
+            "name": "skill",
+            "references": "skills",
+            "type": "reference"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "hours(starts_at, ends_at)",
+            "label": "Hours",
+            "name": "hours"
+          },
+          {
+            "computed": "count(signups)",
+            "label": "Signed up",
+            "name": "signed_up"
+          },
+          {
+            "computed": "needed - count(signups)",
+            "label": "Short",
+            "name": "short"
+          }
+        ],
+        "id": "shifts",
+        "sampleRows": [
+          {
+            "event": 2,
+            "role": "Litter pick",
+            "starts_at": "2027-09-16 09:00:00",
+            "ends_at": "2027-09-16 12:00:00",
+            "needed": 3
+          },
+          {
+            "event": 2,
+            "role": "First aid post",
+            "starts_at": "2027-09-16 09:00:00",
+            "ends_at": "2027-09-16 13:00:00",
+            "needed": 1,
+            "skill": 1
+          },
+          {
+            "event": 1,
+            "role": "Sorting",
+            "starts_at": "2027-09-18 08:00:00",
+            "ends_at": "2027-09-18 11:00:00",
+            "needed": 2,
+            "skill": 4
+          },
+          {
+            "event": 1,
+            "role": "Kitchen",
+            "starts_at": "2027-09-18 10:00:00",
+            "ends_at": "2027-09-18 14:00:00",
+            "needed": 2,
+            "skill": 3
+          },
+          {
+            "event": 1,
+            "role": "Delivery driver",
+            "starts_at": "2027-09-18 12:00:00",
+            "ends_at": "2027-09-18 16:00:00",
+            "needed": 1,
+            "skill": 2
+          },
+          {
+            "event": 3,
+            "role": "Stall",
+            "starts_at": "2027-08-14 10:00:00",
+            "ends_at": "2027-08-14 16:00:00",
+            "needed": 2
+          },
+          {
+            "event": 4,
+            "role": "Setup",
+            "starts_at": "2027-05-08 07:00:00",
+            "ends_at": "2027-05-08 10:00:00",
+            "needed": 2
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "shift",
+            "references": "shifts",
+            "required": true,
+            "type": "reference"
+          },
+          {
+            "name": "volunteer",
+            "references": "volunteers",
+            "required": true,
+            "type": "reference"
+          },
+          {
+            "default": "now",
+            "name": "signed_up_at",
+            "type": "datetime"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "shift.hours",
+            "label": "Hours",
+            "name": "hours"
+          }
+        ],
+        "id": "signups",
+        "sampleRows": [
+          {
+            "shift": 1,
+            "volunteer": 2
+          },
+          {
+            "shift": 1,
+            "volunteer": 5
+          },
+          {
+            "shift": 2,
+            "volunteer": 3
+          },
+          {
+            "shift": 3,
+            "volunteer": 2
+          },
+          {
+            "shift": 4,
+            "volunteer": 4
+          },
+          {
+            "shift": 4,
+            "volunteer": 1
+          },
+          {
+            "shift": 6,
+            "volunteer": 1
+          },
+          {
+            "shift": 6,
+            "volunteer": 3
+          },
+          {
+            "shift": 7,
+            "volunteer": 4
+          }
+        ]
+      }
+    ]
+  },
+  "events": [],
+  "menus": [],
+  "name": "Blank",
+  "rules": [
+    {
+      "actions": [
+        {
+          "params": {
+            "body": "${node.stat_4.total} volunteers are on shift tomorrow. Send them a reminder.",
+            "title": "Shifts tomorrow"
+          },
+          "type": "notification.send"
+        }
+      ],
+      "conditions": [
+        {
+          "left": "${= node.stat_4.total \u003e 0}",
+          "type": "truthy"
+        }
+      ],
+      "enabled": true,
+      "id": "rule-1",
+      "name": "Remind about tomorrow's shifts",
+      "trigger": {
+        "type": "app.start"
+      }
+    }
+  ],
+  "services": [],
+  "theme": {
+    "accent": "#5268e8",
+    "radius": 8
+  },
+  "version": 1,
+  "windows": [
+    {
+      "centered": true,
+      "height": 900,
+      "id": "main",
+      "kind": "main",
+      "main": true,
+      "name": "Main",
+      "resizable": true,
+      "root": {
+        "children": [
+          {
+            "id": "heading",
+            "name": "Heading",
+            "props": {
+              "level": 1,
+              "size": "2",
+              "text": "Volunteer rota"
+            },
+            "type": "heading"
+          },
+          {
+            "children": [
+              {
+                "id": "stat_1",
+                "name": "Unfilled shifts stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "count",
+                    "source": "shifts",
+                    "where": "starts_at \u003e= now.datetime and short \u003e 0"
+                  },
+                  "label": "Unfilled shifts",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_2",
+                "name": "Places to fill stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "sum",
+                    "column": "short",
+                    "source": "shifts",
+                    "where": "starts_at \u003e= now.datetime and short \u003e 0"
+                  },
+                  "label": "Places to fill",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_3",
+                "name": "Volunteer hours this quarter stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "sum",
+                    "column": "hours",
+                    "source": "signups",
+                    "where": "shift.starts_at \u003e= now.quarterStart and days(shift.starts_at, now.quarterEnd) \u003e= 0"
+                  },
+                  "label": "Volunteer hours this quarter",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_4",
+                "name": "On shift tomorrow stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "count",
+                    "source": "signups",
+                    "where": "shift.starts_at \u003e= add_days(now.date, 1) and shift.starts_at \u003c add_days(now.date, 2)"
+                  },
+                  "label": "On shift tomorrow",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              }
+            ],
+            "id": "row_1",
+            "name": "Summary",
+            "nameSet": true,
+            "props": {
+              "align": "center",
+              "gap": "12px",
+              "justify": "start",
+              "padding": "0",
+              "wrap": false
+            },
+            "style": {
+              "gap": "16px"
+            },
+            "type": "row"
+          },
+          {
+            "id": "table_1",
+            "name": "Unfilled shifts",
+            "nameSet": true,
+            "props": {
+              "columns": [
+                "Event=event",
+                "Role=role",
+                "Starts=starts_at",
+                "Ends=ends_at",
+                "Skill=skill",
+                "Needed=needed",
+                "Signed up=signed_up",
+                "Short=short"
+              ],
+              "compact": false,
+              "emptyText": "Every upcoming shift is filled",
+              "filterOp": "equals",
+              "heading": "Unfilled shifts",
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "starts_at",
+              "sortDesc": false,
+              "source": "shifts",
+              "striped": false,
+              "where": "starts_at \u003e= now.datetime and short \u003e 0"
+            },
+            "type": "table"
+          },
+          {
+            "id": "table_2",
+            "name": "Tomorrow",
+            "nameSet": true,
+            "props": {
+              "columns": [
+                "Volunteer=volunteer",
+                "Phone=volunteer.phone",
+                "Role=shift.role",
+                "Event=shift.event",
+                "Starts=shift.starts_at"
+              ],
+              "compact": false,
+              "emptyText": "Nobody is on shift tomorrow",
+              "filterOp": "equals",
+              "heading": "On shift tomorrow",
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "shift.starts_at",
+              "sortDesc": false,
+              "source": "signups",
+              "striped": false,
+              "where": "shift.starts_at \u003e= add_days(now.date, 1) and shift.starts_at \u003c add_days(now.date, 2)"
+            },
+            "type": "table"
+          },
+          {
+            "id": "table_3",
+            "name": "Hours",
+            "nameSet": true,
+            "props": {
+              "columns": [
+                "Volunteer=name",
+                "Hours=hours_this_quarter"
+              ],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "Hours this quarter",
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "hours_this_quarter",
+              "sortDesc": true,
+              "source": "volunteers",
+              "striped": false
+            },
+            "type": "table"
+          },
+          {
+            "id": "table_4",
+            "name": "Upcoming shifts",
+            "nameSet": true,
+            "props": {
+              "columns": [
+                "Event=event",
+                "Role=role",
+                "Starts=starts_at",
+                "Ends=ends_at",
+                "Skill=skill"
+              ],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "Upcoming shifts",
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "starts_at",
+              "sortDesc": false,
+              "source": "shifts",
+              "striped": false,
+              "where": "starts_at \u003e= now.datetime"
+            },
+            "type": "table"
+          },
+          {
+            "id": "table_5",
+            "name": "Free volunteers",
+            "nameSet": true,
+            "props": {
+              "columns": [
+                "Volunteer=name",
+                "Phone=phone"
+              ],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "Free for the chosen shift",
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortDesc": false,
+              "source": "volunteers",
+              "striped": false,
+              "where": "count(signups where shift.starts_at \u003c node.table_4.selectedRow.ends_at and shift.ends_at \u003e node.table_4.selectedRow.starts_at) = 0"
+            },
+            "type": "table"
+          },
+          {
+            "id": "database-form_1",
+            "name": "Signups form",
+            "props": {
+              "checks": [
+                {
+                  "message": "That volunteer has another shift then.",
+                  "where": "count(signups where volunteer = form.volunteer and shift.starts_at \u003c form.shift.ends_at and shift.ends_at \u003e form.shift.starts_at) \u003e 1"
+                },
+                {
+                  "message": "That shift is already full.",
+                  "where": "form.shift.short \u003c 0"
+                }
+              ],
+              "fields": [
+                {
+                  "column": "volunteer"
+                },
+                {
+                  "column": "shift"
+                }
+              ],
+              "gap": "12px",
+              "hideSelfFilling": true,
+              "prefill": true,
+              "source": "signups",
+              "submitLabel": "Sign up",
+              "title": "Sign up for a shift"
+            },
+            "type": "database-form"
+          }
+        ],
+        "id": "page",
+        "name": "Page",
+        "props": {
+          "gap": "16px",
+          "padding": "32px"
+        },
+        "type": "page"
+      },
+      "title": "Volunteer rota",
+      "width": 1200
+    }
+  ]
+}

@@ -33,6 +33,21 @@ func (v *View) Toast(toast Toast) error {
 	return nil
 }
 
+// toastIfShown is Bindings.Toast for one view: a view with no toaster component
+// leaves the toast to those that have one.
+func (v *View) toastIfShown(toast Toast) {
+	v.mu.Lock()
+	scope, native := v.scope, v.native
+	v.mu.Unlock()
+	if scope != nil && scope.Post(func() {
+		if v.toasterNode() != nil {
+			v.raiseToast(toast)
+		}
+	}) {
+		v.wake(native)
+	}
+}
+
 // toasterNode finds the view's toaster component, if it has one.
 func (v *View) toasterNode() *viewdoc.Node {
 	var node *viewdoc.Node
