@@ -64,3 +64,31 @@ func TestMarkdownImagesLoadAndRespectBounds(t *testing.T) {
 		t.Fatalf("resize lost the bounded image layout: width=%g layout=%v", got, view.layout)
 	}
 }
+
+func TestMarkdownMaxWidthShowsAnImageThatLoadedBetweenLayouts(t *testing.T) {
+	var encoded bytes.Buffer
+	if err := png.Encode(&encoded, image.NewNRGBA(image.Rect(0, 0, 40, 20))); err != nil {
+		t.Fatal(err)
+	}
+	ui := NewUI()
+	var view *MarkdownView
+	message := idNewMarkdownView("md", MarkdownViewOptions{Text: "![dot](data:image/png;base64," + base64.StdEncoding.EncodeToString(encoded.Bytes()) + ")", AutoHeight: true}).Into(&view)
+	if err := ui.AddTree(idNewMessageScroller("chat", MessageScrollerOptions{MaxWidth: 300, Messages: []Element{message}}).Size(640, 300)); err != nil {
+		t.Fatal(err)
+	}
+	if err := ui.Layout(Rect{W: 640, H: 300}); err != nil {
+		t.Fatal(err)
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	if err := view.WaitForImages(ctx); err != nil {
+		t.Fatal(err)
+	}
+	// No Update in between, so nothing has marked the view dirty.
+	if err := ui.Layout(Rect{W: 640, H: 300}); err != nil {
+		t.Fatal(err)
+	}
+	if images := view.Images(); len(images) != 1 || images[0].Bitmap == nil {
+		t.Fatalf("the loaded image is not shown: %+v", images)
+	}
+}
