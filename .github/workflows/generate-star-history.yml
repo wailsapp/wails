@@ -64,11 +64,14 @@ jobs:
             exit 0
           fi
           git add website/static/img/star-history.svg
-          git commit -m "chore: update star history [skip ci]"
+          git commit -m "chore: update star history"
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
-      - name: Push updated image
-        if: steps.commit-image.outputs.changed == 'true'
+      - name: Queue the updated image for master
+        if: steps.commit-image.outputs.changed == 'true' && github.ref == 'refs/heads/master'
         env:
-          WAILS_PUSH_TOKEN: ${{ secrets.WAILS_REPO_TOKEN || github.token }}
-        run: git push "https://x-access-token:${WAILS_PUSH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${GITHUB_REF_NAME}"
+          GH_TOKEN: ${{ secrets.WAILS_REPO_TOKEN }}
+        run: >-
+          bash .github/scripts/queue-automation-pr.sh automation/star-history
+          "chore: update star history"
+          "Opened by the star history workflow."
