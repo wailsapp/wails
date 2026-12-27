@@ -385,6 +385,9 @@ func (face *GoTextFace) glyphImageAt(args *goTextGlyphImageArgs) *gpu.Image {
 		if img := colrV0LayersToImage(rd.colrV0Layers(), subpixelOffset, rd.bounds); img != nil {
 			return img, true
 		}
+		if img := colrV1ToImage(rd.colrV1(), rd.source.scale(fixed26_6ToFloat64(rd.size)), subpixelOffset, rd.bounds); img != nil {
+			return img, true
+		}
 		// The outline is the last resort, e.g. for an SVG glyph whose
 		// document cannot be rasterized.
 		img := segmentsToImage(rd.segments(), subpixelOffset, rd.bounds)

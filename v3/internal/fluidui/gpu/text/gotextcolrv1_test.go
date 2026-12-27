@@ -1,0 +1,254 @@
+package text_test
+
+import (
+	"bytes"
+	"encoding/binary"
+	"image/color"
+	"math"
+	"os"
+	"path/filepath"
+	"slices"
+	"testing"
+
+	"github.com/wailsapp/wails/v3/internal/fluidui/gpu/text"
+	"github.com/wailsapp/wails/v3/internal/fluidui/typesetting/font/opentype"
+)
+
+// The tests put COLRv1 paint graphs into chromacheck-colr.ttf, whose one glyph is a square
+// filling the em above the baseline.
+const (
+	colrV1Base = "\uE900"
+	colrV1ID   = 1 // the glyph of colrV1Base, and the outline of the square
+	colrV1Em   = 1024
+)
+
+// The palette of the test fonts.
+const (
+	red = iota
+	blue
+	white
+	gray
+	foreground = 0xffff
+)
+
+func be(values ...any) []byte {
+	var b bytes.Buffer
+	for _, v := range values {
+		if raw, ok := v.([]byte); ok {
+			b.Write(raw)
+		} else if err := binary.Write(&b, binary.BigEndian, v); err != nil {
+			panic(err)
+		}
+	}
+	return b.Bytes()
+}
+
+func f2dot14(v float64) int16  { return int16(math.Round(v * (1 << 14))) }
+func f16dot16(v float64) int32 { return int32(math.Round(v * (1 << 16))) }
+
+func offset24(n int) []byte { return []byte{byte(n >> 16), byte(n >> 8), byte(n)} }
+
+// paintOf is a paint with one table, a paint or a color line, after its own fields.
+func paintOf(format uint8, child []byte, fields ...any) []byte {
+	rest := be(fields...)
+	return be(format, offset24(4+len(rest)), rest, child)
+}
+
+func solid(index int, alpha float64) []byte { return be(uint8(2), uint16(index), f2dot14(alpha)) }
+
+func inSquare(fill []byte) []byte { return paintOf(10, fill, uint16(colrV1ID)) }
+
+type stop struct {
+	at    float64
+	index int
+}
+
+func colorLine(extend uint8, stops ...stop) []byte {
+	b := be(extend, uint16(len(stops)))
+	for _, s := range stops {
+		b = append(b, be(f2dot14(s.at), uint16(s.index), f2dot14(1))...)
+	}
+	return b
+}
+
+func composite(mode uint8, source, backdrop []byte) []byte {
+	return be(uint8(32), offset24(8), mode, offset24(8+len(source)), source, backdrop)
+}
+
+// colrV1Font has the paint for colrV1Base, and layers for paints that use the layer list.
+func colrV1Font(t *testing.T, paint []byte, layers ...[]byte) *text.GoTextFaceSource {
+	t.Helper()
+	data, err := os.ReadFile(filepath.Join("testdata", "chromacheck-colr.ttf"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	loader, err := opentype.NewLoader(bytes.NewReader(data))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	glyphs := be(uint32(1), uint16(colrV1ID), uint32(10), paint)
+	list, at := be(uint32(len(layers))), 4+4*len(layers)
+	for _, l := range layers {
+		list = append(list, be(uint32(at))...)
+		at += len(l)
+	}
+	list = append(list, bytes.Join(layers, nil)...)
+	clips := be(uint8(1), uint32(1), uint16(colrV1ID), uint16(colrV1ID), offset24(12), uint8(1), int16(0), int16(0), int16(colrV1Em), int16(colrV1Em))
+	const header = 34
+	colr := be(uint16(1), uint16(0), uint32(0), uint32(0), uint16(0),
+		uint32(header), uint32(header+len(glyphs)), uint32(header+len(glyphs)+len(list)), uint32(0), uint32(0),
+		glyphs, list, clips)
+	cpal := be(uint16(0), uint16(4), uint16(1), uint16(4), uint32(14), uint16(0),
+		[]byte{0, 0, 255, 255, 255, 0, 0, 255, 255, 255, 255, 255, 128, 128, 128, 255}) // BGRA
+
+	var tables []opentype.Table
+	for _, tag := range loader.Tables() {
+		content, err := loader.RawTable(tag)
+		if err != nil {
+			t.Fatal(err)
+		}
+		switch tag {
+		case opentype.MustNewTag("COLR"):
+			content = colr
+		case opentype.MustNewTag("CPAL"):
+			content = cpal
+		}
+		tables = append(tables, opentype.Table{Tag: tag, Content: content})
+	}
+	slices.SortFunc(tables, func(a, b opentype.Table) int { return int(int64(a.Tag) - int64(b.Tag)) })
+	source, err := text.NewGoTextFaceSource(bytes.NewReader(opentype.WriteTTF(tables)))
+	if err != nil {
+		t.Fatal(err)
+	}
+	return source
+}
+
+func TestDrawCOLRV1(t *testing.T) {
+	const size = 64
+	var (
+		redInk, blueInk, whiteInk = color.RGBA{255, 0, 0, 255}, color.RGBA{0, 0, 255, 255}, color.RGBA{255, 255, 255, 255}
+		purple, none              = color.RGBA{128, 0, 128, 255}, color.RGBA{}
+		redToBlue                 = colorLine(0, stop{0, red}, stop{1, blue})
+		half                      = f2dot14(0.5)
+		mid                       = int16(colrV1Em / 2)
+		leftHalf                  = paintOf(16, inSquare(solid(blue, 1)), half, f2dot14(1))
+		moved                     = inSquare(solid(red, 1))
+		transform                 = be(uint8(12), offset24(7), offset24(7+len(moved)), moved,
+			f16dot16(0.5), int32(0), int32(0), f16dot16(0.5), f16dot16(colrV1Em/2), f16dot16(colrV1Em/2))
+	)
+	type want struct {
+		x, y float64 // in the em, from the top left
+		c    color.RGBA
+	}
+	everywhere := func(c color.RGBA) []want { return []want{{0.1, 0.1, c}, {0.5, 0.5, c}, {0.9, 0.9, c}} }
+	leftOnly := []want{{0.25, 0.5, redInk}, {0.75, 0.5, none}}
+	topRight := []want{{0.75, 0.25, redInk}, {0.25, 0.25, none}, {0.75, 0.75, none}, {0.25, 0.75, none}}
+
+	for _, tc := range []struct {
+		name   string
+		paint  []byte
+		layers [][]byte
+		want   []want
+	}{
+		{name: "solid", paint: inSquare(solid(red, 1)), want: everywhere(redInk)},
+		{name: "alpha", paint: inSquare(solid(red, 0.5)), want: everywhere(color.RGBA{128, 0, 0, 128})},
+		{name: "foreground", paint: inSquare(solid(foreground, 1)), want: everywhere(whiteInk)},
+		{name: "variable solid", paint: inSquare(be(uint8(3), uint16(red), f2dot14(1), uint32(0))), want: everywhere(redInk)},
+		{
+			name: "layers", paint: be(uint8(1), uint8(2), uint32(1)),
+			layers: [][]byte{solid(white, 1), inSquare(solid(red, 1)), leftHalf},
+			want:   []want{{0.25, 0.5, blueInk}, {0.75, 0.5, redInk}},
+		},
+		{
+			name:  "linear gradient",
+			paint: inSquare(paintOf(4, redToBlue, int16(0), int16(0), int16(colrV1Em), int16(0), int16(0), int16(colrV1Em))),
+			want:  []want{{0.01, 0.2, redInk}, {0.5, 0.5, purple}, {0.99, 0.8, blueInk}},
+		},
+		{
+			// p2 turns the gradient: only the part of p0-p1 across p0-p2 counts.
+			name:  "linear gradient with a rotation point",
+			paint: inSquare(paintOf(4, redToBlue, int16(0), int16(0), int16(colrV1Em), int16(colrV1Em), int16(0), int16(colrV1Em))),
+			want:  []want{{0.01, 0.2, redInk}, {0.5, 0.1, purple}, {0.5, 0.9, purple}, {0.99, 0.8, blueInk}},
+		},
+		{
+			name:  "repeated gradient",
+			paint: inSquare(paintOf(4, colorLine(1, stop{0, red}, stop{1, blue}), int16(0), int16(0), mid, int16(0), int16(0), mid)),
+			want:  []want{{0.01, 0.5, redInk}, {0.25, 0.5, purple}, {0.51, 0.5, redInk}, {0.99, 0.5, blueInk}},
+		},
+		{
+			name:  "reflected gradient",
+			paint: inSquare(paintOf(4, colorLine(2, stop{0, red}, stop{1, blue}), int16(0), int16(0), mid, int16(0), int16(0), mid)),
+			want:  []want{{0.01, 0.5, redInk}, {0.5, 0.5, blueInk}, {0.99, 0.5, redInk}},
+		},
+		{
+			name:  "radial gradient",
+			paint: inSquare(paintOf(6, redToBlue, mid, mid, uint16(0), mid, mid, uint16(mid))),
+			want:  []want{{0.5, 0.5, redInk}, {0.75, 0.5, purple}, {0.5, 0.25, purple}, {0.02, 0.02, blueInk}},
+		},
+		{
+			// Counterclockwise from the right: up is a quarter, down three.
+			name:  "sweep gradient",
+			paint: inSquare(paintOf(8, colorLine(0, stop{0, red}, stop{0.5, red}, stop{0.5, blue}, stop{1, blue}), mid, mid, f2dot14(-1), f2dot14(1))),
+			want:  []want{{0.5, 0.1, redInk}, {0.5, 0.9, blueInk}},
+		},
+		{name: "transform", paint: transform, want: topRight},
+		{name: "translate", paint: paintOf(14, inSquare(solid(red, 1)), mid, mid), want: topRight},
+		{name: "scale", paint: paintOf(16, inSquare(solid(red, 1)), half, f2dot14(1)), want: leftOnly},
+		{name: "scale around a center", paint: paintOf(18, inSquare(solid(red, 1)), half, half, int16(colrV1Em), int16(colrV1Em)), want: topRight},
+		{name: "uniform scale around a center", paint: paintOf(22, inSquare(solid(red, 1)), half, int16(colrV1Em), int16(colrV1Em)), want: topRight},
+		{
+			// A quarter turn to the left takes the left half to the bottom.
+			name:  "rotate",
+			paint: paintOf(26, paintOf(16, inSquare(solid(red, 1)), half, f2dot14(1)), half, mid, mid),
+			want:  []want{{0.5, 0.75, redInk}, {0.5, 0.25, none}},
+		},
+		{
+			// x grows with y for a negative angle, by as much at 45 degrees.
+			name:  "skew",
+			paint: paintOf(28, inSquare(solid(red, 1)), f2dot14(-0.25), int16(0)),
+			want:  []want{{0.25, 0.25, none}, {0.75, 0.75, redInk}, {0.9, 0.25, redInk}},
+		},
+		{name: "source in", paint: composite(5, inSquare(solid(red, 1)), leftHalf), want: leftOnly},
+		{name: "source out", paint: composite(7, inSquare(solid(red, 1)), leftHalf), want: []want{{0.25, 0.5, none}, {0.75, 0.5, redInk}}},
+		{name: "multiply", paint: composite(23, inSquare(solid(red, 1)), inSquare(solid(gray, 1))), want: everywhere(color.RGBA{128, 0, 0, 255})},
+		{name: "screen", paint: composite(13, inSquare(solid(red, 1)), inSquare(solid(blue, 1))), want: everywhere(color.RGBA{255, 0, 255, 255})},
+		{name: "luminosity", paint: composite(27, inSquare(solid(white, 1)), inSquare(solid(red, 1))), want: everywhere(whiteInk)},
+		{name: "hue of gray", paint: composite(24, inSquare(solid(gray, 1)), inSquare(solid(white, 1))), want: everywhere(whiteInk)},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			source := colrV1Font(t, tc.paint, tc.layers...)
+			glyphs := text.AppendGlyphs(nil, colrV1Base, &text.GoTextFace{Source: source, Size: size}, nil)
+			if len(glyphs) != 1 || glyphs[0].Image == nil {
+				t.Fatal("no image")
+			}
+			g := glyphs[0]
+			if !g.Colored {
+				t.Error("Colored must be true for a color glyph")
+			}
+			if supported, colored := source.GlyphSupport(g.GID); !supported || !colored {
+				t.Errorf("GlyphSupport: got: %v, %v, want: true, true", supported, colored)
+			}
+			for _, w := range tc.want {
+				b := g.Image.Bounds()
+				got := g.Image.At(b.Min.X+int(w.x*size), b.Min.Y+int(w.y*size)).(color.RGBA)
+				if colorDiff(got, w.c) > 8 {
+					t.Errorf("at %v, %v: got: %v, want: %v", w.x, w.y, got, w.c)
+				}
+			}
+		})
+	}
+}
+
+// A glyph that contains itself must neither hang nor count as a color glyph.
+func TestCOLRV1Cycle(t *testing.T) {
+	source := colrV1Font(t, be(uint8(11), uint16(colrV1ID)))
+	if _, colored := source.GlyphSupport(colrV1ID); colored {
+		t.Error("a glyph that contains itself must not be a color glyph")
+	}
+	both := be(uint8(1), uint8(2), uint32(0)) // two of itself: 2^32 without a limit
+	source = colrV1Font(t, both, both, both)
+	if _, colored := source.GlyphSupport(colrV1ID); colored {
+		t.Error("layers that contain themselves must not be a color glyph")
+	}
+}
