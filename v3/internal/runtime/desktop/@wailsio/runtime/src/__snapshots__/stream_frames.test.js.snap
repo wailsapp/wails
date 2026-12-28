@@ -1,0 +1,105 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`requests > chunks an oversized frame 1`] = `
+[
+  {
+    "bytes": 524288,
+    "chunked": true,
+    "headers": {
+      "Content-Type": "application/octet-stream",
+      "x-wails-stream-chunk-index": "0",
+      "x-wails-stream-chunk-total": "2",
+      "x-wails-stream-conn": "1",
+      "x-wails-stream-kind": "0",
+    },
+  },
+  {
+    "bytes": 1,
+    "chunked": true,
+    "headers": {
+      "Content-Type": "application/octet-stream",
+      "x-wails-stream-chunk-index": "1",
+      "x-wails-stream-chunk-total": "2",
+      "x-wails-stream-conn": "1",
+      "x-wails-stream-kind": "0",
+    },
+  },
+  {
+    "bytes": 4,
+    "chunked": false,
+    "headers": {
+      "Content-Type": "application/octet-stream",
+      "x-wails-stream-conn": "1",
+      "x-wails-stream-kind": "0",
+    },
+  },
+]
+`;
+
+exports[`requests > open, data, batch and close 1`] = `
+[
+  {
+    "body": [],
+    "headers": {
+      "Content-Type": "application/octet-stream",
+      "x-wails-stream-conn": "1",
+      "x-wails-stream-kind": "1",
+      "x-wails-stream-name": "tele metry",
+    },
+  },
+  {
+    "body": [
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      1,
+      97,
+      0,
+      0,
+      0,
+      1,
+      98,
+      0,
+      0,
+      0,
+      1,
+      99,
+    ],
+    "headers": {
+      "Content-Type": "application/octet-stream",
+      "x-wails-stream-batch": "3",
+      "x-wails-stream-conn": "1",
+      "x-wails-stream-kind": "0",
+    },
+  },
+  {
+    "body": [
+      100,
+    ],
+    "headers": {
+      "Content-Type": "application/octet-stream",
+      "x-wails-stream-conn": "1",
+      "x-wails-stream-kind": "0",
+    },
+  },
+  {
+    "body": [],
+    "headers": {
+      "Content-Type": "application/octet-stream",
+      "x-wails-stream-conn": "1",
+      "x-wails-stream-kind": "2",
+    },
+  },
+]
+`;
+
+exports[`requests > open, data, batch and close 2`] = `
+[
+  "x-wails-stream-generation",
+  "x-wails-stream-session",
+]
+`;

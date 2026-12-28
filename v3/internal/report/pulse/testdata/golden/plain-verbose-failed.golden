@@ -1,0 +1,29 @@
+
+  build › linux/amd64 (5 steps)
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+      $ go mod tidy
+      output line
+  ✓ [1/5] go:mod:tidy                                                       1.5s
+  ⊙ [3/5] test:unit                                                       cached
+  · [4/5] package:deb                                                    skipped
+  ✓ [2/5] Build frontend                                                   12.0s
+  ✗ [5/5] Sign it                                                          1m30s
+
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ✗  build failed    after 10.0s  1m45s summed step time  2 ran  •  1 cached  •  1 skipped  •  1 failed
+
+  Where time went  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+                   compile 12.0s  package 1m30s  prepare 1.5s
+
+  Output
+  bin/app  binary                                                        3.0 MiB
+  /abs/app.deb                                                             512 B
+
+  ╭─ sign ────────────────────── exit 2 ─╮
+  │ command   sign app                   │
+  │                                      │
+  │ FAIL pass Error error ./pkg/a.go:3:4 │
+  ╰──────────────────────────────────────╯
+

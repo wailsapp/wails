@@ -1,0 +1,31 @@
+package main
+
+import (
+	"log"
+
+	"{{.ModulePath}}/views"
+	"github.com/wailsapp/wails/v3/pkg/application"
+	"github.com/wailsapp/wails/v3/pkg/fluidui/view"
+)
+
+func main() {
+	gallery := &views.Gallery{}
+	bindings := view.NewBindings()
+	views.Register(bindings, gallery)
+	page, err := view.LoadView(views.Files, "gallery.view.json", bindings)
+	if err != nil {
+		log.Fatal(err)
+	}
+	gallery.Post = page.Post // what lets a filter reach the grid
+
+	app := application.New(application.Options{
+		Name: "{{.ProjectName}}",
+		Mac:  application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: true},
+	})
+	app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
+		Content: view.Content(page, view.OnError(func(err error) { log.Print(err) })),
+	})
+	if err := app.Run(); err != nil {
+		log.Fatal(err)
+	}
+}

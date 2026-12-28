@@ -23,3 +23,9 @@ internal/commands/appimage_testfiles/appimage_testfiles
 /internal/commands/android/
 testiosapp/
 test/manual/systray/bin/
+
+# The CLI built in place by go build ./cmd/wails3
+/wails3
+
+# What task test:constructor:live builds
+/bin/

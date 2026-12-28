@@ -1,0 +1,5 @@
+"hello" -> HelloPlugin
+"my-cool service" -> MyCoolServicePlugin
+"SQLite" -> SQLitePlugin
+"a_1b" -> A1bPlugin
+"" -> Plugin

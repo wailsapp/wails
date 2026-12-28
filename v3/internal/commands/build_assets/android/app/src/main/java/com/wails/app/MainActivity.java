@@ -36,6 +36,8 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.FileProvider;
 import androidx.webkit.WebViewAssetLoader;
+import androidx.webkit.WebViewCompat;
+import androidx.webkit.WebViewFeature;
 
 import org.json.JSONObject;
 
@@ -60,12 +62,15 @@ public class MainActivity extends AppCompatActivity {
     private static final int FILE_PICKER_REQUEST = 7001;
 
     private WebView webView;
+    private Uri devServer;
     private WailsBridge bridge;
     // Battery: system-event receivers are registered only while the activity is
     // in the foreground (onStart) and torn down in onStop, so background battery/
     // network/screen broadcasts don't wake the app.
     private boolean systemReceiversRegistered = false;
     private WebViewAssetLoader assetLoader;
+    // Runtime core to run on page load when DOCUMENT_START_SCRIPT is not supported
+    private String fallbackRuntimeScript;
 
     // The Go-side dialog ID of the in-flight file picker (-1 when idle)
     private int pendingFilePickerCallbackID = -1;
@@ -94,6 +99,9 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        String devURL = WailsBridge.devServerURL(this);
+        if (devURL != null) devServer = Uri.parse(devURL);
+
         // Initialize the native Go library
         bridge = new WailsBridge(this);
         bridge.initialize();
@@ -109,6 +117,18 @@ public class MainActivity extends AppCompatActivity {
     private void setupWebView() {
         webView = findViewById(R.id.webview);
         bridge.setWebView(webView);
+
+        // Inject the runtime core (window._wails.environment etc.) before page
+        // scripts run, as the desktop backends do.
+        String runtimeScript = bridge.getRuntimeScript();
+        if (runtimeScript != null) {
+            if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
+                WebViewCompat.addDocumentStartJavaScript(webView, runtimeScript,
+                        java.util.Collections.singleton("*"));
+            } else {
+                fallbackRuntimeScript = runtimeScript;
+            }
+        }
 
         // Configure WebView settings
         WebSettings settings = webView.getSettings();
@@ -138,7 +158,9 @@ public class MainActivity extends AppCompatActivity {
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
                 // Handle wails.localhost requests
                 if (request.getUrl().getHost() != null &&
-                        request.getUrl().getHost().equals(WAILS_HOST)) {
+                        (request.getUrl().getHost().equals(WAILS_HOST) ||
+                         (devServer != null && request.getUrl().getScheme().equals(devServer.getScheme()) &&
+                          request.getUrl().getAuthority().equals(devServer.getAuthority())))) {
 
                     // For wails API calls (runtime, capabilities, etc.) pass the
                     // full URL including the query string, because
@@ -200,6 +222,11 @@ public class MainActivity extends AppCompatActivity {
                         return serveCaptureFile(path.substring("/__capture__/".length()), request);
                     }
 
+                    // Vite serves its own HTTP headers and WebSocket endpoint.
+                    if (devServer != null && !request.getUrl().getHost().equals(WAILS_HOST)) {
+                        return super.shouldInterceptRequest(view, request);
+                    }
+
                     // For regular assets, use the asset loader
                     return assetLoader.shouldInterceptRequest(request.getUrl());
                 }
@@ -211,6 +238,9 @@ public class MainActivity extends AppCompatActivity {
             public void onPageFinished(WebView view, String url) {
                 super.onPageFinished(view, url);
                 if (DEBUG) Log.d(TAG, "Page loaded: " + url);
+                if (fallbackRuntimeScript != null) {
+                    view.evaluateJavascript(fallbackRuntimeScript, null);
+                }
                 bridge.onPageFinished(url);
                 // Now that JS listeners are mounted, push a snapshot of the
                 // current battery / network / theme so the UI starts populated.
@@ -262,7 +292,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void loadApplication() {
-        String url = WAILS_SCHEME + "://" + WAILS_HOST + "/";
+        String url = devServer != null ? devServer.toString() + "/" : WAILS_SCHEME + "://" + WAILS_HOST + "/";
         if (DEBUG) Log.d(TAG, "Loading URL: " + url);
         webView.loadUrl(url);
     }

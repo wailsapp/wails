@@ -1,0 +1,13 @@
+my-app-<arch>.AppDir
+.DirIcon
+AppRun
+app.desktop
+icon.png
+usr/bin/My App
+usr/lib/libwebkitgtk-6.0.so
+usr/lib/webkit/WebKitGPUProcess
+usr/lib/webkit/WebKitNetworkProcess
+usr/lib/webkit/WebKitWebProcess
+usr/lib/webkit/libwebkitgtkinjectedbundle.so
+== output
+my-app-<arch>.AppImage

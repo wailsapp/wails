@@ -1,0 +1,25 @@
+{
+  "calls": [
+    "dialog:message.show(1, \"T\", \"M\", [\"Yes\",\"No\"])",
+    "dialog:message.show(1, \"T\", \"M\", [\"Yes\",\"No\"])",
+    "dialog:message.show(0, \"\", \"\", [\"Only\"])"
+  ],
+  "defaultCancel": [
+    false,
+    true,
+    true,
+    false
+  ],
+  "defaultTitles": {
+    "0": "Information",
+    "1": "Question",
+    "2": "Warning",
+    "3": "Error"
+  },
+  "icon": 1,
+  "pressed": [
+    "yes",
+    "yes"
+  ],
+  "window": "main"
+}

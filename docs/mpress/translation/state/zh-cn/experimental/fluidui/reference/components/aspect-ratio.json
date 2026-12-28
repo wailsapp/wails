@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "7b5b31e8e7ef988eb91a",
+  "sourceFile": "experimental/fluidui/reference/components/aspect-ratio.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "zh-cn",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "0d53f08678d8101b0c7e5053b30224fc671c55051770ba18207435ead7ad37bd",
+      "machineHash": "0d53f08678d8101b0c7e5053b30224fc671c55051770ba18207435ead7ad37bd",
+      "machineText": "示例",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:55:29Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "c6a209946f96edfcca0a92b304adb55ad621ca7d078a334373709a7001244798",
+      "machineHash": "c6a209946f96edfcca0a92b304adb55ad621ca7d078a334373709a7001244798",
+      "machineText": "以下是绘制上图的代码。它返回一个 `Element`，你可以将其放在窗口树中任何接受该类型的位置。",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:55:29Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:55:29Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "961716dc721c2c483533a59d6b09d7d50af5aafda6b22a234d32b6ae8a58fde7",
+      "targetHash": "961716dc721c2c483533a59d6b09d7d50af5aafda6b22a234d32b6ae8a58fde7",
+      "machineHash": "961716dc721c2c483533a59d6b09d7d50af5aafda6b22a234d32b6ae8a58fde7",
+      "machineText": "NewAspectRatio",
+      "status": "machine-translated",
+      "sourcePreview": "NewAspectRatio",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:55:29Z"
+    },
+    "b0005-text-01": {
+      "sourceHash": "a39dab6b3a7ad78391c13a7d45be7ff274eb457f1f5a4d8119bae87285ea5974",
+      "targetHash": "58f1104eafc7cf136b80470953b20a55f1e8d6cb2cbb8b6a44e2bebfe296ee0c",
+      "machineHash": "58f1104eafc7cf136b80470953b20a55f1e8d6cb2cbb8b6a44e2bebfe296ee0c",
+      "machineText": "要在终端中阅读此 API 的文档，请使用上面的任意名称运行 `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewAspectRatio`。",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewAspectRatio`…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:55:29Z"
+    },
+    "fm-description": {
+      "sourceHash": "e11b7700ba969be6fc4038bdaab793b16b19aa41689d1fe047eb80fd1bc9ce7a",
+      "targetHash": "1526c54e7cfd6648fb538435affb0a4867373055e76935af4b9c5069f5852a54",
+      "machineHash": "1526c54e7cfd6648fb538435affb0a4867373055e76935af4b9c5069f5852a54",
+      "machineText": "宽高比容器按宽度比例保持高度，因此视频或图片在任何尺寸下都能保持其形状。如果子元素使用 .Fill()，它将填满该容器。",
+      "status": "machine-translated",
+      "sourcePreview": "An aspect ratio box keeps its height in proportion to its width, so a video or a picture holds its s…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T09:25:39Z"
+    },
+    "fm-title": {
+      "sourceHash": "d7ad336f35e1e6853b230bb077b557455ead80a703cc934abfc373cedf72dc6d",
+      "targetHash": "22aca111bd1dcfd6c2e783d5bfd2ed5b8785e2593e58427e6aee07652621d2ff",
+      "machineHash": "22aca111bd1dcfd6c2e783d5bfd2ed5b8785e2593e58427e6aee07652621d2ff",
+      "machineText": "宽高比",
+      "status": "machine-translated",
+      "sourcePreview": "Aspect ratio",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:55:29Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "6130e8647693aa189ccba7b5f75f4fadc0195a99e694302575cf67881eaa4bc8",
+      "targetHash": "055c0228226afc166bbca332edc4397b8e8e40133bc6a62bda680677d29c991d",
+      "machineHash": "055c0228226afc166bbca332edc4397b8e8e40133bc6a62bda680677d29c991d",
+      "machineText": "一张带有文本 16 : 9 的卡片，宽大于高，比例为 16 比 9",
+      "status": "machine-translated",
+      "sourcePreview": "A card with the text 16 : 9, wider than it is tall, in proportion 16 to 9",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:55:29Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "6130e8647693aa189ccba7b5f75f4fadc0195a99e694302575cf67881eaa4bc8",
+      "targetHash": "055c0228226afc166bbca332edc4397b8e8e40133bc6a62bda680677d29c991d",
+      "machineHash": "055c0228226afc166bbca332edc4397b8e8e40133bc6a62bda680677d29c991d",
+      "machineText": "一张带有文本 16 : 9 的卡片，宽大于高，比例为 16 比 9",
+      "status": "machine-translated",
+      "sourcePreview": "A card with the text 16 : 9, wider than it is tall, in proportion 16 to 9",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:55:29Z"
+    }
+  }
+}

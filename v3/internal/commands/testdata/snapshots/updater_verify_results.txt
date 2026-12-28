@@ -1,0 +1,21 @@
+nothing: artifact has neither digest nor signature; nothing to verify
+bad algorithm: unknown digest algorithm "md5"
+size: size mismatch: manifest says 9 bytes, file is 4
+digest encoding: digest is not valid base64: illegal base64 data at input byte 0
+digest mismatch: digest mismatch
+digest only: <nil>
+signature without key: artifact carries a signature but no -publickey was given
+signature encoding: signature is not valid base64: illegal base64 data at input byte 0
+ed25519 ok: <nil>
+ed25519 bad: ed25519 signature did not verify
+ed25519 wrong key: ed25519 requires an Ed25519 public key, got *ecdsa.PublicKey
+ed25519ph wrong key: ed25519ph requires an Ed25519 public key, got *ecdsa.PublicKey
+ed25519ph sha256: ed25519ph requires a sha512 digest, manifest declares "sha256"
+ecdsa raw: <nil>
+ecdsa der: <nil>
+ecdsa wrong key: ecdsa-p256 requires an ECDSA public key, got ed25519.PublicKey
+ecdsa curve: ecdsa-p256 requires a P-256 key, got P-384
+ecdsa junk: ecdsa signature format 
+ecdsa trailing: ecdsa signature has trailing data
+ecdsa mismatch: ecdsa-p256 signature did not verify
+unknown: cannot verify signature algorithm "rsa" with this CLI

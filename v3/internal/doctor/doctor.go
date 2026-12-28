@@ -18,12 +18,13 @@ import (
 
 	"github.com/wailsapp/wails/v3/internal/buildinfo"
 
-	"github.com/jaypipes/ghw"
 	"github.com/pterm/pterm"
 	"github.com/wailsapp/wails/v3/internal/git"
+	"github.com/wailsapp/wails/v3/internal/hostinfo"
 	"github.com/wailsapp/wails/v3/internal/lo"
 	"github.com/wailsapp/wails/v3/internal/operatingsystem"
 	"github.com/wailsapp/wails/v3/internal/version"
+	"github.com/wailsapp/wails/v3/internal/wake/manifest"
 )
 
 type DoctorReport struct {
@@ -122,7 +123,7 @@ func collectReport(quiet bool) (*DoctorReport, error) {
 		report.Ready = false
 	}
 
-	checkPlatformDependencies(report.Dependencies, &report.Ready)
+	checkPlatformDependencies(report.Dependencies, &report.Ready, nativeProjectHere())
 
 	report.System = system
 	report.Build = BuildReport{
@@ -169,17 +170,15 @@ func collectSystemInfo() (SystemReport, bool, error) {
 		Extras:       platformExtras,
 	}
 
-	cpus, _ := ghw.CPU()
-	if cpus != nil && len(cpus.Processors) > 0 {
-		system.CPU = cpus.Processors[0].Model
+	cpus, _ := hostinfo.Processors()
+	if len(cpus) > 0 {
+		system.CPU = cpus[0].Model
 	}
 
-	gpu, _ := ghw.GPU(ghw.WithDisableWarnings())
-	if gpu != nil && len(gpu.GraphicsCards) > 0 {
-		card := gpu.GraphicsCards[0]
-		if card.DeviceInfo != nil {
-			system.GPU = fmt.Sprintf("%s (%s)", card.DeviceInfo.Product.Name, card.DeviceInfo.Vendor.Name)
-		}
+	cards, _ := hostinfo.Graphics()
+	if len(cards) > 0 {
+		card := cards[0]
+		system.GPU = fmt.Sprintf("%s (%s)", card.Name, card.Vendor)
 	} else if runtime.GOOS == "darwin" {
 		cmd := exec.Command("sh", "-c", "ioreg -l | grep gpu-core-count")
 		output, err := cmd.Output()
@@ -192,9 +191,9 @@ func collectSystemInfo() (SystemReport, bool, error) {
 		}
 	}
 
-	memory, _ := ghw.Memory()
-	if memory != nil {
-		system.Memory = strconv.Itoa(int(memory.TotalPhysicalBytes/1024/1024/1024)) + "GB"
+	memory, memoryErr := hostinfo.Memory()
+	if memoryErr == nil {
+		system.Memory = strconv.Itoa(int(memory/1024/1024/1024)) + "GB"
 	} else if runtime.GOOS == "darwin" {
 		cmd := exec.Command("sh", "-c", "system_profiler SPHardwareDataType | grep 'Memory'")
 		output, err := cmd.Output()
@@ -311,4 +310,11 @@ func renderReport(report *DoctorReport) error {
 	}
 
 	return nil
+}
+
+// nativeProjectHere reports whether the current folder is in a native project, which
+// has no web frontend and, built with `wails3 build`, no need of npm or the GTK and
+// WebKit development packages. It uses the same signal as the other commands.
+func nativeProjectHere() bool {
+	return manifest.NativeProject(".")
 }

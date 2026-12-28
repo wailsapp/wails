@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "ab2b1700a4fb81fbd719",
+  "sourceFile": "experimental/fluidui/reference/components/label.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "ja",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "9a4632346963d7e188fd63da51ea5fc16d9b2274b4574bf371f7cbe50a15d61b",
+      "machineHash": "9a4632346963d7e188fd63da51ea5fc16d9b2274b4574bf371f7cbe50a15d61b",
+      "machineText": "例",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:17:19Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "097a71ebf94a255446f75ac9d6607be76bb8c447deca51ba397768be7a4b0714",
+      "machineHash": "097a71ebf94a255446f75ac9d6607be76bb8c447deca51ba397768be7a4b0714",
+      "machineText": "上の図を描画したコードを示します。このコードは `Element` を返すため、ウィンドウツリーでそれを受け取れる任意の場所に配置できます。",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:17:19Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:17:19Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "7183f31246d9beaf3fac56fd8bae4d502532c483870ec6936955e410de014058",
+      "targetHash": "7183f31246d9beaf3fac56fd8bae4d502532c483870ec6936955e410de014058",
+      "machineHash": "7183f31246d9beaf3fac56fd8bae4d502532c483870ec6936955e410de014058",
+      "machineText": "NewLabel",
+      "status": "machine-translated",
+      "sourcePreview": "NewLabel",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:17:19Z"
+    },
+    "b0005-heading-01": {
+      "sourceHash": "d141b551814ce467d631823c77a57cb691b4d59fbbe11236cbcc7e89254f3a8e",
+      "targetHash": "d141b551814ce467d631823c77a57cb691b4d59fbbe11236cbcc7e89254f3a8e",
+      "machineHash": "d141b551814ce467d631823c77a57cb691b4d59fbbe11236cbcc7e89254f3a8e",
+      "machineText": "Element.For",
+      "status": "machine-translated",
+      "sourcePreview": "Element.For",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:17:19Z"
+    },
+    "b0006-text-01": {
+      "sourceHash": "74164e8ea205b70e011bc80e23111219773b104c6013ee11a97d2eb5da82fbf0",
+      "targetHash": "0298675c0a76f08265026e61e47ed12ff651a751cb0d507e310407aa8fa0ff7c",
+      "machineHash": "0298675c0a76f08265026e61e47ed12ff651a751cb0d507e310407aa8fa0ff7c",
+      "machineText": "For を使用すると、Label は指定した ID を持つコントロールのキャプションとして機能します。ラベルを押すとコントロールにフォーカスが移り、Checkbox、Switch、Radio、Toggle の場合は、コントロール自体をクリックしたときと同様にコントロールが有効になります。",
+      "status": "machine-translated",
+      "sourcePreview": "For makes a Label act as the caption of the control with the given ID: pressing the label focuses th…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:17:19Z"
+    },
+    "b0007-text-01": {
+      "sourceHash": "ca8bfb94027d7f9c1730ff43d7147a15cb7a5fe5682c76456e7ac212887b388f",
+      "targetHash": "08503c22f2c76d30e3a2b447f030a26b88b1aa32013c53bc0aace0e65fa34b3a",
+      "machineHash": "08503c22f2c76d30e3a2b447f030a26b88b1aa32013c53bc0aace0e65fa34b3a",
+      "machineText": "この API をターミナルで読むには、上記のいずれかの名前を指定して `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewLabel` を実行します。",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewLabel`, with…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:17:19Z"
+    },
+    "fm-description": {
+      "sourceHash": "b7802a0593783e302aabd222ab3abd283cd966c299da1577da52f8749b14125f",
+      "targetHash": "08c37553e8756f7bd002467629d6e19d4c2a399c8823ac5dc548b72a583733a7",
+      "machineHash": "08c37553e8756f7bd002467629d6e19d4c2a399c8823ac5dc548b72a583733a7",
+      "machineText": "ラベルは、コントロールに表示される名前です。For でコントロールと関連付けると、ラベルをクリックしたときにコントロールへフォーカスが移り、そのラベルがコントロールのアクセシブル名になります。",
+      "status": "machine-translated",
+      "sourcePreview": "A label is the visible name of a control. Linking it with For makes a click on the label focus the c…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:17:19Z"
+    },
+    "fm-title": {
+      "sourceHash": "0e66373f45dcf3dd656151e519f7ee5e3d558d9c22cb87df339bbdd2b6c6a3c1",
+      "targetHash": "1a27dd1558ac061d5c13c6e798435fe6f56fd4a4af4ecc05dc11e9bd8c2c1a62",
+      "machineHash": "1a27dd1558ac061d5c13c6e798435fe6f56fd4a4af4ecc05dc11e9bd8c2c1a62",
+      "machineText": "ラベル",
+      "status": "machine-translated",
+      "sourcePreview": "Label",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:17:19Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "b235b2309b806b874c8b09b2b5a0fe892f912407c2ee8a69f2dfa82fd24c0379",
+      "targetHash": "b7440661c61c449c985d807d32499894211866ac9a230e05f67ea9d8e80bda66",
+      "machineHash": "b7440661c61c449c985d807d32499894211866ac9a230e05f67ea9d8e80bda66",
+      "machineText": "空のテキスト入力欄の上に「メールアドレス」ラベルがあり、プレースホルダーとして name@example.com が表示されている",
+      "status": "machine-translated",
+      "sourcePreview": "The label Email address above an empty text input with the placeholder name@example.com",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:17:19Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "b235b2309b806b874c8b09b2b5a0fe892f912407c2ee8a69f2dfa82fd24c0379",
+      "targetHash": "b7440661c61c449c985d807d32499894211866ac9a230e05f67ea9d8e80bda66",
+      "machineHash": "b7440661c61c449c985d807d32499894211866ac9a230e05f67ea9d8e80bda66",
+      "machineText": "空のテキスト入力欄の上に「メールアドレス」ラベルがあり、プレースホルダーとして name@example.com が表示されている",
+      "status": "machine-translated",
+      "sourcePreview": "The label Email address above an empty text input with the placeholder name@example.com",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:17:19Z"
+    }
+  }
+}

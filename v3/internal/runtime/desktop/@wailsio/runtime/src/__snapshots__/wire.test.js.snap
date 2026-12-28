@@ -1,0 +1,756 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Android JavascriptInterface transport > sends the envelope through the bridge instead of fetch 1`] = `
+[
+  {
+    "args": {
+      "message": "hi",
+    },
+    "clientId": "<id 1>",
+    "method": 2,
+    "object": 12,
+    "windowName": "main",
+  },
+  {
+    "args": null,
+    "clientId": "<id 1>",
+    "method": 1,
+    "object": 1,
+    "windowName": "",
+  },
+]
+`;
+
+exports[`custom transport > replaces fetch and receives (object, method, windowName, args) 1`] = `
+[
+  [
+    6,
+    34,
+    "w",
+    {
+      "title": "t",
+    },
+  ],
+  [
+    2,
+    2,
+    "",
+    null,
+  ],
+  [
+    0,
+    0,
+    "",
+    {
+      "args": [
+        1,
+      ],
+      "call-id": "<id 1>",
+      "methodID": 5,
+    },
+  ],
+]
+`;
+
+exports[`large payloads are chunked > splits the UTF-8 body and repeats the headers on each chunk 1`] = `
+[
+  {
+    "bytes": 524288,
+    "headers": {
+      "Content-Type": "application/json",
+      "x-wails-chunk-id": "<id 2>",
+      "x-wails-chunk-index": "0",
+      "x-wails-chunk-total": "3",
+      "x-wails-client-id": "<id 1>",
+      "x-wails-window-name": "w",
+    },
+  },
+  {
+    "bytes": 524288,
+    "headers": {
+      "Content-Type": "application/json",
+      "x-wails-chunk-id": "<id 2>",
+      "x-wails-chunk-index": "1",
+      "x-wails-chunk-total": "3",
+      "x-wails-client-id": "<id 1>",
+      "x-wails-window-name": "w",
+    },
+  },
+  {
+    "bytes": 48,
+    "headers": {
+      "Content-Type": "application/json",
+      "x-wails-chunk-id": "<id 2>",
+      "x-wails-chunk-index": "2",
+      "x-wails-chunk-total": "3",
+      "x-wails-client-id": "<id 1>",
+      "x-wails-window-name": "w",
+    },
+  },
+]
+`;
+
+exports[`responses > maps kind Other to an error 1`] = `
+{
+  "cause": {
+    "code": 7,
+  },
+  "message": "boom",
+  "name": "Error",
+}
+`;
+
+exports[`responses > maps kind ReferenceError to an error 1`] = `
+{
+  "cause": {
+    "code": 7,
+  },
+  "message": "boom",
+  "name": "ReferenceError",
+}
+`;
+
+exports[`responses > maps kind RuntimeError to an error 1`] = `
+{
+  "cause": {
+    "code": 7,
+  },
+  "message": "boom",
+  "name": "RuntimeError",
+}
+`;
+
+exports[`responses > maps kind TypeError to an error 1`] = `
+{
+  "cause": {
+    "code": 7,
+  },
+  "message": "boom",
+  "name": "TypeError",
+}
+`;
+
+exports[`wire messages > Android.Device 1`] = `
+{
+  "Info": {
+    "args": undefined,
+    "method": 1,
+    "object": 12,
+  },
+}
+`;
+
+exports[`wire messages > Android.Haptics 1`] = `
+{
+  "Vibrate": {
+    "args": {
+      "duration": 250,
+    },
+    "method": 0,
+    "object": 12,
+  },
+}
+`;
+
+exports[`wire messages > Android.Toast 1`] = `
+{
+  "Show": {
+    "args": {
+      "message": "hi",
+    },
+    "method": 2,
+    "object": 12,
+  },
+}
+`;
+
+exports[`wire messages > Application 1`] = `
+{
+  "Hide": {
+    "args": undefined,
+    "method": 0,
+    "object": 2,
+  },
+  "Quit": {
+    "args": undefined,
+    "method": 2,
+    "object": 2,
+  },
+  "Show": {
+    "args": undefined,
+    "method": 1,
+    "object": 2,
+  },
+}
+`;
+
+exports[`wire messages > Browser 1`] = `
+{
+  "OpenURL": {
+    "args": {
+      "url": "https://wails.io/x?y=1",
+    },
+    "method": 0,
+    "object": 9,
+  },
+}
+`;
+
+exports[`wire messages > Clipboard 1`] = `
+{
+  "SetText": {
+    "args": {
+      "text": "hello",
+    },
+    "method": 0,
+    "object": 1,
+  },
+  "Text": {
+    "args": undefined,
+    "method": 1,
+    "object": 1,
+  },
+}
+`;
+
+exports[`wire messages > Dialogs 1`] = `
+{
+  "Error": {
+    "args": {
+      "Title": "t",
+    },
+    "method": 2,
+    "object": 5,
+  },
+  "Info": {
+    "args": {
+      "Buttons": [
+        {
+          "IsDefault": true,
+          "Label": "OK",
+        },
+      ],
+      "Message": "m",
+      "Title": "t",
+    },
+    "method": 0,
+    "object": 5,
+  },
+  "OpenFile": {
+    "args": {
+      "CanChooseFiles": true,
+      "Filters": [
+        {
+          "DisplayName": "Images",
+          "Pattern": "*.png",
+        },
+      ],
+    },
+    "method": 4,
+    "object": 5,
+  },
+  "Question": {
+    "args": {
+      "Detached": true,
+      "Title": "t",
+    },
+    "method": 3,
+    "object": 5,
+  },
+  "SaveFile": {
+    "args": {
+      "Filename": "a.txt",
+    },
+    "method": 5,
+    "object": 5,
+  },
+  "Warning": {
+    "args": {
+      "Title": "t",
+    },
+    "method": 1,
+    "object": 5,
+  },
+}
+`;
+
+exports[`wire messages > Events.Emit 1`] = `
+[
+  {
+    "args": {
+      "data": {
+        "n": 1,
+      },
+      "name": "custom",
+    },
+    "method": 0,
+    "object": 3,
+  },
+  {
+    "args": {
+      "data": 0,
+      "name": "zero",
+    },
+    "method": 0,
+    "object": 3,
+  },
+  {
+    "args": {
+      "data": null,
+      "name": "undef",
+    },
+    "method": 0,
+    "object": 3,
+  },
+]
+`;
+
+exports[`wire messages > IOS.Device 1`] = `
+{
+  "Info": {
+    "args": undefined,
+    "method": 1,
+    "object": 11,
+  },
+}
+`;
+
+exports[`wire messages > IOS.Haptics 1`] = `
+{
+  "Impact": {
+    "args": {
+      "style": "heavy",
+    },
+    "method": 0,
+    "object": 11,
+  },
+}
+`;
+
+exports[`wire messages > Screens 1`] = `
+{
+  "GetAll": {
+    "args": undefined,
+    "method": 0,
+    "object": 7,
+  },
+  "GetByID": {
+    "args": {
+      "id": "screen-1",
+    },
+    "method": 3,
+    "object": 7,
+  },
+  "GetByIndex": {
+    "args": {
+      "index": 2,
+    },
+    "method": 4,
+    "object": 7,
+  },
+  "GetCurrent": {
+    "args": undefined,
+    "method": 2,
+    "object": 7,
+  },
+  "GetPrimary": {
+    "args": undefined,
+    "method": 1,
+    "object": 7,
+  },
+}
+`;
+
+exports[`wire messages > System 1`] = `
+{
+  "Capabilities": {
+    "args": undefined,
+    "method": 2,
+    "object": 8,
+  },
+  "Environment": {
+    "args": undefined,
+    "method": 1,
+    "object": 8,
+  },
+  "IsDarkMode": {
+    "args": undefined,
+    "method": 0,
+    "object": 8,
+  },
+}
+`;
+
+exports[`wire messages > binding calls by name and by id 1`] = `
+[
+  {
+    "args": {
+      "args": [
+        "world",
+        2,
+      ],
+      "call-id": "<id 1>",
+      "methodName": "main.Greet.Hello",
+    },
+    "method": 0,
+    "object": 0,
+  },
+  {
+    "args": {
+      "args": [
+        {
+          "a": 1,
+        },
+      ],
+      "call-id": "<id 2>",
+      "methodID": 1234567,
+    },
+    "method": 0,
+    "object": 0,
+  },
+  {
+    "args": {
+      "args": [],
+      "call-id": "<id 3>",
+      "methodID": 1,
+    },
+    "method": 0,
+    "object": 0,
+  },
+  {
+    "args": {
+      "args": [],
+      "call-id": "<id 4>",
+      "methodName": "x.y",
+    },
+    "method": 0,
+    "object": 0,
+  },
+]
+`;
+
+exports[`wire messages > default arguments 1`] = `
+[
+  {
+    "args": {
+      "style": "medium",
+    },
+    "method": 0,
+    "object": 11,
+  },
+  {
+    "args": {
+      "duration": 100,
+    },
+    "method": 0,
+    "object": 12,
+  },
+  {
+    "args": {
+      "data": null,
+      "name": "no-data",
+    },
+    "method": 0,
+    "object": 3,
+  },
+]
+`;
+
+exports[`wire messages > every Window method, on this window and on a named one 1`] = `
+{
+  "Center": {
+    "args": undefined,
+    "method": 1,
+    "object": 6,
+  },
+  "Close": {
+    "args": undefined,
+    "method": 2,
+    "object": 6,
+  },
+  "DisableSizeConstraints": {
+    "args": undefined,
+    "method": 3,
+    "object": 6,
+  },
+  "EnableSizeConstraints": {
+    "args": undefined,
+    "method": 4,
+    "object": 6,
+  },
+  "Focus": {
+    "args": undefined,
+    "method": 5,
+    "object": 6,
+  },
+  "ForceReload": {
+    "args": undefined,
+    "method": 6,
+    "object": 6,
+  },
+  "Fullscreen": {
+    "args": undefined,
+    "method": 7,
+    "object": 6,
+  },
+  "GetScreen": {
+    "args": undefined,
+    "method": 8,
+    "object": 6,
+  },
+  "GetZoom": {
+    "args": undefined,
+    "method": 9,
+    "object": 6,
+  },
+  "Height": {
+    "args": undefined,
+    "method": 10,
+    "object": 6,
+  },
+  "Hide": {
+    "args": undefined,
+    "method": 11,
+    "object": 6,
+  },
+  "IsFocused": {
+    "args": undefined,
+    "method": 12,
+    "object": 6,
+  },
+  "IsFullscreen": {
+    "args": undefined,
+    "method": 13,
+    "object": 6,
+  },
+  "IsMaximised": {
+    "args": undefined,
+    "method": 14,
+    "object": 6,
+  },
+  "IsMinimised": {
+    "args": undefined,
+    "method": 15,
+    "object": 6,
+  },
+  "Maximise": {
+    "args": undefined,
+    "method": 16,
+    "object": 6,
+  },
+  "Minimise": {
+    "args": undefined,
+    "method": 17,
+    "object": 6,
+  },
+  "Name": {
+    "args": undefined,
+    "method": 18,
+    "object": 6,
+  },
+  "OpenDevTools": {
+    "args": undefined,
+    "method": 19,
+    "object": 6,
+  },
+  "Position": {
+    "args": undefined,
+    "method": 0,
+    "object": 6,
+  },
+  "Print": {
+    "args": undefined,
+    "method": 51,
+    "object": 6,
+  },
+  "RelativePosition": {
+    "args": undefined,
+    "method": 20,
+    "object": 6,
+  },
+  "Reload": {
+    "args": undefined,
+    "method": 21,
+    "object": 6,
+  },
+  "Resizable": {
+    "args": undefined,
+    "method": 22,
+    "object": 6,
+  },
+  "Restore": {
+    "args": undefined,
+    "method": 23,
+    "object": 6,
+  },
+  "SetAlwaysOnTop": {
+    "args": {
+      "alwaysOnTop": true,
+    },
+    "method": 25,
+    "object": 6,
+  },
+  "SetBackgroundColour": {
+    "args": {
+      "a": 4,
+      "b": 3,
+      "g": 2,
+      "r": 1,
+    },
+    "method": 26,
+    "object": 6,
+  },
+  "SetFrameless": {
+    "args": {
+      "frameless": true,
+    },
+    "method": 27,
+    "object": 6,
+  },
+  "SetFullscreenButtonEnabled": {
+    "args": {
+      "enabled": false,
+    },
+    "method": 28,
+    "object": 6,
+  },
+  "SetMaxSize": {
+    "args": {
+      "height": 1080,
+      "width": 1920,
+    },
+    "method": 29,
+    "object": 6,
+  },
+  "SetMinSize": {
+    "args": {
+      "height": 200,
+      "width": 320,
+    },
+    "method": 30,
+    "object": 6,
+  },
+  "SetPosition": {
+    "args": {
+      "x": 10,
+      "y": 20,
+    },
+    "method": 24,
+    "object": 6,
+  },
+  "SetRelativePosition": {
+    "args": {
+      "x": 5,
+      "y": 6,
+    },
+    "method": 31,
+    "object": 6,
+  },
+  "SetResizable": {
+    "args": {
+      "resizable": false,
+    },
+    "method": 32,
+    "object": 6,
+  },
+  "SetScreen": {
+    "args": {
+      "screenID": "screen-2",
+    },
+    "method": 52,
+    "object": 6,
+  },
+  "SetSize": {
+    "args": {
+      "height": 480,
+      "width": 640,
+    },
+    "method": 33,
+    "object": 6,
+  },
+  "SetTitle": {
+    "args": {
+      "title": "Title",
+    },
+    "method": 34,
+    "object": 6,
+  },
+  "SetZoom": {
+    "args": {
+      "zoom": 1.5,
+    },
+    "method": 35,
+    "object": 6,
+  },
+  "Show": {
+    "args": undefined,
+    "method": 36,
+    "object": 6,
+  },
+  "Size": {
+    "args": undefined,
+    "method": 37,
+    "object": 6,
+  },
+  "SnapAssist": {
+    "args": undefined,
+    "method": 49,
+    "object": 6,
+  },
+  "ToggleFrameless": {
+    "args": undefined,
+    "method": 40,
+    "object": 6,
+  },
+  "ToggleFullscreen": {
+    "args": undefined,
+    "method": 38,
+    "object": 6,
+  },
+  "ToggleMaximise": {
+    "args": undefined,
+    "method": 39,
+    "object": 6,
+  },
+  "UnFullscreen": {
+    "args": undefined,
+    "method": 41,
+    "object": 6,
+  },
+  "UnMaximise": {
+    "args": undefined,
+    "method": 42,
+    "object": 6,
+  },
+  "UnMinimise": {
+    "args": undefined,
+    "method": 43,
+    "object": 6,
+  },
+  "Width": {
+    "args": undefined,
+    "method": 44,
+    "object": 6,
+  },
+  "Zoom": {
+    "args": undefined,
+    "method": 45,
+    "object": 6,
+  },
+  "ZoomIn": {
+    "args": undefined,
+    "method": 46,
+    "object": 6,
+  },
+  "ZoomOut": {
+    "args": undefined,
+    "method": 47,
+    "object": 6,
+  },
+  "ZoomReset": {
+    "args": undefined,
+    "method": 48,
+    "object": 6,
+  },
+}
+`;

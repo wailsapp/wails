@@ -308,6 +308,10 @@ type WindowsOptions struct {
 	DisabledFeatures      []string
 	AdditionalBrowserArgs []string
 
+	// AllowSingleSignOnUsingOSPrimaryAccount lets pages sign in, without a prompt, with Entra ID accounts connected
+	// to Windows and shared with all apps, and the Microsoft account used to sign in to Windows. Applies to all windows.
+	AllowSingleSignOnUsingOSPrimaryAccount bool
+
 	// UseVisualHosting forces WebView2 to use IDCompositionVisual hosting
 	// instead of the default windowed (HWND-child) hosting. Set this to
 	// true if your app is used over RDP — particularly the Microsoft
@@ -468,7 +472,7 @@ type AndroidOptions struct {
 	// DisableScroll disables scrolling in the WebView
 	DisableScroll bool
 
-	// DisableBounce disables the overscroll bounce effect
+	// DisableOverscroll disables the overscroll bounce effect
 	DisableOverscroll bool
 
 	// EnableZoom allows pinch-to-zoom in the WebView (default: false)

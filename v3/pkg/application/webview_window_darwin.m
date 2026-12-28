@@ -1,4 +1,4 @@
-//go:build darwin && !ios && !server
+//go:build darwin && !ios && !server && !purego
 #import <Foundation/Foundation.h>
 #import <Cocoa/Cocoa.h>
 #import <QuartzCore/QuartzCore.h>
@@ -126,6 +126,12 @@ BOOL dispatchKeyEquivalent(NSEvent* event, NSWindow* window) {
         return;
     }
     [super cancelOperation:sender];
+}
+- (void)doCommandBySelector:(SEL)selector {
+    if (windowDropsEscapeCommand(self, selector)) {
+        return;
+    }
+    [super doCommandBySelector:selector];
 }
 - (void)cancelZoomAnimation {
     [self.zoomAnimationTimer invalidate];

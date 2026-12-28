@@ -1,0 +1,11 @@
+name: Notes
+shortname: demo-notes
+title: Notes
+author: Wails
+description: A notes application with a searchable list, an editor and a Save that writes to disk. Comes with sample notes, and shows lists, text, a custom component and a file you can read.
+helpurl: https://v3.wails.io/experimental/fluidui/
+version: v0.0.1
+wailsVersion: 3
+native: true
+example: true
+preview: views/notes.view.json

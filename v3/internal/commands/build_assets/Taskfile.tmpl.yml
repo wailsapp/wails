@@ -10,7 +10,15 @@ tasks:
     cmds:
       - go mod tidy
 
-  install:frontend:deps:
+{{if .Native}}  build:frontend:
+    summary: Regenerates the view bindings, the only frontend step a native project has
+    run: once
+    deps:
+      - task: go:mod:tidy
+    cmds:
+      - wails3 edit sync
+
+{{else}}  install:frontend:deps:
     summary: Install frontend dependencies
     run: once
     cmds:
@@ -190,8 +198,8 @@ tasks:
     cmds:
       - wails3 generate bindings -f '{{.Opn}}.BUILD_FLAGS{{.Cls}}' -clean=true{{if not (and .UseInterfaces .Typescript)}} -time-type=Date{{end}}{{.Opn}}if eq .OBFUSCATED "true"{{.Cls}} -obfuscated{{.Opn}}end{{.Cls}}{{if .Typescript}} -ts{{end}}{{if and .UseInterfaces .Typescript}} -i{{end}}
 
-  generate:icons:
-    summary: Generates Windows `.ico` and Mac `.icns` from an image; on macOS, `-iconcomposerinput appicon.icon -macassetdir darwin` also produces `Assets.car` from a `.icon` file (skipped on other platforms).
+{{end}}  generate:icons:
+    summary: Generates Windows `.ico`, Mac `.icns`, and Linux hicolor PNGs from an image; on macOS, `-iconcomposerinput appicon.icon -macassetdir darwin` also produces `Assets.car` from a `.icon` file (skipped on other platforms).
     run: once
     dir: build
     sources:
@@ -200,10 +208,19 @@ tasks:
     generates:
       - "darwin/icons.icns"
       - "windows/icon.ico"
+      - "linux/icons/16x16.png"
+      - "linux/icons/32x32.png"
+      - "linux/icons/48x48.png"
+      - "linux/icons/64x64.png"
+      - "linux/icons/128x128.png"
+      - "linux/icons/256x256.png"
+      - "linux/icons/512x512.png"
     cmds:
-      - wails3 generate icons -input appicon.png -macfilename darwin/icons.icns -windowsfilename windows/icon.ico -iconcomposerinput appicon.icon -macassetdir darwin
-
-  dev:frontend:
+{{if .Native}}      # Only the ones for what is being built: the others would show up as changes.
+      - wails3 generate icons -input appicon.png {{.Opn}}if eq (.GOOS | default OS) "windows"{{.Cls}}-windowsfilename windows/icon.ico -macfilename ""{{.Opn}}else if eq (.GOOS | default OS) "linux"{{.Cls}}-windowsfilename "" -macfilename "" -linuxoutputdir linux/icons -linuxsizes 16,32,48,64,128,256,512{{.Opn}}else{{.Cls}}-macfilename darwin/icons.icns -windowsfilename "" -iconcomposerinput appicon.icon -macassetdir darwin{{.Opn}}end{{.Cls}}
+{{else}}      - wails3 generate icons -input appicon.png -macfilename darwin/icons.icns -windowsfilename windows/icon.ico -iconcomposerinput appicon.icon -macassetdir darwin -linuxoutputdir linux/icons -linuxsizes 16,32,48,64,128,256,512
+{{end}}
+{{if not .Native}}  dev:frontend:
     summary: Runs the frontend in development mode
     deps:
       - task: install:frontend:deps
@@ -230,13 +247,22 @@ tasks:
     cmds:
       - bun run dev --port {{.Opn}}.VITE_PORT{{.Cls}} --strictPort
 
-  update:build-assets:
+{{end}}  update:build-assets:
     summary: Updates the build assets
     dir: build
-    cmds:
-      - wails3 update build-assets -name "{{.Opn}}.APP_NAME{{.Cls}}" -binaryname "{{.Opn}}.APP_NAME{{.Cls}}" -config config.yml -dir .
+{{if .Native}}    # Packaging runs this, so it only touches the assets when config.yml changes.
+    sources:
+      - config.yml
+    generates:
+      - darwin/Info.plist
+      - linux/desktop
+      - linux/nfpm/nfpm.yaml
+      - windows/info.json
+      - windows/nsis/wails_tools.nsh
+{{end}}    cmds:
+      - wails3 update build-assets -name "{{.Opn}}.APP_NAME{{.Cls}}" -binaryname "{{.Opn}}.APP_NAME{{.Cls}}" -config config.yml -dir .{{if .Native}} -only "{{.Opn}}.ONLY{{.Cls}}"{{end}}
 
-  build:server:
+{{if not .Native}}  build:server:
     summary: Builds the application in server mode (no GUI, HTTP server only)
     desc: |
       Builds a production server binary by default: -tags server,production,
@@ -326,7 +352,7 @@ tasks:
       TAG: "{{.Opn}}.TAG{{.Cls}}"
       PORT: "{{.Opn}}.PORT{{.Cls}}"
 
-  setup:docker:
+{{end}}  setup:docker:
     summary: Builds Docker image for cross-compilation (~800MB download)
     desc: |
       Builds the Docker image needed for cross-compiling to any platform.
@@ -336,7 +362,7 @@ tasks:
     preconditions:
       - sh: docker info > /dev/null 2>&1
         msg: "Docker is required. Please install Docker first."
-
+{{if not .Native}}
   ios:device:list:
     summary: Lists connected iOS devices (UDIDs)
     cmds:
@@ -396,3 +422,4 @@ tasks:
         xcrun devicectl device install app --device "{{.Opn}}.UDID{{.Cls}}" "$APP_PATH"
         echo "Launching: {{.Opn}}.BUNDLE_ID{{.Cls}}"
         xcrun devicectl device process launch --device "{{.Opn}}.UDID{{.Cls}}" --stderr console --stdout console "{{.Opn}}.BUNDLE_ID{{.Cls}}"
+{{end}}

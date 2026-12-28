@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "bdb9b474b6e6b54c960a",
+  "sourceFile": "experimental/fluidui/reference/components/empty.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "id",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "2fd3eecb763018d3572d6126a34f9e21e27126a14c38fb23f4cdc4976b0b56c4",
+      "machineHash": "2fd3eecb763018d3572d6126a34f9e21e27126a14c38fb23f4cdc4976b0b56c4",
+      "machineText": "Contoh",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:02:28Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "cba638574c5768dfda102ca33ed949ad474275ff2280c87b8728c156f87de717",
+      "machineHash": "cba638574c5768dfda102ca33ed949ad474275ff2280c87b8728c156f87de717",
+      "machineText": "Berikut adalah kode yang menghasilkan gambar di atas. Kode ini mengembalikan `Element`, yang dapat Anda tempatkan di mana pun struktur jendela menerima nilai tersebut.",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:02:28Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:02:28Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "c78cccde64947297f76eeacbf8d1140c901f7bfa5c414fd615624fee2752927b",
+      "targetHash": "c78cccde64947297f76eeacbf8d1140c901f7bfa5c414fd615624fee2752927b",
+      "machineHash": "c78cccde64947297f76eeacbf8d1140c901f7bfa5c414fd615624fee2752927b",
+      "machineText": "NewEmpty",
+      "status": "machine-translated",
+      "sourcePreview": "NewEmpty",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:02:28Z"
+    },
+    "b0005-heading-01": {
+      "sourceHash": "e4bdf195755701b34a80f515e2e7ff753885c438ec74d1864569b76cff7a1690",
+      "targetHash": "e4bdf195755701b34a80f515e2e7ff753885c438ec74d1864569b76cff7a1690",
+      "machineHash": "e4bdf195755701b34a80f515e2e7ff753885c438ec74d1864569b76cff7a1690",
+      "machineText": "EmptyProps",
+      "status": "machine-translated",
+      "sourcePreview": "EmptyProps",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:02:28Z"
+    },
+    "b0006-text-01": {
+      "sourceHash": "82b8f121555a7ed6c6d7ba492ccdb8dbbce0e7fd087ebed1b405e23f13c06420",
+      "targetHash": "dbdeebd6ae3924b40a0779747486ba2e575dbdfef575019af45b68e7b7284c60",
+      "machineHash": "dbdeebd6ae3924b40a0779747486ba2e575dbdfef575019af45b68e7b7284c60",
+      "machineText": "Untuk membaca API ini di terminal, jalankan `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewEmpty` dengan salah satu nama di atas.",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewEmpty`, with…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:02:28Z"
+    },
+    "fm-description": {
+      "sourceHash": "62e14142d67a80a2ea14bef69975018e41b5e709ac21beed14d7b4e5d41149a0",
+      "targetHash": "abbcbfa7194690046b988bcb0246fe170198232cd1b942ce7c16071026bddfee",
+      "machineHash": "abbcbfa7194690046b988bcb0246fe170198232cd1b942ce7c16071026bddfee",
+      "machineText": "Status kosong mengisi ruang yang belum berisi apa pun, dengan menjelaskan apa yang belum tersedia dan tindakan yang perlu dilakukan. Pasangkan dengan tombol yang memulai tindakan pertama.",
+      "status": "machine-translated",
+      "sourcePreview": "An empty state fills a space that has nothing in it yet, saying what is missing and what to do about…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:02:28Z"
+    },
+    "fm-title": {
+      "sourceHash": "b725568f17565cd943857a7613339696e7026a0047501f066eaa0095c784dfd3",
+      "targetHash": "3a475eab5b7816b1ccc05b4018fe977cf186b47447a0bff70e38553a2a8cc068",
+      "machineHash": "3a475eab5b7816b1ccc05b4018fe977cf186b47447a0bff70e38553a2a8cc068",
+      "machineText": "Status kosong",
+      "status": "machine-translated",
+      "sourcePreview": "Empty state",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:02:28Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "3f80ed8d28992f5b98d9a11205d72f66f0a50ae2bb9efde3c531138ad0845f2b",
+      "targetHash": "a505ad776dbd588e79450117f3ef68f52f034e8ac3dab4107d11f5ea3d480ded",
+      "machineHash": "a505ad776dbd588e79450117f3ef68f52f034e8ac3dab4107d11f5ea3d480ded",
+      "machineText": "Ikon folder di atas judul Belum ada proyek, satu baris deskripsi, dan tombol Buat proyek, semuanya rata tengah",
+      "status": "machine-translated",
+      "sourcePreview": "A folder icon over the title No projects yet, a line of description and a Create project button, cen…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:02:28Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "3f80ed8d28992f5b98d9a11205d72f66f0a50ae2bb9efde3c531138ad0845f2b",
+      "targetHash": "a505ad776dbd588e79450117f3ef68f52f034e8ac3dab4107d11f5ea3d480ded",
+      "machineHash": "a505ad776dbd588e79450117f3ef68f52f034e8ac3dab4107d11f5ea3d480ded",
+      "machineText": "Ikon folder di atas judul Belum ada proyek, satu baris deskripsi, dan tombol Buat proyek, semuanya rata tengah",
+      "status": "machine-translated",
+      "sourcePreview": "A folder icon over the title No projects yet, a line of description and a Create project button, cen…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:02:28Z"
+    }
+  }
+}

@@ -1,0 +1,349 @@
+{
+  "version": 1,
+  "name": "Notes",
+  "requires": [
+    "wails.native-views/1"
+  ],
+  "theme": {
+    "family": "borealis",
+    "mode": "system"
+  },
+  "windows": [
+    {
+      "id": "main",
+      "name": "Notes",
+      "title": "Notes",
+      "width": 1000,
+      "height": 660,
+      "root": {
+        "id": "content",
+        "type": "page",
+        "props": {
+          "gap": "0px",
+          "padding": "0px",
+          "scroll": false
+        },
+        "style": {
+          "flex-direction": "row"
+        },
+        "events": {
+          "load": "notes.load"
+        },
+        "children": [
+          {
+            "id": "side",
+            "type": "sidebar",
+            "props": {
+              "gap": "12px",
+              "padding": "12px",
+              "width": "300px"
+            },
+            "children": [
+              {
+                "id": "side-top",
+                "type": "row",
+                "props": {
+                  "gap": "8px",
+                  "justify": "between",
+                  "padding": "4px 4px 0 4px"
+                },
+                "children": [
+                  {
+                    "id": "app-name",
+                    "type": "heading",
+                    "props": {
+                      "level": 3,
+                      "text": "Notes"
+                    }
+                  },
+                  {
+                    "id": "new",
+                    "type": "iconbutton",
+                    "props": {
+                      "icon": "plus",
+                      "size": "sm",
+                      "title": "New note",
+                      "variant": "outline"
+                    },
+                    "events": {
+                      "click": "notes.new"
+                    },
+                    "motion": {
+                      "tap": {
+                        "scale": 0.92
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "search",
+                "type": "search",
+                "props": {
+                  "placeholder": "Search notes"
+                },
+                "bindings": {
+                  "value": {
+                    "source": "notes.search",
+                    "mode": "twoWay"
+                  }
+                },
+                "events": {
+                  "change": "notes.filter"
+                }
+              },
+              {
+                "id": "notes-list",
+                "type": "list",
+                "props": {
+                  "emptyText": "No notes match",
+                  "rowKey": "id",
+                  "sampleRows": [
+                    {
+                      "preview": "Everything you can see here is tw…",
+                      "title": "Welcome",
+                      "when": "7 Nov"
+                    },
+                    {
+                      "preview": "Sourdough, two lemons, the good b…",
+                      "title": "Saturday market",
+                      "when": "6 Nov"
+                    },
+                    {
+                      "preview": "A fold-down bench along the north…",
+                      "title": "Ideas for the shed",
+                      "when": "4 Nov"
+                    },
+                    {
+                      "preview": "The one about lighthouses.",
+                      "title": "Reading list",
+                      "when": "29 Oct"
+                    },
+                    {
+                      "preview": "Three leeks, two potatoes, a stic…",
+                      "title": "Leek and potato soup",
+                      "when": "18 Oct"
+                    },
+                    {
+                      "preview": "Waterproofs, whatever the forecas…",
+                      "title": "Packing for Skye",
+                      "when": "2 Oct"
+                    }
+                  ]
+                },
+                "style": {
+                  "flex-grow": "1"
+                },
+                "bindings": {
+                  "rows": {
+                    "source": "notes.shown",
+                    "mode": "oneWay"
+                  },
+                  "selected": {
+                    "source": "notes.current",
+                    "mode": "twoWay"
+                  }
+                },
+                "events": {
+                  "click": "notes.opened"
+                },
+                "children": [
+                  {
+                    "id": "note-row",
+                    "type": "note-row",
+                    "props": {
+                      "preview": "{row.preview}",
+                      "title": "{row.title}",
+                      "when": "{row.when}"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "summary",
+                "type": "text",
+                "props": {
+                  "muted": true,
+                  "size": "sm",
+                  "text": "6 notes"
+                },
+                "bindings": {
+                  "text": {
+                    "source": "notes.summary",
+                    "mode": "oneWay"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "editor",
+            "type": "form",
+            "props": {
+              "gap": "12px",
+              "padding": "20px 28px 16px 28px"
+            },
+            "style": {
+              "flex-grow": "1"
+            },
+            "events": {
+              "submit": "notes.save"
+            },
+            "motion": {
+              "enter": {
+                "preset": "fadeInUp",
+                "duration": 0.3
+              }
+            },
+            "children": [
+              {
+                "id": "title",
+                "type": "input",
+                "props": {
+                  "placeholder": "Title",
+                  "value": "Welcome"
+                },
+                "style": {
+                  "font-size": "18px",
+                  "font-weight": "600"
+                },
+                "bindings": {
+                  "value": {
+                    "source": "notes.current.title",
+                    "mode": "twoWay"
+                  }
+                },
+                "events": {
+                  "change": "notes.edited"
+                }
+              },
+              {
+                "id": "body",
+                "type": "textarea",
+                "props": {
+                  "placeholder": "Write something",
+                  "rows": 16,
+                  "value": "Everything you can see here is two files.\n\nviews/notes.view.json is the layout, and views/notes.go is the state and the actions. Open the project in Constructor and turn on Connections to see the lines between them.\n\nChange a note and press Save. It lands in notes.json in your configuration folder, so it is still here tomorrow."
+                },
+                "style": {
+                  "flex-grow": "1"
+                },
+                "bindings": {
+                  "value": {
+                    "source": "notes.current.body",
+                    "mode": "twoWay"
+                  }
+                },
+                "events": {
+                  "change": "notes.edited"
+                }
+              },
+              {
+                "id": "bar",
+                "type": "row",
+                "props": {
+                  "gap": "12px"
+                },
+                "children": [
+                  {
+                    "id": "words",
+                    "type": "text",
+                    "props": {
+                      "muted": true,
+                      "size": "sm",
+                      "text": "58 words"
+                    },
+                    "bindings": {
+                      "text": {
+                        "source": "notes.words",
+                        "mode": "oneWay"
+                      }
+                    }
+                  },
+                  {
+                    "id": "status",
+                    "type": "text",
+                    "props": {
+                      "muted": true,
+                      "size": "sm",
+                      "text": "All saved"
+                    },
+                    "bindings": {
+                      "text": {
+                        "source": "notes.status",
+                        "mode": "oneWay"
+                      }
+                    }
+                  },
+                  {
+                    "id": "unsaved",
+                    "type": "badge",
+                    "props": {
+                      "text": "Unsaved",
+                      "variant": "secondary"
+                    },
+                    "bindings": {
+                      "visible": {
+                        "source": "notes.dirty",
+                        "mode": "oneWay"
+                      }
+                    },
+                    "motion": {
+                      "enter": {
+                        "preset": "zoomIn",
+                        "duration": 0.18
+                      },
+                      "exit": {
+                        "preset": "fadeOut",
+                        "duration": 0.12
+                      }
+                    }
+                  },
+                  {
+                    "id": "gap",
+                    "type": "spacer",
+                    "props": {
+                      "grow": true
+                    }
+                  },
+                  {
+                    "id": "delete",
+                    "type": "button",
+                    "props": {
+                      "icon": "trash",
+                      "label": "Delete",
+                      "variant": "ghost"
+                    },
+                    "events": {
+                      "click": "notes.delete"
+                    }
+                  },
+                  {
+                    "id": "save",
+                    "type": "button",
+                    "props": {
+                      "buttonType": "submit",
+                      "icon": "check",
+                      "label": "Save"
+                    },
+                    "bindings": {
+                      "enabled": {
+                        "source": "notes.dirty",
+                        "mode": "oneWay"
+                      }
+                    },
+                    "motion": {
+                      "tap": {
+                        "scale": 0.96
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

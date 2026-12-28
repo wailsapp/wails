@@ -13,17 +13,17 @@ sourcePath: "guides/build/windows.md"
 wails3 package GOOS=windows
 ```
 
-이 명령은 `wails3 task windows:package`을 실행하여 다음 작업을 수행합니다:
+이 작업은 `wails3 task windows:package`을 실행하여 다음을 수행합니다:
 
 1. 애플리케이션 빌드
 2. WebView2 부트스트래퍼 생성
 3. NSIS 설치 프로그램 생성
 
-출력: `build/windows/nsis/<AppName>-installer.exe`
+출력: `bin/<AppName>-<arch>-installer.exe`. NSIS 소스 스크립트는 `build/windows/nsis/` 아래에 그대로 남습니다.
 
 ### MSIX 패키지
 
-Microsoft Store에 배포하거나 최신 Windows 배포 방식을 사용하려면 다음을 실행합니다:
+Microsoft Store 배포 또는 최신 Windows 배포의 경우:
 
 ```bash
 wails3 package GOOS=windows FORMAT=msix
@@ -35,6 +35,39 @@ wails3 package GOOS=windows FORMAT=msix
 MSIX를 사용하려면 `makeappx.exe`(Windows SDK) 또는 독립 실행형 MSIX 도구가 필요합니다. Windows Taskfile에서는 설치 작업을 `wails3 task install:msix:tools`로 제공합니다.
 
 @end
+
+## 설치 프로그램 옵션
+
+Wake 프로젝트에서는 `wails.yaml` 또는 Constructor의 Deploy 단계에서 설치 프로그램 옵션을 설정합니다.
+
+```yaml
+packages:
+  nsis:
+    install_scope: user        # machine or user
+    language: Welsh            # one of NSIS's language files
+    license: build/eula.txt    # a .txt or .rtf that has to be accepted
+    install_directory: Acme\Notes # under Program Files, or the user's Programs folder
+    shortcuts: start_menu      # both, start_menu, desktop or none
+    compression: lzma          # zlib, bzip2 or lzma
+    webview2: skip             # install or skip
+```
+
+## 모든 프로젝트의 기본값
+
+프로젝트에서 생략한 값은 `~/.config/wails/defaults.yaml`에서 가져오며, 프로젝트에서 설정한 값은 빈 값이라도 우선합니다. 이 파일의 `targets` 섹션에는 형식별 블록이 하나씩 있으며, 모든 Linux 패키지에서 공유하는 설정은 `linux`에 있습니다.
+
+```yaml
+targets:
+  nsis:
+    install_scope: user
+    language: Welsh
+  dmg:
+    window_width: 640
+  linux:
+    maintainer: Ada <ada@example.com>
+```
+
+`wails3 build --plan --json`는 각 값의 출처를 보여 줍니다. 기본값 파일에서 가져온 값의 경우 작업의 `origins`에 해당 기본값 파일의 이름이 표시됩니다. 기본값에 지정하는 경로는 전체 경로여야 합니다. 비밀 정보는 여기에 저장되지 않습니다. 서명 암호는 키 체인 또는 환경에 보관됩니다.
 
 ## 설치 프로그램 사용자 지정
 
@@ -54,7 +87,7 @@ NSIS 구성은 `build/windows/nsis/project.nsi`에 있습니다. 다음 항목�
     "file_version": "1.0.0"
   },
   "info": {
-    "0000": {
+    "0409": {
       "ProductVersion": "1.0.0",
       "CompanyName": "My Company",
       "FileDescription": "My Application",
@@ -66,7 +99,7 @@ NSIS 구성은 `build/windows/nsis/project.nsi`에 있습니다. 다음 항목�
 
 ## 코드 서명
 
-SmartScreen 경고가 표시되지 않도록 실행 파일과 설치 프로그램에 서명하세요:
+SmartScreen 경고를 방지하려면 실행 파일과 설치 프로그램에 서명하세요:
 
 ```bash
 # Using the wrapper (auto-detects platform)
@@ -87,10 +120,10 @@ vars:
   TIMESTAMP_SERVER: "http://timestamp.digicert.com"
 ```
 
-인증서 암호를 안전하게 보관하세요:
+인증서 비밀번호를 안전하게 보관하세요:
 
 ```bash
-wails3 setup signing
+wails3 signing
 ```
 
 자세한 내용은 [애플리케이션 서명](/guides/build/signing/)을 참조하세요.
@@ -121,4 +154,4 @@ winget install NSIS.NSIS
 
 ### WebView2 누락
 
-설치 프로그램에는 필요할 때 런타임을 다운로드하는 WebView2 부트스트래퍼가 포함되어 있습니다. 오프라인 설치가 필요하면 Microsoft에서 Evergreen Standalone Installer를 다운로드하세요.
+설치 프로그램에는 필요할 때 런타임을 다운로드하는 WebView2 부트스트래퍼가 포함되어 있습니다. 오프라인 설치가 필요한 경우 Microsoft에서 Evergreen Standalone Installer를 다운로드하세요.

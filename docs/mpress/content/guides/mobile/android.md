@@ -5,11 +5,6 @@ slug: "guides/mobile/android"
 sourcePath: "guides/mobile/android.md"
 ---
 
-@note{type="caution" title="Experimental Feature"}
-Android support is experimental and may change in future releases.
-
-@end
-
 @note{type="tip"}
 New to mobile with Wails? Start with [Your First Mobile App →](/guides/mobile/first-mobile-app/) for a step-by-step walkthrough, then return here for the full reference.
 
@@ -23,7 +18,7 @@ The same `main.go` builds for desktop and Android. The Go code is compiled as a 
 
 - The **Android SDK** with platform-tools, an SDK platform (API 35), build-tools and the **NDK** (26.3.x) — `wails3 doctor` shows what it finds
 - A **JDK** (e.g. OpenJDK 21) for Gradle; set `JAVA_HOME` if `java` is not on your `PATH`
-- Go 1.25+ and npm
+- Go 1.26+ and npm
 - `ANDROID_HOME` (or `ANDROID_SDK_ROOT`) pointing at the SDK
 
 Install the SDK pieces with the command-line tools:

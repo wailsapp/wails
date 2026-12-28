@@ -13,13 +13,13 @@ Das standardmäßige Paketformat erstellt ein NSIS-Installationsprogramm:
 wails3 package GOOS=windows
 ```
 
-Dadurch wird `wails3 task windows:package` ausgeführt. Der Vorgang:
+Dadurch wird `wails3 task windows:package` ausgeführt. Dieser Task:
 
 1. Erstellt die Anwendung
 2. Generiert den WebView2-Bootstrapper
 3. Erstellt ein NSIS-Installationsprogramm
 
-Ausgabe: `build/windows/nsis/<AppName>-installer.exe`
+Ausgabe: `bin/<AppName>-<arch>-installer.exe`. Die NSIS-Quellskripte verbleiben unter `build/windows/nsis/`.
 
 ### MSIX-Paket
 
@@ -32,9 +32,42 @@ wails3 package GOOS=windows FORMAT=msix
 Ausgabe: `bin/<AppName>-<arch>.msix`
 
 @note{type="note"}
-MSIX erfordert entweder `makeappx.exe` (Windows SDK) oder die eigenständigen MSIX-Werkzeuge. Das Windows-Taskfile stellt die Installationsaufgabe als `wails3 task install:msix:tools` bereit.
+MSIX erfordert entweder `makeappx.exe` (Windows SDK) oder die eigenständigen MSIX-Tools. Das Windows-Taskfile stellt den Installationstask als `wails3 task install:msix:tools` bereit.
 
 @end
+
+## Installationsoptionen
+
+Ein Wake-Projekt legt die Optionen des Installationsprogramms in `wails.yaml` oder in der Deploy-Phase von Constructor fest:
+
+```yaml
+packages:
+  nsis:
+    install_scope: user        # machine or user
+    language: Welsh            # one of NSIS's language files
+    license: build/eula.txt    # a .txt or .rtf that has to be accepted
+    install_directory: Acme\Notes # under Program Files, or the user's Programs folder
+    shortcuts: start_menu      # both, start_menu, desktop or none
+    compression: lzma          # zlib, bzip2 or lzma
+    webview2: skip             # install or skip
+```
+
+## Standardwerte für jedes Projekt
+
+Ein Wert, den ein Projekt nicht angibt, stammt aus `~/.config/wails/defaults.yaml`. Ein vom Projekt festgelegter Wert hat Vorrang, selbst wenn er leer ist. Der Abschnitt `targets` der Datei enthält für jedes Format einen Block sowie `linux` für die gemeinsamen Einstellungen aller Linux-Pakete:
+
+```yaml
+targets:
+  nsis:
+    install_scope: user
+    language: Welsh
+  dmg:
+    window_width: 640
+  linux:
+    maintainer: Ada <ada@example.com>
+```
+
+`wails3 build --plan --json` zeigt die Herkunft jedes Werts: Bei einem aus der Standardwertdatei übernommenen Wert nennt `origins` eines Vorgangs diese Datei. Ein Pfad in den Standardwerten muss ein vollständiger Pfad sein. Geheimnisse werden hier nicht gespeichert. Signaturpasswörter verbleiben im Schlüsselbund oder in der Umgebung.
 
 ## Installationsprogramm anpassen
 
@@ -54,7 +87,7 @@ Die Anwendungsmetadaten stammen aus `build/windows/info.json`:
     "file_version": "1.0.0"
   },
   "info": {
-    "0000": {
+    "0409": {
       "ProductVersion": "1.0.0",
       "CompanyName": "My Company",
       "FileDescription": "My Application",
@@ -87,10 +120,10 @@ vars:
   TIMESTAMP_SERVER: "http://timestamp.digicert.com"
 ```
 
-Bewahren Sie das Kennwort für Ihr Zertifikat sicher auf:
+Speichern Sie das Passwort Ihres Zertifikats sicher:
 
 ```bash
-wails3 setup signing
+wails3 signing
 ```
 
 Weitere Informationen finden Sie unter [Anwendungen signieren](/guides/build/signing/).
@@ -117,8 +150,8 @@ winget install NSIS.NSIS
 
 ### SmartScreen-Warnung
 
-Ihre ausführbare Datei ist nicht signiert. Lesen Sie den obigen Abschnitt [Codesignierung](#codesignierung).
+Ihre ausführbare Datei ist nicht signiert. Siehe oben unter [Codesignierung](#codesignierung).
 
 ### WebView2 fehlt
 
-Das Installationsprogramm enthält einen WebView2-Bootstrapper, der die Laufzeitumgebung bei Bedarf herunterlädt. Wenn Sie eine Offlineinstallation benötigen, laden Sie den Evergreen Standalone Installer von Microsoft herunter.
+Das Installationsprogramm enthält einen WebView2-Bootstrapper, der die Runtime bei Bedarf herunterlädt. Wenn Sie eine Offlineinstallation benötigen, laden Sie den Evergreen Standalone Installer von Microsoft herunter.

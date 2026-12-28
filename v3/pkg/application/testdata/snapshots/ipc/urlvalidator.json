@@ -1,0 +1,174 @@
+[
+  {
+    "in": "https://wails.io",
+    "out": "https://wails.io"
+  },
+  {
+    "in": "HTTP://Example.com/a?b=c&d=e#f",
+    "out": "http://Example.com/a?b=c&d=e#f"
+  },
+  {
+    "in": "https://a.com/p;x?y;z#w;v",
+    "out": "https://a.com/p;x?y;z#w;v"
+  },
+  {
+    "in": "https://user:pw@host/",
+    "out": "https://user:pw@host/"
+  },
+  {
+    "in": "mailto:someone@example.com",
+    "out": "mailto:someone@example.com"
+  },
+  {
+    "in": "custom://thing",
+    "out": "custom://thing"
+  },
+  {
+    "in": "tel:+123",
+    "out": "tel:+123"
+  },
+  {
+    "in": "http://[::1]:80/",
+    "out": "http://[::1]:80/"
+  },
+  {
+    "error": "scheme not allowed",
+    "in": ""
+  },
+  {
+    "error": "scheme not allowed",
+    "in": "/relative"
+  },
+  {
+    "error": "scheme not allowed",
+    "in": "example.com"
+  },
+  {
+    "error": "scheme not allowed",
+    "in": "javascript:alert(1)"
+  },
+  {
+    "error": "scheme not allowed",
+    "in": "JavaScript:x"
+  },
+  {
+    "error": "scheme not allowed",
+    "in": "data:text/html,x"
+  },
+  {
+    "error": "scheme not allowed",
+    "in": "file:///etc/passwd"
+  },
+  {
+    "error": "scheme not allowed",
+    "in": "ftp://x"
+  },
+  {
+    "error": "missing host for http URL",
+    "in": "http://"
+  },
+  {
+    "error": "missing host for https URL",
+    "in": "https:opaque"
+  },
+  {
+    "error": "shell metacharacters not allowed",
+    "in": "http://a;b.com"
+  },
+  {
+    "error": "shell metacharacters not allowed",
+    "in": "http://us;er@host/"
+  },
+  {
+    "error": "shell metacharacters not allowed",
+    "in": "http://user:p;w@host/"
+  },
+  {
+    "error": "shell metacharacters not allowed",
+    "in": "mailto:a;b"
+  },
+  {
+    "error": "shell metacharacters not allowed",
+    "in": "mailto:a b"
+  },
+  {
+    "error": "shell metacharacters not allowed",
+    "in": "https://a.com/|"
+  },
+  {
+    "error": "shell metacharacters not allowed",
+    "in": "https://a.com/`"
+  },
+  {
+    "error": "shell metacharacters not allowed",
+    "in": "https://a.com/$x"
+  },
+  {
+    "error": "shell metacharacters not allowed",
+    "in": "https://a.com/\\"
+  },
+  {
+    "error": "shell metacharacters not allowed",
+    "in": "https://a.com/<"
+  },
+  {
+    "error": "shell metacharacters not allowed",
+    "in": "https://a.com/>"
+  },
+  {
+    "error": "shell metacharacters not allowed",
+    "in": "https://a.com/ b"
+  },
+  {
+    "error": "invalid URL format",
+    "in": "https://a.com/\tb"
+  },
+  {
+    "error": "control character at position 14 not allowed",
+    "in": "https://a.com/\nb"
+  },
+  {
+    "error": "null bytes not allowed in URL",
+    "in": "https://a.com/\u0000"
+  },
+  {
+    "error": "control character at position 14 not allowed",
+    "in": "https://a.com/\u0001"
+  },
+  {
+    "error": "invalid URL format",
+    "in": "https://a.com/"
+  },
+  {
+    "error": "dangerous unicode characters not allowed",
+    "in": "https://a.com/"
+  },
+  {
+    "error": "dangerous unicode characters not allowed",
+    "in": "https://a.com/ "
+  },
+  {
+    "error": "dangerous unicode characters not allowed",
+    "in": "https://a.com/​"
+  },
+  {
+    "error": "dangerous unicode characters not allowed",
+    "in": "https://a.com/\u2028"
+  },
+  {
+    "error": "dangerous unicode characters not allowed",
+    "in": "https://a.com/﻿"
+  },
+  {
+    "in": "https://a.com/é",
+    "out": "https://a.com/%C3%A9"
+  },
+  {
+    "error": "invalid URL format",
+    "in": "https://a.com/%zz"
+  },
+  {
+    "error": "invalid URL format",
+    "in": "://x"
+  }
+]

@@ -1,0 +1,12 @@
+[
+  "(function(){",
+  "\twindow._wails = window._wails || {};",
+  "\twindow._wails.streamFactory = function(name) {",
+  "\t\tvar p = location.protocol === 'https:' ? 'wss:' : 'ws:';",
+  "\t\tvar sock = new WebSocket(p + '//' + location.host + '/wails/stream/ws?name=' + encodeURIComponent(name));",
+  "\t\tsock.binaryType = 'arraybuffer';",
+  "\t\treturn sock;",
+  "\t};",
+  "})();",
+  ""
+]

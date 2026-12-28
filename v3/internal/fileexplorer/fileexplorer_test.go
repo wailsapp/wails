@@ -16,6 +16,11 @@ func skipCI(t *testing.T) {
 	if os.Getenv("CI") != "" {
 		t.Skip("Skipping testing in CI environment")
 	}
+	// It opens real file manager windows, which stay open and cover other
+	// windows, so it runs only when asked for.
+	if os.Getenv("WAILS_TEST_FILE_EXPLORER") == "" {
+		t.Skip("opens file manager windows: set WAILS_TEST_FILE_EXPLORER=1 to run it")
+	}
 }
 
 func TestFileExplorer(t *testing.T) {

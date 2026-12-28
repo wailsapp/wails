@@ -1,0 +1,665 @@
+{
+  "version": 1,
+  "name": "Gallery",
+  "requires": [
+    "wails.native-views/1"
+  ],
+  "theme": {
+    "family": "borealis",
+    "mode": "system"
+  },
+  "windows": [
+    {
+      "id": "main",
+      "name": "Gallery",
+      "title": "Gallery",
+      "width": 1120,
+      "height": 740,
+      "root": {
+        "id": "content",
+        "type": "page",
+        "props": {
+          "gap": "14px",
+          "padding": "20px",
+          "scroll": false
+        },
+        "children": [
+          {
+            "id": "top",
+            "type": "row",
+            "props": {
+              "gap": "14px"
+            },
+            "children": [
+              {
+                "id": "title",
+                "type": "heading",
+                "props": {
+                  "level": 3,
+                  "text": "Gallery"
+                }
+              },
+              {
+                "id": "count",
+                "type": "badge",
+                "props": {
+                  "text": "12 of 12",
+                  "variant": "secondary"
+                }
+              },
+              {
+                "id": "album",
+                "type": "toggle-group",
+                "props": {
+                  "options": [
+                    "All",
+                    "Mountains",
+                    "Coast",
+                    "Night",
+                    "Favourites"
+                  ],
+                  "size": "sm",
+                  "value": "All",
+                  "variant": "outline"
+                }
+              },
+              {
+                "id": "gap",
+                "type": "spacer",
+                "props": {
+                  "grow": true
+                }
+              },
+              {
+                "id": "search",
+                "type": "search",
+                "props": {
+                  "placeholder": "Search"
+                },
+                "style": {
+                  "width": "210px"
+                }
+              }
+            ]
+          },
+          {
+            "id": "main-row",
+            "type": "row",
+            "props": {
+              "align": "stretch",
+              "gap": "16px"
+            },
+            "style": {
+              "flex-grow": "1"
+            },
+            "children": [
+              {
+                "id": "pictures",
+                "type": "grid",
+                "props": {
+                  "columns": 3,
+                  "gap": "12px"
+                },
+                "style": {
+                  "flex-basis": "0px",
+                  "flex-grow": "1",
+                  "min-width": "0px"
+                },
+                "children": [
+                  {
+                    "id": "tile-first-light",
+                    "type": "column",
+                    "props": {
+                      "gap": "6px"
+                    },
+                    "children": [
+                      {
+                        "id": "image-first-light",
+                        "type": "image",
+                        "props": {
+                          "alt": "First light",
+                          "fit": "cover",
+                          "rounded": true,
+                          "src": "assets/gallery/first-light.jpg"
+                        },
+                        "style": {
+                          "height": "134px",
+                          "width": "100%"
+                        }
+                      },
+                      {
+                        "id": "name-first-light",
+                        "type": "text",
+                        "props": {
+                          "size": "sm",
+                          "text": "First light",
+                          "weight": "medium"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "tile-high-pass",
+                    "type": "column",
+                    "props": {
+                      "gap": "6px"
+                    },
+                    "children": [
+                      {
+                        "id": "image-high-pass",
+                        "type": "image",
+                        "props": {
+                          "alt": "High pass",
+                          "fit": "cover",
+                          "rounded": true,
+                          "src": "assets/gallery/high-pass.jpg"
+                        },
+                        "style": {
+                          "height": "134px",
+                          "width": "100%"
+                        }
+                      },
+                      {
+                        "id": "name-high-pass",
+                        "type": "text",
+                        "props": {
+                          "size": "sm",
+                          "text": "High pass",
+                          "weight": "medium"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "tile-ember-range",
+                    "type": "column",
+                    "props": {
+                      "gap": "6px"
+                    },
+                    "children": [
+                      {
+                        "id": "image-ember-range",
+                        "type": "image",
+                        "props": {
+                          "alt": "Ember range",
+                          "fit": "cover",
+                          "rounded": true,
+                          "src": "assets/gallery/ember-range.jpg"
+                        },
+                        "style": {
+                          "height": "134px",
+                          "width": "100%"
+                        }
+                      },
+                      {
+                        "id": "name-ember-range",
+                        "type": "text",
+                        "props": {
+                          "size": "sm",
+                          "text": "Ember range",
+                          "weight": "medium"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "tile-green-valley",
+                    "type": "column",
+                    "props": {
+                      "gap": "6px"
+                    },
+                    "children": [
+                      {
+                        "id": "image-green-valley",
+                        "type": "image",
+                        "props": {
+                          "alt": "Green valley",
+                          "fit": "cover",
+                          "rounded": true,
+                          "src": "assets/gallery/green-valley.jpg"
+                        },
+                        "style": {
+                          "height": "134px",
+                          "width": "100%"
+                        }
+                      },
+                      {
+                        "id": "name-green-valley",
+                        "type": "text",
+                        "props": {
+                          "size": "sm",
+                          "text": "Green valley",
+                          "weight": "medium"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "tile-slack-tide",
+                    "type": "column",
+                    "props": {
+                      "gap": "6px"
+                    },
+                    "children": [
+                      {
+                        "id": "image-slack-tide",
+                        "type": "image",
+                        "props": {
+                          "alt": "Slack tide",
+                          "fit": "cover",
+                          "rounded": true,
+                          "src": "assets/gallery/slack-tide.jpg"
+                        },
+                        "style": {
+                          "height": "134px",
+                          "width": "100%"
+                        }
+                      },
+                      {
+                        "id": "name-slack-tide",
+                        "type": "text",
+                        "props": {
+                          "size": "sm",
+                          "text": "Slack tide",
+                          "weight": "medium"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "tile-harbour-dusk",
+                    "type": "column",
+                    "props": {
+                      "gap": "6px"
+                    },
+                    "children": [
+                      {
+                        "id": "image-harbour-dusk",
+                        "type": "image",
+                        "props": {
+                          "alt": "Harbour at dusk",
+                          "fit": "cover",
+                          "rounded": true,
+                          "src": "assets/gallery/harbour-dusk.jpg"
+                        },
+                        "style": {
+                          "height": "134px",
+                          "width": "100%"
+                        }
+                      },
+                      {
+                        "id": "name-harbour-dusk",
+                        "type": "text",
+                        "props": {
+                          "size": "sm",
+                          "text": "Harbour at dusk",
+                          "weight": "medium"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "tile-long-dunes",
+                    "type": "column",
+                    "props": {
+                      "gap": "6px"
+                    },
+                    "children": [
+                      {
+                        "id": "image-long-dunes",
+                        "type": "image",
+                        "props": {
+                          "alt": "Long dunes",
+                          "fit": "cover",
+                          "rounded": true,
+                          "src": "assets/gallery/long-dunes.jpg"
+                        },
+                        "style": {
+                          "height": "134px",
+                          "width": "100%"
+                        }
+                      },
+                      {
+                        "id": "name-long-dunes",
+                        "type": "text",
+                        "props": {
+                          "size": "sm",
+                          "text": "Long dunes",
+                          "weight": "medium"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "tile-sea-fret",
+                    "type": "column",
+                    "props": {
+                      "gap": "6px"
+                    },
+                    "children": [
+                      {
+                        "id": "image-sea-fret",
+                        "type": "image",
+                        "props": {
+                          "alt": "Sea fret",
+                          "fit": "cover",
+                          "rounded": true,
+                          "src": "assets/gallery/sea-fret.jpg"
+                        },
+                        "style": {
+                          "height": "134px",
+                          "width": "100%"
+                        }
+                      },
+                      {
+                        "id": "name-sea-fret",
+                        "type": "text",
+                        "props": {
+                          "size": "sm",
+                          "text": "Sea fret",
+                          "weight": "medium"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "tile-green-curtain",
+                    "type": "column",
+                    "props": {
+                      "gap": "6px"
+                    },
+                    "children": [
+                      {
+                        "id": "image-green-curtain",
+                        "type": "image",
+                        "props": {
+                          "alt": "Green curtain",
+                          "fit": "cover",
+                          "rounded": true,
+                          "src": "assets/gallery/green-curtain.jpg"
+                        },
+                        "style": {
+                          "height": "134px",
+                          "width": "100%"
+                        }
+                      },
+                      {
+                        "id": "name-green-curtain",
+                        "type": "text",
+                        "props": {
+                          "size": "sm",
+                          "text": "Green curtain",
+                          "weight": "medium"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "details",
+                "type": "card",
+                "props": {
+                  "gap": "12px",
+                  "padding": "14px"
+                },
+                "style": {
+                  "width": "300px"
+                },
+                "motion": {
+                  "enter": {
+                    "preset": "fadeInRight",
+                    "duration": 0.3
+                  }
+                },
+                "children": [
+                  {
+                    "id": "preview-frame",
+                    "type": "column",
+                    "props": {
+                      "gap": "0px"
+                    },
+                    "style": {
+                      "width": "100%"
+                    },
+                    "children": [
+                      {
+                        "id": "preview",
+                        "type": "image",
+                        "props": {
+                          "alt": "First light",
+                          "fit": "cover",
+                          "rounded": true,
+                          "src": "assets/gallery/first-light.jpg"
+                        },
+                        "style": {
+                          "height": "200px",
+                          "width": "100%"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "name",
+                    "type": "heading",
+                    "props": {
+                      "level": 4,
+                      "text": "First light"
+                    }
+                  },
+                  {
+                    "id": "album-line",
+                    "type": "row",
+                    "props": {
+                      "gap": "8px",
+                      "justify": "between"
+                    },
+                    "children": [
+                      {
+                        "id": "album-line-label",
+                        "type": "text",
+                        "props": {
+                          "muted": true,
+                          "size": "sm",
+                          "text": "Album"
+                        }
+                      },
+                      {
+                        "id": "album-line-value",
+                        "type": "text",
+                        "props": {
+                          "size": "sm",
+                          "text": "Mountains"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "place-line",
+                    "type": "row",
+                    "props": {
+                      "gap": "8px",
+                      "justify": "between"
+                    },
+                    "children": [
+                      {
+                        "id": "place-line-label",
+                        "type": "text",
+                        "props": {
+                          "muted": true,
+                          "size": "sm",
+                          "text": "Place"
+                        }
+                      },
+                      {
+                        "id": "place-line-value",
+                        "type": "text",
+                        "props": {
+                          "size": "sm",
+                          "text": "The Long Ridge"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "taken-line",
+                    "type": "row",
+                    "props": {
+                      "gap": "8px",
+                      "justify": "between"
+                    },
+                    "children": [
+                      {
+                        "id": "taken-line-label",
+                        "type": "text",
+                        "props": {
+                          "muted": true,
+                          "size": "sm",
+                          "text": "Taken"
+                        }
+                      },
+                      {
+                        "id": "taken-line-value",
+                        "type": "text",
+                        "props": {
+                          "size": "sm",
+                          "text": "2 Mar 2026"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "actions",
+                    "type": "row",
+                    "props": {
+                      "gap": "8px"
+                    },
+                    "children": [
+                      {
+                        "id": "favourite",
+                        "type": "toggle",
+                        "props": {
+                          "icon": "star",
+                          "label": "Favourite",
+                          "size": "sm",
+                          "variant": "outline"
+                        }
+                      },
+                      {
+                        "id": "enlarge",
+                        "type": "button",
+                        "props": {
+                          "icon": "maximize",
+                          "label": "Enlarge",
+                          "size": "sm",
+                          "variant": "secondary"
+                        },
+                        "motion": {
+                          "tap": {
+                            "scale": 0.96
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "strip-label",
+                    "type": "text",
+                    "props": {
+                      "muted": true,
+                      "size": "sm",
+                      "text": "More from this album"
+                    }
+                  },
+                  {
+                    "id": "strip",
+                    "type": "list",
+                    "props": {
+                      "rowKey": "id",
+                      "sampleRows": [
+                        {
+                          "file": "assets/gallery/high-pass.jpg",
+                          "id": "high-pass",
+                          "place": "Col of Winds",
+                          "title": "High pass"
+                        },
+                        {
+                          "file": "assets/gallery/ember-range.jpg",
+                          "id": "ember-range",
+                          "place": "Red Hills",
+                          "title": "Ember range"
+                        },
+                        {
+                          "file": "assets/gallery/green-valley.jpg",
+                          "id": "green-valley",
+                          "place": "Vale of Ash",
+                          "title": "Green valley"
+                        }
+                      ]
+                    },
+                    "style": {
+                      "flex-grow": "1",
+                      "min-height": "0px"
+                    },
+                    "children": [
+                      {
+                        "id": "strip-row",
+                        "type": "row",
+                        "props": {
+                          "gap": "10px"
+                        },
+                        "children": [
+                          {
+                            "id": "strip-picture",
+                            "type": "image",
+                            "props": {
+                              "alt": "{row.title}",
+                              "fit": "cover",
+                              "rounded": true,
+                              "src": "{row.file}"
+                            },
+                            "style": {
+                              "height": "44px",
+                              "width": "64px"
+                            }
+                          },
+                          {
+                            "id": "strip-words",
+                            "type": "column",
+                            "props": {
+                              "gap": "2px"
+                            },
+                            "children": [
+                              {
+                                "id": "strip-title",
+                                "type": "text",
+                                "props": {
+                                  "size": "sm",
+                                  "text": "{row.title}",
+                                  "weight": "medium"
+                                }
+                              },
+                              {
+                                "id": "strip-place",
+                                "type": "text",
+                                "props": {
+                                  "muted": true,
+                                  "size": "sm",
+                                  "text": "{row.place}"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

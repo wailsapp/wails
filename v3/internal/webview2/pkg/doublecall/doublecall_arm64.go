@@ -2,7 +2,10 @@
 
 package doublecall
 
-import "unsafe"
+import (
+	"math"
+	"unsafe"
+)
 
 // doubleCall is the argument block of the trampoline in doublecall_arm64.s;
 // go_asm.h hands the assembly its field offsets.
@@ -41,5 +44,49 @@ func Call(fn uintptr, v float64, args ...uintptr) uintptr {
 	copy(words[:], args)
 	call := doubleCall{fn: fn, a1: words[0], a2: words[1], a3: words[2], a4: words[3], v: v}
 	runtime_cgocall(callDoubleABI0, unsafe.Pointer(&call))
+	return uintptr(uint32(call.hr))
+}
+
+// mixedCall is the argument block of callMixed in doublecall_arm64.s.
+type mixedCall struct {
+	fn uintptr
+	a  [8]uintptr
+	f  [4]float64
+	hr uintptr
+}
+
+// callMixedABI0 is the ABI0 entry point of callMixed.
+var callMixedABI0 uintptr
+
+// CallFloats invokes fn with words in C order, where the words at the
+// indexes in floatAt hold the bit patterns of by-value doubles. The Windows
+// ARM64 ABI numbers integer and floating-point argument registers
+// independently, so the integer words go to x0-x7 in order and the doubles
+// to d0-d3 in order, whatever their interleaving in the C signature.
+//
+// floatAt must be in increasing order. CallFloats cannot keep Go memory
+// referenced from words alive or in place: the caller must pin it for the
+// duration of the call (the generated bindings' comArgs does).
+//
+//go:uintptrescapes
+func CallFloats(fn uintptr, words []uintptr, floatAt []int) uintptr {
+	call := mixedCall{fn: fn}
+	ints, floats := 0, 0
+	for index, word := range words {
+		if floats < len(floatAt) && floatAt[floats] == index {
+			if floats == len(call.f) {
+				panic("doublecall: at most four double arguments are supported")
+			}
+			call.f[floats] = math.Float64frombits(uint64(word))
+			floats++
+			continue
+		}
+		if ints == len(call.a) {
+			panic("doublecall: at most eight integer words are supported")
+		}
+		call.a[ints] = word
+		ints++
+	}
+	runtime_cgocall(callMixedABI0, unsafe.Pointer(&call))
 	return uintptr(uint32(call.hr))
 }

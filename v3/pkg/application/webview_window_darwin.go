@@ -1,4 +1,4 @@
-//go:build darwin && !ios && !server
+//go:build darwin && !ios && !server && !purego
 
 package application
 
@@ -172,7 +172,14 @@ void* windowNew(unsigned int id, int width, int height, bool fraudulentWebsiteWa
 	if (preferences.MinimumFontSize != NULL) {
 		config.preferences.minimumFontSize = *preferences.MinimumFontSize;
 	}
-	config.suppressesIncrementalRendering = true;
+	// Suppression crashed the web view on macOS 26 (#4592). It also withholds
+	// painting for seconds while a load is unfinished, and for as long as new
+	// navigations keep restarting that wait (#6706).
+	if (@available(macOS 26.0, *)) {
+		config.suppressesIncrementalRendering = false;
+	} else {
+		config.suppressesIncrementalRendering = true;
+	}
 	if (applicationNameForUserAgent != NULL && applicationNameForUserAgent[0] != '\0') {
 		config.applicationNameForUserAgent = [NSString stringWithUTF8String:applicationNameForUserAgent];
 	} else {
@@ -368,6 +375,16 @@ void windowSetTabbingMode(void* nsWindow, int mode) {
 #endif
 }
 
+// Install a script that runs at document start in every frame of the window's
+// webview (the asset-request body shim, darwin_body_fetch_shim.go).
+void windowAddDocumentStartScript(void* nsWindow, const char* source) {
+	NSWindow<WailsWebviewWindow>* window = webviewHost(nsWindow);
+	WKUserScript* script = [[WKUserScript alloc] initWithSource:[NSString stringWithUTF8String:source]
+		injectionTime:WKUserScriptInjectionTimeAtDocumentStart forMainFrameOnly:NO];
+	[window.webView.configuration.userContentController addUserScript:script];
+	[script release];
+}
+
 // Load URL in NSWindow
 void navigationLoadURL(void* nsWindow, char* url) {
 	// Load URL on main thread
@@ -522,8 +539,9 @@ void windowExecJSNoAlloc(void* nsWindow, const char* js) {
 	[window.webView evaluateJavaScript:[NSString stringWithUTF8String:js] completionHandler:nil];
 }
 
-// Make NSWindow backdrop translucent
-void windowSetTranslucent(void* nsWindow) {
+// Make NSWindow backdrop translucent. A material above 0 replaces AppKit's
+// default (appearance-based) one.
+void windowSetTranslucent(void* nsWindow, int material) {
 	// Get window
 	NSWindow* window = nativeWindow(nsWindow);
 
@@ -534,6 +552,9 @@ void windowSetTranslucent(void* nsWindow) {
 	[effectView setAutoresizingMask:NSViewWidthSizable | NSViewHeightSizable];
 	[effectView setBlendingMode:NSVisualEffectBlendingModeBehindWindow];
 	[effectView setState:NSVisualEffectStateActive];
+	if (material > 0) {
+		[effectView setMaterial:(NSVisualEffectMaterial)material];
+	}
 	[contentView addSubview:effectView positioned:NSWindowBelow relativeTo:nil];
 }
 
@@ -965,6 +986,12 @@ static void windowShow(void *window, bool animated, double animationDuration) {
 	[nsWindow makeKeyAndOrderFront:nil];
 }
 
+// windowShowInactive leaves the key window and the active application alone: for
+// an application that is not active, this goes behind that application's windows.
+static void windowShowInactive(void *window) {
+	[nativeWindow(window) orderFront:nil];
+}
+
 static void windowHide(void *window, bool animated, double animationDuration) {
 	NSWindow* nsWindow = nativeWindow(window);
 	if ([nsWindow isKindOfClass:[WebviewNotchWindow class]]) {
@@ -1153,7 +1180,6 @@ import (
 	"fmt"
 	"sync"
 	"sync/atomic"
-	"time"
 	"unsafe"
 
 	"github.com/wailsapp/wails/v3/internal/assetserver"
@@ -1162,20 +1188,9 @@ import (
 	"github.com/wailsapp/wails/v3/pkg/events"
 )
 
-type macosWebviewWindow struct {
-	nsWindow unsafe.Pointer
-	parent   *WebviewWindow
-}
-
-func (w *macosWebviewWindow) handleKeyEvent(acceleratorString string) {
-	// Parse acceleratorString
-	accelerator, err := parseAccelerator(acceleratorString)
-	if err != nil {
-		globalApplication.error("unable to parse accelerator: %w", err)
-		return
-	}
-	w.parent.processKeyBinding(accelerator.String())
-}
+// macosWindowNative is empty: the cgo backend keeps a window's native state
+// in its Objective-C classes.
+type macosWindowNative struct{}
 
 func (w *macosWebviewWindow) getBorderSizes() *LRTB {
 	return &LRTB{}
@@ -1224,13 +1239,6 @@ func (w *macosWebviewWindow) getZoom() float64 {
 	return float64(C.windowZoomGet(w.nsWindow))
 }
 
-func (w *macosWebviewWindow) setZoom(zoom float64) {
-	if zoom < 1.0 {
-		zoom = 1.0
-	}
-	C.windowZoomSet(w.nsWindow, C.double(zoom))
-}
-
 func (w *macosWebviewWindow) setFrameless(frameless bool) {
 	C.windowSetFrameless(w.nsWindow, C.bool(frameless), C.bool(w.parent.options.Mac.CornerType == MacWindowCornerTypeSquare), C.double(w.parent.options.Mac.CornerRadius))
 	if frameless {
@@ -1261,22 +1269,18 @@ func (w *macosWebviewWindow) getScreen() (*Screen, error) {
 
 func (w *macosWebviewWindow) show() {
 	animated, duration := w.notchAnimation()
-	C.windowShow(w.nsWindow, C.bool(animated), C.double(duration))
 	w.setHasShadow(!w.parent.options.Mac.DisableShadow)
+	if w.parent.options.ShowInactive {
+		C.windowShowInactive(w.nsWindow)
+	} else {
+		C.windowShow(w.nsWindow, C.bool(animated), C.double(duration))
+	}
 }
 
 func (w *macosWebviewWindow) hide() {
 	globalApplication.debug("Window hiding", "windowId", w.parent.id, "title", w.parent.options.Title)
 	animated, duration := w.notchAnimation()
 	C.windowHide(w.nsWindow, C.bool(animated), C.double(duration))
-}
-
-func (w *macosWebviewWindow) notchAnimation() (bool, float64) {
-	if w.parent.notchWindow == nil {
-		return false, 0
-	}
-	return w.parent.notchWindow.animated,
-		float64(w.parent.notchWindow.animationSpeed) / float64(time.Second)
 }
 
 func (w *macosWebviewWindow) notchConfiguration() (int, int, string) {
@@ -1393,10 +1397,6 @@ func (w *macosWebviewWindow) isFullscreen() bool {
 	return w.syncMainThreadReturningBool(func() bool {
 		return bool(C.windowIsFullscreen(w.nsWindow))
 	})
-}
-
-func (w *macosWebviewWindow) isNormal() bool {
-	return !w.isMinimised() && !w.isMaximised() && !w.isFullscreen()
 }
 
 func (w *macosWebviewWindow) isVisible() bool {
@@ -1639,31 +1639,13 @@ func (w *macosWebviewWindow) run() {
 		options := w.parent.options
 		macOptions := options.Mac
 
-		var appName *C.char
-		if s := macOptions.WebviewPreferences.ApplicationNameForUserAgent; s != "" {
-			appName = C.CString(s)
-			defer C.free(unsafe.Pointer(appName))
+		w.nsWindow = w.createContentWindow(options)
+		if options.NativeContent == nil {
+			// Native content has no WKWebView to receive this script.
+			bodyShim := C.CString(darwinBodyFetchShimJS)
+			C.windowAddDocumentStartScript(w.nsWindow, bodyShim)
+			C.free(unsafe.Pointer(bodyShim))
 		}
-		notchContentWidth, notchContentHeight, notchScreenID := w.notchConfiguration()
-		cNotchScreenID := C.CString(notchScreenID)
-		defer C.free(unsafe.Pointer(cNotchScreenID))
-		w.nsWindow = C.windowNew(C.uint(w.parent.id),
-			C.int(options.Width),
-			C.int(options.Height),
-			C.bool(macOptions.EnableFraudulentWebsiteWarnings),
-			C.bool(options.Frameless),
-			C.bool(macOptions.CornerType == MacWindowCornerTypeSquare),
-			C.double(macOptions.CornerRadius),
-			C.bool(options.EnableFileDrop),
-			w.getWebviewPreferences(),
-			appName,
-			C.bool(macOptions.WindowClass == MacWindowClassPanel),
-			w.getPanelPreferences(),
-			C.bool(w.parent.notchWindow != nil),
-			C.int(notchContentWidth),
-			C.int(notchContentHeight),
-			cNotchScreenID,
-		)
 		if macOptions.DisableEscapeExitsFullscreen {
 			C.windowSetDisableEscapeExitsFullscreen(w.nsWindow, C.bool(true))
 		}
@@ -1676,7 +1658,9 @@ func (w *macosWebviewWindow) run() {
 			w.setMaxSize(options.MaxWidth, options.MaxHeight)
 		}
 		//w.setZoom(options.Zoom)
-		w.enableDevTools()
+		if options.NativeContent == nil {
+			w.enableDevTools()
+		}
 
 		// Content Protection
 		w.setContentProtection(options.ContentProtectionEnabled)
@@ -1688,7 +1672,7 @@ func (w *macosWebviewWindow) run() {
 			C.windowSetTransparent(w.nsWindow)
 			C.webviewSetTransparent(w.nsWindow)
 		case MacBackdropTranslucent:
-			C.windowSetTranslucent(w.nsWindow)
+			C.windowSetTranslucent(w.nsWindow, C.int(w.backdropMaterial(macOptions.TranslucentMaterial, "Mac.TranslucentMaterial")))
 			C.webviewSetTransparent(w.nsWindow)
 		case MacBackdropLiquidGlass:
 			w.applyLiquidGlass()
@@ -1762,6 +1746,9 @@ func (w *macosWebviewWindow) run() {
 			}
 		}
 
+		if w.attachNativeContent() {
+			return
+		}
 		startURL, err := assetserver.GetStartURL(options.URL)
 		if err != nil {
 			globalApplication.handleFatalError(err)
@@ -1812,8 +1799,8 @@ func (w *macosWebviewWindow) applyLiquidGlass() {
 
 	// Check if liquid glass is supported
 	if !C.isLiquidGlassSupported() {
-		// Fallback to translucent
-		C.windowSetTranslucent(w.nsWindow)
+		// Fallback to translucent, in the material asked for if there is one
+		C.windowSetTranslucent(w.nsWindow, C.int(w.backdropMaterial(options.Material, "Mac.LiquidGlass.Material")))
 		C.webviewSetTransparent(w.nsWindow)
 		globalApplication.debug("Liquid Glass not supported on this macOS version, falling back to translucent", "window", w.parent.id)
 		return
@@ -1940,13 +1927,6 @@ func (w *macosWebviewWindow) setCloseButtonState(state ButtonState) {
 	C.setCloseButtonState(w.nsWindow, C.int(state))
 }
 
-func (w *macosWebviewWindow) applyWindowButtonStates() {
-	states := effectiveMacWindowButtonStates(w.parent.options)
-	w.setMinimiseButtonState(states.minimise)
-	w.setCloseButtonState(states.close)
-	w.setMaximiseButtonState(states.zoom)
-}
-
 func (w *macosWebviewWindow) isIgnoreMouseEvents() bool {
 	return bool(C.isIgnoreMouseEvents(w.nsWindow))
 }
@@ -1994,8 +1974,39 @@ func (w *macosWebviewWindow) delete() {
 func (w *macosWebviewWindow) redo() {
 }
 
-func (w *macosWebviewWindow) showMenuBar()    {}
-func (w *macosWebviewWindow) hideMenuBar()    {}
-func (w *macosWebviewWindow) toggleMenuBar()  {}
-func (w *macosWebviewWindow) setMenu(_ *Menu) {}
-func (w *macosWebviewWindow) snapAssist()     {} // No-op on macOS
+// setNativeZoom sets the WKWebView magnification.
+func (w *macosWebviewWindow) setNativeZoom(zoom float64) {
+	C.windowZoomSet(w.nsWindow, C.double(zoom))
+}
+
+func (w *macosWebviewWindow) createContentWindow(options WebviewWindowOptions) unsafe.Pointer {
+	if options.NativeContent != nil {
+		return makeNativeContentWindow(w.parent.id, options)
+	}
+	macOptions := options.Mac
+	var appName *C.char
+	if s := macOptions.WebviewPreferences.ApplicationNameForUserAgent; s != "" {
+		appName = C.CString(s)
+		defer C.free(unsafe.Pointer(appName))
+	}
+	notchContentWidth, notchContentHeight, notchScreenID := w.notchConfiguration()
+	cNotchScreenID := C.CString(notchScreenID)
+	defer C.free(unsafe.Pointer(cNotchScreenID))
+	return C.windowNew(C.uint(w.parent.id),
+		C.int(options.Width),
+		C.int(options.Height),
+		C.bool(macOptions.EnableFraudulentWebsiteWarnings),
+		C.bool(options.Frameless),
+		C.bool(macOptions.CornerType == MacWindowCornerTypeSquare),
+		C.double(macOptions.CornerRadius),
+		C.bool(options.EnableFileDrop),
+		w.getWebviewPreferences(),
+		appName,
+		C.bool(macOptions.WindowClass == MacWindowClassPanel),
+		w.getPanelPreferences(),
+		C.bool(w.parent.notchWindow != nil),
+		C.int(notchContentWidth),
+		C.int(notchContentHeight),
+		cNotchScreenID,
+	)
+}

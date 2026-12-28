@@ -1,0 +1,86 @@
+package views
+
+import (
+	"strconv"
+	"strings"
+	"testing"
+)
+
+// Every chart follows the range, By region included: its bars are the regions' parts
+// of what the range took, and add up to it.
+func TestTheRegionsFollowTheRange(t *testing.T) {
+	d := &Dashboard{}
+	if err := d.Load(); err != nil {
+		t.Fatal(err)
+	}
+	d.Live.Set(false)
+	total := func() float64 {
+		sum := 0.
+		for _, line := range d.Regions.Get() {
+			_, value, _ := strings.Cut(line, ": ")
+			n, err := strconv.ParseFloat(value, 64)
+			if err != nil {
+				t.Fatalf("%q: %v", line, err)
+			}
+			sum += n
+		}
+		return sum
+	}
+	revenue := func() float64 {
+		n, err := strconv.ParseFloat(strings.NewReplacer("£", "", ",", "").Replace(d.Revenue.Get()), 64)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return n
+	}
+	d.Range.Set("7 days")
+	if err := d.Changed(); err != nil {
+		t.Fatal(err)
+	}
+	week := strings.Join(d.Regions.Get(), "|")
+	if got, want := total(), revenue(); got != want {
+		t.Fatalf("7 days: the regions add up to %v, the revenue is %v", got, want)
+	}
+	d.Range.Set("30 days")
+	if err := d.Changed(); err != nil {
+		t.Fatal(err)
+	}
+	if strings.Join(d.Regions.Get(), "|") == week {
+		t.Fatalf("the regions are the same for 7 days and 30: %s", week)
+	}
+	if got, want := total(), revenue(); got != want {
+		t.Fatalf("30 days: the regions add up to %v, the revenue is %v", got, want)
+	}
+}
+
+// A new order is accent until two more have come in, when it ships, and its badge
+// and amount follow: the view's badge takes the row's Tone as its variant, and its
+// amount the row's Ink as its colour.
+func TestAnOrderShips(t *testing.T) {
+	d := &Dashboard{}
+	if err := d.Load(); err != nil {
+		t.Fatal(err)
+	}
+	d.Live.Set(false)
+	looks := func() string {
+		var out []string
+		for _, o := range d.Recent.Get() {
+			out = append(out, o.Status+"/"+o.Tone+"/"+o.Ink)
+		}
+		return strings.Join(out, " ")
+	}
+	d.mu.Lock()
+	d.arrive()
+	d.arrive()
+	d.mu.Unlock()
+	if got := looks(); !strings.HasPrefix(got, "New/accent/var(--w-accent) New/accent/var(--w-accent) Shipped/success/var(--w-muted)") {
+		t.Fatalf("after two orders: %s", got)
+	}
+	first := d.Recent.Get()[1].ID
+	d.mu.Lock()
+	d.arrive()
+	d.mu.Unlock()
+	if got := d.Recent.Get()[2]; got.ID != first || got.Status != "Shipped" || got.Tone != "success" || got.Ink != "var(--w-muted)" {
+		t.Fatalf("the order before the last two: %+v", got)
+	}
+}

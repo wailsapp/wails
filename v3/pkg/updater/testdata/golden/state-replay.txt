@@ -1,0 +1,40 @@
+# unconfigured
+size 348x161
+wails:updater:meta current=1.0.0 skipped=
+# idle
+size 348x161
+wails:updater:meta current=1.0.0 skipped=
+# checking
+size 348x161
+wails:updater:meta current=1.0.0 skipped=
+wails:updater:check-started
+# up-to-date
+size 348x161
+wails:updater:meta current=1.0.0 skipped=
+wails:updater:no-update
+# available
+size 520x540
+wails:updater:meta current=1.0.0 skipped=
+wails:updater:update-available release=2.0.0
+# downloading
+size 520x540
+wails:updater:meta current=1.0.0 skipped=
+wails:updater:download-started release=2.0.0
+# verifying
+size 520x540
+wails:updater:meta current=1.0.0 skipped=
+wails:updater:verifying release=2.0.0
+# installing
+size 520x540
+wails:updater:meta current=1.0.0 skipped=
+wails:updater:installing release=2.0.0
+# ready
+size 520x540
+wails:updater:meta current=1.0.0 skipped=
+wails:updater:update-ready release=2.0.0
+# error
+size 348x161
+wails:updater:meta current=1.0.0 skipped=
+close window
+wails:updater:meta current=1.0.0 skipped=2.0.0
+wails:updater:update-ready release=2.0.0

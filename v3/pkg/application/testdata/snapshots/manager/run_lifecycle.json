@@ -1,0 +1,12 @@
+[
+  "start first",
+  "start second",
+  "platform run",
+  "platform destroy",
+  "options.OnShutdown",
+  "OnShutdown",
+  "nested OnShutdown",
+  "stop second",
+  "stop first",
+  "options.PostShutdown"
+]

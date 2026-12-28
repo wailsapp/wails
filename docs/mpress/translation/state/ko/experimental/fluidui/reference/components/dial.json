@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "6cd591683786b75a0757",
+  "sourceFile": "experimental/fluidui/reference/components/dial.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "ko",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "dd3b8c2e64dde94041f6f3322475cdc353777edf4a908728e2b64587008168ef",
+      "status": "adopted",
+      "sourcePreview": "Example",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:25:04Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "3b59c837d8942546eaa57e3754951e5449784c1dd11d2705470e49a038b59eaa",
+      "status": "adopted",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:25:04Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "status": "adopted",
+      "sourcePreview": "API",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:25:04Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "33f7ecb4d581cc32d7f5b7277c53339808afd1ff0be432f04adfc3b842118500",
+      "targetHash": "33f7ecb4d581cc32d7f5b7277c53339808afd1ff0be432f04adfc3b842118500",
+      "status": "adopted",
+      "sourcePreview": "NewDial",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:25:04Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0005-text-01": {
+      "sourceHash": "fce710dbfeac6b7e0e7c3f9eb7f5e8cb17c6082285b073ddf758a8265c89cf8f",
+      "targetHash": "ce20aa34a707749754b57fc6ad85e16671c949e7e574ac116a5b44046509d94c",
+      "status": "adopted",
+      "sourcePreview": "NewDial is a slider drawn as a round dial: drag across it, or use the slider's arrow, Home and End k…",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:25:04Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0006-heading-01": {
+      "sourceHash": "9b7c44a9fd671edf248de3f1f3f82e493c5540b3ceec8c094b991ebf70b5627d",
+      "targetHash": "9b7c44a9fd671edf248de3f1f3f82e493c5540b3ceec8c094b991ebf70b5627d",
+      "status": "adopted",
+      "sourcePreview": "SliderProps",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:25:04Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0007-text-01": {
+      "sourceHash": "bb8d9a9cc8eabc5c72d16c9a6ac9408240021479ca2f3613dacc5c57be41a304",
+      "targetHash": "9324f61af322337a4936e8abc70c451e6e9284e74ba3bb9310c2febabdcab01c",
+      "status": "adopted",
+      "sourcePreview": "SliderProps uses a 0..100 range when both bounds are zero. Step defaults to 1.",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:25:04Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0008-text-01": {
+      "sourceHash": "ddca47ebd1eaa4052aaaed302b62735d6c9697c021bcc97ecd6dacb338c9ea54",
+      "targetHash": "b75806b3625d10e37ff7f15391d1d595de3a7f87dc64e2c0ceb7839c920c1fc3",
+      "status": "adopted",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewDial`, with …",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:25:04Z",
+      "adoptedFrom": "working-tree"
+    },
+    "fm-description": {
+      "sourceHash": "8f379bc1e42d4fcd4cc086fb7ea6a5e1b6b57a27bd97967c957359948d98a52c",
+      "targetHash": "7916c0f37a733d28f1d02bb3e66ff3d5ca25f9554fef68e4612d583a933b474e",
+      "status": "adopted",
+      "sourcePreview": "A dial picks a number in a range by dragging or with the arrow keys, for compact controls such as a …",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:25:04Z",
+      "adoptedFrom": "working-tree"
+    },
+    "fm-title": {
+      "sourceHash": "9f2c3557d7531c7172fda05661ec936c04ffcf957c80c8d7ff308fd1daf079bc",
+      "targetHash": "3cf2731a25d80d79301eef3a6255416ff68bdd8f17d56a38e2b7b28a04eccc8e",
+      "status": "adopted",
+      "sourcePreview": "Dial",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:25:04Z",
+      "adoptedFrom": "working-tree"
+    },
+    "h0001-text-001": {
+      "sourceHash": "6908ae43aaa559ecb94539c1b01e312e1f8eeaa39d207abe88fe0b62498e4228",
+      "targetHash": "87766a6ad865a64c96a2cf65eb8485438f624d80614084604994b6a799a2f64e",
+      "status": "adopted",
+      "sourcePreview": "A round dial set to the middle, next to the text Brush size: 50",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:25:04Z",
+      "adoptedFrom": "working-tree"
+    },
+    "h0001-text-002": {
+      "sourceHash": "6908ae43aaa559ecb94539c1b01e312e1f8eeaa39d207abe88fe0b62498e4228",
+      "targetHash": "87766a6ad865a64c96a2cf65eb8485438f624d80614084604994b6a799a2f64e",
+      "status": "adopted",
+      "sourcePreview": "A round dial set to the middle, next to the text Brush size: 50",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:25:04Z",
+      "adoptedFrom": "working-tree"
+    }
+  }
+}

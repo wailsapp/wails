@@ -1,0 +1,4 @@
+[
+  "error: invalid accelerator: 'nonsense' is not a valid modifier",
+  "error: invalid accelerator: 'notakey' is not a valid key"
+]
