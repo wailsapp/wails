@@ -45,6 +45,8 @@ func TestMain(m *testing.M) {
 		failureChildApp(func(Metrics) (Session, error) { return Session{}, errors.New(refusal) })
 	case "reopen":
 		reopenChildApp()
+	case "new size":
+		newSizeChildApp()
 	}
 	fmt.Println("the application returned from Run")
 	os.Exit(0)
