@@ -61,6 +61,8 @@ func f214(v tables.Fixed214) float64 { return float64(v) / (1 << 14) }
 // ink is a premultiplied color, each part from 0 to 1.
 type ink [4]float32
 
+const colrV1InkBytes = 4 * 4
+
 func (a ink) over(b ink) ink {
 	rest := 1 - a[3]
 	for i := range a {
@@ -88,21 +90,28 @@ type colrV1 struct {
 	shade   func(x, y float64) ink
 }
 
-// These keep a broken font from recursing forever or growing without end.
+// These keep a broken font from recursing forever, growing without end, or taking all memory.
 const (
-	colrV1Depth = 32
-	colrV1Nodes = 1 << 16 // with the color stops; the largest of Segoe UI Emoji has over 4000
+	colrV1Depth  = 32
+	colrV1Nodes  = 1 << 16 // with the color stops; the largest of Segoe UI Emoji has over 4000
+	colrV1Memory = 512     // bytes per square em; the largest of Noto Color Emoji takes 81
 )
 
 // colrV1Tree copies the paint of a color glyph. It returns nil if that is of version 0, is
-// broken, or has no bounds. The caller must hold g.shapeMu.
+// broken, has no bounds, or takes too much memory. The caller must hold g.shapeMu.
 func (g *GoTextFaceSource) colrV1Tree(gid font.GID, paint tables.PaintTable) *colrV1 {
 	if _, v0 := paint.(tables.PaintColrLayersResolved); v0 || g.f.COLR == nil {
 		return nil
 	}
-	b := colrV1Builder{g: g, left: colrV1Nodes, outlines: map[uint16][]opentype.Segment{}}
-	n := b.clipped(gid, b.node(paint, colrV1Depth))
-	if n == nil || !n.box().drawable() {
+	tree := colrV1Builder{g: g, left: colrV1Nodes, outlines: map[uint16][]opentype.Segment{}}
+	n := tree.clipped(gid, tree.node(paint, colrV1Depth))
+	if n == nil {
+		return nil
+	}
+	b := n.box()
+	em := float64(g.f.Upem())
+	pixels := (b.x1 - b.x0) / em * (b.y1 - b.y0) / em // per square em
+	if !b.drawable() || pixels*float64(colrV1InkBytes+n.memory()) > colrV1Memory {
 		return nil
 	}
 	return n
@@ -361,6 +370,21 @@ func (n *colrV1) box() box {
 		return src.or(dst)
 	}
 	return everywhere
+}
+
+// memory is how many bytes per pixel draw needs at once for n, besides the picture it draws to.
+func (n *colrV1) memory() int {
+	most := 0
+	for _, p := range n.parts {
+		most = max(most, p.memory())
+	}
+	switch n.kind {
+	case colrV1Glyph:
+		return most + 1 // the mask
+	case colrV1Composite:
+		return most + 2*colrV1InkBytes // the source and the backdrop
+	}
+	return most
 }
 
 // colrV1Extents are the bounds of a glyph of version 1 that has no clip box.

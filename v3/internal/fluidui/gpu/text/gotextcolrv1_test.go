@@ -324,12 +324,28 @@ func TestCOLRV1WithoutClipBox(t *testing.T) {
 // A glyph that a broken font describes is left to the fallbacks.
 func TestCOLRV1Broken(t *testing.T) {
 	manyStops := make([]stop, math.MaxUint16)
+	nested := func(n int) []byte {
+		paint := inSquare(solid(red, 1))
+		for range n {
+			paint = composite(3, inSquare(solid(red, 1)), paint)
+		}
+		return paint
+	}
+	large := func(paint []byte) []byte { // 31 times the size
+		for range 5 {
+			paint = paintOf(20, paint, f2dot14(1.99))
+		}
+		return paint
+	}
 	for name, source := range map[string]*text.GoTextFaceSource{
 		"palette":               colrV1Font(t, inSquare(solid(4, 1))),
 		"palette of a gradient": colrV1Font(t, inSquare(paintOf(6, colorLine(0, stop{0, red}, stop{1, 4}), int16(0), int16(0), uint16(0), int16(0), int16(0), uint16(9)))),
 		"layers that overflow":  colrV1Font(t, be(uint8(1), uint8(2), uint32(math.MaxUint32)), solid(red, 1), solid(red, 1)),
 		"many version 0 layers": colrV1FontOf(t, be(uint8(11), uint16(0)), nil, 40000),
 		"many stops":            colrV1Font(t, inSquare(paintOf(6, colorLine(0, manyStops...), int16(0), int16(0), uint16(0), int16(0), int16(0), uint16(9)))),
+		"large":                 colrV1FontOf(t, large(nested(0)), nil, 0),
+		"many composites":       colrV1FontOf(t, nested(20), nil, 0),
+		"large composites":      colrV1FontOf(t, large(nested(20)), nil, 0),
 	} {
 		if _, colored := source.GlyphSupport(colrV1ID); colored {
 			t.Errorf("%s: must not be a color glyph", name)
@@ -337,5 +353,12 @@ func TestCOLRV1Broken(t *testing.T) {
 	}
 	if _, colored := colrV1FontOf(t, be(uint8(11), uint16(0)), nil, 3).GlyphSupport(colrV1ID); !colored {
 		t.Error("a few version 0 layers must be a color glyph")
+	}
+	if _, colored := colrV1FontOf(t, nested(5), nil, 0).GlyphSupport(colrV1ID); !colored {
+		t.Error("a few composites must be a color glyph")
+	}
+	// A clip box keeps the picture small, however large what is inside it.
+	if _, colored := colrV1Font(t, large(nested(5))).GlyphSupport(colrV1ID); !colored {
+		t.Error("a large paint in a clip box must be a color glyph")
 	}
 }
