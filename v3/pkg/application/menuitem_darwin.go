@@ -315,9 +315,14 @@ NSString* translateKey(NSString* key) {
     return key;
 }
 
-// Set the menuitem key equivalent
+// Set the menuitem key equivalent. A NULL key clears it.
 void setMenuItemKeyEquivalent(void* nsMenuItem, char *key, int modifier) {
 	MenuItem *menuItem = (MenuItem *)nsMenuItem;
+	if (key == NULL) {
+		menuItem.keyEquivalent = @"";
+		menuItem.keyEquivalentModifierMask = 0;
+		return;
+	}
 	NSString *nskey = [NSString stringWithUTF8String:key];
 	menuItem.keyEquivalent = translateKey(nskey);
 	menuItem.keyEquivalentModifierMask = modifier;

@@ -1,4 +1,4 @@
-//go:build !android && !tinygo
+//go:build !tinygo
 
 package fontscan
 
