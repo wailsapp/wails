@@ -49,7 +49,6 @@ func (m *NSMenu) AppendRole(role menu.Role) {
 
 type MenuItem struct {
 	id                uint
-	nsmenuitem        unsafe.Pointer
 	wailsMenuItem     *menu.MenuItem
 	radioGroupMembers []*MenuItem
 }
@@ -69,7 +68,7 @@ func (m *NSMenu) AddMenuItem(menuItem *menu.MenuItem) *MenuItem {
 	}
 
 	result.id = createMenuItemID(result)
-	result.nsmenuitem = C.AppendMenuItem(m.context, m.nsmenu, c.String(menuItem.Label), key, modifier, bool2Cint(menuItem.Disabled), bool2Cint(menuItem.Checked), C.int(result.id))
+	C.AppendMenuItem(m.context, m.nsmenu, c.String(menuItem.Label), key, modifier, bool2Cint(menuItem.Disabled), bool2Cint(menuItem.Checked), C.int(result.id))
 	return result
 }
 
