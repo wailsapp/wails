@@ -28,7 +28,12 @@ func segmentText(value string) *textBoundaries {
 		g := it.Grapheme()
 		b.stops = append(b.stops, g.Offset+len(g.Text))
 	}
-	b.breaks = make([]bool, len(b.runes)+1)
+	const maxInt = int(^uint(0) >> 1)
+	n := len(b.runes)
+	if n >= maxInt {
+		panic("fluidui: text too large")
+	}
+	b.breaks = make([]bool, n+1)
 	for it := s.LineIterator(); it.Next(); {
 		line := it.Line()
 		b.breaks[line.Offset+len(line.Text)] = true
