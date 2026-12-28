@@ -35,7 +35,7 @@ func TestLinuxPackageRuntimeDependencies(t *testing.T) {
 				spec.Companions[0].Kind = test.companion
 			}
 			spec.Config.Dependencies = test.dependencies
-			if _, err := handler.packageLinux(spec); err != nil {
+			if _, err := handler.packageLinux(t.Context(), spec); err != nil {
 				t.Fatal(err)
 			}
 			data, err := os.ReadFile(filepath.Join(handler.root, spec.Output))
@@ -122,7 +122,7 @@ func TestLinuxPackageCustomTemplateRemainsOpaque(t *testing.T) {
 		t.Fatal(err)
 	}
 	spec.Config.Template = "custom.yaml"
-	path, err := handler.prepareLinuxPackageConfig(spec)
+	path, err := handler.prepareLinuxPackageConfig(t.Context(), spec)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -156,7 +156,7 @@ func TestFluidUILinuxPackageGTKFloor(t *testing.T) {
 		if err := os.WriteFile(filepath.Join(handler.root, spec.Binary), fakeLinuxProgram("github.com/wailsapp/wails/v3/pkg/fluidui.(*UI).Frame"), 0o755); err != nil {
 			t.Fatal(err)
 		}
-		if _, err := handler.packageLinux(spec); err != nil {
+		if _, err := handler.packageLinux(t.Context(), spec); err != nil {
 			t.Fatal(err)
 		}
 		data, err := os.ReadFile(filepath.Join(handler.root, spec.Output))

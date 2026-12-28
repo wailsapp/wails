@@ -28,7 +28,7 @@ func TestNativeLinuxPackageVersionRetainsPrerelease(t *testing.T) {
 			if err := os.WriteFile(source, original, 0644); err != nil {
 				t.Fatal(err)
 			}
-			path, err := (&manifestHandler{root: root}).prepareLinuxPackageConfig(spec)
+			path, err := (&manifestHandler{root: root}).prepareLinuxPackageConfig(t.Context(), spec)
 			if err != nil {
 				t.Fatal(err)
 			}
