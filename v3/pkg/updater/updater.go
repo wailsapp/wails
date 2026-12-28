@@ -257,8 +257,9 @@ func (u *Updater) Check(ctx context.Context) (*Release, error) {
 
 		u.mu.Lock()
 		u.pending = rel
+		u.state = StateAvailable
 		u.mu.Unlock()
-		u.transition(StateAvailable)
+		u.fitWindow(StateAvailable)
 
 		u.host.Emit(EventUpdateAvailable, rel)
 		return rel, nil
@@ -542,11 +543,15 @@ func (u *Updater) transition(s State) {
 	u.mu.Lock()
 	u.state = s
 	u.mu.Unlock()
-	// Resize the default window for states that need more (or less) room.
-	// The window opens at the compact size and grows when it has to; if a
-	// later transition takes us back to a compact-sized state the window
-	// shrinks again. Handles that don't implement WindowSizer (e.g. BYO
-	// windows whose owners didn't add SetSize) are silently skipped.
+	u.fitWindow(s)
+}
+
+// fitWindow resizes the default window for states that need more (or less) room.
+// The window opens at the compact size and grows when it has to; if a
+// later transition takes us back to a compact-sized state the window
+// shrinks again. Handles that don't implement WindowSizer (e.g. BYO
+// windows whose owners didn't add SetSize) are silently skipped.
+func (u *Updater) fitWindow(s State) {
 	u.sessMu.Lock()
 	sess := u.session
 	u.sessMu.Unlock()

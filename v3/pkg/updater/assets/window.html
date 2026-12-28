@@ -445,12 +445,12 @@ body {
   var RANK = {
     "":            0,
     "checking":    1,
-    "available":   2,
+    "available":   2, // both are how a check ends, also one beside a download
+    "up-to-date":  2,
     "downloading": 3,
     "verifying":   4,
     "installing":  5,
     "ready":       6,
-    "up-to-date":  6,
     "error":       99,
   };
   var rank = 0;
