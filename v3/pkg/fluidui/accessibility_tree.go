@@ -197,8 +197,10 @@ func (ui *UI) accessibilityEditingState(w *Widget, n *AccessibilityNode) {
 			n.Actions |= AccessibilitySetText | AccessibilityReplaceText | AccessibilityCutText | AccessibilityPasteText
 		}
 		if w.Accessibility != nil {
-			// A text view is a preview: there is no selection to set or copy.
-			if _, preview := w.Accessibility.TextSource.(textViewReading); preview {
+			// A text view is a preview and a terminal's screen is output: there
+			// is no selection for a screen reader to set or copy.
+			switch w.Accessibility.TextSource.(type) {
+			case textViewReading, terminalReading:
 				n.Actions &^= AccessibilitySetSelection | AccessibilityCopyText
 			}
 		}
