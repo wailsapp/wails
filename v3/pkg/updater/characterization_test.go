@@ -5,6 +5,7 @@ import (
 	"archive/zip"
 	"bytes"
 	"compress/gzip"
+	"context"
 	"crypto/ecdsa"
 	"crypto/ed25519"
 	"crypto/elliptic"
@@ -13,6 +14,7 @@ import (
 	"crypto/x509"
 	"encoding/pem"
 	"fmt"
+	"io"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -75,6 +77,83 @@ func TestStateReplayAndWindowSizeSnapshot(t *testing.T) {
 	assert.False(t, u.shouldSkip(""))
 	assert.False(t, u.shouldSkip("3"))
 	assertGolden(t, "state-replay.txt", strings.Join(host.log, "\n")+"\n")
+}
+
+// A check that finds an update makes room for its notes, before the window hears of it.
+func TestCheckGrowsTheOpenWindow(t *testing.T) {
+	host := &recordingHost{}
+	u := New(host)
+	require.NoError(t, u.Init(Config{CurrentVersion: "1.0.0", Providers: []Provider{oneRelease{}}}))
+	u.session = &windowSession{handle: &sizedWindow{host}}
+	_, err := u.Check(t.Context())
+	require.NoError(t, err)
+	assert.Equal(t, []string{"size 348x161", EventCheckStarted, "size 520x540", EventUpdateAvailable + " release=2.0.0"}, host.log)
+}
+
+// The page goes on showing a download while a check beside it finds nothing or fails, so
+// the window keeps its size, too.
+func TestCheckBesideADownloadKeepsTheWindowsSize(t *testing.T) {
+	host := &recordingHost{}
+	failure := EventError + " updater.ErrorInfo"
+	for _, test := range []struct {
+		during State
+		fails  error
+		want   []string
+	}{
+		{StateDownloading, nil, []string{EventCheckStarted, EventNoUpdate}},
+		{StateDownloading, io.ErrUnexpectedEOF, []string{EventCheckStarted, failure}},
+		{StateReady, nil, []string{EventCheckStarted, EventNoUpdate}},
+		{StateReady, io.ErrUnexpectedEOF, []string{EventCheckStarted, failure}},
+		{StateError, nil, []string{"size 348x161", EventCheckStarted, "size 348x161", EventNoUpdate}},
+		{StateError, io.ErrUnexpectedEOF, []string{"size 348x161", EventCheckStarted, "size 420x290", failure}},
+	} {
+		u := New(host)
+		require.NoError(t, u.Init(Config{CurrentVersion: "1.0.0", Providers: []Provider{nothingNew{err: test.fails}}}))
+		u.session = &windowSession{handle: &sizedWindow{host}}
+		u.transition(test.during)
+		host.log = nil
+		_, err := u.Check(t.Context())
+		assert.Equal(t, test.fails != nil, err != nil, err)
+		assert.Equal(t, test.want, host.log, "%s, %v", test.during, test.fails)
+	}
+}
+
+type nothingNew struct {
+	oneRelease
+	err error
+}
+
+func (p nothingNew) Check(context.Context, CheckRequest) (*Release, error) { return nil, p.err }
+
+// The own page starts with "Checking for Updates…". Told of the check again, it would wait
+// for another result. Other pages may start with anything.
+func TestReplayOfACheckIsForOtherPages(t *testing.T) {
+	assert.Contains(t, defaultWindowHTML, `id="root" data-state="checking"`)
+	for page, want := range map[*BuiltinWindow][]string{
+		nil:                     {EventMeta + " current=1.0.0 skipped="},
+		{CSS: "body{}"}:         {EventMeta + " current=1.0.0 skipped="},
+		{HTML: "<html></html>"}: {EventMeta + " current=1.0.0 skipped=", EventCheckStarted},
+	} {
+		host := &recordingHost{}
+		u := &Updater{host: host, cfg: &Config{CurrentVersion: "1.0.0"}, state: StateChecking}
+		if page != nil {
+			u.cfg.Window = page
+		}
+		u.session = u.openSession(t.Context())
+		host.log = nil
+		u.replayStateSnapshot()
+		assert.Equal(t, want, host.log)
+	}
+}
+
+type oneRelease struct{}
+
+func (oneRelease) Name() string { return "one" }
+func (oneRelease) Check(context.Context, CheckRequest) (*Release, error) {
+	return &Release{Version: "2.0.0"}, nil
+}
+func (oneRelease) Download(context.Context, *Release, io.Writer, func(int64, int64)) error {
+	return nil
 }
 
 func TestSessionWiringSnapshot(t *testing.T) {

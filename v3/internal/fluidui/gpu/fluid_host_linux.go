@@ -58,7 +58,7 @@ func (g *HostedOpenGLGame) RestoreGraphicsState(framebuffer uint32) error {
 // Close drains GPU work while the context is still alive. It is idempotent.
 func (g *HostedOpenGLGame) Close() error {
 	err := g.renderer.Close()
-	if !ui.Get().IsRunning() {
+	if err != nil && !ui.Get().IsRunning() {
 		isRunGameEnded_.Store(true)
 	}
 	return err

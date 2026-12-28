@@ -898,6 +898,17 @@ func EndFrame(graphicsDriver graphicsdriver.Graphics) error {
 	return nil
 }
 
+// FlushDeferred does now what calls made between frames have left for the next one. After the
+// last window of a hosted renderer has closed, that may be long in coming.
+func FlushDeferred() {
+	if !inited.Load() {
+		return // nothing is on the GPU, and nothing can be put there yet
+	}
+	backendsM.Lock()
+	defer backendsM.Unlock()
+	flushDeferred()
+}
+
 func FlushCommands(graphicsDriver graphicsdriver.Graphics, present bool) error {
 	backendsM.Lock()
 	defer backendsM.Unlock()

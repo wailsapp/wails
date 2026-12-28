@@ -188,10 +188,11 @@ func (w *hostedWindow) captureImage() (*image.RGBA, error) {
 	return image.NewRGBA(image.Rect(0, 0, s.PixelWidth, s.PixelHeight)), nil
 }
 
-// close ends the window and reports whether it was the last one. The last window
-// terminates the process-wide command queue, which cannot start again; otherwise
-// queued work is flushed and another window becomes active.
-func (w *hostedWindow) close(graphics graphicsdriver.Graphics) (last bool) {
+// close ends the window and reports whether the renderer ended with it. Only an error
+// does that, once no window is left: the process-wide command queue cannot start again
+// after one. Otherwise the device and what the windows share stay, for the remaining
+// windows or for the next one to open.
+func (w *hostedWindow) close(graphics graphicsdriver.Graphics) (ended bool) {
 	w.backend.clearHostedTextInputSelectionOnMainThread()
 	w.closed = true
 	if w.context.offscreen != nil {
@@ -200,18 +201,18 @@ func (w *hostedWindow) close(graphics graphicsdriver.Graphics) (last bool) {
 	if w.context.screen != nil {
 		w.context.screen.Deallocate()
 	}
+	atlas.FlushDeferred() // or its images would wait for the next frame of another window
 	delete(hostedWindows, w)
-	if len(hostedWindows) == 0 {
-		w.closeErr = graphicscommand.Terminate(graphics)
-		w.backend.setRunningBackend(nil)
-		return true
-	}
 	w.closeErr = atlas.FlushCommands(graphics, false)
 	for remaining := range hostedWindows {
 		remaining.activate()
-		break
+		return false
 	}
-	return false
+	if err := graphicscommand.Terminate(graphics); err != nil {
+		w.closeErr = err
+	}
+	w.backend.setRunningBackend(nil)
+	return w.closeErr != nil
 }
 
 func (b *hostBackend) run(Game, *RunOptions) error {

@@ -33,7 +33,7 @@ size 520x540
 wails:updater:meta current=1.0.0 skipped=
 wails:updater:update-ready release=2.0.0
 # error
-size 348x161
+size 420x290
 wails:updater:meta current=1.0.0 skipped=
 close window
 wails:updater:meta current=1.0.0 skipped=2.0.0

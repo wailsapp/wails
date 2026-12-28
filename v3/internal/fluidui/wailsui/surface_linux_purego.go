@@ -38,10 +38,10 @@ func (n *nativeSurface) usesX11() bool {
 
 // Ebitengine owns one atlas/device per process. All areas reuse this exact
 // context so textures, framebuffer objects and vertex arrays remain valid when
-// switching windows. A display context outlives any individual native window.
+// switching windows. A display context outlives any individual native window, and this
+// one stays when there is none, for the next to open.
 var (
 	rendererContext  uintptr
-	rendererSurfaces uint
 	activeDragSource uintptr
 )
 
@@ -548,7 +548,6 @@ func newNativeSurface(window unsafe.Pointer, handle uintptr) *nativeSurface {
 	connect(n.window, "notify::is-active", windowActiveChangedCallback, n.data)
 	connect(n.window, "notify::visible", windowActiveChangedCallback, n.data)
 	n.area = gtk_gl_area_new()
-	rendererSurfaces++
 	connect(n.area, "create-context", createContextCallback, n.data)
 	gtk_gl_area_set_required_version(n.area, 3, 0)
 	gtk_gl_area_set_allowed_apis(n.area, gdkGLAPIGL|gdkGLAPIGLES)
@@ -667,10 +666,6 @@ func (n *nativeSurface) close() {
 	disconnectByData(n.ime, n.data)
 	gtk_im_context_set_client_widget(n.ime, 0)
 	g_object_unref(n.ime)
-	if rendererSurfaces--; rendererSurfaces == 0 && rendererContext != 0 {
-		g_object_unref(rendererContext)
-		rendererContext = 0
-	}
 	g_free(n.data)
 	n.data = 0
 }
