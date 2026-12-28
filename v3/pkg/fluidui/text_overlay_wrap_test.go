@@ -68,3 +68,40 @@ func TestVideoCaptionsWrapWhereTheScriptAllows(t *testing.T) {
 		}
 	}
 }
+
+func TestALongVideoCaptionKeepsItsFirstLines(t *testing.T) {
+	const width, height = 640, 360
+	r, err := NewRenderer(width, height, 1, NeutralLight())
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer r.Close()
+	caption := "one\ntwo\nthree\nfour\nfive"
+	for _, skin := range []bool{false, true} {
+		v := &Video{options: VideoOptions{Skin: VideoSkinFloating, Controls: VideoDefaultControls}, captionText: caption, skinVisible: skin}
+		r.Clear()
+		v.paintSkinOverlay(r, Rect{W: width, H: height})
+		// The first of the five lines has its own box above the other four.
+		size := 20.0 // width/32
+		bottom := float64(height - 24)
+		if skin {
+			bottom -= 76
+		}
+		y := int(bottom - 5*size*1.45 + 2)
+		if c := r.Image().RGBAAt(width/2-12, y); c.R > 100 {
+			t.Errorf("controls shown %v: no caption box for the first line, got %v", skin, c)
+		}
+	}
+}
+
+func TestAVideoCaptionTallerThanThePictureStaysInIt(t *testing.T) {
+	lines := []string{"a", "b", "c", "d", "e", "f"}
+	for _, test := range []struct {
+		room float64
+		want int
+	}{{200, 6}, {100, 5}, {20, 3}, {-50, 3}} {
+		if got := videoCaptionFit(lines, test.room, 20); len(got) != test.want || got[len(got)-1] != "f" {
+			t.Errorf("room %v: got %q, want the last %d lines", test.room, got, test.want)
+		}
+	}
+}

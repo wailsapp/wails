@@ -85,6 +85,7 @@ func (v *Video) paintSkinOverlay(r *Renderer, b Rect) {
 		if v.skinVisible {
 			bottom -= 76
 		}
+		lines = videoCaptionFit(lines, bottom-b.Y, lineHeight)
 		for i, line := range lines {
 			width, _ := r.Measure(line, size, 500)
 			box := Rect{X: b.X + (b.W-min(width+20, b.W-24))/2, Y: bottom - float64(len(lines)-i)*lineHeight, W: min(width+20, b.W-24), H: lineHeight}
@@ -125,8 +126,13 @@ func videoCaptionLines(r *Renderer, text string, width, size float64) []string {
 			lines = append(lines, strings.TrimRight(line, " "))
 		}
 	}
-	if len(lines) > 3 {
-		lines = lines[len(lines)-3:]
-	}
 	return lines
+}
+
+// videoCaptionFit returns the lines that fit in room above the caption's bottom
+// edge. A picture too short for three lines still shows three, and any lines
+// that do not fit are taken from the start, so the newest cue stays readable.
+func videoCaptionFit(lines []string, room, lineHeight float64) []string {
+	most := max(3, int(room/lineHeight))
+	return lines[max(0, len(lines)-most):]
 }
