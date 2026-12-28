@@ -28,6 +28,27 @@ _/
 
 ## [Unreleased]
 
+## v3.3.0-nightly.20261228 - 2026-12-28
+
+## Breaking Changes
+- Linux packages and AppImages of native apps no longer bring WebKitGTK unless the app has a web view. in [PR](https://github.com/wailsapp/wails/pull/6860) by @taliesin-ai. For native Linux apps that are not linked with WebKitGTK: An app that opens web windows beside native ones must name WebKitGTK in its package `dependencies` (`libwebkitgtk-6.0-4` in the deb, `webkitgtk6.0` in the rpm, `webkitgtk-6.0` in the Arch package). An app that plays video with `pkg/fluidui/media` got the GStreamer libraries only through WebKitGTK. It must name them in its package `dependencies`.
+
+## Added
+- zoom maps, flows and canvases with two fingers in [PR](https://github.com/wailsapp/wails/pull/6873) by @oktalz
+
+## Fixed
+- stop leaking saved GPU textures when an Android app resumes in [PR](https://github.com/wailsapp/wails/pull/6865) by @oktalz
+- don't load every font for an emoji without a coloured glyph in [PR](https://github.com/wailsapp/wails/pull/6867) by @oktalz
+- draw colour emoji of COLR version 1 fonts in [PR](https://github.com/wailsapp/wails/pull/6868) by @oktalz
+- scroll a list by touch without choosing a row in [PR](https://github.com/wailsapp/wails/pull/6870) by @oktalz
+- Linux packages of native apps that open a web window ask for WebKitGTK again, and `wails3 package` warns when your own `dependencies` or package `template` leave it out. in [PR](https://github.com/wailsapp/wails/pull/6875) by @taliesin-ai
+- AppImages built from `wails.yaml` on Debian and Ubuntu no longer crash when they open a web view. in [PR](https://github.com/wailsapp/wails/pull/6878) by @taliesin-ai
+- A FluidUI app can open a window again after its last one has closed. It used to crash. in [PR](https://github.com/wailsapp/wails/pull/6879) by @taliesin-ai
+- The updater's window: closing it during a check no longer crashes the app on macOS, Try Again and a second check work, and a long error message is readable. in [PR](https://github.com/wailsapp/wails/pull/6880) by @taliesin-ai
+- On Ubuntu 24.04, web windows work in apps installed from a `.deb`: the package brings the AppArmor profile they need. in [PR](https://github.com/wailsapp/wails/pull/6892) by @taliesin-ai
+- clear a menu item's key equivalent without crashing in [PR](https://github.com/wailsapp/wails/pull/6893) by @julianstorer
+- use the system fonts on Android in [PR](https://github.com/wailsapp/wails/pull/6897) by @oktalz
+
 ## v3.3.0-nightly.20261227 - 2026-12-27
 
 ## Fixed
