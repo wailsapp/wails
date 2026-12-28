@@ -100,7 +100,7 @@ deliberate activation or the idle interval starts a new target selection.
 | macOS trackpad | Preserves logical point deltas, finger phases and OS momentum through the existing pure-Go Cocoa event path. It consumes native momentum once, without adding a second fling. |
 | Windows/Linux wheel | Converts ticks to 40 logical pixels, then uses shared easing, elasticity and idle release. Shift converts vertical input to horizontal. |
 | Browser wheel | Preserves pixel deltas; converts line and page units explicitly. Browsers do not expose native momentum phases, so release uses the idle heuristic. |
-| Touch | Uses shared `TouchDown`, `TouchMove`, `TouchUp`. Drags become precise scrolling after six logical pixels and suppress the original tap; sliders, editors, carousels and existing drags keep capture. Multiple/interrupted touches cancel. Touch release springs overscroll home; it currently adds no synthetic fling. |
+| Touch | Uses shared `TouchDown`, `TouchMove`, `TouchUp`. Drags become precise scrolling after six logical pixels and suppress the original tap; sliders, editors, carousels and existing drags keep capture. Two fingers on a `Map`, `Flow` or `PanZoom` zoom and move it (not yet in a browser); other multiple/interrupted touches cancel. Touch release springs overscroll home; it currently adds no synthetic fling. |
 
 Unphased streams cannot reliably distinguish a finger release from a platform's
 momentum tail. Hosts with native phase information should provide it. This is a

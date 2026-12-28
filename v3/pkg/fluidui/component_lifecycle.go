@@ -3,6 +3,8 @@ package fluidui
 import (
 	"fmt"
 	"time"
+
+	"github.com/wailsapp/wails/v3/pkg/fluidui/flow"
 )
 
 // Component behaviour remains inside the same retained tree and input loop.
@@ -36,7 +38,7 @@ type componentHooks struct {
 	capturesWheel func() bool
 	edgePan       func(dx, dy float64) bool // a drag near the edge moves what has no scroll
 	unscrolled    bool                      // a scroll area whose children are placed some other way
-	pinch         func(x, y, factor float64)
+	pinch         func(from, to flow.XYPosition, factor float64)
 	wheel         func(*UI, *Widget, float64, float64, float64, float64) bool
 	// keepsWheelAxis has wheel called with one axis at a time, a gesture's whole length.
 	keepsWheelAxis bool

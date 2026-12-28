@@ -8,6 +8,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/wailsapp/wails/v3/internal/fluidui/uihost"
 	geomap "github.com/wailsapp/wails/v3/pkg/fluidui/maps"
 )
 
@@ -294,5 +295,36 @@ func TestMapFlightHonorsGlobalReducedMotion(t *testing.T) {
 				t.Fatal("reduced motion did not retain flight destination", state)
 			}
 		})
+	}
+}
+
+func TestAPinchZoomsAndMovesAMap(t *testing.T) {
+	ui, m := mapFixture(t)
+	b, _ := ui.Bounds("map")
+	x, y := b.X+b.W/3, b.Y+b.H/3
+	place := func(x, y float64) geomap.LatLng {
+		return m.viewportCamera().LocationAt(geomap.Point{X: x - b.X, Y: y - b.Y})
+	}
+	near := func(a, b geomap.LatLng) bool { return math.Hypot(a.Lat-b.Lat, a.Lng-b.Lng) < 1e-6 }
+	held, zoom := place(x, y), m.viewportCamera().Zoom
+
+	if !ui.Pinch(x, y, 2) {
+		t.Fatal("the map did not take a trackpad's pinch")
+	}
+	if got := m.viewportCamera().Zoom; math.Abs(got-zoom-1) > 1e-9 || !near(place(x, y), held) {
+		t.Fatalf("zoom %v, held %v, now %v", got, held, place(x, y))
+	}
+
+	if !ui.HostPinchStart(uihost.Key{}, x, y) {
+		t.Fatal("the map did not take two fingers")
+	}
+	ui.HostPinchMove(uihost.Key{}, x, y, x+40, y+25, .5)
+	if got := m.viewportCamera().Zoom; math.Abs(got-zoom) > 1e-9 || !near(place(x+40, y+25), held) {
+		t.Fatalf("zoom %v, held %v, now %v", got, held, place(x+40, y+25))
+	}
+
+	m.options.Interaction.ZoomOnScroll = false
+	if ui.Pinch(x, y, 2) || ui.HostPinchStart(uihost.Key{}, x, y) {
+		t.Fatal("a map that does not zoom took a pinch")
 	}
 }

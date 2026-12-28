@@ -4,6 +4,7 @@ import (
 	"math"
 	"testing"
 
+	"github.com/wailsapp/wails/v3/internal/fluidui/uihost"
 	"github.com/wailsapp/wails/v3/pkg/fluidui/flow"
 )
 
@@ -359,5 +360,40 @@ func TestAPinchZoomsAFlowAboutThePoint(t *testing.T) {
 	}
 	if !ui.Pinch(x, y, 100) || graph.Viewport().Zoom != 2 {
 		t.Fatalf("a pinch past the limit gave %v", graph.Viewport().Zoom)
+	}
+}
+
+func TestTwoFingersMoveAndZoomAFlow(t *testing.T) {
+	for _, pans := range []bool{true, false} {
+		ui := NewUI()
+		graph := NewFlow("graph", FlowProps{MinZoom: .25, MaxZoom: 4, Interaction: &FlowInteraction{ZoomOnScroll: true, PanOnDrag: pans, NodesDraggable: true},
+			Nodes: []flow.Node{{ID: "a", Position: flow.XYPosition{X: 40, Y: 40}, Width: 120, Height: 60}}})
+		if err := ui.AddTree(graph.Element.Size(400, 300)); err != nil {
+			t.Fatal(err)
+		}
+		if err := ui.Layout(Rect{W: 400, H: 300}); err != nil {
+			t.Fatal(err)
+		}
+		// The first finger is on a node, which must not move as the second comes.
+		ui.TouchDown(100, 70)
+		if !ui.HostPinchStart(uihost.Key{}, 100, 70) {
+			t.Fatal("the flow did not take the pinch")
+		}
+		ui.HostPinchMove(uihost.Key{}, 100, 70, 130, 90, 2)
+		want := flow.Viewport{X: 100 - 2*100, Y: 70 - 2*70, Zoom: 2}
+		if pans {
+			want.X, want.Y = want.X+30, want.Y+20
+		}
+		if got := graph.Viewport(); got != want {
+			t.Fatalf("pans %v: got %+v, want %+v", pans, got, want)
+		}
+		if at := graph.Nodes()[0].Position; at != (flow.XYPosition{X: 40, Y: 40}) {
+			t.Fatalf("the node moved to %+v", at)
+		}
+		ui.CancelPointer()
+		ui.HostPinchMove(uihost.Key{}, 100, 70, 130, 90, 2)
+		if graph.Viewport() != want {
+			t.Fatal("a pinch went on after it was cancelled")
+		}
 	}
 }

@@ -542,6 +542,22 @@ func (m *Map) zoomBy(factor float64, at geomap.Point) {
 	m.notifyViewport()
 }
 
+// pinch zooms about a point, and moves that point with the fingers if a drag pans.
+func (m *Map) pinch(from, to geomap.Point, factor float64) {
+	before := m.viewportCamera()
+	next := before.ZoomByAt(factor, from)
+	if m.options.Interaction.PanOnDrag {
+		next = next.PanBy(to.X-from.X, to.Y-from.Y)
+	}
+	if next == before {
+		return
+	}
+	m.animating, m.tweenStarted = false, false
+	m.setCameraNow(next)
+	m.dirty = true
+	m.notifyViewport()
+}
+
 func (m *Map) notifyViewport() {
 	if m.options.onViewportChange != nil {
 		m.options.onViewportChange(m.viewportCamera())
