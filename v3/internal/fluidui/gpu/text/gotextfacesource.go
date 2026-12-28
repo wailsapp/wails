@@ -1111,7 +1111,7 @@ func (g *GoTextFaceSource) svgGlyphData(svg font.GlyphSVG, gid font.GID) *svgGly
 // base glyph's own outline, are what is rendered, and they may extend
 // beyond it. A COLRv1 color glyph resolves to its clip box, or else to
 // what its paint graph draws: such glyphs typically have an empty base
-// outline. The clip box also bounds the SVG fallback used to render them.
+// outline. The clip box also bounds the SVG fallback, but not the outline.
 //
 // The caller must hold g.shapeMu.
 func (g *GoTextFaceSource) glyphExtents(gid font.GID) (font.GlyphExtents, bool) {
@@ -1121,10 +1121,12 @@ func (g *GoTextFaceSource) glyphExtents(gid font.GID) (font.GlyphExtents, bool) 
 				if ext, ok := g.colrV0LayersExtents(layers); ok {
 					return ext, true
 				}
-			} else if ext, ok := colrClipBoxExtents(g.f.COLR.ClipList, gid); ok {
-				return ext, true
 			} else if ext, ok := g.colrV1Extents(gid, c.Paint); ok {
 				return ext, true
+			} else if _, svg := g.f.GlyphDataSVG(gid); svg {
+				if ext, ok := colrClipBoxExtents(g.f.COLR.ClipList, gid); ok {
+					return ext, true
+				}
 			}
 		}
 	}

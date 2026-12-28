@@ -79,8 +79,12 @@ func composite(mode uint8, source, backdrop []byte) []byte {
 // and layers for paints that use the layer list.
 func colrV1Font(t *testing.T, paint []byte, layers ...[]byte) *text.GoTextFaceSource {
 	t.Helper()
-	clips := be(uint8(1), uint32(1), uint16(colrV1ID), uint16(colrV1ID), offset24(12), uint8(1), int16(0), int16(0), int16(colrV1Em), int16(colrV1Em))
-	return colrV1FontOf(t, paint, clips, 0, layers...)
+	return colrV1FontOf(t, paint, clipBox(colrV1Em), 0, layers...)
+}
+
+// clipBox is a ClipList with a square for colrV1Base.
+func clipBox(size int) []byte {
+	return be(uint8(1), uint32(1), uint16(colrV1ID), uint16(colrV1ID), offset24(12), uint8(1), int16(0), int16(0), int16(size), int16(size))
 }
 
 // colrV1FontOf has clips as its ClipList, if any, and for glyph 0 v0Layers version 0 layers,
@@ -338,14 +342,16 @@ func TestCOLRV1Broken(t *testing.T) {
 		return paint
 	}
 	for name, source := range map[string]*text.GoTextFaceSource{
-		"palette":               colrV1Font(t, inSquare(solid(4, 1))),
-		"palette of a gradient": colrV1Font(t, inSquare(paintOf(6, colorLine(0, stop{0, red}, stop{1, 4}), int16(0), int16(0), uint16(0), int16(0), int16(0), uint16(9)))),
-		"layers that overflow":  colrV1Font(t, be(uint8(1), uint8(2), uint32(math.MaxUint32)), solid(red, 1), solid(red, 1)),
-		"many version 0 layers": colrV1FontOf(t, be(uint8(11), uint16(0)), nil, 40000),
-		"many stops":            colrV1Font(t, inSquare(paintOf(6, colorLine(0, manyStops...), int16(0), int16(0), uint16(0), int16(0), int16(0), uint16(9)))),
-		"large":                 colrV1FontOf(t, large(nested(0)), nil, 0),
-		"many composites":       colrV1FontOf(t, nested(20), nil, 0),
-		"large composites":      colrV1FontOf(t, large(nested(20)), nil, 0),
+		"palette":                        colrV1Font(t, inSquare(solid(4, 1))),
+		"palette of a gradient":          colrV1Font(t, inSquare(paintOf(6, colorLine(0, stop{0, red}, stop{1, 4}), int16(0), int16(0), uint16(0), int16(0), int16(0), uint16(9)))),
+		"layers that overflow":           colrV1Font(t, be(uint8(1), uint8(2), uint32(math.MaxUint32)), solid(red, 1), solid(red, 1)),
+		"many version 0 layers":          colrV1FontOf(t, be(uint8(11), uint16(0)), nil, 40000),
+		"many stops":                     colrV1Font(t, inSquare(paintOf(6, colorLine(0, manyStops...), int16(0), int16(0), uint16(0), int16(0), int16(0), uint16(9)))),
+		"large":                          colrV1FontOf(t, large(nested(0)), nil, 0),
+		"many composites":                colrV1FontOf(t, nested(20), nil, 0),
+		"large composites":               colrV1FontOf(t, large(nested(20)), nil, 0),
+		"large clip box":                 colrV1FontOf(t, nested(0), clipBox(31*colrV1Em), 0),
+		"composites in a large clip box": colrV1FontOf(t, nested(10), clipBox(31*colrV1Em), 0),
 	} {
 		if _, colored := source.GlyphSupport(colrV1ID); colored {
 			t.Errorf("%s: must not be a color glyph", name)

@@ -94,7 +94,7 @@ type colrV1 struct {
 const (
 	colrV1Depth  = 32
 	colrV1Nodes  = 1 << 16 // with the color stops; the largest of Segoe UI Emoji has over 4000
-	colrV1Memory = 512     // bytes per square em; the largest of Noto Color Emoji takes 81
+	colrV1Memory = 512     // bytes per square em; the largest of Noto Color Emoji takes 97
 )
 
 // colrV1Tree copies the paint of a color glyph. It returns nil if that is of version 0, is
@@ -108,10 +108,10 @@ func (g *GoTextFaceSource) colrV1Tree(gid font.GID, paint tables.PaintTable) *co
 	if n == nil {
 		return nil
 	}
-	b := n.box()
+	b := g.colrV1Image(gid, n)
 	em := float64(g.f.Upem())
 	pixels := (b.x1 - b.x0) / em * (b.y1 - b.y0) / em // per square em
-	if !b.drawable() || pixels*float64(colrV1InkBytes+n.memory()) > colrV1Memory {
+	if !n.box().drawable() || pixels*float64(colrV1InkBytes+n.memory()) > colrV1Memory {
 		return nil
 	}
 	return n
@@ -387,7 +387,15 @@ func (n *colrV1) memory() int {
 	return most
 }
 
-// colrV1Extents are the bounds of a glyph of version 1 that has no clip box.
+// colrV1Image is what the image of a glyph covers: its clip box, or else what n draws.
+func (g *GoTextFaceSource) colrV1Image(gid font.GID, n *colrV1) box {
+	if e, ok := colrClipBoxExtents(g.f.COLR.ClipList, gid); ok {
+		return box{float64(e.XBearing), float64(e.YBearing + e.Height), float64(e.XBearing + e.Width), float64(e.YBearing)}
+	}
+	return n.box()
+}
+
+// colrV1Extents are the bounds of a glyph of version 1, if it can be drawn.
 //
 // The caller must hold g.shapeMu.
 func (g *GoTextFaceSource) colrV1Extents(gid font.GID, paint tables.PaintTable) (font.GlyphExtents, bool) {
@@ -395,7 +403,7 @@ func (g *GoTextFaceSource) colrV1Extents(gid font.GID, paint tables.PaintTable) 
 	if n == nil {
 		return font.GlyphExtents{}, false
 	}
-	b := n.box()
+	b := g.colrV1Image(gid, n)
 	return font.GlyphExtents{XBearing: float32(b.x0), YBearing: float32(b.y1), Width: float32(b.x1 - b.x0), Height: float32(b.y0 - b.y1)}, true
 }
 
