@@ -996,11 +996,14 @@ func (c *markdownLayoutContext) inline(spans []markdownInline, x, y, width, size
 			c.layout.lines = append(c.layout.lines, markdownLine{y: lineY, h: lineHeight, runs: runs})
 			c.layout.selectLines = append(c.layout.selectLines, markdownSelectLineForRuns(
 				runs, lineY, lineHeight, nextBreak, c.measure, c.srcStart, c.srcEnd, c.srcOK))
-			for _, run := range runs {
+			for i, run := range runs {
 				if run.linkIndex >= 0 && run.linkIndex < len(c.layout.links) {
 					c.layout.links[run.linkIndex].rects = append(c.layout.links[run.linkIndex].rects, Rect{run.x, lineY, run.w, lineHeight})
 				}
-				if run.code {
+				if run.code && i > 0 && runs[i-1].code {
+					box := &c.layout.boxes[len(c.layout.boxes)-1].rect // the words of a span share one
+					box.W = run.x + run.w - box.X
+				} else if run.code {
 					c.layout.boxes = append(c.layout.boxes, markdownBox{rect: Rect{run.x, lineY + 1, run.w, lineHeight - 2}, radius: 3, kind: markdownBoxInlineCode})
 				}
 			}

@@ -256,6 +256,11 @@ func main() {
 
 @image{light="/assets/fluidui/beyond-light.webp" dark="/assets/fluidui/beyond-dark.webp" alt="A confirmation dialog, Forget this file?, with Keep and Delete, over the window" expand}
 
+The [updater](/guides/updater/) has a FluidUI window in such an application, in its theme. It
+follows light and dark if your windows do, and a theme that you set yourself stays. For a
+window of your own, set `updater.WindowNone` and listen to the
+[events of the updater](/guides/updater/#events).
+
 ### Dialogs, menus and keys
 
 A sole row in an `AlertDialog` is its footer, and `CancelID` is the button that takes focus,

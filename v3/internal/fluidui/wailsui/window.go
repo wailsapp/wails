@@ -79,6 +79,9 @@ type Options struct {
 	Started func()
 	// Transparent lets what is behind the surface show where nothing is drawn.
 	Transparent bool
+	// Optional is a window whose failure never ends the process, not even before any
+	// other window started. It goes to OnError.
+	Optional bool
 	// KeepSize leaves a window that would size to its content at the size it has,
 	// because that is a size the person chose.
 	KeepSize bool
@@ -103,6 +106,15 @@ type Window struct {
 	quit func(error)
 	// announce is Options.Started.
 	announce func()
+}
+
+// window is the Window that NewWindow returns, before anything is open.
+func (o Options) window(app *application.App) *Window {
+	w := &Window{done: make(chan struct{}), announce: o.Started}
+	if !o.Optional {
+		w.quit = app.QuitWithError
+	}
+	return w
 }
 
 func (w *Window) Done() <-chan struct{} { return w.done }

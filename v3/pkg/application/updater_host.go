@@ -1,6 +1,7 @@
 package application
 
 import (
+	"github.com/wailsapp/wails/v3/internal/updatewindow"
 	"github.com/wailsapp/wails/v3/pkg/updater"
 )
 
@@ -35,6 +36,29 @@ func (h *updaterHost) OnEvent(name string, cb func(payload any)) func() {
 		}
 		cb(d)
 	})
+}
+
+// OpenNativeWindow opens the update window that FluidUI draws, in an application that
+// uses FluidUI. It returns nil in any other, and where FluidUI is off or cannot run: the
+// updater then opens its page with OpenWindow.
+func (h *updaterHost) OpenNativeWindow(opts updater.WindowOptions) updater.WindowHandle {
+	content, ok := updatewindow.Content.(Content)
+	if !ok {
+		return nil
+	}
+	win, err := content.NewWindow(h.app, WebviewWindowOptions{
+		Title:         opts.Title,
+		Width:         opts.Width,
+		Height:        opts.Height,
+		Frameless:     opts.Frameless,
+		AlwaysOnTop:   opts.AlwaysOnTop,
+		DisableResize: opts.DisableResize,
+	})
+	if err != nil || win == nil {
+		return nil
+	}
+	win.Show()
+	return &updaterWindowHandle{win: win}
 }
 
 // OpenWindow creates a real webview window with the supplied options and

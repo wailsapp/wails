@@ -23,6 +23,7 @@ const (
 type windowSession struct {
 	mode    windowMode
 	ownPage bool // the updater's own page, which starts with "Checking for Updates…"
+	native  bool // drawn by the host, without a page that says when it is ready
 	handle  WindowHandle
 	cancel  []func()
 }
@@ -83,9 +84,16 @@ func (u *Updater) openSession(ctx context.Context) *windowSession {
 		if s := u.State(); s.inDownload() {
 			opts.Width, opts.Height = windowSize(s) // on Linux, a new size right after opening can get lost
 		}
-		opts.InitialHTML = composeHTML(bw)
 		sess.ownPage = bw == nil || bw.HTML == ""
-		sess.handle = u.host.OpenWindow(opts)
+		// HTML and CSS of the application's own are for the page.
+		if host, ok := u.host.(nativeWindowHost); ok && (bw == nil || bw.HTML == "" && bw.CSS == "") {
+			sess.handle = host.OpenNativeWindow(opts)
+		}
+		sess.native = sess.handle != nil
+		if !sess.native {
+			opts.InitialHTML = composeHTML(bw)
+			sess.handle = u.host.OpenWindow(opts)
+		}
 	}
 
 	sess.cancel = append(sess.cancel,
@@ -114,6 +122,12 @@ func (u *Updater) openSession(ctx context.Context) *windowSession {
 		}),
 	)
 	return sess
+}
+
+// nativeWindowHost is a Host that can show the built-in window without a web
+// page. OpenNativeWindow returns nil when it cannot, and the page is opened.
+type nativeWindowHost interface {
+	OpenNativeWindow(opts WindowOptions) WindowHandle
 }
 
 // install is what Install Update and Try Again do. A check that failed left

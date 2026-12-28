@@ -72,12 +72,12 @@ func newWindow(app *application.App, options WindowOptions) (*Window, error) {
 	}
 	onError := options.OnError
 	if onError == nil {
-		onError = reportFailure(app)
+		onError = reportFailure(app, options.optional)
 	}
 	settleAtShutdown.Do(func() { app.OnShutdown(settleKeeps) })
 	host, err := wailsui.NewWindow(app, wailsui.Options{
 		Window: options.Window, OnError: onError, OnEvent: options.OnEvent, Settle: settleKeeps,
-		Transparent: seeThrough(options.Window), KeepSize: options.keepSize, Sized: func(width, height int) { sized.Store(&[2]int{width, height}) },
+		Transparent: seeThrough(options.Window), KeepSize: options.keepSize, Optional: options.optional, Sized: func(width, height int) { sized.Store(&[2]int{width, height}) },
 		FrameLimit: options.FrameLimit, ScreenshotPath: options.ScreenshotPath,
 		Started: func() {
 			if announce := serving.Load(); announce != nil {
@@ -131,9 +131,9 @@ const (
 // another window has started. A failure before that ends the process in wailsui. With
 // a window left the application goes on and says so. With none it has nothing to show,
 // so it ends, with the reason as its last words and a failing status.
-func reportFailure(app *application.App) func(error) {
+func reportFailure(app *application.App, optional bool) func(error) {
 	return func(err error) {
-		if len(app.Window.GetAll()) > 1 {
+		if optional || len(app.Window.GetAll()) > 1 {
 			wailsui.ShowFailure(err)
 			return
 		}
@@ -169,6 +169,7 @@ func newSession(m wailsui.Metrics, factory func() (*View, error), options applic
 		view.showBehindPage(sidebarOpacity(options, wailsui.CompositorBlurs()))
 	}
 	view.applyDefaults()
+	view.keepLook()
 	view.UI.SetHostKeys(uihost.Key{}, keys)
 	stopAutomation = view.startAutomation(options.Title, closeWindow)
 	// Linux reads motion with the other portal settings before the first update.
@@ -397,6 +398,7 @@ func (g *viewGame) tick() bool {
 		} else {
 			g.err = g.MorphTheme(g.view.Theme)
 		}
+		g.view.keepLook()
 		changed = true
 	}
 	g.view.themeAtOnce = false

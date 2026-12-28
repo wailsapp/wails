@@ -30,7 +30,7 @@ func NewWindow(app *application.App, options Options) (*Window, error) {
 		return nil, err
 	}
 	options.NewSession = guarded(options.NewSession)
-	result := &Window{done: make(chan struct{}), quit: app.QuitWithError, announce: options.Started}
+	result := options.window(app)
 	var host *surface
 	options.Window.NativeContent = heldOpen(settledLast(&application.NativeContentOptions{
 		Attach: func(window *application.WebviewWindow) error {

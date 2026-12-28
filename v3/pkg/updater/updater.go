@@ -397,7 +397,11 @@ func (u *Updater) CheckAndInstall(ctx context.Context) error {
 		u.session.close()
 		u.session = u.openSession(ctx)
 	}
+	opened := !raised && u.session.native
 	u.sessMu.Unlock()
+	if opened {
+		u.host.Emit(EventWindowReady) // it has no page to load that would say so
+	}
 	if downloading {
 		if !raised {
 			u.fitWindow(u.State()) // for a window of the application's own

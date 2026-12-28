@@ -3,6 +3,7 @@ package fluidui
 import (
 	"image/color"
 	"math"
+	"slices"
 	"strings"
 	"testing"
 )
@@ -640,6 +641,47 @@ func TestMarkdownTablePaintsHeaderAndCells(t *testing.T) {
 	for _, want := range []string{"Head", "Value", "cell", "42"} {
 		if !strings.Contains(labels, want) {
 			t.Fatalf("painted labels %q are missing %q", labels, want)
+		}
+	}
+}
+
+// The words of a code span and the spaces between them are in one box, not each in its
+// own. Another span has another box, and so has the part of a span on the next line.
+func TestMarkdownCodeSpansHaveOneBoxEach(t *testing.T) {
+	for _, test := range []struct {
+		width float64
+		want  []string
+	}{
+		{1000, []string{"pair pack  now", "pair", "unpack"}},
+		{150, []string{"pair ", "pack  now", "pair", "unpack"}},
+	} {
+		ui := NewUI()
+		ui.MeasureWidget = func(w *Widget) (float64, float64) { return float64(len(w.Text)) * 10, 20 }
+		bounds := Rect{W: test.width, H: 1000}
+		view, err := ui.AddMarkdownView(MarkdownViewOptions{ID: "code", Text: "Use `pair pack  now` or `pair` `unpack`.", Bounds: bounds})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := ui.Layout(bounds); err != nil {
+			t.Fatal(err)
+		}
+		var got []string
+		for _, box := range view.layout.boxes {
+			if box.kind != markdownBoxInlineCode {
+				continue
+			}
+			var text string
+			for _, line := range view.layout.lines {
+				for _, run := range line.runs {
+					if line.y == box.rect.Y-1 && run.x >= box.rect.X && run.x+run.w <= box.rect.X+box.rect.W {
+						text += run.text
+					}
+				}
+			}
+			got = append(got, text)
+		}
+		if !slices.Equal(got, test.want) {
+			t.Errorf("%v wide: the boxes hold %q, want %q", test.width, got, test.want)
 		}
 	}
 }

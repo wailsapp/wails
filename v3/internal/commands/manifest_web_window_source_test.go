@@ -101,6 +101,44 @@ func TestWebWindowsInAFile(t *testing.T) {
 	}
 }
 
+// Where FluidUI is part of the program, it draws the updater's window. One with HTML or
+// CSS of its own stays a web page.
+func TestUpdaterWindowsWithFluidUI(t *testing.T) {
+	const page = " makes the updater's window a web page with HTML or CSS"
+	for _, test := range []struct {
+		name, source string
+		want         []string
+	}{
+		{"as it comes", `updater.Config{CheckInterval: day}`, nil},
+		{"another size", `updater.Config{Window: &updater.BuiltinWindow{Options: small}, CheckInterval: day}`, nil},
+		{"CSS", `updater.Config{Window: &updater.BuiltinWindow{CSS: css}, CheckInterval: day}`, []string{"web.go:4" + page}},
+		{"HTML", `updater.Config{Window: &updater.BuiltinWindow{HTML: html}, CheckInterval: day}`, []string{"web.go:4" + page}},
+		{"neither", "updater.Config{Window: &updater.BuiltinWindow{HTML: \"\", CSS: ``}, CheckInterval: day}", nil},
+		{"never opened", `updater.Config{Window: &updater.BuiltinWindow{CSS: css}}`, nil},
+		{"CSS set later", "updater.Config{CheckInterval: day}\n\twindow := &updater.BuiltinWindow{}\n\twindow.CSS = css\n\tc.Window = window", []string{"web.go:6" + page}},
+		{"no CSS set later", "updater.Config{CheckInterval: day}\n\twindow := &updater.BuiltinWindow{}\n\twindow.CSS = \"\"\n\tc.Window = window", nil},
+		{"CSS set in another file", "updater.Config{CheckInterval: day}\n\tupdates := &updater.BuiltinWindow{}", []string{"other.go:2" + page}},
+		{"CSS set for a parameter", "updater.Config{CheckInterval: day}\n}\n\nfunc change(updates *updater.BuiltinWindow) {", []string{"other.go:2" + page}},
+		{"CSS of something else", "updater.Config{Window: updater.WindowNone, CheckInterval: day}\n\tstyle.CSS = css", nil},
+		{"a web window beside it", "updater.Config{CheckInterval: day}\n\tapp.Window.New()", []string{"web.go:5 opens a web window"}},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			root := t.TempDir()
+			search := webWindowSearch{root: root, fluidUI: true}
+			from := listedPackage{ImportPath: "example.com/app", Dir: root}
+			if err := search.read(from, "web.go", []byte("package main\nimport \"github.com/wailsapp/wails/v3/pkg/updater\"\nfunc f() {\n\tc := "+test.source+"\n\tapp.Updater.Init(c)\n}\n")); err != nil {
+				t.Fatal(err)
+			}
+			if err := search.read(from, "other.go", []byte("package main\nfunc g(e *Element) { e.CSS, updates.CSS = css, css }\n")); err != nil {
+				t.Fatal(err)
+			}
+			if got := search.webWindows(); !reflect.DeepEqual(got, test.want) {
+				t.Fatalf("got %q, want %q", got, test.want)
+			}
+		})
+	}
+}
+
 // webWindowProject is a native project, with small stand-ins for Wails and for a module
 // that opens a window of its own.
 func webWindowProject(t testing.TB, files map[string]string) string {
@@ -115,6 +153,7 @@ func webWindowProject(t testing.TB, files map[string]string) string {
 		"modules/wails/pkg/application/app.go":  "package application\n\nimport _ \"github.com/wailsapp/wails/v3/pkg/updater\"\n\ntype App struct{ Window *WindowManager }\n\ntype WindowManager struct{}\n\nfunc (*WindowManager) New() {}\n\nfunc open(app *App) { app.Window.New() }\n",
 		"modules/wails/pkg/updater/updater.go":  "package updater\n\ntype Config struct{ CheckInterval int }\n",
 		"modules/wails/internal/tool/tool.go":   "package tool\n",
+		"modules/wails/pkg/fluidui/window/w.go": "package window\n\nimport _ \"github.com/wailsapp/wails/v3/pkg/application\"\n",
 		"modules/wails/examples/demo/main.go":   "package main\n\nimport \"github.com/wailsapp/wails/v3/pkg/application\"\n\nfunc main() { new(application.App).Window.New() }\n",
 		"modules/wails/examples/demo/unused.go": "//go:build ignore\n\npackage main\n",
 	}
@@ -138,6 +177,9 @@ const opensWebWindow = "package main\n\nimport \"github.com/wailsapp/wails/v3/pk
 // What counts is what is compiled into the Linux program: its own files for Linux and with
 // its tags, and the packages it imports, but not those of Wails.
 func TestFindWebWindows(t *testing.T) {
+	const updates = "package main\n\nimport \"github.com/wailsapp/wails/v3/pkg/updater\"\n\nvar updates = updater.Config{CheckInterval: 1}\n"
+	const draws = "package main\n\nimport _ \"github.com/wailsapp/wails/v3/pkg/fluidui/window\"\n"
+	updatePage := []string{"updates.go:5 uses the updater's own window, a web page"}
 	helper := "package main\n\nimport (\n\t\"example.com/plugin/help\"\n\t\"github.com/wailsapp/wails/v3/pkg/application\"\n)\n\nfunc main() { help.Open(new(application.App)) }\n"
 	for _, test := range []struct {
 		name    string
@@ -162,6 +204,9 @@ func TestFindWebWindows(t *testing.T) {
 		{name: "in a package nothing imports", files: map[string]string{"web/web.go": strings.Replace(opensWebWindow, "package main", "package web", 1)}},
 		{name: "in another program of the project", files: map[string]string{"cmd/helper/main.go": helper}},
 		{name: "in another module", files: map[string]string{"cmd/helper/main.go": helper}, program: pipeline.CompileSpec{Package: "cmd/helper"}, want: []string{"modules/plugin/help/help.go:5 opens a web window"}},
+		{name: "the updater's window", files: map[string]string{"updates.go": updates}, want: updatePage},
+		{name: "the updater's window, which FluidUI draws", files: map[string]string{"updates.go": updates, "window.go": draws}},
+		{name: "the updater's window with GTK 3, which FluidUI does not support", files: map[string]string{"updates.go": updates, "window.go": draws}, program: pipeline.CompileSpec{Tags: []string{"gtk3"}}, want: updatePage},
 		{name: "an example of Wails", program: pipeline.CompileSpec{Package: "github.com/wailsapp/wails/v3/examples/demo"}, want: []string{"modules/wails/examples/demo/main.go:5 opens a web window"}},
 	} {
 		t.Run(test.name, func(t *testing.T) {

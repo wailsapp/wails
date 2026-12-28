@@ -230,6 +230,17 @@ func TestStartFailureRules(t *testing.T) {
 		t.Fatalf("a session was built after the failure: %v", err)
 	}
 
+	// A window that the application can do without says so, and the others still open.
+	reset()
+	Options{Optional: true}.window(&application.App{}).complete(failure, func(error) { reported++ })
+	if reported != 1 || len(quit) != 0 || starting.err() != nil || told != 1 {
+		t.Fatalf("an optional window ended the process: reported %d, quits %d, told %d", reported, len(quit), told)
+	}
+	if (Options{}).window(&application.App{}).quit == nil {
+		t.Fatal("an ordinary window has to end a process with nothing to show")
+	}
+	reported = 0
+
 	reset()
 	starting.started()
 	window().complete(failure, func(error) { reported++ })
