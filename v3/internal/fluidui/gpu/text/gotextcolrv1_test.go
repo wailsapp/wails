@@ -91,6 +91,12 @@ func clipBox(size int) []byte {
 // each the red square.
 func colrV1FontOf(t *testing.T, paint, clips []byte, v0Layers int, layers ...[]byte) *text.GoTextFaceSource {
 	t.Helper()
+	return colrV1FontWith(t, nil, paint, clips, v0Layers, layers...)
+}
+
+// colrV1FontWith is colrV1FontOf with more tables.
+func colrV1FontWith(t *testing.T, tables []opentype.Table, paint, clips []byte, v0Layers int, layers ...[]byte) *text.GoTextFaceSource {
+	t.Helper()
 	data, err := os.ReadFile(filepath.Join("testdata", "chromacheck-colr.ttf"))
 	if err != nil {
 		t.Fatal(err)
@@ -123,7 +129,6 @@ func colrV1FontOf(t *testing.T, paint, clips []byte, v0Layers int, layers ...[]b
 	cpal := be(uint16(0), uint16(4), uint16(1), uint16(4), uint32(14), uint16(0),
 		[]byte{0, 0, 255, 255, 255, 0, 0, 255, 255, 255, 255, 255, 128, 128, 128, 255}) // BGRA
 
-	var tables []opentype.Table
 	for _, tag := range loader.Tables() {
 		content, err := loader.RawTable(tag)
 		if err != nil {
@@ -380,5 +385,36 @@ func TestCOLRV1Broken(t *testing.T) {
 	// A clip box keeps the picture small, however large what is inside it.
 	if _, colored := colrV1Font(t, large(nested(5))).GlyphSupport(colrV1ID); !colored {
 		t.Error("a large paint in a clip box must be a color glyph")
+	}
+}
+
+// The SVG table draws a broken glyph within the clip box. When it has no document for the
+// glyph, the outline does, within its own bounds.
+func TestCOLRV1BrokenWithSVG(t *testing.T) {
+	const size = 64
+	for name, tc := range map[string]struct {
+		id      string
+		colored bool
+		want    int
+	}{
+		"usable":     {"glyph1", true, 2 * size},
+		"of another": {"glyph2", false, size},
+	} {
+		doc := []byte(`<svg xmlns="http://www.w3.org/2000/svg"><g id="` + tc.id + `"><path d="M0,0h1024v-1024h-1024z"/></g><g id="glyph3"/></svg>`)
+		svg := be(uint16(0), uint32(10), uint32(0), uint16(1), uint16(colrV1ID), uint16(colrV1ID), uint32(14), uint32(len(doc)), doc)
+		source := colrV1FontWith(t, []opentype.Table{{Tag: opentype.MustNewTag("SVG "), Content: svg}},
+			inSquare(solid(4, 1)), clipBox(2*colrV1Em), 0)
+		glyphs := text.AppendGlyphs(nil, colrV1Base, &text.GoTextFace{Source: source, Size: size}, nil)
+		if len(glyphs) != 1 || glyphs[0].Image == nil {
+			t.Errorf("%s: no image", name)
+			continue
+		}
+		b := glyphs[0].Image.Bounds()
+		if glyphs[0].Colored != tc.colored || b.Dx() < tc.want || b.Dx() > tc.want+2 || b.Dy() < tc.want || b.Dy() > tc.want+2 {
+			t.Errorf("%s: got: colored %v, %v, want: %v, about %d by %d", name, glyphs[0].Colored, b, tc.colored, tc.want, tc.want)
+		}
+		if got := glyphs[0].Image.At(b.Min.X+size/2, b.Max.Y-size/2).(color.RGBA); got.A != 255 {
+			t.Errorf("%s: got: %v, want an opaque color", name, got)
+		}
 	}
 }

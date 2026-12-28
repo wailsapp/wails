@@ -1123,7 +1123,7 @@ func (g *GoTextFaceSource) glyphExtents(gid font.GID) (font.GlyphExtents, bool) 
 				}
 			} else if ext, ok := g.colrV1Extents(gid, c.Paint); ok {
 				return ext, true
-			} else if _, svg := g.f.GlyphDataSVG(gid); svg {
+			} else if svg, ok := g.f.GlyphDataSVG(gid); ok && g.svgGlyphData(svg, gid) != nil {
 				if ext, ok := colrClipBoxExtents(g.f.COLR.ClipList, gid); ok {
 					return ext, true
 				}
