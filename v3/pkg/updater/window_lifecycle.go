@@ -25,8 +25,17 @@ type windowSession struct {
 	ownPage bool // the updater's own page, which starts with "Checking for Updates…"
 	handle  WindowHandle
 	cancel  []func()
+}
 
-	inDownload bool // the page shows an update that is fetched or waits for the restart
+// raise brings the window to the front. It returns false if there is none any more: the
+// updater does not hear of a click on the title bar that closed it. Windows of the
+// application's own are not touched.
+func (s *windowSession) raise() bool {
+	if s == nil {
+		return false
+	}
+	window, ok := s.handle.(interface{ BringToFront() bool })
+	return !ok || s.mode != windowModeBuiltin || window.BringToFront()
 }
 
 func (s *windowSession) close() {
@@ -135,7 +144,10 @@ func (u *Updater) install(ctx context.Context) error {
 func (u *Updater) replayStateSnapshot() {
 	u.mu.RLock()
 	state := u.state
-	pending := u.pending
+	release := u.pending
+	if state.inDownload() {
+		release = u.underway
+	}
 	currentVersion := ""
 	if u.cfg != nil {
 		currentVersion = u.cfg.CurrentVersion
@@ -159,15 +171,15 @@ func (u *Updater) replayStateSnapshot() {
 			u.host.Emit(EventCheckStarted)
 		}
 	case StateAvailable:
-		u.host.Emit(EventUpdateAvailable, pending)
+		u.host.Emit(EventUpdateAvailable, release)
 	case StateDownloading:
-		u.host.Emit(EventDownloadStarted, pending)
+		u.host.Emit(EventDownloadStarted, release)
 	case StateVerifying:
-		u.host.Emit(EventVerifying, pending)
+		u.host.Emit(EventVerifying, release)
 	case StateInstalling:
-		u.host.Emit(EventInstalling, pending)
+		u.host.Emit(EventInstalling, release)
 	case StateReady:
-		u.host.Emit(EventUpdateReady, pending)
+		u.host.Emit(EventUpdateReady, release)
 	case StateUpToDate:
 		u.host.Emit(EventNoUpdate)
 	}
