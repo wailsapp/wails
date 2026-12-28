@@ -633,7 +633,7 @@ func TestRowPatchKeepsWhatIsLive(t *testing.T) {
 		"parent": true, "parentLookup": true, "componentVisual": true, "componentMorph": true, "inputGroup": true, "buttonGroup": true,
 		"scrollMotion": true, "scrollbar": true, "scrollTail": true, "carouselMotion": true, "textPresentation": true, "textBoundaries": true, "syntaxPaint": true, "textWrap": true,
 		"selectSearch": true, "returnFocus": true, "preferredColumn": true, "clipShape": true, "panelSkin": true, "dragResizes": true, "effects": true, "editHistory": true, "cursor": true, "selectionAnchor": true, "noCaret": true, "parked": true, "shimmerPhase": true, "svgPlay": true, "scene": true}
-	row := map[string]bool{"fileDrop": true, "pendingBinds": true, "labelFor": true, "hasAction": true, "hasClick": true, "component": true, "mount": true, "custom": true, "honeycomb": true, "number": true, "shimmer": true, "onFrame": true}
+	row := map[string]bool{"fileDrop": true, "pendingBinds": true, "labelFor": true, "hasAction": true, "hasClick": true, "component": true, "mount": true, "custom": true, "honeycomb": true, "number": true, "shimmer": true, "onFrame": true, "pages": true}
 	fields := reflect.TypeFor[Widget]()
 	for i := range fields.NumField() {
 		field := fields.Field(i)

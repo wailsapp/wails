@@ -250,6 +250,7 @@ func (ui *UI) Layout(viewport Rect) error {
 	}()
 	ui.prepareInputGroups()
 	ui.prepareButtonGroups()
+	ui.preparePaginations()
 	for _, v := range []float64{viewport.X, viewport.Y, viewport.W, viewport.H} {
 		if !finite(v) {
 			return fmt.Errorf("layout viewport must be finite")

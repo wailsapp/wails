@@ -265,7 +265,13 @@ func idNewPagination(id string, props PaginationProps) Element {
 		root.err = fmt.Errorf("pagination requires nonnegative Pages and a Page within the range")
 		return root
 	}
+	root.Widget.pages = props.Pages
+	long := props.Pages > paginationSlots
+	children := make([]Element, 0, max(props.Pages, 0)+2)
 	for index := 1; index <= props.Pages; index++ {
+		if long && index == props.Pages {
+			children = append(children, paginationGap(id+"::gap-end"))
+		}
 		value := strconv.Itoa(index)
 		w := &Widget{ID: id + "::" + value, Kind: PaginationKind, Group: id, Choice: value, Text: value, Checked: page == index,
 			Flex: &FlexStyle{Width: Px(36), Height: Px(36)}}
@@ -275,9 +281,12 @@ func idNewPagination(id string, props PaginationProps) Element {
 				props.OnChange(selected)
 			}
 		})
-		root = root.WithChildren(Element{Widget: w})
+		children = append(children, Element{Widget: w})
+		if long && index == 1 {
+			children = append(children, paginationGap(id+"::gap-start"))
+		}
 	}
-	return root
+	return root.WithChildren(children...)
 }
 
 type BreadcrumbItem struct {

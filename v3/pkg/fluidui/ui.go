@@ -435,6 +435,7 @@ type Widget struct {
 	parentLookup     widgetParentLookup
 	inputGroup       inputGroupLayout
 	buttonGroup      *buttonGroupState
+	pages            int // the page count of a pagination
 	component        *componentHooks
 	// WindowDrag makes the widget a handle that moves the window. See Element.WindowDrag.
 	WindowDrag     bool
