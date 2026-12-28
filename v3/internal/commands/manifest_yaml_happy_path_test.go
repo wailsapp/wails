@@ -397,7 +397,7 @@ profiles:
 	plan, err := pipeline.PlanBuild(loaded.Config, pipeline.Request{Verb: "package"})
 	require.NoError(t, err)
 	spec := plan.Nodes[pipeline.NodeKey("package:linux/amd64:deb")].Spec.(pipeline.PackageSpec)
-	configPath, err := (&manifestHandler{root: root, config: loaded.Config}).prepareLinuxPackageConfig(spec)
+	configPath, err := (&manifestHandler{root: root, config: loaded.Config}).prepareLinuxPackageConfig(t.Context(), spec)
 	require.NoError(t, err)
 	assert.Equal(t, filepath.Join(root, ".wails", "build", "release", "linux-amd64", "package", "deb", "nfpm.yaml"), configPath)
 	data := readTestFile(t, configPath)

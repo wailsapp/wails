@@ -12,26 +12,33 @@ func resolveCompileModes(plan *Plan, request Request) error {
 		if node.Kind != CompileApplication {
 			continue
 		}
-		spec := node.Spec.(CompileSpec)
-		mode, err := compileMode(spec, request.CGOEnabled)
+		spec, err := resolveCompileMode(node.Spec.(CompileSpec), request)
 		if err != nil {
 			return fmt.Errorf("%s: %w", node.Label, err)
-		}
-		if request.CC != "" && spec.Environment["CC"] == "" {
-			spec.Environment = cloneStringMap(spec.Environment)
-			if spec.Environment == nil {
-				spec.Environment = map[string]string{}
-			}
-			spec.Environment["CC"] = request.CC
-		}
-		spec.CGOEnabled = mode
-		if mode == "0" && !spec.Console && (spec.TargetOS == "linux" || spec.TargetOS == "darwin") {
-			spec.Tags = appendUnique(spec.Tags, "purego")
 		}
 		node.Spec = spec
 		plan.Nodes[key] = node
 	}
 	return nil
+}
+
+func resolveCompileMode(spec CompileSpec, request Request) (CompileSpec, error) {
+	mode, err := compileMode(spec, request.CGOEnabled)
+	if err != nil {
+		return spec, err
+	}
+	if request.CC != "" && spec.Environment["CC"] == "" {
+		spec.Environment = cloneStringMap(spec.Environment)
+		if spec.Environment == nil {
+			spec.Environment = map[string]string{}
+		}
+		spec.Environment["CC"] = request.CC
+	}
+	spec.CGOEnabled = mode
+	if mode == "0" && !spec.Console && (spec.TargetOS == "linux" || spec.TargetOS == "darwin") {
+		spec.Tags = appendUnique(spec.Tags, "purego")
+	}
+	return spec, nil
 }
 
 // Binding analysis runs on the host. Select its Go-only backend whenever a GUI

@@ -1,6 +1,7 @@
 package commands
 
 import (
+	"context"
 	"path/filepath"
 
 	"github.com/wailsapp/wails/v3/internal/appimage"
@@ -8,12 +9,12 @@ import (
 	"github.com/wailsapp/wails/v3/internal/wake/pipeline"
 )
 
-func (h *manifestHandler) appImageOptions(spec pipeline.PackageSpec) (appimage.Options, error) {
+func (h *manifestHandler) appImageOptions(ctx context.Context, spec pipeline.PackageSpec) (appimage.Options, error) {
 	options := appimage.Options{
 		Root: h.root, Name: spec.Project.BinaryName, Arch: spec.TargetArch,
 		Output:   filepath.Join(h.root, spec.Output),
 		CacheDir: filepath.Join(h.root, ".wails", "tools", "appimage"),
-		GTK:      packageUsesWebView(spec), WebKit: h.packageNeedsWebKit(spec), GTKVersion: spec.GTKVersion,
+		GTK:      packageUsesWebView(spec), WebKit: h.packageBringsWebKit(ctx, spec), GTKVersion: spec.GTKVersion,
 		UpdateInfo: spec.Config.UpdateInfo,
 		Binaries:   []appimage.Binary{{Name: spec.Project.BinaryName, Path: filepath.Join(h.root, spec.Binary)}},
 	}
