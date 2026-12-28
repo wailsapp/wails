@@ -196,6 +196,12 @@ func (ui *UI) accessibilityEditingState(w *Widget, n *AccessibilityNode) {
 		if !n.Text.ReadOnly {
 			n.Actions |= AccessibilitySetText | AccessibilityReplaceText | AccessibilityCutText | AccessibilityPasteText
 		}
+		if w.Accessibility != nil {
+			// A text view is a preview: there is no selection to set or copy.
+			if _, preview := w.Accessibility.TextSource.(textViewReading); preview {
+				n.Actions &^= AccessibilitySetSelection | AccessibilityCopyText
+			}
+		}
 		if n.Text.Protected {
 			n.Actions &^= AccessibilitySetSelection | AccessibilityReplaceText | AccessibilityCopyText | AccessibilityCutText | AccessibilityPasteText
 		}
