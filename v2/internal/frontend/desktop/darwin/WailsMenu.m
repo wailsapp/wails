@@ -43,11 +43,13 @@
 
 - (WailsMenu*) initWithNSTitle:(NSString *)title {
     if( title != nil ) {
-        [super initWithTitle:title];
+        self = [super initWithTitle:title];
     } else {
-        [self init];
+        self = [super init];
     }
-    [self setAutoenablesItems:NO];
+    if( self != nil ) {
+        [self setAutoenablesItems:NO];
+    }
     return self;
 }
 
@@ -67,10 +69,12 @@
             if( appName == nil ) {
                 appName = [[NSProcessInfo processInfo] processName];
             }
-            WailsMenu *appMenu = [[[WailsMenu new] initWithNSTitle:appName] autorelease];
+            WailsMenu *appMenu = [[[WailsMenu alloc] initWithNSTitle:appName] autorelease];
             
             if (ctx.aboutTitle != nil) {
-                [appMenu addItem:[self newMenuItemWithContext :ctx :[@"About " stringByAppendingString:appName] :@selector(About) :nil :0]];
+                NSMenuItem *aboutMenuItem = [self newMenuItemWithContext :ctx :[@"About " stringByAppendingString:appName] :@selector(About) :nil :0];
+                [appMenu addItem:aboutMenuItem];
+                [aboutMenuItem release];
                 [appMenu addItem:[NSMenuItem separatorItem]];
             }
 
@@ -88,7 +92,7 @@
         }
         case EditMenu:
         {
-            WailsMenu *editMenu = [[[WailsMenu new] initWithNSTitle:@"Edit"] autorelease];
+            WailsMenu *editMenu = [[[WailsMenu alloc] initWithNSTitle:@"Edit"] autorelease];
             [editMenu addItem:[self newMenuItem:@"Undo" :@selector(undo:) :@"z" :NSEventModifierFlagCommand]];
             [editMenu addItem:[self newMenuItem:@"Redo" :@selector(redo:) :@"z" :(NSEventModifierFlagShift | NSEventModifierFlagCommand)]];
             [editMenu addItem:[NSMenuItem separatorItem]];
@@ -102,7 +106,7 @@
 //            NSMenuItem *speechMenuItem = [[NSMenuItem new] autorelease];
 //            [speechMenuItem setTitle:@"Speech"];
 //            [editMenu addItem:speechMenuItem];
-            WailsMenu *speechMenu =  [[[WailsMenu new] initWithNSTitle:@"Speech"] autorelease];
+            WailsMenu *speechMenu =  [[[WailsMenu alloc] initWithNSTitle:@"Speech"] autorelease];
             [speechMenu addItem:[self newMenuItem:@"Start Speaking" :@selector(startSpeaking:) :@""]];
             [speechMenu addItem:[self newMenuItem:@"Stop Speaking" :@selector(stopSpeaking:) :@""]];
             [editMenu appendSubmenu:speechMenu];
@@ -112,7 +116,7 @@
         }
         case WindowMenu:
         {
-            WailsMenu *windowMenu = [[[WailsMenu new] initWithNSTitle:@"Window"] autorelease];
+            WailsMenu *windowMenu = [[[WailsMenu alloc] initWithNSTitle:@"Window"] autorelease];
             [windowMenu addItem:[self newMenuItem:@"Minimize" :@selector(performMiniaturize:) :@"m" :NSEventModifierFlagCommand]];
             [windowMenu addItem:[self newMenuItem:@"Zoom" :@selector(performZoom:) :@""]];
             [windowMenu addItem:[NSMenuItem separatorItem]];
@@ -124,7 +128,7 @@
     }
 }
 
-- (void*) AppendMenuItem :(WailsContext*)ctx :(NSString*)label :(NSString *)shortcutKey :(int)modifiers :(bool)disabled :(bool)checked :(int)menuItemID {
+- (void) AppendMenuItem :(WailsContext*)ctx :(NSString*)label :(NSString *)shortcutKey :(int)modifiers :(bool)disabled :(bool)checked :(int)menuItemID {
     
     NSString *nslabel = @"";
     if (label != nil ) {
@@ -153,7 +157,8 @@
     [menuItem setState:(checked ? NSControlStateValueOn : NSControlStateValueOff)];  
     
     [self addItem:menuItem];
-    return menuItem;
+    // The menu now holds the item.
+    [menuItem release];
 }
 
 - (void) AppendSeparator {

@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Fixed a macOS crash in the open and save file dialogs when a filter is not a plain extension, such as `*.tar.gz` or `busted.exe` [#5554](https://github.com/wailsapp/wails/issues/5554) by @somaz94
+- Fixed a macOS memory leak where every `MenuSetApplicationMenu` or `MenuUpdateApplicationMenu` call kept the whole previous application menu alive [#6369](https://github.com/wailsapp/wails/issues/6369) by @taliesin-ai
 
 ## v2.17.5 - 2026-12-27
 
