@@ -300,7 +300,11 @@ EOF
         gtk4_exec_prefix="$(get_pkgconf_variable "exec_prefix" "gtk4" "/usr")"
         gtk4_libdir="$(get_pkgconf_variable "libdir" "gtk4")/gtk-4.0"
         gtk4_path="$gtk4_libdir"
-        copy_lib_tree "$gtk4_libdir" "$APPDIR/"
+        if [ -d "$gtk4_libdir" ]; then
+            copy_lib_tree "$gtk4_libdir" "$APPDIR/"
+        else
+            echo "WARNING: $gtk4_libdir not found, skipping GTK 4.0 modules"
+        fi
         cat >> "$HOOKFILE" <<EOF
 export GTK_EXE_PREFIX="\$APPDIR/$gtk4_exec_prefix"
 export GTK_PATH="\$APPDIR/${gtk4_path/$LD_GTK_LIBRARY_PATH//usr/lib}"
