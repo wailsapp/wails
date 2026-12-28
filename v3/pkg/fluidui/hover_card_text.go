@@ -3,6 +3,7 @@ package fluidui
 import (
 	"fmt"
 	"strings"
+	"unicode/utf8"
 )
 
 type hoverCardLine struct {
@@ -24,7 +25,7 @@ type hoverCardText struct {
 
 func (ui *UI) prepareHoverCardText(w *Widget) {
 	c, width := w.HoverCard, max(0, w.Bounds.W-34)
-	title, body := strings.Join(strings.Fields(w.Text), " "), strings.Join(strings.Fields(w.Content), " ")
+	title, body := collapseTooltipWhitespace(w.Text), collapseTooltipWhitespace(w.Content)
 	measured := ui.MeasureWidget != nil
 	if c.text.title == title && c.text.body == body && c.text.width == width && c.text.measured == measured && c.text.lines != nil {
 		return
@@ -40,7 +41,9 @@ func (ui *UI) prepareHoverCardText(w *Widget) {
 	t.value = []rune(text + body)
 	start, y := 0, 16.
 	appendParagraph := func(value string, weight int) {
-		for _, line := range ui.modalTextLines(value, width, 14, weight) {
+		for _, wrapped := range overlayTextLines(value, width, componentTextMeasurer(ui, nil, 14, weight)) {
+			// The row shows and selects the line without the space it broke at.
+			line := strings.TrimRight(wrapped, " ")
 			characters := []rune(line)
 			advances := make([]float64, len(characters)+1)
 			for i := 1; i <= len(characters); i++ {
@@ -54,7 +57,7 @@ func (ui *UI) prepareHoverCardText(w *Widget) {
 				stops[i] += start
 			}
 			t.lines = append(t.lines, hoverCardLine{row: textRow{start: start, end: start + len(characters), advances: advances, stops: stops}, bounds: Rect{16, y, width, 20}, weight: weight})
-			start += len(characters) + 1
+			start += utf8.RuneCountInString(wrapped)
 			y += 20
 		}
 	}
@@ -62,8 +65,8 @@ func (ui *UI) prepareHoverCardText(w *Widget) {
 	if title != "" && body != "" {
 		y += 4
 	}
-	// Prefix offsets use one space between wrapped lines, or the newline
-	// between the title/body. Both address the normalised selectable value.
+	// Offsets address the normalised selectable value, where a newline separates
+	// the title and body.
 	start = len([]rune(title))
 	if title != "" && body != "" {
 		start++

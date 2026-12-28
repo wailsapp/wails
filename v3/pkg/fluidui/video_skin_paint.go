@@ -73,8 +73,13 @@ func (v *Video) paintSkinOverlay(r *Renderer, b Rect) {
 		r.Text(Rect{X: b.X + b.W/2 - 66, Y: b.Y + b.H/2 - 20, W: 132, H: 40}, "Buffering…", 14, 500, videoWhite, true)
 	}
 	if v.captionText != "" {
-		lines := videoCaptionLines(r, v.captionText, max(40, b.W-64), max(14, min(22, b.W/32)))
 		size := max(14, min(22, b.W/32))
+		// A caption is painted every frame it shows, so it is wrapped only when
+		// something that changes its lines does.
+		key := typographyWrapKey{text: v.captionText, width: max(40, b.W-64), size: size, scale: r.scale * r.TextScale(), renderer: r, font: r.Font + "\x00" + r.fontFile}
+		lines := v.captionWrap.lines(key, func() []string {
+			return videoCaptionLines(r, key.text, key.width, size)
+		})
 		lineHeight := size * 1.45
 		bottom := b.Y + b.H - 24
 		if v.skinVisible {
@@ -115,22 +120,9 @@ func (v *Video) paintSkinOverlay(r *Renderer, b Rect) {
 func videoCaptionLines(r *Renderer, text string, width, size float64) []string {
 	var lines []string
 	for _, paragraph := range strings.Split(text, "\n") {
-		line := ""
-		for _, word := range strings.Fields(paragraph) {
-			candidate := word
-			if line != "" {
-				candidate = line + " " + word
-			}
-			w, _ := r.Measure(candidate, size, 500)
-			if w > width && line != "" {
-				lines = append(lines, line)
-				line = word
-			} else {
-				line = candidate
-			}
-		}
-		if line != "" {
-			lines = append(lines, line)
+		measure := func(line string) float64 { w, _ := r.Measure(line, size, 500); return w }
+		for _, line := range overlayTextLines(paragraph, width, measure) {
+			lines = append(lines, strings.TrimRight(line, " "))
 		}
 	}
 	if len(lines) > 3 {
