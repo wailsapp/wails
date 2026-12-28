@@ -10,7 +10,7 @@
     <img alt="GitHub" src="https://img.shields.io/github/license/wailsapp/wails"/>
   </a>
   <a href="https://goreportcard.com/report/github.com/wailsapp/wails">
-    <img src="https://goreportcard.com/badge/github.com/wailsapp/wails" />
+    <img alt="تقرير Go Report Card" src="https://goreportcard.com/badge/github.com/wailsapp/wails" />
   </a>
   <a href="https://pkg.go.dev/github.com/wailsapp/wails">
     <img src="https://pkg.go.dev/badge/github.com/wailsapp/wails.svg" alt="Go Reference"/>
@@ -19,7 +19,7 @@
     <img src="https://img.shields.io/badge/contributions-welcome-brightgreen.svg?style=flat" alt="CodeFactor" />
   </a>
   <a href="https://app.fossa.com/projects/git%2Bgithub.com%2Fwailsapp%2Fwails?ref=badge_shield" alt="FOSSA Status">
-    <img src="https://app.fossa.com/api/projects/git%2Bgithub.com%2Fwailsapp%2Fwails.svg?type=shield" />
+    <img alt="حالة FOSSA" src="https://app.fossa.com/api/projects/git%2Bgithub.com%2Fwailsapp%2Fwails.svg?type=shield" />
   </a>
   <a href="https://github.com/avelino/awesome-go" rel="nofollow">
     <img src="https://cdn.rawgit.com/sindresorhus/awesome/d7305f38d29fed78fa85652e3a63e154dd8e8829/media/badge.svg" alt="Awesome" />
@@ -104,7 +104,7 @@
 ## الرعاة
 
 يحظى هذا المشروع بدعم هؤلاء الأشخاص والشركات الكرام:
-<img src="website/static/img/sponsors.svg" style="width:100%;max-width:800px;"/>
+<img alt="رعاة Wails" src="website/static/img/sponsors.svg" style="width:100%;max-width:800px;"/>
 
 ## بدعم من
 
