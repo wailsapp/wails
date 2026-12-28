@@ -2,6 +2,7 @@ package commands
 
 import (
 	"bytes"
+	"context"
 	"debug/elf"
 	"fmt"
 	"maps"
@@ -11,6 +12,7 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/wailsapp/wails/v3/internal/packager"
 	"github.com/wailsapp/wails/v3/internal/wake/pipeline"
 )
 
@@ -57,10 +59,10 @@ func packageNeedsWebKit(spec pipeline.PackageSpec, webWindows []string, read fun
 }
 
 // packageNeedsWebKit adds the reason why the source could not be read, if it could not.
-func (h *manifestHandler) packageNeedsWebKit(spec pipeline.PackageSpec) (need webKitNeed, unread error) {
+func (h *manifestHandler) packageNeedsWebKit(ctx context.Context, spec pipeline.PackageSpec) (need webKitNeed, unread error) {
 	var webWindows []string
 	if spec.Project.Native && packageUsesWebView(spec) {
-		webWindows, unread = h.webWindows(spec)
+		webWindows, unread = h.webWindows(ctx, spec)
 	}
 	return packageNeedsWebKit(spec, webWindows, func(path string) linuxProgram {
 		return readLinuxProgram(filepath.Join(h.root, path))
@@ -70,8 +72,8 @@ func (h *manifestHandler) packageNeedsWebKit(spec pipeline.PackageSpec) (need we
 // packageBringsWebKit reports whether a Linux package brings WebKitGTK, or asks for it
 // where the project has no list of its own. An AppImage has no such list at all, and goes
 // by those of the other packages too.
-func (h *manifestHandler) packageBringsWebKit(spec pipeline.PackageSpec) bool {
-	need, _ := h.packageNeedsWebKit(spec) // webKitNotices tells of a source it could not read
+func (h *manifestHandler) packageBringsWebKit(ctx context.Context, spec pipeline.PackageSpec) bool {
+	need, _ := h.packageNeedsWebKit(ctx, spec) // webKitNotices tells of a source it could not read
 	linux := h.config.Package.Linux
 	return need.needed() || spec.Format == "appimage" && packageUsesWebView(spec) &&
 		names(slices.Concat(linux.Deb.Dependencies, linux.RPM.Dependencies, linux.ArchLinux.Dependencies, linux.Void.Dependencies), "webkit")
@@ -91,7 +93,7 @@ var webKitPackages = map[string][2]string{
 
 // webKitNotices is what a developer should know about Linux packages and WebKitGTK: why
 // those of a native project have it, and which lack it.
-func (h *manifestHandler) webKitNotices(packages ...pipeline.PackageSpec) (have, lack []string) {
+func (h *manifestHandler) webKitNotices(ctx context.Context, packages ...pipeline.PackageSpec) (have, lack []string) {
 	formats := map[string][]string{} // by the reason they have it
 	for _, spec := range packages {
 		if len(spec.Sources) == 0 {
@@ -106,13 +108,13 @@ func (h *manifestHandler) webKitNotices(packages ...pipeline.PackageSpec) (have,
 		if own && names(list, library) {
 			continue
 		}
-		need, unread := h.packageNeedsWebKit(spec)
+		need, unread := h.packageNeedsWebKit(ctx, spec)
 		switch {
 		case need.needed() && own && !need.Guess:
 			lack = append(lack, fmt.Sprintf("%s. That needs WebKitGTK, which the %s package does not ask for: add %s to %s.", need.Why, spec.Format, webKit, place))
 		case need.needed() && !own && spec.Project.Native:
 			formats[need.Why] = append(formats[need.Why], spec.Format)
-		case unread != nil && !h.packageBringsWebKit(spec):
+		case unread != nil && !h.packageBringsWebKit(ctx, spec):
 			lack = append(lack, "wails3 could not look through all of the source for web windows ("+firstLine(unread.Error())+"). If the application opens one on Linux, name WebKitGTK in the dependencies of its packages.")
 		}
 	}
@@ -124,6 +126,16 @@ func (h *manifestHandler) webKitNotices(packages ...pipeline.PackageSpec) (have,
 	return have, slices.Compact(lack) // a package for each architecture says the same
 }
 
+// Remark tells a hook what the terminal is told after the build.
+func (h *manifestHandler) Remark(ctx context.Context, node pipeline.Node) string {
+	spec, ok := node.Spec.(pipeline.PackageSpec)
+	if !ok || node.Kind != pipeline.PackageArtifact || spec.TargetOS != "linux" {
+		return ""
+	}
+	have, lack := h.webKitNotices(ctx, spec)
+	return strings.Join(append(have, lack...), " ")
+}
+
 // ownDependencies is what the project itself says that a Linux package depends on, and where.
 // A package without a place has the usual dependencies. For Void there are no usual ones.
 func (h *manifestHandler) ownDependencies(spec pipeline.PackageSpec) (list []string, place string) {
@@ -131,8 +143,8 @@ func (h *manifestHandler) ownDependencies(spec pipeline.PackageSpec) (list []str
 	case spec.Format == "appimage":
 		return nil, ""
 	case spec.Config.Template != "":
-		template, _ := os.ReadFile(filepath.Join(h.root, spec.Config.Template)) // packaging has read it before
-		return []string{string(template)}, "its dependencies in " + spec.Config.Template
+		list, _ = packager.Dependencies(packager.PackageType(spec.Format), filepath.Join(h.root, spec.Config.Template)) // packaging has read it before
+		return list, "its dependencies in " + spec.Config.Template
 	case spec.Config.Dependencies != nil || spec.Format == "void":
 		return spec.Config.Dependencies, "packages." + spec.Format + ".dependencies in wails.yaml"
 	}

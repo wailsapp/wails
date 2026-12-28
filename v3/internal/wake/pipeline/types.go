@@ -183,6 +183,12 @@ type Handler interface {
 	Run(context.Context, Node) (RunResult, error)
 }
 
+// Remarker is a Handler with something to say about what a step made, now or in an earlier
+// build. A hook hears it before the step ends.
+type Remarker interface {
+	Remark(context.Context, Node) string
+}
+
 type ExecuteOptions struct {
 	Root          string
 	Workers       int

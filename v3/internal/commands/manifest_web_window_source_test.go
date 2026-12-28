@@ -1,14 +1,18 @@
 package commands
 
 import (
+	"context"
+	"errors"
 	"net/http"
 	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"reflect"
+	"runtime"
 	"strings"
 	"sync/atomic"
 	"testing"
+	"time"
 
 	"github.com/wailsapp/wails/v3/internal/wake/manifest"
 	"github.com/wailsapp/wails/v3/internal/wake/pipeline"
@@ -65,6 +69,17 @@ func TestWebWindowsInAFile(t *testing.T) {
 		{"updater without a window", update + `func f() { app.Updater.Init(updater.Config{Window: updater.WindowNone, CheckInterval: day}) }`, nil},
 		{"updater with the application's window", update + `func f() { app.Updater.Init(updater.Config{Window: updater.BYOWindow(mine), CheckInterval: day}) }`, nil},
 		{"updater, no window set later", update + "func f() {\n\tc := updater.Config{CheckInterval: day}\n\tc.Window = updater.WindowNone\n\tapp.Updater.Init(c)\n}", nil},
+		{"updater, no window for its pointer", update + "func f() {\n\tc := &updater.Config{CheckInterval: day}\n\tc.Window = updater.BYOWindow(mine)\n\tapp.Updater.Init(*c)\n}", nil},
+		{"updater, no window for a declared variable", update + "func f() {\n\tvar name, c = \"app\", updater.Config{CheckInterval: day}\n\tc.Window = updater.WindowNone\n\tapp.Updater.Init(c)\n}", nil},
+		{"updater, no window for its field", update + "func f(a *App) {\n\ta.updates = updater.Config{CheckInterval: day}\n\ta.updates.Window = updater.WindowNone\n}", nil},
+		{"updater, no window in some cases", update + "func f() {\n\tc := updater.Config{CheckInterval: day}\n\tif headless {\n\t\tc.Window = updater.WindowNone\n\t}\n\tapp.Updater.Init(c)\n}", []string{"web.go:4" + updater}},
+		{"updater, no window in another function", update + "func f() {\n\tapp.Updater.Init(updater.Config{CheckInterval: day})\n}\n\nfunc g() {\n\tc := updater.Config{}\n\tc.Window = updater.WindowNone\n\tother.Updater.Init(c)\n}", []string{"web.go:4" + updater}},
+		{"updater, no window for the one before", update + "func f() {\n\tc := updater.Config{CheckInterval: day}\n\tc.Window = updater.WindowNone\n\tapp.Updater.Init(c)\n\tc = updater.Config{CheckInterval: day}\n\tother.Updater.Init(c)\n}", []string{"web.go:7" + updater}},
+		{"updater, no window when it is too late", update + "func f() {\n\tvar c = updater.Config{CheckInterval: day}\n\tif err := app.Updater.Init(c); err != nil {\n\t\treturn\n\t}\n\tc.Window = updater.WindowNone\n}", []string{"web.go:4" + updater}},
+		{"updater, its window in a variable", update + "func f() {\n\twindow := &updater.BuiltinWindow{CSS: css}\n\tapp.Updater.Init(updater.Config{Window: window, CheckInterval: day})\n}", []string{"web.go:4" + updater}},
+		{"updater, by the clock that is set later", update + "func f() {\n\tc := updater.Config{}\n\tif often {\n\t\tc.CheckInterval = hour\n\t}\n\tapp.Updater.Init(c)\n}", []string{"web.go:4" + updater}},
+		{"updater, by the clock that a call sets", update + "func f() {\n\tc := updater.Config{}\n\tc.CheckInterval, err = time.ParseDuration(often)\n\tapp.Updater.Init(c)\n}", []string{"web.go:4" + updater}},
+		{"updater, by the clock that is stopped later", update + "func f() {\n\tc := updater.Config{}\n\tc.CheckInterval = 0\n\tapp.Updater.Init(c)\n}", nil},
 		{"updater, only a comment says no window", update + `func f() { app.Updater.Init(updater.Config{CheckInterval: day}) } // not updater.WindowNone`, []string{"web.go:3" + updater}},
 		{"another configuration", `import "example.com/updater"` + "\n" + `func f() { updater.Start(updater.Config{CheckInterval: day}) }`, nil},
 	} {
@@ -154,7 +169,7 @@ func TestFindWebWindows(t *testing.T) {
 					test.want[i] = strings.TrimPrefix(place, "modules/wails/")
 				}
 			}
-			got, err := findWebWindows(root, test.program, nil)
+			got, err := findWebWindows(t.Context(), root, test.program, nil)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -183,10 +198,16 @@ func TestFindWebWindowsWithoutSource(t *testing.T) {
 				t.Setenv("PATH", test.path)
 			}
 			test.spec.TargetOS, test.spec.TargetArch = spec.TargetOS, spec.TargetArch
-			if got, err := findWebWindows(webWindowProject(t, test.files), test.spec, nil); err == nil {
+			if got, err := findWebWindows(t.Context(), webWindowProject(t, test.files), test.spec, nil); err == nil {
 				t.Fatalf("found %q and no error", got)
 			}
 		})
+	}
+	// The other files are read all the same.
+	broken := "package main\n\nimport \"github.com/wailsapp/wails/v3/pkg/application\"\n\nfunc web( {}\n"
+	got, err := findWebWindows(t.Context(), webWindowProject(t, map[string]string{"a.go": broken, "b.go": opensWebWindow, "c.go": broken}), spec, nil)
+	if want := []string{"b.go:5 opens a web window"}; err == nil || !strings.Contains(err.Error(), "a.go:5") || !strings.Contains(err.Error(), "c.go:5") || !reflect.DeepEqual(got, want) {
+		t.Fatalf("got %q and %v, want %q and an error about each broken file", got, err, want)
 	}
 	// What the module cache lacks is not fetched. The project's own files are read all the same,
 	// and Wails itself is not needed. Without another module a window may have been missed.
@@ -204,14 +225,14 @@ func TestFindWebWindowsWithoutSource(t *testing.T) {
 		"go.sum": wails + sum + wails + "/go.mod" + sum,
 		"web.go": opensWebWindow,
 	})
-	got, err := findWebWindows(root, spec, nil)
+	got, err = findWebWindows(t.Context(), root, spec, nil)
 	if want := []string{"web.go:5 opens a web window"}; err != nil || !reflect.DeepEqual(got, want) {
 		t.Fatalf("got %q and %v, want %q", got, err, want)
 	}
 	if err := os.WriteFile(filepath.Join(root, "help.go"), []byte("package main\n\nimport _ \"example.com/plugin/help\"\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	got, err = findWebWindows(root, spec, nil)
+	got, err = findWebWindows(t.Context(), root, spec, nil)
 	if want := []string{"web.go:5 opens a web window"}; err == nil || !strings.Contains(err.Error(), "example.com/plugin/help") || !reflect.DeepEqual(got, want) {
 		t.Fatalf("got %q and %v, want %q and an error about the plugin", got, err, want)
 	}
@@ -226,13 +247,45 @@ func TestWebWindowsAreReadOnce(t *testing.T) {
 	handler := &manifestHandler{root: root, config: manifest.Config{}}
 	spec := pipeline.PackageSpec{Sources: []pipeline.CompileSpec{{TargetOS: "linux", TargetArch: "amd64", Output: "bin/app"}}}
 	want := []string{"web.go:5 opens a web window"}
-	if got, err := handler.webWindows(spec); err != nil || !reflect.DeepEqual(got, want) {
+	if got, err := handler.webWindows(t.Context(), spec); err != nil || !reflect.DeepEqual(got, want) {
 		t.Fatalf("got %q and %v, want %q", got, err, want)
 	}
 	if err := os.Remove(filepath.Join(root, "web.go")); err != nil {
 		t.Fatal(err)
 	}
-	if got, err := handler.webWindows(spec); err != nil || !reflect.DeepEqual(got, want) {
+	if got, err := handler.webWindows(t.Context(), spec); err != nil || !reflect.DeepEqual(got, want) {
 		t.Fatalf("the second time got %q and %v, want %q", got, err, want)
+	}
+}
+
+// A canceled build waits for no `go list`, and makes nothing of a source it did not read.
+func TestWebWindowsOfACanceledBuild(t *testing.T) {
+	ctx, cancel := context.WithCancel(t.Context())
+	handler, spec := linuxPackageFixture(t)
+	handler.root = webWindowProject(t, nil)
+	bin := t.TempDir()
+	slow := "#!/bin/sh\ntouch '" + filepath.Join(bin, "started") + "'\nexec sleep 60\n"
+	if err := os.WriteFile(filepath.Join(bin, "go"), []byte(slow), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if runtime.GOOS == "windows" {
+		cancel()
+	} else {
+		t.Setenv("PATH", bin+string(os.PathListSeparator)+os.Getenv("PATH"))
+		go func() {
+			for ctx.Err() == nil {
+				if _, err := os.Stat(filepath.Join(bin, "started")); err == nil {
+					cancel()
+				}
+				time.Sleep(time.Millisecond)
+			}
+		}()
+	}
+	spec.Project.Kind, spec.Project.Native = "gui", true
+	spec.Sources = []pipeline.CompileSpec{{TargetOS: "linux", TargetArch: "amd64", Output: "bin/app"}}
+	started := time.Now()
+	identity, err := handler.Identity(ctx, pipeline.Node{Kind: pipeline.PackageArtifact, Spec: spec})
+	if !errors.Is(err, context.Canceled) || time.Since(started) > 30*time.Second {
+		t.Fatalf("got %q and %v after %v, want the build's cancellation", identity, err, time.Since(started))
 	}
 }

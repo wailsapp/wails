@@ -142,7 +142,7 @@ func TestNativeLinuxPackageDependencies(t *testing.T) {
 			if err := os.WriteFile(filepath.Join(handler.root, spec.Binary), fakeLinuxProgram(test.functions...), 0o755); err != nil {
 				t.Fatal(err)
 			}
-			path, err := handler.prepareLinuxPackageConfig(spec)
+			path, err := handler.prepareLinuxPackageConfig(t.Context(), spec)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -200,7 +200,7 @@ func TestNativeAppImageProfile(t *testing.T) {
 			if err := os.WriteFile(filepath.Join(handler.root, spec.Binary), fakeLinuxProgram(test.functions...), 0o755); err != nil {
 				t.Fatal(err)
 			}
-			options, err := handler.appImageOptions(spec)
+			options, err := handler.appImageOptions(t.Context(), spec)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -231,6 +231,9 @@ func TestWebKitNotices(t *testing.T) {
 	missing := func(why, name, format string) string {
 		return why + ". That needs WebKitGTK, which the " + format + " package does not ask for: add " + name + " to packages." + format + ".dependencies in wails.yaml."
 	}
+	missingFrom := func(why, name, format string) string {
+		return why + ". That needs WebKitGTK, which the " + format + " package does not ask for: add " + name + " to its dependencies in build/package.yaml."
+	}
 	for _, test := range []struct {
 		name       string
 		web        bool
@@ -252,8 +255,11 @@ func TestWebKitNotices(t *testing.T) {
 		{name: "web window, Void without a list", formats: []string{"void"}, functions: []string{draws}, webWindows: window, lack: []string{missing(why, "libwebkitgtk60", "void")}},
 		{name: "web window and named", formats: []string{"deb", "void"}, functions: []string{draws}, webWindows: window, own: []string{"libgtk-4-1", "WebKitGTK | libwebkitgtk-6.0-4"}},
 		{name: "web window, WebKitGTK for GTK 3 named", formats: []string{"deb"}, functions: []string{draws}, webWindows: window, own: []string{"libwebkit2gtk-4.1-0"}, lack: []string{missing(why, "libwebkitgtk-6.0-4", "deb")}},
-		{name: "web window, own template", formats: []string{"deb"}, functions: []string{draws}, webWindows: window, template: "depends: [libgtk-4-1]", lack: []string{why + ". That needs WebKitGTK, which the deb package does not ask for: add libwebkitgtk-6.0-4 to its dependencies in build/package.yaml."}},
+		{name: "web window, own template", formats: []string{"deb"}, functions: []string{draws}, webWindows: window, template: "depends: [libgtk-4-1]", lack: []string{missingFrom(why, "libwebkitgtk-6.0-4", "deb")}},
 		{name: "web window, own template names it", formats: []string{"rpm"}, functions: []string{draws}, webWindows: window, template: "depends: [gtk4, webkitgtk6.0]"},
+		{name: "web window, own template names it in a comment", formats: []string{"deb"}, functions: []string{draws}, webWindows: window, template: "depends: [libgtk-4-1] # not libwebkitgtk-6.0-4", lack: []string{missingFrom(why, "libwebkitgtk-6.0-4", "deb")}},
+		{name: "web window, own template names it for another format", formats: []string{"deb", "rpm"}, functions: []string{draws}, webWindows: window, template: "depends: [libgtk-4-1]\noverrides: {rpm: {depends: [gtk4, webkitgtk6.0]}}", lack: []string{missingFrom(why, "libwebkitgtk-6.0-4", "deb")}},
+		{name: "web window, own template recommends it", formats: []string{"deb", "rpm", "archlinux"}, functions: []string{draws}, webWindows: window, template: "recommends: [libwebkitgtk-6.0-4]", lack: []string{missingFrom(why, "webkitgtk-6.0", "archlinux")}},
 		{name: "own template", formats: []string{"archlinux"}, functions: []string{draws}, template: "depends: [gtk4]"},
 		{name: "packed", formats: []string{"deb"}, functions: []string{"main.main"}, have: []string{guess}},
 		{name: "packed, with a list", formats: []string{"deb"}, functions: []string{"main.main"}, own: []string{"libgtk-4-1"}},
@@ -288,7 +294,7 @@ func TestWebKitNotices(t *testing.T) {
 				packages[i] = spec
 				packages[i].Format = format
 			}
-			have, lack := handler.webKitNotices(packages...)
+			have, lack := handler.webKitNotices(t.Context(), packages...)
 			if !slices.Equal(have, test.have) || !slices.Equal(lack, test.lack) {
 				t.Fatalf("got %q and %q,\nwant %q and %q", have, lack, test.have, test.lack)
 			}
@@ -297,8 +303,30 @@ func TestWebKitNotices(t *testing.T) {
 	// A program without a window needs no web view, whatever its packages list.
 	handler, spec := linuxPackageFixture(t)
 	spec.Config.Dependencies = []string{"curl"}
-	if have, lack := handler.webKitNotices(spec); len(have)+len(lack) != 0 {
+	withSource(handler, &spec, window, nil)
+	if have, lack := handler.webKitNotices(t.Context(), spec); len(have)+len(lack) != 0 {
 		t.Fatalf("a CLI's packages got %q and %q", have, lack)
+	}
+	// A hook is told about a package for Linux, and about nothing else.
+	spec.Project.Kind, spec.Project.Native, spec.Companions = "gui", false, nil
+	for _, test := range []struct {
+		kind pipeline.NodeKind
+		os   string
+		want string
+	}{
+		{pipeline.PackageArtifact, "linux", missing("The application shows web pages", webKitPackages[spec.Format][0], spec.Format)},
+		{pipeline.PackageArtifact, "darwin", ""},
+		{pipeline.AssembleApplication, "linux", ""},
+		{pipeline.CompileApplication, "", ""},
+	} {
+		node := pipeline.Node{Kind: test.kind}
+		if test.os != "" {
+			spec.TargetOS = test.os
+			node.Spec = spec
+		}
+		if got := handler.Remark(t.Context(), node); got != test.want {
+			t.Fatalf("a hook is told %q of %s for %s, want %q", got, test.kind, test.os, test.want)
+		}
 	}
 }
 

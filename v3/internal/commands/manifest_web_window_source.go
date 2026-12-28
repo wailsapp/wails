@@ -9,6 +9,7 @@ import (
 	"go/ast"
 	"go/parser"
 	"go/token"
+	"go/types"
 	"io"
 	"os"
 	"os/exec"
@@ -34,10 +35,10 @@ const (
 // in them, called or not.
 //
 // The steps of all Linux packages ask, at the same time, and the source is read once.
-func (h *manifestHandler) webWindows(spec pipeline.PackageSpec) (found []string, err error) {
+func (h *manifestHandler) webWindows(ctx context.Context, spec pipeline.PackageSpec) (found []string, err error) {
 	for _, program := range spec.Sources {
 		read, _ := h.sources.LoadOrStore(program.Output, sync.OnceValues(func() ([]string, error) {
-			return findWebWindows(h.root, program, h.environment)
+			return findWebWindows(ctx, h.root, program, h.environment)
 		}))
 		windows, readErr := read.(func() ([]string, error))()
 		found, err = append(found, windows...), errors.Join(err, readErr)
@@ -47,13 +48,13 @@ func (h *manifestHandler) webWindows(spec pipeline.PackageSpec) (found []string,
 
 // findWebWindows reads the source that a program is compiled from, for the system and with
 // the tags it is compiled for: its own packages and those of other modules, but not Wails.
-// It downloads nothing. An error says that the source could not be read, or not all of it.
-func findWebWindows(root string, program pipeline.CompileSpec, overrides []string) ([]string, error) {
+// It downloads nothing. With an error, the source could not be read, or not all of it.
+func findWebWindows(ctx context.Context, root string, program pipeline.CompileSpec, overrides []string) ([]string, error) {
 	environment, err := nativeCompileEnvironment(program, overrides)
 	if err != nil {
 		return nil, err
 	}
-	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
+	ctx, cancel := context.WithTimeout(ctx, time.Minute)
 	defer cancel()
 	arguments := []string{"list", "-e", "-deps", "-buildvcs=false", "-json=ImportPath,Dir,Standard,GoFiles,CgoFiles,Imports,Error"}
 	if len(program.Tags) > 0 {
@@ -72,21 +73,21 @@ func findWebWindows(root string, program pipeline.CompileSpec, overrides []strin
 	}
 
 	search := webWindowSearch{root: root}
-	var missing error
+	var missing []error
 	// Go lists a package after those it imports. One that reaches neither of these opens
 	// no window.
 	reaches := map[string]bool{applicationPackage: true, updaterPackage: true}
 	for packages := json.NewDecoder(bytes.NewReader(output)); ; {
 		var listed listedPackage
 		if err := packages.Decode(&listed); errors.Is(err, io.EOF) {
-			return search.webWindows(), missing
+			return search.webWindows(), errors.Join(missing...)
 		} else if err != nil {
-			return nil, fmt.Errorf("go list: %w", err)
+			return search.webWindows(), fmt.Errorf("go list: %w", err)
 		}
 		files := slices.Concat(listed.GoFiles, listed.CgoFiles)
 		inWails := strings.HasPrefix(listed.ImportPath, wailsModule+"/pkg/") || strings.HasPrefix(listed.ImportPath, wailsModule+"/internal/")
-		if listed.Error != nil && len(files) == 0 && !inWails && missing == nil {
-			missing = fmt.Errorf("%s: %s", listed.ImportPath, firstLine(listed.Error.Err))
+		if listed.Error != nil && len(files) == 0 && !inWails {
+			missing = append(missing, fmt.Errorf("%s: %s", listed.ImportPath, firstLine(listed.Error.Err)))
 		}
 		if listed.Standard || !slices.ContainsFunc(listed.Imports, func(name string) bool { return reaches[name] }) {
 			continue
@@ -97,11 +98,11 @@ func findWebWindows(root string, program pipeline.CompileSpec, overrides []strin
 		}
 		for _, name := range files {
 			source, err := os.ReadFile(filepath.Join(listed.Dir, name))
-			if err != nil {
-				return nil, err
+			if err == nil {
+				err = search.read(listed, name, source)
 			}
-			if err := search.read(listed, name, source); err != nil {
-				return nil, err
+			if err != nil {
+				missing = append(missing, err)
 			}
 		}
 	}
@@ -167,10 +168,51 @@ func (s *webWindowSearch) read(from listedPackage, name string, source []byte) e
 		return ok && imports[on.Name] == from
 	}
 
-	var updaters []string
-	ownWindow := false
+	// updaterConfig is the literal of an updater configuration, or of a pointer to one.
+	updaterConfig := func(expression ast.Expr) *ast.CompositeLit {
+		if address, ok := expression.(*ast.UnaryExpr); ok {
+			expression = address.X
+		}
+		if literal, ok := expression.(*ast.CompositeLit); ok && is(literal.Type, updaterPackage, "Config") {
+			return literal
+		}
+		return nil
+	}
+	// A configuration has another window only if one is certain to be set: in a later
+	// statement beside it, and not in an if, say, or in another function. Init keeps a
+	// copy, so after it is too late.
+	ownWindow := map[*ast.CompositeLit]bool{}
 	ast.Inspect(file, func(node ast.Node) bool {
 		switch node := node.(type) {
+		case *ast.BlockStmt:
+			configured := map[string]*ast.CompositeLit{} // by the variable that has it
+			for _, statement := range node.List {
+				variables, values := assigned(statement)
+				for i, value := range values {
+					variable := types.ExprString(variables[i])
+					if literal := updaterConfig(value); literal != nil {
+						configured[variable] = literal
+						continue
+					}
+					if call, ok := value.(*ast.CallExpr); ok {
+						value = call.Fun
+					}
+					config, sets := strings.CutSuffix(variable, ".Window")
+					if literal := configured[config]; sets && literal != nil {
+						ownWindow[literal] = is(value, updaterPackage, "WindowNone") || is(value, updaterPackage, "BYOWindow")
+					}
+				}
+				ast.Inspect(statement, func(node ast.Node) bool {
+					call, ok := node.(*ast.CallExpr)
+					if !ok || len(configured) == 0 {
+						return len(configured) > 0
+					}
+					if called, ok := call.Fun.(*ast.SelectorExpr); ok && called.Sel.Name == "Init" && len(call.Args) == 1 {
+						delete(configured, strings.TrimPrefix(types.ExprString(call.Args[0]), "*"))
+					}
+					return true
+				})
+			}
 		case *ast.CallExpr:
 			called, ok := node.Fun.(*ast.SelectorExpr)
 			if !ok {
@@ -193,37 +235,45 @@ func (s *webWindowSearch) read(from listedPackage, name string, source []byte) e
 				s.updates = true
 			}
 		case *ast.CompositeLit:
-			if !is(node.Type, updaterPackage, "Config") {
-				return true
-			}
-			if field(node, "CheckInterval") != nil {
+			config := updaterConfig(node) != nil
+			if config && field(node, "CheckInterval") != nil {
 				s.updates = true
 			}
-			window := field(node, "Window")
-			if address, ok := window.(*ast.UnaryExpr); ok {
-				window = address.X
-			}
-			builtin, _ := window.(*ast.CompositeLit)
-			if window == nil || builtin != nil && is(builtin.Type, updaterPackage, "BuiltinWindow") {
-				updaters = append(updaters, place(node.Pos())+" uses the updater's own window, a web page")
+			if config && field(node, "Window") == nil && !ownWindow[node] || is(node.Type, updaterPackage, "BuiltinWindow") {
+				s.updaters = append(s.updaters, place(node.Pos())+" uses the updater's own window, a web page")
 			}
 		case *ast.AssignStmt:
 			for i, to := range node.Lhs {
-				if set, ok := to.(*ast.SelectorExpr); ok && set.Sel.Name == "Window" && i < len(node.Rhs) {
-					value := node.Rhs[i]
-					if call, ok := value.(*ast.CallExpr); ok {
-						value = call.Fun
-					}
-					ownWindow = ownWindow || is(value, updaterPackage, "WindowNone") || is(value, updaterPackage, "BYOWindow")
+				never := len(node.Lhs) == len(node.Rhs) && zero(node.Rhs[i])
+				if set, ok := to.(*ast.SelectorExpr); ok && set.Sel.Name == "CheckInterval" && !never {
+					s.updates = true
 				}
 			}
 		}
 		return true
 	})
-	if !ownWindow {
-		s.updaters = append(s.updaters, updaters...)
-	}
 	return nil
+}
+
+// assigned is the variables that a statement gives a value, and their values.
+func assigned(statement ast.Stmt) (variables, values []ast.Expr) {
+	switch statement := statement.(type) {
+	case *ast.AssignStmt:
+		variables, values = statement.Lhs, statement.Rhs
+	case *ast.DeclStmt:
+		for _, spec := range statement.Decl.(*ast.GenDecl).Specs {
+			if spec, ok := spec.(*ast.ValueSpec); ok {
+				for _, name := range spec.Names {
+					variables = append(variables, name)
+				}
+				values = append(values, spec.Values...)
+			}
+		}
+	}
+	if len(variables) != len(values) { // several from one call
+		return nil, nil
+	}
+	return variables, values
 }
 
 func lastArgument(call *ast.CallExpr) ast.Expr {
@@ -243,15 +293,19 @@ func field(literal *ast.CompositeLit, name string) ast.Expr {
 		if key, ok := pair.Key.(*ast.Ident); !ok || key.Name != name {
 			continue
 		}
-		if value, ok := pair.Value.(*ast.Ident); ok && value.Name == "nil" {
-			return nil
-		}
-		if value, ok := pair.Value.(*ast.BasicLit); ok && value.Value == "0" {
+		if zero(pair.Value) {
 			return nil
 		}
 		return pair.Value
 	}
 	return nil
+}
+
+// zero reports whether a value is nil or 0, as far as it shows.
+func zero(value ast.Expr) bool {
+	name, _ := value.(*ast.Ident)
+	number, _ := value.(*ast.BasicLit)
+	return name != nil && name.Name == "nil" || number != nil && number.Value == "0"
 }
 
 func firstLine(text string) string {
