@@ -245,10 +245,13 @@ For older versions, fetch the file and give the player a blob URL:
 
 ```js
 async function setMediaSource(player, url) {
+  player.dataset.wanted = url;
   const response = await fetch(url);
   if (!response.ok) throw new Error(`${url}: ${response.status}`);
+  const blob = await response.blob();
+  if (player.dataset.wanted !== url) return; // a newer call replaced this one
   if (player.src.startsWith("blob:")) URL.revokeObjectURL(player.src);
-  player.src = URL.createObjectURL(await response.blob());
+  player.src = URL.createObjectURL(blob);
 }
 
 setMediaSource(document.querySelector("video"), "/intro.mp4");
