@@ -280,6 +280,10 @@ func (v *dockView) layoutTabClose(trigger *Widget) {
 	if button == nil {
 		return
 	}
+	// It draws only "×", so it is read with the tab's title, which may change.
+	if name := strings.TrimSpace("Close " + trigger.Text); button.Accessibility == nil || *button.Accessibility.Label != name {
+		button.Accessibility = &AccessibilityOptions{Label: &name}
+	}
 	trigger.Flex.Padding.Right = 0
 	if !v.workspace.TabClose {
 		button.Hidden = true
@@ -311,7 +315,7 @@ func (v *dockView) newTabButton(node string) Element {
 	e.Widget.Tooltip = "New tab"
 	e.Widget.component = &componentHooks{headerControl: true}
 	e.Widget.TooltipOptions = &TooltipOptions{CollisionPadding: 8, MaxWidth: 240, OpenDelay: dockTooltipDelay()}
-	return e
+	return e.AccessibleName("New tab")
 }
 
 // tabCloseButton builds the per-tab close control for a closable panel.
