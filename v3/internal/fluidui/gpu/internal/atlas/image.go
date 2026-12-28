@@ -974,7 +974,8 @@ func BeginFrame(graphicsDriver graphicsdriver.Graphics) error {
 		return err
 	}
 
-	if theGPUResourcesState.startRestoringGPUResourcesIfNeeded() {
+	restoring := theGPUResourcesState.startRestoringGPUResourcesIfNeeded()
+	if restoring {
 		if err := graphicscommand.ResetGraphicsDriverState(graphicsDriver); err != nil {
 			return err
 		}
@@ -1007,7 +1008,11 @@ func BeginFrame(graphicsDriver graphicsdriver.Graphics) error {
 
 	// Discard restore info whichever restoration is done or not.
 	for _, b := range theBackends {
-		// Do not release pixels here, as the command buffer might not be flushed yet.
+		// Do not release pixels being restored, as the command buffer might not be flushed yet.
+		// Pixels that are not restored have no other user, so return them to the pool.
+		if !restoring && b.restoreInfo.pixels != nil {
+			b.restoreInfo.pixels.Release()
+		}
 		b.restoreInfo = restoreInfo{}
 	}
 

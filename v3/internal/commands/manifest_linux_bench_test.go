@@ -57,7 +57,7 @@ func BenchmarkManifestLinuxPackageParallelism(b *testing.B) {
 							if spec.Format == "void" {
 								_, err = handler.packageVoid(context.Background(), spec)
 							} else {
-								_, err = handler.packageLinux(spec)
+								_, err = handler.packageLinux(b.Context(), spec)
 							}
 							if err != nil {
 								failures <- fmt.Errorf("%s: %w", spec.Format, err)

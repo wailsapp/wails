@@ -1,8 +1,8 @@
 # Native AppImage packaging
 
-`CreateNative` collects ELF dependencies, adds an explicit GTK3 or GTK4 WebKit
-profile for GUI applications (including purego's dynamically loaded libraries),
-and writes a SquashFS image using `internal/readonlyfs`. It executes no target
+`CreateNative` collects ELF dependencies, adds an explicit GTK3 or GTK4 profile
+for GUI applications (including purego's dynamically loaded libraries), with
+WebKitGTK for those that make web views, and writes a SquashFS image using `internal/readonlyfs`. It executes no target
 programs or packaging tools. The older `Create` adapter retains its linuxdeploy
 boundary for callers outside Wake.
 

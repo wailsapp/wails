@@ -121,8 +121,8 @@ var goFlag = regexp.MustCompile(`"[^"]*"|'[^']*'|\S+`)
 // goFlagsTags is the build tags in GOFLAGS, from the environment or go env -w. Go drops
 // them when a command has its own -tags. A command that has those only to choose the
 // window host passes these on.
-func goFlagsTags(root string, environment []string) (tags []string) {
-	command := exec.Command("go", "env", "-json=false", "GOFLAGS") // GOFLAGS may ask for JSON
+func goFlagsTags(ctx context.Context, root string, environment []string) (tags []string) {
+	command := exec.CommandContext(ctx, "go", "env", "-json=false", "GOFLAGS") // GOFLAGS may ask for JSON
 	command.Dir, command.Env = root, mergeEnvironment(os.Environ(), environment)
 	output, err := command.Output()
 	if err != nil { // a build in a container needs no Go here
@@ -187,7 +187,7 @@ func backendTag(tags []string) string {
 // backendFlags is what a go command in root needs for a CGo mode and backend.
 func backendFlags(root, mode, backend string) (flags, environment []string) {
 	if backend != "" {
-		flags = []string{"-tags", strings.Join(append(goFlagsTags(root, nil), backend), ",")}
+		flags = []string{"-tags", strings.Join(append(goFlagsTags(context.Background(), root, nil), backend), ",")}
 	}
 	if mode != "" {
 		environment = []string{"CGO_ENABLED=" + mode}

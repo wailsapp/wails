@@ -40,7 +40,7 @@ func linuxPackageFixture(t testing.TB) (*manifestHandler, pipeline.PackageSpec) 
 
 func TestLinuxPackageBinariesExecutableWithWindowsSourceModes(t *testing.T) {
 	handler, spec := linuxPackageFixture(t)
-	if _, err := handler.packageLinux(spec); err != nil {
+	if _, err := handler.packageLinux(t.Context(), spec); err != nil {
 		t.Fatal(err)
 	}
 	data, err := os.ReadFile(filepath.Join(handler.root, spec.Output))
@@ -83,7 +83,7 @@ func TestLinuxPackagesNameNoLicenseOrHomepageByDefault(t *testing.T) {
 		t.Run(format, func(t *testing.T) {
 			handler, spec := linuxPackageFixture(t)
 			spec.Format, spec.Output = format, "dist/example."+format
-			if _, err := handler.packageLinux(spec); err != nil {
+			if _, err := handler.packageLinux(t.Context(), spec); err != nil {
 				t.Fatal(err)
 			}
 			data, err := os.ReadFile(filepath.Join(handler.root, spec.Output))

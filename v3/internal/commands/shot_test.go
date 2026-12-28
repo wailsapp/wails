@@ -136,7 +136,7 @@ func TestTheTagOfTheWindowHostKeepsThoseInGOFLAGS(t *testing.T) {
 		"-tags='a'":            {"a"},
 	} {
 		t.Setenv("GOFLAGS", flags)
-		assert.Equal(t, want, goFlagsTags(".", nil), flags)
+		assert.Equal(t, want, goFlagsTags(t.Context(), ".", nil), flags)
 	}
 
 	t.Setenv("GOFLAGS", "-tags=enterprise")
@@ -161,7 +161,7 @@ func TestTheTagOfTheWindowHostKeepsThoseInGOFLAGS(t *testing.T) {
 
 	// A computer without Go, which builds in a container.
 	t.Setenv("PATH", t.TempDir())
-	assert.Equal(t, []string{"enterprise"}, goFlagsTags(".", []string{"GOFLAGS=-tags=enterprise"}))
+	assert.Equal(t, []string{"enterprise"}, goFlagsTags(t.Context(), ".", []string{"GOFLAGS=-tags=enterprise"}))
 }
 
 func TestToolsFallBackForAProjectWakeCannotPlan(t *testing.T) {

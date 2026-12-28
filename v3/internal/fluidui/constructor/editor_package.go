@@ -58,13 +58,13 @@ func packageFormatsFor(system string) []packageFormat {
 	case "windows":
 		return []packageFormat{{key: "nsis", label: "Installer", suffix: ".exe", icon: lucide.Package}, {key: "msix", label: "MSIX", suffix: ".msix", icon: lucide.Package}}
 	}
-	const asks = "Asks the system for GTK and WebKitGTK"
+	const asks = "Asks the system for GTK, and for WebKitGTK if the app has a web view"
 	return []packageFormat{
 		{"deb", "Debian and Ubuntu", ".deb", lucide.Package, asks},
 		{"rpm", "Fedora", ".rpm", lucide.Package, asks},
 		{"archlinux", "Arch", ".pkg.tar.zst", lucide.Package, asks},
 		{"void", "Void", ".xbps", lucide.Package, asks},
-		{"appimage", "AppImage", "", lucide.Package, "Brings GTK and WebKitGTK with it"},
+		{"appimage", "AppImage", "", lucide.Package, "Brings GTK with it, and WebKitGTK if the app has a web view"},
 	}
 }
 

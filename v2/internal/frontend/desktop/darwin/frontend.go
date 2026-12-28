@@ -49,7 +49,7 @@ var (
 	messageBuffer         = make(chan string, 100)
 	bindingsMessageBuffer = make(chan *bindingsMessage, 100)
 	requestBuffer         = make(chan webview.Request, 100)
-	callbackBuffer        = make(chan uint, 10)
+	callbackBuffer        = make(chan menuItemEvent, 10)
 	openFilepathBuffer    = make(chan string, 100)
 	openUrlBuffer         = make(chan string, 100)
 	secondInstanceBuffer  = make(chan options.SecondInstanceData, 1)
@@ -198,13 +198,29 @@ func (f *Frontend) startRequestProcessor() {
 	}
 }
 
+// menuItemEvent is a click on an application menu item, or the release of the
+// item's ID once AppKit has freed it. Both use one channel so that they are
+// handled in the order they happened.
+type menuItemEvent struct {
+	menuItemID uint
+	freed      bool
+}
+
 func (f *Frontend) startCallbackProcessor() {
-	for callback := range callbackBuffer {
-		err := f.handleCallback(callback)
+	for event := range callbackBuffer {
+		err := f.processMenuItemEvent(event)
 		if err != nil {
 			println(err.Error())
 		}
 	}
+}
+
+func (f *Frontend) processMenuItemEvent(event menuItemEvent) error {
+	if event.freed {
+		releaseMenuItemID(event.menuItemID)
+		return nil
+	}
+	return f.handleCallback(event.menuItemID)
 }
 
 func (f *Frontend) WindowReload() {
@@ -504,7 +520,12 @@ func processBindingMessage(message *C.char, source *C.char, fromMainFrame bool) 
 
 //export processCallback
 func processCallback(callbackID uint) {
-	callbackBuffer <- callbackID
+	callbackBuffer <- menuItemEvent{menuItemID: callbackID}
+}
+
+//export processMenuItemFreed
+func processMenuItemFreed(menuItemID uint) {
+	callbackBuffer <- menuItemEvent{menuItemID: menuItemID, freed: true}
 }
 
 //export processURLRequest

@@ -349,7 +349,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [constructor, gpu, stage-1, stage-2, rest]
+        shard: [constructor, gpu, stage-1, stage-2, rest, loaded]
     env:
       GOTOOLCHAIN: local
     steps:

@@ -12,33 +12,40 @@ func resolveCompileModes(plan *Plan, request Request, native bool) error {
 		if node.Kind != CompileApplication {
 			continue
 		}
-		spec := node.Spec.(CompileSpec)
-		mode, err := compileMode(spec, request.CGOEnabled)
+		spec, err := resolveCompileMode(node.Spec.(CompileSpec), request, native)
 		if err != nil {
 			return fmt.Errorf("%s: %w", node.Label, err)
-		}
-		if request.CC != "" && spec.Environment["CC"] == "" {
-			spec.Environment = cloneStringMap(spec.Environment)
-			if spec.Environment == nil {
-				spec.Environment = map[string]string{}
-			}
-			spec.Environment["CC"] = request.CC
-		}
-		spec.CGOEnabled = mode
-		switch {
-		case spec.Console:
-		case mode == "0" && (spec.TargetOS == "linux" || spec.TargetOS == "darwin"):
-			spec.Tags = appendUnique(spec.Tags, "purego")
-		case native && spec.TargetOS == "linux":
-			// The window host then loads GTK as it starts, and WebKitGTK with the first
-			// web view. Linked with C it needs both, so an application that never shows
-			// a web view would not start where there is no WebKitGTK.
-			spec.Tags = appendUnique(spec.Tags, "fluidui")
 		}
 		node.Spec = spec
 		plan.Nodes[key] = node
 	}
 	return nil
+}
+
+func resolveCompileMode(spec CompileSpec, request Request, native bool) (CompileSpec, error) {
+	mode, err := compileMode(spec, request.CGOEnabled)
+	if err != nil {
+		return spec, err
+	}
+	if request.CC != "" && spec.Environment["CC"] == "" {
+		spec.Environment = cloneStringMap(spec.Environment)
+		if spec.Environment == nil {
+			spec.Environment = map[string]string{}
+		}
+		spec.Environment["CC"] = request.CC
+	}
+	spec.CGOEnabled = mode
+	switch {
+	case spec.Console:
+	case mode == "0" && (spec.TargetOS == "linux" || spec.TargetOS == "darwin"):
+		spec.Tags = appendUnique(spec.Tags, "purego")
+	case native && spec.TargetOS == "linux":
+		// The window host then loads GTK as it starts, and WebKitGTK with the first
+		// web view. Linked with C it needs both, so an application that never shows
+		// a web view would not start where there is no WebKitGTK.
+		spec.Tags = appendUnique(spec.Tags, "fluidui")
+	}
+	return spec, nil
 }
 
 // Binding analysis runs on the host. Select its Go-only backend whenever a GUI
