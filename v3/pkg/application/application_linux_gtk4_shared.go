@@ -71,7 +71,6 @@ func (a *linuxApp) waitForActivation() {
 func (a *linuxApp) setApplicationMenu(menu *Menu) {}
 
 func (a *linuxApp) run() error {
-	warnIfWebKitSandboxBlocked(a.parent)
 	if len(os.Args) == 2 {
 		arg1 := os.Args[1]
 		if strings.Contains(arg1, "://") {
@@ -163,8 +162,7 @@ func (a *App) logPlatformInfo() {
 	platformInfo := info.AsLogSlice()
 	gtkMajor, gtkMinor, gtkMicro := gtkVersion()
 	platformInfo = append(platformInfo, "GTK", fmt.Sprintf("%d.%d.%d", gtkMajor, gtkMinor, gtkMicro))
-	webkitMajor, webkitMinor, webkitMicro := webkitVersion()
-	platformInfo = append(platformInfo, "WebKitGTK", fmt.Sprintf("%d.%d.%d", webkitMajor, webkitMinor, webkitMicro))
+	platformInfo = append(platformInfo, "WebKitGTK", webkitVersionText())
 
 	a.info("Platform Info:", platformInfo...)
 }

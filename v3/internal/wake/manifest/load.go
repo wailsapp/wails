@@ -15,6 +15,7 @@ import (
 	"strings"
 	"unicode"
 
+	"github.com/wailsapp/wails/v3/internal/wake/buildinfo"
 	"gopkg.in/yaml.v3"
 )
 
@@ -96,6 +97,26 @@ func IsLegacyMetadata(contents []byte) bool {
 	}
 	root := document.Content[0]
 	return mappingValue(root, "info") != nil && mappingValue(root, "project") == nil
+}
+
+// NativeProject reports a project at or above start whose wails.yaml says it is
+// native. It is asked before anything else is known, so whatever is wrong with the
+// file is left for Load to report.
+func NativeProject(start string) bool {
+	_, path, err := Discover(start)
+	if err != nil {
+		return false
+	}
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return false
+	}
+	var document struct {
+		Project struct {
+			Native bool `yaml:"native"`
+		} `yaml:"project"`
+	}
+	return yaml.Unmarshal(data, &document) == nil && document.Project.Native
 }
 
 func Load(start, profile string) (*Loaded, error) {
@@ -196,6 +217,13 @@ func validateProject(project Project) error {
 }
 
 func validateConfig(config Config) error {
+	for _, platform := range []string{"windows", "darwin", "linux", "ios", "android"} {
+		for _, format := range *packageFormatsByName(&config.Package, platform) {
+			if capability, known := buildinfo.LookupFormat(format); !known || capability.Platform != platform {
+				return fieldValidationError(platform+".formats", "%q is not a %s package format", format, platform)
+			}
+		}
+	}
 	if err := ValidateNotarization(config.Signing.Darwin); err != nil {
 		return err
 	}

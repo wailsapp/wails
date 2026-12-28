@@ -49,6 +49,7 @@ github.com/wailsapp/wails/v3/pkg/application: CallError field Message string `js
 github.com/wailsapp/wails/v3/pkg/application: CallOptions field Args []json.RawMessage `json:"args"`
 github.com/wailsapp/wails/v3/pkg/application: CallOptions field MethodID uint32 `json:"methodID"`
 github.com/wailsapp/wails/v3/pkg/application: CallOptions field MethodName string `json:"methodName"`
+github.com/wailsapp/wails/v3/pkg/application: Content method NewWindow(*App, WebviewWindowOptions) (*WebviewWindow, error)
 github.com/wailsapp/wails/v3/pkg/application: ContextMenu embeds *Menu
 github.com/wailsapp/wails/v3/pkg/application: ContextMenuData field Data string `json:"data"`
 github.com/wailsapp/wails/v3/pkg/application: ContextMenuData field Id string `json:"id"`
@@ -65,6 +66,11 @@ github.com/wailsapp/wails/v3/pkg/application: DropTargetDetails field Y int `jso
 github.com/wailsapp/wails/v3/pkg/application: ElementDetailsPayload field Attributes map[string]string `json:"attributes"`
 github.com/wailsapp/wails/v3/pkg/application: ElementDetailsPayload field ClassList []string `json:"classList"`
 github.com/wailsapp/wails/v3/pkg/application: ElementDetailsPayload field ID string `json:"id"`
+github.com/wailsapp/wails/v3/pkg/application: EmbeddedWebViewOptions field AllowedOrigins []string
+github.com/wailsapp/wails/v3/pkg/application: EmbeddedWebViewOptions field HTML string
+github.com/wailsapp/wails/v3/pkg/application: EmbeddedWebViewOptions field JavaScript bool
+github.com/wailsapp/wails/v3/pkg/application: EmbeddedWebViewOptions field OnLoad func(error)
+github.com/wailsapp/wails/v3/pkg/application: EmbeddedWebViewOptions field URL string
 github.com/wailsapp/wails/v3/pkg/application: EnvironmentInfo field Arch string `json:"Arch"`
 github.com/wailsapp/wails/v3/pkg/application: EnvironmentInfo field Debug bool `json:"Debug"`
 github.com/wailsapp/wails/v3/pkg/application: EnvironmentInfo field OS string `json:"OS"`
@@ -72,6 +78,42 @@ github.com/wailsapp/wails/v3/pkg/application: EnvironmentInfo field OSInfo *oper
 github.com/wailsapp/wails/v3/pkg/application: EnvironmentInfo field PlatformInfo map[string]any `json:"PlatformInfo"`
 github.com/wailsapp/wails/v3/pkg/application: FileFilter field DisplayName string
 github.com/wailsapp/wails/v3/pkg/application: FileFilter field Pattern string
+github.com/wailsapp/wails/v3/pkg/application: FluidUIWindowOptions field AlwaysOnTop bool
+github.com/wailsapp/wails/v3/pkg/application: FluidUIWindowOptions field BackgroundColour RGBA
+github.com/wailsapp/wails/v3/pkg/application: FluidUIWindowOptions field BackgroundType BackgroundType
+github.com/wailsapp/wails/v3/pkg/application: FluidUIWindowOptions field CloseButtonState ButtonState
+github.com/wailsapp/wails/v3/pkg/application: FluidUIWindowOptions field Content Content
+github.com/wailsapp/wails/v3/pkg/application: FluidUIWindowOptions field ContentProtectionEnabled bool
+github.com/wailsapp/wails/v3/pkg/application: FluidUIWindowOptions field DisableResize bool
+github.com/wailsapp/wails/v3/pkg/application: FluidUIWindowOptions field EnableFileDrop bool
+github.com/wailsapp/wails/v3/pkg/application: FluidUIWindowOptions field Frameless bool
+github.com/wailsapp/wails/v3/pkg/application: FluidUIWindowOptions field FullscreenButtonState ButtonState
+github.com/wailsapp/wails/v3/pkg/application: FluidUIWindowOptions field Height int
+github.com/wailsapp/wails/v3/pkg/application: FluidUIWindowOptions field Hidden bool
+github.com/wailsapp/wails/v3/pkg/application: FluidUIWindowOptions field HideOnEscape bool
+github.com/wailsapp/wails/v3/pkg/application: FluidUIWindowOptions field HideOnFocusLost bool
+github.com/wailsapp/wails/v3/pkg/application: FluidUIWindowOptions field IgnoreMouseEvents bool
+github.com/wailsapp/wails/v3/pkg/application: FluidUIWindowOptions field InitialPosition WindowStartPosition
+github.com/wailsapp/wails/v3/pkg/application: FluidUIWindowOptions field KeyBindings map[string]func(window Window)
+github.com/wailsapp/wails/v3/pkg/application: FluidUIWindowOptions field Linux LinuxWindow
+github.com/wailsapp/wails/v3/pkg/application: FluidUIWindowOptions field Mac MacWindow
+github.com/wailsapp/wails/v3/pkg/application: FluidUIWindowOptions field MaxHeight int
+github.com/wailsapp/wails/v3/pkg/application: FluidUIWindowOptions field MaxWidth int
+github.com/wailsapp/wails/v3/pkg/application: FluidUIWindowOptions field MaximiseButtonState ButtonState
+github.com/wailsapp/wails/v3/pkg/application: FluidUIWindowOptions field MinHeight int
+github.com/wailsapp/wails/v3/pkg/application: FluidUIWindowOptions field MinWidth int
+github.com/wailsapp/wails/v3/pkg/application: FluidUIWindowOptions field MinimiseButtonState ButtonState
+github.com/wailsapp/wails/v3/pkg/application: FluidUIWindowOptions field Name string
+github.com/wailsapp/wails/v3/pkg/application: FluidUIWindowOptions field Screen *Screen
+github.com/wailsapp/wails/v3/pkg/application: FluidUIWindowOptions field ShowInactive bool
+github.com/wailsapp/wails/v3/pkg/application: FluidUIWindowOptions field SizeToContent bool
+github.com/wailsapp/wails/v3/pkg/application: FluidUIWindowOptions field StartState WindowState
+github.com/wailsapp/wails/v3/pkg/application: FluidUIWindowOptions field Title string
+github.com/wailsapp/wails/v3/pkg/application: FluidUIWindowOptions field UseApplicationMenu bool
+github.com/wailsapp/wails/v3/pkg/application: FluidUIWindowOptions field Width int
+github.com/wailsapp/wails/v3/pkg/application: FluidUIWindowOptions field Windows WindowsWindow
+github.com/wailsapp/wails/v3/pkg/application: FluidUIWindowOptions field X int
+github.com/wailsapp/wails/v3/pkg/application: FluidUIWindowOptions field Y int
 github.com/wailsapp/wails/v3/pkg/application: IOSOptions field ApplicationNameForUserAgent string
 github.com/wailsapp/wails/v3/pkg/application: IOSOptions field BackgroundColour RGBA
 github.com/wailsapp/wails/v3/pkg/application: IOSOptions field DisableBounce bool
@@ -184,6 +226,13 @@ github.com/wailsapp/wails/v3/pkg/application: MobileManager method Speak(string)
 github.com/wailsapp/wails/v3/pkg/application: MobileManager method StopSpeak()
 github.com/wailsapp/wails/v3/pkg/application: MobileManager method StorageJSON() string
 github.com/wailsapp/wails/v3/pkg/application: MobileManager method StoragePath() string
+github.com/wailsapp/wails/v3/pkg/application: NativeContentOptions field Attach func(*WebviewWindow) error
+github.com/wailsapp/wails/v3/pkg/application: NativeContentOptions field BeforeShow func()
+github.com/wailsapp/wails/v3/pkg/application: NativeContentOptions field Close func(done func())
+github.com/wailsapp/wails/v3/pkg/application: NativeContentOptions field ContentSize func(width, height int) (int, int)
+github.com/wailsapp/wails/v3/pkg/application: NativeContentOptions field Edit func(EditAction) bool
+github.com/wailsapp/wails/v3/pkg/application: NativeContentOptions field Event func(*CustomEvent)
+github.com/wailsapp/wails/v3/pkg/application: NativeContentOptions field Sized func(width, height int)
 github.com/wailsapp/wails/v3/pkg/application: NativeTabItem field SystemImage NativeTabIcon `json:"SystemImage"`
 github.com/wailsapp/wails/v3/pkg/application: NativeTabItem field Title string `json:"Title"`
 github.com/wailsapp/wails/v3/pkg/application: NotchWindowOptions field Animated bool
@@ -362,9 +411,11 @@ github.com/wailsapp/wails/v3/pkg/application: WebviewWindowOptions field MinHeig
 github.com/wailsapp/wails/v3/pkg/application: WebviewWindowOptions field MinWidth int
 github.com/wailsapp/wails/v3/pkg/application: WebviewWindowOptions field MinimiseButtonState ButtonState
 github.com/wailsapp/wails/v3/pkg/application: WebviewWindowOptions field Name string
+github.com/wailsapp/wails/v3/pkg/application: WebviewWindowOptions field NativeContent *NativeContentOptions
 github.com/wailsapp/wails/v3/pkg/application: WebviewWindowOptions field OpenInspectorOnStartup bool
 github.com/wailsapp/wails/v3/pkg/application: WebviewWindowOptions field Permissions map[PermissionType]Permission
 github.com/wailsapp/wails/v3/pkg/application: WebviewWindowOptions field Screen *Screen
+github.com/wailsapp/wails/v3/pkg/application: WebviewWindowOptions field ShowInactive bool
 github.com/wailsapp/wails/v3/pkg/application: WebviewWindowOptions field StartState WindowState
 github.com/wailsapp/wails/v3/pkg/application: WebviewWindowOptions field Title string
 github.com/wailsapp/wails/v3/pkg/application: WebviewWindowOptions field URL string
@@ -555,7 +606,14 @@ github.com/wailsapp/wails/v3/pkg/application: const DialogQuestion = 3
 github.com/wailsapp/wails/v3/pkg/application: const DialogSaveFile = 5
 github.com/wailsapp/wails/v3/pkg/application: const DialogWarning = 1
 github.com/wailsapp/wails/v3/pkg/application: const END OffsetReference = iota [iota=1]
+github.com/wailsapp/wails/v3/pkg/application: const EditCopy EditAction = iota [iota=1]
+github.com/wailsapp/wails/v3/pkg/application: const EditCut EditAction = iota [iota=0]
+github.com/wailsapp/wails/v3/pkg/application: const EditDelete EditAction = iota [iota=6]
 github.com/wailsapp/wails/v3/pkg/application: const EditMenu Role = iota [iota=2]
+github.com/wailsapp/wails/v3/pkg/application: const EditPaste EditAction = iota [iota=2]
+github.com/wailsapp/wails/v3/pkg/application: const EditRedo EditAction = iota [iota=5]
+github.com/wailsapp/wails/v3/pkg/application: const EditSelectAll EditAction = iota [iota=3]
+github.com/wailsapp/wails/v3/pkg/application: const EditUndo EditAction = iota [iota=4]
 github.com/wailsapp/wails/v3/pkg/application: const Environment = 1
 github.com/wailsapp/wails/v3/pkg/application: const ErrorDialogType DialogType = iota [iota=3]
 github.com/wailsapp/wails/v3/pkg/application: const EventsEmit = 0
@@ -846,6 +904,7 @@ github.com/wailsapp/wails/v3/pkg/application: func NewCopyMenuItem() *MenuItem
 github.com/wailsapp/wails/v3/pkg/application: func NewCutMenuItem() *MenuItem
 github.com/wailsapp/wails/v3/pkg/application: func NewDeleteMenuItem() *MenuItem
 github.com/wailsapp/wails/v3/pkg/application: func NewEditMenu() *MenuItem
+github.com/wailsapp/wails/v3/pkg/application: func NewEmbeddedWebView(*WebviewWindow, EmbeddedWebViewOptions) (*EmbeddedWebView, error)
 github.com/wailsapp/wails/v3/pkg/application: func NewFileMenu() *MenuItem
 github.com/wailsapp/wails/v3/pkg/application: func NewFindAndReplaceMenuItem() *MenuItem
 github.com/wailsapp/wails/v3/pkg/application: func NewFindMenuItem() *MenuItem
@@ -928,6 +987,7 @@ github.com/wailsapp/wails/v3/pkg/application: method (*App) Hide()
 github.com/wailsapp/wails/v3/pkg/application: method (*App) NewMenu() *Menu
 github.com/wailsapp/wails/v3/pkg/application: method (*App) OnShutdown(func())
 github.com/wailsapp/wails/v3/pkg/application: method (*App) Quit()
+github.com/wailsapp/wails/v3/pkg/application: method (*App) QuitWithError(error)
 github.com/wailsapp/wails/v3/pkg/application: method (*App) RegisterService(Service)
 github.com/wailsapp/wails/v3/pkg/application: method (*App) Run() error
 github.com/wailsapp/wails/v3/pkg/application: method (*App) SetIcon([]byte)
@@ -980,6 +1040,12 @@ github.com/wailsapp/wails/v3/pkg/application: method (*DialogManager) Question()
 github.com/wailsapp/wails/v3/pkg/application: method (*DialogManager) SaveFile() *SaveFileDialogStruct
 github.com/wailsapp/wails/v3/pkg/application: method (*DialogManager) SaveFileWithOptions(*SaveFileDialogOptions) *SaveFileDialogStruct
 github.com/wailsapp/wails/v3/pkg/application: method (*DialogManager) Warning() *MessageDialog
+github.com/wailsapp/wails/v3/pkg/application: method (*EmbeddedWebView) Close()
+github.com/wailsapp/wails/v3/pkg/application: method (*EmbeddedWebView) EvaluateJavaScript(string, func(string, error)) error
+github.com/wailsapp/wails/v3/pkg/application: method (*EmbeddedWebView) Focus() error
+github.com/wailsapp/wails/v3/pkg/application: method (*EmbeddedWebView) Navigate(string) error
+github.com/wailsapp/wails/v3/pkg/application: method (*EmbeddedWebView) SetHTML(string) error
+github.com/wailsapp/wails/v3/pkg/application: method (*EmbeddedWebView) SetLayout(Rect, []Rect, float64) error
 github.com/wailsapp/wails/v3/pkg/application: method (*EnvironmentManager) GetAccentColor() string
 github.com/wailsapp/wails/v3/pkg/application: method (*EnvironmentManager) HasFocusFollowsMouse() bool
 github.com/wailsapp/wails/v3/pkg/application: method (*EnvironmentManager) Info() EnvironmentInfo
@@ -1181,6 +1247,7 @@ github.com/wailsapp/wails/v3/pkg/application: method (*WebviewWindow) EmitEvent(
 github.com/wailsapp/wails/v3/pkg/application: method (*WebviewWindow) EnableSizeConstraints()
 github.com/wailsapp/wails/v3/pkg/application: method (*WebviewWindow) Error(string, ...any)
 github.com/wailsapp/wails/v3/pkg/application: method (*WebviewWindow) ExecJS(string)
+github.com/wailsapp/wails/v3/pkg/application: method (*WebviewWindow) FilesDropped([]string, int, int, string)
 github.com/wailsapp/wails/v3/pkg/application: method (*WebviewWindow) Flash(bool)
 github.com/wailsapp/wails/v3/pkg/application: method (*WebviewWindow) Focus()
 github.com/wailsapp/wails/v3/pkg/application: method (*WebviewWindow) ForceReload()
@@ -1216,6 +1283,7 @@ github.com/wailsapp/wails/v3/pkg/application: method (*WebviewWindow) OpenDevToo
 github.com/wailsapp/wails/v3/pkg/application: method (*WebviewWindow) PhysicalBounds() Rect
 github.com/wailsapp/wails/v3/pkg/application: method (*WebviewWindow) Position() (int, int)
 github.com/wailsapp/wails/v3/pkg/application: method (*WebviewWindow) Print() error
+github.com/wailsapp/wails/v3/pkg/application: method (*WebviewWindow) ProcessKeyBinding(string) bool
 github.com/wailsapp/wails/v3/pkg/application: method (*WebviewWindow) RegisterHook(events.WindowEventType, func(event *WindowEvent)) func()
 github.com/wailsapp/wails/v3/pkg/application: method (*WebviewWindow) RegisterKeyBinding(string, func(window Window)) *WebviewWindow
 github.com/wailsapp/wails/v3/pkg/application: method (*WebviewWindow) RelativePosition() (int, int)
@@ -1273,6 +1341,7 @@ github.com/wailsapp/wails/v3/pkg/application: method (*WindowManager) GetAll() [
 github.com/wailsapp/wails/v3/pkg/application: method (*WindowManager) GetByID(uint) (Window, bool)
 github.com/wailsapp/wails/v3/pkg/application: method (*WindowManager) GetByName(string) (Window, bool)
 github.com/wailsapp/wails/v3/pkg/application: method (*WindowManager) New() *WebviewWindow
+github.com/wailsapp/wails/v3/pkg/application: method (*WindowManager) NewFluidUIWindow(FluidUIWindowOptions) *WebviewWindow
 github.com/wailsapp/wails/v3/pkg/application: method (*WindowManager) NewNotchWindow(NotchWindowOptions) *NotchWindow
 github.com/wailsapp/wails/v3/pkg/application: method (*WindowManager) NewWithOptions(WebviewWindowOptions) *WebviewWindow
 github.com/wailsapp/wails/v3/pkg/application: method (*WindowManager) OnCreate(func(Window))
@@ -1294,6 +1363,8 @@ github.com/wailsapp/wails/v3/pkg/application: method (Rect) Origin() Point
 github.com/wailsapp/wails/v3/pkg/application: method (Rect) Size() Size
 github.com/wailsapp/wails/v3/pkg/application: method (Screen) Origin() Point
 github.com/wailsapp/wails/v3/pkg/application: method (Service) Instance() any
+github.com/wailsapp/wails/v3/pkg/application: method (WebviewWindowOptions) FitContent(Rect, func(width, height int) (int, int)) (int, int)
+github.com/wailsapp/wails/v3/pkg/application: method (WebviewWindowOptions) SizesToContent() (bool, bool)
 github.com/wailsapp/wails/v3/pkg/application: method (WindowEventContext) DropTargetDetails() *DropTargetDetails
 github.com/wailsapp/wails/v3/pkg/application: method (WindowEventContext) DroppedFiles() []string
 github.com/wailsapp/wails/v3/pkg/application: method (modifier) String() string
@@ -1326,6 +1397,7 @@ github.com/wailsapp/wails/v3/pkg/application: type CallError struct
 github.com/wailsapp/wails/v3/pkg/application: type CallOptions struct
 github.com/wailsapp/wails/v3/pkg/application: type Clipboard struct
 github.com/wailsapp/wails/v3/pkg/application: type ClipboardManager struct
+github.com/wailsapp/wails/v3/pkg/application: type Content interface
 github.com/wailsapp/wails/v3/pkg/application: type Context struct
 github.com/wailsapp/wails/v3/pkg/application: type ContextMenu struct
 github.com/wailsapp/wails/v3/pkg/application: type ContextMenuData struct
@@ -1336,7 +1408,10 @@ github.com/wailsapp/wails/v3/pkg/application: type CustomEvent struct
 github.com/wailsapp/wails/v3/pkg/application: type DialogManager struct
 github.com/wailsapp/wails/v3/pkg/application: type DialogType int
 github.com/wailsapp/wails/v3/pkg/application: type DropTargetDetails struct
+github.com/wailsapp/wails/v3/pkg/application: type EditAction int
 github.com/wailsapp/wails/v3/pkg/application: type ElementDetailsPayload struct
+github.com/wailsapp/wails/v3/pkg/application: type EmbeddedWebView struct
+github.com/wailsapp/wails/v3/pkg/application: type EmbeddedWebViewOptions struct
 github.com/wailsapp/wails/v3/pkg/application: type EnvironmentInfo struct
 github.com/wailsapp/wails/v3/pkg/application: type EnvironmentManager struct
 github.com/wailsapp/wails/v3/pkg/application: type ErrorKind string
@@ -1346,6 +1421,7 @@ github.com/wailsapp/wails/v3/pkg/application: type EventManager struct
 github.com/wailsapp/wails/v3/pkg/application: type EventProcessor struct
 github.com/wailsapp/wails/v3/pkg/application: type FatalError struct
 github.com/wailsapp/wails/v3/pkg/application: type FileFilter struct
+github.com/wailsapp/wails/v3/pkg/application: type FluidUIWindowOptions struct
 github.com/wailsapp/wails/v3/pkg/application: type GlobalShortcutManager struct
 github.com/wailsapp/wails/v3/pkg/application: type HTTPTransport struct
 github.com/wailsapp/wails/v3/pkg/application: type HTTPTransportOption func(*HTTPTransport)
@@ -1383,6 +1459,7 @@ github.com/wailsapp/wails/v3/pkg/application: type MessageProcessor struct
 github.com/wailsapp/wails/v3/pkg/application: type Middleware func(next http.Handler) http.Handler
 github.com/wailsapp/wails/v3/pkg/application: type MobileManager interface
 github.com/wailsapp/wails/v3/pkg/application: type NSVisualEffectMaterial int
+github.com/wailsapp/wails/v3/pkg/application: type NativeContentOptions struct
 github.com/wailsapp/wails/v3/pkg/application: type NativeTabIcon string
 github.com/wailsapp/wails/v3/pkg/application: type NativeTabItem struct
 github.com/wailsapp/wails/v3/pkg/application: type NotchWindow struct
@@ -1456,6 +1533,7 @@ github.com/wailsapp/wails/v3/pkg/application: var DefaultServiceOptions = Servic
 github.com/wailsapp/wails/v3/pkg/application: var Disabled = optional.False
 github.com/wailsapp/wails/v3/pkg/application: var Enabled = optional.True
 github.com/wailsapp/wails/v3/pkg/application: var ErrAutostartNotSupported = errors.New("autostart is not supported on this platform")
+github.com/wailsapp/wails/v3/pkg/application: var ErrNoWebContent = errors.New("this window has no web content")
 github.com/wailsapp/wails/v3/pkg/application: var ErrSecureStorageUnsupported = errors.New("secure storage is not supported on this platform")
 github.com/wailsapp/wails/v3/pkg/application: var ErrStreamClosed = errors.New("wails: stream connection closed")
 github.com/wailsapp/wails/v3/pkg/application: var ErrStreamFull = errors.New("wails: stream send buffer full")

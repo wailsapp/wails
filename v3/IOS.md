@@ -30,6 +30,7 @@ by `//go:build ios`.
 | Window geometry (SetSize/SetPosition/Minimize/...) | Intentional no-ops (apps are fullscreen) |
 | Menus, system tray | Intentional no-ops |
 | Multiple windows | ⚠️ Only the first window is displayed |
+| FluidUI windows (`NewFluidUIWindow`, FluidUI projects) | ✅ Metal, touch and the software keyboard, see [FluidUI windows](#fluidui-windows) |
 | Simulator builds | ✅ `wails3 task ios:run` / `ios:package` |
 | Device builds | ✅ `ios:package IOS_PLATFORM=device` (manual signing) or the generated Xcode project (automatic signing) |
 | App Store submission pipeline | ⚠️ Use the generated Xcode project (`ios:xcode`) for archive/upload |
@@ -155,6 +156,56 @@ OS signals surface as typed application events: `events.IOS.BatteryChanged`,
 `app.Event.OnApplicationEvent(events.Common.BatteryChanged, …)` and read the
 payload (battery level, network type, dark-mode flag, …) from the event
 context. The `mobile` example forwards these to its frontend as `sys:*` events.
+
+## FluidUI windows
+
+A native toolkit project (`wails3 init -t fluid-starter`, or any app built on
+`pkg/fluidui/window`) runs on iOS from the same `main.go`. Build and run it with
+Wake:
+
+```bash
+wails3 build --targets ios/arm64                    # Simulator .app in bin/
+wails3 run --target ios/arm64                       # build, install and launch
+wails3 run --target ios/arm64 --destination device \
+    --device <udid>                                 # a connected device
+```
+
+- The first FluidUI window is the screen. Its view controller has no WKWebView;
+  the content draws in a view kept inside the safe area, and the margins
+  around it take the content's page colour.
+- Frames are drawn with Metal on the main thread, paced by a `CADisplayLink`
+  while something animates. Nothing is drawn while the app is in the
+  background, and the content resumes where it was.
+- Touches reach the toolkit as touches: tap, drag and scroll as on a touch
+  screen. The focused text field is edited with
+  iOS's own text controls: the caret, the selection and its handles, the
+  magnifier, the edit menu and the keyboard are UIKit's, over text the toolkit
+  draws. The software keyboard, a hardware keyboard and input methods all work.
+  The field is kept above the keyboard.
+- A hardware keyboard reaches the content when no text field has it: arrows,
+  Tab, Escape, modifiers and shortcuts such as ⌘C. A trackpad or mouse on an
+  iPad moves the pointer, so things show their hover, and its two-finger or
+  wheel scrolling scrolls as on a Mac.
+- Copy and paste use the system pasteboard (`UIPasteboard`), with the rich
+  formats the toolkit copies. Pasting another app's content asks the person,
+  as iOS does for every app.
+- The status bar is dark or light to show on the page colour, unless the
+  application sets its style. The iPad simulator did not apply this while the
+  window floated over others, and kept the status bar's text white.
+- The content follows the system's appearance (light and dark), Reduce Motion,
+  Increase Contrast, the text size (Dynamic Type), and the language and region,
+  as it changes.
+- VoiceOver reads the content: its text, fields, buttons, toggles, sliders and
+  scroll areas, with their states, in reading order. Activating, adjusting and
+  three-finger scrolling work, VoiceOver follows the content's focus, and the
+  content's announcements are spoken.
+- Files dragged in from another application, such as Files on an iPad, are
+  copied into the app's temporary directory and given to the content
+  (`DropFiles`), where it takes them.
+- Window geometry, title bars, cursors, menus and multiple windows do
+  nothing, as for web windows. Embedded system web views are not yet bridged.
+- iOS applications do not quit: a FluidUI window whose content ends leaves its
+  view controller showing the page colour.
 
 ## Porting an existing desktop app
 

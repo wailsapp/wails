@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "ab2b1700a4fb81fbd719",
+  "sourceFile": "experimental/fluidui/reference/components/label.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "pt",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "6af3ef6ba0a16ed4ddc4ee69436b2029ac0ed2cf60d054bcbcda3cd46eea4016",
+      "machineHash": "6af3ef6ba0a16ed4ddc4ee69436b2029ac0ed2cf60d054bcbcda3cd46eea4016",
+      "machineText": "Exemplo",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:08:52Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "3f34f47f5f17494e0d9ceda49606af2c77957ad31f13c858415b5d01a7560be0",
+      "machineHash": "3f34f47f5f17494e0d9ceda49606af2c77957ad31f13c858415b5d01a7560be0",
+      "machineText": "Este é o código que gerou a imagem acima. Ele retorna um `Element`, que você pode inserir em qualquer lugar da árvore de uma janela que aceite esse elemento.",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:08:52Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:08:52Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "7183f31246d9beaf3fac56fd8bae4d502532c483870ec6936955e410de014058",
+      "targetHash": "7183f31246d9beaf3fac56fd8bae4d502532c483870ec6936955e410de014058",
+      "machineHash": "7183f31246d9beaf3fac56fd8bae4d502532c483870ec6936955e410de014058",
+      "machineText": "NewLabel",
+      "status": "machine-translated",
+      "sourcePreview": "NewLabel",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:08:52Z"
+    },
+    "b0005-heading-01": {
+      "sourceHash": "d141b551814ce467d631823c77a57cb691b4d59fbbe11236cbcc7e89254f3a8e",
+      "targetHash": "d141b551814ce467d631823c77a57cb691b4d59fbbe11236cbcc7e89254f3a8e",
+      "machineHash": "d141b551814ce467d631823c77a57cb691b4d59fbbe11236cbcc7e89254f3a8e",
+      "machineText": "Element.For",
+      "status": "machine-translated",
+      "sourcePreview": "Element.For",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:08:52Z"
+    },
+    "b0006-text-01": {
+      "sourceHash": "74164e8ea205b70e011bc80e23111219773b104c6013ee11a97d2eb5da82fbf0",
+      "targetHash": "f0871bad26379d89814f2bfa4cee754b63df568cf41eafa23a882fa6f78b9958",
+      "machineHash": "f0871bad26379d89814f2bfa4cee754b63df568cf41eafa23a882fa6f78b9958",
+      "machineText": "For faz com que um Label funcione como o rótulo do controle com o ID fornecido: pressionar o rótulo coloca o controle em foco e, no caso de Checkbox, Switch, Radio ou Toggle, ativa-o como se o próprio controle tivesse sido clicado.",
+      "status": "machine-translated",
+      "sourcePreview": "For makes a Label act as the caption of the control with the given ID: pressing the label focuses th…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:08:52Z"
+    },
+    "b0007-text-01": {
+      "sourceHash": "ca8bfb94027d7f9c1730ff43d7147a15cb7a5fe5682c76456e7ac212887b388f",
+      "targetHash": "14dfb3dd6e669f8683146d24099d974822126f688566f6995ce1052e81902fb1",
+      "machineHash": "14dfb3dd6e669f8683146d24099d974822126f688566f6995ce1052e81902fb1",
+      "machineText": "Para consultar esta API em um terminal, execute `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewLabel` usando qualquer um dos nomes acima.",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewLabel`, with…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:08:52Z"
+    },
+    "fm-description": {
+      "sourceHash": "b7802a0593783e302aabd222ab3abd283cd966c299da1577da52f8749b14125f",
+      "targetHash": "148579832b37913d835596ac2ad2be1cffc54755e86a9c49a5109f5e2225c856",
+      "machineHash": "148579832b37913d835596ac2ad2be1cffc54755e86a9c49a5109f5e2225c856",
+      "machineText": "Um rótulo é o nome visível de um controle. Associá-lo ao controle com For faz com que um clique no rótulo coloque o controle em foco e atribui ao controle seu nome acessível.",
+      "status": "machine-translated",
+      "sourcePreview": "A label is the visible name of a control. Linking it with For makes a click on the label focus the c…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:08:52Z"
+    },
+    "fm-title": {
+      "sourceHash": "0e66373f45dcf3dd656151e519f7ee5e3d558d9c22cb87df339bbdd2b6c6a3c1",
+      "targetHash": "0e4e4e5d1e1a7700c2e03e66a46debe2992e5a2a51e3bf52c31bfa790eda634e",
+      "machineHash": "0e4e4e5d1e1a7700c2e03e66a46debe2992e5a2a51e3bf52c31bfa790eda634e",
+      "machineText": "Rótulo",
+      "status": "machine-translated",
+      "sourcePreview": "Label",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:08:52Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "b235b2309b806b874c8b09b2b5a0fe892f912407c2ee8a69f2dfa82fd24c0379",
+      "targetHash": "5df63a4fca07d71662ce3649017fe2fd959cb1aaa97d582e0767b6a2d87dd5f6",
+      "machineHash": "5df63a4fca07d71662ce3649017fe2fd959cb1aaa97d582e0767b6a2d87dd5f6",
+      "machineText": "O rótulo Endereço de e-mail acima de um campo de texto vazio com o placeholder name@example.com",
+      "status": "machine-translated",
+      "sourcePreview": "The label Email address above an empty text input with the placeholder name@example.com",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:08:52Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "b235b2309b806b874c8b09b2b5a0fe892f912407c2ee8a69f2dfa82fd24c0379",
+      "targetHash": "5df63a4fca07d71662ce3649017fe2fd959cb1aaa97d582e0767b6a2d87dd5f6",
+      "machineHash": "5df63a4fca07d71662ce3649017fe2fd959cb1aaa97d582e0767b6a2d87dd5f6",
+      "machineText": "O rótulo Endereço de e-mail acima de um campo de texto vazio com o placeholder name@example.com",
+      "status": "machine-translated",
+      "sourcePreview": "The label Email address above an empty text input with the placeholder name@example.com",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:08:52Z"
+    }
+  }
+}

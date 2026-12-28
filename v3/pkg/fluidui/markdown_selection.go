@@ -1,0 +1,389 @@
+package fluidui
+
+import (
+	"errors"
+	"strings"
+	"unicode/utf8"
+)
+
+// ErrMarkdownSourceUnavailable reports that a selection cannot be copied as
+// Markdown because no source range backs one of its lines. This happens only
+// for documents whose source mapping was not recorded.
+var ErrMarkdownSourceUnavailable = errors.New("markdown source mapping is unavailable for this selection")
+
+func markdownSelectLineForRuns(runs []markdownRun, y, lineHeight float64, brk markdownLineBreak, measure func(string, float64, int, FontFamily) float64, srcStart, srcEnd int, srcOK bool) markdownSelectLine {
+	line := markdownSelectLine{y: y, h: lineHeight, breakKind: brk, srcStart: srcStart, srcEnd: srcEnd, srcOK: srcOK}
+	var text strings.Builder
+	for _, run := range runs {
+		if run.text == "" {
+			continue
+		}
+		if len(line.boundaries) == 0 {
+			line.boundaries = append(line.boundaries, run.x)
+		}
+		prefix := ""
+		for _, r := range run.text {
+			text.WriteRune(r)
+			prefix += string(r)
+			line.boundaries = append(line.boundaries, run.x+measure(prefix, run.size, run.weight, run.family))
+		}
+	}
+	line.text = text.String()
+	if len(line.boundaries) == 0 {
+		line.boundaries = append(line.boundaries, 0)
+	}
+	return line
+}
+
+func markdownSelectLineForCode(text string, x, y, lineHeight float64, brk markdownLineBreak, measure func(string, float64, int, FontFamily) float64, srcStart, srcEnd int, srcOK bool) markdownSelectLine {
+	line := markdownSelectLine{y: y, h: lineHeight, text: text, breakKind: brk, srcStart: srcStart, srcEnd: srcEnd, srcOK: srcOK}
+	line.boundaries = make([]float64, 0, utf8.RuneCountInString(text)+1)
+	line.boundaries = append(line.boundaries, x)
+	prefix := ""
+	for _, r := range text {
+		prefix += string(r)
+		line.boundaries = append(line.boundaries, x+measure(prefix, 13, 400, MonospaceFont))
+	}
+	return line
+}
+
+// Selection returns the anchor and active caret as rune offsets into the
+// flattened plain text of the document.
+func (v *MarkdownView) Selection() (anchor, caret int) {
+	if v.layout == nil {
+		return 0, 0
+	}
+	return v.selectionBounds()
+}
+
+// SetSelection places the anchor and active caret. Offsets are clamped to the
+// current plain text. Selection requires an already measured document; call it
+// after layout or from an event callback.
+func (v *MarkdownView) SetSelection(anchor, caret int) {
+	v.selAnchor, v.selCaret = anchor, caret
+	v.selHasGoal = false
+	v.clampSelection()
+}
+
+// SelectAll selects the complete plain text of the document.
+func (v *MarkdownView) SelectAll() {
+	if v.layout == nil {
+		return
+	}
+	v.selAnchor, v.selCaret = 0, utf8.RuneCountInString(v.layout.text)
+	v.selHasGoal = false
+}
+
+// SelectedText returns the selected text in document order. Soft-wrapped
+// visual lines are joined; hard breaks and block boundaries remain newlines.
+func (v *MarkdownView) SelectedText() string {
+	if v.layout == nil {
+		return ""
+	}
+	start, end := v.selectionBounds()
+	if start == end {
+		return ""
+	}
+	runes := []rune(v.layout.text)
+	return string(runes[start:end])
+}
+
+// SelectedMarkdown returns the original normalised Markdown covering the
+// selected visual lines. Partial selections expand to the whole source block
+// that backs each touched line, so the result is always valid Markdown. The
+// boolean is false when any touched line lacks a source range.
+func (v *MarkdownView) SelectedMarkdown() (string, bool) {
+	if v.layout == nil {
+		return "", true
+	}
+	start, end := v.selectionBounds()
+	if start == end {
+		return "", true
+	}
+	srcStart, srcEnd := -1, -1
+	for _, line := range v.layout.selectLines {
+		lineStart := line.start
+		lineEnd := lineStart + utf8.RuneCountInString(line.text)
+		if lineEnd <= lineStart || end <= lineStart || start >= lineEnd {
+			continue
+		}
+		if !line.srcOK {
+			return "", false
+		}
+		if srcStart < 0 || line.srcStart < srcStart {
+			srcStart = line.srcStart
+		}
+		if line.srcEnd > srcEnd {
+			srcEnd = line.srcEnd
+		}
+	}
+	if srcStart < 0 || srcEnd <= srcStart {
+		return "", true
+	}
+	srcStart = max(0, min(srcStart, len(v.document.source)))
+	srcEnd = max(srcStart, min(srcEnd, len(v.document.source)))
+	return v.document.source[srcStart:srcEnd], true
+}
+
+// CopySelection writes the selected plain text to the host clipboard. An empty
+// selection leaves the clipboard unchanged. The viewer never writes HTML.
+func (v *MarkdownView) CopySelection() error {
+	text := v.SelectedText()
+	if text == "" {
+		return nil
+	}
+	if v.ui == nil || v.ui.Clipboard == nil {
+		return ErrClipboardUnavailable
+	}
+	return v.ui.Clipboard.WriteText(text)
+}
+
+// CopyMarkdownSelection writes the original Markdown for the touched blocks to
+// the host clipboard when source mapping is available.
+func (v *MarkdownView) CopyMarkdownSelection() error {
+	source, ok := v.SelectedMarkdown()
+	if !ok {
+		return ErrMarkdownSourceUnavailable
+	}
+	if source == "" {
+		return nil
+	}
+	if v.ui == nil || v.ui.Clipboard == nil {
+		return ErrClipboardUnavailable
+	}
+	return v.ui.Clipboard.WriteText(source)
+}
+
+func (v *MarkdownView) resetSelection() {
+	v.selAnchor, v.selCaret = 0, 0
+	v.selGoalX, v.selHasGoal = 0, false
+	v.selPressed, v.selDragging = false, false
+}
+
+func (v *MarkdownView) clampSelection() {
+	if v.layout == nil {
+		v.resetSelection()
+		return
+	}
+	length := utf8.RuneCountInString(v.layout.text)
+	v.selAnchor = min(max(0, v.selAnchor), length)
+	v.selCaret = min(max(0, v.selCaret), length)
+}
+
+func (v *MarkdownView) selectionBounds() (start, end int) {
+	v.clampSelection()
+	return min(v.selAnchor, v.selCaret), max(v.selAnchor, v.selCaret)
+}
+
+func (v *MarkdownView) selectionAt(x, y float64) int {
+	if v.layout == nil || len(v.layout.selectLines) == 0 {
+		return 0
+	}
+	lines := v.layout.selectLines
+	index := len(lines) - 1
+	for i := range lines {
+		if y < lines[i].y+lines[i].h {
+			index = i
+			break
+		}
+	}
+	line := &lines[index]
+	return line.start + markdownNearestBoundary(line.boundaries, x)
+}
+
+func markdownNearestBoundary(boundaries []float64, x float64) int {
+	if len(boundaries) == 0 {
+		return 0
+	}
+	if x <= boundaries[0] {
+		return 0
+	}
+	for i := 1; i < len(boundaries); i++ {
+		if x < (boundaries[i-1]+boundaries[i])/2 {
+			return i - 1
+		}
+	}
+	return len(boundaries) - 1
+}
+
+func markdownBoundaryX(line markdownSelectLine, index int) float64 {
+	if len(line.boundaries) == 0 {
+		return 0
+	}
+	index = min(max(0, index), len(line.boundaries)-1)
+	return line.boundaries[index]
+}
+
+func (v *MarkdownView) linePosition(offset int) (index, boundary int) {
+	if v.layout == nil || len(v.layout.selectLines) == 0 {
+		return 0, 0
+	}
+	lines := v.layout.selectLines
+	for i := range lines {
+		length := utf8.RuneCountInString(lines[i].text)
+		start := lines[i].start
+		if offset <= start+length {
+			return i, min(max(0, offset-start), length)
+		}
+		if i+1 < len(lines) && offset < lines[i+1].start {
+			return i, length
+		}
+	}
+	last := len(lines) - 1
+	return last, utf8.RuneCountInString(lines[last].text)
+}
+
+func (v *MarkdownView) setCaret(offset int, extend bool) {
+	if !extend {
+		v.selAnchor = offset
+	}
+	v.selCaret = offset
+	v.clampSelection()
+}
+
+func (v *MarkdownView) moveCaretVertical(delta int, extend bool) {
+	if v.layout == nil || len(v.layout.selectLines) == 0 {
+		return
+	}
+	index, boundary := v.linePosition(v.selCaret)
+	if !extend {
+		v.selAnchor = v.selCaret
+	}
+	if !v.selHasGoal {
+		v.selGoalX = markdownBoundaryX(v.layout.selectLines[index], boundary)
+		v.selHasGoal = true
+	}
+	target := min(max(0, index+delta), len(v.layout.selectLines)-1)
+	line := v.layout.selectLines[target]
+	v.setCaret(line.start+markdownNearestBoundary(line.boundaries, v.selGoalX), extend)
+}
+
+func (v *MarkdownView) key(ui *UI, w *Widget, key Key, mods Modifiers) bool {
+	if v.layout == nil || v.content == nil || w.ID != v.content.ID || ui.focused != w.ID {
+		return false
+	}
+	if mods.Control || mods.Meta {
+		switch key {
+		case KeyA:
+			if mods.Shift || mods.Alt {
+				return false
+			}
+			v.SelectAll()
+			return true
+		case KeyC:
+			var err error
+			if mods.Shift {
+				err = v.CopyMarkdownSelection()
+			} else {
+				err = v.CopySelection()
+			}
+			if err != nil {
+				ui.emit(w, ClipboardError, err)
+			}
+			return true
+		}
+	}
+	length := utf8.RuneCountInString(v.layout.text)
+	switch key {
+	case KeyLeft, KeyRight:
+		start, end := v.selectionBounds()
+		position := v.selCaret
+		if !mods.Shift && start != end {
+			position = start
+			if key == KeyRight {
+				position = end
+			}
+			v.setCaret(position, false)
+			v.selHasGoal = false
+			return true
+		}
+		if key == KeyLeft {
+			position--
+		} else {
+			position++
+		}
+		v.setCaret(min(max(0, position), length), mods.Shift)
+		v.selHasGoal = false
+		return true
+	case KeyUp, KeyDown, KeyPageUp, KeyPageDown:
+		delta := 1
+		switch key {
+		case KeyUp:
+			delta = -1
+		case KeyPageUp:
+			delta = -10
+		case KeyPageDown:
+			delta = 10
+		}
+		v.moveCaretVertical(delta, mods.Shift)
+		return true
+	case KeyHome, KeyEnd:
+		start, end := v.selectionBounds()
+		if !mods.Shift && start != end {
+			v.setCaret(start, false)
+			if key == KeyEnd {
+				v.setCaret(end, false)
+			}
+			v.selHasGoal = false
+			return true
+		}
+		position := 0
+		if key == KeyEnd {
+			position = length
+		}
+		if !(mods.Control || mods.Meta) {
+			index, _ := v.linePosition(v.selCaret)
+			line := v.layout.selectLines[index]
+			if key == KeyHome {
+				position = line.start
+			} else {
+				position = line.start + utf8.RuneCountInString(line.text)
+			}
+		}
+		v.setCaret(position, mods.Shift)
+		v.selHasGoal = false
+		return true
+	case KeyEscape:
+		v.selAnchor = v.selCaret
+		v.selHasGoal = false
+		return true
+	}
+	return false
+}
+
+func (v *MarkdownView) paintSelection(r *Renderer, origin Rect) {
+	if v.layout == nil {
+		return
+	}
+	start, end := v.selectionBounds()
+	if start == end {
+		return
+	}
+	for _, line := range v.layout.selectLines {
+		lineStart := line.start
+		lineEnd := lineStart + utf8.RuneCountInString(line.text)
+		if lineEnd <= lineStart || end <= lineStart || start >= lineEnd {
+			continue
+		}
+		a := max(start, lineStart) - lineStart
+		b := min(end, lineEnd) - lineStart
+		x1, x2 := markdownBoundaryX(line, a), markdownBoundaryX(line, b)
+		if x2 <= x1 {
+			continue
+		}
+		r.Fill(Rect{X: origin.X + x1, Y: origin.Y + line.y, W: x2 - x1, H: line.h}, 0, alpha(r.Theme.Primary, .24))
+	}
+}
+
+func (v *MarkdownView) paintCaret(r *Renderer, origin Rect) {
+	if v.layout == nil || v.content == nil || v.ui == nil || v.ui.focused != v.content.ID {
+		return
+	}
+	index, boundary := v.linePosition(v.selCaret)
+	if index < 0 || index >= len(v.layout.selectLines) {
+		return
+	}
+	line := v.layout.selectLines[index]
+	x := markdownBoundaryX(line, boundary)
+	r.Fill(Rect{X: origin.X + x, Y: origin.Y + line.y + 2, W: 1, H: max(1, line.h-4)}, 0, r.Theme.Primary)
+}

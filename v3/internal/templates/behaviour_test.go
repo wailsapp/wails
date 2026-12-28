@@ -111,6 +111,8 @@ func installOptions(template, dir string) *flags.Init {
 }
 
 func TestBuiltInTemplateCatalogue(t *testing.T) {
+	// The web templates, as a user with FluidUI off sees them.
+	t.Setenv(features.FluidUIEnv, "0")
 	var b strings.Builder
 	for _, template := range GetDefaultTemplates() {
 		assert.True(t, ValidTemplateName(template.Name))
@@ -126,6 +128,8 @@ func TestBuiltInTemplateCatalogue(t *testing.T) {
 }
 
 func TestInstallEveryBuiltInTemplate(t *testing.T) {
+	// The web templates, as a user with FluidUI off sees them.
+	t.Setenv(features.FluidUIEnv, "0")
 	unsetWake(t)
 	pinDevBuild(t)
 	for _, template := range GetDefaultTemplates() {
@@ -135,7 +139,8 @@ func TestInstallEveryBuiltInTemplate(t *testing.T) {
 			t.Chdir(root)
 			options := installOptions(template.Name, root)
 			options.UseInterfaces = true
-			require.NoError(t, Install(options))
+			_, err := Install(options)
+			require.NoError(t, err)
 			project := filepath.Join(root, "My App")
 			assert.Equal(t, project, options.ProjectDir)
 			compareSnapshot(t, golden, manifest(t, project))
@@ -150,7 +155,8 @@ func TestInstallWithWakeOmitsLegacyTaskfile(t *testing.T) {
 	t.Chdir(root)
 	options := installOptions("vanilla", ".")
 	options.TemplateFromDefaults, options.UseInterfacesFromDefaults = true, true
-	require.NoError(t, Install(options))
+	_, err := Install(options)
+	require.NoError(t, err)
 	assert.NoFileExists(t, filepath.Join(root, "My App", "Taskfile.yml"))
 }
 
@@ -161,15 +167,18 @@ func TestInstallErrors(t *testing.T) {
 
 	require.NoError(t, os.MkdirAll(filepath.Join(root, "My App"), 0o755))
 	require.NoError(t, os.WriteFile(filepath.Join(root, "My App", "keep"), nil, 0o644))
-	err := Install(installOptions("vanilla", root))
-	assert.ErrorContains(t, err, "already exists and is not empty")
+	install := func(options *flags.Init) error {
+		_, err := Install(options)
+		return err
+	}
+	assert.ErrorContains(t, install(installOptions("vanilla", root)), "already exists and is not empty")
 
 	// A broken local template.
 	require.NoError(t, os.MkdirAll("broken", 0o755))
-	assert.ErrorContains(t, Install(installOptions("broken", t.TempDir())), "no template.yaml or template.json")
+	assert.ErrorContains(t, install(installOptions("broken", t.TempDir())), "no template.yaml or template.json")
 
 	// Neither built in, nor local, nor an acceptable remote URL.
-	assert.ErrorContains(t, Install(installOptions("-rejected", t.TempDir())), "must not start with '-'")
+	assert.ErrorContains(t, install(installOptions("-rejected", t.TempDir())), "must not start with '-'")
 }
 
 func TestLocalTemplateWithoutFrontend(t *testing.T) {
@@ -181,7 +190,8 @@ func TestLocalTemplateWithoutFrontend(t *testing.T) {
 	root := t.TempDir()
 	t.Chdir(root)
 	options := installOptions(source, root)
-	require.NoError(t, Install(options))
+	_, err := Install(options)
+	require.NoError(t, err)
 	project := filepath.Join(root, "My App")
 	data, err := os.ReadFile(filepath.Join(project, "info.txt"))
 	require.NoError(t, err)

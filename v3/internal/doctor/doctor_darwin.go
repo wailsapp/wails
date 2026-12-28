@@ -35,7 +35,7 @@ func getInfo() (map[string]string, bool) {
 	return result, ok
 }
 
-func checkPlatformDependencies(result map[string]string, ok *bool) {
+func checkPlatformDependencies(result map[string]string, ok *bool, native bool) {
 
 	// Check for xcode command line tools
 	output, err := exec.Command("xcode-select", "-v").Output()
@@ -49,7 +49,7 @@ func checkPlatformDependencies(result map[string]string, ok *bool) {
 	}
 	result["Xcode cli tools"] = cliToolsVersion
 
-	checkCommonDependencies(result, ok)
+	checkCommonDependencies(result, ok, native)
 
 	// Check for nsis
 	nsisVersion := []byte("Not Installed. Install with `brew install makensis`.")

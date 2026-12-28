@@ -211,16 +211,16 @@
       "updatedAt": "2026-10-25T21:50:44Z"
     },
     "b0018-text-01": {
-      "sourceHash": "8fbdd2427e630e82f603b23588f28106196db80e4e1491cafb98faeab9333a9e",
-      "targetHash": "c52c11b106e60d824584abf0e5ba8e43d6d7dcbd2d9c23a4b7a558b48a05806d",
-      "machineHash": "c52c11b106e60d824584abf0e5ba8e43d6d7dcbd2d9c23a4b7a558b48a05806d",
-      "machineText": "Todos os destinos exigem Go 1.26 ou posterior para desenvolvimento. O suporte a Android e iOS continua experimental e está fora do contrato de compatibilidade estável para desktops.",
+      "sourceHash": "5e30f21b6ce8b3f9f62aeb17e6efaa60398a13a5f4ec7b91ae9b92f5aed7ac8a",
+      "targetHash": "3018c037db6bb134aa3ec5c923c541bfdabe8177338881ce7ca3aa9ba9f3555a",
+      "machineHash": "3018c037db6bb134aa3ec5c923c541bfdabe8177338881ce7ca3aa9ba9f3555a",
+      "machineText": "Todos os destinos exigem Go 1.26 ou posterior para desenvolvimento. Android e iOS têm suporte a partir da versão v3.2.0.",
       "status": "machine-translated",
-      "sourcePreview": "All targets require Go 1.26 or later for development. Android and iOS support remains experimental a…",
+      "sourcePreview": "All targets require Go 1.26 or later for development. Android and iOS are supported from v3.2.0.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:50:44Z"
+      "updatedAt": "2026-12-22T09:02:30Z"
     },
     "b0019-heading-01": {
       "sourceHash": "7aad44b6e5937d7791a08b63d897581eee3f061ffec55566fa1dcff2a5e15b31",

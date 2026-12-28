@@ -5,11 +5,6 @@ slug: "guides/mobile/android"
 sourcePath: "guides/mobile/android.md"
 ---
 
-@note{type="caution" title="Fonctionnalité expérimentale"}
-La prise en charge d’Android est expérimentale et peut évoluer dans les prochaines versions.
-
-@end
-
 @note{type="tip"}
 Vous découvrez le développement mobile avec Wails ? Commencez par [Votre première application mobile →](/guides/mobile/first-mobile-app/) pour suivre un guide pas à pas, puis revenez ici pour consulter la référence complète.
 

@@ -135,6 +135,10 @@ func publicPackageDirs(t *testing.T) []string {
 			return err
 		}
 		name := entry.Name()
+		// FluidUI and its data package are experiments whose API is not frozen.
+		if rel, _ := filepath.Rel(moduleRoot, path); rel == filepath.Join("pkg", "fluidui") || rel == filepath.Join("pkg", "data") {
+			return filepath.SkipDir
+		}
 		if name == "internal" || name == "testdata" || name == "node_modules" ||
 			strings.HasPrefix(name, ".") || strings.HasPrefix(name, "_") {
 			return filepath.SkipDir

@@ -1,4 +1,4 @@
-//go:build linux && purego && !gtk3 && !android && !server
+//go:build linux && (purego || fluidui) && !gtk3 && !android && !server
 
 package application
 
@@ -12,6 +12,7 @@ package application
 import (
 	"runtime"
 	"sync"
+	"sync/atomic"
 	"unsafe"
 
 	"github.com/ebitengine/purego"
@@ -77,8 +78,18 @@ var dispatchCallbackPtr = purego.NewCallback(func(data uintptr) uintptr {
 	return gSourceRemove
 })
 
+// dispatchPriority is the priority of main-thread dispatch: g_idle_add's, until an
+// application has native content. Native GPU frame clocks can keep GTK's redraw
+// priority continuously ready, and window commands and shutdown must not wait for an
+// idle frame, so then it is G_PRIORITY_DEFAULT.
+var dispatchPriority atomic.Int32
+
+const gPriorityDefaultIdle = 200
+
+func init() { dispatchPriority.Store(gPriorityDefaultIdle) }
+
 func dispatchOnMainThread(id uint) {
-	g_idle_add(dispatchCallbackPtr, uintptr(id))
+	g_idle_add_full(dispatchPriority.Load(), dispatchCallbackPtr, uintptr(id), 0)
 }
 
 // Signal handling (SA_ONSTACK fix, port of install_signal_handlers)
@@ -324,6 +335,10 @@ func setupWindowEventControllers(window, webview uintptr, winID uintptr) {
 	gtk_widget_add_controller(window, focusController)
 	signalConnect(focusController, "enter", handleFocusEnterPtr, winID)
 	signalConnect(focusController, "leave", handleFocusLeavePtr, winID)
+
+	if webview == 0 {
+		return
+	}
 
 	// Click gesture for webview (button press/release)
 	clickGesture := gtk_gesture_click_new()

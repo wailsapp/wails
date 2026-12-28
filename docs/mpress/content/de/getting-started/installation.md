@@ -73,7 +73,7 @@ Unter Linux sind die üblichen `gcc`-Build-Werkzeuge sowie `gtk4` und `webkitgtk
 Führe die folgenden Befehle aus, um die Wails CLI mithilfe von Go Modules zu installieren:
 
 ```shell
-go install -v github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0
+go install -v github.com/wailsapp/wails/v3/cmd/wails3@latest
 ```
 
 Führe die folgenden Befehle aus, wenn du die neueste Entwicklungsversion installieren möchtest:

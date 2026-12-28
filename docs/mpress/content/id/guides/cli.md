@@ -116,7 +116,7 @@ wails3 build -tags gtk3,customtag
 wails3 build -tags purego
 ```
 
-Tag diteruskan sebagai `EXTRA_TAGS` ke Taskfile yang mendasarinya. Menetapkan `WAILS_PUREGO=1` akan menambahkan tag `purego` ke `build`, `package`, dan `dev` tanpa flag; lihat [build tanpa CGO](/experimental/#cgo-free-builds-purego).
+Tag diteruskan sebagai `EXTRA_TAGS` ke Taskfile yang mendasarinya. Menetapkan `WAILS_PUREGO=1` akan menambahkan tag `purego` ke `build`, `package`, dan `dev` tanpa flag; lihat [Build tanpa CGO](/experimental/purego/).
 
 @note{type="info"}
 Ini setara dengan menjalankan `wails3 task build`, yang akan menjalankan tugas `build` dalam Taskfile utama proyek. Semua variabel CLI yang diberikan kepada `build` diteruskan ke tugas yang mendasarinya. Anda dapat menyesuaikan proses build dengan mengedit file `Taskfile.yml`.
@@ -509,7 +509,7 @@ wails3 tool checkport [flags]
 | --- | --- | --- |
 | `-u` | URL yang akan diperiksa |  |
 | `-h` | Host yang akan diperiksa | `localhost` |
-| `-p` | Port yang akan diperiksa (wajib tanpa `-u`) |  |
+| `-p` | Port yang akan diperiksa (wajib jika tanpa `-u`) |  |
 
 ### `tool watcher`
 
@@ -669,7 +669,7 @@ Perintah pembaruan mengelola instalasi CLI dan aset proyek.
 
 ### `update`
 
-Memperbarui CLI yang sedang berjalan langsung di tempatnya, termasuk instalasi di luar direktori biner Go default.
+Memperbarui CLI yang sedang berjalan secara langsung, termasuk instalasi di luar direktori biner Go default.
 
 ```bash
 wails3 update          # Stay on the installed stable/nightly channel
@@ -677,11 +677,11 @@ wails3 update -nightly # Switch to nightly
 wails3 update -stable  # Switch to stable
 ```
 
-Versi stabil secara default menerima pembaruan stabil. Versi dengan sufiks prarilis (termasuk build beta, RC, dan dev) secara default menerima pembaruan nightly, yang menggunakan tag `vX.Y.0-nightly.DATE` terbaru. Kedua flag kanal tidak dapat digabungkan. Beralih kanal secara eksplisit dapat memasang versi yang lebih rendah; pembaruan otomatis tidak pernah menurunkan versi. Jika kanal tidak tersedia, perintah menampilkan galat tanpa mengubah CLI yang terpasang.
+Versi stabil secara default menggunakan pembaruan stabil. Versi dengan sufiks prarilis (termasuk build beta, RC, dan dev) secara default menggunakan pembaruan nightly, yang memakai tag `vX.Y.0-nightly.DATE` terbaru. Kedua flag kanal tidak dapat digabungkan. Beralih kanal secara eksplisit dapat menginstal versi yang lebih rendah; pembaruan otomatis tidak pernah menurunkan versi. Kanal yang tidak tersedia menghasilkan galat tanpa mengubah CLI yang terinstal.
 
-Perintah ini memerlukan Go dan akses tulis ke direktori instalasi CLI. Perintah ini membangun berkas pengganti di direktori sementara di samping berkas yang dapat dieksekusi, mempertahankan izin, lalu mengganti berkas aslinya. Menjalankan melalui symlink akan memperbarui targetnya. Jika build gagal, berkas asli tetap utuh. Di Windows, penggantian mengganti nama image yang sedang berjalan dan mengembalikannya jika pemasangan biner baru gagal; cadangan yang terkunci dibersihkan oleh pembaruan berikutnya.
+Perintah ini memerlukan Go dan akses tulis ke direktori instalasi CLI. Perintah ini membuat pengganti dalam direktori sementara di samping berkas yang dapat dieksekusi, mempertahankan izin, lalu mengganti berkas asli. Jika dijalankan melalui symlink, perintah ini memperbarui target symlink tersebut. Build yang gagal tidak mengubah berkas asli yang dapat dieksekusi. Di Windows, proses penggantian mengubah nama image yang sedang berjalan, lalu melakukan rollback jika instalasi biner baru gagal; cadangan yang terkunci akan dibersihkan oleh pembaruan berikutnya.
 
-Perintah ini memperbarui instalasi CLI. Perbarui dependensi Wails proyek Anda secara terpisah jika diperlukan. Subperintah `update cli` dan `update build-assets` tetap tersedia.
+Tindakan ini memperbarui instalasi CLI. Perbarui dependensi Wails proyek Anda secara terpisah bila diperlukan. Subperintah `update cli` dan `update build-assets` tetap tersedia.
 
 ### `update cli`
 
@@ -736,7 +736,7 @@ Perintah utilitas menyediakan pintasan praktis untuk tugas umum. Gunakan perinta
 
 ### `docs`
 
-Membuka dokumentasi Wails di peramban bawaan Anda.
+Membuka situs web dokumentasi di peramban default Anda. Perintah ini tidak menerima flag dan tidak menyajikan dokumentasi dari komputer Anda.
 
 ```bash
 wails3 docs
@@ -752,7 +752,7 @@ wails3 releasenotes [flags]
 
 #### Flag
 
-| Flag | Deskripsi | Bawaan |
+| Flag | Flag | Default |
 | --- | --- | --- |
 | `-v` | Versi yang catatan rilisnya akan ditampilkan |  |
 | `-n` | Nonaktifkan keluaran berwarna | `false` |

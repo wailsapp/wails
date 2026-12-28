@@ -17,7 +17,7 @@ We'll use **GitHub Releases** as the update source because it's free and require
 
 @note{type="tip" title="Prerequisites"}
 - Go 1.26 or newer
-- `wails3` CLI installed (`go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0`)
+- `wails3` CLI installed (`go install github.com/wailsapp/wails/v3/cmd/wails3@latest`)
 - A GitHub repository you can push releases to
 - Familiarity with the [QR Code Service tutorial](/tutorials/01-creating-a-service/) is helpful but not required
 

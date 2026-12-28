@@ -18,6 +18,9 @@ import (
 
 func TestGeneratedLegacyTemplatesMigrateWithoutBuilding(t *testing.T) {
 	for _, template := range templates.GetDefaultTemplates() {
+		if templates.IsNative(template.Name) {
+			continue // Native templates supply their own scaffold.
+		}
 		t.Run(template.Name, func(t *testing.T) {
 			t.Chdir(t.TempDir())
 			t.Setenv("XDG_CONFIG_HOME", t.TempDir())

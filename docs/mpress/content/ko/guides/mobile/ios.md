@@ -5,11 +5,6 @@ slug: "guides/mobile/ios"
 sourcePath: "guides/mobile/ios.md"
 ---
 
-@note{type="caution" title="실험적 기능"}
-iOS 지원은 실험적이며 향후 릴리스에서 변경될 수 있습니다.
-
-@end
-
 @note{type="tip"}
 Wails로 모바일 개발을 처음 시작하시나요? 단계별 안내인 [첫 번째 모바일 앱 →](/guides/mobile/first-mobile-app/)부터 살펴본 다음, 전체 참조 문서를 보려면 이 페이지로 돌아오세요.
 
@@ -46,7 +41,7 @@ wails3 task ios:xcode       # open the generated Xcode project
 ## 패키징
 
 ```bash
-wails3 task ios:package             # production .app for the simulator
+wails3 task ios:package             # production bin/<name>-ios.app for the simulator
 wails3 task ios:deploy-simulator    # install + launch it
 ```
 
@@ -177,4 +172,4 @@ const info = await IOS.Device.Info();
 
 - 데스크톱 코드는 변경 없이 iOS용으로 빌드되며, 창, 메뉴 및 시스템 트레이 호출은 아무 작업도 수행하지 않습니다.
 - 파일 저장 대화 상자 대신 앱의 샌드박스에 파일을 쓴 후 공유하는 방식을 사용하세요.
-- 프런트엔드를 반응형으로 설계하세요. 안전 영역은 자동으로 처리됩니다.
+- 프런트엔드를 반응형으로 설계하세요. 기본적으로 페이지는 안전 영역 안에 유지됩니다. 화면을 가득 채우려면 표준 템플릿과 마찬가지로 viewport 메타 태그에 `viewport-fit=cover`을 추가하고, `env(safe-area-inset-*)`을 사용하여 콘텐츠가 노치와 겹치지 않도록 하세요.

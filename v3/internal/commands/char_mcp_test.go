@@ -20,6 +20,7 @@ import (
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	"github.com/wailsapp/wails/v3/internal/features"
 )
 
 // The MCP server re-executes its own binary for jobs. Intercept that here so
@@ -51,6 +52,7 @@ func init() {
 func charMCPSession(t *testing.T, root string) (*mcpServer, *mcp.ClientSession) {
 	t.Helper()
 	t.Setenv("CHAR_MCP_CHILD", "1")
+	t.Setenv(features.FluidUIEnv, "0")
 	ctx, cancel := context.WithCancel(context.Background())
 	t.Cleanup(cancel)
 	server := &mcpServer{root: root, token: "secret", jobs: newMCPJobs(), ctx: ctx}

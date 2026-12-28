@@ -451,6 +451,43 @@ func TestHeadlessWindowLargeEventPayload(t *testing.T) {
 	}
 }
 
+// A page that reloads while the store is full must still free what the old page
+// left behind, although no further payload can be parked.
+func TestHeadlessWindowReloadFreesPayloadsWhenStoreIsFull(t *testing.T) {
+	h := newWinHarness(t)
+	w := h.window(WebviewWindowOptions{Name: "w"})
+	setRuntimeLoaded(w, true)
+	store := h.app.eventPayloads
+	if _, ok := store.put(w.ID(), make([]byte, eventPayloadStoreMaxBytes)); !ok {
+		t.Fatal("could not fill the store")
+	}
+	other, _ := store.put(w.ID()+1, nil)
+
+	w.HandleMessage("wails:runtime:ready")
+
+	var path string
+	for _, call := range h.rec.Take() {
+		if found := payloadIDPattern.FindString(call); found != "" {
+			path = found
+		}
+	}
+	if path == "" {
+		t.Fatal("the new page was not told to fetch anything")
+	}
+	if store.bytes != eventPayloadStoreMaxBytes {
+		t.Error("payloads were freed before the page got to them")
+	}
+	if _, ok := store.take(strings.TrimPrefix(path, eventPayloadPath), w.ID()); !ok {
+		t.Fatal("nothing parked at the path")
+	}
+	if store.bytes != 0 || store.hasParked(w.ID()) {
+		t.Errorf("%d bytes still parked", store.bytes)
+	}
+	if _, ok := store.take(other, 0); !ok {
+		t.Error("another window's payload was freed")
+	}
+}
+
 func TestHeadlessWindowEventQueueStopsWhenDestroyed(t *testing.T) {
 	h := newWinHarness(t)
 	w := h.window(WebviewWindowOptions{Name: "w"})

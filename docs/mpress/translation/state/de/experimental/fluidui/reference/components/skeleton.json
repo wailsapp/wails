@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "0e81956092a547b96fef",
+  "sourceFile": "experimental/fluidui/reference/components/skeleton.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "de",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "2071c7736acd16f6cea3727d3b7ecde53f4c2e97b421f3550248e19d7309c636",
+      "machineHash": "2071c7736acd16f6cea3727d3b7ecde53f4c2e97b421f3550248e19d7309c636",
+      "machineText": "Beispiel",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:21:02Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "901baeacace4c1f554510f0581df124b471be7bf8d8c33a0f71b43137c862c46",
+      "machineHash": "901baeacace4c1f554510f0581df124b471be7bf8d8c33a0f71b43137c862c46",
+      "machineText": "Mit diesem Code wurde die obige Abbildung erstellt. Er gibt ein `Element` zurück, das überall dort verwendet werden kann, wo der Baum eines Fensters ein solches Element akzeptiert.",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:21:02Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:21:02Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "0e3e27de2a8a57cf99581e12063feec058dc762a5d3bd0606b481d68a602b222",
+      "targetHash": "0e3e27de2a8a57cf99581e12063feec058dc762a5d3bd0606b481d68a602b222",
+      "machineHash": "0e3e27de2a8a57cf99581e12063feec058dc762a5d3bd0606b481d68a602b222",
+      "machineText": "NewSkeleton",
+      "status": "machine-translated",
+      "sourcePreview": "NewSkeleton",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:21:02Z"
+    },
+    "b0005-text-01": {
+      "sourceHash": "b6e0638578916dac72179d408bb60f00ef5248a5015cbd594bb9da7fe09484b4",
+      "targetHash": "b884ebbff7f35fd076293533d8921aa232add3aef59fa8d8856a81c5f23052e1",
+      "machineHash": "b884ebbff7f35fd076293533d8921aa232add3aef59fa8d8856a81c5f23052e1",
+      "machineText": "Um diese API in einem Terminal anzuzeigen, führe `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewSkeleton` mit einem beliebigen der oben genannten Namen aus.",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewSkeleton`, w…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:21:02Z"
+    },
+    "fm-description": {
+      "sourceHash": "1507e9d70c796f83c3eb8f648bbd77f18dff82c92ae087562a3c657df636908c",
+      "targetHash": "47789686b2276136b011cab585c9ad5e677e2aee46c49369ea7ad8a9f55b6464",
+      "machineHash": "47789686b2276136b011cab585c9ad5e677e2aee46c49369ea7ad8a9f55b6464",
+      "machineText": "Ein Platzhalter ist ein hellgrauer Block, der den Platz für noch zu ladende Inhalte freihält, damit die Seite beim Erscheinen der Inhalte nicht springt.",
+      "status": "machine-translated",
+      "sourcePreview": "A skeleton is a soft grey block that holds the place of content still loading, so the page does not …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:21:02Z"
+    },
+    "fm-title": {
+      "sourceHash": "ea5f6bdc79b884c397d6163ed999deafd3908d8c928097911d4085a99ef1b575",
+      "targetHash": "71b4052996daccb664c0d8f4970acd8f9826d40a89a9a621d0e12df2478c42cf",
+      "machineHash": "71b4052996daccb664c0d8f4970acd8f9826d40a89a9a621d0e12df2478c42cf",
+      "machineText": "Platzhalter",
+      "status": "machine-translated",
+      "sourcePreview": "Skeleton",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:21:02Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "72c7e4a532d5c3d2c784211233b542848950c5569dd71b9e914058c4df4d1d94",
+      "targetHash": "54ec9786d63f520419d99e962162b44571ac4e158b6876343798a450e76cd702",
+      "machineHash": "54ec9786d63f520419d99e962162b44571ac4e158b6876343798a450e76cd702",
+      "machineText": "Ein grauer Kreis mit zwei danebenliegenden grauen Balken unterschiedlicher Länge, die schematische Darstellung eines Avatars mit Titel und Untertitel",
+      "status": "machine-translated",
+      "sourcePreview": "A grey circle with two grey bars of different lengths beside it, the outline of an avatar with a tit…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:21:02Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "72c7e4a532d5c3d2c784211233b542848950c5569dd71b9e914058c4df4d1d94",
+      "targetHash": "54ec9786d63f520419d99e962162b44571ac4e158b6876343798a450e76cd702",
+      "machineHash": "54ec9786d63f520419d99e962162b44571ac4e158b6876343798a450e76cd702",
+      "machineText": "Ein grauer Kreis mit zwei danebenliegenden grauen Balken unterschiedlicher Länge, die schematische Darstellung eines Avatars mit Titel und Untertitel",
+      "status": "machine-translated",
+      "sourcePreview": "A grey circle with two grey bars of different lengths beside it, the outline of an avatar with a tit…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:21:02Z"
+    }
+  }
+}

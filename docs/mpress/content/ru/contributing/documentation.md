@@ -24,15 +24,15 @@ sourcePath: "contributing/documentation.md"
 
 ### Скачайте исполняемый файл
 
-Откройте [последний стабильный релиз M-Press](https://github.com/leaanthony/mpress/releases/tag/v1.0.34) или скачайте подходящий архив ниже. ARM64 включает Apple Silicon; AMD64 — обычная архитектура ПК с процессорами Intel/AMD.
+Откройте [последний стабильный релиз M-Press](https://github.com/leaanthony/mpress/releases/tag/v1.0.38) или скачайте подходящий архив ниже. ARM64 включает Apple Silicon; AMD64 — обычная архитектура ПК с процессорами Intel/AMD.
 
 | Компьютер | AMD64 / Intel | ARM64 / Apple Silicon |
 | --- | --- | --- |
-| macOS | [mpress-darwin-amd64.tar.gz](https://github.com/leaanthony/mpress/releases/download/v1.0.34/mpress-darwin-amd64.tar.gz) | [mpress-darwin-arm64.tar.gz](https://github.com/leaanthony/mpress/releases/download/v1.0.34/mpress-darwin-arm64.tar.gz) |
-| Linux | [mpress-linux-amd64.tar.gz](https://github.com/leaanthony/mpress/releases/download/v1.0.34/mpress-linux-amd64.tar.gz) | [mpress-linux-arm64.tar.gz](https://github.com/leaanthony/mpress/releases/download/v1.0.34/mpress-linux-arm64.tar.gz) |
-| Windows | [mpress-windows-amd64.zip](https://github.com/leaanthony/mpress/releases/download/v1.0.34/mpress-windows-amd64.zip) | [mpress-windows-arm64.zip](https://github.com/leaanthony/mpress/releases/download/v1.0.34/mpress-windows-arm64.zip) |
+| macOS | [mpress-darwin-amd64.tar.gz](https://github.com/leaanthony/mpress/releases/download/v1.0.38/mpress-darwin-amd64.tar.gz) | [mpress-darwin-arm64.tar.gz](https://github.com/leaanthony/mpress/releases/download/v1.0.38/mpress-darwin-arm64.tar.gz) |
+| Linux | [mpress-linux-amd64.tar.gz](https://github.com/leaanthony/mpress/releases/download/v1.0.38/mpress-linux-amd64.tar.gz) | [mpress-linux-arm64.tar.gz](https://github.com/leaanthony/mpress/releases/download/v1.0.38/mpress-linux-arm64.tar.gz) |
+| Windows | [mpress-windows-amd64.zip](https://github.com/leaanthony/mpress/releases/download/v1.0.38/mpress-windows-amd64.zip) | [mpress-windows-arm64.zip](https://github.com/leaanthony/mpress/releases/download/v1.0.38/mpress-windows-arm64.zip) |
 
-Скачайте [checksums.txt](https://github.com/leaanthony/mpress/releases/download/v1.0.34/checksums.txt) из того же релиза. В каталоге загрузки вычислите хеш SHA-256 архива и сравните его со строкой для этого имени файла в `checksums.txt`:
+Скачайте [checksums.txt](https://github.com/leaanthony/mpress/releases/download/v1.0.38/checksums.txt) из того же релиза. В каталоге загрузки вычислите хеш SHA-256 архива и сравните его со строкой для этого имени файла в `checksums.txt`:
 
 @tabs
 [macOS]
@@ -101,7 +101,7 @@ mpress version
 Если вы уже используете Go, вместо этого можно собрать последний стабильный релиз. Требуемый тулчейн указан в его `go.mod`; механизм автоматического выбора тулчейна в Go может его скачать. Релиз, использованный при этой работе над документацией, требует Go 1.26.11 или новее.
 
 ```sh
-go install github.com/leaanthony/mpress/cmd/mpress@v1.0.34
+go install github.com/leaanthony/mpress/cmd/mpress@v1.0.38
 mpress version
 ```
 

@@ -19,12 +19,12 @@
       "updatedAt": "2026-12-02T11:26:05Z"
     },
     "a0002-alt-01": {
-      "sourceHash": "10194f4657dce902cc03f62ffabdcbd60ee15705876bd93149f8bf9f9c791740",
-      "targetHash": "229ce95d8fa8f54d200636e9247e33e18c69db06bd00f7ee04a9b30ebde23e3a",
-      "machineHash": "229ce95d8fa8f54d200636e9247e33e18c69db06bd00f7ee04a9b30ebde23e3a",
-      "machineText": "GPU UI 툴킷으로 그린 wails3 설정 마법사의 Welcome 단계. Wails 로고, Let's Start 버튼, 7개의 설정 단계가 나열된 사이드바가 보입니다.",
+      "sourceHash": "f823bd26ab0dfddedd2eea8a7da85176970ccda2f0ad3dc43ed15e12995bf7e8",
+      "targetHash": "82a333b495fdcd7af8b3ed9f86a54608fa7844236d2798da0d0f213ed643d0a7",
+      "machineHash": "82a333b495fdcd7af8b3ed9f86a54608fa7844236d2798da0d0f213ed643d0a7",
+      "machineText": "FluidUI 툴킷으로 그린 wails3 설정 마법사의 Welcome 단계. Wails 로고, Let's Start 버튼, 7개의 설정 단계가 나열된 사이드바가 보입니다.",
       "status": "machine-translated",
-      "sourcePreview": "The Welcome step of the wails3 setup wizard drawn by the GPU UI toolkit, with the Wails logo, a Let'…",
+      "sourcePreview": "The Welcome step of the wails3 setup wizard drawn by the FluidUI toolkit, with the Wails logo, a Let…",
       "provider": "claude",
       "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",

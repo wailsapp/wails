@@ -1,4 +1,4 @@
-//go:build linux && purego && !gtk3 && !android && !server
+//go:build linux && (purego || fluidui) && !gtk3 && !android && !server
 
 package application
 
@@ -30,6 +30,8 @@ import (
 	"unsafe"
 
 	"github.com/ebitengine/purego"
+
+	"github.com/wailsapp/wails/v3/internal/usernssandbox"
 )
 
 // Test-only bindings. The production bindings in linux_purego_generated.go
@@ -79,6 +81,7 @@ func bindTestNatives() {
 		purego.RegisterLibFunc(&tGtkWidgetGetSizeRequest, libGtk, "gtk_widget_get_size_request")
 		purego.RegisterLibFunc(&tGtkWidgetGetFirstChild, libGtk, "gtk_widget_get_first_child")
 		purego.RegisterLibFunc(&tGtkApplicationGetAccelsForAction, libGtk, "gtk_application_get_accels_for_action")
+		requireWebKit()
 		purego.RegisterLibFunc(&tWebkitGetBackgroundColor, libWebKit, "webkit_web_view_get_background_color")
 		purego.RegisterLibFunc(&tGtkPopoverMenuBarGetMenuModel, libGtk, "gtk_popover_menu_bar_get_menu_model")
 		purego.RegisterLibFunc(&tGtkWidgetGetNextSibling, libGtk, "gtk_widget_get_next_sibling")
@@ -273,11 +276,19 @@ func TestGTKWindowTitle(t *testing.T) {
 		t.Fatalf("title = %q", got)
 	}
 
-	// Frameless windows keep their title unset: setTitle is a no-op there.
+	// Frameless windows are titled too: the title names the window to
+	// taskbars and window switchers, and draws no titlebar.
 	w.parent.options.Frameless = true
-	w.setTitle("hidden")
-	if got := tGtkWindowGetTitle(uintptr(w.window)); got != "Wails coverage" {
-		t.Fatalf("frameless window title changed to %q", got)
+	w.setTitle("frameless")
+	if got := tGtkWindowGetTitle(uintptr(w.window)); got != "frameless" {
+		t.Fatalf("frameless window title = %q", got)
+	}
+
+	// A frameless FluidUI window still needs one, for task switchers and accessibility.
+	w.parent.options.NativeContent = &NativeContentOptions{}
+	w.setTitle("frameless FluidUI")
+	if got := tGtkWindowGetTitle(uintptr(w.window)); got != "frameless FluidUI" {
+		t.Fatalf("frameless FluidUI window title = %q", got)
 	}
 }
 
@@ -324,6 +335,27 @@ func TestGTKWindowGeometryHints(t *testing.T) {
 	tGtkWidgetGetSizeRequest(uintptr(w.window), uintptr(unsafe.Pointer(&minW)), uintptr(unsafe.Pointer(&minH)))
 	if minW != 120 || minH != 90 {
 		t.Fatalf("zero minimum overwrote request: %dx%d", minW, minH)
+	}
+}
+
+// Looking at WebKit's sandbox runs a program and can print a page of advice, so it is for
+// an application that shows a web view, and once is enough.
+func TestGTKOnlyAWebViewChecksTheSandbox(t *testing.T) {
+	if !runGTKTestInChild(t) {
+		return
+	}
+	checks := 0
+	checkWebKitSandbox = func() usernssandbox.Result { checks++; return usernssandbox.Result{} }
+	app := newTestLinuxApp(t)
+	gpu, _, _, _ := windowNewContent(app.application, nilPointer, LinuxMenuStyleMenuBar, 1010, WebviewGpuPolicyNever, true)
+	t.Cleanup(func() { gtk_window_destroy(uintptr(gpu)) })
+	if checks != 0 {
+		t.Fatal("a GPU window looked at WebKit's sandbox")
+	}
+	newTestWindow(t, app, 1011, nilPointer, LinuxMenuStyleMenuBar)
+	newTestWindow(t, app, 1012, nilPointer, LinuxMenuStyleMenuBar)
+	if checks != 1 {
+		t.Fatalf("two web windows looked at the sandbox %d times, want once", checks)
 	}
 }
 

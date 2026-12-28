@@ -116,7 +116,7 @@ wails3 build -tags gtk3,customtag
 wails3 build -tags purego
 ```
 
-标签会以`EXTRA_TAGS`的形式传递给底层 Taskfile。设置`WAILS_PUREGO=1`后，无需使用标志即可将`purego`标签添加到`build`、`package`和`dev`；请参阅[无 CGO 构建](/experimental/#cgo-free-builds-purego)。
+标签会作为`EXTRA_TAGS`转发到底层 Taskfile。设置`WAILS_PUREGO=1`后，无需使用标志即可将`purego`标签添加到`build`、`package`和`dev`；请参阅[无 CGO 构建](/experimental/purego/)。
 
 @note{type="info"}
 这等同于运行`wails3 task build`，后者会执行项目主 Taskfile 中的`build`任务。传给`build`的所有 CLI 变量都会转发给底层任务。你可以编辑`Taskfile.yml`文件来自定义构建流程。
@@ -509,7 +509,7 @@ wails3 tool checkport [flags]
 | --- | --- | --- |
 | `-u` | 要检查的 URL |  |
 | `-h` | 要检查的主机 | `localhost` |
-| `-p` | 要检查的端口（未指定 `-u` 时必填） |  |
+| `-p` | 要检查的端口（未指定`-u`时必填） |  |
 
 ### `tool watcher`
 
@@ -667,7 +667,7 @@ wails3 tool has-cc
 
 ### `update`
 
-就地更新正在运行的 CLI，包括安装在默认 Go 二进制目录之外的 CLI。
+原地更新当前运行的 CLI，包括安装在默认 Go 二进制文件目录之外的 CLI。
 
 ```bash
 wails3 update          # Stay on the installed stable/nightly channel
@@ -675,11 +675,11 @@ wails3 update -nightly # Switch to nightly
 wails3 update -stable  # Switch to stable
 ```
 
-稳定版默认接收稳定版更新。带有预发布后缀的版本（包括 beta、RC 和 dev 构建）默认接收 nightly 更新，即使用最新的 `vX.Y.0-nightly.DATE` 标签。这两个渠道标志不能同时使用。显式切换渠道可能会安装较低的版本；自动更新绝不会降级。如果渠道不可用，命令会报错，且不会更改已安装的 CLI。
+稳定版本默认使用稳定通道更新。带有预发布后缀的版本（包括 beta、RC 和 dev 构建）默认使用每日构建通道更新，该通道采用最新的`vX.Y.0-nightly.DATE`标签。不能同时使用这两个通道标志。显式切换通道可能会安装较低版本；自动更新绝不会降级。若所选通道不可用，则会报错，且不会更改已安装的 CLI。
 
-该命令需要 Go，以及对 CLI 安装目录的写入权限。它会在可执行文件旁的临时目录中构建替换文件，保留权限，然后替换原文件。通过符号链接启动时，会更新链接的目标。构建失败时，原可执行文件保持不变。在 Windows 上，替换时会先将正在运行的映像重命名，如果安装新的二进制文件失败则回滚；被锁定的备份会由后续更新清理。
+此命令需要 Go，并且需要对 CLI 安装目录具有写入权限。它会在可执行文件旁边的临时目录中构建替代文件，保留原有权限，然后替换原文件。通过符号链接启动时，会更新其目标文件。构建失败不会影响原有可执行文件。在 Windows 上，替换时会先将正在运行的映像重命名并移到一旁；如果新二进制文件安装失败，则会回滚。被锁定的备份会在后续更新时清理。
 
-此命令更新的是 CLI 安装。如有需要，请单独更新项目的 Wails 依赖项。`update cli` 和 `update build-assets` 子命令仍然可用。
+此操作会更新 CLI 安装。需要时，请另行更新项目的 Wails 依赖项。`update cli`和`update build-assets`子命令仍然可用。
 
 ### `update cli`
 
@@ -734,7 +734,7 @@ wails3 update build-assets [flags]
 
 ### `docs`
 
-在默认浏览器中打开 Wails 文档。
+在默认浏览器中打开文档网站。此命令不接受任何标志，也不会在你的计算机上托管文档。
 
 ```bash
 wails3 docs

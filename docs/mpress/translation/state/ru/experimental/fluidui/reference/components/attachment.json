@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "dec6f761cfa74415699f",
+  "sourceFile": "experimental/fluidui/reference/components/attachment.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "ru",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "fab313a94604a96150cd1eb009b7486a12b0c9fda83de27f0d9efb61f8b955a7",
+      "machineHash": "fab313a94604a96150cd1eb009b7486a12b0c9fda83de27f0d9efb61f8b955a7",
+      "machineText": "Пример",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:54:53Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "34bcc887823352f426adfa982bc6d86bc2435a87d720a994397faa1b76c39d49",
+      "machineHash": "34bcc887823352f426adfa982bc6d86bc2435a87d720a994397faa1b76c39d49",
+      "machineText": "Это код, который создал изображение выше. Он возвращает `Element`, который можно поместить в любое место, где дерево окна принимает такой элемент.",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:54:53Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:54:53Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "cb367b7a4a3b5e9b4de6dc228e24f061a36eee398b9213c67d1b5b921207b806",
+      "targetHash": "cb367b7a4a3b5e9b4de6dc228e24f061a36eee398b9213c67d1b5b921207b806",
+      "machineHash": "cb367b7a4a3b5e9b4de6dc228e24f061a36eee398b9213c67d1b5b921207b806",
+      "machineText": "NewAttachment",
+      "status": "machine-translated",
+      "sourcePreview": "NewAttachment",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:54:53Z"
+    },
+    "b0005-heading-01": {
+      "sourceHash": "c3f112aac0951446f0d31b04328a97a25ed3cea7fff1e2df2bf8ec2c194c04f7",
+      "targetHash": "c3f112aac0951446f0d31b04328a97a25ed3cea7fff1e2df2bf8ec2c194c04f7",
+      "machineHash": "c3f112aac0951446f0d31b04328a97a25ed3cea7fff1e2df2bf8ec2c194c04f7",
+      "machineText": "AttachmentProps",
+      "status": "machine-translated",
+      "sourcePreview": "AttachmentProps",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:54:53Z"
+    },
+    "b0006-heading-01": {
+      "sourceHash": "c0b738b86cda6ead8d3800d389ff44e492896ae01ca454120c627762f135c627",
+      "targetHash": "c0b738b86cda6ead8d3800d389ff44e492896ae01ca454120c627762f135c627",
+      "machineHash": "c0b738b86cda6ead8d3800d389ff44e492896ae01ca454120c627762f135c627",
+      "machineText": "AttachmentStatus",
+      "status": "machine-translated",
+      "sourcePreview": "AttachmentStatus",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:54:53Z"
+    },
+    "b0007-text-01": {
+      "sourceHash": "4690c7612d3943f669a54906f929a0fd50c0deb1e0426c52c66dbd5488501fdf",
+      "targetHash": "815f44ab6ed9df1736aa1d968f2f19997f2fda1d49f518021cb8bfa58977269b",
+      "machineHash": "815f44ab6ed9df1736aa1d968f2f19997f2fda1d49f518021cb8bfa58977269b",
+      "machineText": "Чтобы прочитать документацию по этому API в терминале, выполните `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewAttachment`, указав любое из приведённых выше имён.",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewAttachment`,…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:54:53Z"
+    },
+    "fm-description": {
+      "sourceHash": "d8bc082e3dd1aefa5e8c69e7190658158cef8ef9a54ef96b03f676f99ce9b1ac",
+      "targetHash": "3d8ccc48576eacf6da352a54860790d472fc3507c46a9a4d427031ee1ffca678",
+      "machineHash": "3d8ccc48576eacf6da352a54860790d472fc3507c46a9a4d427031ee1ffca678",
+      "machineText": "Вложение — это элемент в виде файла с именем, описанием и состоянием: например, готовый файл, выполняющаяся загрузка с индикатором выполнения или ошибка. Его можно открыть или удалить.",
+      "status": "machine-translated",
+      "sourcePreview": "An attachment is a file chip with a name, a description and a status, such as a finished file, an up…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:54:53Z"
+    },
+    "fm-title": {
+      "sourceHash": "040d2b3689dd1d4c9661e938f4633914f2c0aa0a1fbc3bc0047f554c0b16fd20",
+      "targetHash": "60942a9541375f377765a41fceabdce9c7a576907d264b5165804524dff7ebab",
+      "machineHash": "60942a9541375f377765a41fceabdce9c7a576907d264b5165804524dff7ebab",
+      "machineText": "Вложение",
+      "status": "machine-translated",
+      "sourcePreview": "Attachment",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:54:53Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "b358554b2ef2bc131142ca4c1f85bf41af071dd5ecca07a06a50c482f8079905",
+      "targetHash": "1fa8d057069a72b69bb45157ba0dee6cdabb11592039db9e4f643e01d573160d",
+      "machineHash": "1fa8d057069a72b69bb45157ba0dee6cdabb11592039db9e4f643e01d573160d",
+      "machineText": "Три элемента в виде файлов: готовый report.pdf с кнопкой удаления, загружаемый design-assets.zip с прогрессом 60 процентов и contract.docx в состоянии ошибки",
+      "status": "machine-translated",
+      "sourcePreview": "Three file chips: report.pdf done with a remove button, design-assets.zip uploading at 60 percent, a…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:54:53Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "b358554b2ef2bc131142ca4c1f85bf41af071dd5ecca07a06a50c482f8079905",
+      "targetHash": "1fa8d057069a72b69bb45157ba0dee6cdabb11592039db9e4f643e01d573160d",
+      "machineHash": "1fa8d057069a72b69bb45157ba0dee6cdabb11592039db9e4f643e01d573160d",
+      "machineText": "Три элемента в виде файлов: готовый report.pdf с кнопкой удаления, загружаемый design-assets.zip с прогрессом 60 процентов и contract.docx в состоянии ошибки",
+      "status": "machine-translated",
+      "sourcePreview": "Three file chips: report.pdf done with a remove button, design-assets.zip uploading at 60 percent, a…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:54:53Z"
+    }
+  }
+}

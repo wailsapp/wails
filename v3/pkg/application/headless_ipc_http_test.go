@@ -471,18 +471,41 @@ func TestHeadlessIPCEventPayloadStore(t *testing.T) {
 			t.Errorf("dropWindow: bytes=%d", size)
 		}
 
-		time.Sleep(eventPayloadTTL - time.Second)
+		// A slow page can take any length of time to get to a payload (#6619).
+		time.Sleep(24 * time.Hour)
 		synctest.Wait()
-		if n, _ := held(); n != 1 {
-			t.Error("expired too early")
+		if data, ok := store.take(keep, 0); !ok || string(data) != "de" {
+			t.Errorf("payload lost while waiting: %q %v", data, ok)
 		}
-		time.Sleep(eventPayloadSweep + time.Second)
-		synctest.Wait()
-		if _, ok := store.take(keep, 0); ok {
-			t.Error("not expired")
+		if n, size := held(); n != 0 || size != 0 || len(store.order) != 0 {
+			t.Errorf("after take: %d items, %d bytes, %d windows", n, size, len(store.order))
 		}
-		if _, size := held(); size != 0 {
-			t.Errorf("expired bytes still counted: %d", size)
+
+		// Fetching one discards the older ones a reloaded page left behind, for
+		// that window only. A fetch that is refused discards nothing.
+		stale, _ := store.put(1, []byte("a"))
+		current, _ := store.put(1, []byte("bb"))
+		next, _ := store.put(1, []byte("ccc"))
+		elsewhere, _ := store.put(2, []byte("dddd"))
+		if _, ok := store.take(current, 2); ok {
+			t.Error("took another window's payload")
+		}
+		if n, _ := held(); n != 4 {
+			t.Errorf("a refused fetch left %d payloads, want 4", n)
+		}
+		if _, ok := store.take(current, 1); !ok {
+			t.Error("current payload missing")
+		}
+		if _, ok := store.take(stale, 1); ok {
+			t.Error("stale payload kept")
+		}
+		if n, size := held(); n != 2 || size != 7 {
+			t.Errorf("%d payloads, %d bytes left, want 2 and 7", n, size)
+		}
+		for id, window := range map[string]uint{next: 1, elsewhere: 2} {
+			if _, ok := store.take(id, window); !ok {
+				t.Error("a payload that was still wanted is gone")
+			}
 		}
 
 		store.close()

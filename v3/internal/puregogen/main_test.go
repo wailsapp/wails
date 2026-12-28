@@ -57,6 +57,15 @@ func TestGenerateFromClangAST(t *testing.T) {
 	if !strings.Contains(string(output), `register(&_native_native_open, lib, "native_open")`) {
 		t.Fatalf("missing registration:\n%s", output)
 	}
+	config.WebLibraries = []string{"lib"}
+	output, err = generate(config, d)
+	if err != nil {
+		t.Fatal(err)
+	}
+	native, web, split := strings.Cut(string(output), "func registerGeneratedWebKitFunctions()")
+	if !split || strings.Contains(native, "register(&") || !strings.Contains(web, "register(&_native_native_open, lib,") {
+		t.Fatalf("web registration was not isolated:\n%s", output)
+	}
 	config.Functions[0].Strings = []int{2}
 	if _, err := generate(config, d); err == nil {
 		t.Fatal("accepted out-of-range string parameter")

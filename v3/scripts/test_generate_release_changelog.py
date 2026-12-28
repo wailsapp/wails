@@ -132,9 +132,15 @@ class Generation(unittest.TestCase):
     def test_changed_files_limit_fails_closed(self):
         sha = self.commit('large PR')
         self.pr(1, sha)
-        self.responses[f'repos/{self.repo}/pulls/1/files?per_page=100'] *= 3000
+        self.responses[f'repos/{self.repo}/pulls/1/files?per_page=100'] = [{'filename': 'README.md'}] * 3000
         with self.assertRaisesRegex(ValueError, 'limit'):
             self.generate()
+
+    def test_changed_files_limit_with_a_v3_file_is_decided(self):
+        sha = self.commit('large PR')
+        self.pr(1, sha, 'feat: Add a toolkit')
+        self.responses[f'repos/{self.repo}/pulls/1/files?per_page=100'] *= 3000
+        self.assertEqual([entry['number'] for entry in self.generate()['entries']], [1])
 
     def test_render_escapes_html_and_newlines_and_is_repeatable(self):
         sha = self.commit('fix')
@@ -213,6 +219,33 @@ class Generation(unittest.TestCase):
         self.assertIn('Not breaking', fixed)
         self.assertIn('Says none', fixed)
         self.assertNotIn('Hidden', notes)
+
+    def test_an_answer_that_nothing_breaks_can_give_a_reason(self):
+        sha = self.commit('answers')
+        answers = {
+            # The answer of #6809, which was listed under Breaking Changes.
+            1: ('feat: Add Element.Opacity', 'None. `WithOpacity` remains available with the same behaviour.', None),
+            2: ('fix: Says no', 'No. Existing apps keep working.', None),
+            3: ('fix: Says n/a', 'N/A!', None),
+            4: ('fix: Says no breaking changes', 'No breaking changes.', None),
+            5: ('fix: Two paragraphs', 'None.\n\nThe old option stays.', None),
+            6: ('fix: No longer', 'No longer accepts `Foo`.', 'No longer accepts `Foo`.'),
+            7: ('fix: None of them', 'None of the old names work.', 'None of the old names work.'),
+            8: ('fix: An exception', 'None, except `Foo` is renamed.', 'None, except `Foo` is renamed.'),
+            9: ('fix: A dash', 'None - rebuild the bindings.', 'None - rebuild the bindings.'),
+            10: ('fix: Nonexistent', 'Nonexistent paths now fail.', 'Nonexistent paths now fail.'),
+        }
+        for number, (title, answer, _) in answers.items():
+            self.pr(number, sha, title, body=f'## Breaking changes\n{answer}\n## Tests\nx')
+        receipt = self.generate()
+        self.assertEqual({e['number']: e.get('breaking') for e in receipt['entries']},
+                         {number: note for number, (_, _, note) in answers.items()})
+        notes = self.notes()
+        added = notes[notes.index('## Added'):notes.index('## Fixed')]
+        self.assertIn('- Add Element.Opacity in [PR](https://github.com/fixture/private/pull/1) by @fixture\n', added)
+        breaking = notes[notes.index('## Breaking Changes'):notes.index('## Added')]
+        self.assertNotIn('/pull/1)', breaking)
+        self.assertIn('- No longer in [PR](https://github.com/fixture/private/pull/6) by @fixture. No longer accepts `Foo`.\n', breaking)
 
     def test_breaking_note_with_fences_comments_and_names(self):
         sha = self.commit('breaking notes')
@@ -314,6 +347,30 @@ class Generation(unittest.TestCase):
         self.git('tag', 'v3.999.0')
         self.git('switch', '-q', 'master')
         self.assertEqual(self.generate(channel='fortnightly')['baseline_ref'], 'v3.0.0')
+
+    def test_a_tag_only_release_is_a_boundary(self):
+        released = self.commit('fix')
+        self.pr(1, released)
+        self.git('switch', '-q', '--detach')
+        self.commit('chore(v3): bump to v3.1.0 and update changelog')
+        self.git('tag', 'v3.1.0')
+        self.git('switch', '-q', 'master')
+        later = self.commit('later fix')
+        self.pr(2, later)
+        for channel in ('fortnightly', 'nightly'):
+            receipt = self.generate(channel=channel)
+            self.assertEqual((receipt['baseline_ref'], receipt['baseline']), ('v3.1.0^', released))
+            self.assertEqual([entry['number'] for entry in receipt['entries']], [2])
+        # A newer reachable nightly is nearer still.
+        self.git('tag', 'v3.2.0-nightly.20261201')
+        self.assertEqual(self.generate()['baseline_ref'], 'v3.2.0-nightly.20261201')
+        self.assertEqual(self.generate(channel='fortnightly')['baseline_ref'], 'v3.1.0^')
+        # Only the release script's bump commit stands in for its parent.
+        self.git('switch', '-q', '--detach', released)
+        self.commit('some other commit')
+        self.git('tag', 'v3.3.0')
+        self.git('switch', '-q', 'master')
+        self.assertEqual(self.generate(channel='fortnightly')['baseline_ref'], 'v3.1.0^')
 
     def test_cutover_preserves_pending_prose_only_in_its_release_range(self):
         sha = self.commit('pending fix')

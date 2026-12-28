@@ -1,0 +1,11 @@
+name: Make a component
+shortname: tutorial-components
+title: Make a component
+author: Wails
+description: A page with a heading and two near-identical cards, which make the case for a reusable component.
+helpurl: https://v3.wails.io/experimental/constructor/
+version: v0.0.1
+wailsVersion: 3
+native: true
+preview: views/home.view.json
+tutorial: true

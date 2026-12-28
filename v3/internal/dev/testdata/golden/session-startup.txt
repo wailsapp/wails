@@ -23,8 +23,10 @@ Load#1
 Target#1
 CheckPort#1
 port 127.0.0.1:9245
+StartWatches#1
 Build#1
 url http://127.0.0.1:9245 forced=false generation=0
+stop watches of StartWatches#1
 return g0 build initial: boom
 == StartFrontend fails
 Getwd#1
@@ -32,9 +34,11 @@ Load#1
 Target#1
 CheckPort#1
 port 127.0.0.1:9245
+StartWatches#1
 Build#1
 url http://127.0.0.1:9245 forced=false generation=0
 StartFrontend#1
+stop watches of StartWatches#1
 return g0 frontend start: boom
 == WaitFrontendReady fails
 Getwd#1
@@ -42,11 +46,13 @@ Load#1
 Target#1
 CheckPort#1
 port 127.0.0.1:9245
+StartWatches#1
 Build#1
 url http://127.0.0.1:9245 forced=false generation=0
 StartFrontend#1
 WaitFrontendReady#1
 stop frontend of StartFrontend#1
+stop watches of StartWatches#1
 return g0 frontend start: frontend readiness: boom
 == BinaryPath fails
 Getwd#1
@@ -54,6 +60,7 @@ Load#1
 Target#1
 CheckPort#1
 port 127.0.0.1:9245
+StartWatches#1
 Build#1
 url http://127.0.0.1:9245 forced=false generation=0
 StartFrontend#1
@@ -61,6 +68,7 @@ WaitFrontendReady#1
   event g0 frontend/ready "Frontend process started at http://127.0.0.1:9245"
 BinaryPath#1
 stop frontend of StartFrontend#1
+stop watches of StartWatches#1
 return g0 frontend start: boom
 == StartApp fails
 Getwd#1
@@ -68,6 +76,7 @@ Load#1
 Target#1
 CheckPort#1
 port 127.0.0.1:9245
+StartWatches#1
 Build#1
 url http://127.0.0.1:9245 forced=false generation=0
 StartFrontend#1
@@ -77,6 +86,7 @@ BinaryPath#1
 StartApp#1
 args []
 stop frontend of StartFrontend#1
+stop watches of StartWatches#1
 return g0 backend start: boom
 == WaitReady fails
 Getwd#1
@@ -84,6 +94,7 @@ Load#1
 Target#1
 CheckPort#1
 port 127.0.0.1:9245
+StartWatches#1
 Build#1
 url http://127.0.0.1:9245 forced=false generation=0
 StartFrontend#1
@@ -95,6 +106,7 @@ args []
 WaitReady#1
 stop app of StartApp#1
 stop frontend of StartFrontend#1
+stop watches of StartWatches#1
 return g0 backend start: boom
 == StartWatches fails
 Getwd#1
@@ -102,19 +114,7 @@ Load#1
 Target#1
 CheckPort#1
 port 127.0.0.1:9245
-Build#1
-url http://127.0.0.1:9245 forced=false generation=0
-StartFrontend#1
-WaitFrontendReady#1
-  event g0 frontend/ready "Frontend process started at http://127.0.0.1:9245"
-BinaryPath#1
-StartApp#1
-args []
-WaitReady#1
 StartWatches#1
-stop app of StartApp#1
-discard app of StartApp#1
-stop frontend of StartFrontend#1
 return g0 watcher start: boom
 == plan
 Getwd#1

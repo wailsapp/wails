@@ -19,12 +19,12 @@
       "updatedAt": "2026-12-02T11:26:42Z"
     },
     "a0002-alt-01": {
-      "sourceHash": "10194f4657dce902cc03f62ffabdcbd60ee15705876bd93149f8bf9f9c791740",
-      "targetHash": "42640660f94208c870a48c226d645e1e6085aec31395d0ce69356835451c980c",
-      "machineHash": "42640660f94208c870a48c226d645e1e6085aec31395d0ce69356835451c980c",
-      "machineText": "由 GPU UI 工具組繪製的 wails3 設定精靈「Welcome」步驟，畫面上有 Wails 標誌、「Let's Start」按鈕，以及列出七個設定階段的側邊欄。",
+      "sourceHash": "f823bd26ab0dfddedd2eea8a7da85176970ccda2f0ad3dc43ed15e12995bf7e8",
+      "targetHash": "3a888423eb2cf879e664b27d652e94becf6d8e1f4d661683fd065cc0e3b225fa",
+      "machineHash": "3a888423eb2cf879e664b27d652e94becf6d8e1f4d661683fd065cc0e3b225fa",
+      "machineText": "由 FluidUI 工具組繪製的 wails3 設定精靈「Welcome」步驟，畫面上有 Wails 標誌、「Let's Start」按鈕，以及列出七個設定階段的側邊欄。",
       "status": "machine-translated",
-      "sourcePreview": "The Welcome step of the wails3 setup wizard drawn by the GPU UI toolkit, with the Wails logo, a Let'…",
+      "sourcePreview": "The Welcome step of the wails3 setup wizard drawn by the FluidUI toolkit, with the Wails logo, a Let…",
       "provider": "claude",
       "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",

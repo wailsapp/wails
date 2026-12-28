@@ -18,6 +18,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	"github.com/wailsapp/wails/v3/internal/features"
 )
 
 func charSkipWindows(t *testing.T) {
@@ -106,6 +107,8 @@ func charTree(t *testing.T, root string) []string {
 func charHome(t *testing.T) string {
 	t.Helper()
 	home := t.TempDir()
+	// These tests pin what web projects get, which FluidUI must not change.
+	t.Setenv(features.FluidUIEnv, "0")
 	t.Setenv("HOME", home)
 	t.Setenv("USERPROFILE", home)
 	for _, key := range []string{"XDG_CONFIG_HOME", "XDG_CACHE_HOME", "XDG_DATA_HOME"} {

@@ -21,7 +21,7 @@ Kontrak kompatibilitas v3.0.0 mencakup aplikasi desktop:
 | macOS | Intel dan Apple Silicon | Versi macOS dan WebKit yang tercantum dalam panduan instalasi |
 | Linux | amd64 dan arm64 | Secara default, GTK4 + WebKitGTK 6.0; GTK3 + WebKit2GTK 4.1 tetap menjadi opsi lama `-tags gtk3` hingga v3.0.x dan dihapus pada v3.1 |
 
-Untuk pengembangan, semua target memerlukan Go 1.26 atau versi yang lebih baru. Dukungan Android dan iOS masih bersifat eksperimental dan berada di luar kontrak kompatibilitas desktop stabil.
+Semua target memerlukan Go 1.26 atau yang lebih baru untuk pengembangan. Android dan iOS didukung mulai v3.2.0.
 
 ## Cara Anda Dapat Berkontribusi
 

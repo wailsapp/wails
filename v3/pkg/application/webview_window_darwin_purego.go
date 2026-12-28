@@ -465,7 +465,9 @@ func (w *macosWebviewWindow) run() {
 		if options.MaxWidth != 0 || options.MaxHeight != 0 {
 			w.setMaxSize(options.MaxWidth, options.MaxHeight)
 		}
-		w.enableDevTools()
+		if options.NativeContent == nil {
+			w.enableDevTools()
+		}
 		w.setContentProtection(options.ContentProtectionEnabled)
 		w.setBackgroundColour(options.BackgroundColour)
 		w.applyMacOptions(options)
@@ -496,6 +498,9 @@ func (w *macosWebviewWindow) run() {
 			}
 		}
 
+		if w.attachNativeContent() {
+			return
+		}
 		startURL, err := assetserver.GetStartURL(options.URL)
 		if err != nil {
 			globalApplication.handleFatalError(err)
@@ -662,9 +667,14 @@ func (w *macosWebviewWindow) createWindow(options WebviewWindowOptions) {
 		w.setTitleVisibility(true)
 	}
 
+	if options.NativeContent != nil {
+		// Native content draws in the content view itself: no WKWebView is made.
+		return
+	}
+
 	// WebView configuration.
 	config := class("WKWebViewConfiguration").send("alloc").send("init")
-	config.send("setSuppressesIncrementalRendering:", true)
+	config.send("setSuppressesIncrementalRendering:", macSuppressesIncrementalRendering(osVersion()))
 	appName := options.Mac.WebviewPreferences.ApplicationNameForUserAgent
 	if appName == "" {
 		appName = "wails.io"
@@ -714,7 +724,8 @@ func (w *macosWebviewWindow) createWindow(options WebviewWindowOptions) {
 // A minimal NSWindow subclass supplying the overrides the cgo WebviewWindow
 // relies on: it must be able to become key/main even when borderless
 // (frameless), and it can optionally swallow the Escape key so it doesn't exit
-// fullscreen.
+// fullscreen, whether Escape arrives as cancelOperation: or, from a focused
+// text field, as doCommandBySelector:cancelOperation:.
 // ---------------------------------------------------------------------------
 
 var (
@@ -722,6 +733,28 @@ var (
 	webviewWindowClass      id
 	windowDisableEscape     sync.Map // uintptr(window) -> bool
 )
+
+const nsWindowStyleMaskFullScreen = 1 << 14 // NSWindowStyleMaskFullScreen
+
+// windowDropsEscapeCommand reports whether a window's doCommandBySelector:
+// should drop selector for DisableEscapeExitsFullscreen (cgo's
+// windowDropsEscapeCommand in webview_window_darwin.h). In fullscreen,
+// -[NSWindow doCommandBySelector:] leaves fullscreen for cancelOperation: (the
+// command WebKit sends for an unhandled Escape) without calling the window's
+// cancelOperation:, unless the delegate implements it.
+func windowDropsEscapeCommand(win id, selector objc.SEL) bool {
+	if selector != sel_("cancelOperation:") {
+		return false
+	}
+	if v, ok := windowDisableEscape.Load(win.ptr()); !ok || !v.(bool) {
+		return false
+	}
+	if get[uint](win, "styleMask")&nsWindowStyleMaskFullScreen != nsWindowStyleMaskFullScreen {
+		return false
+	}
+	delegate := win.send("delegate")
+	return delegate.isNil() || !get[bool](delegate, "respondsToSelector:", selector)
+}
 
 func registerWebviewWindowClass() id {
 	registerWindowClassOnce.Do(func() {
@@ -744,13 +777,18 @@ func webviewWindowMethods(definer *id) []objc.MethodDef {
 		{Cmd: sel_("becomeFirstResponder"), Fn: yes},
 		{Cmd: sel_("resignFirstResponder"), Fn: yes},
 		{Cmd: sel_("cancelOperation:"), Fn: func(self objc.ID, cmd objc.SEL, sender objc.ID) {
-			const fullScreen = 1 << 14 // NSWindowStyleMaskFullScreen
 			if v, ok := windowDisableEscape.Load(uintptr(self)); ok && v.(bool) {
-				if get[uint](id(self), "styleMask")&fullScreen == fullScreen {
+				if get[uint](id(self), "styleMask")&nsWindowStyleMaskFullScreen == nsWindowStyleMaskFullScreen {
 					return
 				}
 			}
 			sendSuperFrom(*definer, self, "cancelOperation:", sender)
+		}},
+		{Cmd: sel_("doCommandBySelector:"), Fn: func(self objc.ID, cmd objc.SEL, selector objc.SEL) {
+			if windowDropsEscapeCommand(id(self), selector) {
+				return
+			}
+			sendSuperFrom(*definer, self, "doCommandBySelector:", selector)
 		}},
 		{Cmd: sel_("keyDown:"), Fn: func(self objc.ID, cmd objc.SEL, event objc.ID) {
 			v, ok := nsWindowToID.Load(uintptr(self))
@@ -884,6 +922,17 @@ func (w *macosWebviewWindow) installFileDropView(contentView id, width, height i
 	contentView.send("addSubview:", dragView)
 	// The content view retains the drag view; drop the creation reference.
 	dragView.send("release")
+}
+
+// macSuppressesIncrementalRendering reports whether the web view should hold
+// back painting while a load is unfinished. That crashed the web view on macOS
+// 26 (#4592). It also withholds painting for seconds, and for as long as new
+// navigations keep restarting that wait (#6706).
+//
+// macOS went from 15 to 26, so the cut-off is 16: it also covers a system that
+// reports macOS 26 as 16 to a binary stamped with an older SDK.
+func macSuppressesIncrementalRendering(v nsOperatingSystemVersion) bool {
+	return v.Major < 16
 }
 
 func applyWebviewPreferences(webView, config id, prefs MacWebviewPreferences, fraudulentWarnings bool) {
@@ -1106,7 +1155,6 @@ func (w *macosWebviewWindow) isMaximised() bool {
 }
 func (w *macosWebviewWindow) isFullscreen() bool {
 	return w.syncMainThreadReturningBool(func() bool {
-		const nsWindowStyleMaskFullScreen = 1 << 14
 		return get[uint](w.win(), "styleMask")&nsWindowStyleMaskFullScreen != 0
 	})
 }
@@ -1490,7 +1538,6 @@ func (w *macosWebviewWindow) windowZoom() {
 // restore mirrors cgo windowRestore: exit fullscreen, un-zoom, deminiaturize.
 func (w *macosWebviewWindow) restore() {
 	runOnMain(func() {
-		const nsWindowStyleMaskFullScreen = 1 << 14
 		if get[uint](w.win(), "styleMask")&nsWindowStyleMaskFullScreen != 0 {
 			w.win().send("toggleFullScreen:", objc.ID(0))
 		}
@@ -1691,6 +1738,9 @@ func (w *macosWebviewWindow) setTransparentBackdrop() {
 }
 
 func (w *macosWebviewWindow) setWebviewTransparent() {
+	if w.wkWebView == nil {
+		return // native content has no webview
+	}
 	wailsPrivateSetWebviewTransparent(w.webview())
 }
 

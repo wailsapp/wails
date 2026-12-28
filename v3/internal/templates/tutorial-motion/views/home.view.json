@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "name": "Home",
+  "requires": [
+    "wails.native-views/1"
+  ],
+  "theme": {
+    "family": "borealis",
+    "mode": "system"
+  },
+  "windows": [
+    {
+      "id": "main",
+      "name": "Home",
+      "title": "Home",
+      "width": 560,
+      "height": 360,
+      "root": {
+        "id": "content",
+        "type": "page",
+        "props": {
+          "gap": "16px",
+          "padding": "32px"
+        },
+        "children": [
+          {
+            "id": "panel",
+            "type": "card",
+            "props": {
+              "gap": "8px",
+              "padding": "16px"
+            },
+            "children": [
+              {
+                "id": "welcome",
+                "type": "heading",
+                "props": {
+                  "level": 2,
+                  "text": "Welcome"
+                }
+              },
+              {
+                "id": "blurb",
+                "type": "text",
+                "props": {
+                  "text": "Everything here is ready. Give the button an entrance."
+                }
+              },
+              {
+                "id": "start",
+                "type": "button",
+                "props": {
+                  "label": "Get started"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

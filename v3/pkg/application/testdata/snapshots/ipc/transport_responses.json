@@ -18,9 +18,9 @@
     "body": "plain"
   },
   "unmarshalable": {
-    "status": 200,
-    "contentType": "application/json",
-    "body": ""
+    "status": 422,
+    "contentType": "text/plain",
+    "body": "unable to encode the response as JSON: <json error>"
   },
   "unmarshalable call": {
     "status": 422,

@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "name": "Blank Go",
+  "requires": [
+    "wails.native-views/1"
+  ],
+  "theme": {
+    "family": "borealis",
+    "mode": "system"
+  },
+  "windows": [
+    {
+      "id": "main",
+      "name": "Blank Go",
+      "title": "Blank Go",
+      "width": 420,
+      "height": 220,
+      "root": {
+        "id": "content",
+        "type": "page",
+        "props": {
+          "gap": "12px",
+          "padding": "24px"
+        },
+        "children": [
+          {
+            "id": "greeting",
+            "type": "heading",
+            "props": {
+              "level": 2,
+              "text": "Who are you?"
+            }
+          },
+          {
+            "id": "name",
+            "type": "input",
+            "props": {
+              "placeholder": "Your name"
+            }
+          },
+          {
+            "id": "greet",
+            "type": "button",
+            "props": {
+              "label": "Greet"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

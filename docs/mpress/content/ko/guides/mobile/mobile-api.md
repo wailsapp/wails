@@ -5,11 +5,6 @@ slug: "guides/mobile/mobile-api"
 sourcePath: "guides/mobile/mobile-api.md"
 ---
 
-@note{type="caution" title="실험적 기능"}
-모바일 지원은 실험적 기능이며 향후 릴리스에서 변경될 수 있습니다.
-
-@end
-
 네이티브 모바일 기능은 다음 두 가지 방식으로 제공됩니다.
 
 - **플랫폼별 관리자** — `//go:build ios` 파일의 `application.IOS`와 `//go:build android` 파일의 `application.Android`입니다. 플랫폼별 기능에는 이 관리자들을 사용하세요. 플랫폼별 API 전체는 [iOS](/guides/mobile/ios/) 및 [Android](/guides/mobile/android/) 참조 문서를 확인하세요.

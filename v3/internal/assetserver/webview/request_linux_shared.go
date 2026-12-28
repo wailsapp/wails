@@ -1,4 +1,4 @@
-//go:build linux && !android && (cgo || purego)
+//go:build linux && !android && (cgo || purego || (fluidui && !gtk3))
 
 package webview
 

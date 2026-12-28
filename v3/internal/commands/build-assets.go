@@ -8,6 +8,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"reflect"
 	"runtime"
 	"strings"
 	"time"
@@ -24,6 +25,36 @@ var buildAssets embed.FS
 //go:embed updatable_build_assets
 var updatableBuildAssets embed.FS
 
+// fluidUIBuildAssets holds the files of build_assets as a FluidUI project has them, where
+// they differ from a web project's and cannot be written as a template: the mobile
+// projects' sources and the platform Taskfiles, which use Task's own {{ }} syntax. They
+// are laid over a native project's build assets, so that build_assets itself is what a
+// web project has always had.
+//
+//go:embed all:_build_assets_fluidui
+var fluidUIBuildAssets embed.FS
+
+// useFluidUIBuildAssets lays the FluidUI variants of the build assets over dir.
+func useFluidUIBuildAssets(dir string) error {
+	return fs.WalkDir(fluidUIBuildAssets, "_build_assets_fluidui", func(path string, entry fs.DirEntry, err error) error {
+		if err != nil || entry.IsDir() {
+			return err
+		}
+		data, err := fluidUIBuildAssets.ReadFile(path)
+		if err != nil {
+			return err
+		}
+		target := filepath.Join(dir, filepath.FromSlash(strings.TrimPrefix(path, "_build_assets_fluidui/")))
+		if err := os.MkdirAll(filepath.Dir(target), 0o755); err != nil {
+			return err
+		}
+		return os.WriteFile(target, data, 0o644)
+	})
+}
+
+// defaultProductName is the placeholder that the product name flags default to.
+const defaultProductName = "My Product"
+
 // ProtocolConfig defines the structure for a custom protocol in wails.json/wails.yaml
 type ProtocolConfig struct {
 	Scheme      string `yaml:"scheme"                json:"scheme"`
@@ -34,6 +65,7 @@ type ProtocolConfig struct {
 
 // BuildAssetsOptions defines the options for generating build assets.
 type BuildAssetsOptions struct {
+	Native                bool   `description:"Generate Go-only development configuration for a FluidUI app"`
 	Dir                   string `description:"The directory to generate the files into"            default:"."`
 	Name                  string `description:"The name of the project"`
 	BinaryName            string `description:"The name of the binary"`
@@ -44,6 +76,7 @@ type BuildAssetsOptions struct {
 	ProductCopyright      string `description:"The copyright notice" default:"\u00a9 now, My Company"`
 	ProductComments       string `description:"Comments to add to the generated files" default:"This is a comment"`
 	ProductIdentifier     string `description:"The product identifier, e.g com.mycompany.myproduct"`
+	Maintainer            string `description:"Who a Linux package names as its maintainer, as Name <email>"`
 	CFBundleIconName      string `description:"The macOS icon name (for Assets.car icon bundles)"`
 	MinIOSVersion         string `description:"Minimum iOS version for the generated Info.plist" default:"15.0"`
 	Publisher             string `description:"Publisher name for MSIX package (e.g., CN=CompanyName)"`
@@ -95,9 +128,11 @@ type UpdateBuildAssetsOptions struct {
 	ProductCopyright   string `description:"The copyright notice"                                default:"© now, My Company"`
 	ProductComments    string `description:"Comments to add to the generated files"              default:"This is a comment"`
 	ProductIdentifier  string `description:"The product identifier, e.g com.mycompany.myproduct"`
+	Maintainer         string `description:"Who a Linux package names as its maintainer, as Name <email>"`
 	CFBundleIconName   string `description:"The macOS icon name (for Assets.car icon bundles)"`
 	MinIOSVersion      string `description:"Minimum iOS version for the generated Info.plist"     default:"15.0"`
 	Config             string `description:"The path to the config file"`
+	Only               string `description:"Update one platform's assets and leave the others alone: darwin, ios, linux or windows"`
 	Silent             bool   `description:"Suppress output to console"`
 }
 
@@ -175,6 +210,23 @@ func GenerateBuildAssets(options *BuildAssetsOptions) error {
 	if err != nil {
 		return err
 	}
+	if options.Native {
+		if err := useFluidUIBuildAssets(options.Dir); err != nil {
+			return err
+		}
+	}
+	// A native project's icon is build/appicon.png on every platform. These two are the
+	// Wails logo, and macOS would use them whatever that picture was. A project that wants
+	// a Mac icon of its own from Icon Composer adds build/appicon.icon, which then wins.
+	if options.Native {
+		if err := os.RemoveAll(filepath.Join(config.Dir, "appicon.icon")); err != nil {
+			return err
+		}
+		if err := os.Remove(filepath.Join(config.Dir, "darwin", "Assets.car")); err != nil && !os.IsNotExist(err) {
+			return err
+		}
+	}
+
 	// Check if Assets.car exists - if so, set CFBundleIconName if not already set
 	// This must happen BEFORE the updatable_build_assets extraction so CFBundleIconName is available in Info.plist templates
 	assetsCarPath := filepath.Join(config.Dir, "darwin", "Assets.car")
@@ -214,13 +266,16 @@ type FileAssociation struct {
 type UpdateConfig struct {
 	TemplateEnrichment
 	UpdateBuildAssetsOptions
+	// Native is read from the project's config: a native project's assets differ.
+	Native           bool
 	FileAssociations []FileAssociation `yaml:"fileAssociations"`
 	Protocols        []ProtocolConfig  `yaml:"protocols,omitempty"`
 }
 
 // WailsConfig defines the structure for a Wails configuration.
 type WailsConfig struct {
-	Info struct {
+	Native bool `yaml:"native,omitempty"`
+	Info   struct {
 		CompanyName       string `yaml:"companyName"`
 		ProductName       string `yaml:"productName"`
 		ProductIdentifier string `yaml:"productIdentifier"`
@@ -228,6 +283,7 @@ type WailsConfig struct {
 		Copyright         string `yaml:"copyright"`
 		Comments          string `yaml:"comments"`
 		Version           string `yaml:"version"`
+		Maintainer        string `yaml:"maintainer,omitempty"`
 		CFBundleIconName  string `yaml:"cfBundleIconName,omitempty"`
 	} `yaml:"info"`
 	FileAssociations []FileAssociation `yaml:"fileAssociations,omitempty"`
@@ -259,7 +315,7 @@ func UpdateBuildAssets(options *UpdateBuildAssetsOptions) error {
 		if options.ProductCompany == "My Company" && wailsConfig.Info.CompanyName != "" {
 			options.ProductCompany = wailsConfig.Info.CompanyName
 		}
-		if options.ProductName == "My Product" && wailsConfig.Info.ProductName != "" {
+		if options.ProductName == defaultProductName && wailsConfig.Info.ProductName != "" {
 			options.ProductName = wailsConfig.Info.ProductName
 		}
 		if options.ProductIdentifier == "" {
@@ -280,8 +336,12 @@ func UpdateBuildAssets(options *UpdateBuildAssetsOptions) error {
 		if options.CFBundleIconName == "" && wailsConfig.Info.CFBundleIconName != "" {
 			options.CFBundleIconName = wailsConfig.Info.CFBundleIconName
 		}
+		if options.Maintainer == "" {
+			options.Maintainer = wailsConfig.Info.Maintainer
+		}
 		config.FileAssociations = wailsConfig.FileAssociations
 		config.Protocols = wailsConfig.Protocols
+		config.Native = wailsConfig.Native
 	}
 
 	config.UpdateBuildAssetsOptions = *options
@@ -315,6 +375,17 @@ func UpdateBuildAssets(options *UpdateBuildAssetsOptions) error {
 		return err
 	}
 
+	target := options.Dir
+	if options.Only != "" {
+		if _, err := fs.Stat(tfs, options.Only); err != nil {
+			return fmt.Errorf("-only %q: use darwin, ios, linux or windows", options.Only)
+		}
+		if tfs, err = fs.Sub(tfs, options.Only); err != nil {
+			return err
+		}
+		target = filepath.Join(options.Dir, options.Only)
+	}
+
 	// The new manifest keeps the user's execution level. Read it before
 	// anything changes.
 	config.ManifestLevel, config.ManifestUIAccess, err = readManifestExecutionLevel(filepath.Join(options.Dir, "windows", "wails.exe.manifest"))
@@ -331,10 +402,10 @@ func UpdateBuildAssets(options *UpdateBuildAssetsOptions) error {
 	defer os.RemoveAll(staged)
 	err = gosod.New(tfs).Extract(staged, config)
 	if err == nil {
-		err = mergePlistFiles(staged, options.Dir)
+		err = mergePlistFiles(staged, target)
 	}
 	if err == nil {
-		err = publishBuildAssets(staged, options.Dir)
+		err = publishBuildAssets(staged, target)
 	}
 	if err != nil {
 		return err
@@ -520,6 +591,14 @@ func mergePlistFiles(staged, dir string) error {
 
 		// Merge: start with the user's content, apply new values on top
 		mergeMaps(userDict, newDict)
+
+		// In a native project, with nothing to change the file keeps its bytes, or running this rewrites
+		// every plist in a project just by formatting them differently.
+		var original map[string]any
+		if _, err := plist.Unmarshal(userContent, &original); err == nil && nativeProject(defaultProjectConfig) && reflect.DeepEqual(original, userDict) {
+			return os.WriteFile(path, userContent, 0o644)
+		}
+
 		merged, err := plist.MarshalIndent(userDict, plist.XMLFormat, "\t")
 		if err != nil {
 			return fmt.Errorf("failed to encode merged plist %s: %w", target, err)

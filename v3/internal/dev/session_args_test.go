@@ -59,6 +59,10 @@ func TestDevelopmentArgumentsSurviveRebuildAndFailedReplacement(t *testing.T) {
 			starts := make(chan *argumentProcess, 8)
 			restores := make(chan *argumentProcess, 8)
 			var changed atomic.Bool
+			// The app that is running, and whether it was still running each time the
+			// session prepared to replace it: its state is taken then.
+			var running atomic.Pointer[argumentProcess]
+			var prepared, preparedLate, retired, retiredLate atomic.Int32
 			ops := Operations{
 				Getwd: func() (string, error) { return root, nil }, Load: func(string, string) (*manifest.Loaded, error) { return loaded.Load(), nil },
 				Target: func(string) (string, string, error) { return runtime.GOOS, runtime.GOARCH, nil }, CheckPort: func(string, int) error { return nil },
@@ -78,6 +82,18 @@ func TestDevelopmentArgumentsSurviveRebuildAndFailedReplacement(t *testing.T) {
 					p := newArgumentProcess(args, stopFirst)
 					starts <- p
 					return p, nil
+				},
+				RetireApp: func() {
+					retired.Add(1)
+					if p := running.Load(); p == nil || isDone(p) {
+						retiredLate.Add(1)
+					}
+				},
+				PrepareReplacement: func() {
+					prepared.Add(1)
+					if p := running.Load(); p == nil || isDone(p) {
+						preparedLate.Add(1)
+					}
 				},
 				WaitReady: func(_ context.Context, p Process, _ time.Duration) error {
 					if p.(*argumentProcess).args[0] == "bad" {
@@ -110,11 +126,22 @@ func TestDevelopmentArgumentsSurviveRebuildAndFailedReplacement(t *testing.T) {
 			}
 			trigger := func() { watches.events <- argumentEvent(filepath.Join(root, "wails.yaml")) }
 			initial := receive(starts)
+			running.Store(initial)
 			require.Equal(t, []string{"--config-path", "first profile.yaml"}, initial.args)
 			changed.Store(true)
 			trigger()
 			rebuilt := receive(starts)
+			running.Store(rebuilt)
 			require.Equal(t, initial.args, rebuilt.args)
+			if stopFirst {
+				require.Equal(t, int32(1), prepared.Load(), "the app's state was not taken before it was stopped")
+				require.Zero(t, preparedLate.Load(), "the app was stopped before its state was taken")
+				require.Zero(t, retired.Load())
+			} else {
+				require.Zero(t, prepared.Load(), "an overlapping replacement asks the running app instead")
+				require.Equal(t, int32(1), retired.Load(), "the replaced app was not asked before it stopped")
+				require.Zero(t, retiredLate.Load(), "the replaced app was stopped before it was asked")
+			}
 			changed.Store(false)
 			setArgs("--config-path", "changed profile.yaml")
 			trigger()
@@ -174,5 +201,78 @@ func TestApplicationArgumentOverridesSurviveConfigurationChanges(t *testing.T) {
 				require.Equal(t, "--config-path", override[0], "resolution must not mutate the CLI vector")
 			}
 		}
+	}
+}
+
+// An edit during the first build or the wait for the first window happens once. It has
+// to be seen then, or the session runs code the person has already changed.
+func TestEditDuringStartupRebuilds(t *testing.T) {
+	for _, moment := range []string{"build", "readiness"} {
+		t.Run(moment, func(t *testing.T) {
+			root := t.TempDir()
+			loaded := &manifest.Loaded{Config: manifest.Config{Root: root, Dev: manifest.Dev{DebounceMS: 1, GracePeriodMS: 1}}}
+			watches := &argumentWatch{events: make(chan notify.EventInfo, 8)}
+			var started atomic.Bool
+			edit := func(now string) {
+				if now == moment {
+					require.True(t, started.Load(), "the watcher must be running by the time of the edit")
+					watches.events <- argumentEvent(filepath.Join(root, "main.go"))
+				}
+			}
+			var builds atomic.Int32
+			rebuilt := make(chan struct{})
+			ops := Operations{
+				Getwd: func() (string, error) { return root, nil }, Load: func(string, string) (*manifest.Loaded, error) { return loaded, nil },
+				Target: func(string) (string, string, error) { return runtime.GOOS, runtime.GOARCH, nil }, CheckPort: func(string, int) error { return nil },
+				Build: func(context.Context, *manifest.Loaded, string, string, string, int) (BuildResult, error) {
+					switch builds.Add(1) {
+					case 1:
+						edit("build")
+					case 2:
+						close(rebuilt)
+					}
+					return BuildResult{}, nil
+				},
+				StartFrontend: func(string, manifest.Config, string, int, string) (Process, error) {
+					return newArgumentProcess(nil, false), nil
+				},
+				WaitFrontendReady: func(context.Context, Process, string, time.Duration) error { return nil },
+				BinaryPath:        func(string, BuildResult, string, string) (string, error) { return "app", nil },
+				StartApp: func(string, string, string, int, []string) (Process, error) {
+					return newArgumentProcess(nil, false), nil
+				},
+				WaitReady: func(context.Context, Process, time.Duration) error {
+					edit("readiness")
+					return nil
+				},
+				StartWatches: func(string, manifest.Config) (WatchSet, error) {
+					started.Store(true)
+					return watches, nil
+				},
+				BackendChanged: func(BuildResult, string, string) bool { return false },
+			}
+			ctx, cancel := context.WithCancel(t.Context())
+			defer cancel()
+			done := make(chan error, 1)
+			go func() { done <- Run(ctx, Options{}, ops) }()
+			select {
+			case <-rebuilt:
+			case err := <-done:
+				t.Fatalf("session exited: %v", err)
+			case <-time.After(5 * time.Second):
+				t.Fatal("the edit made during start-up was never rebuilt")
+			}
+			cancel()
+			require.NoError(t, <-done)
+		})
+	}
+}
+
+func isDone(p *argumentProcess) bool {
+	select {
+	case <-p.done:
+		return true
+	default:
+		return false
 	}
 }

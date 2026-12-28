@@ -5,11 +5,6 @@ slug: "guides/mcp-service"
 sourcePath: "guides/mcp-service.md"
 ---
 
-@note{type="caution" title="Experimental Feature"}
-The built-in MCP server is experimental and the API may change in future releases.
-
-@end
-
 Wails v3 has a built-in [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server that lets LLM agents — Claude Code, IDE assistants, or any MCP client — inspect, test, and drive a **running** Wails application.
 
 For project lifecycle automation, use the separate `wails3 mcp` CLI server. It lets agents inspect and initialize projects, run diagnostics, start builds and development jobs, generate bindings, run named Taskfile tasks, and retrieve bounded job output. The CLI server is confined to the current directory by default and does not expose arbitrary shell execution. See the [CLI MCP documentation](/guides/cli/#mcp) for transport, authentication, and tool details.
@@ -265,4 +260,4 @@ Then connect Claude Code or any MCP client to `http://127.0.0.1:9099/mcp` and as
 
 ## Feedback
 
-The built-in MCP server is an experiment, and your feedback decides where it goes. If you try it, we'd love to hear which client and tools you used, what you expected and what actually happened, and whether letting an agent drive your app was useful — the most useful reports say exactly what you ran. Tell us in the [MCP Server feedback discussion](https://github.com/wailsapp/wails/discussions/5692).
+We'd love your feedback on the built-in MCP server. If you try it, we'd love to hear which client and tools you used, what you expected and what actually happened, and whether letting an agent drive your app was useful — the most useful reports say exactly what you ran. Tell us in the [MCP Server feedback discussion](https://github.com/wailsapp/wails/discussions/5692).

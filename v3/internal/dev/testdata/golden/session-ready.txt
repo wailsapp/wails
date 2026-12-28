@@ -3,6 +3,7 @@ Load#1
 Target#1
 CheckPort#1
 port 127.0.0.1:9245
+StartWatches#1
 Build#1
 url http://127.0.0.1:9245 forced=false generation=0
 StartFrontend#1
@@ -12,7 +13,6 @@ BinaryPath#1
 StartApp#1
 args []
 WaitReady#1
-StartWatches#1
   event g0 backend/ready "Backend built and started"
   event g0 session/controls "Controls (press Enter): r rebuild/restart, b bindings, f frontend restart, c clear, q quit, h help"
   event g1 build/started "Rebuilding"
@@ -27,8 +27,8 @@ WaitReady#2
 stop app of StartApp#2
 discard app of StartApp#2
   event g1 backend/restart "restart failed; keeping the current app running" error="backend restart: boom"
-stop watches of StartWatches#1
 stop app of StartApp#1
 discard app of StartApp#1
 stop frontend of StartFrontend#1
+stop watches of StartWatches#1
 return <nil>

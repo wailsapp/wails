@@ -410,6 +410,10 @@ func clearMenuAccelerators(menu *Menu) {
 }
 
 func (w *linuxWebviewWindow) run() {
+	if w.parent.options.NativeContent != nil {
+		w.runNativeContent()
+		return
+	}
 	for eventId := range w.parent.eventListeners {
 		w.on(eventId)
 	}

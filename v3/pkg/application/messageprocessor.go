@@ -90,7 +90,7 @@ func (m *MessageProcessor) HandleRuntimeCallWithIDs(ctx context.Context, req *Ru
 	// recover only works when called directly by the deferred function.
 	defer func() {
 		if e := recover(); e != nil {
-			reportRuntimeCallPanic(e)
+			reportRecoveredPanic("runtime call", e)
 			resp, err = nil, errs.NewInvalidRuntimeCallErrorf("runtime panic detected!")
 		}
 	}()
@@ -139,9 +139,9 @@ func (m *MessageProcessor) HandleRuntimeCallWithIDs(ctx context.Context, req *Ru
 	}
 }
 
-// reportRuntimeCallPanic hands a recovered panic to the PanicHandler, or logs
-// it when none is registered.
-func reportRuntimeCallPanic(recovered any) {
+// reportRecoveredPanic hands a recovered panic to the PanicHandler, or logs it
+// when none is registered. Call it directly from the deferred function.
+func reportRecoveredPanic(source string, recovered any) {
 	if globalApplication == nil {
 		return
 	}
@@ -155,7 +155,7 @@ func reportRuntimeCallPanic(recovered any) {
 		handler(newPanicDetails(panicErr, stackTrace))
 		return
 	}
-	globalApplication.error("panic in runtime call: %s\n%s", panicErr, stackTrace)
+	globalApplication.error("panic in %s: %s\n%s", source, panicErr, stackTrace)
 }
 
 func (m *MessageProcessor) getTargetWindow(req *RuntimeRequest) (Window, string) {

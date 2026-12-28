@@ -179,6 +179,7 @@ func TestSyncDirsIdenticalContent(t *testing.T) {
 }
 
 func TestSyncDirsReplacesEqualContentSymlink(t *testing.T) {
+	needSymlinks(t)
 	root := t.TempDir()
 	src, dst := filepath.Join(root, "generated"), filepath.Join(root, "bindings")
 	const content = "generated binding"

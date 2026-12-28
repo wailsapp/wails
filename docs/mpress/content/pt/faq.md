@@ -18,7 +18,7 @@ O Wails é um framework para desenvolver aplicativos para desktop com Go e tecno
 | Windows | AMD64 e ARM64. Usa o runtime do [WebView2](https://developer.microsoft.com/microsoft-edge/webview2/). |
 | macOS | 10.15 ou posterior em processadores Intel (os aplicativos podem ter como destino a versão 10.13 ou posterior) e 11.0 ou posterior em Apple Silicon. Há suporte a binários universais. |
 | Linux | AMD64 e ARM64. A pilha padrão é GTK4 com WebKitGTK 6.0 (Ubuntu 24.04 ou posterior, Debian 13 ou posterior, Fedora 40 ou posterior e semelhantes). Distribuições que fornecem apenas WebKit2GTK 4.1, como Ubuntu 22.04, Debian 12 e RHEL 9, são compatíveis por meio da compilação legada `-tags gtk3` (disponível até v3.1). Distribuições que fornecem apenas WebKit2GTK 4.0 não são compatíveis. Consulte o [guia de compilação para Linux](/guides/build/linux/). |
-| iOS e Android | Experimental. Consulte os [guias para dispositivos móveis](/guides/mobile/). |
+| iOS e Android | Compatível a partir da versão v3.2.0. Consulte os [guias para dispositivos móveis](/guides/mobile/). |
 
 Você também pode disponibilizar o aplicativo como um aplicativo web convencional usando a [compilação para servidor](/guides/server-build/).
 
@@ -34,7 +34,7 @@ Execute `wails3 doctor` a qualquer momento para verificar o sistema e obter inst
 
 ### O Wails v3 está pronto para produção?
 
-O Wails v3.0.0 é a versão estável para aplicativos de desktop no Windows, macOS e Linux. O suporte a Android e iOS continua experimental e não faz parte do contrato de compatibilidade estável para desktop. Consulte a [página de status do projeto](/status/).
+O Wails v3.0.0 é a versão estável para aplicações desktop no Windows, macOS e Linux. Android e iOS são compatíveis a partir da versão v3.2.0. Consulte a [página de status do projeto](/status/).
 
 ## Desenvolvimento
 
@@ -187,7 +187,7 @@ Estas são as correções habituais, na ordem:
 
 1. `go mod tidy`
 2. `cd frontend && npm install` (a ausência de `node_modules` é a causa mais comum)
-3. Atualize a CLI: `go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0`
+3. Atualize a CLI: `go install github.com/wailsapp/wails/v3/cmd/wails3@latest`
 4. No Linux, verifique em `wails3 doctor` se faltam pacotes do GTK/WebKit
 
 ### Meus bindings estão ausentes ou desatualizados

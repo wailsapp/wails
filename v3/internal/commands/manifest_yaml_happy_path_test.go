@@ -10,6 +10,7 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"slices"
 	"strings"
 	"testing"
 
@@ -180,7 +181,22 @@ func TestBuildPlanPrintsRequestedFormats(t *testing.T) {
 	assert.Contains(t, output, "Formats: deb")
 }
 
+// The plan says how the host will compile: with cgo, or with the purego backend a
+// build without it needs. Planning compiles nothing, so both are checked on any host.
 func TestBuildPlanShowsResolvedAnonymousCompilerOverrides(t *testing.T) {
+	for _, cgo := range []string{"1", "0"} {
+		t.Run("CGO_ENABLED="+cgo, func(t *testing.T) {
+			t.Setenv("CGO_ENABLED", cgo)
+			wantTags := []string{"production", "sqlite", "wails_obfuscated"}
+			if cgo == "0" {
+				wantTags = append(wantTags, "purego")
+			}
+			buildPlanShowsCompilerOverrides(t, cgo, wantTags)
+		})
+	}
+}
+
+func buildPlanShowsCompilerOverrides(t *testing.T, cgo string, wantTags []string) {
 	t.Setenv("WAILS_EXP_USE_WAKE", "1")
 	root := t.TempDir()
 	prepareYAMLPlanInputs(t, root)
@@ -189,11 +205,7 @@ func TestBuildPlanShowsResolvedAnonymousCompilerOverrides(t *testing.T) {
 	require.NoError(t, os.WriteFile(filepath.Join(root, manifest.Filename), []byte(yamlBuildFixture), 0o644))
 	options := flags.Build{Plan: true, Targets: "linux/amd64", Tags: "sqlite", Obfuscated: true, GarbleArgs: "-tiny -seed=random"}
 	output := captureYAMLStdout(t, func() { require.NoError(t, Build(&options, nil)) })
-	toolchain := "native"
-	if runtime.GOOS != "linux" {
-		toolchain = "docker"
-	}
-	assert.Contains(t, output, "Compiler linux/amd64: toolchain="+toolchain+"; CGO_ENABLED=1; tags=production, sqlite, wails_obfuscated")
+	assert.Contains(t, output, "; CGO_ENABLED="+cgo+"; tags="+strings.Join(wantTags, ", ")+";")
 	assert.Contains(t, output, "obfuscated=yes")
 	assert.Contains(t, output, "garble args=-tiny -seed=random")
 
@@ -214,7 +226,7 @@ func TestBuildPlanShowsResolvedAnonymousCompilerOverrides(t *testing.T) {
 	}
 	require.NoError(t, json.Unmarshal([]byte(jsonOutput), &decoded))
 	require.Len(t, decoded.Request.Compilers, 1)
-	assert.Equal(t, []string{"production", "sqlite", "wails_obfuscated"}, decoded.Request.Compilers[0].Tags)
+	assert.Equal(t, wantTags, decoded.Request.Compilers[0].Tags)
 	assert.True(t, decoded.Request.Compilers[0].Obfuscated)
 	assert.Equal(t, []string{"-tiny", "-seed=random"}, decoded.Request.Compilers[0].GarbleArgs)
 }
@@ -250,6 +262,7 @@ func TestBuildGarbleArgumentsPreserveQuotedTokensAndRejectMalformedInput(t *test
 }
 
 func TestDevPlanUsesTheYAMLBuildPipeline(t *testing.T) {
+	keepDevEnvironment(t)
 	t.Setenv("WAILS_EXP_USE_WAKE", "1")
 	prependFakePlanTools(t, "npm")
 	root := t.TempDir()
@@ -545,7 +558,8 @@ func TestYAMLDevBuildExecutesTheDevelopmentPipeline(t *testing.T) {
 	run, err := runManifestDevBuild(t.Context(), &DevOptions{Tags: "cli-dev,manifest-dev"}, loaded, runtime.GOOS, runtime.GOARCH, "http://127.0.0.1:9999", 9999)
 	require.NoError(t, err)
 	compile := run.Plan.Nodes[pipelineCompileKey(runtime.GOOS, runtime.GOARCH)].Spec.(pipeline.CompileSpec)
-	assert.Equal(t, []string{"manifest-dev", "cli-dev"}, compile.Tags)
+	// A host without cgo adds the purego backend after the tags asked for.
+	assert.Equal(t, []string{"manifest-dev", "cli-dev"}, slices.DeleteFunc(slices.Clone(compile.Tags), func(tag string) bool { return tag == "purego" }))
 	assert.Equal(t, "install:\nrun bundle:false\n", readTestFile(t, log))
 	assert.FileExists(t, filepath.Join(root, ".wails", "dev", runtime.GOOS+"-"+runtime.GOARCH, "hello"))
 	assert.NoFileExists(t, filepath.Join(root, "bin", "hello"), "Dev must not publish into the production output directory")
