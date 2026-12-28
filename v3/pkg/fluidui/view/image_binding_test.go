@@ -8,7 +8,9 @@ import (
 	"fmt"
 	"image"
 	"image/png"
+	"slices"
 	"strings"
+	"sync"
 	"testing"
 	"testing/fstest"
 	"time"
@@ -51,6 +53,24 @@ func widthOf(w *fluidui.Widget) int {
 }
 
 // until updates the window as frames would, until done holds.
+// errorLog collects a view's errors, which arrive off the UI thread.
+type errorLog struct {
+	mu   sync.Mutex
+	errs []error
+}
+
+func (l *errorLog) add(err error) {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	l.errs = append(l.errs, err)
+}
+
+func (l *errorLog) all() []error {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	return slices.Clone(l.errs)
+}
+
 func until(t *testing.T, native *window.View, done func() bool) {
 	t.Helper()
 	for deadline := time.Now().Add(5 * time.Second); time.Now().Before(deadline); {
@@ -81,8 +101,8 @@ func TestABoundImageShowsWhatItsPropertyNames(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	var failures []error
-	view.onError = func(err error) { failures = append(failures, err) }
+	var failures errorLog
+	view.onError = failures.add
 	native := mountedView(t, view)
 	layOut(t, native)
 	widget, _ := native.UI.Lookup(viewdoc.WidgetID("photo"))
@@ -103,8 +123,8 @@ func TestABoundImageShowsWhatItsPropertyNames(t *testing.T) {
 	}
 	photo.Set("pics/thirty.png")
 	until(t, native, func() bool { return widthOf(widget) == 30 })
-	if len(failures) > 0 {
-		t.Fatal(failures)
+	if errs := failures.all(); len(errs) > 0 {
+		t.Fatal(errs)
 	}
 
 	// A file that is not there shows the placeholder, and is said once.
@@ -116,8 +136,9 @@ func TestABoundImageShowsWhatItsPropertyNames(t *testing.T) {
 	if widget.Image != nil {
 		t.Fatal("a missing picture still shows the last one")
 	}
-	if len(failures) != 1 || !strings.Contains(failures[0].Error(), "pics/none.png") {
-		t.Fatalf("failures: %v", failures)
+	until(t, native, func() bool { return len(failures.all()) > 0 })
+	if errs := failures.all(); len(errs) != 1 || !strings.Contains(errs[0].Error(), "pics/none.png") {
+		t.Fatalf("failures: %v", errs)
 	}
 }
 
@@ -139,8 +160,8 @@ func TestARowShowsThePictureItsFieldNames(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	var failures []error
-	view.onError = func(err error) { failures = append(failures, err) }
+	var failures errorLog
+	view.onError = failures.add
 	native := mountedView(t, view)
 	layOut(t, native)
 	native.Update()
@@ -155,8 +176,9 @@ func TestARowShowsThePictureItsFieldNames(t *testing.T) {
 	if thumb(0).Image != avatar(0).Image {
 		t.Fatal("one file was decoded twice")
 	}
-	if len(failures) != 1 {
-		t.Fatalf("a missing picture shown twice was said %d times: %v", len(failures), failures)
+	until(t, native, func() bool { return len(failures.all()) > 0 })
+	if errs := failures.all(); len(errs) != 1 {
+		t.Fatalf("a missing picture shown twice was said %d times: %v", len(errs), errs)
 	}
 
 	// A row whose picture changes keeps the old one until the new one is in.
@@ -279,8 +301,8 @@ func TestAStandInRowsPictureIsQuiet(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	var failures []error
-	view.onError = func(err error) { failures = append(failures, err) }
+	var failures errorLog
+	view.onError = failures.add
 	native := mountedView(t, view)
 	layOut(t, native)
 	native.Update()
@@ -289,7 +311,7 @@ func TestAStandInRowsPictureIsQuiet(t *testing.T) {
 	if thumb := rowWidget(native.UI, "pictures", 0, "thumb"); thumb == nil || thumb.ImageSource != "" {
 		t.Fatalf("a stand-in row's picture: %+v", thumb)
 	}
-	if len(failures) != 0 {
-		t.Fatal(failures)
+	if errs := failures.all(); len(errs) != 0 {
+		t.Fatal(errs)
 	}
 }

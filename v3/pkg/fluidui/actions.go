@@ -132,7 +132,7 @@ func (ui *UI) Enqueue(action Action) {
 		shared.refusing = true
 		shared.mu.Unlock()
 		if !told {
-			item.report(&ActionError{Action: action.Name, Err: ErrActionQueueFull})
+			ui.raise(item.report, &ActionError{Action: action.Name, Err: ErrActionQueueFull})
 		}
 		shared.finish(item, ErrActionQueueFull)
 		return

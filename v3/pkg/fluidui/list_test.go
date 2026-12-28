@@ -501,17 +501,17 @@ func TestBindingsInARowFollowTheRow(t *testing.T) {
 
 func TestDuplicateKeysAreReported(t *testing.T) {
 	notes := NewProperty([]listNote{{ID: "a", Title: "1"}, {ID: "a", Title: "2"}})
-	var failed *ActionError
 	list := idList("l", notes, noteRow).Key(noteKey).Element
 	view := NewUI()
-	view.OnActionError = func(failure *ActionError) bool { failed = failure; return true }
+	failed := hearFailures(view)
 	view.Viewport = Rect{W: 800, H: 600}
 	if err := view.AddTree(idFlexColumn("page", list).Size(800, 600)); err != nil {
 		t.Fatal(err)
 	}
 	layoutTwice(t, view)
-	if failed == nil || !strings.Contains(failed.Error(), "two rows have the key") {
-		t.Fatalf("%v", failed)
+	drain(t, view, func() bool { return len(failed) > 0 })
+	if failure := <-failed; !strings.Contains(failure.Error(), "two rows have the key") {
+		t.Fatal(failure)
 	}
 	if len(shownTitles(view, "l")) != 2 {
 		t.Fatalf("%v", shownTitles(view, "l"))
