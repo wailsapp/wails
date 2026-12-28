@@ -594,7 +594,9 @@ func markdownStartsBlock(lines []string, i int) bool {
 	if _, _, ok := markdownATXHeading(line); ok {
 		return true
 	}
-	if _, ok := markdownListMarker(line); ok {
+	// As in CommonMark, only a list numbered from 1 may interrupt a paragraph:
+	// hard-wrapped prose can begin a line with "1986. A great year".
+	if marker, ok := markdownListMarker(line); ok && (!marker.ordered || marker.number == 1) {
 		return true
 	}
 	if markdownTableStart(lines, i) {

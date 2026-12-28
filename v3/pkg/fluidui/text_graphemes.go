@@ -16,7 +16,7 @@ type textBoundaries struct {
 	value string
 	runes []rune
 	stops []int
-	// breaks marks the offsets a line may end at.
+	// breaks[i] reports whether a line may end after rune i.
 	breaks []bool
 }
 
@@ -28,15 +28,12 @@ func segmentText(value string) *textBoundaries {
 		g := it.Grapheme()
 		b.stops = append(b.stops, g.Offset+len(g.Text))
 	}
-	const maxInt = int(^uint(0) >> 1)
-	n := len(b.runes)
-	if n >= maxInt {
-		panic("fluidui: text too large")
-	}
-	b.breaks = make([]bool, n+1)
+	b.breaks = make([]bool, len(b.runes))
 	for it := s.LineIterator(); it.Next(); {
 		line := it.Line()
-		b.breaks[line.Offset+len(line.Text)] = true
+		if end := line.Offset + len(line.Text); end > 0 {
+			b.breaks[end-1] = true
+		}
 	}
 	return b
 }
@@ -101,7 +98,7 @@ func (b *textBoundaries) lineBreak(start, end int, width float64, measure func(s
 			}
 			return previous
 		}
-		if b.breaks[next] {
+		if b.breaks[next-1] {
 			opportunity = next
 		}
 		previous = next
