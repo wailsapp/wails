@@ -12,6 +12,8 @@ type childIndex struct {
 	gen   uint64
 	n     int
 	of    map[string][]*Widget
+	// builds counts the scans, for tests of how often a walk makes one.
+	builds int
 }
 
 func (ui *UI) withChildIndex(walk func()) {
@@ -63,6 +65,7 @@ func (ui *UI) childIndexFor(parent string) []*Widget {
 			}
 		}
 		k.valid, k.gen, k.n = true, ui.widgetsGen, len(ui.widgets)
+		k.builds++
 	}
 	return k.of[parent]
 }

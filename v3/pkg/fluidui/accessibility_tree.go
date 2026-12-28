@@ -35,7 +35,9 @@ func (ui *UI) accessibilityTree(nodes []AccessibilityNode) []AccessibilityNode {
 	if nodes == nil || cap(nodes) < capacity {
 		nodes = make([]AccessibilityNode, 0, capacity)
 	}
-	ui.appendAccessibilityNodes(children, "", 0, &nodes)
+	// Every clickable container asks for its children, for its name and role: index
+	// them once for the snapshot, or a list of clickable rows is scanned once a row.
+	ui.withChildIndex(func() { ui.appendAccessibilityNodes(children, "", 0, &nodes) })
 	a := ui.accessibility
 	a.children, a.building = a.building, a.children
 	if len(a.building) > max(64, 2*len(a.children)) {
