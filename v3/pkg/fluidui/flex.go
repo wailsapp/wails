@@ -129,10 +129,22 @@ func (l Length) resolve(available float64) (float64, bool) {
 	}
 	return 0, false
 }
+
+// flexStyle is the style layout uses for w: its own, adjusted for its kind,
+// parent, direction and text size.
 func flexStyle(w *Widget) FlexStyle {
 	var style FlexStyle
+	flexStyleInto(w, &style)
+	return style
+}
+
+// flexStyleInto is flexStyle written over style. FlexStyle is large, so the walk
+// over every child builds it where it will be kept rather than copying it there.
+func flexStyleInto(w *Widget, style *FlexStyle) {
 	if w.Flex != nil {
-		style = *w.Flex
+		*style = *w.Flex
+	} else {
+		*style = FlexStyle{}
 	}
 	if (w.Kind == CollapsibleKind || w.Kind == CollapsibleContentKind) && w.Flex == nil {
 		style.Direction = Column
@@ -143,13 +155,16 @@ func flexStyle(w *Widget) FlexStyle {
 			style.AspectRatio = float64(width) / float64(height)
 		}
 	}
-	inputGroupFlexStyle(w, &style)
-	buttonGroupFlexStyle(w, &style)
-	tabsFlexStyle(w, &style)
-	directionFlexStyle(w, &style)
-	scaleFlexTextLengths(w, &style)
-	return style
+	inputGroupFlexStyle(w, style)
+	buttonGroupFlexStyle(w, style)
+	tabsFlexStyle(w, style)
+	directionFlexStyle(w, style)
+	scaleFlexTextLengths(w, style)
 }
+
+// absolutelyPositioned reports flexStyle(w).Position == Absolute without building
+// the style: nothing that adjusts a style changes its position.
+func absolutelyPositioned(w *Widget) bool     { return w.Flex != nil && w.Flex.Position == Absolute }
 func horizontal(direction FlexDirection) bool { return direction == Row || direction == RowReverse }
 func reversed(direction FlexDirection) bool {
 	return direction == RowReverse || direction == ColumnReverse
@@ -161,7 +176,7 @@ func axisSize(width, height float64, row bool) (float64, float64) {
 	return height, width
 }
 func dimensions(main, cross float64, row bool) (float64, float64) { return axisSize(main, cross, row) }
-func styleDimensions(s FlexStyle, row bool) (Length, Length, Length, Length, Length, Length) {
+func styleDimensions(s *FlexStyle, row bool) (Length, Length, Length, Length, Length, Length) {
 	if row {
 		return s.Width, s.Height, s.MinWidth, s.MaxWidth, s.MinHeight, s.MaxHeight
 	}

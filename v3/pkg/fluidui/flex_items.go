@@ -7,7 +7,7 @@ type axisMargins struct {
 	autoBefore, autoAfter, autoCrossBefore, autoCrossAfter bool
 }
 
-func flexMargins(s FlexStyle, row, reverse, crossReverse bool) axisMargins {
+func flexMargins(s *FlexStyle, row, reverse, crossReverse bool) axisMargins {
 	m := axisMargins{before: s.Margin.Left, after: s.Margin.Right, crossBefore: s.Margin.Top, crossAfter: s.Margin.Bottom, autoBefore: s.AutoMargin&AutoLeft != 0, autoAfter: s.AutoMargin&AutoRight != 0, autoCrossBefore: s.AutoMargin&AutoTop != 0, autoCrossAfter: s.AutoMargin&AutoBottom != 0}
 	if !row {
 		m = axisMargins{before: s.Margin.Top, after: s.Margin.Bottom, crossBefore: s.Margin.Left, crossAfter: s.Margin.Right, autoBefore: s.AutoMargin&AutoTop != 0, autoAfter: s.AutoMargin&AutoBottom != 0, autoCrossBefore: s.AutoMargin&AutoLeft != 0, autoCrossAfter: s.AutoMargin&AutoRight != 0}
@@ -86,13 +86,13 @@ func (ui *UI) intrinsicInset(w *Widget, availableWidth, availableHeight, across 
 	if !heightSet {
 		height = naturalHeight
 	}
-	return aspectDimensions(*s, width, height, widthSet, heightSet, availableWidth, availableHeight)
+	return aspectDimensions(s, width, height, widthSet, heightSet, availableWidth, availableHeight)
 }
 
 // aspectDimensions applies min/max constraints before transferring a definite
 // dimension through the ratio. With both dimensions automatic, intrinsic width
 // drives height, and height constraints can transfer back to the automatic width.
-func aspectDimensions(s FlexStyle, width, height float64, widthSet, heightSet bool, availableWidth, availableHeight float64) (float64, float64) {
+func aspectDimensions(s *FlexStyle, width, height float64, widthSet, heightSet bool, availableWidth, availableHeight float64) (float64, float64) {
 	width = dimensionLimit(width, s.MinWidth, s.MaxWidth, availableWidth)
 	height = dimensionLimit(height, s.MinHeight, s.MaxHeight, availableHeight)
 	if s.AspectRatio == 0 || widthSet && heightSet {
@@ -110,7 +110,7 @@ func aspectDimensions(s FlexStyle, width, height float64, widthSet, heightSet bo
 	return width, height
 }
 
-func mainAspectRatio(s FlexStyle, row bool) float64 {
+func mainAspectRatio(s *FlexStyle, row bool) float64 {
 	if row {
 		return s.AspectRatio
 	}
@@ -199,7 +199,7 @@ func (ui *UI) intrinsicFlex(w *Widget, width, height float64) (float64, float64)
 		}
 		naturalMain = max(naturalMain, lineMain)
 		resolveFlexible(line, main, gap)
-		ui.measureCross(line, s, main, cross)
+		ui.measureCross(line, &s, main, cross)
 		naturalCross += line.cross
 	}
 	if len(lines) > 1 {
@@ -216,16 +216,20 @@ func (ui *UI) flexItems(w *Widget, main, cross float64) []*flexItem {
 	children := ui.flexChildren(w.ID)
 	items := ui.flexItemList(len(children))
 	for _, child := range children {
-		itemStyle := flexStyle(child)
+		if ui.skipLayout(child) || absolutelyPositioned(child) || isOverlay(child) {
+			continue
+		}
+		// The item is taken before the child is measured, which takes more.
+		item := ui.nextFlexItem()
+		item.widget = child
+		itemStyle := &item.style
+		flexStyleInto(child, itemStyle)
 		// Accordion Bounds describe its trigger; expanded content paints below
 		// it. Reserve that content in flex flow without stretching the trigger.
 		// A composite accordion (NewAccordion) has real child content below the
 		// trigger and sets no Content, so it reserves nothing here.
 		if child.Kind == AccordionKind && child.Checked && child.Content != "" {
 			itemStyle.Margin.Bottom += 64
-		}
-		if ui.skipLayout(child) || itemStyle.Position == Absolute || isOverlay(child) {
-			continue
 		}
 		margin := flexMargins(itemStyle, row, reversed(s.Direction), s.Wrap == WrapReverse)
 		mainLength, crossLength, minLength, maxLength, minCross, maxCross := styleDimensions(itemStyle, row)
@@ -237,7 +241,7 @@ func (ui *UI) flexItems(w *Widget, main, cross float64) []*flexItem {
 			basisDefined, mainDefined = false, mainDefined && mainSize > 0
 		}
 		control := controlFlexOf(child.Kind)
-		control.applyDefaults(&itemStyle, row, mainDefined || basisDefined)
+		control.applyDefaults(itemStyle, row, mainDefined || basisDefined)
 		naturalMain, naturalCross := mainSize, crossSize
 		// Definite container sizes discard intrinsic contributions. Its children
 		// are still measured when layoutFlex places them at their final allocation.
@@ -247,7 +251,7 @@ func (ui *UI) flexItems(w *Widget, main, cross float64) []*flexItem {
 			if !row {
 				across = margin.crossBefore + margin.crossAfter
 			}
-			naturalWidth, naturalHeight := ui.intrinsicInset(child, width, height, across, &itemStyle)
+			naturalWidth, naturalHeight := ui.intrinsicInset(child, width, height, across, itemStyle)
 			naturalMain, naturalCross = axisSize(naturalWidth, naturalHeight, row)
 		}
 		low, _ := minLength.resolve(main)
@@ -259,7 +263,7 @@ func (ui *UI) flexItems(w *Widget, main, cross float64) []*flexItem {
 		// In a single flex line, stretching supplies a definite cross size before
 		// the automatic flex basis is measured. This matters for a responsive image
 		// in a column: its allocated width determines its initial height.
-		if itemStyle.AspectRatio > 0 && !mainDefined && !crossDefined && s.Wrap == NoWrap && finite(cross) && alignment(itemStyle, s) == AlignStretch && !margin.autoCrossBefore && !margin.autoCrossAfter {
+		if itemStyle.AspectRatio > 0 && !mainDefined && !crossDefined && s.Wrap == NoWrap && finite(cross) && alignment(itemStyle, &s) == AlignStretch && !margin.autoCrossBefore && !margin.autoCrossAfter {
 			stretched := dimensionLimit(max(0, cross-margin.crossBefore-margin.crossAfter), minCross, maxCross, cross)
 			base = stretched * mainAspectRatio(itemStyle, row)
 		}
@@ -269,8 +273,11 @@ func (ui *UI) flexItems(w *Widget, main, cross float64) []*flexItem {
 		if basisDefined {
 			base = basis
 		}
-		item := ui.nextFlexItem()
-		*item = flexItem{widget: child, style: itemStyle, margin: margin, base: max(0, base), main: clamp(base, low, high), cross: dimensionLimit(naturalCross, minCross, maxCross, cross), min: low, max: high, crossDefined: crossDefined, keepsCross: control.keepsCross(row, itemStyle)}
+		// Every other field of a new item is still zero.
+		item.margin, item.base, item.main = margin, max(0, base), clamp(base, low, high)
+		item.cross = dimensionLimit(naturalCross, minCross, maxCross, cross)
+		item.min, item.max = low, high
+		item.crossDefined, item.keepsCross = crossDefined, control.keepsCross(row, itemStyle)
 		items = append(items, item)
 	}
 	return items

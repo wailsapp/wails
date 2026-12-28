@@ -231,7 +231,7 @@ func (ui *UI) layoutSheetContent(w, content, footer *Widget, footerHeight float6
 		if ui.skipLayout(child) || isOverlay(child) {
 			continue
 		}
-		if flexStyle(child).Position == Absolute {
+		if absolutelyPositioned(child) {
 			ui.layoutRoot(child, Rect{W: content.Bounds.W, H: content.Bounds.H}, false)
 			continue
 		}

@@ -66,13 +66,14 @@ func (ui *UI) widgetBaseline(w *Widget, width, height float64) float64 {
 		w.Bounds = before
 		var first *Widget
 		for _, child := range ui.paintChildren(w.ID) {
-			if ui.skipLayout(child) || flexStyle(child).Position == Absolute || isOverlay(child) {
+			if ui.skipLayout(child) || absolutelyPositioned(child) || isOverlay(child) {
 				continue
 			}
 			if first == nil {
 				first = child
 			}
-			if horizontal(flexStyle(w).Direction) && alignment(flexStyle(child), flexStyle(w)) == AlignBaseline {
+			childStyle, style := flexStyle(child), flexStyle(w)
+			if horizontal(style.Direction) && alignment(&childStyle, &style) == AlignBaseline {
 				first = child
 				break
 			}

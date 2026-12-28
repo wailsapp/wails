@@ -23,7 +23,7 @@ func distributedSpace(free float64, count int, mode FlexJustify) (float64, float
 	}
 	return 0, 0
 }
-func alignment(s FlexStyle, parent FlexStyle) FlexAlign {
+func alignment(s, parent *FlexStyle) FlexAlign {
 	align := s.AlignSelf
 	if align == AlignAuto {
 		align = parent.AlignItems
@@ -88,7 +88,7 @@ func (ui *UI) layoutFlex(w *Widget) {
 	lines := makeLines(ui.flexItems(w, main, cross), main, gap, s.Wrap != NoWrap)
 	for _, line := range lines {
 		resolveFlexible(line, main, gap)
-		ui.measureCross(line, s, main, cross)
+		ui.measureCross(line, &s, main, cross)
 		if s.Wrap == NoWrap {
 			line.cross = cross
 		}
@@ -99,14 +99,14 @@ func (ui *UI) layoutFlex(w *Widget) {
 		if s.Wrap == WrapReverse {
 			crossPosition = cross - cursor - line.cross
 		}
-		ui.placeLine(line, s, inner, main, crossPosition, gap)
+		ui.placeLine(line, &s, inner, main, crossPosition, gap)
 		cursor += line.cross + lineGap
 	}
 	for _, child := range ui.flexChildren(w.ID) {
 		if ui.skipLayout(child) {
 			continue
 		}
-		if flexStyle(child).Position == Absolute || isOverlay(child) {
+		if absolutelyPositioned(child) || isOverlay(child) {
 			ui.placeAbsolute(child, w)
 		}
 		if isFlexContainer(child) {
@@ -117,7 +117,7 @@ func (ui *UI) layoutFlex(w *Widget) {
 	}
 }
 
-func (ui *UI) measureCross(line *flexLine, parent FlexStyle, main, cross float64) {
+func (ui *UI) measureCross(line *flexLine, parent *FlexStyle, main, cross float64) {
 	row := horizontal(parent.Direction)
 	descent := 0.
 	for _, item := range line.items {
@@ -126,13 +126,13 @@ func (ui *UI) measureCross(line *flexLine, parent FlexStyle, main, cross float64
 			width, height = ui.naturalSize(item.widget, width, height)
 			_, naturalCross := axisSize(width, height, row)
 			if item.style.AspectRatio > 0 {
-				naturalCross = item.main / mainAspectRatio(item.style, row)
+				naturalCross = item.main / mainAspectRatio(&item.style, row)
 			}
-			_, _, _, _, low, high := styleDimensions(item.style, row)
+			_, _, _, _, low, high := styleDimensions(&item.style, row)
 			item.cross = dimensionLimit(naturalCross, low, high, cross)
 		}
 		line.cross = max(line.cross, item.cross+item.margin.crossBefore+item.margin.crossAfter)
-		if row && alignment(item.style, parent) == AlignBaseline && !item.margin.autoCrossBefore && !item.margin.autoCrossAfter {
+		if row && alignment(&item.style, parent) == AlignBaseline && !item.margin.autoCrossBefore && !item.margin.autoCrossAfter {
 			item.baseline = ui.widgetBaseline(item.widget, item.main, item.cross)
 			line.baseline = max(line.baseline, item.margin.crossBefore+item.baseline)
 			descent = max(descent, item.cross-item.baseline+item.margin.crossAfter)
@@ -141,7 +141,7 @@ func (ui *UI) measureCross(line *flexLine, parent FlexStyle, main, cross float64
 	line.cross = max(line.cross, line.baseline+descent)
 }
 
-func (ui *UI) placeLine(line *flexLine, parent FlexStyle, inner Rect, available, crossPosition, gap float64) {
+func (ui *UI) placeLine(line *flexLine, parent *FlexStyle, inner Rect, available, crossPosition, gap float64) {
 	free := available - float64(max(0, len(line.items)-1))*gap
 	autoCount := 0
 	for _, item := range line.items {
@@ -179,7 +179,7 @@ func (ui *UI) placeLine(line *flexLine, parent FlexStyle, inner Rect, available,
 		cursor += margin.before
 		crossSize, crossOffset := item.cross, margin.crossBefore
 		crossFree := line.cross - crossSize - margin.crossBefore - margin.crossAfter
-		align := alignment(item.style, parent)
+		align := alignment(&item.style, parent)
 		if margin.autoCrossBefore || margin.autoCrossAfter {
 			if crossFree > 0 && margin.autoCrossBefore {
 				crossOffset += crossFree
@@ -191,7 +191,7 @@ func (ui *UI) placeLine(line *flexLine, parent FlexStyle, inner Rect, available,
 			crossOffset = line.baseline - item.baseline
 		} else if align == AlignStretch && !item.crossDefined && (!item.keepsCross || item.cross <= 0) {
 			// A control with no measured size stretches rather than collapsing.
-			_, _, _, _, low, high := styleDimensions(item.style, row)
+			_, _, _, _, low, high := styleDimensions(&item.style, row)
 			_, availableCross := axisSize(inner.W, inner.H, row)
 			crossSize = dimensionLimit(line.cross-margin.crossBefore-margin.crossAfter, low, high, availableCross)
 		} else {
@@ -231,7 +231,7 @@ func (ui *UI) placeAbsolute(w, parent *Widget) {
 		height = dimensionLimit(parent.Bounds.H-top-bottom-s.Margin.Top-s.Margin.Bottom, s.MinHeight, s.MaxHeight, parent.Bounds.H)
 		heightSet = true
 	}
-	width, height = aspectDimensions(s, width, height, widthSet, heightSet, parent.Bounds.W, parent.Bounds.H)
+	width, height = aspectDimensions(&s, width, height, widthSet, heightSet, parent.Bounds.W, parent.Bounds.H)
 	x, y := w.preferred.X, w.preferred.Y
 	if leftSet {
 		x = left + s.Margin.Left
