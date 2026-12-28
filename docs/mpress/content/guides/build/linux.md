@@ -237,7 +237,7 @@ Wails automatically detects this situation by checking system GTK libraries befo
 
 If you need smaller AppImages on modern systems, you can install a newer `strip` binary and configure `linuxdeploy` to use it instead of its bundled version.
 
-### Audio or video won't play
+**Audio or video won't play**
 
 WebKitGTK releases before 2.54.5 can't play `<audio>` or `<video>` from your app's assets. The player stays empty, or the log shows `No URI handler implemented for "wails"`. This is [WebKit bug 146351](https://bugs.webkit.org/show_bug.cgi?id=146351), fixed upstream in 2.54.5, so users on a distribution with that version or later need no changes.
 
