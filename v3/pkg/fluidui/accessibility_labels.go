@@ -53,8 +53,9 @@ func (ui *UI) accessibilityText(w *Widget) (name, description string) {
 	return name, description
 }
 
-// containerContent reads what is inside a pressable container: the text that names
-// it, and whether it holds controls, whose text is theirs and not the container's.
+// containerContent reads what a pressable container shows: the text that names it,
+// and whether it holds controls, whose text is theirs and not the container's.
+// Content that is closed or not laid out counts for neither.
 func (ui *UI) containerContent(root *Widget) (text string, controls bool) {
 	ui.childIndexOn()
 	defer ui.childIndexOff()
@@ -65,7 +66,7 @@ func (ui *UI) containerContent(root *Widget) (text string, controls bool) {
 			return
 		}
 		for _, w := range ui.indexedChildrenOf(parent.ID) {
-			if w.Hidden || w.Inert || w.Accessibility != nil && w.Accessibility.Hidden {
+			if ui.skipLayout(w) || isOverlay(w) && !w.Open || w.Inert || w.Accessibility != nil && w.Accessibility.Hidden {
 				continue
 			}
 			if w.acceptsInput() {

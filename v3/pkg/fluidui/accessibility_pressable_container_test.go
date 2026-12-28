@@ -197,3 +197,51 @@ func TestPressableContainerKeepsItsGivenRole(t *testing.T) {
 		t.Fatalf("role %q", n.Role)
 	}
 }
+
+// A pressable container is named by what it shows, so content that is closed or
+// switched away is neither read nor counted as a control.
+func TestPressableContainerSkipsContentNotShown(t *testing.T) {
+	setup := func(t *testing.T, children ...*Widget) *UI {
+		ui := NewUI()
+		if err := ui.AddTree(Card(Text("Backups").ID("title")).ID("card").OnClick(func() {})); err != nil {
+			t.Fatal(err)
+		}
+		for _, w := range children {
+			addWidget(t, ui, w)
+		}
+		return ui
+	}
+	check := func(t *testing.T, ui *UI, role AccessibilityRole, name string) {
+		t.Helper()
+		if n := accessibleNode(t, ui, "card"); n.Role != role || n.Name != name {
+			t.Fatalf("role %q, name %q, want %q named %q", n.Role, n.Name, role, name)
+		}
+	}
+	collapsible := func(t *testing.T, child *Widget) *UI {
+		return setup(t,
+			&Widget{ID: "more", Parent: "card", Kind: CollapsibleKind},
+			&Widget{ID: "body", Parent: "more", Kind: CollapsibleContentKind},
+			child)
+	}
+
+	t.Run("collapsible text", func(t *testing.T) {
+		ui := collapsible(t, &Widget{ID: "when", Parent: "body", Kind: TextKind, Text: "Every night"})
+		check(t, ui, AccessibilityButton, "Backups")
+		if err := ui.SetCollapsibleOpen("more", true); err != nil {
+			t.Fatal(err)
+		}
+		check(t, ui, AccessibilityButton, "Backups Every night")
+	})
+	t.Run("collapsible control", func(t *testing.T) {
+		ui := collapsible(t, &Widget{ID: "delete", Parent: "body", Kind: ButtonKind, Text: "Delete"})
+		check(t, ui, AccessibilityButton, "Backups")
+		if err := ui.SetCollapsibleOpen("more", true); err != nil {
+			t.Fatal(err)
+		}
+		check(t, ui, AccessibilityGroup, "Backups")
+	})
+	t.Run("closed dialog", func(t *testing.T) {
+		ui := setup(t, &Widget{ID: "confirm", Parent: "card", Kind: DialogKind, Text: "Delete backups?"})
+		check(t, ui, AccessibilityButton, "Backups")
+	})
+}
