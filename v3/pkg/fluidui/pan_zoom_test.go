@@ -493,3 +493,30 @@ func TestAPinchEndsWhenItsTargetNoLongerZooms(t *testing.T) {
 		}
 	})
 }
+
+// Cancelling the first finger can open something over the surface, which then has the fingers.
+func TestAPinchDoesNotStartBehindAnOverlay(t *testing.T) {
+	ui, surface, content := panZoomFixture(t)
+	if err := ui.Add(&Widget{ID: "over", Kind: PopoverKind, Bounds: Rect{X: 100, Y: 50, W: 400, H: 300}}); err != nil {
+		t.Fatal(err)
+	}
+	content.OnPointer = func(e PointerEvent) bool {
+		if e.Phase == PointerCancel {
+			if err := ui.OpenOverlay("over"); err != nil {
+				t.Error(err)
+			}
+		}
+		return true
+	}
+	ui.TouchDown(150, 100)
+	if ui.HostPinchStart(uihost.Key{}, 200, 120) {
+		t.Fatal("a surface behind an overlay took the pinch")
+	}
+	if !ui.byID["over"].Open {
+		t.Fatal("the overlay did not open")
+	}
+	ui.HostPinchMove(uihost.Key{}, 200, 120, 220, 120, 2)
+	if got := surface.Viewport(); got != (flow.Viewport{Zoom: 1}) {
+		t.Fatalf("got %+v", got)
+	}
+}

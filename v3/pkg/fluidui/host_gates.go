@@ -49,6 +49,9 @@ func (ui *UI) HostPinchStart(_ uihost.Key, x, y float64) bool {
 		return false
 	}
 	ui.CancelPointer()
+	if ui.pinchTarget(x, y) != w { // what was told of it can have opened something over w
+		return false
+	}
 	ui.pinched = w
 	return true
 }
