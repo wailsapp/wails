@@ -554,6 +554,7 @@ type UI struct {
 	hostMarked                 hostMark // the composition of a host that keeps it as text
 	textSelectAll              string   // a double-click selected this field's text: a drag held after it keeps the selection
 	textClick                  textClickState
+	textUnit                   textUnitDrag // a double- or triple-click in a textarea
 	selectMenu                 *selectMenu
 	menuPointer                bool
 	menuCapture                int

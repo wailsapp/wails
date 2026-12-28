@@ -572,32 +572,14 @@ func wordBoundary(b *textBoundaries, at int, forward bool) int {
 	stops := b.stops
 	at = max(0, min(len(b.runes), at))
 	i := sort.SearchInts(stops, at)
-	first := func(i int) rune { return b.runes[stops[i]] }
-	space := func(i int) bool { return unicode.IsSpace(first(i)) }
-	// class is that of grapheme i. A mark that lengthens or repeats a kana or an
-	// ideograph takes the class of what it follows.
-	class := func(i int) int {
-		for j := i; j >= 0 && wordExtender(first(j)); j-- {
-			if j > 0 && !wordExtender(first(j-1)) {
-				if c := wordClass(first(j - 1)); c >= wordHan {
-					return c
-				}
-			}
-		}
-		return wordClass(first(i))
-	}
-	// joins reports whether grapheme i is part of the same word as the one before.
-	joins := func(i int) bool {
-		c := class(i)
-		return c == class(i-1) && (c != wordHan || wordExtender(first(i)))
-	}
+	space := func(i int) bool { return unicode.IsSpace(b.runes[stops[i]]) }
 	last := len(stops) - 1
 	if forward {
 		if stops[i] != at {
 			i--
 		}
 		if i < last && !space(i) {
-			for i++; i < last && joins(i); {
+			for i++; i < last && wordJoins(b, i); {
 				i++
 			}
 		}
@@ -610,11 +592,49 @@ func wordBoundary(b *textBoundaries, at int, forward bool) int {
 		i--
 	}
 	if i > 0 {
-		for i--; i > 0 && joins(i); {
+		for i--; i > 0 && wordJoins(b, i); {
 			i--
 		}
 	}
 	return stops[i]
+}
+
+// wordRange returns the word, run of spaces or run of punctuation that holds
+// the grapheme starting at rune at, which is inside the text. It does not cross
+// lines.
+func wordRange(b *textBoundaries, at int) (start, end int) {
+	newline := func(i int) bool { r := b.runes[b.stops[i]]; return r == '\n' || r == '\r' }
+	joins := func(i int) bool { return wordJoins(b, i) && !newline(i) && !newline(i-1) }
+	i := sort.SearchInts(b.stops, at)
+	first, last := i, i+1
+	for first > 0 && joins(first) {
+		first--
+	}
+	for last < len(b.stops)-1 && joins(last) {
+		last++
+	}
+	return b.stops[first], b.stops[last]
+}
+
+// graphemeClass is the class of grapheme i. A mark that lengthens or repeats a
+// kana or an ideograph takes the class of what it follows.
+func graphemeClass(b *textBoundaries, i int) int {
+	first := func(i int) rune { return b.runes[b.stops[i]] }
+	for j := i; j >= 0 && wordExtender(first(j)); j-- {
+		if j > 0 && !wordExtender(first(j-1)) {
+			if c := wordClass(first(j - 1)); c >= wordHan {
+				return c
+			}
+		}
+	}
+	return wordClass(first(i))
+}
+
+// wordJoins reports whether grapheme i is part of the same word as the one
+// before.
+func wordJoins(b *textBoundaries, i int) bool {
+	c := graphemeClass(b, i)
+	return c == graphemeClass(b, i-1) && (c != wordHan || wordExtender(b.runes[b.stops[i]]))
 }
 
 // The classes of wordClass. Those from wordHan up are of scripts written

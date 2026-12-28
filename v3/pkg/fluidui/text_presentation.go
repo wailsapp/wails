@@ -351,6 +351,7 @@ func (ui *UI) textPointerDown(w *Widget, x, y float64, extend bool) bool {
 	if w.Kind == InputOTPKind {
 		return ui.inputOTPPointerDown(w, x, y, extend)
 	}
+	ui.textUnit = textUnitDrag{}
 	if ui.lineMarkPress(w, x, y) || ui.textThumbPress(w, x, y) {
 		return true
 	}
@@ -361,6 +362,12 @@ func (ui *UI) textPointerDown(w *Widget, x, y float64, extend bool) bool {
 		// a double-click in a single-line field selects all of its text
 		w.selectionAnchor, w.cursor = 0, len([]rune(w.Text))
 		ui.textSelecting, ui.textSelectAll = w.ID, w.ID
+		ui.textEditReveal(w)
+		return true
+	}
+	if clicks >= 2 && !extend && w.Kind == TextareaKind {
+		ui.textUnitPress(w, x, y, clicks)
+		ui.textSelecting = w.ID
 		ui.textEditReveal(w)
 		return true
 	}
@@ -417,6 +424,10 @@ func (ui *UI) textPointerMove(x, y float64) bool {
 	if ui.textThumb == w.ID {
 		_, y = ui.inputPoint(w, x, y)
 		ui.textThumbMove(w, y)
+		return true
+	}
+	if ui.textUnit.id == w.ID {
+		ui.textUnitMove(w, x, y)
 		return true
 	}
 	w.cursor = ui.textCaretAt(w, x, y)

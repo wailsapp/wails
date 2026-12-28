@@ -77,9 +77,13 @@ func (e *RichTextEditor) graphemeMove(offset int, forward bool) int {
 
 func (e *RichTextEditor) snapOffset(offset int, forward bool) int {
 	index, column := e.document.Location(offset)
+	return e.document.Start(index) + segmentText(e.blockText(index)).snap(column, forward)
+}
+
+func (e *RichTextEditor) blockText(index int) string {
 	var value strings.Builder
 	for _, span := range e.document.Block(index).Spans {
 		value.WriteString(span.Text)
 	}
-	return e.document.Start(index) + segmentText(value.String()).snap(column, forward)
+	return value.String()
 }
