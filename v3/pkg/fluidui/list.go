@@ -907,6 +907,15 @@ func (p *rowPool) patch(slot *rowSlot, live, next *Widget, built *rowProps, same
 	}
 	live.pendingBinds = binds
 	view.startBindsOf(live)
+	// A control that is now only read, such as an Item that lost its Do, hands
+	// the keyboard back to its row.
+	if id := live.ID; view.focused == id && keep.acceptsInput() && !live.acceptsInput() {
+		view.Post(func() {
+			if w := view.byID[id]; w != nil && view.focused == id && !w.acceptsInput() {
+				view.setFocus(slot.root, view.focusVisible)
+			}
+		})
+	}
 }
 
 // limitTabStops keeps Tab to the controls of one row.
