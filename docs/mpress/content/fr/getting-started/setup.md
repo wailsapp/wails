@@ -13,13 +13,15 @@ L’assistant de configuration est nouveau et a été principalement testé sous
 
 ```bash
 # 1. Install the Wails CLI
-go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0
+go install github.com/wailsapp/wails/v3/cmd/wails3@latest
 
 # 2. Run the setup wizard
 wails3 setup
 ```
 
-L’assistant s’ouvre dans votre navigateur et vous guide dans la vérification des dépendances, la définition des valeurs par défaut globales des projets, la configuration des outils multiplateformes facultatifs et la saisie des identifiants de signature. Ces préférences peuvent être réutilisées dans plusieurs projets.
+L’assistant vous guide dans la vérification des dépendances, la définition des paramètres globaux par défaut des projets, ainsi que la configuration des outils multiplateformes facultatifs et des identifiants de signature. Vous pouvez réutiliser ces préférences dans plusieurs projets.
+
+Il s’ouvre dans sa propre fenêtre, conçue avec la boîte à outils [FluidUI](/experimental/fluidui/). Cette fenêtre nécessite l’activation explicite de l’[expérience FluidUI](/experimental/fluidui/#turn-it-on) (`WAILS_EXP_FLUIDUI=1`) et sa première compilation prend une minute. Sans cette activation, `wails3` ouvre le même assistant dans votre navigateur. Il fait de même lorsque la fenêtre ne peut pas s’ouvrir, par exemple en l’absence de GPU ou de session de bureau, ou, sous macOS, des outils de ligne de commande d’Apple. Exécutez `wails3 setup --browser` pour choisir vous-même le navigateur.
 
 Vous pouvez ensuite créer votre premier projet :
 

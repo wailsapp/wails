@@ -5,11 +5,6 @@ slug: "guides/mobile/mobile-api"
 sourcePath: "guides/mobile/mobile-api.md"
 ---
 
-@note{type="caution" title="Экспериментальная функция"}
-Поддержка мобильных платформ является экспериментальной и может измениться в будущих выпусках.
-
-@end
-
 Нативные мобильные возможности доступны двумя способами:
 
 - **Менеджеры для отдельных платформ** — `application.IOS` (в файлах `//go:build ios`) и `application.Android` (в файлах `//go:build android`). Используйте их для всего, что зависит от конкретной платформы. Полный набор API для каждой платформы приведён в справочниках по [iOS](/guides/mobile/ios/) и [Android](/guides/mobile/android/).

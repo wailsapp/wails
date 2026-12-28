@@ -12,6 +12,7 @@ import (
 	"github.com/wailsapp/wails/v3/internal/buildwarnings"
 	"github.com/wailsapp/wails/v3/internal/features"
 	"github.com/wailsapp/wails/v3/internal/flags"
+	"github.com/wailsapp/wails/v3/internal/nsis"
 	"github.com/wailsapp/wails/v3/internal/term"
 	"github.com/wailsapp/wails/v3/internal/wake/manifest"
 	"github.com/wailsapp/wails/v3/internal/wake/pipeline"
@@ -108,6 +109,9 @@ func buildWithOperations(buildFlags *flags.Build, otherArgs []string, operations
 	}
 	userTags := buildFlags.Tags
 	buildFlags.Tags = mergeTags(buildFlags.Tags, envTags()...)
+	if err := refuseGTK3(buildFlags.Tags, defaultProjectConfig); err != nil {
+		return err
+	}
 	if buildFlags.JSON && !buildFlags.Plan {
 		return fmt.Errorf("--json requires --plan")
 	}
@@ -166,8 +170,12 @@ func Package(options *flags.Package, otherArgs []string) error {
 }
 
 func packageWithOperations(options *flags.Package, otherArgs []string, operations manifestCommandOperations) error {
-	if features.WakeEnabled() {
+	// A native project's formats live in wails.yaml, and this is what makes them.
+	if features.WakeEnabled() && !nativeProject(defaultProjectConfig) {
 		term.Warning("wails3 package is deprecated; use wails3 build with a profile or --formats")
+	}
+	if err := refuseGTK3(options.Tags, defaultProjectConfig); err != nil {
+		return err
 	}
 	active, err := operations.active()
 	if err != nil {
@@ -201,7 +209,8 @@ func SignWrapper(options *flags.SignWrapper, otherArgs []string) error {
 }
 
 func signWithOperations(options *flags.SignWrapper, otherArgs []string, operations manifestCommandOperations) error {
-	if features.WakeEnabled() {
+	// A native project signs what wails3 package made, as its signing in wails.yaml says.
+	if features.WakeEnabled() && !nativeProject(defaultProjectConfig) {
 		term.Warning("wails3 sign is deprecated; select signing in a profile and use wails3 build")
 	}
 	active, err := operations.active()
@@ -226,7 +235,7 @@ func manifestProfile(flagValue string, args []string) (string, error) {
 		return flagValue, nil
 	}
 	if len(args) > 1 {
-		return "", fmt.Errorf("native builds accept at most one profile")
+		return "", fmt.Errorf("FluidUI project builds accept at most one profile")
 	}
 	if len(args) == 1 && !strings.Contains(args[0], "=") {
 		if flagValue != "" {
@@ -234,7 +243,7 @@ func manifestProfile(flagValue string, args []string) (string, error) {
 		}
 		return args[0], nil
 	}
-	return "", fmt.Errorf("native builds do not accept Task variables (%s); use a profile name, --targets, or --formats", args[0])
+	return "", fmt.Errorf("FluidUI project builds do not accept Task variables (%s); use a profile name, --targets, or --formats", args[0])
 }
 
 func activeManifestProject() (bool, error) {
@@ -315,6 +324,11 @@ func wrapTask(action string, otherArgs []string) error {
 	// Match the banner other wails3 commands print; the footer is restored by
 	// leaving DisableFooter at its default so printFooter runs on exit.
 	term.Header(title(action))
+
+	// Packaging finds makensis by name, and winget installs it off PATH.
+	if folder := nsis.Folder(); folder != "" && nativeProject(defaultProjectConfig) {
+		os.Setenv("PATH", folder+string(os.PathListSeparator)+os.Getenv("PATH"))
+	}
 
 	// Create a per-invocation warnings file so subprocess commands (e.g.
 	// wails3 tool has-cc) can append deprecation notices that we collect

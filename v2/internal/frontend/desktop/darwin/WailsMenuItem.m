@@ -18,4 +18,11 @@
     processCallback(self.menuItemID);
 }
 
+// Tells Go that the ID is no longer in use. This goes through the same queue as
+// clicks, so a click on this item that came before is still handled first.
+- (void) dealloc {
+    processMenuItemFreed(self.menuItemID);
+    [super dealloc];
+}
+
 @end

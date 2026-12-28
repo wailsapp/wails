@@ -1,0 +1,12 @@
+{
+  "Fatal": {
+    "internal": true,
+    "text": "\n\n******************************** FATAL *********************************\n*      There has been a catastrophic failure in your application.      *\n* Please report this error at https://github.com/wailsapp/wails/issues *\n**************************** Error Details *****************************\nbad 1: cause\n************************************************************************\n",
+    "unwrapped": "bad 1: cause\n"
+  },
+  "app.fatal": {
+    "internal": false,
+    "text": "\n\n******************************** FATAL *********************************\n*      There has been a catastrophic failure in your application.      *\n**************************** Error Details *****************************\nbad 2\n************************************************************************\n",
+    "unwrapped": "bad 2\n"
+  }
+}

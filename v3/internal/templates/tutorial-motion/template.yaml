@@ -1,0 +1,11 @@
+name: Bring it to life
+shortname: tutorial-motion
+title: Bring it to life
+author: Wails
+description: A card with a heading, a line of text and a button, ready for an entrance.
+helpurl: https://v3.wails.io/experimental/constructor/
+version: v0.0.1
+wailsVersion: 3
+native: true
+preview: views/home.view.json
+tutorial: true

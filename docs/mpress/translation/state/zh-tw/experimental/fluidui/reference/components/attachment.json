@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "dec6f761cfa74415699f",
+  "sourceFile": "experimental/fluidui/reference/components/attachment.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "zh-tw",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "38a5716e46c9a1227975a23700bd666df5311decf8c21788f5b5b3e04dadb030",
+      "machineHash": "38a5716e46c9a1227975a23700bd666df5311decf8c21788f5b5b3e04dadb030",
+      "machineText": "範例",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:58:13Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "4e9a6217754481afe4693142ed3266b1bbd177c3fd212dd53b6d6591b622641d",
+      "machineHash": "4e9a6217754481afe4693142ed3266b1bbd177c3fd212dd53b6d6591b622641d",
+      "machineText": "以下是繪製上圖的程式碼。它會傳回 `Element`，您可以將其放在視窗樹中任何接受此型別的位置。",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:58:13Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:58:13Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "cb367b7a4a3b5e9b4de6dc228e24f061a36eee398b9213c67d1b5b921207b806",
+      "targetHash": "cb367b7a4a3b5e9b4de6dc228e24f061a36eee398b9213c67d1b5b921207b806",
+      "machineHash": "cb367b7a4a3b5e9b4de6dc228e24f061a36eee398b9213c67d1b5b921207b806",
+      "machineText": "NewAttachment",
+      "status": "machine-translated",
+      "sourcePreview": "NewAttachment",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:58:13Z"
+    },
+    "b0005-heading-01": {
+      "sourceHash": "c3f112aac0951446f0d31b04328a97a25ed3cea7fff1e2df2bf8ec2c194c04f7",
+      "targetHash": "c3f112aac0951446f0d31b04328a97a25ed3cea7fff1e2df2bf8ec2c194c04f7",
+      "machineHash": "c3f112aac0951446f0d31b04328a97a25ed3cea7fff1e2df2bf8ec2c194c04f7",
+      "machineText": "AttachmentProps",
+      "status": "machine-translated",
+      "sourcePreview": "AttachmentProps",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:58:13Z"
+    },
+    "b0006-heading-01": {
+      "sourceHash": "c0b738b86cda6ead8d3800d389ff44e492896ae01ca454120c627762f135c627",
+      "targetHash": "c0b738b86cda6ead8d3800d389ff44e492896ae01ca454120c627762f135c627",
+      "machineHash": "c0b738b86cda6ead8d3800d389ff44e492896ae01ca454120c627762f135c627",
+      "machineText": "AttachmentStatus",
+      "status": "machine-translated",
+      "sourcePreview": "AttachmentStatus",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:58:13Z"
+    },
+    "b0007-text-01": {
+      "sourceHash": "4690c7612d3943f669a54906f929a0fd50c0deb1e0426c52c66dbd5488501fdf",
+      "targetHash": "11c547285b3953d379095eb7245ea244ac9c7fd3a14cefeb5eedd1981ede7fb8",
+      "machineHash": "11c547285b3953d379095eb7245ea244ac9c7fd3a14cefeb5eedd1981ede7fb8",
+      "machineText": "若要在終端機中閱讀此 API，請使用上述任一名稱執行 `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewAttachment`。",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewAttachment`,…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:58:13Z"
+    },
+    "fm-description": {
+      "sourceHash": "d8bc082e3dd1aefa5e8c69e7190658158cef8ef9a54ef96b03f676f99ce9b1ac",
+      "targetHash": "2794513d54fdee7b4df8c491454ad84249a34246e5f4972a6403d071c06daeda",
+      "machineHash": "2794513d54fdee7b4df8c491454ad84249a34246e5f4972a6403d071c06daeda",
+      "machineText": "附件是顯示檔名、說明與狀態的檔案標籤，例如已完成的檔案、以進度列顯示的上傳中檔案，或發生錯誤的檔案。附件可開啟或移除。",
+      "status": "machine-translated",
+      "sourcePreview": "An attachment is a file chip with a name, a description and a status, such as a finished file, an up…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:58:13Z"
+    },
+    "fm-title": {
+      "sourceHash": "040d2b3689dd1d4c9661e938f4633914f2c0aa0a1fbc3bc0047f554c0b16fd20",
+      "targetHash": "c7225dbf105eeed5ba8d667dd1d85f7bbbc4c6befe31fb95ec976779c0c9b22e",
+      "machineHash": "c7225dbf105eeed5ba8d667dd1d85f7bbbc4c6befe31fb95ec976779c0c9b22e",
+      "machineText": "附件",
+      "status": "machine-translated",
+      "sourcePreview": "Attachment",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:58:13Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "b358554b2ef2bc131142ca4c1f85bf41af071dd5ecca07a06a50c482f8079905",
+      "targetHash": "c91f0bf8c746bf6a131b886183701232c4689a6c6815fb2cf6dd2a869fe95745",
+      "machineHash": "c91f0bf8c746bf6a131b886183701232c4689a6c6815fb2cf6dd2a869fe95745",
+      "machineText": "三個檔案標籤：已完成並附有移除按鈕的 report.pdf、上傳進度為 60% 的 design-assets.zip，以及處於錯誤狀態的 contract.docx",
+      "status": "machine-translated",
+      "sourcePreview": "Three file chips: report.pdf done with a remove button, design-assets.zip uploading at 60 percent, a…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:58:13Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "b358554b2ef2bc131142ca4c1f85bf41af071dd5ecca07a06a50c482f8079905",
+      "targetHash": "c91f0bf8c746bf6a131b886183701232c4689a6c6815fb2cf6dd2a869fe95745",
+      "machineHash": "c91f0bf8c746bf6a131b886183701232c4689a6c6815fb2cf6dd2a869fe95745",
+      "machineText": "三個檔案標籤：已完成並附有移除按鈕的 report.pdf、上傳進度為 60% 的 design-assets.zip，以及處於錯誤狀態的 contract.docx",
+      "status": "machine-translated",
+      "sourcePreview": "Three file chips: report.pdf done with a remove button, design-assets.zip uploading at 60 percent, a…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:58:13Z"
+    }
+  }
+}

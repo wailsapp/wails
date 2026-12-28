@@ -4,6 +4,7 @@ package application
 
 import (
 	"fmt"
+	"sync/atomic"
 	"unsafe"
 )
 
@@ -194,6 +195,34 @@ func (w *androidWebviewWindow) run() {
 	// The Android WebView is created and managed by the Java Activity;
 	// just store the window ID for reference
 	w.windowID = uint32(w.parent.ID())
+	if native := w.parent.options.NativeContent; native != nil {
+		w.runNativeContent(native)
+	}
+}
+
+// androidNativeContentShown is set once a window drawn by native content has
+// replaced the activity's WebView, which a new activity must do again.
+var androidNativeContentShown atomic.Bool
+
+// runNativeContent shows a window drawn by native content instead of the WebView.
+// The activity swaps in the view the content draws in, and the content attaches
+// to it on the main thread, as a desktop window's content does.
+func (w *androidWebviewWindow) runNativeContent(native *NativeContentOptions) {
+	if native.Attach == nil {
+		globalApplication.handleFatalError(fmt.Errorf("native content requires Attach"))
+		return
+	}
+	InvokeSync(func() {
+		androidBridgeVoid("showNativeContent")
+		androidNativeContentShown.Store(true)
+		if err := native.Attach(w.parent); err != nil {
+			globalApplication.handleError(err)
+			return
+		}
+		if native.BeforeShow != nil {
+			native.BeforeShow()
+		}
+	})
 }
 
 func (w *androidWebviewWindow) setIgnoreMouseEvents(_ bool) {}

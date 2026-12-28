@@ -1,0 +1,2866 @@
+[
+  {
+    "orientation": "horizontal",
+    "mode": "automatic",
+    "direction": "ltr",
+    "theme": "light",
+    "steps": [
+      {
+        "action": "focus",
+        "target": "before",
+        "focused": "before",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "ArrowDown",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "ArrowRight",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Enter",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "End",
+        "focused": "tab-c",
+        "value": "c",
+        "panels": [
+          "panel-c"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Space",
+        "focused": "tab-c",
+        "value": "c",
+        "panels": [
+          "panel-c"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "ArrowRight",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Home",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Enter",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "panel-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "input-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "after",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Shift+Tab",
+        "focused": "input-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Shift+Tab",
+        "focused": "panel-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Shift+Tab",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "focus",
+        "target": "tab-c",
+        "focused": "tab-c",
+        "value": "c",
+        "panels": [
+          "panel-c"
+        ]
+      },
+      {
+        "action": "down",
+        "target": "tab-b",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      },
+      {
+        "action": "up",
+        "target": "tab-b",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      }
+    ]
+  },
+  {
+    "orientation": "horizontal",
+    "mode": "automatic",
+    "direction": "ltr",
+    "theme": "dark",
+    "steps": [
+      {
+        "action": "focus",
+        "target": "before",
+        "focused": "before",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "ArrowDown",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "ArrowRight",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Enter",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "End",
+        "focused": "tab-c",
+        "value": "c",
+        "panels": [
+          "panel-c"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Space",
+        "focused": "tab-c",
+        "value": "c",
+        "panels": [
+          "panel-c"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "ArrowRight",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Home",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Enter",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "panel-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "input-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "after",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Shift+Tab",
+        "focused": "input-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Shift+Tab",
+        "focused": "panel-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Shift+Tab",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "focus",
+        "target": "tab-c",
+        "focused": "tab-c",
+        "value": "c",
+        "panels": [
+          "panel-c"
+        ]
+      },
+      {
+        "action": "down",
+        "target": "tab-b",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      },
+      {
+        "action": "up",
+        "target": "tab-b",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      }
+    ]
+  },
+  {
+    "orientation": "horizontal",
+    "mode": "automatic",
+    "direction": "rtl",
+    "theme": "light",
+    "steps": [
+      {
+        "action": "focus",
+        "target": "before",
+        "focused": "before",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "ArrowDown",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "ArrowLeft",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Enter",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "End",
+        "focused": "tab-c",
+        "value": "c",
+        "panels": [
+          "panel-c"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Space",
+        "focused": "tab-c",
+        "value": "c",
+        "panels": [
+          "panel-c"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "ArrowLeft",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Home",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Enter",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "panel-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "input-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "after",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Shift+Tab",
+        "focused": "input-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Shift+Tab",
+        "focused": "panel-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Shift+Tab",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "focus",
+        "target": "tab-c",
+        "focused": "tab-c",
+        "value": "c",
+        "panels": [
+          "panel-c"
+        ]
+      },
+      {
+        "action": "down",
+        "target": "tab-b",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      },
+      {
+        "action": "up",
+        "target": "tab-b",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      }
+    ]
+  },
+  {
+    "orientation": "horizontal",
+    "mode": "automatic",
+    "direction": "rtl",
+    "theme": "dark",
+    "steps": [
+      {
+        "action": "focus",
+        "target": "before",
+        "focused": "before",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "ArrowDown",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "ArrowLeft",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Enter",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "End",
+        "focused": "tab-c",
+        "value": "c",
+        "panels": [
+          "panel-c"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Space",
+        "focused": "tab-c",
+        "value": "c",
+        "panels": [
+          "panel-c"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "ArrowLeft",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Home",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Enter",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "panel-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "input-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "after",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Shift+Tab",
+        "focused": "input-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Shift+Tab",
+        "focused": "panel-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Shift+Tab",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "focus",
+        "target": "tab-c",
+        "focused": "tab-c",
+        "value": "c",
+        "panels": [
+          "panel-c"
+        ]
+      },
+      {
+        "action": "down",
+        "target": "tab-b",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      },
+      {
+        "action": "up",
+        "target": "tab-b",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      }
+    ]
+  },
+  {
+    "orientation": "horizontal",
+    "mode": "manual",
+    "direction": "ltr",
+    "theme": "light",
+    "steps": [
+      {
+        "action": "focus",
+        "target": "before",
+        "focused": "before",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "ArrowDown",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "ArrowRight",
+        "focused": "tab-b",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Enter",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "End",
+        "focused": "tab-c",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Space",
+        "focused": "tab-c",
+        "value": "c",
+        "panels": [
+          "panel-c"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "ArrowRight",
+        "focused": "tab-a",
+        "value": "c",
+        "panels": [
+          "panel-c"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Home",
+        "focused": "tab-a",
+        "value": "c",
+        "panels": [
+          "panel-c"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Enter",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "panel-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "input-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "after",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Shift+Tab",
+        "focused": "input-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Shift+Tab",
+        "focused": "panel-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Shift+Tab",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "focus",
+        "target": "tab-c",
+        "focused": "tab-c",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "down",
+        "target": "tab-b",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      },
+      {
+        "action": "up",
+        "target": "tab-b",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      }
+    ]
+  },
+  {
+    "orientation": "horizontal",
+    "mode": "manual",
+    "direction": "ltr",
+    "theme": "dark",
+    "steps": [
+      {
+        "action": "focus",
+        "target": "before",
+        "focused": "before",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "ArrowDown",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "ArrowRight",
+        "focused": "tab-b",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Enter",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "End",
+        "focused": "tab-c",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Space",
+        "focused": "tab-c",
+        "value": "c",
+        "panels": [
+          "panel-c"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "ArrowRight",
+        "focused": "tab-a",
+        "value": "c",
+        "panels": [
+          "panel-c"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Home",
+        "focused": "tab-a",
+        "value": "c",
+        "panels": [
+          "panel-c"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Enter",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "panel-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "input-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "after",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Shift+Tab",
+        "focused": "input-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Shift+Tab",
+        "focused": "panel-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Shift+Tab",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "focus",
+        "target": "tab-c",
+        "focused": "tab-c",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "down",
+        "target": "tab-b",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      },
+      {
+        "action": "up",
+        "target": "tab-b",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      }
+    ]
+  },
+  {
+    "orientation": "horizontal",
+    "mode": "manual",
+    "direction": "rtl",
+    "theme": "light",
+    "steps": [
+      {
+        "action": "focus",
+        "target": "before",
+        "focused": "before",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "ArrowDown",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "ArrowLeft",
+        "focused": "tab-b",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Enter",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "End",
+        "focused": "tab-c",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Space",
+        "focused": "tab-c",
+        "value": "c",
+        "panels": [
+          "panel-c"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "ArrowLeft",
+        "focused": "tab-a",
+        "value": "c",
+        "panels": [
+          "panel-c"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Home",
+        "focused": "tab-a",
+        "value": "c",
+        "panels": [
+          "panel-c"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Enter",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "panel-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "input-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "after",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Shift+Tab",
+        "focused": "input-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Shift+Tab",
+        "focused": "panel-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Shift+Tab",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "focus",
+        "target": "tab-c",
+        "focused": "tab-c",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "down",
+        "target": "tab-b",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      },
+      {
+        "action": "up",
+        "target": "tab-b",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      }
+    ]
+  },
+  {
+    "orientation": "horizontal",
+    "mode": "manual",
+    "direction": "rtl",
+    "theme": "dark",
+    "steps": [
+      {
+        "action": "focus",
+        "target": "before",
+        "focused": "before",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "ArrowDown",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "ArrowLeft",
+        "focused": "tab-b",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Enter",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "End",
+        "focused": "tab-c",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Space",
+        "focused": "tab-c",
+        "value": "c",
+        "panels": [
+          "panel-c"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "ArrowLeft",
+        "focused": "tab-a",
+        "value": "c",
+        "panels": [
+          "panel-c"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Home",
+        "focused": "tab-a",
+        "value": "c",
+        "panels": [
+          "panel-c"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Enter",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "panel-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "input-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "after",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Shift+Tab",
+        "focused": "input-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Shift+Tab",
+        "focused": "panel-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Shift+Tab",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "focus",
+        "target": "tab-c",
+        "focused": "tab-c",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "down",
+        "target": "tab-b",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      },
+      {
+        "action": "up",
+        "target": "tab-b",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      }
+    ]
+  },
+  {
+    "orientation": "vertical",
+    "mode": "automatic",
+    "direction": "ltr",
+    "theme": "light",
+    "steps": [
+      {
+        "action": "focus",
+        "target": "before",
+        "focused": "before",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "ArrowRight",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "ArrowDown",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Enter",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "End",
+        "focused": "tab-c",
+        "value": "c",
+        "panels": [
+          "panel-c"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Space",
+        "focused": "tab-c",
+        "value": "c",
+        "panels": [
+          "panel-c"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "ArrowDown",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Home",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Enter",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "panel-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "input-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "after",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Shift+Tab",
+        "focused": "input-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Shift+Tab",
+        "focused": "panel-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Shift+Tab",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "focus",
+        "target": "tab-c",
+        "focused": "tab-c",
+        "value": "c",
+        "panels": [
+          "panel-c"
+        ]
+      },
+      {
+        "action": "down",
+        "target": "tab-b",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      },
+      {
+        "action": "up",
+        "target": "tab-b",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      }
+    ]
+  },
+  {
+    "orientation": "vertical",
+    "mode": "automatic",
+    "direction": "ltr",
+    "theme": "dark",
+    "steps": [
+      {
+        "action": "focus",
+        "target": "before",
+        "focused": "before",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "ArrowRight",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "ArrowDown",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Enter",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "End",
+        "focused": "tab-c",
+        "value": "c",
+        "panels": [
+          "panel-c"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Space",
+        "focused": "tab-c",
+        "value": "c",
+        "panels": [
+          "panel-c"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "ArrowDown",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Home",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Enter",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "panel-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "input-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "after",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Shift+Tab",
+        "focused": "input-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Shift+Tab",
+        "focused": "panel-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Shift+Tab",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "focus",
+        "target": "tab-c",
+        "focused": "tab-c",
+        "value": "c",
+        "panels": [
+          "panel-c"
+        ]
+      },
+      {
+        "action": "down",
+        "target": "tab-b",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      },
+      {
+        "action": "up",
+        "target": "tab-b",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      }
+    ]
+  },
+  {
+    "orientation": "vertical",
+    "mode": "automatic",
+    "direction": "rtl",
+    "theme": "light",
+    "steps": [
+      {
+        "action": "focus",
+        "target": "before",
+        "focused": "before",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "ArrowRight",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "ArrowDown",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Enter",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "End",
+        "focused": "tab-c",
+        "value": "c",
+        "panels": [
+          "panel-c"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Space",
+        "focused": "tab-c",
+        "value": "c",
+        "panels": [
+          "panel-c"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "ArrowDown",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Home",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Enter",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "panel-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "input-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "after",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Shift+Tab",
+        "focused": "input-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Shift+Tab",
+        "focused": "panel-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Shift+Tab",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "focus",
+        "target": "tab-c",
+        "focused": "tab-c",
+        "value": "c",
+        "panels": [
+          "panel-c"
+        ]
+      },
+      {
+        "action": "down",
+        "target": "tab-b",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      },
+      {
+        "action": "up",
+        "target": "tab-b",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      }
+    ]
+  },
+  {
+    "orientation": "vertical",
+    "mode": "automatic",
+    "direction": "rtl",
+    "theme": "dark",
+    "steps": [
+      {
+        "action": "focus",
+        "target": "before",
+        "focused": "before",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "ArrowRight",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "ArrowDown",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Enter",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "End",
+        "focused": "tab-c",
+        "value": "c",
+        "panels": [
+          "panel-c"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Space",
+        "focused": "tab-c",
+        "value": "c",
+        "panels": [
+          "panel-c"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "ArrowDown",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Home",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Enter",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "panel-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "input-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "after",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Shift+Tab",
+        "focused": "input-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Shift+Tab",
+        "focused": "panel-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Shift+Tab",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "focus",
+        "target": "tab-c",
+        "focused": "tab-c",
+        "value": "c",
+        "panels": [
+          "panel-c"
+        ]
+      },
+      {
+        "action": "down",
+        "target": "tab-b",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      },
+      {
+        "action": "up",
+        "target": "tab-b",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      }
+    ]
+  },
+  {
+    "orientation": "vertical",
+    "mode": "manual",
+    "direction": "ltr",
+    "theme": "light",
+    "steps": [
+      {
+        "action": "focus",
+        "target": "before",
+        "focused": "before",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "ArrowRight",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "ArrowDown",
+        "focused": "tab-b",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Enter",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "End",
+        "focused": "tab-c",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Space",
+        "focused": "tab-c",
+        "value": "c",
+        "panels": [
+          "panel-c"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "ArrowDown",
+        "focused": "tab-a",
+        "value": "c",
+        "panels": [
+          "panel-c"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Home",
+        "focused": "tab-a",
+        "value": "c",
+        "panels": [
+          "panel-c"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Enter",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "panel-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "input-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "after",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Shift+Tab",
+        "focused": "input-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Shift+Tab",
+        "focused": "panel-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Shift+Tab",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "focus",
+        "target": "tab-c",
+        "focused": "tab-c",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "down",
+        "target": "tab-b",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      },
+      {
+        "action": "up",
+        "target": "tab-b",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      }
+    ]
+  },
+  {
+    "orientation": "vertical",
+    "mode": "manual",
+    "direction": "ltr",
+    "theme": "dark",
+    "steps": [
+      {
+        "action": "focus",
+        "target": "before",
+        "focused": "before",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "ArrowRight",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "ArrowDown",
+        "focused": "tab-b",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Enter",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "End",
+        "focused": "tab-c",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Space",
+        "focused": "tab-c",
+        "value": "c",
+        "panels": [
+          "panel-c"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "ArrowDown",
+        "focused": "tab-a",
+        "value": "c",
+        "panels": [
+          "panel-c"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Home",
+        "focused": "tab-a",
+        "value": "c",
+        "panels": [
+          "panel-c"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Enter",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "panel-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "input-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "after",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Shift+Tab",
+        "focused": "input-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Shift+Tab",
+        "focused": "panel-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Shift+Tab",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "focus",
+        "target": "tab-c",
+        "focused": "tab-c",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "down",
+        "target": "tab-b",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      },
+      {
+        "action": "up",
+        "target": "tab-b",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      }
+    ]
+  },
+  {
+    "orientation": "vertical",
+    "mode": "manual",
+    "direction": "rtl",
+    "theme": "light",
+    "steps": [
+      {
+        "action": "focus",
+        "target": "before",
+        "focused": "before",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "ArrowRight",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "ArrowDown",
+        "focused": "tab-b",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Enter",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "End",
+        "focused": "tab-c",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Space",
+        "focused": "tab-c",
+        "value": "c",
+        "panels": [
+          "panel-c"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "ArrowDown",
+        "focused": "tab-a",
+        "value": "c",
+        "panels": [
+          "panel-c"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Home",
+        "focused": "tab-a",
+        "value": "c",
+        "panels": [
+          "panel-c"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Enter",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "panel-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "input-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "after",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Shift+Tab",
+        "focused": "input-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Shift+Tab",
+        "focused": "panel-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Shift+Tab",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "focus",
+        "target": "tab-c",
+        "focused": "tab-c",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "down",
+        "target": "tab-b",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      },
+      {
+        "action": "up",
+        "target": "tab-b",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      }
+    ]
+  },
+  {
+    "orientation": "vertical",
+    "mode": "manual",
+    "direction": "rtl",
+    "theme": "dark",
+    "steps": [
+      {
+        "action": "focus",
+        "target": "before",
+        "focused": "before",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "ArrowRight",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "ArrowDown",
+        "focused": "tab-b",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Enter",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "End",
+        "focused": "tab-c",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Space",
+        "focused": "tab-c",
+        "value": "c",
+        "panels": [
+          "panel-c"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "ArrowDown",
+        "focused": "tab-a",
+        "value": "c",
+        "panels": [
+          "panel-c"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Home",
+        "focused": "tab-a",
+        "value": "c",
+        "panels": [
+          "panel-c"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Enter",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "panel-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "input-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Tab",
+        "focused": "after",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Shift+Tab",
+        "focused": "input-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Shift+Tab",
+        "focused": "panel-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "press",
+        "target": "Shift+Tab",
+        "focused": "tab-a",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "focus",
+        "target": "tab-c",
+        "focused": "tab-c",
+        "value": "a",
+        "panels": [
+          "panel-a"
+        ]
+      },
+      {
+        "action": "down",
+        "target": "tab-b",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      },
+      {
+        "action": "up",
+        "target": "tab-b",
+        "focused": "tab-b",
+        "value": "b",
+        "panels": [
+          "panel-b"
+        ]
+      }
+    ]
+  }
+]

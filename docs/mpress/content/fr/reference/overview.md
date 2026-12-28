@@ -19,7 +19,7 @@ Utilisez cette section pour consulter les types, méthodes, options et commandes
 - [Runtime frontend](/reference/frontend-runtime/) — API du runtime frontend
 - [Vue d’ensemble des commandes CLI](/reference/cli/) — Commandes regroupées par objectif ; les [options et exemples](/guides/cli/) détaillent chaque commande
 - [Protocole du manifeste de mise à jour](/reference/update-manifest/) — Métadonnées de mise à jour et champs de vérification
-- [API mobile](/guides/mobile/mobile-api/) — API mobiles expérimentales
+- [API mobile](/guides/mobile/mobile-api/) - API mobiles
 
 ## Conventions de l’API
 

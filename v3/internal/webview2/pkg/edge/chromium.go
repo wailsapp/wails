@@ -93,6 +93,7 @@ type Chromium struct {
 	globalPermission *CoreWebView2PermissionState
 
 	// Callbacks
+	NavigationPolicy                         func(string) bool
 	MessageCallback                          func(message string, sender *ICoreWebView2, args *ICoreWebView2WebMessageReceivedEventArgs)
 	MessageWithAdditionalObjectsCallback     func(message string, sender *ICoreWebView2, args *ICoreWebView2WebMessageReceivedEventArgs)
 	WebResourceRequestedCallback             func(request *ICoreWebView2WebResourceRequest, args *ICoreWebView2WebResourceRequestedEventArgs)
@@ -227,6 +228,12 @@ func (e *Chromium) Embed(hwnd uintptr) bool {
 		return false
 	}
 	return true
+}
+
+// Fatal reports err and exits, as Embed does. It is for callers that use
+// EmbedWithError because only some of its failures are fatal to them.
+func (e *Chromium) Fatal(err error) {
+	e.errorCallback(err)
 }
 
 // EmbedWithError creates a controller without terminating the process on failure.
@@ -985,7 +992,10 @@ func boolToInt(input bool) int {
 	return 0
 }
 
-func (e *Chromium) NavigationStarting(sender *ICoreWebView2, _ *IUnknown) uintptr {
+func (e *Chromium) NavigationStarting(sender *ICoreWebView2, args *IUnknown) uintptr {
+	if !e.shuttingDown && !e.allowEmbeddedNavigation(args) {
+		return 0
+	}
 	if !e.shuttingDown && e.NavigationStartingCallback != nil {
 		e.NavigationStartingCallback(sender)
 	}

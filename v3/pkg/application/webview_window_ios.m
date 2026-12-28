@@ -169,6 +169,12 @@ static NSMutableArray<NSString *> *pendingConsoleJS;
 }
 - (void)viewDidLoad {
     [super viewDidLoad];
+    if (self.nativeContent) {
+        self.contentView = [[UIView alloc] initWithFrame:self.view.bounds];
+        self.contentView.multipleTouchEnabled = YES;
+        [self.view addSubview:self.contentView];
+        return;
+    }
     WKWebViewConfiguration *config = [[WKWebViewConfiguration alloc] init];
     config.suppressesIncrementalRendering = YES;
     // Application name for UA (default to "wails.io" if not set)
@@ -223,14 +229,17 @@ static NSMutableArray<NSString *> *pendingConsoleJS;
     sv.showsHorizontalScrollIndicator = indicatorsDisabled ? NO : YES;
     sv.contentInset = UIEdgeInsetsZero;
     sv.scrollIndicatorInsets = UIEdgeInsetsZero;
-    if (@available(iOS 11.0, *)) {
-        sv.contentInsetAdjustmentBehavior = UIScrollViewContentInsetAdjustmentNever;
-    }
+    // Leave contentInsetAdjustmentBehavior alone: WebKit then follows the page's
+    // viewport-fit. The page stays in the safe area, or fills the web view with
+    // viewport-fit=cover.
     // Inspector
     BOOL inspectorOn = ios_is_inspectable_disabled() ? NO : YES;
+#if defined(__IPHONE_16_4) && __IPHONE_OS_VERSION_MAX_ALLOWED >= 160400
     if (@available(iOS 16.4, *)) {
         self.webView.inspectable = inspectorOn;
-    } else {
+    } else
+#endif
+    {
         @try { [self.webView setValue:@(inspectorOn) forKey:@"inspectable"]; } @catch (__unused NSException *e) {}
     }
     [self.view addSubview:self.webView];
@@ -256,22 +265,25 @@ static NSMutableArray<NSString *> *pendingConsoleJS;
 }
 - (void)viewDidLayoutSubviews {
     [super viewDidLayoutSubviews];
-    // Layout webView and optional tabBar respecting safe area
+    // The webView goes to the edges of the screen; see viewport-fit in viewDidLoad.
+    // Only the optional tabBar takes space from it.
     UIEdgeInsets safe = UIEdgeInsetsZero;
     if (@available(iOS 11.0, *)) {
         safe = self.view.safeAreaInsets;
     }
     CGFloat width = self.view.bounds.size.width;
     CGFloat height = self.view.bounds.size.height;
-    CGFloat tabH = 0;
+    CGFloat webHeight = height;
     if (self.tabBar && !self.tabBar.isHidden) {
         CGSize size = [self.tabBar sizeThatFits:CGSizeMake(width, CGFLOAT_MAX)];
-        tabH = size.height;
-        self.tabBar.frame = CGRectMake(0, height - safe.bottom - tabH, width, tabH);
+        webHeight = height - safe.bottom - size.height;
+        self.tabBar.frame = CGRectMake(0, webHeight, width, size.height);
     }
-    CGFloat webTop = safe.top;
-    CGFloat webBottom = safe.bottom + tabH;
-    self.webView.frame = UIEdgeInsetsInsetRect(self.view.bounds, UIEdgeInsetsMake(webTop, safe.left, webBottom, safe.right));
+    self.webView.frame = CGRectMake(0, 0, width, webHeight);
+    // GPU-drawn content has no viewport-fit, so it keeps clear of the notch, the
+    // home indicator and the tab bar.
+    CGFloat contentBottom = webHeight < height ? height - webHeight : safe.bottom;
+    self.contentView.frame = UIEdgeInsetsInsetRect(self.view.bounds, UIEdgeInsetsMake(safe.top, safe.left, contentBottom, safe.right));
 }
 // Orientation lock and status-bar appearance are driven by global state set
 // from Go (see mobile_features_ios.m). These overrides feed UIKit the current
@@ -279,8 +291,23 @@ static NSMutableArray<NSString *> *pendingConsoleJS;
 - (UIInterfaceOrientationMask)supportedInterfaceOrientations {
     return mfSupportedOrientations();
 }
+// A GPU window's page need not follow the system's appearance, so unless the
+// application chose a style, its status bar is dark or light to show on the page.
 - (UIStatusBarStyle)preferredStatusBarStyle {
-    return mfStatusBarStyle();
+    UIStatusBarStyle chosen = mfStatusBarStyle();
+    if (!self.nativeContent || chosen != UIStatusBarStyleDefault) {
+        return chosen;
+    }
+    CGFloat r, g, b, a;
+    if (![self.view.backgroundColor getRed:&r green:&g blue:&b alpha:&a] || a < 1) {
+        return chosen;
+    }
+    // As FluidUIView.isLight chooses on Android.
+    BOOL light = 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.5;
+    if (@available(iOS 13.0, *)) {
+        return light ? UIStatusBarStyleDarkContent : UIStatusBarStyleLightContent;
+    }
+    return light ? UIStatusBarStyleDefault : UIStatusBarStyleLightContent;
 }
 - (BOOL)prefersStatusBarHidden {
     return mfStatusBarHidden();
@@ -447,13 +474,14 @@ unsigned int ios_create_webview(void) {
     });
     return windowID;
 }
-void* ios_create_webview_with_id(unsigned int wailsID) {
+static void* ios_create_window(unsigned int wailsID, BOOL nativeContent) {
     __block WailsViewController *viewController = nil;
     if (!appDelegate || !appDelegate.window) {
         return NULL;
     }
     void (^createBlock)(void) = ^{
         viewController = [[WailsViewController alloc] initWithWindowID:wailsID];
+        viewController.nativeContent = nativeContent;
         if (!appDelegate.viewControllers) appDelegate.viewControllers = [NSMutableArray array];
         [appDelegate.viewControllers addObject:viewController];
         if (appDelegate.viewControllers.count == 1) {
@@ -472,6 +500,12 @@ void* ios_create_webview_with_id(unsigned int wailsID) {
         dispatch_sync(dispatch_get_main_queue(), createBlock);
     }
     return (__bridge_retained void*)viewController;
+}
+void* ios_create_webview_with_id(unsigned int wailsID) {
+    return ios_create_window(wailsID, NO);
+}
+void* ios_create_native_content_with_id(unsigned int wailsID) {
+    return ios_create_window(wailsID, YES);
 }
 void ios_execute_javascript(unsigned int windowID, const char* js) {
     if (!js) return;
@@ -504,6 +538,17 @@ void ios_window_set_html(void* viewController, const char* html) {
     NSString *htmlString = [NSString stringWithUTF8String:html];
     dispatch_async(dispatch_get_main_queue(), ^{
         [vc.webView loadHTMLString:htmlString baseURL:[NSURL URLWithString:@"wails://localhost/"]];
+    });
+}
+// Inject a script at document start for every later navigation (runtime core)
+void ios_window_add_runtime_script(void* viewController, const char* js) {
+    if (!viewController || !js) return;
+    WailsViewController *vc = (__bridge WailsViewController *)viewController;
+    NSString *jsString = [NSString stringWithUTF8String:js];
+    dispatch_async(dispatch_get_main_queue(), ^{
+        WKUserScript *script = [[WKUserScript alloc] initWithSource:jsString
+            injectionTime:WKUserScriptInjectionTimeAtDocumentStart forMainFrameOnly:YES];
+        [vc.webView.configuration.userContentController addUserScript:script];
     });
 }
 unsigned int ios_window_get_id(void* viewController) {
@@ -556,7 +601,7 @@ void ios_window_set_background_color(void* viewController, unsigned char r, unsi
     CGFloat fb = ((CGFloat)b) / 255.0;
     CGFloat fa = ((CGFloat)a) / 255.0;
     UIColor *color = [UIColor colorWithRed:fr green:fg blue:fb alpha:fa];
-    dispatch_async(dispatch_get_main_queue(), ^{
+    void (^apply)(void) = ^{
         vc.view.backgroundColor = color;
         if (vc.webView) {
             vc.webView.opaque = (a == 255);
@@ -566,5 +611,12 @@ void ios_window_set_background_color(void* viewController, unsigned char r, unsi
         if (appDelegate && appDelegate.window) {
             appDelegate.window.backgroundColor = color;
         }
-    });
+    };
+    // On the main thread it applies now, so that what is set next, such as native
+    // content colouring its own margins, comes after it.
+    if (vc.nativeContent && [NSThread isMainThread]) {
+        apply();
+    } else {
+        dispatch_async(dispatch_get_main_queue(), apply);
+    }
 }

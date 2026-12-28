@@ -4,8 +4,11 @@ package application
 
 import (
 	"context"
+	"fmt"
+	"net"
 	"net/http"
 	"sync"
+	"sync/atomic"
 	"testing"
 	"time"
 )
@@ -164,6 +167,169 @@ func TestServerMode_Defaults(t *testing.T) {
 	case <-errCh:
 	case <-ctx.Done():
 		t.Error("timeout waiting for app shutdown")
+	}
+}
+
+// useOwnAddress removes the overrides that would move the server away from the address a test waits for.
+func useOwnAddress(t *testing.T) {
+	t.Helper()
+	t.Setenv("WAILS_SERVER_HOST", "")
+	t.Setenv("WAILS_SERVER_PORT", "")
+}
+
+// waitForListener returns once addr accepts connections; run registers its signal channel before listening.
+func waitForListener(t *testing.T, addr string) {
+	t.Helper()
+	deadline := time.Now().Add(3 * time.Second)
+	for time.Now().Before(deadline) {
+		if conn, err := net.Dial("tcp", addr); err == nil {
+			_ = conn.Close()
+			return
+		}
+		time.Sleep(10 * time.Millisecond)
+	}
+	t.Fatalf("server did not listen on %s", addr)
+}
+
+// freePort is a port nothing listens on, so the readiness check cannot be answered by another process.
+func freePort(t *testing.T) int {
+	t.Helper()
+	l, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer l.Close()
+	return l.Addr().(*net.TCPAddr).Port
+}
+
+// Code after a Quit may use what the hooks leave behind, so Quit returns only once they have finished. Run and Quit
+// both wait for the open request here, and either can be the first to see it end, so this is tried several times.
+func TestServerMode_QuitWaitsForShutdownHooks(t *testing.T) {
+	useOwnAddress(t)
+	for range 10 {
+		resetGlobalApp()
+
+		var done atomic.Bool
+		port := freePort(t)
+		entered := make(chan struct{})
+		app := New(Options{
+			Name:   "Test Server",
+			Server: ServerOptions{Host: "127.0.0.1", Port: port},
+			Assets: AssetOptions{Handler: http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				if r.URL.Path == "/slow" {
+					close(entered)
+					time.Sleep(50 * time.Millisecond)
+				}
+			})},
+			OnShutdown: func() {
+				time.Sleep(50 * time.Millisecond)
+				done.Store(true)
+			},
+		})
+		errCh := make(chan error, 1)
+		go func() { errCh <- app.Run() }()
+		waitForListener(t, fmt.Sprintf("127.0.0.1:%d", port))
+
+		go func() {
+			if resp, err := http.Get(fmt.Sprintf("http://127.0.0.1:%d/slow", port)); err == nil {
+				_ = resp.Body.Close()
+			}
+		}()
+		select {
+		case <-entered:
+		case <-time.After(3 * time.Second):
+			t.Fatal("the request did not arrive")
+		}
+
+		app.Quit()
+		if !done.Load() {
+			t.Fatal("Quit returned before the OnShutdown hook finished")
+		}
+		select {
+		case err := <-errCh:
+			if err != nil {
+				t.Fatalf("app.Run() returned error: %v", err)
+			}
+		case <-time.After(3 * time.Second):
+			t.Fatal("timeout waiting for shutdown")
+		}
+	}
+}
+
+// A request that does not end holds up neither Quit nor Run for longer than ShutdownTimeout, and Run reports it.
+func TestServerMode_QuitKeepsShutdownTimeout(t *testing.T) {
+	useOwnAddress(t)
+	resetGlobalApp()
+
+	port := freePort(t)
+	entered, release := make(chan struct{}), make(chan struct{})
+	defer close(release)
+	app := New(Options{
+		Name:   "Test Server",
+		Server: ServerOptions{Host: "127.0.0.1", Port: port, ShutdownTimeout: 100 * time.Millisecond},
+		Assets: AssetOptions{Handler: http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			if r.URL.Path == "/stuck" {
+				close(entered)
+				<-release
+			}
+		})},
+	})
+	errCh := make(chan error, 1)
+	go func() { errCh <- app.Run() }()
+	waitForListener(t, fmt.Sprintf("127.0.0.1:%d", port))
+	go func() {
+		if resp, err := http.Get(fmt.Sprintf("http://127.0.0.1:%d/stuck", port)); err == nil {
+			_ = resp.Body.Close()
+		}
+	}()
+	select {
+	case <-entered:
+	case <-time.After(3 * time.Second):
+		t.Fatal("the request did not arrive")
+	}
+
+	go app.Quit()
+	select {
+	case err := <-errCh:
+		if err == nil {
+			t.Error("Run did not report the request that it cut short")
+		}
+	case <-time.After(3 * time.Second):
+		t.Fatal("Run took longer than ShutdownTimeout")
+	}
+}
+
+func TestServerMode_RunWaitsForShutdownHooksStartedElsewhere(t *testing.T) {
+	useOwnAddress(t)
+	resetGlobalApp()
+
+	var done atomic.Bool
+	port := freePort(t)
+	app := New(Options{
+		Name:   "Test Server",
+		Server: ServerOptions{Host: "127.0.0.1", Port: port},
+		OnShutdown: func() {
+			time.Sleep(300 * time.Millisecond)
+			done.Store(true)
+		},
+	})
+	errCh := make(chan error, 1)
+	go func() { errCh <- app.Run() }()
+	waitForListener(t, fmt.Sprintf("127.0.0.1:%d", port))
+
+	// The default signal handler's Quit reaches cleanup on its own goroutine; starting it directly makes that
+	// goroutine the one running the hooks every time rather than only when it wins the race.
+	go app.cleanup()
+	select {
+	case err := <-errCh:
+		if err != nil {
+			t.Fatalf("app.Run() returned error: %v", err)
+		}
+	case <-time.After(3 * time.Second):
+		t.Fatal("timeout waiting for shutdown")
+	}
+	if !done.Load() {
+		t.Fatal("Run returned before the OnShutdown hook finished")
 	}
 }
 

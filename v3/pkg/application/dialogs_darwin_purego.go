@@ -18,6 +18,7 @@ import (
 	"unsafe"
 
 	"github.com/ebitengine/purego/objc"
+	"github.com/wailsapp/wails/v3/internal/objcblock"
 )
 
 // ---------------------------------------------------------------------------
@@ -203,7 +204,7 @@ func (m *macosDialog) show() {
 			alert.send("release")
 			dialogCallback(callBackID, getButtonNumber(response))
 		} else {
-			block := objc.NewBlock(func(b objc.Block, response int) {
+			block := objcblock.New(func(b objc.Block, response int) {
 				alert.send("release")
 				dialogCallback(callBackID, getButtonNumber(response))
 			})
@@ -404,8 +405,6 @@ func (m *macosOpenFileDialog) show() (chan string, error) {
 		panel.send("setPrompt:", nsString(m.dialog.buttonText))
 	}
 
-	panel.send("setCanChooseFiles:", m.dialog.canChooseFiles)
-	panel.send("setCanChooseDirectories:", m.dialog.canChooseDirectories)
 	panel.send("setCanCreateDirectories:", m.dialog.canCreateDirectories)
 	panel.send("setShowsHiddenFiles:", m.dialog.showHiddenFiles)
 	panel.send("setAllowsMultipleSelection:", m.dialog.allowsMultipleSelection)
@@ -413,6 +412,10 @@ func (m *macosOpenFileDialog) show() (chan string, error) {
 	panel.send("setExtensionHidden:", m.dialog.hideExtension)
 	panel.send("setTreatsFilePackagesAsDirectories:", m.dialog.treatsFilePackagesAsDirectories)
 	panel.send("setAllowsOtherFileTypes:", m.dialog.allowsOtherFileTypes)
+	// On macOS 27+, setting allowedContentTypes or treatsFilePackagesAsDirectories
+	// resets canChooseFiles and canChooseDirectories to match the filter, so set them last.
+	panel.send("setCanChooseFiles:", m.dialog.canChooseFiles)
+	panel.send("setCanChooseDirectories:", m.dialog.canChooseDirectories)
 
 	// The completion handler always runs on the main thread AFTER show() has
 	// returned (both presentations below are non-blocking), so the response
@@ -420,7 +423,7 @@ func (m *macosOpenFileDialog) show() (chan string, error) {
 	// backend's //export callbacks — and the channel consumer (the calling
 	// goroutine) is already blocked reading when the sends happen.
 	dialogID := m.dialog.id
-	block := objc.NewBlock(func(b objc.Block, result int) {
+	block := objcblock.New(func(b objc.Block, result int) {
 		var paths []string
 		if result == nsModalResponseOK {
 			paths = collectOpenPanelPaths(panel)
@@ -517,7 +520,7 @@ func (m *macosSaveFileDialog) show() (chan string, error) {
 	// See the open-panel note above: the handler runs on the main thread after
 	// show() returns, keeping all response-map access main-thread-confined.
 	dialogID := m.dialog.id
-	block := objc.NewBlock(func(b objc.Block, result int) {
+	block := objcblock.New(func(b objc.Block, result int) {
 		var path string
 		if result == nsModalResponseOK {
 			path = panel.send("URL").send("path").string()

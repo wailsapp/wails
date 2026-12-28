@@ -21,7 +21,7 @@ v3.0.0 호환성 계약은 데스크톱 애플리케이션에 적용됩니다.
 | macOS | Intel 및 Apple Silicon | 설치 가이드에 명시된 macOS 및 WebKit 버전 |
 | Linux | amd64 및 arm64 | 기본값은 GTK4 + WebKitGTK 6.0입니다. GTK3 + WebKit2GTK 4.1는 v3.0.x까지 `-tags gtk3` 레거시 옵션으로 유지되며 v3.1에서 제거됩니다. |
 
-모든 대상에서 개발하려면 Go 1.26 이상이 필요합니다. Android 및 iOS 지원은 여전히 실험 단계이며 안정적인 데스크톱 호환성 계약의 적용 범위에 포함되지 않습니다.
+모든 대상 플랫폼에서 개발하려면 Go 1.26 이상이 필요합니다. Android와 iOS는 v3.2.0부터 지원됩니다.
 
 ## 기여 방법
 

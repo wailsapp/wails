@@ -1,0 +1,8 @@
+[
+ {"name":"desktop","viewport":{"W":772,"H":636},"want":{"X":130,"Y":194,"W":512,"H":248}},
+ {"name":"narrow","viewport":{"W":420,"H":636},"want":{"X":16,"Y":172,"W":388,"H":292}},
+ {"name":"breakpoint","viewport":{"W":640,"H":480},"want":{"X":64,"Y":116,"W":512,"H":248}},
+ {"name":"below-breakpoint","viewport":{"W":639,"H":480},"want":{"X":16,"Y":94,"W":607,"H":292}},
+ {"name":"short-viewport","viewport":{"W":772,"H":160},"want":{"X":130,"Y":-34,"W":512,"H":228}},
+ {"name":"explicit-size","viewport":{"W":772,"H":636},"size":{"W":300,"H":260},"want":{"X":236,"Y":188,"W":300,"H":260}}
+]

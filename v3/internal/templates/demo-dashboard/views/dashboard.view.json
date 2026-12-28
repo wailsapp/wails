@@ -1,0 +1,681 @@
+{
+  "version": 1,
+  "name": "Dashboard",
+  "requires": [
+    "wails.native-views/1"
+  ],
+  "theme": {
+    "family": "borealis",
+    "mode": "system"
+  },
+  "windows": [
+    {
+      "id": "main",
+      "name": "Dashboard",
+      "title": "Dashboard",
+      "width": 1180,
+      "height": 816,
+      "root": {
+        "id": "content",
+        "type": "page",
+        "props": {
+          "gap": "14px",
+          "padding": "20px",
+          "scroll": true
+        },
+        "events": {
+          "load": "dashboard.load"
+        },
+        "children": [
+          {
+            "id": "top",
+            "type": "row",
+            "props": {
+              "gap": "14px"
+            },
+            "children": [
+              {
+                "id": "title",
+                "type": "heading",
+                "props": {
+                  "level": 3,
+                  "text": "Sales"
+                }
+              },
+              {
+                "id": "updated",
+                "type": "text",
+                "props": {
+                  "muted": true,
+                  "size": "sm",
+                  "text": "Updated 09:41:12"
+                },
+                "bindings": {
+                  "text": {
+                    "source": "dashboard.updated",
+                    "mode": "oneWay"
+                  }
+                }
+              },
+              {
+                "id": "gap",
+                "type": "spacer",
+                "props": {
+                  "grow": true
+                }
+              },
+              {
+                "id": "live",
+                "type": "switch",
+                "props": {
+                  "checked": true,
+                  "label": "Live"
+                },
+                "bindings": {
+                  "checked": {
+                    "source": "dashboard.live",
+                    "mode": "twoWay"
+                  }
+                }
+              },
+              {
+                "id": "range",
+                "type": "toggle-group",
+                "props": {
+                  "options": [
+                    "7 days",
+                    "14 days",
+                    "30 days"
+                  ],
+                  "size": "sm",
+                  "value": "14 days",
+                  "variant": "outline"
+                },
+                "bindings": {
+                  "value": {
+                    "source": "dashboard.range",
+                    "mode": "twoWay"
+                  }
+                },
+                "events": {
+                  "change": "dashboard.changed"
+                }
+              }
+            ]
+          },
+          {
+            "id": "tiles",
+            "type": "row",
+            "props": {
+              "align": "stretch",
+              "gap": "14px"
+            },
+            "children": [
+              {
+                "id": "revenue",
+                "type": "kpi-tile",
+                "props": {
+                  "caption": "Revenue",
+                  "icon": "banknote",
+                  "note": "+11.2% on the period before",
+                  "value": "£53,840"
+                },
+                "style": {
+                  "flex-basis": "0px",
+                  "flex-grow": "1",
+                  "min-width": "0px"
+                },
+                "bindings": {
+                  "value": {
+                    "source": "dashboard.revenue",
+                    "mode": "oneWay"
+                  },
+                  "note": {
+                    "source": "dashboard.revenueChange",
+                    "mode": "oneWay"
+                  }
+                },
+                "motion": {
+                  "enter": {
+                    "preset": "fadeInUp",
+                    "duration": 0.3,
+                    "delay": 0
+                  }
+                }
+              },
+              {
+                "id": "orders",
+                "type": "kpi-tile",
+                "props": {
+                  "caption": "Orders",
+                  "icon": "shopping-bag",
+                  "note": "91.6 a day",
+                  "value": "1,282"
+                },
+                "style": {
+                  "flex-basis": "0px",
+                  "flex-grow": "1",
+                  "min-width": "0px"
+                },
+                "bindings": {
+                  "value": {
+                    "source": "dashboard.orders",
+                    "mode": "oneWay"
+                  },
+                  "note": {
+                    "source": "dashboard.ordersChange",
+                    "mode": "oneWay"
+                  }
+                },
+                "motion": {
+                  "enter": {
+                    "preset": "fadeInUp",
+                    "duration": 0.3,
+                    "delay": 0.05
+                  }
+                }
+              },
+              {
+                "id": "average",
+                "type": "kpi-tile",
+                "props": {
+                  "caption": "Average order",
+                  "icon": "receipt",
+                  "note": "3.2% of visitors buy",
+                  "value": "£42"
+                },
+                "style": {
+                  "flex-basis": "0px",
+                  "flex-grow": "1",
+                  "min-width": "0px"
+                },
+                "bindings": {
+                  "value": {
+                    "source": "dashboard.average",
+                    "mode": "oneWay"
+                  },
+                  "note": {
+                    "source": "dashboard.averageNote",
+                    "mode": "oneWay"
+                  }
+                },
+                "motion": {
+                  "enter": {
+                    "preset": "fadeInUp",
+                    "duration": 0.3,
+                    "delay": 0.1
+                  }
+                }
+              },
+              {
+                "id": "visitors",
+                "type": "kpi-tile",
+                "props": {
+                  "caption": "Now",
+                  "icon": "users",
+                  "note": "visitors a minute",
+                  "value": "108"
+                },
+                "style": {
+                  "flex-basis": "0px",
+                  "flex-grow": "1",
+                  "min-width": "0px"
+                },
+                "bindings": {
+                  "value": {
+                    "source": "dashboard.visitors",
+                    "mode": "oneWay"
+                  },
+                  "note": {
+                    "source": "dashboard.visitorsNote",
+                    "mode": "oneWay"
+                  }
+                },
+                "motion": {
+                  "enter": {
+                    "preset": "fadeInUp",
+                    "duration": 0.3,
+                    "delay": 0.15
+                  }
+                },
+                "children": [
+                  {
+                    "id": "pulse",
+                    "type": "go-element",
+                    "props": {
+                      "slot": "dashboard.pulse"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "charts",
+            "type": "row",
+            "props": {
+              "align": "stretch",
+              "gap": "14px"
+            },
+            "children": [
+              {
+                "id": "trend-card",
+                "type": "card",
+                "props": {
+                  "gap": "6px",
+                  "padding": "14px"
+                },
+                "style": {
+                  "flex-basis": "0px",
+                  "flex-grow": "2",
+                  "min-width": "0px"
+                },
+                "children": [
+                  {
+                    "id": "trend",
+                    "type": "chart",
+                    "props": {
+                      "axes": true,
+                      "chartType": "line",
+                      "description": "This period against the one before",
+                      "height": "230px",
+                      "items": [
+                        "25 Oct: 3320, 3010",
+                        "26 Oct: 3960, 3390",
+                        "27 Oct: 3480, 3120",
+                        "28 Oct: 3540, 3090",
+                        "29 Oct: 3610, 3230",
+                        "30 Oct: 3700, 3180",
+                        "31 Oct: 4420, 3640",
+                        "1 Nov: 4510, 3710",
+                        "2 Nov: 3760, 3200",
+                        "3 Nov: 3800, 3260",
+                        "4 Nov: 3890, 3180",
+                        "5 Nov: 3960, 3300",
+                        "6 Nov: 4060, 3350",
+                        "7 Nov: 4880, 3790"
+                      ],
+                      "legend": true,
+                      "series": [
+                        "This period",
+                        "Before"
+                      ],
+                      "title": "Revenue",
+                      "tooltip": true
+                    },
+                    "bindings": {
+                      "items": {
+                        "source": "dashboard.trend",
+                        "mode": "oneWay"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "channels-card",
+                "type": "card",
+                "props": {
+                  "gap": "6px",
+                  "padding": "14px"
+                },
+                "style": {
+                  "flex-basis": "0px",
+                  "flex-grow": "1",
+                  "min-width": "0px"
+                },
+                "children": [
+                  {
+                    "id": "channels",
+                    "type": "chart",
+                    "props": {
+                      "axes": false,
+                      "chartType": "donut",
+                      "height": "230px",
+                      "items": [
+                        "Direct: 563",
+                        "Search: 460",
+                        "Email: 267",
+                        "Social: 193"
+                      ],
+                      "legend": true,
+                      "title": "Where they came from",
+                      "tooltip": true
+                    },
+                    "bindings": {
+                      "items": {
+                        "source": "dashboard.channels",
+                        "mode": "oneWay"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "lower",
+            "type": "row",
+            "props": {
+              "align": "stretch",
+              "gap": "14px"
+            },
+            "children": [
+              {
+                "id": "regions-card",
+                "type": "card",
+                "props": {
+                  "gap": "6px",
+                  "padding": "14px",
+                  "title": "By region"
+                },
+                "style": {
+                  "flex-basis": "0px",
+                  "flex-grow": "1",
+                  "min-width": "0px"
+                },
+                "children": [
+                  {
+                    "id": "regions",
+                    "type": "chart",
+                    "props": {
+                      "axes": true,
+                      "chartType": "bar",
+                      "height": "204px",
+                      "items": [
+                        "UK: 31800",
+                        "IE: 9400",
+                        "FR: 14200",
+                        "DE: 18700",
+                        "ES: 7600"
+                      ],
+                      "legend": false,
+                      "tooltip": true
+                    },
+                    "bindings": {
+                      "items": {
+                        "source": "dashboard.regions",
+                        "mode": "oneWay"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "orders-card",
+                "type": "card",
+                "props": {
+                  "gap": "6px",
+                  "padding": "14px",
+                  "title": "Recent orders"
+                },
+                "style": {
+                  "flex-basis": "0px",
+                  "flex-grow": "2",
+                  "min-width": "0px"
+                },
+                "children": [
+                  {
+                    "id": "orders-head",
+                    "type": "row",
+                    "props": {
+                      "gap": "12px"
+                    },
+                    "style": {
+                      "padding-left": "14px",
+                      "padding-right": "14px"
+                    },
+                    "children": [
+                      {
+                        "id": "head-number",
+                        "type": "text",
+                        "props": {
+                          "muted": true,
+                          "size": "sm",
+                          "text": "Order",
+                          "weight": "medium"
+                        },
+                        "style": {
+                          "flex-shrink": "0",
+                          "width": "64px"
+                        }
+                      },
+                      {
+                        "id": "head-who",
+                        "type": "text",
+                        "props": {
+                          "muted": true,
+                          "size": "sm",
+                          "text": "Customer",
+                          "weight": "medium"
+                        },
+                        "style": {
+                          "flex-shrink": "0",
+                          "width": "150px"
+                        }
+                      },
+                      {
+                        "id": "head-what",
+                        "type": "text",
+                        "props": {
+                          "muted": true,
+                          "size": "sm",
+                          "text": "Item",
+                          "weight": "medium"
+                        },
+                        "style": {
+                          "flex-basis": "0px",
+                          "flex-grow": "1",
+                          "min-width": "0px"
+                        }
+                      },
+                      {
+                        "id": "head-amount",
+                        "type": "text",
+                        "props": {
+                          "muted": true,
+                          "size": "sm",
+                          "text": "Amount",
+                          "weight": "medium"
+                        },
+                        "style": {
+                          "flex-shrink": "0",
+                          "text-align": "right",
+                          "width": "64px"
+                        }
+                      },
+                      {
+                        "id": "head-state",
+                        "type": "text",
+                        "props": {
+                          "muted": true,
+                          "size": "sm",
+                          "text": "Status",
+                          "weight": "medium"
+                        },
+                        "style": {
+                          "flex-shrink": "0",
+                          "width": "84px"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "orders-head-rule",
+                    "type": "divider",
+                    "style": {
+                      "margin-left": "10px",
+                      "margin-right": "10px"
+                    }
+                  },
+                  {
+                    "id": "recent",
+                    "type": "list",
+                    "props": {
+                      "rowKey": "id",
+                      "sampleRows": [
+                        {
+                          "amount": "£31",
+                          "customer": "Noah Green",
+                          "id": "#4128",
+                          "ink": "var(--w-accent)",
+                          "item": "Bread tin",
+                          "status": "New",
+                          "tone": "accent"
+                        },
+                        {
+                          "amount": "£24",
+                          "customer": "Clara Rossi",
+                          "id": "#4127",
+                          "ink": "var(--w-accent)",
+                          "item": "Tea towels, three",
+                          "status": "New",
+                          "tone": "accent"
+                        },
+                        {
+                          "amount": "£19",
+                          "customer": "Priya Nair",
+                          "id": "#4124",
+                          "ink": "var(--w-muted)",
+                          "item": "Beeswax candles",
+                          "status": "Shipped",
+                          "tone": "success"
+                        },
+                        {
+                          "amount": "£85",
+                          "customer": "Sam Whitlock",
+                          "id": "#4123",
+                          "ink": "var(--w-muted)",
+                          "item": "Stoneware bowl set",
+                          "status": "Shipped",
+                          "tone": "success"
+                        },
+                        {
+                          "amount": "£62",
+                          "customer": "Ines Duarte",
+                          "id": "#4122",
+                          "ink": "var(--w-muted)",
+                          "item": "Oak chopping board",
+                          "status": "Shipped",
+                          "tone": "success"
+                        }
+                      ]
+                    },
+                    "style": {
+                      "height": "185px"
+                    },
+                    "bindings": {
+                      "rows": {
+                        "source": "dashboard.recent",
+                        "mode": "oneWay"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "order-line",
+                        "type": "column",
+                        "props": {
+                          "gap": "4px"
+                        },
+                        "children": [
+                          {
+                            "id": "order",
+                            "type": "row",
+                            "props": {
+                              "align": "center",
+                              "gap": "12px"
+                            },
+                            "style": {
+                              "padding-left": "4px",
+                              "padding-right": "4px"
+                            },
+                            "children": [
+                              {
+                                "id": "number",
+                                "type": "text",
+                                "props": {
+                                  "muted": true,
+                                  "size": "sm",
+                                  "text": "{row.id}"
+                                },
+                                "style": {
+                                  "flex-shrink": "0",
+                                  "width": "64px"
+                                }
+                              },
+                              {
+                                "id": "who",
+                                "type": "text",
+                                "props": {
+                                  "text": "{row.customer}",
+                                  "weight": "medium"
+                                },
+                                "style": {
+                                  "flex-shrink": "0",
+                                  "width": "150px"
+                                }
+                              },
+                              {
+                                "id": "what",
+                                "type": "text",
+                                "props": {
+                                  "muted": true,
+                                  "size": "sm",
+                                  "text": "{row.item}"
+                                },
+                                "style": {
+                                  "flex-basis": "0px",
+                                  "flex-grow": "1",
+                                  "min-width": "0px"
+                                }
+                              },
+                              {
+                                "id": "amount",
+                                "type": "text",
+                                "props": {
+                                  "text": "{row.amount}"
+                                },
+                                "style": {
+                                  "color": "{row.ink}",
+                                  "flex-shrink": "0",
+                                  "text-align": "right",
+                                  "width": "64px"
+                                }
+                              },
+                              {
+                                "id": "state-cell",
+                                "type": "row",
+                                "style": {
+                                  "flex-shrink": "0",
+                                  "width": "84px"
+                                },
+                                "children": [
+                                  {
+                                    "id": "state",
+                                    "type": "badge",
+                                    "props": {
+                                      "text": "{row.status}",
+                                      "variant": "{row.tone}"
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "id": "order-rule",
+                            "type": "divider"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

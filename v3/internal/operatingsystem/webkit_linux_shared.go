@@ -1,4 +1,4 @@
-//go:build linux && !android && (cgo || purego)
+//go:build linux && !android && (purego || !gtk3 || cgo)
 
 package operatingsystem
 

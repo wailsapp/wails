@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "d43031a455e4d0838175",
+  "sourceFile": "experimental/fluidui/reference/components/pagination.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "zh-tw",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "38a5716e46c9a1227975a23700bd666df5311decf8c21788f5b5b3e04dadb030",
+      "machineHash": "38a5716e46c9a1227975a23700bd666df5311decf8c21788f5b5b3e04dadb030",
+      "machineText": "範例",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:18:47Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "1d3e28b8a4c9b3aadb3a22cbf88869327b99db16a9d32887a8a591d07873da8c",
+      "machineHash": "1d3e28b8a4c9b3aadb3a22cbf88869327b99db16a9d32887a8a591d07873da8c",
+      "machineText": "以下是繪製上圖的程式碼。它會傳回 `Element`，可放在視窗樹中任何接受此類型的位置。",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:18:47Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:18:47Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "589c8d7e23f869723b5544d8e00347dea63b9cce4f9e1f29c2c43d7815933010",
+      "targetHash": "589c8d7e23f869723b5544d8e00347dea63b9cce4f9e1f29c2c43d7815933010",
+      "machineHash": "589c8d7e23f869723b5544d8e00347dea63b9cce4f9e1f29c2c43d7815933010",
+      "machineText": "NewPagination",
+      "status": "machine-translated",
+      "sourcePreview": "NewPagination",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:18:47Z"
+    },
+    "b0005-heading-01": {
+      "sourceHash": "f7ee8e19a348bbde5c344ad9f1fedea55bc3ae8180e9ee3bc7faa23c046f7988",
+      "targetHash": "f7ee8e19a348bbde5c344ad9f1fedea55bc3ae8180e9ee3bc7faa23c046f7988",
+      "machineHash": "f7ee8e19a348bbde5c344ad9f1fedea55bc3ae8180e9ee3bc7faa23c046f7988",
+      "machineText": "PaginationProps",
+      "status": "machine-translated",
+      "sourcePreview": "PaginationProps",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:18:47Z"
+    },
+    "b0006-text-01": {
+      "sourceHash": "573af6370df9e5cdafa0100356ba33b48a12048f4d7917cb6e693a1f183af66d",
+      "targetHash": "b7a3636e2d4dec6445ce084ae190dd6c6ddc0ab7acac2871dee999a436915419",
+      "machineHash": "b7a3636e2d4dec6445ce084ae190dd6c6ddc0ab7acac2871dee999a436915419",
+      "machineText": "PaginationProps 使用從一開始的頁碼；Page 為零時會選取第一頁。",
+      "status": "machine-translated",
+      "sourcePreview": "PaginationProps uses one-based page numbers; zero Page selects page one.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:18:47Z"
+    },
+    "b0007-text-01": {
+      "sourceHash": "384e5b0e04110d3387580caee61dcfde87125b247e68e599af07ce9787103b1b",
+      "targetHash": "f183634937f2a28b52688ac3c8830b8e3483b68db1ac02a3acb0b3b9e671aadc",
+      "machineHash": "f183634937f2a28b52688ac3c8830b8e3483b68db1ac02a3acb0b3b9e671aadc",
+      "machineText": "若要在終端機中閱讀此 API，請執行 `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewPagination`，並使用上方任一名稱。",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewPagination`,…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:18:47Z"
+    },
+    "fm-description": {
+      "sourceHash": "413fa836ec14bbdf99b47a419cd7d381f2887dba39a412b39c69af9889ea3aca",
+      "targetHash": "abe3fb289110c30965930cc2862f171cca4d58967912f2f3009257db75159180",
+      "machineHash": "abe3fb289110c30965930cc2862f171cca4d58967912f2f3009257db75159180",
+      "machineText": "分頁功能可讓使用者透過編號頁碼，在長列表中逐頁瀏覽。頁碼從一開始。",
+      "status": "machine-translated",
+      "sourcePreview": "Pagination lets the user move through a long list one page at a time, with numbered pages. Pages are…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:18:47Z"
+    },
+    "fm-title": {
+      "sourceHash": "7b3f674b625e7226021fc07d6f2aaf437f44f1fd6afaf5d885ad8d63210c0b46",
+      "targetHash": "842433f0a42502d61a5e1905b8e074271ec56fdf6fdd7ea2736e3e9a1ccb5c9a",
+      "machineHash": "842433f0a42502d61a5e1905b8e074271ec56fdf6fdd7ea2736e3e9a1ccb5c9a",
+      "machineText": "分頁",
+      "status": "machine-translated",
+      "sourcePreview": "Pagination",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:18:47Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "1247e65c1cbc7bf2f67754d9cd573abc0aad4a34a2394de1be296b099a54c374",
+      "targetHash": "72149fe5645bd38fc343ce5e47b6a636ea1fb9a94bf8c52d53550e18782d6d1d",
+      "machineHash": "72149fe5645bd38fc343ce5e47b6a636ea1fb9a94bf8c52d53550e18782d6d1d",
+      "machineText": "一列從 1 到 12 的頁碼，其中第 4 頁以外框標示為目前頁面；下方一行顯示「第 4 頁，共 12 頁」",
+      "status": "machine-translated",
+      "sourcePreview": "A row of page numbers 1 to 12 with page 4 outlined as the current page, above a line reading Page 4 …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:18:47Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "1247e65c1cbc7bf2f67754d9cd573abc0aad4a34a2394de1be296b099a54c374",
+      "targetHash": "72149fe5645bd38fc343ce5e47b6a636ea1fb9a94bf8c52d53550e18782d6d1d",
+      "machineHash": "72149fe5645bd38fc343ce5e47b6a636ea1fb9a94bf8c52d53550e18782d6d1d",
+      "machineText": "一列從 1 到 12 的頁碼，其中第 4 頁以外框標示為目前頁面；下方一行顯示「第 4 頁，共 12 頁」",
+      "status": "machine-translated",
+      "sourcePreview": "A row of page numbers 1 to 12 with page 4 outlined as the current page, above a line reading Page 4 …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:18:47Z"
+    }
+  }
+}

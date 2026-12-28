@@ -16,6 +16,8 @@ The separate Docusaurus project in `website/` contains the v2 documentation and 
 - Preserve the site's language layout and metadata conventions. Update translations only when requested or when the task's scope includes them; do not invent translated content.
 - Preview and validate with the pinned M-Press toolchain documented in `README.md` or `Taskfile.yml`. The standard repository task is `task docs:build`.
 - Release publishing owns the generated changelog source and release notes; coordinate changes to those files with the release workflow.
+- Blog posts and videos follow "Blog posts and videos" in `README.md`. A post written for a person is in their voice; do not write or date one unless asked.
+- `mpress dev` writes `.site.mpress-build-*` folders beside `mpress.yaml`. They are ignored; never add them, so stage named files rather than the whole `docs/mpress` folder.
 
 ## In scope
 

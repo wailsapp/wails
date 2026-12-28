@@ -12,6 +12,7 @@ import (
 	"io"
 	"os"
 	"os/exec"
+	"slices"
 	"sort"
 	"strings"
 )
@@ -26,11 +27,12 @@ type function struct {
 }
 
 type manifest struct {
-	Package   string     `json:"package"`
-	Build     string     `json:"build"`
-	Headers   []string   `json:"headers"`
-	PkgConfig []string   `json:"pkg_config"`
-	Functions []function `json:"functions"`
+	Package      string     `json:"package"`
+	Build        string     `json:"build"`
+	Headers      []string   `json:"headers"`
+	PkgConfig    []string   `json:"pkg_config"`
+	WebLibraries []string   `json:"web_libraries,omitempty"`
+	Functions    []function `json:"functions"`
 }
 
 type ctype struct {
@@ -296,19 +298,29 @@ func generate(config manifest, d declarations) ([]byte, error) {
 		}
 		fmt.Fprintf(&wrappers, "_native_%s(%s)\n}\n\n", name, strings.Join(values, ", "))
 	}
-	fmt.Fprintln(&out, ")\n\nfunc registerGeneratedNativeFunctions() {")
-	for _, f := range functions {
-		register := "register"
-		if f.Optional {
-			register = "registerOptional"
+	fmt.Fprintln(&out, ")")
+	for _, group := range []string{"Native", "WebKit"} {
+		web := group == "WebKit"
+		if web && len(config.WebLibraries) == 0 {
+			continue
 		}
-		name := f.GoName
-		if name == "" {
-			name = f.Name
+		fmt.Fprintf(&out, "\nfunc registerGenerated%sFunctions() {\n", group)
+		for _, f := range functions {
+			if slices.Contains(config.WebLibraries, f.Library) != web {
+				continue
+			}
+			register := "register"
+			if f.Optional {
+				register = "registerOptional"
+			}
+			name := f.GoName
+			if name == "" {
+				name = f.Name
+			}
+			fmt.Fprintf(&out, "\t%s(&_native_%s, %s, %q)\n", register, name, f.Library, f.Name)
 		}
-		fmt.Fprintf(&out, "\t%s(&_native_%s, %s, %q)\n", register, name, f.Library, f.Name)
+		fmt.Fprintln(&out, "}")
 	}
-	fmt.Fprintln(&out, "}")
 	out.Write(wrappers.Bytes())
 	return format.Source(out.Bytes())
 }

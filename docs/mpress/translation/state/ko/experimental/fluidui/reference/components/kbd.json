@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "76cce232a8f56ee3bead",
+  "sourceFile": "experimental/fluidui/reference/components/kbd.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "ko",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "dd3b8c2e64dde94041f6f3322475cdc353777edf4a908728e2b64587008168ef",
+      "machineHash": "dd3b8c2e64dde94041f6f3322475cdc353777edf4a908728e2b64587008168ef",
+      "machineText": "예제",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:15:26Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "0eb3820cc6c914a090b51e01f6d91e8040e54838a4861a7bec11341650b179d1",
+      "machineHash": "0eb3820cc6c914a090b51e01f6d91e8040e54838a4861a7bec11341650b179d1",
+      "machineText": "위 그림을 그린 코드입니다. 이 코드는 `Element`을 반환하며, 창 트리에서 이를 받는 곳이면 어디에나 넣을 수 있습니다.",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:15:26Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:15:26Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "fb9986daa38bbdebacfe5624b78d67c92d8434555f0d9a6bd21715c09b904b8d",
+      "targetHash": "fb9986daa38bbdebacfe5624b78d67c92d8434555f0d9a6bd21715c09b904b8d",
+      "machineHash": "fb9986daa38bbdebacfe5624b78d67c92d8434555f0d9a6bd21715c09b904b8d",
+      "machineText": "NewKbd",
+      "status": "machine-translated",
+      "sourcePreview": "NewKbd",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:15:26Z"
+    },
+    "b0005-text-01": {
+      "sourceHash": "988ba664d2e342d17c68af32e3dc4b218d59f616a29cb1869bb9aa23c800d42d",
+      "targetHash": "bb8b0362dcde5c42fdc19478e64576acb5ba6c4611f9ce79b804ca840c746fae",
+      "machineHash": "bb8b0362dcde5c42fdc19478e64576acb5ba6c4611f9ce79b804ca840c746fae",
+      "machineText": "터미널에서 이 API를 읽으려면 위 이름 중 하나를 사용하여 `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewKbd`을 실행하세요.",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewKbd`, with a…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:15:26Z"
+    },
+    "fm-description": {
+      "sourceHash": "0ebf35b9e4c9f25467ee8d27f7af0a5f37eabd99762e8bb16e546458b52aa9a6",
+      "targetHash": "b41c0d3c385ad84baae458b4d3f0ca7955b589a2e71696d6a0d9b68c141dbfa6",
+      "machineHash": "b41c0d3c385ad84baae458b4d3f0ca7955b589a2e71696d6a0d9b68c141dbfa6",
+      "machineText": "Kbd는 키 캡을 그려 도움말 텍스트와 메뉴에서 단축키를 사용자가 누르는 키 형태로 표시할 수 있게 합니다. 키마다 Kbd 하나를 사용하세요.",
+      "status": "machine-translated",
+      "sourcePreview": "Kbd draws a key cap, so help text and menus can show a shortcut as the keys a person presses. Use on…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:15:26Z"
+    },
+    "fm-title": {
+      "sourceHash": "0d2f7adba7f944b701a335cbc3546aa33d5ab9cffe47552d64f674e5922b6488",
+      "targetHash": "2fe5356cb0530f051af5463ea21ac948ba8f0cb6452fc55232b7fa96379c65db",
+      "machineHash": "2fe5356cb0530f051af5463ea21ac948ba8f0cb6452fc55232b7fa96379c65db",
+      "machineText": "키보드 키",
+      "status": "machine-translated",
+      "sourcePreview": "Keyboard key",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:15:26Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "fb8a2bbc29d548f9a64ed30108fdf9afb21bb3d0f4828ba54b8cc6ae82c3163a",
+      "targetHash": "67ef2d77e2611f284e73df2b06735e4d2d81aaa180bb1fad3b2dff23ac9673ec",
+      "machineHash": "67ef2d77e2611f284e73df2b06735e4d2d81aaa180bb1fad3b2dff23ac9673ec",
+      "machineText": "각각 키 캡이 뒤따르는 두 줄의 텍스트: Ctrl 키와 S 키를 사용하는 저장, command 키, shift 키, P 키를 사용하는 명령 팔레트",
+      "status": "machine-translated",
+      "sourcePreview": "Two lines of text each followed by key caps: Save with Ctrl and S, and Command palette with the comm…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:15:26Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "fb8a2bbc29d548f9a64ed30108fdf9afb21bb3d0f4828ba54b8cc6ae82c3163a",
+      "targetHash": "67ef2d77e2611f284e73df2b06735e4d2d81aaa180bb1fad3b2dff23ac9673ec",
+      "machineHash": "67ef2d77e2611f284e73df2b06735e4d2d81aaa180bb1fad3b2dff23ac9673ec",
+      "machineText": "각각 키 캡이 뒤따르는 두 줄의 텍스트: Ctrl 키와 S 키를 사용하는 저장, command 키, shift 키, P 키를 사용하는 명령 팔레트",
+      "status": "machine-translated",
+      "sourcePreview": "Two lines of text each followed by key caps: Save with Ctrl and S, and Command palette with the comm…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:15:26Z"
+    }
+  }
+}

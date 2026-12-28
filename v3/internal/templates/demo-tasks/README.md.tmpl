@@ -1,0 +1,43 @@
+# {{.ProjectName}}
+
+A small task board. Drag a card to another column or between two cards, add one with
+**New task**, and filter by label. The board is saved as you change it. Wails draws it
+with the GPU, with no web frontend, and it starts with sample tasks.
+
+![The application](docs/preview.png)
+
+## What to look at
+
+- `views/board.view.json` holds the page, the column headers and the dialog.
+  `views/board.go` holds the state and actions. `wails3 constructor` shows the view, and
+  the Connections graph shows what is wired to what.
+- The cards are a `go-element` in each column, so the canvas shows a stand-in where they
+  go. `TodoCards` and its neighbours in `views/board.go` build them, with `ui.List`.
+- `card` is all a drag takes: `Draggable`, `DragType` and `DragData` to pick a card up,
+  `DropTypes` to land on one. `move` is the one method that changes the order. A focused
+  card can be picked up with space too.
+- `views/board_test.go` drags a card with no window open.
+- `views/components/column-header.component.json` is a custom component with no compile.
+  Its `count` is bound to Go in the view. Change it while `wails3 dev` runs.
+- Tasks are saved to `board.json` in your configuration folder.
+  `views/assets/sample-tasks.json` is what a first run starts from.
+
+## Commands
+
+```sh
+wails3 dev          # run, with a change to views/ shown straight away
+wails3 constructor  # edit the interface
+wails3 build        # the application, in bin/
+wails3 package      # what you hand to someone, in bin/
+```
+
+`AGENTS.md` explains the project to AI agents.
+
+## Editors and plain go commands
+
+`wails3 build` and `wails3 dev` build this project with cgo on macOS and Linux, as a plain
+`go build` does: on Linux that needs a C compiler and the GTK 4 and WebKitGTK 6.0
+development packages, which `wails3 doctor` lists. To build without cgo, set
+`CGO_ENABLED: "0"` on each macOS and Linux target under `targets:` in `wails.yaml`, since phones build with cgo. The settings in `.vscode/`
+and `.zed/` give gopls the experimental `fluidui` tag, so the editor works without those
+packages too. For another editor, give gopls `buildFlags` of `-tags=fluidui`.

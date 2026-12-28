@@ -222,8 +222,6 @@ static void showOpenFileDialog(unsigned int dialogID,
 		free(buttonText);
 	}
 
-	[panel setCanChooseFiles:canChooseFiles];
-	[panel setCanChooseDirectories:canChooseDirectories];
 	[panel setCanCreateDirectories:canCreateDirectories];
 	[panel setShowsHiddenFiles:showHiddenFiles];
 	[panel setAllowsMultipleSelection:allowsMultipleSelection];
@@ -231,6 +229,10 @@ static void showOpenFileDialog(unsigned int dialogID,
 	[panel setExtensionHidden:hideExtension];
 	[panel setTreatsFilePackagesAsDirectories:treatsFilePackagesAsDirectories];
 	[panel setAllowsOtherFileTypes:allowsOtherFileTypes];
+	// On macOS 27+, setting allowedContentTypes or treatsFilePackagesAsDirectories
+	// resets canChooseFiles and canChooseDirectories to match the filter, so set them last.
+	[panel setCanChooseFiles:canChooseFiles];
+	[panel setCanChooseDirectories:canChooseDirectories];
 
 
 

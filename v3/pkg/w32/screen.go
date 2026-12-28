@@ -45,6 +45,18 @@ func getMonitorName(deviceName string) (string, error) {
 	return "", fmt.Errorf("monitor name not found for device: %s", deviceName)
 }
 
+// GetRefreshRateForMonitor returns the monitor's refresh rate in whole hertz. 0 and 1
+// mean the hardware's default rate.
+func GetRefreshRateForMonitor(displayName [32]uint16) (uint32, error) {
+	var devMode DEVMODE
+	devMode.DmSize = uint16(unsafe.Sizeof(devMode))
+	resp, _, _ := procEnumDisplaySettings.Call(uintptr(unsafe.Pointer(&displayName[0])), ENUM_CURRENT_SETTINGS, uintptr(unsafe.Pointer(&devMode)))
+	if resp == 0 {
+		return 0, fmt.Errorf("EnumDisplaySettings failed")
+	}
+	return devMode.DmDisplayFrequency, nil
+}
+
 // I'm not convinced this works properly
 func GetRotationForMonitor(displayName [32]uint16) (float32, error) {
 	var devMode DEVMODE

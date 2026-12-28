@@ -1,0 +1,12 @@
+linux bad dest="" host="" device="" plan=false: target must be platform/architecture, got "bad"
+linux android/arm64 dest="" host="" device="" plan=false: dev does not accept production profiles
+linux ios/arm64 dest="" host="" device="" plan=false: iOS development requires macOS and Xcode
+darwin ios/amd64 dest="" host="" device="" plan=false: iOS development requires ios/arm64
+linux android/arm64 dest="" host="0.0.0.0" device="" plan=false: Android dev uses adb reverse; --host must be 127.0.0.1
+linux android/arm64 dest="device" host="" device="" plan=false: --destination is only valid for iOS
+darwin ios/arm64 dest="" host="" device="" plan=false: use --device for an iOS simulator
+darwin ios/arm64 dest="bad" host="" device="" plan=false: iOS --destination must be simulator or device
+darwin ios/arm64 dest="device" host="127.0.0.1" device="" plan=false: physical iOS dev requires --host with this Mac's reachable LAN IP and --device with the iPhone/iPad identifier
+darwin ios/arm64 dest="device" host="192.0.2.1" device="" plan=false: physical iOS dev requires --device with the iPhone/iPad identifier
+darwin ios/arm64 dest="device" host="192.0.2.1" device="d" plan=false: <nil>
+linux android/arm64 dest="" host="" device="" plan=true: <nil>

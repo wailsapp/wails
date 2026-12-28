@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=https://v3.wails.io/schemas/wails.v3.json
+version: 3
+project:
+  name: app
+  product_name: App
+  identifier: com.example.app
+  version: 1.0.0
+  binary_name: app
+frontend:
+  directory: frontend
+  install: [npm, install]
+  build: [npm, run, build]
+  dev: [npm, run, dev]
+  output: frontend/dist
+  bindings:
+    typescript: true
+    interfaces: true
+build:
+  output: bin
+linux:
+  signing:
+    identity: builder
+    certificate: signing-key.asc

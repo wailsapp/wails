@@ -1,0 +1,41 @@
+Getwd#1
+Load#1
+Target#1
+CheckPort#1
+port 127.0.0.1:9245
+StartWatches#1
+Build#1
+url http://127.0.0.1:9245 forced=false generation=0
+StartFrontend#1
+WaitFrontendReady#1
+  event g0 frontend/ready "Frontend process started at http://127.0.0.1:9245"
+BinaryPath#1
+StartApp#1
+args []
+WaitReady#1
+  event g0 backend/ready "Backend built and started"
+  event g0 session/controls "Controls (press Enter): r rebuild/restart, b bindings, f frontend restart, c clear, q quit, h help"
+  event g1 build/started "Rebuilding"
+Load#2
+GenerateBindings#1
+Build#2
+url http://127.0.0.1:9245 forced=false generation=1
+StartWatches#2
+BackendChanged#1
+stop frontend of StartFrontend#1
+StartFrontend#2
+WaitFrontendReady#2
+BinaryPath#2
+StartApp#2
+args []
+WaitReady#2
+stop app of StartApp#1
+discard app of StartApp#1
+  event g1 frontend/ready "Frontend process restarted at http://127.0.0.1:9245"
+stop watches of StartWatches#1
+  event g1 session/updated "Backend rebuilt and restarted"
+stop app of StartApp#2
+discard app of StartApp#2
+stop frontend of StartFrontend#2
+stop watches of StartWatches#2
+return <nil>

@@ -181,6 +181,12 @@ func decrypt(key [32]byte, encrypted string) ([]byte, error) {
 	return aesgcm.Open(nil, nonce, ciphertext, nil)
 }
 
+// launchURLCapture reads the URL a second instance was launched with. It is a
+// variable so tests can replace it: on macOS captureLaunchURL runs an AppKit
+// event loop, which must happen on the main thread and so cannot run inside
+// `go test`.
+var launchURLCapture = captureLaunchURL
+
 // notifyFirstInstance sends data to the first instance of the application
 func (m *singleInstanceManager) notifyFirstInstance() error {
 	args := os.Args
@@ -188,7 +194,7 @@ func (m *singleInstanceManager) notifyFirstInstance() error {
 	// (kAEGetURL), not via argv.  Capture it here before we exit so the first
 	// instance receives the URL in SecondInstanceData.Args — matching the
 	// Windows/Linux behaviour where the URL is already in argv.
-	if url := captureLaunchURL(); url != "" {
+	if url := launchURLCapture(); url != "" {
 		args = append(args, url)
 	}
 	data := SecondInstanceData{

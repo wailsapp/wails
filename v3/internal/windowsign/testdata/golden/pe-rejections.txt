@@ -1,0 +1,8 @@
+not PE: parse PE: EOF
+few directories: parse PE: size of data directories(128) is inconsistent with number of data directories(4)
+small headers: invalid PE header bounds
+unaligned certificates: existing PE certificate table must be aligned at the end of the file
+short entry: invalid PE certificate entry length
+truncated table: truncated PE certificate table
+section in headers: overlapping or out-of-bounds PE section
+section beyond end: overlapping or out-of-bounds PE section

@@ -18,18 +18,35 @@ import (
 	"github.com/rjeczalik/notify"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	"github.com/wailsapp/wails/v3/internal/devrun"
 	"github.com/wailsapp/wails/v3/internal/wake/cache"
 	"github.com/wailsapp/wails/v3/internal/wake/manifest"
 	"github.com/wailsapp/wails/v3/internal/wake/pipeline"
 )
 
+func TestDevRefusesASecondRunOfANativeProject(t *testing.T) {
+	keepDevEnvironment(t)
+	root := t.TempDir()
+	t.Chdir(root)
+	require.NoError(t, os.WriteFile("config.yml", []byte("native: true\n"), 0o644))
+	claim, err := devrun.Take(".")
+	require.NoError(t, err)
+	require.NotNil(t, claim)
+	defer claim.Release()
+
+	err = Dev(&DevOptions{Config: "config.yml"})
+	assert.ErrorContains(t, err, "already running this project")
+}
+
 func TestLegacyDevRejectsManifestOnlyFlags(t *testing.T) {
+	keepDevEnvironment(t)
 	t.Chdir(t.TempDir())
 	err := Dev(&DevOptions{Profile: "release"})
 	assert.ErrorContains(t, err, "require an active wails.yaml")
 }
 
 func TestLegacyDevAppliesExplicitSessionOptionsBeforeWatcherStartup(t *testing.T) {
+	keepDevEnvironment(t)
 	root := t.TempDir()
 	t.Chdir(root)
 	listener, err := net.Listen("tcp", "127.0.0.1:0")
@@ -46,6 +63,7 @@ func TestLegacyDevAppliesExplicitSessionOptionsBeforeWatcherStartup(t *testing.T
 }
 
 func TestLegacyDevAcceptsEnvironmentPort(t *testing.T) {
+	keepDevEnvironment(t)
 	root := t.TempDir()
 	t.Chdir(root)
 	listener, err := net.Listen("tcp", "127.0.0.1:0")
@@ -59,6 +77,7 @@ func TestLegacyDevAcceptsEnvironmentPort(t *testing.T) {
 }
 
 func TestLegacyDevRejectsUnavailablePort(t *testing.T) {
+	keepDevEnvironment(t)
 	t.Chdir(t.TempDir())
 	listener, err := net.Listen("tcp", "127.0.0.1:0")
 	require.NoError(t, err)
@@ -69,6 +88,7 @@ func TestLegacyDevRejectsUnavailablePort(t *testing.T) {
 }
 
 func TestLegacyDevUsesDefaultPortForInvalidEnvironmentValue(t *testing.T) {
+	keepDevEnvironment(t)
 	listener, err := net.Listen("tcp", fmt.Sprintf("localhost:%d", defaultVitePort))
 	if err != nil {
 		t.Skipf("default Dev port is occupied: %v", err)
@@ -83,6 +103,7 @@ func TestLegacyDevUsesDefaultPortForInvalidEnvironmentValue(t *testing.T) {
 }
 
 func TestManifestDevRejectsProductionProfiles(t *testing.T) {
+	keepDevEnvironment(t)
 	t.Setenv("WAILS_EXP_USE_WAKE", "1")
 	root := t.TempDir()
 	t.Chdir(root)

@@ -15,6 +15,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"slices"
 	"strings"
 	"time"
 
@@ -247,8 +248,16 @@ func (p *Provider) followAndStrip(req *http.Request) (*http.Response, error) {
 	client := *p.client
 	prev := client.CheckRedirect
 	client.CheckRedirect = func(r *http.Request, via []*http.Request) error {
-		if len(via) > 0 && !strings.EqualFold(via[len(via)-1].URL.Host, r.URL.Host) {
-			r.Header.Del("Authorization")
+		if len(via) > 0 {
+			// Compare with the first request, not the previous hop: the
+			// client copies its headers afresh onto every redirect.
+			first := via[0].URL
+			crossHost := !strings.EqualFold(first.Host, r.URL.Host)
+			downgrade := strings.EqualFold(r.URL.Scheme, "http") &&
+				slices.ContainsFunc(via, func(hop *http.Request) bool { return strings.EqualFold(hop.URL.Scheme, "https") })
+			if crossHost || downgrade {
+				r.Header.Del("Authorization")
+			}
 		}
 		if prev != nil {
 			return prev(r, via)

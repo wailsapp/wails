@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "0a47e2a40f9bceff2341",
+  "sourceFile": "experimental/fluidui/reference/components/collapsible.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "id",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "2fd3eecb763018d3572d6126a34f9e21e27126a14c38fb23f4cdc4976b0b56c4",
+      "machineHash": "2fd3eecb763018d3572d6126a34f9e21e27126a14c38fb23f4cdc4976b0b56c4",
+      "machineText": "Contoh",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:57:37Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "bef7660193aa0c70371da81d722737cc0793b43c4969f0be3b527dd3e4df4f88",
+      "machineHash": "bef7660193aa0c70371da81d722737cc0793b43c4969f0be3b527dd3e4df4f88",
+      "machineText": "Berikut adalah kode yang menghasilkan gambar di atas. Kode ini mengembalikan `Element`, yang dapat Anda tempatkan di mana pun dalam hierarki jendela yang menerima nilai tersebut.",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:57:37Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:57:37Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "ff5f6343d2f054da841a6f894f07d0972d99db1444e092475d4b5dc3b73d716b",
+      "targetHash": "ff5f6343d2f054da841a6f894f07d0972d99db1444e092475d4b5dc3b73d716b",
+      "machineHash": "ff5f6343d2f054da841a6f894f07d0972d99db1444e092475d4b5dc3b73d716b",
+      "machineText": "NewCollapsible",
+      "status": "machine-translated",
+      "sourcePreview": "NewCollapsible",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:57:37Z"
+    },
+    "b0005-heading-01": {
+      "sourceHash": "9a3f615b9c8a01d68ce365d72e7393d0c321c1cf73c3a70220cf7b68faf24cd0",
+      "targetHash": "9a3f615b9c8a01d68ce365d72e7393d0c321c1cf73c3a70220cf7b68faf24cd0",
+      "machineHash": "9a3f615b9c8a01d68ce365d72e7393d0c321c1cf73c3a70220cf7b68faf24cd0",
+      "machineText": "NewCollapsibleContent",
+      "status": "machine-translated",
+      "sourcePreview": "NewCollapsibleContent",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:57:37Z"
+    },
+    "b0006-heading-01": {
+      "sourceHash": "4bbe2f73db48685acbf1e6b5ce72bb87af46541eec02ef2e10b3079fe7d69bd0",
+      "targetHash": "4bbe2f73db48685acbf1e6b5ce72bb87af46541eec02ef2e10b3079fe7d69bd0",
+      "machineHash": "4bbe2f73db48685acbf1e6b5ce72bb87af46541eec02ef2e10b3079fe7d69bd0",
+      "machineText": "CollapsibleProps",
+      "status": "machine-translated",
+      "sourcePreview": "CollapsibleProps",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:57:37Z"
+    },
+    "b0007-text-01": {
+      "sourceHash": "274ea41ce66f19fd45967a3cfefe18476cb4f0e02d2f333e88e474f13d288985",
+      "targetHash": "de142fefa3b14807746d4bc66051cea21986a8c07807e878d09a662775a27e2e",
+      "machineHash": "de142fefa3b14807746d4bc66051cea21986a8c07807e878d09a662775a27e2e",
+      "machineText": "Untuk membaca API ini di terminal, jalankan `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewCollapsible` dengan salah satu nama di atas.",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewCollapsible`…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:57:37Z"
+    },
+    "fm-description": {
+      "sourceHash": "8184e4297db2f217e194e85072e74bf5916d132cfac8fb1e0ff3d1244cb3dfac",
+      "targetHash": "7a43901b722ff4d1f678c02709dcf2f887e362111fc9838bab7183644e15f086",
+      "machineHash": "7a43901b722ff4d1f678c02709dcf2f887e362111fc9838bab7183644e15f086",
+      "machineText": "Komponen yang dapat diciutkan menampilkan atau menyembunyikan satu bagian konten saat pemicunya ditekan. Konten tersebut mempertahankan statusnya, seperti teks yang telah diketik, ketika disembunyikan.",
+      "status": "machine-translated",
+      "sourcePreview": "A collapsible shows or hides one region of content when its trigger is pressed. The content keeps it…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:57:37Z"
+    },
+    "fm-title": {
+      "sourceHash": "d4a5d5f8fd9b6852e953f43a773db9e4f4387c65cb7970cd6c06f0d9f340a388",
+      "targetHash": "f7b7e2b1beb52fc3f079c301be6ff78a2068a30db5a4233c1b246edb28a1cb91",
+      "machineHash": "f7b7e2b1beb52fc3f079c301be6ff78a2068a30db5a4233c1b246edb28a1cb91",
+      "machineText": "Dapat Diciutkan",
+      "status": "machine-translated",
+      "sourcePreview": "Collapsible",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:57:37Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "df4d4d47cbac8b885b372d066a5a0a505c16baf95f356cd94d8be0c281b53cba",
+      "targetHash": "dd23646978485c9c4a97a99ee01c197193fdee0885187be2dcccb0a5e18494ac",
+      "machineHash": "dd23646978485c9c4a97a99ee01c197193fdee0885187be2dcccb0a5e18494ac",
+      "machineText": "Tombol bergaris tepi berlabel Tampilkan file yang diubah dengan ikon perluas, dan di bawahnya terdapat daftar terbuka berisi tiga nama file",
+      "status": "machine-translated",
+      "sourcePreview": "An outlined button labelled Show changed files with an expand icon, and below it an open list of thr…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:57:37Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "df4d4d47cbac8b885b372d066a5a0a505c16baf95f356cd94d8be0c281b53cba",
+      "targetHash": "dd23646978485c9c4a97a99ee01c197193fdee0885187be2dcccb0a5e18494ac",
+      "machineHash": "dd23646978485c9c4a97a99ee01c197193fdee0885187be2dcccb0a5e18494ac",
+      "machineText": "Tombol bergaris tepi berlabel Tampilkan file yang diubah dengan ikon perluas, dan di bawahnya terdapat daftar terbuka berisi tiga nama file",
+      "status": "machine-translated",
+      "sourcePreview": "An outlined button labelled Show changed files with an expand icon, and below it an open list of thr…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:57:37Z"
+    }
+  }
+}

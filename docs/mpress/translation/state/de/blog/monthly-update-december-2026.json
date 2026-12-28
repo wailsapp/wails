@@ -19,12 +19,12 @@
       "updatedAt": "2026-12-02T11:24:39Z"
     },
     "a0002-alt-01": {
-      "sourceHash": "10194f4657dce902cc03f62ffabdcbd60ee15705876bd93149f8bf9f9c791740",
-      "targetHash": "faf2b35058957cbd4d7b6f747aad75e69939ab68b0efba0e0949b0b9345bd8b9",
-      "machineHash": "faf2b35058957cbd4d7b6f747aad75e69939ab68b0efba0e0949b0b9345bd8b9",
-      "machineText": "Der Willkommensschritt des wails3-Einrichtungsassistenten, gezeichnet vom GPU-UI-Toolkit, mit dem Wails-Logo, einer Schaltfläche „Let's Start“ und einer Seitenleiste mit den sieben Einrichtungsphasen.",
+      "sourceHash": "f823bd26ab0dfddedd2eea8a7da85176970ccda2f0ad3dc43ed15e12995bf7e8",
+      "targetHash": "8467f90dd42d598f9c05b11a3dcfc452b8a801156c272148cfcc721388e97f90",
+      "machineHash": "8467f90dd42d598f9c05b11a3dcfc452b8a801156c272148cfcc721388e97f90",
+      "machineText": "Der Willkommensschritt des wails3-Einrichtungsassistenten, gezeichnet vom FluidUI-Toolkit, mit dem Wails-Logo, einer Schaltfläche „Let's Start“ und einer Seitenleiste mit den sieben Einrichtungsphasen.",
       "status": "machine-translated",
-      "sourcePreview": "The Welcome step of the wails3 setup wizard drawn by the GPU UI toolkit, with the Wails logo, a Let'…",
+      "sourcePreview": "The Welcome step of the wails3 setup wizard drawn by the FluidUI toolkit, with the Wails logo, a Let…",
       "provider": "claude",
       "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",

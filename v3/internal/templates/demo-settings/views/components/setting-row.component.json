@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "description": "A setting: what it is, a line about it, and its control",
+  "category": "project",
+  "props": [
+    {
+      "name": "title",
+      "default": "A setting"
+    },
+    {
+      "name": "hint",
+      "default": "What it does"
+    }
+  ],
+  "root": {
+    "id": "setting",
+    "type": "row",
+    "props": {
+      "gap": "16px",
+      "padding": "10px 0"
+    },
+    "style": {
+      "width": "100%"
+    },
+    "children": [
+      {
+        "id": "words",
+        "type": "column",
+        "props": {
+          "gap": "2px"
+        },
+        "style": {
+          "flex-basis": "0px",
+          "flex-grow": "1",
+          "min-width": "0px"
+        },
+        "children": [
+          {
+            "id": "name",
+            "type": "text",
+            "props": {
+              "text": "{title}",
+              "weight": "medium"
+            }
+          },
+          {
+            "id": "about",
+            "type": "text",
+            "props": {
+              "muted": true,
+              "size": "sm",
+              "text": "{hint}"
+            }
+          }
+        ]
+      },
+      {
+        "id": "control",
+        "type": "row",
+        "props": {
+          "gap": "8px"
+        },
+        "children": [
+          {
+            "type": "slot"
+          }
+        ]
+      }
+    ]
+  }
+}

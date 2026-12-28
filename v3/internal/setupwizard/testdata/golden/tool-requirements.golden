@@ -1,0 +1,41 @@
+[frontend and bindings]
+  go installed=true installed | bindings
+  npm installed=true installed | install; frontend
+  pnpm installed=false not_installed | frontend custom
+  yarn installed=false not_installed | install custom
+[native linux]
+  clang installed=true installed | compile linux/amd64 (linux/amd64)
+  garble installed=false not_installed | compile linux/amd64 (linux/amd64)
+  go installed=true installed | compile linux/amd64 (linux/amd64)
+  pkg-config installed=true installed | compile linux/amd64 (linux/amd64) and target GTK/WebKit development files
+  upx installed=true installed | compile linux/amd64 (linux/amd64)
+[native with CC, console]
+  go installed=true installed | compile linux/amd64 (linux/amd64)
+  mycc installed=true installed | compile linux/amd64 (linux/amd64)
+[windows host]
+  gcc installed=true installed | compile windows/amd64 (windows/amd64)
+  go installed=true installed | compile windows/amd64 (windows/amd64)
+[darwin host]
+  go installed=true installed | compile darwin/amd64 (darwin/amd64)
+  xcrun installed=false not_installed | compile darwin/amd64 (darwin/amd64)
+[container via podman]
+  podman installed=true installed | compile darwin/arm64 (darwin/arm64) using the wails-cross image
+[container needed, nothing present]
+  docker installed=false not_installed | compile darwin/arm64 (darwin/arm64) using the wails-cross image
+[zig]
+  go installed=false not_installed | compile linux/arm64 (linux/arm64)
+  zig installed=false not_installed | compile linux/arm64 (linux/arm64)
+[unknown toolchain]
+  go installed=true installed | compile linux/amd64 (linux/amd64)
+[android]
+  Android NDK installed=false not_installed | Required for Android source builds; configure ANDROID_HOME and ANDROID_NDK_HOME
+  Android SDK installed=false not_installed | Required for Android source builds; configure ANDROID_HOME and ANDROID_NDK_HOME
+  go installed=true installed | compile android/arm64 (android/arm64)
+[packaging]
+  codesign installed=false not_installed | assemble ios
+  dpkg-sig installed=false not_installed | sign deb
+  makensis installed=false not_installed | package nsis
+  xcrun installed=false not_installed | assemble ios
+[prebuilt]
+  Prebuilt out/app installed=true installed | present; verified during packaging
+  Prebuilt out/none installed=false not_installed | absent; verified during packaging

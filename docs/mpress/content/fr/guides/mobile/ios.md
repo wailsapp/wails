@@ -5,11 +5,6 @@ slug: "guides/mobile/ios"
 sourcePath: "guides/mobile/ios.md"
 ---
 
-@note{type="caution" title="Fonctionnalité expérimentale"}
-La prise en charge d’iOS est expérimentale et peut évoluer dans les prochaines versions.
-
-@end
-
 @note{type="tip"}
 Vous débutez dans le développement mobile avec Wails ? Commencez par [Votre première application mobile →](/guides/mobile/first-mobile-app/) pour suivre un guide pas à pas, puis revenez ici pour consulter la documentation de référence complète.
 
@@ -46,7 +41,7 @@ Dans les builds de débogage, la WebView peut être inspectée depuis le menu D�
 ## Création des paquets
 
 ```bash
-wails3 task ios:package             # production .app for the simulator
+wails3 task ios:package             # production bin/<name>-ios.app for the simulator
 wails3 task ios:deploy-simulator    # install + launch it
 ```
 
@@ -72,7 +67,7 @@ Pour gérer automatiquement la signature et le provisionnement, ainsi que créer
 
 ## Configuration
 
-`build/config.yml` :
+`build/config.yml`:
 
 ```yaml
 ios:
@@ -177,4 +172,4 @@ Les sélections d’onglets inférieurs natifs arrivent sous forme d’événeme
 
 - Le code pour ordinateur se compile sans modification pour iOS — les appels relatifs aux fenêtres, aux menus et à la zone de notification n’ont tout simplement aucun effet.
 - Remplacez les boîtes de dialogue d’enregistrement de fichiers par une écriture dans le bac à sable de l’application, suivie d’un partage.
-- Concevez une interface frontend adaptative ; les zones de sécurité sont gérées automatiquement.
+- Concevez une interface réactive. Par défaut, la page reste dans la zone de sécurité. Pour occuper tout l’écran, ajoutez `viewport-fit=cover` à la balise meta du viewport, comme le font les modèles standard, et maintenez le contenu à l’écart de l’encoche avec `env(safe-area-inset-*)`.

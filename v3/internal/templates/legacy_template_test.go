@@ -25,7 +25,8 @@ func TestExperimentalTemplateInstallsWithLegacyTaskfilesWhenDisabled(t *testing.
 			}
 			options := &flags.Init{TemplateName: template, ProjectName: "portable", ProjectDir: t.TempDir(), ModulePath: "example.com/portable", SkipGoModTidy: true}
 			t.Cleanup(func() { require.NoError(t, os.Chdir(root)) })
-			require.NoError(t, Install(options))
+			_, err := Install(options)
+			require.NoError(t, err)
 			dir := options.ProjectDir
 			if custom {
 				require.NoFileExists(t, filepath.Join(dir, "Taskfile.yml"))

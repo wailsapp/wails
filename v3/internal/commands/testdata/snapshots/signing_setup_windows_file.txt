@@ -1,0 +1,23 @@
+=== darwin
+version: '3'
+vars:
+  KEEP: me
+tasks:
+  custom:
+    cmds: ['echo keep']
+=== windows
+version: '3'
+vars:
+  KEEP: me
+  SIGN_CERTIFICATE: "certs/signing.pfx"
+  TIMESTAMP_SERVER: "http://ts.example"
+tasks:
+  custom:
+    cmds: ['echo keep']
+=== linux
+version: '3'
+vars:
+  KEEP: me
+tasks:
+  custom:
+    cmds: ['echo keep']

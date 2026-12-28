@@ -1,0 +1,60 @@
+dur 0s=0ms
+dur 1ms=1ms
+dur 999ms=999ms
+dur 1.5s=1.5s
+dur 59s=59.0s
+dur 2m5s=2m05s
+dur 2h0m0s=120m00s
+size 0=0 B
+size 1023=1023 B
+size 1024=1.0 KiB
+size 3145728=3.0 MiB
+size 5368709120=5.0 GiB
+size 1099511627776=1.0 TiB
+size 1125899906842624=1.0 PiB
+size 4611686018427387904=4.0 PiB
+phase build=0 display=build
+phase compile=0 display=compile
+phase link=0 display=link
+phase lipo=0 display=lipo
+phase darwin:test:unit=1 display=test:unit
+phase vet=1 display=vet
+phase lint=1 display=lint
+phase check=1 display=check
+phase package=2 display=package
+phase codesign=2 display=codesign
+phase notarize=2 display=notarize
+phase sign=2 display=sign
+phase dmg=2 display=dmg
+phase deb=2 display=deb
+phase rpm=2 display=rpm
+phase msi=2 display=msi
+phase go:mod:tidy=3 display=go:mod:tidy
+phase generate=3 display=generate
+phase bindings=3 display=bindings
+phase install=3 display=install
+phase deps=3 display=deps
+phase frontend=3 display=frontend
+phase common:other=4 display=other
+phase ios:android:Build=0 display=android:Build
+tail "a\nb" "…\nb\nc"
+bar -1=────────| line=──────────────────  -99%  3s|
+bar 0=────────| line=──────────────────    0%  3s|
+bar 0.01=────────| line=▏─────────────────    1%  3s|
+bar 0.125=╾───────| line=━━▎───────────────   13%  3s|
+bar 0.3=━━▍─────| line=━━━━━▍────────────   30%  3s|
+bar 0.5=━━━╾────| line=━━━━━━━━╾─────────   50%  3s|
+bar 0.999=━━━━━━━▉| line=━━━━━━━━━━━━━━━━━▉  100%  3s|
+bar 1=━━━━━━━╾| line=━━━━━━━━━━━━━━━━━╾  100%  3s|
+bar 2=━━━━━━━╾| line=━━━━━━━━━━━━━━━━━╾  200%  3s|
+narrow=━╾──| eta=━━━╾────   50%  ETA 4s|
+spark []=|
+spark [0 0]=▁▁|
+spark [-1 0 1 2 4 8]=▁▁▁▂▄█|
+chart {1 0 4 0}=|
+chart {1 1 0 0}=|
+chart {5 1 4 0}=━━━━|
+chart {0.01 1 4 1}=━───|
+chart {0 1 4 1}=────|
+chart {0.5 1 4 1}=━━──|
+exit=exited 3

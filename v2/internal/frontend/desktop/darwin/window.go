@@ -19,6 +19,7 @@ import (
 	"runtime"
 	"strconv"
 	"strings"
+	"sync"
 	"unsafe"
 
 	"github.com/wailsapp/wails/v2/pkg/menu"
@@ -34,6 +35,8 @@ type Window struct {
 	context unsafe.Pointer
 
 	applicationMenu *menu.Menu
+	// menuLock serialises application menu builds.
+	menuLock sync.Mutex
 }
 
 func bool2Cint(value bool) C.int {
@@ -306,11 +309,21 @@ func (w *Window) Size() (int, int) {
 }
 
 func (w *Window) SetApplicationMenu(inMenu *menu.Menu) {
+	w.menuLock.Lock()
+	defer w.menuLock.Unlock()
 	w.applicationMenu = inMenu
-	w.UpdateApplicationMenu()
+	w.updateApplicationMenu()
 }
 
 func (w *Window) UpdateApplicationMenu() {
+	w.menuLock.Lock()
+	defer w.menuLock.Unlock()
+	w.updateApplicationMenu()
+}
+
+// updateApplicationMenu builds a new native menu and installs it. The previous
+// one is freed once it is no longer shown. Call with menuLock held.
+func (w *Window) updateApplicationMenu() {
 	mainMenu := NewNSMenu(w.context, "")
 	if w.applicationMenu != nil {
 		processMenu(mainMenu, w.applicationMenu)
@@ -319,6 +332,6 @@ func (w *Window) UpdateApplicationMenu() {
 	C.UpdateApplicationMenu(w.context)
 }
 
-func (w Window) Print() {
+func (w *Window) Print() {
 	C.WindowPrint(w.context)
 }

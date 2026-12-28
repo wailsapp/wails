@@ -9,7 +9,7 @@ Pilih panduan langkah demi langkah jika Anda ingin mempelajari Wails dengan memb
 
 Jika ini kunjungan pertama Anda, selesaikan terlebih dahulu [Instalasi](/quick-start/installation/) dan [Aplikasi Pertama Anda](/quick-start/first-app/).
 
-## Pilih Tutorial
+## Pilih tutorial
 
 Setelah membuat aplikasi pertama, ikuti tutorial desktop dengan urutan berikut:
 
@@ -19,8 +19,9 @@ Setelah membuat aplikasi pertama, ikuti tutorial desktop dengan urutan berikut:
 | [Daftar TODO](/tutorials/02-todo-vanilla/) | Membuat, memperbarui, dan menghapus data aplikasi |
 | [Aplikasi catatan](/tutorials/03-notes-vanilla/) | Menggunakan dialog native dan menyimpan data ke file |
 | [Aplikasi yang dapat memperbarui diri](/tutorials/04-self-update-a-wails-app/) | Memeriksa dan menerapkan pembaruan dari GitHub Releases |
+| [Catatan dalam Go dengan FluidUI](/tutorials/05-notes-fluidui/) | Menulis seluruh aplikasi dalam Go tanpa frontend web, dirender oleh GPU, dan disimpan di SQLite (eksperimental) |
 
-Untuk tutorial seluler opsional, ikuti [Aplikasi Seluler Pertama Anda](/guides/mobile/first-mobile-app/). Dukungan seluler masih bersifat eksperimental.
+Untuk pelajaran seluler opsional, ikuti [Aplikasi Seluler Pertama Anda](/guides/mobile/first-mobile-app/).
 
 Jika Anda mengerjakan aplikasi yang sudah ada dan perlu menyelesaikan tugas tertentu, pilih [panduan praktis](/quick-start/next-steps/#features). Untuk mempelajari dasar-dasar desainnya, gunakan [Konsep Inti](/concepts/architecture/).
 
@@ -29,11 +30,11 @@ Selesaikan [Tur Go](https://go.dev/tour/) sebelum memulai tutorial.
 
 @end
 
-## Layanan Kode QR
+## Layanan kode QR
 
 ![Contoh Kode QR](/assets/qr1.png)
 
-Pelajari dasar-dasar layanan Wails dengan membangun generator kode QR. Tutorial ini memperkenalkan konsep inti untuk menata logika aplikasi Anda menjadi layanan yang dapat digunakan kembali.
+Pelajari dasar-dasar layanan Wails dengan membuat generator kode QR. Tutorial ini memperkenalkan konsep inti pengorganisasian logika aplikasi Anda menjadi layanan yang dapat digunakan kembali.
 
 **Yang akan Anda pelajari:**
 
@@ -41,7 +42,7 @@ Pelajari dasar-dasar layanan Wails dengan membangun generator kode QR. Tutorial 
 - Mengelola dependensi Go eksternal
 - Mengikat metode Go ke frontend Anda
 - Meneruskan data antara Go dan JavaScript
-- Menata kode agar mudah dipelihara
+- Mengorganisasi kode agar mudah dipelihara
 
 **Paling cocok untuk:** Pengguna baru Wails yang ingin memahami arsitektur layanan
 
@@ -51,7 +52,7 @@ Pelajari dasar-dasar layanan Wails dengan membangun generator kode QR. Tutorial 
 
 ---
 
-### Daftar TODO
+### Daftar tugas
 
 ![Aplikasi Daftar TODO](/assets/todo-app.png)
 
@@ -99,7 +100,7 @@ Bangun aplikasi bergaya Apple Notes dengan dialog file native dan fungsi penyimp
 
 ---
 
-### Aplikasi Wails yang Dapat Memperbarui Diri
+### Aplikasi Wails yang memperbarui dirinya sendiri
 
 Tambahkan pembaruan mandiri dalam aplikasi ke aplikasi Wails mulai dari `wails3 init` baru, melalui verifikasi rilis bertanda tangan dan penggantian biner dalam mode helper. Menggunakan GitHub Releases sebagai sumber pembaruan.
 

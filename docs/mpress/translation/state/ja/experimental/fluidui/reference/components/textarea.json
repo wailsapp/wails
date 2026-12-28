@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "812f1fb1945807f5bbe0",
+  "sourceFile": "experimental/fluidui/reference/components/textarea.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "ja",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "9a4632346963d7e188fd63da51ea5fc16d9b2274b4574bf371f7cbe50a15d61b",
+      "machineHash": "9a4632346963d7e188fd63da51ea5fc16d9b2274b4574bf371f7cbe50a15d61b",
+      "machineText": "例",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:32:01Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "17c028797bd746859cdb1b0804cbce71de44d9fc73b34129cb42b6037bd17004",
+      "machineHash": "17c028797bd746859cdb1b0804cbce71de44d9fc73b34129cb42b6037bd17004",
+      "machineText": "上の画像を描画したコードです。`Element` を返すため、ウィンドウツリーでそれを受け取る任意の場所に配置できます。",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:32:01Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:32:01Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "6f01589997bab650326315f9df176cd8b5729873f0e4c74d53cb36fe332240c3",
+      "targetHash": "6f01589997bab650326315f9df176cd8b5729873f0e4c74d53cb36fe332240c3",
+      "machineHash": "6f01589997bab650326315f9df176cd8b5729873f0e4c74d53cb36fe332240c3",
+      "machineText": "NewTextarea",
+      "status": "machine-translated",
+      "sourcePreview": "NewTextarea",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:32:01Z"
+    },
+    "b0005-heading-01": {
+      "sourceHash": "ba412bf529f12b908960fc9402c7d38db556a3972fa69b64c3edf1542786b924",
+      "targetHash": "ba412bf529f12b908960fc9402c7d38db556a3972fa69b64c3edf1542786b924",
+      "machineHash": "ba412bf529f12b908960fc9402c7d38db556a3972fa69b64c3edf1542786b924",
+      "machineText": "TextareaProps",
+      "status": "machine-translated",
+      "sourcePreview": "TextareaProps",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:32:01Z"
+    },
+    "b0006-text-01": {
+      "sourceHash": "a4dbcb877f66cd5ea986c6a5268092ead90379b1f8ba4d68cf60120e25261250",
+      "targetHash": "bdb11a8133d9a6e04a411fb294807599cb0e49b32de39ba3f77547367901f7af",
+      "machineHash": "bdb11a8133d9a6e04a411fb294807599cb0e49b32de39ba3f77547367901f7af",
+      "machineText": "この API をターミナルで読むには、`go doc github.com/wailsapp/wails/v3/pkg/fluidui NewTextarea` を実行し、上記のいずれかの名前を指定します。",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewTextarea`, w…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:32:01Z"
+    },
+    "fm-description": {
+      "sourceHash": "71e98bf6685e9506ac78769d4b574981a0172012bccd3c7e0d146e3f890d7991",
+      "targetHash": "d334f75b2b4377606c8e945d1ac8840075d61be684c7eb01ce4735a03cd6fc19",
+      "machineHash": "d334f75b2b4377606c8e945d1ac8840075d61be684c7eb01ce4735a03cd6fc19",
+      "machineText": "テキストエリアは、複数行のテキストフィールドです。テキストが領域に収まらなくなるとスクロールし、ユーザーが隅をドラッグしてサイズを変更できるようにもできます。",
+      "status": "machine-translated",
+      "sourcePreview": "A textarea is a multi-line text field. It scrolls when the text outgrows it and can let the user dra…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:32:01Z"
+    },
+    "fm-title": {
+      "sourceHash": "467065a16a2e9fc802b582315334e2e47a1ce2454f070f61dd0257d25bb0a8b7",
+      "targetHash": "a9bc9fb019a5ed5e727b4a423b885e9740cb893f88573c0fd0285ea9fae29519",
+      "machineHash": "a9bc9fb019a5ed5e727b4a423b885e9740cb893f88573c0fd0285ea9fae29519",
+      "machineText": "テキストエリア",
+      "status": "machine-translated",
+      "sourcePreview": "Textarea",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:32:01Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "8ae3298e03ec2570db2d6ce6323b83f3351183e3c98c1b83ad7214f48fecb7cf",
+      "targetHash": "3a7bc84b854821c4881c885547e6e89561a4f02f89ee9ad45e2a86d95a1a9f8d",
+      "machineHash": "3a7bc84b854821c4881c885547e6e89561a4f02f89ee9ad45e2a86d95a1a9f8d",
+      "machineText": "ラベル「Message」、プレースホルダーテキスト、サイズ変更用の隅を備え、その下に「0 文字」と表示されたテキストエリア",
+      "status": "machine-translated",
+      "sourcePreview": "A labelled Message textarea with placeholder text and a resize corner, and a line saying 0 character…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:32:01Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "8ae3298e03ec2570db2d6ce6323b83f3351183e3c98c1b83ad7214f48fecb7cf",
+      "targetHash": "3a7bc84b854821c4881c885547e6e89561a4f02f89ee9ad45e2a86d95a1a9f8d",
+      "machineHash": "3a7bc84b854821c4881c885547e6e89561a4f02f89ee9ad45e2a86d95a1a9f8d",
+      "machineText": "ラベル「Message」、プレースホルダーテキスト、サイズ変更用の隅を備え、その下に「0 文字」と表示されたテキストエリア",
+      "status": "machine-translated",
+      "sourcePreview": "A labelled Message textarea with placeholder text and a resize corner, and a line saying 0 character…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:32:01Z"
+    }
+  }
+}

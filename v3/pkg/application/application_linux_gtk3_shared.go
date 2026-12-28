@@ -28,6 +28,7 @@ func (a *App) logPlatformInfo() {
 }
 
 func (a *linuxApp) run() error {
+	warnIfWebKitSandboxBlocked(a.parent)
 
 	if len(os.Args) == 2 { // Case: program + 1 argument
 		arg1 := os.Args[1]

@@ -1,0 +1,16 @@
+not a zip: zip: not a valid zip file
+comment: MSIX signing requires fewer than 65535 entries and no ZIP comment
+bad escape: invalid URL escape "%zz"
+duplicate: invalid or duplicate MSIX entry "a"
+traversal: invalid or duplicate MSIX entry "../a"
+backslash: invalid or duplicate MSIX entry "a\\b"
+directory: invalid or duplicate MSIX entry "d/"
+method: unsupported MSIX ZIP entry "a"
+escaped footprint: MSIX footprint names must not be escaped
+bundle: MSIX bundles are not supported by portable signing
+no manifest: MSIX is missing required signing metadata
+bad manifest: XML syntax error on line 1: unexpected EOF
+bad publisher: publisher attribute requires a value
+other publisher: MSIX publisher must match signing certificate subject "CN=Wails Portable Signing Test Only"
+wrong root: MSIX publisher must match signing certificate subject "CN=Wails Portable Signing Test Only"
+no block map: MSIX is missing required signing metadata

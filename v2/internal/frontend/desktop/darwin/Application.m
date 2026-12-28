@@ -302,31 +302,51 @@ void SaveFileDialog(void *inctx, const char* title, const char* defaultFilename,
     )
 }
 
+// The application menu is built from Go, usually on a thread with no autorelease
+// pool of its own, so each of these functions drains its own pool.
+
 void AppendRole(void *inctx, void *inMenu, int role) {
-    WailsContext *ctx = (__bridge WailsContext*) inctx;
-    WailsMenu *menu = (__bridge WailsMenu*) inMenu;
-    [menu appendRole :ctx :role];
+    @autoreleasepool {
+        WailsContext *ctx = (__bridge WailsContext*) inctx;
+        WailsMenu *menu = (__bridge WailsMenu*) inMenu;
+        [menu appendRole :ctx :role];
+    }
 }
 
+// Returns a menu the caller owns. AppendSubmenu or SetAsApplicationMenu takes
+// that ownership over.
 void* NewMenu(const char *name) {
-    NSString *title = @"";
-    if (name != nil) {
-        title = [NSString stringWithUTF8String:name];
+    @autoreleasepool {
+        NSString *title = @"";
+        if (name != nil) {
+            title = [NSString stringWithUTF8String:name];
+        }
+        return [[WailsMenu alloc] initWithNSTitle:title];
     }
-    WailsMenu *result = [[WailsMenu new] initWithNSTitle:title];
-    return result;
 }
 
 void AppendSubmenu(void* inparent, void* inchild) {
-    WailsMenu *parent = (__bridge WailsMenu*) inparent;
-    WailsMenu *child = (__bridge WailsMenu*) inchild;
-    [parent appendSubmenu:child];
+    @autoreleasepool {
+        WailsMenu *parent = (__bridge WailsMenu*) inparent;
+        WailsMenu *child = (__bridge WailsMenu*) inchild;
+        [parent appendSubmenu:child];
+        // The parent's item now holds the submenu.
+        [child release];
+    }
 }
 
 void SetAsApplicationMenu(void *inctx, void *inMenu) {
-    WailsContext *ctx = (__bridge WailsContext*) inctx;
-    WailsMenu *menu = (__bridge WailsMenu*) inMenu;
-    ctx.applicationMenu = menu;
+    @autoreleasepool {
+        WailsContext *ctx = (__bridge WailsContext*) inctx;
+        WailsMenu *menu = (__bridge WailsMenu*) inMenu;
+        NSMenu *previous = [ctx.applicationMenu retain];
+        ctx.applicationMenu = menu;
+        // The context now holds the menu.
+        [menu release];
+        // Free the replaced menu on the main thread, after any queued
+        // setMainMenu: that still shows it.
+        ON_MAIN_THREAD([previous release];)
+    }
 }
 
 void UpdateApplicationMenu(void *inctx) {
@@ -345,26 +365,48 @@ void SetAbout(void *inctx, const char* title, const char* description, void* ima
     [ctx SetAbout :_title :_description :imagedata :datalen];
 }
 
-void* AppendMenuItem(void* inctx, void* inMenu, const char* label, const char* shortcutKey, int modifiers, int disabled, int checked, int menuItemID) {
-    WailsContext *ctx = (__bridge WailsContext*) inctx;
-    WailsMenu *menu = (__bridge WailsMenu*) inMenu;
-    NSString *_label = safeInit(label);
-    NSString *_shortcutKey = safeInit(shortcutKey);
+void AppendMenuItem(void* inctx, void* inMenu, const char* label, const char* shortcutKey, int modifiers, int disabled, int checked, int menuItemID) {
+    @autoreleasepool {
+        WailsContext *ctx = (__bridge WailsContext*) inctx;
+        WailsMenu *menu = (__bridge WailsMenu*) inMenu;
+        NSString *_label = safeInit(label);
+        NSString *_shortcutKey = safeInit(shortcutKey);
 
-    return [menu AppendMenuItem:ctx :_label :_shortcutKey :modifiers :disabled :checked :menuItemID];
+        [menu AppendMenuItem:ctx :_label :_shortcutKey :modifiers :disabled :checked :menuItemID];
+    }
 }
 
-void UpdateMenuItem(void* nsmenuitem, int checked) {
+// Finds an item by ID in a menu and its submenus. Main thread only.
+static WailsMenuItem* findMenuItem(NSMenu *menu, int menuItemID) {
+    for (NSMenuItem *item in menu.itemArray) {
+        if ([item isKindOfClass:[WailsMenuItem class]] && ((WailsMenuItem*)item).menuItemID == menuItemID) {
+            return (WailsMenuItem*)item;
+        }
+        if (item.hasSubmenu) {
+            WailsMenuItem *found = findMenuItem(item.submenu, menuItemID);
+            if (found != nil) {
+                return found;
+            }
+        }
+    }
+    return nil;
+}
+
+// Looks the item up by ID on the main thread rather than taking a pointer, so
+// an item freed by a menu rebuild in the meantime is skipped, not used.
+void UpdateMenuItem(int menuItemID, int checked) {
     ON_MAIN_THREAD(
-        WailsMenuItem *menuItem = (__bridge WailsMenuItem*) nsmenuitem;
+        WailsMenuItem *menuItem = findMenuItem([NSApp mainMenu], menuItemID);
         [menuItem setState:(checked == 1?NSControlStateValueOn:NSControlStateValueOff)];
                    )
 }
 
 
 void AppendSeparator(void* inMenu) {
-    WailsMenu *menu = (__bridge WailsMenu*) inMenu;
-    [menu AppendSeparator];
+    @autoreleasepool {
+        WailsMenu *menu = (__bridge WailsMenu*) inMenu;
+        [menu AppendSeparator];
+    }
 }
 
 
@@ -455,7 +497,11 @@ void Run(void *inctx, const char* url) {
         [ctx loadRequest:_url];
     }
 
-    [app setMainMenu:ctx.applicationMenu];
+    // The property getter autoreleases, and this thread has no pool yet:
+    // without one the first application menu is never freed.
+    @autoreleasepool {
+        [app setMainMenu:ctx.applicationMenu];
+    }
 }
 
 void RunMainLoop(void) {

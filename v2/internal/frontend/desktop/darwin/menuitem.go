@@ -21,7 +21,6 @@ import (
 )
 
 var (
-	menuItemToID      = make(map[*MenuItem]uint)
 	idToMenuItem      = make(map[uint]*MenuItem)
 	menuItemLock      sync.Mutex
 	menuItemIDCounter uint = 0
@@ -43,8 +42,14 @@ func createMenuItemID(item *MenuItem) uint {
 		}
 	}
 	idToMenuItem[menuItemIDCounter] = item
-	menuItemToID[item] = menuItemIDCounter
 	return menuItemIDCounter
+}
+
+// releaseMenuItemID forgets an ID once its native menu item has been freed.
+func releaseMenuItemID(id uint) {
+	menuItemLock.Lock()
+	defer menuItemLock.Unlock()
+	delete(idToMenuItem, id)
 }
 
 func getMenuItemForID(id uint) *MenuItem {

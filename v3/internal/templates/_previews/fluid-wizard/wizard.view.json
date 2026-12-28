@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "name": "Step by step",
+  "requires": [
+    "wails.native-views/1"
+  ],
+  "theme": {
+    "family": "borealis",
+    "mode": "system"
+  },
+  "windows": [
+    {
+      "id": "main",
+      "name": "Step by step",
+      "title": "Step by step",
+      "width": 520,
+      "height": 420,
+      "root": {
+        "id": "root",
+        "type": "page",
+        "props": {
+          "gap": "12px",
+          "padding": "24px",
+          "scroll": false
+        },
+        "children": [
+          {
+            "id": "counter",
+            "type": "text",
+            "props": {
+              "muted": true,
+              "size": "sm",
+              "text": "Step 2 of 4"
+            }
+          },
+          {
+            "id": "progress",
+            "type": "progress",
+            "props": {
+              "max": 100,
+              "value": 50
+            }
+          },
+          {
+            "id": "account-title",
+            "type": "heading",
+            "props": {
+              "level": 3,
+              "text": "Your account"
+            }
+          },
+          {
+            "id": "account-body",
+            "type": "text",
+            "props": {
+              "muted": true,
+              "text": "Who is using this application?"
+            }
+          },
+          {
+            "id": "name",
+            "type": "input",
+            "props": {
+              "label": "Name",
+              "placeholder": "Ada Lovelace"
+            }
+          },
+          {
+            "id": "email",
+            "type": "input",
+            "props": {
+              "inputType": "email",
+              "label": "Email",
+              "placeholder": "ada@example.com"
+            }
+          },
+          {
+            "id": "push",
+            "type": "spacer",
+            "props": {
+              "grow": true
+            }
+          },
+          {
+            "id": "footer",
+            "type": "row",
+            "children": [
+              {
+                "id": "back",
+                "type": "button",
+                "props": {
+                  "label": "Back",
+                  "variant": "outline"
+                }
+              },
+              {
+                "id": "gap",
+                "type": "spacer",
+                "props": {
+                  "grow": true
+                }
+              },
+              {
+                "id": "next",
+                "type": "button",
+                "props": {
+                  "label": "Next"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

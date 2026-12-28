@@ -5,11 +5,6 @@ slug: "guides/mobile/android"
 sourcePath: "guides/mobile/android.md"
 ---
 
-@note{type="caution" title="試験的機能"}
-Android サポートは試験的な機能であり、今後のリリースで変更される可能性があります。
-
-@end
-
 @note{type="tip"}
 Wails で初めてモバイルアプリを開発する場合は、まず[初めてのモバイルアプリ →](/guides/mobile/first-mobile-app/)の手順に沿って進めてから、完全なリファレンスとしてこのページに戻ってください。
 
@@ -110,7 +105,7 @@ ANDROID_KEY_PASSWORD=... \
 | Screens API | ✅ システムバーを除いた作業領域を含む WindowMetrics |
 | ライフサイクルイベント（`events.Android.*`） | ✅ |
 | ハプティクス、デバイス情報、トースト | ✅ `Android.*`ランタイム API |
-| エミュレーターおよび物理デバイス向けビルド | ✅ `android:run`、`android:run:device`、`android:deploy-emulator`、`android:deploy-device` |
+| エミュレーターおよび物理デバイス向けビルド | ✅ `android:run`, `android:run:device`, `android:deploy-emulator`, `android:deploy-device` |
 | ウィンドウジオメトリ、メニュー、システムトレイ | 意図的に何もしない操作 |
 | 複数ウィンドウ | 最初のウィンドウのみ表示されます |
 

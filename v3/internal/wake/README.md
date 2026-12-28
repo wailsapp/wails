@@ -101,6 +101,79 @@ cancel stale generations. A failed candidate does not replace the last healthy
 application. Development builds ignore production packaging, stripping,
 obfuscation, signing, and notarisation policy.
 
+### Native projects
+
+`project.native: true` marks an application the Wails toolkit draws, with no web
+frontend. `wails3 init` writes it for the FluidUI templates. It is the only opt-in such
+a project needs: `wails3` reads it at startup and enables the experiment for that
+project, so `WAILS_EXP_USE_WAKE` stays required for everything else, and web projects
+behave as they did. It also changes what is planned:
+
+- a `GenerateViews` stage regenerates views before compiling, when `views/` exists;
+- a macOS app is signed ad hoc as a whole bundle, before it is packaged. `wails3 sign`
+  and profiles still own signing for other Macs;
+- the application is published to the output folder beside its packages;
+- installers leave out the WebView2 bootstrapper;
+- a disk image uses the project's icon, for its file and its volume;
+- a package this computer cannot make is skipped with a reason, and the build
+  succeeds: an installer with no NSIS, or an AppImage off Linux.
+
+`formats` in a platform block (`darwin`, `windows`, `linux`, `ios`, `android`) is what
+`wails3 package` makes for that platform, for any project. An empty list means the
+application alone.
+
+## Hooking into a build
+
+Set `pipeline.ExecuteOptions.Hook` to receive events as a build runs. The types are in
+`internal/wake/events`, which uses only the standard library:
+
+```go
+Executor{Handler: handler}.Execute(ctx, plan, ExecuteOptions{
+	Root: root,
+	Hook: func(event events.Event) { ... },
+})
+```
+
+| Event | Means | Fields |
+| --- | --- | --- |
+| `PlanReady` | Always first: everything the build will do | `Verb`, `Steps` |
+| `StepStarted` | A step has begun | `Step` |
+| `StepProgress` | A remark about a running step | `Step`, `Message` |
+| `StepOutput` | One line a step's command printed | `Step`, `Message` |
+| `StepCached` | The step's result was up to date | `Step`, `Output`, `Duration` |
+| `StepFinished` | The step ran and succeeded | `Step`, `Output`, `Duration` |
+| `StepSkipped` | The step will not happen, and why | `Step`, `Message` |
+| `StepFailed` | The step went wrong | `Step`, `Error`, `ExitCode`, `Output`, `Duration` |
+| `StepCanceled` | The build's context stopped the step | `Step`, `Duration` |
+| `OutputDropped` | Lines a slow hook missed | `Dropped` |
+| `BuildFinished` | Always last | `Duration`, `Error`, `Canceled` |
+
+A step that starts is ended by exactly one of cached, finished, skipped, failed or
+canceled. A step behind a failed one gets only `StepSkipped`. Events are numbered by
+`Seq` in the order they happened, and steps run in parallel, so one step's events are
+in order and two steps' are interleaved.
+
+A hook runs on its own goroutine and may take as long as it needs. Emitting only
+queues, so a slow or stuck hook cannot hold the build up. Events about a step's life are
+never dropped. Output is dropped past a bound, and `OutputDropped` counts what was dropped. When the
+build ends, `Execute` gives the hook a few seconds to catch up, and then returns anyway.
+
+A handler skips a step with `pipeline.Skip(reason)`. What needs the step is skipped
+with it, the rest carries on, and the build succeeds. Implementing
+`pipeline.SkipChecker` also lets `--plan` show it, as `decision: skip` with a `reason`.
+Output reaches a hook from any command run with `runManifestCommand`. Code that prints
+to stdout from inside `wails3` is not tagged with a step.
+
+### From another process
+
+Linking the executor means linking everything its handler does, which is most of the
+CLI. A tool that would rather not, as Constructor would not, runs `wails3` as its engine:
+with `WAILS_WAKE_EVENTS` set, `build`, `package`, `sign` and `dev` write the same events to
+stdout, one line each behind a sentinel that `events.Decode` recognises, and take the
+end of stdin as cancellation. Anything else on stdout is ordinary output. The plan alone
+comes from `wails3 build --plan --json`, whose operations carry `label`, `target` and
+`format` as well.
+
 ## Migration and ejection
 
 `wails3 migrate` analyses root and included Taskfiles, conventional overrides,

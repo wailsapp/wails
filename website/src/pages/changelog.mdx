@@ -16,7 +16,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Fixed a macOS crash in the open and save file dialogs when a filter is not a plain extension, such as `*.tar.gz` or `busted.exe` [#5554](https://github.com/wailsapp/wails/issues/5554) by @somaz94
+- Fixed a macOS memory leak where every `MenuSetApplicationMenu` or `MenuUpdateApplicationMenu` call kept the whole previous application menu alive [#6369](https://github.com/wailsapp/wails/issues/6369) by @taliesin-ai
 - Fixed a crash on macOS when `EventsEmit` or another runtime call that runs JavaScript in the window was made from the main thread, for example from a system tray callback. `ExecJS` released its script string one time too many; it now drains it through its own autorelease pool, so calls from goroutines still don't leak [#6214](https://github.com/wailsapp/wails/issues/6214) by @junkerderprovinz and @richardwooding
+
+## v2.17.5 - 2026-12-27
+
+### Fixed
+
+- Fixed drag-and-drop on Linux, allowing both native file drops and HTML5 drag-and-drop to work without WebKit navigating to externally dropped files. Fixed by @valdemardi in [#5994](https://github.com/wailsapp/wails/pull/5994)
+
+## v2.17.4 - 2026-12-19
 
 ## v2.17.3 - 2026-12-15
 
