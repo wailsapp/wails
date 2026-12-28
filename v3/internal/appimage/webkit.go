@@ -41,8 +41,8 @@ func RelocateWebKitHelpers(appDir string, helperDirs []string) error {
 	patched := make([][]byte, len(libs))
 	copy(patched, contents)
 	for _, dir := range helperDirs {
-		abs := []byte(dir + "\x00")
-		rel := []byte("././" + filepath.Base(dir) + "/")
+		abs := []byte("\x00" + dir + "\x00") // from its start: /lib/… is also the end of /usr/lib/…
+		rel := []byte("\x00././" + filepath.Base(dir) + "/")
 		if len(rel) >= len(abs) {
 			return fmt.Errorf("WebKit helper directory %q is too short to relocate in place", dir)
 		}
