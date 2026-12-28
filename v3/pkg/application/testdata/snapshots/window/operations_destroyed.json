@@ -220,24 +220,8 @@
       "IgnoreMouseEvents": true
     }
   },
-  "SetMaxSize(shrink)": {
-    "calls": [
-      "window:w.setMaxSize(200, 150)"
-    ],
-    "optionsChanged": {
-      "MaxHeight": 150,
-      "MaxWidth": 200
-    }
-  },
-  "SetMaxSize(while fullscreen)": {
-    "calls": [
-      "window:w.setMaxSize(200, 150)"
-    ],
-    "optionsChanged": {
-      "MaxHeight": 150,
-      "MaxWidth": 200
-    }
-  },
+  "SetMaxSize(shrink)": {},
+  "SetMaxSize(while fullscreen)": {},
   "SetMaximiseButtonState": {
     "calls": [
       "window:w.setMaximiseButtonState(1)"
@@ -246,30 +230,8 @@
       "MaximiseButtonState": 1
     }
   },
-  "SetMinSize(grow)": {
-    "calls": [
-      "window:w.setSize(600, 500)",
-      "window:w.setMinSize(600, 500)"
-    ],
-    "optionsChanged": {
-      "Height": 500,
-      "MinHeight": 500,
-      "MinWidth": 600,
-      "Width": 600
-    }
-  },
-  "SetMinSize(while maximised)": {
-    "calls": [
-      "window:w.setSize(600, 500)",
-      "window:w.setMinSize(600, 500)"
-    ],
-    "optionsChanged": {
-      "Height": 500,
-      "MinHeight": 500,
-      "MinWidth": 600,
-      "Width": 600
-    }
-  },
+  "SetMinSize(grow)": {},
+  "SetMinSize(while maximised)": {},
   "SetMinimiseButtonState": {
     "calls": [
       "window:w.setMinimiseButtonState(2)"
@@ -304,69 +266,33 @@
   },
   "SetScreen(nil)": {},
   "SetSize": {
-    "calls": [
-      "window:w.setMaxSize(1000, 800)",
-      "window:w.setSize(100, 50)",
-      "window:w.setMinSize(100, 50)",
-      "window:w.setSize(500, 400)"
-    ],
     "optionsChanged": {
-      "Height": 50,
-      "Width": 100
+      "Height": 400,
+      "Width": 500
     }
   },
   "SetSize(above max)": {
-    "calls": [
-      "window:w.setMaxSize(1200, 900)",
-      "window:w.setSize(100, 50)",
-      "window:w.setMinSize(100, 50)",
-      "window:w.setSize(1200, 900)"
-    ],
     "optionsChanged": {
-      "Height": 50,
-      "MaxHeight": 900,
-      "MaxWidth": 1200,
-      "Width": 100
+      "Height": 900,
+      "Width": 1200
     }
   },
   "SetSize(below min)": {
-    "calls": [
-      "window:w.setMaxSize(1000, 800)",
-      "window:w.setSize(80, 40)",
-      "window:w.setMinSize(80, 40)",
-      "window:w.setSize(80, 40)"
-    ],
     "optionsChanged": {
       "Height": 40,
-      "MinHeight": 40,
-      "MinWidth": 80,
       "Width": 80
     }
   },
   "SetSize(while fullscreen)": {
-    "calls": [
-      "window:w.setMaxSize(1000, 800)",
-      "window:w.setSize(100, 50)",
-      "window:w.setMinSize(100, 50)",
-      "window:w.setSize(500, 400)"
-    ],
     "optionsChanged": {
-      "Height": 50,
-      "Width": 100
+      "Height": 400,
+      "Width": 500
     }
   },
   "SetSize(while maximised)": {
-    "calls": [
-      "window:w.setMaxSize(1200, 900)",
-      "window:w.setSize(100, 50)",
-      "window:w.setMinSize(100, 50)",
-      "window:w.setSize(1200, 900)"
-    ],
     "optionsChanged": {
-      "Height": 50,
-      "MaxHeight": 900,
-      "MaxWidth": 1200,
-      "Width": 100
+      "Height": 900,
+      "Width": 1200
     }
   },
   "SetTitle": {

@@ -254,13 +254,15 @@ body {
 
 /* === Error banner === */
 .u__error {
+  overflow-wrap: anywhere;
   background: rgba(255, 59, 48, 0.12);
   border: 1px solid var(--error);
   color: var(--error);
   padding: 10px 14px;
   border-radius: var(--radius);
   font-size: 12.5px;
-  flex: 0 0 auto;
+  flex: 0 1 auto; /* a long message scrolls, the buttons stay */
+  overflow-y: auto;
 }
 
 /* === Buttons === */
@@ -444,11 +446,11 @@ body {
     "":            0,
     "checking":    1,
     "available":   2,
-    "downloading": 3,
-    "verifying":   4,
-    "installing":  5,
-    "ready":       6,
-    "up-to-date":  6,
+    "up-to-date":  3, // an older "available" is out of date, a download is not
+    "downloading": 4,
+    "verifying":   5,
+    "installing":  6,
+    "ready":       7,
     "error":       99,
   };
   var rank = 0;
@@ -586,8 +588,15 @@ body {
   }
 
   /* === State handlers === */
+  /* While an update is fetched, or waits for the restart, a check changes nothing. */
+  function inDownload() {
+    return /^(downloading|verifying|installing|ready)$/.test(els.root.getAttribute("data-state"));
+  }
   function onCheckStarted() {
-    if (!setState("checking")) return;
+    if (inDownload()) return;
+    errored = false; // another check starts over
+    rank = 0;
+    setState("checking");
     els.title.textContent = "Checking for Updates…";
     els.spinnerText.textContent = "Contacting update server…";
   }
@@ -654,6 +663,7 @@ body {
     }
   }
   function onError(info) {
+    if (info && info.stage === "check" && inDownload()) return;
     setState("error");
     els.title.textContent = "Update Failed";
     var msg = (info && info.message) ? info.message : "An unexpected error occurred.";
@@ -683,7 +693,11 @@ body {
   if (els.btnRemind)  els.btnRemind.addEventListener ("click", function () { Events.Emit("wails:updater:user:remind"); });
   if (els.btnCancel)  els.btnCancel.addEventListener ("click", function () { Events.Emit("wails:updater:user:cancel"); });
   if (els.btnRestart) els.btnRestart.addEventListener("click", function () { Events.Emit("wails:updater:user:restart"); });
-  if (els.btnRetry)   els.btnRetry.addEventListener  ("click", function () { Events.Emit("wails:updater:user:install"); });
+  if (els.btnRetry)   els.btnRetry.addEventListener  ("click", function () {
+    errored = false; // what comes next counts again
+    rank = 0;
+    Events.Emit("wails:updater:user:install");
+  });
 
   /* Wails queues ExecJS calls (including dispatchWailsEvent pushes) until
      the page invokes "wails:runtime:ready" — see HandleMessage in

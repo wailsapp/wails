@@ -49,6 +49,7 @@ type Updater struct {
 	restarting bool
 
 	dlMu    sync.Mutex     // serialises concurrent DownloadAndInstall calls
+	tryMu   sync.Mutex     // held while Install Update or Try Again is at work
 	sessMu  sync.Mutex     // protects session pointer separately from u.mu
 	session *windowSession // current window session, if any
 
@@ -98,6 +99,7 @@ type WindowHandle interface {
 // implements it transparently. BYO windows can opt in by adding the
 // SetSize method themselves; if they don't, the Updater silently skips
 // the resize and the window stays whatever size the host opened it at.
+// A size that is on its way when the window closes can still arrive after Close.
 type WindowSizer interface {
 	SetSize(width, height int)
 }
@@ -225,7 +227,7 @@ func (u *Updater) Check(ctx context.Context) (*Release, error) {
 		return nil, ErrNotConfigured
 	}
 
-	u.transition(StateChecking)
+	u.checkTransition(StateChecking)
 	u.host.Emit(EventCheckStarted)
 
 	req := CheckRequest{
@@ -242,13 +244,13 @@ func (u *Updater) Check(ctx context.Context) (*Release, error) {
 			continue
 		}
 		if rel == nil {
-			u.transition(StateUpToDate)
+			u.checkTransition(StateUpToDate)
 			u.host.Emit(EventNoUpdate)
 			return nil, nil
 		}
 		if u.shouldSkip(rel.Version) {
 			// User has explicitly skipped this version — surface as up-to-date.
-			u.transition(StateUpToDate)
+			u.checkTransition(StateUpToDate)
 			u.host.Emit(EventNoUpdate)
 			return nil, nil
 		}
@@ -258,13 +260,14 @@ func (u *Updater) Check(ctx context.Context) (*Release, error) {
 		u.pending = rel
 		u.state = StateAvailable
 		u.mu.Unlock()
+		u.fitWindow(StateAvailable, true)
 
 		u.host.Emit(EventUpdateAvailable, rel)
 		return rel, nil
 	}
 
 	err := joinErrors("all providers failed", failures)
-	u.transition(StateError)
+	u.checkTransition(StateError)
 	u.host.Emit(EventError, ErrorInfo{Stage: StageCheck, Message: err.Error()})
 	return nil, err
 }
@@ -503,10 +506,13 @@ func (u *Updater) DownloadedPath() string {
 
 // Window-sizing constants for the built-in template:
 //
-//   - upToDateWidth/Height — the small "compact" card used for Checking,
-//     Up-to-Date, and Error states. The default window opens at this size,
+//   - upToDateWidth/Height — the small "compact" card used for the Checking
+//     and Up-to-Date states. The default window opens at this size,
 //     so the most common flow (Check → Up-to-Date) involves zero visible
 //     resize: the window is already its target size the moment it appears.
+//
+//   - errorWidth/Height — room for a few lines of what went wrong, above the
+//     buttons.
 //
 //   - availableWidth/Height — the larger "full-flow" card with room for
 //     Markdown-rendered release notes, the progress bar, and the Restart
@@ -517,6 +523,8 @@ func (u *Updater) DownloadedPath() string {
 const (
 	upToDateWidth   = 348
 	upToDateHeight  = 161
+	errorWidth      = 420
+	errorHeight     = 290
 	availableWidth  = 520
 	availableHeight = 540
 )
@@ -536,24 +544,42 @@ func (u *Updater) transition(s State) {
 	u.mu.Lock()
 	u.state = s
 	u.mu.Unlock()
-	// Resize the default window for states that need more (or less) room.
-	// The window opens at the compact size and grows when it has to; if a
-	// later transition takes us back to a compact-sized state the window
-	// shrinks again. Handles that don't implement WindowSizer (e.g. BYO
-	// windows whose owners didn't add SetSize) are silently skipped.
+	u.fitWindow(s, false)
+}
+
+// checkTransition is transition for what a check does.
+func (u *Updater) checkTransition(s State) {
+	u.mu.Lock()
+	u.state = s
+	u.mu.Unlock()
+	u.fitWindow(s, true)
+}
+
+// fitWindow resizes the default window for states that need more (or less) room.
+// The window opens at the compact size and grows when it has to; if a
+// later transition takes us back to a compact-sized state the window
+// shrinks again. Handles that don't implement WindowSizer (e.g. BYO
+// windows whose owners didn't add SetSize) are silently skipped.
+//
+// A check beside a download, or while the restart is due, leaves the size alone,
+// as the page then goes on showing the download.
+func (u *Updater) fitWindow(s State, check bool) {
+	var sizer WindowSizer
 	u.sessMu.Lock()
-	sess := u.session
+	if sess := u.session; sess != nil && !(check && sess.inDownload) {
+		sess.inDownload = !check && s != StateError
+		sizer, _ = sess.handle.(WindowSizer)
+	}
 	u.sessMu.Unlock()
-	if sess == nil {
+	if sizer == nil {
 		return
 	}
-	sizer, ok := sess.handle.(WindowSizer)
-	if !ok {
-		return
-	}
-	if stateWantsFullSize(s) {
+	switch {
+	case stateWantsFullSize(s):
 		sizer.SetSize(availableWidth, availableHeight)
-	} else {
+	case s == StateError:
+		sizer.SetSize(errorWidth, errorHeight)
+	default:
 		sizer.SetSize(upToDateWidth, upToDateHeight)
 	}
 }
