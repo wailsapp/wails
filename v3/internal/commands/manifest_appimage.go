@@ -13,7 +13,7 @@ func (h *manifestHandler) appImageOptions(spec pipeline.PackageSpec) (appimage.O
 		Root: h.root, Name: spec.Project.BinaryName, Arch: spec.TargetArch,
 		Output:   filepath.Join(h.root, spec.Output),
 		CacheDir: filepath.Join(h.root, ".wails", "tools", "appimage"),
-		GTK:      packageUsesWebView(spec), WebKit: h.packageNeedsWebKit(spec), GTKVersion: spec.GTKVersion,
+		GTK:      packageUsesWebView(spec), WebKit: h.packageBringsWebKit(spec), GTKVersion: spec.GTKVersion,
 		UpdateInfo: spec.Config.UpdateInfo,
 		Binaries:   []appimage.Binary{{Name: spec.Project.BinaryName, Path: filepath.Join(h.root, spec.Binary)}},
 	}

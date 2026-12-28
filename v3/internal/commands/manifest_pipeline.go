@@ -169,7 +169,8 @@ func runManifestPipelineResult(options manifestRunOptions) (manifestPipelineRun,
 		ctx, cancel = cancelOnStdinEnd(ctx)
 		defer cancel()
 	}
-	results, err := (pipeline.Executor{Handler: &manifestHandler{root: root, config: loaded.Config, environment: options.Environment}}).Execute(ctx, plan, pipeline.ExecuteOptions{Root: root, Workers: options.Jobs, Force: options.Force, Reporter: reporter, Hook: hook})
+	handler := &manifestHandler{root: root, config: loaded.Config, environment: options.Environment}
+	results, err := (pipeline.Executor{Handler: handler}).Execute(ctx, plan, pipeline.ExecuteOptions{Root: root, Workers: options.Jobs, Force: options.Force, Reporter: reporter, Hook: hook})
 	if err != nil {
 		if errors.Is(err, context.Canceled) {
 			reporter.BuildCanceled(time.Since(started))
@@ -183,15 +184,30 @@ func runManifestPipelineResult(options manifestRunOptions) (manifestPipelineRun,
 		resultKeys = append(resultKeys, string(key))
 	}
 	sort.Strings(resultKeys)
+	var linuxPackages []pipeline.PackageSpec
 	for _, rawKey := range resultKeys {
 		key := pipeline.NodeKey(rawKey)
 		node := plan.Nodes[key]
 		result := results[key]
+		if spec, ok := node.Spec.(pipeline.PackageSpec); ok && spec.TargetOS == "linux" {
+			linuxPackages = append(linuxPackages, spec)
+		}
 		if result.Output != "" && !node.Artifact.Empty() {
 			reporter.Artifact(report.Artifact{Path: filepath.Join(root, filepath.FromSlash(result.Output)), Kind: node.Artifact.DisplayKind()})
 		}
 	}
 	reporter.BuildEnd(time.Since(started), true)
+	if hook == nil {
+		// The terminal shows what a step says only while it runs, and nothing of a step
+		// that did not have to.
+		have, lack := handler.webKitNotices(linuxPackages...)
+		for _, notice := range have {
+			term.Info(notice)
+		}
+		for _, notice := range lack {
+			term.Warning(notice)
+		}
+	}
 	return manifestPipelineRun{Plan: plan, Results: results}, nil
 }
 
@@ -465,6 +481,7 @@ type manifestHandler struct {
 	root        string
 	config      manifest.Config
 	environment []string
+	sources     sync.Map // what webWindows found in the source of each program
 }
 
 var manifestHostOS = runtime.GOOS
@@ -585,6 +602,10 @@ func (h *manifestHandler) Identity(ctx context.Context, node pipeline.Node) (str
 				}
 				return "", fmt.Errorf("AppImage runtime identity: %w", err)
 			}
+		} else if spec.TargetOS == "linux" && spec.Project.Native {
+			// The same program can have had a source that could not be read.
+			windows, _ := h.webWindows(spec)
+			externalIdentity = "web-windows:" + strconv.FormatBool(len(windows) > 0)
 		}
 		paths, err := h.packageToolPaths(ctx, spec)
 		if err != nil {
@@ -860,7 +881,12 @@ func (h *manifestHandler) Run(ctx context.Context, node pipeline.Node) (pipeline
 		if err != nil {
 			return pipeline.RunResult{}, err
 		}
-		return h.packageArtifact(ctx, spec)
+		result, err := h.packageArtifact(ctx, spec)
+		if err == nil && spec.TargetOS == "linux" {
+			have, lack := h.webKitNotices(spec)
+			result.Detail = strings.Join(append(have, lack...), " ")
+		}
+		return result, err
 	case pipeline.SignArtifact:
 		spec, err := manifestNodeSpec[pipeline.SignSpec](node)
 		if err != nil {
@@ -2649,7 +2675,7 @@ func (h *manifestHandler) prepareLinuxPackageConfig(s pipeline.PackageSpec) (str
 	if s.Config.Section != "" {
 		config["section"] = s.Config.Section
 	}
-	setLinuxPackageDependencies(config, s, h.packageNeedsWebKit(s))
+	setLinuxPackageDependencies(config, s, h.packageBringsWebKit(s))
 	// The template lists the hicolor icons by their path in the project
 	// (./build/linux/icons/NxN.png). The project's own files are packaged when
 	// it has them all; otherwise all of them are generated from appicon.png

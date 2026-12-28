@@ -148,9 +148,12 @@ Go-only compilation does not bundle the destination's system libraries.
 Linux GUI applications, including GUI companion executables, still require the
 GTK/WebKitGTK runtime selected by their build tags. Package dependencies or an
 appropriate deployment environment must provide it. A native project needs only
-GTK 4, unless a program in it has a web view, is linked with WebKitGTK or cannot
-be read (packed, for example). CLI/server-only packages do not add those GUI
-dependencies by default; explicit dependency overrides remain available.
+GTK 4, unless a program in it opens a web window, has a web view, is linked with
+WebKitGTK or cannot be read (packed, for example). CLI/server-only packages do
+not add those GUI dependencies by default; explicit dependency overrides remain
+available. `wails3 package` warns when an override, or a package `template` of
+your own, leaves out the WebKitGTK that the application needs. That is the one for
+GTK 4, or for GTK 3 with the `gtk3` tag.
 
 ## Build several executables
 

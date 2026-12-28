@@ -286,9 +286,12 @@ type AssetsSpec struct {
 	Protocols                       []manifest.Protocol
 }
 type PackageSpec struct {
-	GTKVersion                                           int
-	BundleSigning                                        *manifest.SigningPlatform
-	Companions                                           []NamedBinary
+	GTKVersion    int
+	BundleSigning *manifest.SigningPlatform
+	Companions    []NamedBinary
+	// Sources is how the programs of a Linux package that can open a window are
+	// compiled. Whether one opens a web window shows in its source.
+	Sources                                              []CompileSpec
 	Development                                          bool
 	TargetOS, TargetArch, Format, Binary, Assets, Output string
 	Binaries                                             []ComponentBinary
