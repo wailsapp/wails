@@ -162,9 +162,9 @@ func fluiduiDragOver(handle C.uintptr_t, token *C.char, x, y C.double) C.int {
 	return cBool(getSurface(uintptr(handle)).dragOver(C.GoString(token), float64(x), float64(y)))
 }
 
-//export fluiduiDragLabel
-func fluiduiDragLabel(handle C.uintptr_t, token *C.char) *C.char {
-	return C.CString(getSurface(uintptr(handle)).dragLabel(C.GoString(token)))
+//export fluiduiDragBegin
+func fluiduiDragBegin(handle C.uintptr_t, token *C.char) *C.char {
+	return C.CString(getSurface(uintptr(handle)).dragBegin(C.GoString(token)))
 }
 
 //export fluiduiDragLeave

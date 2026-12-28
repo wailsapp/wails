@@ -429,7 +429,7 @@ var dragBeginCallback = purego.NewCallback(func(source, drag, data uintptr) {
 	s, n := surfaceOf(data)
 	activeDragSource = source
 	gtk_im_context_reset(n.ime)
-	label := gtk_label_new(s.dragLabel(n.dragToken))
+	label := gtk_label_new(s.dragBegin(n.dragToken))
 	gtk_widget_set_margin_start(label, 14)
 	gtk_widget_set_margin_end(label, 14)
 	gtk_widget_set_margin_top(label, 8)

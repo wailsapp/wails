@@ -31,7 +31,7 @@ extern int fluiduiWindowFrameless(uintptr_t handle);
 extern void fluiduiFilesDropped(uintptr_t handle, char **paths, int count, double x, double y);
 extern int fluiduiWindowDrag(uintptr_t handle, double x, double y);
 extern void fluiduiWindowGesture(uintptr_t handle);
-extern char *fluiduiDragLabel(uintptr_t handle, char *token);
+extern char *fluiduiDragBegin(uintptr_t handle, char *token);
 
 struct FluidUISurface {
     GtkWidget *area;
@@ -290,7 +290,7 @@ static void drag_begin(GtkDragSource *source, GdkDrag *drag, gpointer data) {
     FluidUISurface *surface = data;
     active_drag_source = source;
     gtk_im_context_reset(surface->ime);
-    char *title = fluiduiDragLabel(surface->handle, surface->drag_token);
+    char *title = fluiduiDragBegin(surface->handle, surface->drag_token);
     GtkWidget *label = gtk_label_new(title);
     g_free(title);
     gtk_widget_set_margin_start(label, 14);

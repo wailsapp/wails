@@ -77,3 +77,27 @@ func TestTextTypedBeforeAKeyStaysAheadOfIt(t *testing.T) {
 		t.Fatalf("input is %+v", s.input)
 	}
 }
+
+// A drag resets the input method while its signals are ignored, so starting the
+// drag has to end the composition itself.
+func TestADragEndsTheComposition(t *testing.T) {
+	s := quietSurface()
+	s.preedit("ni", 2)
+	s.input = nil
+	if label := s.dragBegin("tab"); label != "Move tab" {
+		t.Errorf("the drag is labelled %q", label)
+	}
+	if want := []gpu.HostInput{{Kind: "composition"}}; !slices.Equal(s.input, want) {
+		t.Errorf("the drag sent %+v, want %+v", s.input, want)
+	}
+	got := pressThroughIME(s, ' ', true, func() { s.text(" ") })
+	if want := []string{"key", "text"}; !slices.Equal(got, want) {
+		t.Errorf("Space after the drag: the UI heard %q, want %q", got, want)
+	}
+
+	s.input = nil
+	s.dragBegin("tab")
+	if len(s.input) != 0 {
+		t.Errorf("a drag with no composition sent %+v", s.input)
+	}
+}
