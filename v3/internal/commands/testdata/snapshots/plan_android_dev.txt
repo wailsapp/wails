@@ -1,0 +1,15 @@
+collect:artifacts kind=CollectArtifacts deps=[package:android/arm64:apk] output=".wails/artifacts/receipt.json"
+  {"Artifacts":[{"Key":"package:android/arm64:apk","Path":".wails/dev/android-arm64/char.apk","Identity":{"Kind":"package","Target":{"OS":"android","Arch":"arm64"},"Format":"apk","Signed":false,"Notarized":false}}],"Receipt":".wails/artifacts/receipt.json"}
+frontend:bindings kind=GenerateBindings deps=[] output="frontend/bindings"
+  {"CGOEnabled":"","Package":"","Config":{"typescript":true,"interfaces":true,"output_directory":"bindings","models_filename":"models","index_filename":"index","time_type":"string"},"Tags":null,"Obfuscated":false}
+frontend:build kind=BuildFrontend deps=[frontend:install frontend:bindings] output="frontend/dist"
+  {"Manager":"npm","Directory":"frontend","Command":"build:dev","Output":"frontend/dist","Arguments":["npm","run","build"],"Production":false,"Environment":{}}
+frontend:install kind=InstallFrontendDependencies deps=[] output=""
+  {"Manager":"npm","Directory":"frontend","Command":"install","Arguments":["npm","install"],"Environment":{}}
+package:android/arm64:apk kind=PackageArtifact deps=[target:android/arm64:compile target:android/arm64:assets] output=".wails/dev/android-arm64/char.apk"
+  {"GTKVersion":0,"BundleSigning":null,"Companions":null,"Development":true,"TargetOS":"android","TargetArch":"arm64","Format":"apk","Binary":".wails/dev/android-arm64/libwails.so","Assets":".wails/dev/android-arm64/assets","Output":".wails/dev/android-arm64/char.apk","Binaries":[{"Arch":"arm64","Path":".wails/dev/android-arm64/libwails.so"}],"Profile":"default","Destination":"","MinimumVersion":"21","Config":{"dependencies":null},"Project":{"name":"char","product_name":"Char","identifier":"com.example.char","version":"1.2.3","binary_name":"char","build_number":1},"Capabilities":null,"Associations":[],"Protocols":[]}
+target:android/arm64:assets kind=GeneratePlatformAssets deps=[] output=".wails/dev/android-arm64/assets"
+  {"MicrophoneUsageDescription":"","TargetSDK":0,"BackgroundModes":null,"TargetOS":"android","TargetArch":"arm64","Directory":".wails/dev/android-arm64/assets","MinimumVersion":"21","Capabilities":null,"Project":{"name":"char","product_name":"Char","identifier":"com.example.char","version":"1.2.3","binary_name":"char","build_number":1},"Associations":[],"Protocols":[]}
+target:android/arm64:compile kind=CompileApplication deps=[frontend:build target:android/arm64:assets] output=".wails/dev/android-arm64/libwails.so"
+  {"CGOEnabled":"1","Package":"","Console":false,"UPXLevel":0,"TargetOS":"android","TargetArch":"arm64","Output":".wails/dev/android-arm64/libwails.so","Assets":".wails/dev/android-arm64/assets","Destination":"","MinimumVersion":"21","Tags":null,"LinkerFlags":null,"CompilerFlags":null,"GarbleArgs":null,"LocalRoots":null,"Production":false,"Obfuscated":false,"TrimPath":false,"Strip":false,"VCSInfo":false,"Toolchain":"","ContainerRuntime":"","ContainerImage":"","Environment":{}}
+artifacts=[package:android/arm64:apk]

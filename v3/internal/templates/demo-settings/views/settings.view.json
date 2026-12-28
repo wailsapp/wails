@@ -1,0 +1,641 @@
+{
+  "version": 1,
+  "name": "Settings",
+  "requires": [
+    "wails.native-views/1"
+  ],
+  "theme": {
+    "family": "borealis",
+    "mode": "system"
+  },
+  "windows": [
+    {
+      "id": "main",
+      "name": "Settings",
+      "title": "Settings",
+      "width": 960,
+      "height": 640,
+      "root": {
+        "id": "content",
+        "type": "page",
+        "props": {
+          "gap": "16px",
+          "padding": "24px",
+          "scroll": false
+        },
+        "children": [
+          {
+            "id": "title",
+            "type": "heading",
+            "props": {
+              "level": 3,
+              "text": "Settings"
+            }
+          },
+          {
+            "id": "body",
+            "type": "row",
+            "props": {
+              "align": "stretch",
+              "gap": "24px"
+            },
+            "style": {
+              "flex-grow": "1"
+            },
+            "children": [
+              {
+                "id": "form",
+                "type": "form",
+                "props": {
+                  "gap": "12px"
+                },
+                "style": {
+                  "flex-basis": "0px",
+                  "flex-grow": "1",
+                  "min-width": "0px"
+                },
+                "events": {
+                  "submit": "settings.save"
+                },
+                "children": [
+                  {
+                    "id": "sections",
+                    "type": "tabs",
+                    "props": {
+                      "variant": "underline"
+                    },
+                    "style": {
+                      "flex-grow": "1"
+                    },
+                    "bindings": {
+                      "value": {
+                        "source": "settings.section",
+                        "mode": "twoWay"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "profile",
+                        "type": "tab",
+                        "props": {
+                          "gap": "14px",
+                          "icon": "user",
+                          "label": "Profile",
+                          "padding": "16px 0 0 0"
+                        },
+                        "children": [
+                          {
+                            "id": "name",
+                            "type": "input",
+                            "props": {
+                              "label": "Name",
+                              "placeholder": "Your name",
+                              "required": true,
+                              "requiredMessage": "Tell us what to call you",
+                              "value": "Ada Marsh"
+                            },
+                            "style": {
+                              "width": "100%"
+                            },
+                            "bindings": {
+                              "value": {
+                                "source": "settings.name",
+                                "mode": "twoWay"
+                              }
+                            },
+                            "events": {
+                              "change": "settings.touched"
+                            }
+                          },
+                          {
+                            "id": "email",
+                            "type": "input",
+                            "props": {
+                              "inputType": "email",
+                              "label": "Email",
+                              "placeholder": "you@example.com",
+                              "required": true,
+                              "requiredMessage": "An email address is needed for updates",
+                              "value": "ada@example.com"
+                            },
+                            "style": {
+                              "width": "100%"
+                            },
+                            "bindings": {
+                              "value": {
+                                "source": "settings.email",
+                                "mode": "twoWay"
+                              }
+                            },
+                            "events": {
+                              "change": "settings.touched"
+                            }
+                          },
+                          {
+                            "id": "language",
+                            "type": "select",
+                            "props": {
+                              "label": "Language",
+                              "options": [
+                                "English",
+                                "Cymraeg",
+                                "Français",
+                                "Deutsch"
+                              ],
+                              "value": "English"
+                            },
+                            "style": {
+                              "width": "100%"
+                            },
+                            "bindings": {
+                              "value": {
+                                "source": "settings.language",
+                                "mode": "twoWay"
+                              }
+                            },
+                            "events": {
+                              "change": "settings.touched"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "look",
+                        "type": "tab",
+                        "props": {
+                          "gap": "4px",
+                          "icon": "palette",
+                          "label": "Appearance",
+                          "padding": "16px 0 0 0"
+                        },
+                        "children": [
+                          {
+                            "id": "skin-row",
+                            "type": "setting-row",
+                            "props": {
+                              "hint": "How controls are drawn",
+                              "title": "Skin"
+                            },
+                            "children": [
+                              {
+                                "id": "skin",
+                                "type": "toggle-group",
+                                "props": {
+                                  "options": [
+                                    "Borealis",
+                                    "Australis"
+                                  ],
+                                  "size": "sm",
+                                  "value": "Borealis",
+                                  "variant": "outline"
+                                },
+                                "bindings": {
+                                  "value": {
+                                    "source": "settings.skin",
+                                    "mode": "twoWay"
+                                  }
+                                },
+                                "events": {
+                                  "change": "settings.restyle"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "mode-row",
+                            "type": "setting-row",
+                            "props": {
+                              "hint": "System follows the desktop",
+                              "title": "Mode"
+                            },
+                            "children": [
+                              {
+                                "id": "mode",
+                                "type": "toggle-group",
+                                "props": {
+                                  "options": [
+                                    "System",
+                                    "Light",
+                                    "Dark"
+                                  ],
+                                  "size": "sm",
+                                  "value": "System",
+                                  "variant": "outline"
+                                },
+                                "bindings": {
+                                  "value": {
+                                    "source": "settings.mode",
+                                    "mode": "twoWay"
+                                  }
+                                },
+                                "events": {
+                                  "change": "settings.restyle"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "accent-row",
+                            "type": "setting-row",
+                            "props": {
+                              "hint": "A file in views/themes",
+                              "title": "Accent"
+                            },
+                            "children": [
+                              {
+                                "id": "accent",
+                                "type": "toggle-group",
+                                "props": {
+                                  "options": [
+                                    "Default",
+                                    "Teal",
+                                    "Rose",
+                                    "Amber"
+                                  ],
+                                  "size": "sm",
+                                  "value": "Default",
+                                  "variant": "outline"
+                                },
+                                "bindings": {
+                                  "value": {
+                                    "source": "settings.accent",
+                                    "mode": "twoWay"
+                                  }
+                                },
+                                "events": {
+                                  "change": "settings.restyle"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "family",
+                            "type": "code",
+                            "props": {
+                              "text": "Theme: borealis"
+                            },
+                            "bindings": {
+                              "text": {
+                                "source": "settings.family",
+                                "mode": "oneWay"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "tell",
+                        "type": "tab",
+                        "props": {
+                          "gap": "4px",
+                          "icon": "bell",
+                          "label": "Notifications",
+                          "padding": "16px 0 0 0"
+                        },
+                        "children": [
+                          {
+                            "id": "updates-row",
+                            "type": "setting-row",
+                            "props": {
+                              "hint": "News of what has changed",
+                              "title": "Product updates"
+                            },
+                            "children": [
+                              {
+                                "id": "updates",
+                                "type": "switch",
+                                "props": {
+                                  "checked": true,
+                                  "label": ""
+                                },
+                                "bindings": {
+                                  "checked": {
+                                    "source": "settings.updates",
+                                    "mode": "twoWay"
+                                  }
+                                },
+                                "events": {
+                                  "change": "settings.touched"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "sounds-row",
+                            "type": "setting-row",
+                            "props": {
+                              "hint": "A chime when something finishes",
+                              "title": "Sounds"
+                            },
+                            "children": [
+                              {
+                                "id": "sounds",
+                                "type": "switch",
+                                "props": {
+                                  "checked": false,
+                                  "label": ""
+                                },
+                                "bindings": {
+                                  "checked": {
+                                    "source": "settings.sounds",
+                                    "mode": "twoWay"
+                                  }
+                                },
+                                "events": {
+                                  "change": "settings.touched"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "digest-row",
+                            "type": "setting-row",
+                            "props": {
+                              "hint": "One email on a Monday",
+                              "title": "Weekly digest"
+                            },
+                            "children": [
+                              {
+                                "id": "digest",
+                                "type": "switch",
+                                "props": {
+                                  "checked": true,
+                                  "label": ""
+                                },
+                                "bindings": {
+                                  "checked": {
+                                    "source": "settings.digest",
+                                    "mode": "twoWay"
+                                  }
+                                },
+                                "events": {
+                                  "change": "settings.touched"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "quiet",
+                            "type": "slider",
+                            "props": {
+                              "label": "Quiet hours",
+                              "max": 12,
+                              "min": 0,
+                              "step": 1,
+                              "value": 8
+                            },
+                            "style": {
+                              "width": "100%"
+                            },
+                            "bindings": {
+                              "value": {
+                                "source": "settings.quiet",
+                                "mode": "twoWay"
+                              }
+                            },
+                            "events": {
+                              "change": "settings.touched"
+                            }
+                          },
+                          {
+                            "id": "quiet-text",
+                            "type": "text",
+                            "props": {
+                              "muted": true,
+                              "size": "sm",
+                              "text": "8 hours from 22:00"
+                            },
+                            "bindings": {
+                              "text": {
+                                "source": "settings.quietText",
+                                "mode": "oneWay"
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "bar",
+                    "type": "row",
+                    "props": {
+                      "gap": "10px"
+                    },
+                    "children": [
+                      {
+                        "id": "status",
+                        "type": "text",
+                        "props": {
+                          "muted": true,
+                          "size": "sm",
+                          "text": "Using the defaults"
+                        },
+                        "bindings": {
+                          "text": {
+                            "source": "settings.status",
+                            "mode": "oneWay"
+                          }
+                        }
+                      },
+                      {
+                        "id": "unsaved",
+                        "type": "badge",
+                        "props": {
+                          "text": "Unsaved",
+                          "variant": "secondary"
+                        },
+                        "bindings": {
+                          "visible": {
+                            "source": "settings.changed",
+                            "mode": "oneWay"
+                          }
+                        },
+                        "motion": {
+                          "enter": {
+                            "preset": "zoomIn",
+                            "duration": 0.18
+                          },
+                          "exit": {
+                            "preset": "fadeOut",
+                            "duration": 0.12
+                          }
+                        }
+                      },
+                      {
+                        "id": "gap",
+                        "type": "spacer",
+                        "props": {
+                          "grow": true
+                        }
+                      },
+                      {
+                        "id": "defaults",
+                        "type": "button",
+                        "props": {
+                          "buttonType": "button",
+                          "label": "Defaults",
+                          "variant": "ghost"
+                        },
+                        "events": {
+                          "click": "settings.defaults"
+                        }
+                      },
+                      {
+                        "id": "save",
+                        "type": "button",
+                        "props": {
+                          "buttonType": "submit",
+                          "icon": "check",
+                          "label": "Save"
+                        },
+                        "bindings": {
+                          "enabled": {
+                            "source": "settings.changed",
+                            "mode": "oneWay"
+                          }
+                        },
+                        "motion": {
+                          "tap": {
+                            "scale": 0.96
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "preview",
+                "type": "card",
+                "props": {
+                  "description": "Follows every change, as the whole window does.",
+                  "gap": "14px",
+                  "padding": "16px",
+                  "title": "Preview"
+                },
+                "style": {
+                  "width": "320px"
+                },
+                "motion": {
+                  "enter": {
+                    "preset": "fadeInRight",
+                    "duration": 0.3
+                  }
+                },
+                "children": [
+                  {
+                    "id": "sample-title",
+                    "type": "heading",
+                    "props": {
+                      "level": 4,
+                      "text": "A heading"
+                    }
+                  },
+                  {
+                    "id": "sample-text",
+                    "type": "text",
+                    "props": {
+                      "muted": true,
+                      "text": "Text, muted text and everything else takes its colours from the theme."
+                    }
+                  },
+                  {
+                    "id": "sample-badges",
+                    "type": "row",
+                    "props": {
+                      "gap": "6px"
+                    },
+                    "children": [
+                      {
+                        "id": "sample-new",
+                        "type": "badge",
+                        "props": {
+                          "text": "New",
+                          "variant": "primary"
+                        }
+                      },
+                      {
+                        "id": "sample-soon",
+                        "type": "badge",
+                        "props": {
+                          "text": "Soon",
+                          "variant": "secondary"
+                        }
+                      },
+                      {
+                        "id": "sample-off",
+                        "type": "badge",
+                        "props": {
+                          "text": "Off",
+                          "variant": "outline"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "sample-field",
+                    "type": "input",
+                    "props": {
+                      "placeholder": "A text field"
+                    }
+                  },
+                  {
+                    "id": "sample-progress",
+                    "type": "progress",
+                    "props": {
+                      "max": 100,
+                      "value": 64
+                    }
+                  },
+                  {
+                    "id": "sample-switch",
+                    "type": "switch",
+                    "props": {
+                      "checked": true,
+                      "label": "A switch"
+                    }
+                  },
+                  {
+                    "id": "sample-buttons",
+                    "type": "row",
+                    "props": {
+                      "gap": "8px"
+                    },
+                    "children": [
+                      {
+                        "id": "sample-primary",
+                        "type": "button",
+                        "props": {
+                          "label": "Primary"
+                        },
+                        "motion": {
+                          "tap": {
+                            "scale": 0.96
+                          }
+                        }
+                      },
+                      {
+                        "id": "sample-outline",
+                        "type": "button",
+                        "props": {
+                          "label": "Outline",
+                          "variant": "outline"
+                        },
+                        "motion": {
+                          "tap": {
+                            "scale": 0.96
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

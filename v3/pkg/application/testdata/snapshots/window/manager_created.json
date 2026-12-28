@@ -1,0 +1,21 @@
+{
+  "all": [
+    "dup",
+    "dup",
+    "internal",
+    "manual",
+    "window-1"
+  ],
+  "callbacks": [
+    "window-1",
+    "dup",
+    "dup",
+    "manual (under the window lock)",
+    "internal (under the window lock)"
+  ],
+  "calls": [
+    "window:window-1.run()",
+    "window:dup.run()",
+    "window:dup.run()"
+  ]
+}

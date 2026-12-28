@@ -1,5 +1,5 @@
-// Command releasegate is the weekly release gate. It lists everything that
-// must block a weekly release.
+// Command releasegate is the fortnightly release gate. It lists everything that
+// must block a fortnightly release.
 //
 // Run it from the v3 module: `go run ./tasks/releasegate`.
 //
@@ -9,7 +9,7 @@
 //
 // What blocks
 //  1. open issues/PRs labelled P0 or release-blocker
-//  2. open issues labelled regression created since the last weekly
+//  2. open issues labelled regression created since the last fortnightly
 //  3. open Dependabot / code-scanning alerts of critical|high severity and any
 //     open secret-scanning alert - only if the alert touches SHIPPED code
 //  4. repository security advisories still in "triage"
@@ -38,8 +38,8 @@
 //	ALLOW_COLLAB_PERMS    collaborator permissions that count   (default "maintain admin")
 //	SHIPPED_ALERT_IGNORE  OWNER REVIEW: regex of paths that are NOT shipped code;
 //	                      alerts located only there are ignored
-//	LAST_WEEKLY_DATE      ISO date of the last v3.Y.0 tag (default: derived from git)
-//	STATUS_ISSUE          number of the single "Weekly release status" issue (optional)
+//	LAST_FORTNIGHTLY_DATE ISO date of the last v3.Y.0 tag (default: derived from git)
+//	STATUS_ISSUE          number of the single "Fortnightly release status" issue (optional)
 //	OVERRIDE_REASON       non-empty => report blockers but exit 0
 //	REPORT_FILE           markdown report path (default release-gate-report.md)
 //	BLOCKER_LABELS        space-separated labels that block     (default "P0 release-blocker")
@@ -63,7 +63,7 @@ import (
 )
 
 const (
-	marker = "<!-- weekly-release-status -->"
+	marker = "<!-- fortnightly-release-status -->"
 	// OWNER REVIEW: everything that is not shipped code. Anything else counts.
 	defaultShippedAlertIgnore = `^(v2/internal/staticanalysis/test/|v3/examples/|v2/examples/|website/|docs/|v2/website/|\.github/)|(^|/)examples?/`
 )
@@ -98,9 +98,9 @@ func configFromEnv(getenv func(string) string) config {
 	if token == "" {
 		token = getenv("GITHUB_TOKEN")
 	}
-	since := getenv("LAST_WEEKLY_DATE")
+	since := getenv("LAST_FORTNIGHTLY_DATE")
 	if since == "" {
-		since = lastWeeklyFromGit()
+		since = lastFortnightlyFromGit()
 	}
 	return config{
 		repo:            envOr("REPO", "wailsapp/wails"),
@@ -120,18 +120,18 @@ func configFromEnv(getenv func(string) string) config {
 	}
 }
 
-var weeklyTag = regexp.MustCompile(`^v3\.[0-9]+\.0$`)
+var fortnightlyTag = regexp.MustCompile(`^v3\.[0-9]+\.0$`)
 
-// lastWeeklyFromGit returns the committer date of the newest v3.Y.0 tag, or
+// lastFortnightlyFromGit returns the committer date of the newest v3.Y.0 tag, or
 // "" if there is none (then regressions are not filtered by date).
-func lastWeeklyFromGit() string {
+func lastFortnightlyFromGit() string {
 	out, err := exec.Command("git", "tag", "--list", "v3.*.0", "--sort=-version:refname").Output()
 	if err != nil {
 		return ""
 	}
 	for _, tag := range strings.Split(string(out), "\n") {
 		tag = strings.TrimSpace(tag)
-		if !weeklyTag.MatchString(tag) {
+		if !fortnightlyTag.MatchString(tag) {
 			continue
 		}
 		date, err := exec.Command("git", "log", "-1", "--format=%cI", tag).Output()
@@ -519,20 +519,24 @@ func (g *gate) checkSecretScanning() {
 
 func (g *gate) checkAdvisories() {
 	type advisory struct {
-		GHSAID  string `json:"ghsa_id"`
-		HTMLURL string `json:"html_url"`
-		Summary string `json:"summary"`
+		GHSAID string `json:"ghsa_id"`
 	}
 	advisories, err := list[advisory](g.gh, fmt.Sprintf("repos/%s/security-advisories?state=triage&per_page=100", g.cfg.repo))
 	if err != nil {
 		g.failClosed("cannot read repository security advisories (token scope?)")
 		return
 	}
+	// Advisories in triage are unpublished vulnerabilities. The report goes to
+	// the public Actions log and job summary, so it names neither the advisory
+	// nor its summary: only how many there are and where maintainers look.
+	count := 0
 	for _, a := range advisories {
-		if a.GHSAID == "" {
-			continue
+		if a.GHSAID != "" {
+			count++
 		}
-		g.blockers = append(g.blockers, fmt.Sprintf("[advisory/triage] %s %s - %s", a.GHSAID, a.Summary, a.HTMLURL))
+	}
+	if count > 0 {
+		g.blockers = append(g.blockers, fmt.Sprintf("[advisory/triage] %d repository security advisories awaiting triage - https://github.com/%s/security/advisories", count, g.cfg.repo))
 	}
 }
 
@@ -551,7 +555,7 @@ func (g *gate) report() string {
 	var b strings.Builder
 	line := func(format string, args ...any) { fmt.Fprintf(&b, format+"\n", args...) }
 	line("%s", marker)
-	line("## Weekly release gate")
+	line("## Fortnightly release gate")
 	line("")
 	if len(g.errors) > 0 {
 		line("**Could not evaluate the gate (failing closed):**")

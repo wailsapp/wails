@@ -1,0 +1,439 @@
+{
+  "Bounds": {
+    "result": {
+      "X": 0,
+      "Y": 0,
+      "Width": 0,
+      "Height": 0
+    }
+  },
+  "Center": {},
+  "Close": {},
+  "DisableSizeConstraints": {},
+  "DispatchWailsEvent(runtime loaded)": {},
+  "EnableSizeConstraints": {},
+  "ExecJS(runtime loaded)": {},
+  "ExecJS(runtime not loaded)": {},
+  "Flash": {},
+  "Focus": {},
+  "ForceReload": {},
+  "Fullscreen": {
+    "optionsChanged": {
+      "StartState": 3
+    }
+  },
+  "Fullscreen(already)": {
+    "optionsChanged": {
+      "StartState": 3
+    }
+  },
+  "GetBorderSizes": {
+    "result": {
+      "Left": 1,
+      "Right": 2,
+      "Top": 3,
+      "Bottom": 4
+    },
+    "calls": [
+      "window:w.getBorderSizes()"
+    ]
+  },
+  "GetScreen": {
+    "result": {
+      "err": null,
+      "screen": null
+    }
+  },
+  "GetScreen(error)": {},
+  "GetZoom": {
+    "result": 1
+  },
+  "HandleDragEnter": {},
+  "HandleDragEnter(runtime not loaded)": {},
+  "HandleDragLeave": {},
+  "HandleDragLeave(runtime not loaded)": {},
+  "HandleDragOver(runtime not loaded)": {},
+  "HandleKeyEvent": {},
+  "HandleMessage(drag)": {},
+  "HandleMessage(resize)": {},
+  "Height": {
+    "result": 0
+  },
+  "Hide": {
+    "calls": [
+      "window:w.hide()"
+    ],
+    "optionsChanged": {
+      "Hidden": true
+    }
+  },
+  "HideMenuBar": {},
+  "ID": {
+    "result": 1
+  },
+  "InitiateFrontendDropProcessing(runtime loaded)": {},
+  "InitiateFrontendDropProcessing(runtime not loaded)": {},
+  "IsFocused": {
+    "result": false
+  },
+  "IsFullscreen": {
+    "result": false
+  },
+  "IsIgnoreMouseEvents": {
+    "result": false
+  },
+  "IsMaximised": {
+    "result": false
+  },
+  "IsMinimised": {
+    "result": false
+  },
+  "IsVisible": {
+    "result": false
+  },
+  "Maximise": {
+    "optionsChanged": {
+      "StartState": 2
+    }
+  },
+  "Maximise(already)": {
+    "optionsChanged": {
+      "StartState": 2
+    }
+  },
+  "Minimise": {
+    "optionsChanged": {
+      "StartState": 1
+    }
+  },
+  "Minimise(already)": {
+    "optionsChanged": {
+      "StartState": 1
+    }
+  },
+  "Name": {
+    "result": "w"
+  },
+  "NativeWindow": {
+    "result": true
+  },
+  "OnWindowEvent": {
+    "calls": [
+      "window:w.on(1035)"
+    ]
+  },
+  "OpenDevTools": {},
+  "PhysicalBounds": {
+    "result": {
+      "X": 0,
+      "Y": 0,
+      "Width": 0,
+      "Height": 0
+    }
+  },
+  "Position": {
+    "result": [
+      0,
+      0
+    ]
+  },
+  "Print": {},
+  "Print(error)": {},
+  "RegisterHook": {},
+  "RelativePosition": {
+    "result": [
+      0,
+      0
+    ]
+  },
+  "Reload": {},
+  "Resizable": {
+    "result": true
+  },
+  "Restore": {},
+  "Restore(maximised)": {},
+  "Restore(maximised+fullscreen)": {},
+  "Restore(minimised+maximised+fullscreen)": {},
+  "Run": {},
+  "SetAlwaysOnTop": {
+    "calls": [
+      "window:w.setAlwaysOnTop(true)"
+    ],
+    "optionsChanged": {
+      "AlwaysOnTop": true
+    }
+  },
+  "SetBackgroundColour": {
+    "calls": [
+      "window:w.setBackgroundColour({\"Red\":1,\"Green\":2,\"Blue\":3,\"Alpha\":255})"
+    ],
+    "optionsChanged": {
+      "BackgroundColour": {
+        "Red": 1,
+        "Green": 2,
+        "Blue": 3,
+        "Alpha": 255
+      }
+    }
+  },
+  "SetBounds": {},
+  "SetCloseButtonState": {
+    "calls": [
+      "window:w.setCloseButtonState(1)"
+    ],
+    "optionsChanged": {
+      "CloseButtonState": 1
+    }
+  },
+  "SetContentProtection": {
+    "calls": [
+      "window:w.setContentProtection(true)"
+    ]
+  },
+  "SetEnabled": {},
+  "SetFrameless": {
+    "calls": [
+      "window:w.setFrameless(true)"
+    ],
+    "optionsChanged": {
+      "Frameless": true
+    }
+  },
+  "SetFullscreenButtonState": {
+    "calls": [
+      "window:w.setFullscreenButtonState(2)"
+    ],
+    "optionsChanged": {
+      "FullscreenButtonState": 2
+    }
+  },
+  "SetHTML": {
+    "calls": [
+      "window:w.setHTML(\"\\u003cp\\u003ehi\\u003c/p\\u003e\")"
+    ],
+    "optionsChanged": {
+      "HTML": "<p>hi</p>"
+    }
+  },
+  "SetIgnoreMouseEvents": {
+    "optionsChanged": {
+      "IgnoreMouseEvents": true
+    }
+  },
+  "SetMaxSize(shrink)": {
+    "calls": [
+      "window:w.setMaxSize(200, 150)"
+    ],
+    "optionsChanged": {
+      "MaxHeight": 150,
+      "MaxWidth": 200
+    }
+  },
+  "SetMaxSize(while fullscreen)": {
+    "calls": [
+      "window:w.setMaxSize(200, 150)"
+    ],
+    "optionsChanged": {
+      "MaxHeight": 150,
+      "MaxWidth": 200
+    }
+  },
+  "SetMaximiseButtonState": {
+    "calls": [
+      "window:w.setMaximiseButtonState(1)"
+    ],
+    "optionsChanged": {
+      "MaximiseButtonState": 1
+    }
+  },
+  "SetMinSize(grow)": {
+    "calls": [
+      "window:w.setSize(600, 500)",
+      "window:w.setMinSize(600, 500)"
+    ],
+    "optionsChanged": {
+      "Height": 500,
+      "MinHeight": 500,
+      "MinWidth": 600,
+      "Width": 600
+    }
+  },
+  "SetMinSize(while maximised)": {
+    "calls": [
+      "window:w.setSize(600, 500)",
+      "window:w.setMinSize(600, 500)"
+    ],
+    "optionsChanged": {
+      "Height": 500,
+      "MinHeight": 500,
+      "MinWidth": 600,
+      "Width": 600
+    }
+  },
+  "SetMinimiseButtonState": {
+    "calls": [
+      "window:w.setMinimiseButtonState(2)"
+    ],
+    "optionsChanged": {
+      "MinimiseButtonState": 2
+    }
+  },
+  "SetPhysicalBounds": {},
+  "SetPosition": {},
+  "SetRelativePosition": {
+    "calls": [
+      "window:w.setRelativePosition(30, 40)"
+    ],
+    "optionsChanged": {
+      "X": 30,
+      "Y": 40
+    }
+  },
+  "SetResizable(false)": {
+    "calls": [
+      "window:w.setResizable(false)"
+    ],
+    "optionsChanged": {
+      "DisableResize": true
+    }
+  },
+  "SetScreen": {
+    "optionsChanged": {
+      "Screen": "other"
+    }
+  },
+  "SetScreen(nil)": {},
+  "SetSize": {
+    "calls": [
+      "window:w.setMaxSize(1000, 800)",
+      "window:w.setSize(100, 50)",
+      "window:w.setMinSize(100, 50)",
+      "window:w.setSize(500, 400)"
+    ],
+    "optionsChanged": {
+      "Height": 50,
+      "Width": 100
+    }
+  },
+  "SetSize(above max)": {
+    "calls": [
+      "window:w.setMaxSize(1200, 900)",
+      "window:w.setSize(100, 50)",
+      "window:w.setMinSize(100, 50)",
+      "window:w.setSize(1200, 900)"
+    ],
+    "optionsChanged": {
+      "Height": 50,
+      "MaxHeight": 900,
+      "MaxWidth": 1200,
+      "Width": 100
+    }
+  },
+  "SetSize(below min)": {
+    "calls": [
+      "window:w.setMaxSize(1000, 800)",
+      "window:w.setSize(80, 40)",
+      "window:w.setMinSize(80, 40)",
+      "window:w.setSize(80, 40)"
+    ],
+    "optionsChanged": {
+      "Height": 40,
+      "MinHeight": 40,
+      "MinWidth": 80,
+      "Width": 80
+    }
+  },
+  "SetSize(while fullscreen)": {
+    "calls": [
+      "window:w.setMaxSize(1000, 800)",
+      "window:w.setSize(100, 50)",
+      "window:w.setMinSize(100, 50)",
+      "window:w.setSize(500, 400)"
+    ],
+    "optionsChanged": {
+      "Height": 50,
+      "Width": 100
+    }
+  },
+  "SetSize(while maximised)": {
+    "calls": [
+      "window:w.setMaxSize(1200, 900)",
+      "window:w.setSize(100, 50)",
+      "window:w.setMinSize(100, 50)",
+      "window:w.setSize(1200, 900)"
+    ],
+    "optionsChanged": {
+      "Height": 50,
+      "MaxHeight": 900,
+      "MaxWidth": 1200,
+      "Width": 100
+    }
+  },
+  "SetTitle": {
+    "calls": [
+      "window:w.setTitle(\"new\")"
+    ],
+    "optionsChanged": {
+      "Title": "new"
+    }
+  },
+  "SetURL": {
+    "calls": [
+      "window:w.setURL(\"https://example.com/page\")"
+    ],
+    "optionsChanged": {
+      "URL": "https://example.com/page"
+    }
+  },
+  "SetZoom": {
+    "calls": [
+      "window:w.setZoom(1.5)"
+    ],
+    "optionsChanged": {
+      "Zoom": 1.5
+    }
+  },
+  "Show": {},
+  "ShowMenuBar": {},
+  "Size": {
+    "result": [
+      0,
+      0
+    ]
+  },
+  "SnapAssist": {},
+  "ToggleFrameless": {},
+  "ToggleFullscreen": {},
+  "ToggleFullscreen(fullscreen)": {},
+  "ToggleMaximise": {},
+  "ToggleMaximise(maximised)": {},
+  "ToggleMenuBar": {},
+  "UnFullscreen": {},
+  "UnFullscreen(fullscreen)": {},
+  "UnMaximise": {},
+  "UnMaximise(maximised)": {},
+  "UnMinimise": {},
+  "UnMinimise(minimised)": {},
+  "Width": {
+    "result": 0
+  },
+  "Zoom": {},
+  "ZoomIn": {},
+  "ZoomOut": {},
+  "ZoomReset": {
+    "calls": [
+      "window:w.zoomReset()"
+    ]
+  },
+  "copy": {},
+  "cut": {},
+  "delete": {},
+  "destroy": {},
+  "paste": {},
+  "redo": {},
+  "selectAll": {},
+  "shouldUnconditionallyClose": {
+    "result": false
+  },
+  "undo": {}
+}

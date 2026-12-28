@@ -311,6 +311,30 @@ tasks:
       - cd internal/generator/testcases/struct_literal_single && go mod tidy && go build
       - echo "✅ Generator test cases compile successfully"
 
+  test:constructor:
+    desc: Constructor's unit tests without the slow ones (-short), for while you work
+    cmds:
+      - go test -short ./internal/fluidui/constructor/ ./internal/fluidui/cmd/constructor/ ./internal/fluidui/workspaces/
+
+  test:constructor:all:
+    desc: Every Constructor unit test, which a change must pass
+    cmds:
+      - go test ./internal/fluidui/constructor/ ./internal/fluidui/cmd/constructor/ ./internal/fluidui/workspaces/
+
+  test:constructor:live:
+    desc: Constructor's live tests, which drive the real app; needs a display. Add -- -run Name for one
+    vars:
+      TAGS: '{{if eq OS "linux"}}-tags purego{{end}}'
+      CGO: '{{if eq OS "darwin"}}1{{else}}0{{end}}'
+    env:
+      CGO_ENABLED: '{{.CGO}}'
+      FLUIDUI_CONSTRUCTOR_LIVE: '{{.TASKFILE_DIR}}/bin/constructor{{exeExt}}'
+      FLUIDUI_CONSTRUCTOR_WAILS3: '{{.TASKFILE_DIR}}/bin/wails3{{exeExt}}'
+    cmds:
+      - go build {{.TAGS}} -o bin/constructor{{exeExt}} ./internal/fluidui/cmd/constructor
+      - go build -o bin/wails3{{exeExt}} ./cmd/wails3
+      - go test {{.TAGS}} ./internal/fluidui/cmd/constructor/ -count=1 -timeout 60m {{.CLI_ARGS}}
+
   test:templates:
     summary: Test template generation for core templates
     cmds:

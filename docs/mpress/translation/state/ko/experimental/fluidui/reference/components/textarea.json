@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "812f1fb1945807f5bbe0",
+  "sourceFile": "experimental/fluidui/reference/components/textarea.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "ko",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "dd3b8c2e64dde94041f6f3322475cdc353777edf4a908728e2b64587008168ef",
+      "machineHash": "dd3b8c2e64dde94041f6f3322475cdc353777edf4a908728e2b64587008168ef",
+      "machineText": "예제",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:30:38Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "576bb90df62b79a11048248b959b58ed0056961032d2f04f1e0e091000558980",
+      "machineHash": "576bb90df62b79a11048248b959b58ed0056961032d2f04f1e0e091000558980",
+      "machineText": "위 그림을 그린 코드입니다. 이 코드는 `Element`을 반환하며, 창 트리에서 이를 받는 어느 위치에나 넣을 수 있습니다.",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:30:38Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:30:38Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "6f01589997bab650326315f9df176cd8b5729873f0e4c74d53cb36fe332240c3",
+      "targetHash": "6f01589997bab650326315f9df176cd8b5729873f0e4c74d53cb36fe332240c3",
+      "machineHash": "6f01589997bab650326315f9df176cd8b5729873f0e4c74d53cb36fe332240c3",
+      "machineText": "NewTextarea",
+      "status": "machine-translated",
+      "sourcePreview": "NewTextarea",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:30:38Z"
+    },
+    "b0005-heading-01": {
+      "sourceHash": "ba412bf529f12b908960fc9402c7d38db556a3972fa69b64c3edf1542786b924",
+      "targetHash": "ba412bf529f12b908960fc9402c7d38db556a3972fa69b64c3edf1542786b924",
+      "machineHash": "ba412bf529f12b908960fc9402c7d38db556a3972fa69b64c3edf1542786b924",
+      "machineText": "TextareaProps",
+      "status": "machine-translated",
+      "sourcePreview": "TextareaProps",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:30:38Z"
+    },
+    "b0006-text-01": {
+      "sourceHash": "a4dbcb877f66cd5ea986c6a5268092ead90379b1f8ba4d68cf60120e25261250",
+      "targetHash": "db47bac3ea861a4e2a3bb592dcdb4ca0802589ecf81ad7b1e516945a9d6effb4",
+      "machineHash": "db47bac3ea861a4e2a3bb592dcdb4ca0802589ecf81ad7b1e516945a9d6effb4",
+      "machineText": "터미널에서 이 API를 읽으려면 위 이름 중 하나를 사용하여 `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewTextarea`을 실행하세요.",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewTextarea`, w…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:30:38Z"
+    },
+    "fm-description": {
+      "sourceHash": "71e98bf6685e9506ac78769d4b574981a0172012bccd3c7e0d146e3f890d7991",
+      "targetHash": "9fc8f179c9ed4065948eff6bd8854c228c19576c847a89d6e5c9e14dc9463b1d",
+      "machineHash": "9fc8f179c9ed4065948eff6bd8854c228c19576c847a89d6e5c9e14dc9463b1d",
+      "machineText": "텍스트 영역은 여러 줄을 입력할 수 있는 텍스트 필드입니다. 텍스트가 영역을 벗어나면 스크롤되며, 사용자가 모서리를 드래그하여 크기를 조절할 수 있습니다.",
+      "status": "machine-translated",
+      "sourcePreview": "A textarea is a multi-line text field. It scrolls when the text outgrows it and can let the user dra…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:30:38Z"
+    },
+    "fm-title": {
+      "sourceHash": "467065a16a2e9fc802b582315334e2e47a1ce2454f070f61dd0257d25bb0a8b7",
+      "targetHash": "0cf9238f7996436f8a9c7676672b987b037121f2ad60a2e32c64b2dff0058e54",
+      "machineHash": "0cf9238f7996436f8a9c7676672b987b037121f2ad60a2e32c64b2dff0058e54",
+      "machineText": "텍스트 영역",
+      "status": "machine-translated",
+      "sourcePreview": "Textarea",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:30:38Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "8ae3298e03ec2570db2d6ce6323b83f3351183e3c98c1b83ad7214f48fecb7cf",
+      "targetHash": "e9e0b595a2212298f20c22ae335ecab348718721bc076ff9e5db19b391c1e12d",
+      "machineHash": "e9e0b595a2212298f20c22ae335ecab348718721bc076ff9e5db19b391c1e12d",
+      "machineText": "레이블이 Message이고 자리표시자 텍스트와 크기 조절 모서리가 있으며, 아래에 0자라고 표시된 텍스트 영역",
+      "status": "machine-translated",
+      "sourcePreview": "A labelled Message textarea with placeholder text and a resize corner, and a line saying 0 character…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:30:38Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "8ae3298e03ec2570db2d6ce6323b83f3351183e3c98c1b83ad7214f48fecb7cf",
+      "targetHash": "e9e0b595a2212298f20c22ae335ecab348718721bc076ff9e5db19b391c1e12d",
+      "machineHash": "e9e0b595a2212298f20c22ae335ecab348718721bc076ff9e5db19b391c1e12d",
+      "machineText": "레이블이 Message이고 자리표시자 텍스트와 크기 조절 모서리가 있으며, 아래에 0자라고 표시된 텍스트 영역",
+      "status": "machine-translated",
+      "sourcePreview": "A labelled Message textarea with placeholder text and a resize corner, and a line saying 0 character…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:30:38Z"
+    }
+  }
+}

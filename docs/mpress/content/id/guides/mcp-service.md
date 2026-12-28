@@ -5,11 +5,6 @@ slug: "guides/mcp-service"
 sourcePath: "guides/mcp-service.md"
 ---
 
-@note{type="caution" title="Fitur Eksperimental"}
-Server MCP bawaan bersifat eksperimental dan API-nya dapat berubah dalam rilis mendatang.
-
-@end
-
 Wails v3 memiliki server [Model Context Protocol](https://modelcontextprotocol.io) (MCP) bawaan yang memungkinkan agen LLM — Claude Code, asisten IDE, atau klien MCP apa pun — memeriksa, menguji, dan mengendalikan aplikasi Wails yang **sedang berjalan**.
 
 Untuk otomatisasi siklus hidup proyek, gunakan server CLI `wails3 mcp` yang terpisah. Server ini memungkinkan agen memeriksa dan menginisialisasi proyek, menjalankan diagnostik, memulai build dan tugas pengembangan, menghasilkan binding, menjalankan tugas Taskfile bernama, serta mengambil keluaran tugas yang dibatasi. Secara default, server CLI dibatasi pada direktori saat ini dan tidak menyediakan eksekusi shell arbitrer. Lihat [dokumentasi MCP CLI](/guides/cli/#mcp) untuk detail transpor, autentikasi, dan alat.
@@ -265,4 +260,4 @@ Kemudian hubungkan Claude Code atau klien MCP apa pun ke `http://127.0.0.1:9099/
 
 ## Umpan balik
 
-Server MCP bawaan masih berupa eksperimen, dan umpan balik Anda menentukan arah pengembangannya. Jika Anda mencobanya, kami ingin mengetahui klien dan alat yang Anda gunakan, apa yang Anda harapkan dan apa yang sebenarnya terjadi, serta apakah membiarkan agen mengendalikan aplikasi Anda bermanfaat—laporan yang paling berguna menyebutkan secara persis apa yang Anda jalankan. Beri tahu kami dalam [diskusi umpan balik Server MCP](https://github.com/wailsapp/wails/discussions/5692).
+Kami sangat mengharapkan masukan Anda tentang server MCP bawaan. Jika Anda mencobanya, kami ingin mengetahui klien dan alat yang Anda gunakan, hasil yang Anda harapkan dan yang benar-benar terjadi, serta apakah memberi agen kendali atas aplikasi Anda bermanfaat — laporan yang paling berguna menyebutkan secara persis apa yang Anda jalankan. Sampaikan kepada kami dalam [diskusi masukan Server MCP](https://github.com/wailsapp/wails/discussions/5692).

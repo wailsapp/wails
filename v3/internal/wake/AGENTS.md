@@ -78,6 +78,20 @@ Migration never modifies, retires, renames, or backs up legacy sources. There
 is no persistent migration report. Active `wails.yaml` is the sole cutover and
 routing signal; invalid YAML never falls back to Taskfiles.
 
+## Hooks and native projects
+
+`internal/wake/events` is the typed hook into a build, and must stay free of anything
+but the standard library: Constructor imports it, and is compiled through the
+application's go.mod. `ExecuteOptions.Hook` gets the plan and every step's life, in order,
+from a `Stream` that never blocks the build. A lifecycle event must not be droppable and
+must not wait on a hook. A new way for a step to end needs an event, and the README's
+table. `Skip` is for a step that costs the build nothing else; anything a person needs to
+fix is a failure. See the README for the wire form.
+
+`project.native` is a project's own opt-in, and is checked once, at startup in
+`cmd/wails3`. Behaviour for native projects must stay behind that field: a web project's
+builds do not change because of it.
+
 ## Build Reporting (UI)
 
 Wake renders builds through a small reporting layer, kept separate from the

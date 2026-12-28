@@ -1,0 +1,10 @@
+name: Blank Go
+shortname: fluid-starter
+title: Blank Go
+author: Wails
+description: The whole application in one main.go, written by hand. A property bound to an input and a button that acts on it, with no views folder.
+helpurl: https://v3.wails.io/experimental/fluidui/
+version: v0.0.1
+wailsVersion: 3
+native: true
+preview: ../_previews/fluid-starter/blank-go.view.json

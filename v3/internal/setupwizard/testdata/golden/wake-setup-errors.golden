@@ -1,0 +1,10 @@
+backend: backend must be cgo or purego
+purego opt in: pure Go requires explicit experimental opt-in
+no targets: select at least one supported target
+no project: project metadata is required before creating wails.yaml
+incomplete project: project state requires projectName, productName, productIdentifier, version
+target: unsupported target plan9/amd64
+mobile prebuilt: mobile targets require a GUI source build with CGo
+format: format msix is not supported for linux/amd64 production builds
+linux signing without package: Linux signing requires a deb, rpm or archlinux package
+linux signing appimage: Linux signing does not support appimage; select deb, rpm or archlinux

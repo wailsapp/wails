@@ -36,6 +36,39 @@ O MSIX requer `makeappx.exe` (Windows SDK) ou as ferramentas MSIX independentes.
 
 @end
 
+## Opções do instalador
+
+Um projeto Wake define as opções do instalador em `wails.yaml` ou no estágio Deploy do Constructor:
+
+```yaml
+packages:
+  nsis:
+    install_scope: user        # machine or user
+    language: Welsh            # one of NSIS's language files
+    license: build/eula.txt    # a .txt or .rtf that has to be accepted
+    install_directory: Acme\Notes # under Program Files, or the user's Programs folder
+    shortcuts: start_menu      # both, start_menu, desktop or none
+    compression: lzma          # zlib, bzip2 or lzma
+    webview2: skip             # install or skip
+```
+
+## Valores padrão para todos os projetos
+
+Quando um projeto omite um valor, ele é obtido de `~/.config/wails/defaults.yaml`; quando o projeto o define, esse valor prevalece, mesmo que esteja vazio. A seção `targets` do arquivo contém um bloco para cada formato e `linux` para as configurações compartilhadas por todos os pacotes Linux:
+
+```yaml
+targets:
+  nsis:
+    install_scope: user
+    language: Welsh
+  dmg:
+    window_width: 640
+  linux:
+    maintainer: Ada <ada@example.com>
+```
+
+`wails3 build --plan --json` mostra a origem de cada valor: os campos `origins` de uma operação indicam o arquivo de valores padrão quando um valor é obtido dele. Nos valores padrão, um caminho deve ser completo. Segredos não são armazenados aqui. As senhas de assinatura permanecem no chaveiro ou no ambiente.
+
 ## Personalização do instalador
 
 A configuração do NSIS está em `build/windows/nsis/project.nsi`. Edite esse arquivo para personalizar:

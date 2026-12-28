@@ -1,0 +1,315 @@
+[
+  {
+    "name": "SetPosition",
+    "method": 24,
+    "args": "{\"x\":1,\"y\":2}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {},
+      "calls": [
+        "window:main.setPosition(1, 2)"
+      ]
+    }
+  },
+  {
+    "name": "SetPosition missing y",
+    "method": 24,
+    "args": "{\"x\":1}",
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid window call: missing or invalid argument 'y'"
+    }
+  },
+  {
+    "name": "Position",
+    "method": 0,
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {
+        "x": 1,
+        "y": 2
+      }
+    }
+  },
+  {
+    "name": "SetRelativePosition",
+    "method": 31,
+    "args": "{\"x\":3,\"y\":4}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {},
+      "calls": [
+        "window:main.setRelativePosition(3, 4)"
+      ]
+    }
+  },
+  {
+    "name": "SetRelativePosition missing y",
+    "method": 31,
+    "args": "{\"x\":3}",
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid window call: missing or invalid argument 'y'"
+    }
+  },
+  {
+    "name": "SetAlwaysOnTop",
+    "method": 25,
+    "args": "{\"alwaysOnTop\":true}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {},
+      "calls": [
+        "window:main.setAlwaysOnTop(true)"
+      ]
+    }
+  },
+  {
+    "name": "SetBackgroundColour",
+    "method": 26,
+    "args": "{\"r\":1,\"g\":2,\"b\":3,\"a\":4}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {},
+      "calls": [
+        "window:main.setBackgroundColour({\"Red\":1,\"Green\":2,\"Blue\":3,\"Alpha\":4})"
+      ]
+    }
+  },
+  {
+    "name": "SetBackgroundColour missing g",
+    "method": 26,
+    "args": "{\"r\":1}",
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid window call: missing or invalid argument 'g'"
+    }
+  },
+  {
+    "name": "SetBackgroundColour missing b",
+    "method": 26,
+    "args": "{\"r\":1,\"g\":2}",
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid window call: missing or invalid argument 'b'"
+    }
+  },
+  {
+    "name": "SetBackgroundColour missing a",
+    "method": 26,
+    "args": "{\"r\":1,\"g\":2,\"b\":3}",
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid window call: missing or invalid argument 'a'"
+    }
+  },
+  {
+    "name": "SetFrameless",
+    "method": 27,
+    "args": "{\"frameless\":true}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {},
+      "calls": [
+        "window:main.setFrameless(true)"
+      ]
+    }
+  },
+  {
+    "name": "SetFullscreenButtonEnabled off",
+    "method": 28,
+    "args": "{\"enabled\":false}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {},
+      "calls": [
+        "window:main.setFullscreenButtonState(1)"
+      ]
+    }
+  },
+  {
+    "name": "SetMaxSize",
+    "method": 29,
+    "args": "{\"width\":1000,\"height\":900}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {},
+      "calls": [
+        "window:main.setMaxSize(1000, 900)"
+      ]
+    }
+  },
+  {
+    "name": "SetMaxSize missing height",
+    "method": 29,
+    "args": "{\"width\":1}",
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid window call: missing or invalid argument 'height'"
+    }
+  },
+  {
+    "name": "SetMinSize",
+    "method": 30,
+    "args": "{\"width\":100,\"height\":90}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {},
+      "calls": [
+        "window:main.setMinSize(100, 90)"
+      ]
+    }
+  },
+  {
+    "name": "SetMinSize missing height",
+    "method": 30,
+    "args": "{\"width\":1}",
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid window call: missing or invalid argument 'height'"
+    }
+  },
+  {
+    "name": "SetResizable",
+    "method": 32,
+    "args": "{\"resizable\":false}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {},
+      "calls": [
+        "window:main.setResizable(false)"
+      ]
+    }
+  },
+  {
+    "name": "Resizable",
+    "method": 22,
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": false
+    }
+  },
+  {
+    "name": "SetSize",
+    "method": 33,
+    "args": "{\"width\":640,\"height\":480}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {},
+      "calls": [
+        "window:main.setMaxSize(1000, 900)",
+        "window:main.setMinSize(100, 90)",
+        "window:main.setSize(640, 480)"
+      ]
+    }
+  },
+  {
+    "name": "SetSize missing height",
+    "method": 33,
+    "args": "{\"width\":1}",
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid window call: missing or invalid argument 'height'"
+    }
+  },
+  {
+    "name": "Size",
+    "method": 37,
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {
+        "height": 480,
+        "width": 640
+      }
+    }
+  },
+  {
+    "name": "SetTitle",
+    "method": 34,
+    "args": "{\"title\":\"hello\"}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {},
+      "calls": [
+        "window:main.setTitle(\"hello\")"
+      ]
+    }
+  },
+  {
+    "name": "SetZoom",
+    "method": 35,
+    "args": "{\"zoom\":2}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {},
+      "calls": [
+        "window:main.setZoom(2)"
+      ]
+    }
+  },
+  {
+    "name": "GetZoom",
+    "method": 9,
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": 2
+    }
+  },
+  {
+    "name": "SetScreen",
+    "method": 52,
+    "args": "{\"screenID\":\"mock-screen\"}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {},
+      "calls": [
+        "window:main.centerOnScreen(\"mock-screen\")"
+      ]
+    }
+  },
+  {
+    "name": "SetScreen unknown",
+    "method": 52,
+    "args": "{\"screenID\":\"nope\"}",
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid window call: screen not found: nope"
+    }
+  },
+  {
+    "name": "FilesDropped bad payload",
+    "method": 50,
+    "args": "{\"x\":\"left\"}",
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid window call: error decoding file drop payload: <json error>"
+    }
+  }
+]

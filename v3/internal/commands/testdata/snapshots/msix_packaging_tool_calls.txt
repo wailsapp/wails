@@ -1,0 +1,1 @@
+MsixPackagingTool.exe create-package --template <tmp>/template.xml --certPassword pw

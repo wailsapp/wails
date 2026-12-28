@@ -1,0 +1,175 @@
+{
+  "About": [
+    "app.showAboutDialog(\"Harness\", \"An application written using Wails\", 0)"
+  ],
+  "BringAllToFront": "no callback",
+  "CloseWindow": [
+    "app.getCurrentWindowID()",
+    "windowEvent(WindowClosing)"
+  ],
+  "Copy": [
+    "app.getCurrentWindowID()",
+    "window:main.copy()"
+  ],
+  "Cut": [
+    "app.getCurrentWindowID()",
+    "window:main.cut()"
+  ],
+  "Delete": [
+    "app.getCurrentWindowID()",
+    "window:main.delete()"
+  ],
+  "EditMenu/Copy": [
+    "app.getCurrentWindowID()",
+    "window:main.copy()"
+  ],
+  "EditMenu/Cut": [
+    "app.getCurrentWindowID()",
+    "window:main.cut()"
+  ],
+  "EditMenu/Delete": [
+    "app.getCurrentWindowID()",
+    "window:main.delete()"
+  ],
+  "EditMenu/Paste": [
+    "app.getCurrentWindowID()",
+    "window:main.paste()"
+  ],
+  "EditMenu/Redo": [
+    "app.getCurrentWindowID()",
+    "window:main.redo()"
+  ],
+  "EditMenu/Select All": [
+    "app.getCurrentWindowID()",
+    "window:main.selectAll()"
+  ],
+  "EditMenu/Undo": [
+    "app.getCurrentWindowID()",
+    "window:main.undo()"
+  ],
+  "Find": "no callback",
+  "FindAndReplace": "no callback",
+  "FindNext": "no callback",
+  "FindPrevious": "no callback",
+  "ForceReload": [
+    "app.getCurrentWindowID()",
+    "window:main.forceReload()"
+  ],
+  "Front": "no callback",
+  "FullScreen": [
+    "app.getCurrentWindowID()",
+    "window:main.fullscreen()"
+  ],
+  "Help": "no callback",
+  "HelpMenu/Learn More": [
+    "app.getCurrentWindowID()",
+    "window:main.setURL(\"https://wails.io\")"
+  ],
+  "Hide": "no callback",
+  "HideOthers": "no callback",
+  "Minimise": [
+    "app.getCurrentWindowID()",
+    "window:main.minimise()"
+  ],
+  "NewFile": "no callback",
+  "Open": "no callback",
+  "OpenDevTools": [
+    "app.getCurrentWindowID()",
+    "window:main.openDevTools()"
+  ],
+  "PageLayout": "no callback",
+  "Paste": [
+    "app.getCurrentWindowID()",
+    "window:main.paste()"
+  ],
+  "PasteAndMatchStyle": "no callback",
+  "Print": "no callback",
+  "Quit": [
+    "app.destroy()"
+  ],
+  "Redo": [
+    "app.getCurrentWindowID()",
+    "window:main.redo()"
+  ],
+  "Reload": [
+    "app.getCurrentWindowID()",
+    "window:main.reload()"
+  ],
+  "ResetZoom": [
+    "app.getCurrentWindowID()",
+    "window:main.zoomReset()"
+  ],
+  "Revert": "no callback",
+  "Save": "no callback",
+  "SaveAs": "no callback",
+  "SelectAll": [
+    "app.getCurrentWindowID()",
+    "window:main.selectAll()"
+  ],
+  "ShowAll": "no callback",
+  "SpeechMenu/Start Speaking": "no callback",
+  "SpeechMenu/Stop Speaking": "no callback",
+  "StartSpeaking": "no callback",
+  "StopSpeaking": "no callback",
+  "ToggleFullscreen": [
+    "app.getCurrentWindowID()",
+    "window:main.fullscreen()"
+  ],
+  "UnHide": "no callback",
+  "Undo": [
+    "app.getCurrentWindowID()",
+    "window:main.undo()"
+  ],
+  "ViewMenu/Actual Size": [
+    "app.getCurrentWindowID()",
+    "window:main.zoomReset()"
+  ],
+  "ViewMenu/Force Reload": [
+    "app.getCurrentWindowID()",
+    "window:main.forceReload()"
+  ],
+  "ViewMenu/Open Developer Tools": [
+    "app.getCurrentWindowID()",
+    "window:main.openDevTools()"
+  ],
+  "ViewMenu/Reload": [
+    "app.getCurrentWindowID()",
+    "window:main.reload()"
+  ],
+  "ViewMenu/Toggle Full Screen": [
+    "app.getCurrentWindowID()",
+    "window:main.fullscreen()"
+  ],
+  "ViewMenu/Zoom In": [
+    "app.getCurrentWindowID()",
+    "window:main.zoomIn()"
+  ],
+  "ViewMenu/Zoom Out": [
+    "app.getCurrentWindowID()",
+    "window:main.zoomOut()"
+  ],
+  "WindowMenu/Close": [
+    "app.getCurrentWindowID()",
+    "windowEvent(WindowClosing)"
+  ],
+  "WindowMenu/Minimize": [
+    "app.getCurrentWindowID()",
+    "window:main.minimise()"
+  ],
+  "WindowMenu/Zoom": [
+    "app.getCurrentWindowID()",
+    "window:main.zoom()"
+  ],
+  "Zoom": [
+    "app.getCurrentWindowID()",
+    "window:main.zoom()"
+  ],
+  "ZoomIn": [
+    "app.getCurrentWindowID()",
+    "window:main.zoomIn()"
+  ],
+  "ZoomOut": [
+    "app.getCurrentWindowID()",
+    "window:main.zoomOut()"
+  ]
+}

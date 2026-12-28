@@ -13,13 +13,15 @@ The setup wizard is new and primarily tested on Linux. If you encounter issues, 
 
 ```bash
 # 1. Install the Wails CLI
-go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0
+go install github.com/wailsapp/wails/v3/cmd/wails3@latest
 
 # 2. Run the setup wizard
 wails3 setup
 ```
 
-The wizard opens in your browser and guides you through dependency checks, global project defaults, optional cross-platform tools and signing credentials. These preferences can be reused across projects.
+The wizard guides you through dependency checks, global project defaults, optional cross-platform tools and signing credentials. These preferences can be reused across projects.
+
+It opens in a window of its own, drawn with the [FluidUI toolkit](/experimental/fluidui/). The window needs the opt-in [FluidUI experiment](/experimental/fluidui/#turn-it-on) (`WAILS_EXP_FLUIDUI=1`), and it compiles the first time, which takes a minute. Without it, `wails3` opens the same wizard in your browser. It does the same when the window cannot open, for example without a GPU, a desktop session or, on macOS, Apple's Command Line Tools. Run `wails3 setup --browser` to choose the browser yourself.
 
 Then you're ready for your first project:
 

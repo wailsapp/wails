@@ -1,0 +1,157 @@
+{
+  "appended": [
+    {
+      "label": "Zeroth",
+      "type": "text"
+    },
+    {
+      "label": "First",
+      "type": "text"
+    },
+    {
+      "label": "Second",
+      "type": "text"
+    },
+    {
+      "label": "Third",
+      "type": "submenu",
+      "submenu": [
+        {
+          "label": "Nested",
+          "type": "text"
+        }
+      ]
+    }
+  ],
+  "calls": [
+    "menu.update([{\"label\":\"Plain\",\"type\":\"text\",\"tooltip\":\"tip\"},{\"type\":\"separator\"},{\"label\":\"Check\",\"type\":\"checkbox\",\"checked\":true},{\"label\":\"R1\",\"type\":\"radio\",\"checked\":true},{\"label\":\"R2\",\"type\":\"radio\"},{\"label\":\"Sub\",\"type\":\"submenu\",\"submenu\":[{\"label\":\"Inner\",\"type\":\"text\",\"disabled\":true},{\"label\":\"S1\",\"type\":\"radio\"},{\"label\":\"S2\",\"type\":\"radio\",\"checked\":true}]},{\"label\":\"R3\",\"type\":\"radio\"},{\"label\":\"Hidden\",\"type\":\"text\",\"hidden\":true}])",
+    "menu.update([{\"label\":\"Plain\",\"type\":\"text\",\"tooltip\":\"tip\"},{\"type\":\"separator\"},{\"label\":\"Check\",\"type\":\"checkbox\",\"checked\":true},{\"label\":\"R1\",\"type\":\"radio\",\"checked\":true},{\"label\":\"R2\",\"type\":\"radio\"},{\"label\":\"Sub\",\"type\":\"submenu\",\"submenu\":[{\"label\":\"Inner\",\"type\":\"text\",\"disabled\":true},{\"label\":\"S1\",\"type\":\"radio\"},{\"label\":\"S2\",\"type\":\"radio\",\"checked\":true}]},{\"label\":\"R3\",\"type\":\"radio\"},{\"label\":\"Hidden\",\"type\":\"text\",\"hidden\":true}])"
+  ],
+  "clone": [
+    {
+      "label": "Plain",
+      "type": "text",
+      "tooltip": "tip"
+    },
+    {
+      "type": "separator"
+    },
+    {
+      "label": "Check",
+      "type": "checkbox",
+      "checked": true
+    },
+    {
+      "label": "R1",
+      "type": "radio",
+      "checked": true
+    },
+    {
+      "label": "R2",
+      "type": "radio"
+    },
+    {
+      "label": "Sub",
+      "type": "submenu",
+      "submenu": [
+        {
+          "label": "Changed",
+          "type": "text",
+          "disabled": true
+        },
+        {
+          "label": "S1",
+          "type": "radio"
+        },
+        {
+          "label": "S2",
+          "type": "radio",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "label": "R3",
+      "type": "radio"
+    },
+    {
+      "label": "Hidden",
+      "type": "text",
+      "hidden": true
+    }
+  ],
+  "original": [
+    {
+      "label": "Plain",
+      "type": "text",
+      "tooltip": "tip"
+    },
+    {
+      "type": "separator"
+    },
+    {
+      "label": "Check",
+      "type": "checkbox",
+      "checked": true
+    },
+    {
+      "label": "R1",
+      "type": "radio",
+      "checked": true
+    },
+    {
+      "label": "R2",
+      "type": "radio"
+    },
+    {
+      "label": "Sub",
+      "type": "submenu",
+      "submenu": [
+        {
+          "label": "Inner",
+          "type": "text",
+          "disabled": true
+        },
+        {
+          "label": "S1",
+          "type": "radio"
+        },
+        {
+          "label": "S2",
+          "type": "radio",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "label": "R3",
+      "type": "radio"
+    },
+    {
+      "label": "Hidden",
+      "type": "text",
+      "hidden": true
+    }
+  ],
+  "radioGroups": {
+    "R1": [
+      "R1",
+      "R2"
+    ],
+    "R2": [
+      "R1",
+      "R2"
+    ],
+    "R3": [
+      "R3"
+    ],
+    "S1": [
+      "S1",
+      "S2"
+    ],
+    "S2": [
+      "S1",
+      "S2"
+    ]
+  }
+}

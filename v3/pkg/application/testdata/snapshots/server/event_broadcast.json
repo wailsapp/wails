@@ -1,0 +1,38 @@
+{
+  "emitted by a connected client": [
+    {
+      "name": "from-beta",
+      "data": "hello",
+      "sender": "browser-2"
+    },
+    {
+      "name": "from-beta",
+      "data": "hello",
+      "sender": "browser-2"
+    }
+  ],
+  "emitted by an unknown client": [
+    {
+      "name": "from-unknown",
+      "data": "hello"
+    },
+    {
+      "name": "from-unknown",
+      "data": "hello"
+    }
+  ],
+  "emitted in Go": [
+    {
+      "name": "from-go",
+      "data": {
+        "n": 1
+      }
+    },
+    {
+      "name": "from-go",
+      "data": {
+        "n": 1
+      }
+    }
+  ]
+}

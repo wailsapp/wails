@@ -1,0 +1,385 @@
+[
+  {
+    "name": "all",
+    "method": 0,
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": [
+        {
+          "Bounds": {
+            "Height": 1080,
+            "Width": 1920,
+            "X": 0,
+            "Y": 0
+          },
+          "ID": "mock-screen",
+          "IsPrimary": true,
+          "Name": "Mock Screen",
+          "PhysicalBounds": {
+            "Height": 1080,
+            "Width": 1920,
+            "X": 0,
+            "Y": 0
+          },
+          "PhysicalWorkArea": {
+            "Height": 1040,
+            "Width": 1920,
+            "X": 0,
+            "Y": 0
+          },
+          "Rotation": 0,
+          "ScaleFactor": 1,
+          "Size": {
+            "Height": 1080,
+            "Width": 1920
+          },
+          "WorkArea": {
+            "Height": 1040,
+            "Width": 1920,
+            "X": 0,
+            "Y": 0
+          },
+          "X": 0,
+          "Y": 0
+        },
+        {
+          "Bounds": {
+            "Height": 1080,
+            "Width": 1920,
+            "X": 1920,
+            "Y": 0
+          },
+          "ID": "second",
+          "IsPrimary": false,
+          "Name": "Second",
+          "PhysicalBounds": {
+            "Height": 1080,
+            "Width": 1920,
+            "X": 1920,
+            "Y": 0
+          },
+          "PhysicalWorkArea": {
+            "Height": 1040,
+            "Width": 1920,
+            "X": 1920,
+            "Y": 0
+          },
+          "Rotation": 0,
+          "ScaleFactor": 1,
+          "Size": {
+            "Height": 1080,
+            "Width": 1920
+          },
+          "WorkArea": {
+            "Height": 1040,
+            "Width": 1920,
+            "X": 1920,
+            "Y": 0
+          },
+          "X": 1920,
+          "Y": 0
+        }
+      ]
+    }
+  },
+  {
+    "name": "primary",
+    "method": 1,
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {
+        "Bounds": {
+          "Height": 1080,
+          "Width": 1920,
+          "X": 0,
+          "Y": 0
+        },
+        "ID": "mock-screen",
+        "IsPrimary": true,
+        "Name": "Mock Screen",
+        "PhysicalBounds": {
+          "Height": 1080,
+          "Width": 1920,
+          "X": 0,
+          "Y": 0
+        },
+        "PhysicalWorkArea": {
+          "Height": 1040,
+          "Width": 1920,
+          "X": 0,
+          "Y": 0
+        },
+        "Rotation": 0,
+        "ScaleFactor": 1,
+        "Size": {
+          "Height": 1080,
+          "Width": 1920
+        },
+        "WorkArea": {
+          "Height": 1040,
+          "Width": 1920,
+          "X": 0,
+          "Y": 0
+        },
+        "X": 0,
+        "Y": 0
+      }
+    }
+  },
+  {
+    "name": "current",
+    "method": 2,
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {
+        "Bounds": {
+          "Height": 1080,
+          "Width": 1920,
+          "X": 0,
+          "Y": 0
+        },
+        "ID": "mock-screen",
+        "IsPrimary": true,
+        "Name": "Mock Screen",
+        "PhysicalBounds": {
+          "Height": 1080,
+          "Width": 1920,
+          "X": 0,
+          "Y": 0
+        },
+        "PhysicalWorkArea": {
+          "Height": 1040,
+          "Width": 1920,
+          "X": 0,
+          "Y": 0
+        },
+        "Rotation": 0,
+        "ScaleFactor": 1,
+        "Size": {
+          "Height": 1080,
+          "Width": 1920
+        },
+        "WorkArea": {
+          "Height": 1040,
+          "Width": 1920,
+          "X": 0,
+          "Y": 0
+        },
+        "X": 0,
+        "Y": 0
+      },
+      "calls": [
+        "app.getCurrentWindowID()",
+        "window:main.getScreen()"
+      ]
+    }
+  },
+  {
+    "name": "by id",
+    "method": 3,
+    "args": "{\"id\":\"second\"}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {
+        "Bounds": {
+          "Height": 1080,
+          "Width": 1920,
+          "X": 1920,
+          "Y": 0
+        },
+        "ID": "second",
+        "IsPrimary": false,
+        "Name": "Second",
+        "PhysicalBounds": {
+          "Height": 1080,
+          "Width": 1920,
+          "X": 1920,
+          "Y": 0
+        },
+        "PhysicalWorkArea": {
+          "Height": 1040,
+          "Width": 1920,
+          "X": 1920,
+          "Y": 0
+        },
+        "Rotation": 0,
+        "ScaleFactor": 1,
+        "Size": {
+          "Height": 1080,
+          "Width": 1920
+        },
+        "WorkArea": {
+          "Height": 1040,
+          "Width": 1920,
+          "X": 1920,
+          "Y": 0
+        },
+        "X": 1920,
+        "Y": 0
+      }
+    }
+  },
+  {
+    "name": "by id unknown",
+    "method": 3,
+    "args": "{\"id\":\"nope\"}",
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid screens call: screen not found: nope"
+    }
+  },
+  {
+    "name": "by id missing",
+    "method": 3,
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid screens call: missing or invalid argument 'id'"
+    }
+  },
+  {
+    "name": "by index",
+    "method": 4,
+    "args": "{\"index\":1}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {
+        "Bounds": {
+          "Height": 1080,
+          "Width": 1920,
+          "X": 1920,
+          "Y": 0
+        },
+        "ID": "second",
+        "IsPrimary": false,
+        "Name": "Second",
+        "PhysicalBounds": {
+          "Height": 1080,
+          "Width": 1920,
+          "X": 1920,
+          "Y": 0
+        },
+        "PhysicalWorkArea": {
+          "Height": 1040,
+          "Width": 1920,
+          "X": 1920,
+          "Y": 0
+        },
+        "Rotation": 0,
+        "ScaleFactor": 1,
+        "Size": {
+          "Height": 1080,
+          "Width": 1920
+        },
+        "WorkArea": {
+          "Height": 1040,
+          "Width": 1920,
+          "X": 1920,
+          "Y": 0
+        },
+        "X": 1920,
+        "Y": 0
+      }
+    }
+  },
+  {
+    "name": "by index truncates",
+    "method": 4,
+    "args": "{\"index\":1.9}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {
+        "Bounds": {
+          "Height": 1080,
+          "Width": 1920,
+          "X": 1920,
+          "Y": 0
+        },
+        "ID": "second",
+        "IsPrimary": false,
+        "Name": "Second",
+        "PhysicalBounds": {
+          "Height": 1080,
+          "Width": 1920,
+          "X": 1920,
+          "Y": 0
+        },
+        "PhysicalWorkArea": {
+          "Height": 1040,
+          "Width": 1920,
+          "X": 1920,
+          "Y": 0
+        },
+        "Rotation": 0,
+        "ScaleFactor": 1,
+        "Size": {
+          "Height": 1080,
+          "Width": 1920
+        },
+        "WorkArea": {
+          "Height": 1040,
+          "Width": 1920,
+          "X": 1920,
+          "Y": 0
+        },
+        "X": 1920,
+        "Y": 0
+      }
+    }
+  },
+  {
+    "name": "by index out of range",
+    "method": 4,
+    "args": "{\"index\":7}",
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid screens call: screen not found at index: 7"
+    }
+  },
+  {
+    "name": "by index negative",
+    "method": 4,
+    "args": "{\"index\":-1}",
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid screens call: screen not found at index: -1"
+    }
+  },
+  {
+    "name": "by index string",
+    "method": 4,
+    "args": "{\"index\":\"1\"}",
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid screens call: missing or invalid argument 'index'"
+    }
+  },
+  {
+    "name": "by index missing",
+    "method": 4,
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid screens call: missing or invalid argument 'index'"
+    }
+  },
+  {
+    "name": "unknown",
+    "method": 99,
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid screens call: Unknown method: 99"
+    }
+  }
+]

@@ -14,6 +14,11 @@ import (
 // Exercise generation, release payload, tagged archive and push using only
 // isolated Git repositories, local bare remotes and a local HTTP server.
 func TestGeneratedNotesReachReleaseAndTag(t *testing.T) {
+	// The notes come from a Python script. Windows may offer a python3 that only points
+	// at the Microsoft Store, so the check runs it rather than looking it up.
+	if err := exec.Command("python3", "-c", "pass").Run(); err != nil {
+		t.Skipf("python3 does not run here (%v); the release notes need it", err)
+	}
 	script, err := filepath.Abs("../../scripts/generate-release-changelog.py")
 	if err != nil {
 		t.Fatal(err)
@@ -21,7 +26,7 @@ func TestGeneratedNotesReachReleaseAndTag(t *testing.T) {
 	for _, tagOnly := range []bool{false, true} {
 		name, version := "nightly", "v3.1.0-nightly.20261031"
 		if tagOnly {
-			name, version = "weekly", "v3.1.0"
+			name, version = "fortnightly", "v3.1.0"
 		}
 		t.Run(name, func(t *testing.T) {
 			cleanup, root := setupTestEnvironment(t)

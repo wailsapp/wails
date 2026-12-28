@@ -110,6 +110,9 @@ func validationSuggestion(validation *ValidationError) string {
 		return `use "simulator" or "device" for iOS targets`
 	}
 	if strings.HasSuffix(validation.Field, ".sign") {
+		if strings.Contains(validation.Detail, "signing is not enabled") {
+			return "add a signing block for this platform to wails.yaml, or set sign: false"
+		}
 		return "enable signing before requesting notarization"
 	}
 	if strings.Contains(validation.Detail, "requires an Android SDK") {

@@ -341,7 +341,7 @@ var ptrField = reflect.TypeOf(uintptr(0))
 
 // invokeForeignBlock calls an Objective-C block received FROM a framework
 // (e.g. a WebKit completion handler). objc.Block.Invoke only works for blocks
-// created by Go via objc.NewBlock, so we call the block's invoke function
+// created by Go, so we call the block's invoke function
 // pointer directly; it lives at offset 16 of the block literal on 64-bit
 // (isa 8 bytes, flags 4, reserved 4). The block itself is the implicit first
 // argument.

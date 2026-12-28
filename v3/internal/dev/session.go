@@ -27,6 +27,8 @@ type Options struct {
 	VitePort        int
 	Args            []string // nil inherits manifest defaults; empty clears them.
 	Output          *Output
+	// FreshRestart makes the next restart keep nothing of the app's state. It may be nil.
+	FreshRestart func()
 }
 type BuildResult struct {
 	Plan    pipeline.Plan
@@ -82,10 +84,21 @@ type Operations struct {
 	RestoreFrontend   func(context.Context, string, manifest.Config, int, string, string) (Process, error)
 	RestoreApp        func(context.Context, string, Process, string, int) (Process, error)
 	BackendChanged    func(BuildResult, string, string) bool
+	// PrepareReplacement runs before an app that must stop first is stopped, so what
+	// it holds can be handed to the build that replaces it. It may be nil.
+	PrepareReplacement func()
+	// RetireApp runs before the app a new build replaced is stopped, so what it holds
+	// can still be handed over if the new build has not asked for it yet. It may be nil.
+	RetireApp func()
 }
 
 func sessionProcessExit(ctx context.Context, name string, process Process) error {
 	if ctx.Err() != nil {
+		return nil
+	}
+	// Someone closed their application, which ends the session. A frontend server has no
+	// such reason to stop.
+	if name == "backend" && process.Err() == nil {
 		return nil
 	}
 	return processFailure(process, name, "exit", name+" process exited unexpectedly")
@@ -146,14 +159,28 @@ func Run(ctx context.Context, options Options, ops Operations) (resultErr error)
 	if host == "" {
 		host = "127.0.0.1"
 	}
-	if err := ops.CheckPort(host, port); err != nil {
-		return err
-	}
+	ops = withoutDisabledFrontend(ops)
 	scheme := "http"
 	if options.Secure {
 		scheme = "https"
 	}
 	frontendURL := scheme + "://" + net.JoinHostPort(host, strconv.Itoa(port))
+	if loaded.Config.Frontend.Disabled {
+		// Nothing listens, so there is no port to want and no address to give the app.
+		frontendURL = ""
+	} else if err := ops.CheckPort(host, port); err != nil {
+		return err
+	}
+
+	// The watcher comes first. A first build and start take most of a minute, an edit
+	// made meanwhile happens once and is never replayed, and the channel holds it until
+	// the loop below is there to act on it.
+	component, phase = "watcher", "start"
+	watches, err := ops.StartWatches(root, loaded.Config)
+	if err != nil {
+		return err
+	}
+	defer func() { watches.Stop() }()
 
 	component, phase = "build", "initial"
 	initialRun, err := ops.Build(sessionCtx, loaded, goos, goarch, frontendURL, port)
@@ -180,7 +207,9 @@ func Run(ctx context.Context, options Options, ops Operations) (resultErr error)
 			frontend.Stop(time.Duration(loaded.Config.Dev.GracePeriodMS) * time.Millisecond)
 		}
 	}()
-	output.Status(0, "frontend", "ready", "Frontend process started at "+frontendURL)
+	if !loaded.Config.Frontend.Disabled {
+		output.Status(0, "frontend", "ready", "Frontend process started at "+frontendURL)
+	}
 	binaryPath, err := ops.BinaryPath(root, initialRun, goos, goarch)
 	if err != nil {
 		return err
@@ -203,12 +232,6 @@ func Run(ctx context.Context, options Options, ops Operations) (resultErr error)
 			discard(app)
 		}
 	}()
-	component, phase = "watcher", "start"
-	watches, err := ops.StartWatches(root, loaded.Config)
-	if err != nil {
-		return err
-	}
-	defer func() { watches.Stop() }()
 	component, phase = "session", "running"
 	output.Status(0, "backend", "ready", "Backend built and started")
 	debounce := time.Duration(loaded.Config.Dev.DebounceMS) * time.Millisecond
@@ -261,7 +284,7 @@ func Run(ctx context.Context, options Options, ops Operations) (resultErr error)
 	}
 
 	controls := options.Controls
-	controller := sessionControls{Output: output, Rebuild: startRebuild, RestartFrontend: func() error {
+	controller := sessionControls{Output: output, Rebuild: startRebuild, Fresh: options.FreshRestart, RestartFrontend: func() error {
 		next, restartErr := restartSessionFrontend(sessionCtx, frontend, loaded.Config, frontendEndpoint{root: root, host: host, port: port, url: frontendURL}, ops)
 		frontend = next
 		if next == nil {
@@ -270,7 +293,7 @@ func Run(ctx context.Context, options Options, ops Operations) (resultErr error)
 		return restartErr
 	}}
 	if controls != nil {
-		output.Status(0, "session", "controls", devControlsHelp)
+		output.Status(0, "session", "controls", controller.help())
 	}
 	for {
 		select {
@@ -404,6 +427,9 @@ func Run(ctx context.Context, options Options, ops Operations) (resultErr error)
 					err = pathErr
 				} else {
 					if app.NeedsStopBeforeReplacement() {
+						if ops.PrepareReplacement != nil {
+							ops.PrepareReplacement()
+						}
 						stoppedApp = app
 						stoppedApp.Stop(time.Duration(loaded.Config.Dev.GracePeriodMS) * time.Millisecond)
 					}
@@ -446,6 +472,9 @@ func Run(ctx context.Context, options Options, ops Operations) (resultErr error)
 			if backendChanged {
 				oldApp := app
 				app = nextApp
+				if ops.RetireApp != nil && stoppedApp == nil {
+					ops.RetireApp()
+				}
 				oldApp.Stop(time.Duration(loaded.Config.Dev.GracePeriodMS) * time.Millisecond)
 				discard(oldApp)
 			}
@@ -499,6 +528,42 @@ func equalStrings(left, right []string) bool {
 
 func FrontendSessionChanged(current, next manifest.Config) bool {
 	return current.Frontend.Directory != next.Frontend.Directory || current.Frontend.PackageManager != next.Frontend.PackageManager || current.Frontend.DevCommand != next.Frontend.DevCommand || !equalStrings(current.Frontend.Dev, next.Frontend.Dev) || !maps.Equal(current.Frontend.Environment, next.Frontend.Environment)
+}
+
+// noFrontend stands in for the frontend of a project that has none, which keeps the
+// rest of the session from having to ask. It runs until the session stops it.
+type noFrontend struct {
+	done chan struct{}
+	once sync.Once
+}
+
+func (n *noFrontend) Done() <-chan struct{}            { return n.done }
+func (n *noFrontend) Stop(time.Duration)               { n.once.Do(func() { close(n.done) }) }
+func (n *noFrontend) Err() error                       { return nil }
+func (n *noFrontend) NeedsStopBeforeReplacement() bool { return false }
+
+// withoutDisabledFrontend starts nothing for a frontend the manifest disables.
+func withoutDisabledFrontend(ops Operations) Operations {
+	start, ready, restore := ops.StartFrontend, ops.WaitFrontendReady, ops.RestoreFrontend
+	ops.StartFrontend = func(root string, config manifest.Config, host string, port int, url string) (Process, error) {
+		if config.Frontend.Disabled {
+			return &noFrontend{done: make(chan struct{})}, nil
+		}
+		return start(root, config, host, port, url)
+	}
+	ops.WaitFrontendReady = func(ctx context.Context, process Process, address string, timeout time.Duration) error {
+		if _, none := process.(*noFrontend); none {
+			return nil
+		}
+		return ready(ctx, process, address, timeout)
+	}
+	ops.RestoreFrontend = func(ctx context.Context, root string, config manifest.Config, port int, url, host string) (Process, error) {
+		if config.Frontend.Disabled {
+			return &noFrontend{done: make(chan struct{})}, nil
+		}
+		return restore(ctx, root, config, port, url, host)
+	}
+	return ops
 }
 
 func discard(p Process) {

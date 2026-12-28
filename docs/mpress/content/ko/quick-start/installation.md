@@ -10,7 +10,7 @@ sourcePath: "quick-start/installation.md"
 @note{type="tip" title="요약 - 숙련된 개발자용"}
 ```bash
 # Install Go 1.26+, then:
-go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0
+go install github.com/wailsapp/wails/v3/cmd/wails3@latest
 wails3 setup   # Interactive setup wizard (experimental)
 ```
 
@@ -197,7 +197,7 @@ Wails를 설치한 후 `wails3 doctor` 명령을 실행하세요. 사용 중인 
 
 ### Wails CLI 설치
 ```bash
-go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0
+go install github.com/wailsapp/wails/v3/cmd/wails3@latest
 ```
 
 이 작업은 `wails3` 명령을 `~/go/bin`(Windows에서는 `%USERPROFILE%\go\bin`)에 설치합니다.

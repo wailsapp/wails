@@ -1,0 +1,14 @@
+windows a.ico: association-000
+darwin a.icns: association-000
+ios a.png: association-000.png
+linux a.png: association-000.png
+android a.png: association-000.png
+plan9 a.png: error file_associations["doc"]
+linux absent.png: error file_associations["doc"]
+windows a.png: error file_associations["doc"]
+darwin a.png: error file_associations["doc"]
+android/app/src/main/assets/association-000.png
+darwin/association-000.icns
+ios/xcode/main/association-000.png
+linux/association-000.png
+windows/association-000.ico

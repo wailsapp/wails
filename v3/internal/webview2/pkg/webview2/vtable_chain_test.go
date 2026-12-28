@@ -11,6 +11,7 @@ import (
 	"go/token"
 	"os"
 	"regexp"
+	"strconv"
 	"strings"
 	"testing"
 )
@@ -86,44 +87,13 @@ func slots(t *testing.T, all map[string]*vtblInfo, name string) int {
 	return n
 }
 
-var numberedName = regexp.MustCompile(`^(.*?)(_?)(\d+)Vtbl$`)
+var coreWebView2N = regexp.MustCompile(`^ICoreWebView2_(\d+)Vtbl$`)
 
-// expectedParent returns the vtable the given struct must embed, per the
-// WebView2 IDL inheritance (X -> X2 -> X3 ..., ICoreWebView2 -> _2 -> _3 ...).
-func expectedParent(name string) string {
-	m := numberedName.FindStringSubmatch(name)
-	if m == nil || name == "ICoreWebView2Vtbl" {
-		return "IUnknownVtbl"
-	}
-	base, us, k := m[1], m[2], m[3]
-	// ICoreWebView2EnvironmentOptions2..8 derive directly from IUnknown.
-	if strings.HasPrefix(base, "ICoreWebView2EnvironmentOptions") {
-		return "IUnknownVtbl"
-	}
-	if k == "1" {
-		return "IUnknownVtbl"
-	}
-	if k == "2" {
-		return base + "Vtbl"
-	}
-	n := 0
-	for _, c := range k {
-		n = n*10 + int(c-'0')
-	}
-	return base + us + itoa(n-1) + "Vtbl"
-}
-
-func itoa(n int) string {
-	if n == 0 {
-		return "0"
-	}
-	s := ""
-	for ; n > 0; n /= 10 {
-		s = string(rune('0'+n%10)) + s
-	}
-	return s
-}
-
+// TestVtableInheritanceChain checks that every vtable extends exactly one
+// other declared vtable, without cycles, so inherited slots keep their COM
+// index. Which parent each interface has comes from the IDL and is pinned by
+// the generator's determinism gate; here the ICoreWebView2_N chain, whose
+// layout is relied on most, is also checked explicitly.
 func TestVtableInheritanceChain(t *testing.T) {
 	all := parseVtbls(t)
 	if len(all) < 200 {
@@ -133,9 +103,27 @@ func TestVtableInheritanceChain(t *testing.T) {
 		if name == "IUnknownVtbl" {
 			continue
 		}
-		want := expectedParent(name)
-		if len(v.embeds) != 1 || v.embeds[0] != want {
-			t.Errorf("%s embeds %v, want exactly [%s]", name, v.embeds, want)
+		if len(v.embeds) != 1 || all[v.embeds[0]] == nil {
+			t.Errorf("%s embeds %v, want exactly one declared vtable", name, v.embeds)
+			continue
+		}
+		seen := map[string]bool{}
+		for current := name; current != "IUnknownVtbl"; current = all[current].embeds[0] {
+			if seen[current] || all[current] == nil || len(all[current].embeds) != 1 {
+				t.Errorf("%s has a broken inheritance chain at %s", name, current)
+				break
+			}
+			seen[current] = true
+		}
+		if m := coreWebView2N.FindStringSubmatch(name); m != nil {
+			n, _ := strconv.Atoi(m[1])
+			want := "ICoreWebView2_" + strconv.Itoa(n-1) + "Vtbl"
+			if n == 2 {
+				want = "ICoreWebView2Vtbl"
+			}
+			if v.embeds[0] != want {
+				t.Errorf("%s embeds %s, want %s", name, v.embeds[0], want)
+			}
 		}
 	}
 }
@@ -156,7 +144,7 @@ func TestICoreWebView2VtableSlots(t *testing.T) {
 	}
 	for n := 2; n <= 27; n++ {
 		total += added[n]
-		name := "ICoreWebView2_" + itoa(n) + "Vtbl"
+		name := "ICoreWebView2_" + strconv.Itoa(n) + "Vtbl"
 		if got := slots(t, all, name); got != total {
 			t.Errorf("%s has %d slots, want %d", name, got, total)
 		}

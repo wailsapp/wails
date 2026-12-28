@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "properties": [
+    {
+      "name": "chat.birds",
+      "type": "[]Bird",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "go": "ID"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "habitat",
+          "type": "string"
+        },
+        {
+          "name": "food",
+          "type": "string"
+        },
+        {
+          "name": "size",
+          "type": "string"
+        },
+        {
+          "name": "season",
+          "type": "string"
+        },
+        {
+          "name": "song",
+          "type": "string"
+        },
+        {
+          "name": "note",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "chat.busy",
+      "type": "bool"
+    },
+    {
+      "name": "chat.count",
+      "type": "string"
+    },
+    {
+      "name": "chat.draft",
+      "type": "string"
+    }
+  ],
+  "actions": [
+    "chat.chosen",
+    "chat.load",
+    "chat.send"
+  ],
+  "actionArgs": {
+    "chat.chosen": "Bird"
+  },
+  "slots": [
+    "chat.conversation"
+  ],
+  "structs": [
+    {
+      "name": "Bird",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "go": "ID"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "habitat",
+          "type": "string"
+        },
+        {
+          "name": "food",
+          "type": "string"
+        },
+        {
+          "name": "size",
+          "type": "string"
+        },
+        {
+          "name": "season",
+          "type": "string"
+        },
+        {
+          "name": "song",
+          "type": "string"
+        },
+        {
+          "name": "note",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Guide",
+      "fields": [
+        {
+          "name": "birds",
+          "type": "[]Bird"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1172 @@
+package fluidui
+
+import (
+	"html"
+	"strconv"
+	"strings"
+	"unicode"
+	"unicode/utf8"
+)
+
+// markdownBlockKind is the parsed block vocabulary. The viewer keeps the
+// syntax deliberately close to CommonMark's common subset rather than
+// implementing an HTML or JavaScript execution model.
+type markdownBlockKind uint8
+
+const (
+	markdownParagraph markdownBlockKind = iota
+	markdownHeading
+	markdownCode
+	markdownQuote
+	markdownList
+	markdownTable
+	markdownThematicBreak
+	markdownHTML
+)
+
+// markdownTableAlign is the column alignment declared by a pipe table's
+// delimiter row. The supported table subset is intentionally small: one header
+// row, a delimiter row, body rows separated by unescaped pipes, and inline
+// Markdown inside cells. There are no spans, captions, or nested block cells.
+type markdownTableAlign uint8
+
+const (
+	markdownTableLeft markdownTableAlign = iota
+	markdownTableCenter
+	markdownTableRight
+)
+
+type markdownTableCell struct {
+	text  string
+	spans []markdownInline
+}
+
+type markdownTableData struct {
+	header []markdownTableCell
+	rows   [][]markdownTableCell
+	align  []markdownTableAlign
+}
+
+type markdownInline struct {
+	text   string
+	bold   bool
+	italic bool
+	strike bool
+	code   bool
+	html   bool
+	image  bool
+	// imageSource is the untrusted destination of an image span. The viewer
+	// decides whether it can be loaded; an unsafe source still shows alt text.
+	imageSource string
+	link        string
+	// linkIndex is assigned after parsing so consecutive runs of the same
+	// link share one activation target.
+	linkIndex int
+}
+
+type markdownBlock struct {
+	kind             markdownBlockKind
+	level            int
+	text             string
+	spans            []markdownInline
+	lang             string
+	code             []string
+	ordered          bool
+	start            int
+	items            []markdownListItem
+	children         []markdownBlock
+	table            *markdownTableData
+	srcStart, srcEnd int
+	srcAvailable     bool
+}
+
+type markdownListItem struct {
+	blocks []markdownBlock
+	task   markdownTask
+}
+
+// markdownTask is a GitHub task list item's box: "- [ ] to do", "- [x] done".
+type markdownTask uint8
+
+const (
+	markdownNoTask markdownTask = iota
+	markdownTaskOpen
+	markdownTaskDone
+)
+
+// markdownTakeTask finds a task list marker as GitHub does: after the item's
+// blocks are parsed, at the start of its first block when that is a
+// paragraph, "[ ]", "[x]" or "[X]" then whitespace. Its text after the marker
+// stays paragraph text, so "- [ ] # x" is a task reading "# x", never a
+// heading. The marker comes off the paragraph.
+func markdownTakeTask(blocks []markdownBlock) markdownTask {
+	if len(blocks) == 0 || blocks[0].kind != markdownParagraph {
+		return markdownNoTask
+	}
+	text := blocks[0].text
+	if len(text) < 4 || text[0] != '[' || text[2] != ']' || (text[3] != ' ' && text[3] != '\t' && text[3] != '\n') {
+		return markdownNoTask
+	}
+	task := markdownTaskOpen
+	switch text[1] {
+	case ' ':
+	case 'x', 'X':
+		task = markdownTaskDone
+	default:
+		return markdownNoTask
+	}
+	rest := strings.TrimLeft(text[4:], " \t\n")
+	blocks[0].text, blocks[0].spans = rest, parseMarkdownInline(rest)
+	return task
+}
+
+type markdownLinkRef struct{ url, label string }
+
+type markdownDocument struct {
+	blocks []markdownBlock
+	links  []markdownLinkRef
+	tables []*markdownBlock
+	source string
+}
+
+func parseMarkdown(source string) markdownDocument {
+	source = normalizeMarkdownSource(source)
+	lines := strings.Split(source, "\n")
+	offsets := markdownLineOffsets(lines)
+	blocks := parseMarkdownBlocks(lines, offsets)
+	doc := markdownDocument{blocks: blocks, source: source}
+	doc.collectTables()
+	doc.indexLinks()
+	return doc
+}
+
+func (d *markdownDocument) collectTables() {
+	var visit func([]markdownBlock)
+	visit = func(blocks []markdownBlock) {
+		for i := range blocks {
+			block := &blocks[i]
+			if block.kind == markdownTable && block.table != nil {
+				d.tables = append(d.tables, block)
+			}
+			visit(block.children)
+			for j := range block.items {
+				visit(block.items[j].blocks)
+			}
+		}
+	}
+	visit(d.blocks)
+}
+
+func normalizeMarkdownSource(source string) string {
+	source = strings.ReplaceAll(source, "\r\n", "\n")
+	return strings.ReplaceAll(source, "\r", "\n")
+}
+
+func markdownLineOffsets(lines []string) []int {
+	offsets := make([]int, len(lines))
+	pos := 0
+	for i, line := range lines {
+		offsets[i] = pos
+		pos += len(line)
+		if i < len(lines)-1 {
+			pos++ // the newline separating source lines
+		}
+	}
+	return offsets
+}
+
+// parseMarkdownBlocks parses source lines. offsets is supplied for the original
+// document and nil for quote or list buffers that no longer map one-to-one to
+// source lines; in that case the enclosing block owns the source range.
+func parseMarkdownBlocks(lines []string, offsets []int) []markdownBlock {
+	var blocks []markdownBlock
+	appendBlock := func(block markdownBlock, start, next int) {
+		if offsets != nil && start >= 0 && start < len(offsets) {
+			end := min(next-1, len(lines)-1)
+			if end >= start {
+				block.srcStart = offsets[start]
+				block.srcEnd = offsets[end] + len(lines[end])
+				block.srcAvailable = true
+			}
+		}
+		blocks = append(blocks, block)
+	}
+	for i := 0; i < len(lines); {
+		line := lines[i]
+		if markdownBlank(line) {
+			i++
+			continue
+		}
+		start := i
+		indent := markdownIndent(line)
+		trimmed := strings.TrimSpace(line)
+		if indent >= 4 {
+			block, next := parseMarkdownIndentedCode(lines, i)
+			appendBlock(block, start, next)
+			i = next
+			continue
+		}
+		if char, count, info, ok := markdownFence(line); ok {
+			block, next := parseMarkdownFence(lines, i, char, count, info)
+			appendBlock(block, start, next)
+			i = next
+			continue
+		}
+		if level, text, ok := markdownATXHeading(line); ok {
+			appendBlock(markdownBlock{kind: markdownHeading, level: level, text: text, spans: parseMarkdownInline(text)}, start, i+1)
+			i++
+			continue
+		}
+		if markdownTableStart(lines, i) {
+			block, next := parseMarkdownTable(lines, i)
+			blocks = append(blocks, block)
+			i = next
+			continue
+		}
+		if i+1 < len(lines) {
+			underline := strings.TrimSpace(lines[i+1])
+			if markdownSetext(underline) && markdownIndent(lines[i+1]) <= 3 {
+				level := 2
+				if strings.HasPrefix(underline, "=") {
+					level = 1
+				}
+				appendBlock(markdownBlock{kind: markdownHeading, level: level, text: trimmed, spans: parseMarkdownInline(trimmed)}, start, i+2)
+				i += 2
+				continue
+			}
+		}
+		if markdownRule(trimmed) {
+			appendBlock(markdownBlock{kind: markdownThematicBreak}, start, i+1)
+			i++
+			continue
+		}
+		if markdownQuoteStart(line) {
+			block, next := parseMarkdownQuote(lines, i)
+			appendBlock(block, start, next)
+			i = next
+			continue
+		}
+		if marker, ok := markdownListMarker(line); ok {
+			block, next := parseMarkdownList(lines, i, marker.indent)
+			appendBlock(block, start, next)
+			i = next
+			continue
+		}
+		if markdownHTMLStart(trimmed) {
+			block, next := parseMarkdownHTMLBlock(lines, i)
+			appendBlock(block, start, next)
+			i = next
+			continue
+		}
+		block, next := parseMarkdownParagraph(lines, i)
+		appendBlock(block, start, next)
+		i = next
+	}
+	return blocks
+}
+
+func parseMarkdownParagraph(lines []string, start int) (markdownBlock, int) {
+	var parts []string
+	i := start
+	for i < len(lines) && !markdownBlank(lines[i]) {
+		if i > start && markdownStartsBlock(lines, i) {
+			break
+		}
+		parts = append(parts, strings.TrimLeft(lines[i], " \t"))
+		i++
+	}
+	text := strings.Join(parts, "\n")
+	return markdownBlock{kind: markdownParagraph, text: text, spans: parseMarkdownInline(text)}, i
+}
+
+// markdownTableStart reports whether two adjacent lines form the header and
+// delimiter row of the supported pipe-table subset. A table needs at least one
+// unescaped pipe and an identical cell count on both rows, so malformed input
+// such as "Foo\n---" stays a setext heading and separator mismatches stay text.
+func markdownTableStart(lines []string, start int) bool {
+	if start+1 >= len(lines) || markdownIndent(lines[start]) > 3 {
+		return false
+	}
+	header, ok := splitMarkdownTableRow(lines[start])
+	if !ok || len(header) == 0 {
+		return false
+	}
+	align, ok := parseMarkdownTableDelimiter(lines[start+1])
+	return ok && len(align) == len(header)
+}
+
+func parseMarkdownTable(lines []string, start int) (markdownBlock, int) {
+	headerText, _ := splitMarkdownTableRow(lines[start])
+	align, _ := parseMarkdownTableDelimiter(lines[start+1])
+	table := &markdownTableData{
+		header: makeMarkdownTableCells(headerText),
+		align:  align,
+	}
+	i := start + 2
+	for i < len(lines) {
+		line := lines[i]
+		if markdownBlank(line) || markdownTableInterrupt(line) {
+			break
+		}
+		texts, ok := splitMarkdownTableRow(line)
+		if !ok || len(texts) == 0 {
+			break
+		}
+		// GFM pads short rows and ignores cells beyond the delimiter's width.
+		row := make([]markdownTableCell, len(align))
+		for column := range row {
+			if column < len(texts) {
+				row[column] = makeMarkdownTableCell(texts[column])
+			}
+		}
+		table.rows = append(table.rows, row)
+		i++
+	}
+	var plain []string
+	for _, cell := range table.header {
+		plain = append(plain, cell.text)
+	}
+	for _, row := range table.rows {
+		for _, cell := range row {
+			plain = append(plain, cell.text)
+		}
+	}
+	return markdownBlock{kind: markdownTable, text: strings.Join(plain, " | "), table: table}, i
+}
+
+func makeMarkdownTableCells(texts []string) []markdownTableCell {
+	cells := make([]markdownTableCell, len(texts))
+	for i, text := range texts {
+		cells[i] = makeMarkdownTableCell(text)
+	}
+	return cells
+}
+
+func makeMarkdownTableCell(text string) markdownTableCell {
+	return markdownTableCell{text: text, spans: parseMarkdownInline(text)}
+}
+
+// markdownTableInterrupt reports block starts that end a table body even when
+// the line contains a pipe.
+func markdownTableInterrupt(line string) bool {
+	trimmed := strings.TrimSpace(line)
+	if markdownIndent(line) >= 4 || markdownQuoteStart(line) || markdownRule(trimmed) || markdownHTMLStart(trimmed) {
+		return true
+	}
+	if _, _, _, ok := markdownFence(line); ok {
+		return true
+	}
+	if _, _, ok := markdownATXHeading(line); ok {
+		return true
+	}
+	_, ok := markdownListMarker(line)
+	return ok
+}
+
+// splitMarkdownTableRow splits on unescaped pipes and removes one optional
+// leading or trailing pipe. Backslash escapes remain in the cell text so the
+// inline parser can turn "\|" into a literal pipe.
+func splitMarkdownTableRow(line string) ([]string, bool) {
+	if markdownIndent(line) > 3 {
+		return nil, false
+	}
+	line = strings.TrimSpace(line)
+	if line == "" {
+		return nil, false
+	}
+	var cells []string
+	start, pipes := 0, 0
+	for i := 0; i < len(line); i++ {
+		if line[i] == '\\' {
+			if i+1 < len(line) {
+				i++
+			}
+			continue
+		}
+		if line[i] == '|' {
+			cells = append(cells, line[start:i])
+			start = i + 1
+			pipes++
+		}
+	}
+	if pipes == 0 {
+		return nil, false
+	}
+	cells = append(cells, line[start:])
+	if len(cells) > 0 && strings.TrimSpace(cells[0]) == "" {
+		cells = cells[1:]
+	}
+	if len(cells) > 0 && strings.TrimSpace(cells[len(cells)-1]) == "" {
+		cells = cells[:len(cells)-1]
+	}
+	for i := range cells {
+		cells[i] = strings.TrimSpace(cells[i])
+	}
+	if len(cells) == 0 {
+		return nil, false
+	}
+	return cells, true
+}
+
+func parseMarkdownTableDelimiter(line string) ([]markdownTableAlign, bool) {
+	cells, ok := splitMarkdownTableRow(line)
+	if !ok || len(cells) == 0 {
+		return nil, false
+	}
+	align := make([]markdownTableAlign, len(cells))
+	for i, cell := range cells {
+		cell = strings.TrimSpace(cell)
+		left := strings.HasPrefix(cell, ":")
+		right := strings.HasSuffix(cell, ":")
+		core := strings.TrimSuffix(strings.TrimPrefix(cell, ":"), ":")
+		if core == "" {
+			return nil, false
+		}
+		for j := 0; j < len(core); j++ {
+			if core[j] != '-' {
+				return nil, false
+			}
+		}
+		switch {
+		case left && right:
+			align[i] = markdownTableCenter
+		case right:
+			align[i] = markdownTableRight
+		default:
+			align[i] = markdownTableLeft
+		}
+	}
+	return align, true
+}
+
+func parseMarkdownFence(lines []string, start int, char byte, count int, info string) (markdownBlock, int) {
+	block := markdownBlock{kind: markdownCode}
+	if fields := strings.Fields(info); len(fields) > 0 {
+		block.lang = fields[0]
+	}
+	i := start + 1
+	for i < len(lines) {
+		if closeChar, closeCount, _, ok := markdownFence(lines[i]); ok && closeChar == char && closeCount >= count && strings.TrimSpace(strings.TrimLeft(lines[i], " \t")[closeCount:]) == "" {
+			i++
+			break
+		}
+		block.code = append(block.code, stripMarkdownIndent(lines[i], markdownIndent(lines[start])))
+		i++
+	}
+	return block, i
+}
+
+func parseMarkdownIndentedCode(lines []string, start int) (markdownBlock, int) {
+	block := markdownBlock{kind: markdownCode}
+	i := start
+	for i < len(lines) {
+		if markdownBlank(lines[i]) {
+			block.code = append(block.code, "")
+			i++
+			continue
+		}
+		if markdownIndent(lines[i]) < 4 {
+			break
+		}
+		block.code = append(block.code, stripMarkdownIndent(lines[i], 4))
+		i++
+	}
+	// Trailing blank lines are separators, not code.
+	for len(block.code) > 0 && block.code[len(block.code)-1] == "" {
+		block.code = block.code[:len(block.code)-1]
+	}
+	return block, i
+}
+
+func parseMarkdownQuote(lines []string, start int) (markdownBlock, int) {
+	var inner []string
+	i := start
+	for i < len(lines) {
+		line := lines[i]
+		if markdownQuoteStart(line) {
+			rest := strings.TrimLeft(line, " \t")[1:]
+			if strings.HasPrefix(rest, " ") {
+				rest = rest[1:]
+			}
+			inner = append(inner, rest)
+			i++
+			continue
+		}
+		if markdownBlank(line) {
+			j := i + 1
+			for j < len(lines) && markdownBlank(lines[j]) {
+				j++
+			}
+			if j < len(lines) && markdownQuoteStart(lines[j]) {
+				inner = append(inner, "")
+				i = j
+				continue
+			}
+		}
+		break
+	}
+	return markdownBlock{kind: markdownQuote, children: parseMarkdownBlocks(inner, nil)}, i
+}
+
+func parseMarkdownList(lines []string, start, baseIndent int) (markdownBlock, int) {
+	first, _ := markdownListMarker(lines[start])
+	block := markdownBlock{kind: markdownList, ordered: first.ordered, start: first.number}
+	i := start
+	for i < len(lines) {
+		marker, ok := markdownListMarker(lines[i])
+		if !ok || marker.indent != baseIndent || marker.ordered != block.ordered {
+			break
+		}
+		item := markdownListItem{}
+		itemLines := []string{marker.text}
+		contentIndent := marker.contentIndent
+		i++
+		for i < len(lines) {
+			line := lines[i]
+			if markdownBlank(line) {
+				next := i + 1
+				for next < len(lines) && markdownBlank(lines[next]) {
+					next++
+				}
+				if next >= len(lines) {
+					break
+				}
+				if m, ok := markdownListMarker(lines[next]); ok && m.indent <= baseIndent {
+					break
+				}
+				// A blank line ends lazy continuation. Only indented content
+				// still belongs to this item.
+				if markdownIndent(lines[next]) < contentIndent {
+					break
+				}
+				itemLines = append(itemLines, "")
+				i++
+				continue
+			}
+			if next, ok := markdownListMarker(line); ok && next.indent <= baseIndent {
+				break
+			}
+			indent := markdownIndent(line)
+			if indent > baseIndent {
+				itemLines = append(itemLines, stripMarkdownIndent(line, contentIndent))
+				i++
+				continue
+			}
+			// Lazy paragraph continuation belongs to the item when it is not
+			// another block or list.
+			if !markdownStartsBlock(lines, i) {
+				itemLines = append(itemLines, strings.TrimLeft(line, " \t"))
+				i++
+				continue
+			}
+			break
+		}
+		item.blocks = parseMarkdownBlocks(itemLines, nil)
+		item.task = markdownTakeTask(item.blocks)
+		block.items = append(block.items, item)
+	}
+	return block, i
+}
+
+func parseMarkdownHTMLBlock(lines []string, start int) (markdownBlock, int) {
+	var raw []string
+	i := start
+	for i < len(lines) && !markdownBlank(lines[i]) {
+		raw = append(raw, lines[i])
+		i++
+	}
+	text := strings.Join(raw, "\n")
+	return markdownBlock{kind: markdownHTML, text: text, spans: []markdownInline{{text: text, html: true}}}, i
+}
+
+func markdownStartsBlock(lines []string, i int) bool {
+	line := lines[i]
+	if markdownBlank(line) {
+		return true
+	}
+	trimmed := strings.TrimSpace(line)
+	if markdownIndent(line) >= 4 || markdownQuoteStart(line) || markdownRule(trimmed) || markdownHTMLStart(trimmed) {
+		return true
+	}
+	if _, _, _, ok := markdownFence(line); ok {
+		return true
+	}
+	if _, _, ok := markdownATXHeading(line); ok {
+		return true
+	}
+	if _, ok := markdownListMarker(line); ok {
+		return true
+	}
+	if markdownTableStart(lines, i) {
+		return true
+	}
+	return false
+}
+
+type markdownMarker struct {
+	indent, contentIndent int
+	ordered               bool
+	number                int
+	text                  string
+}
+
+func markdownListMarker(line string) (markdownMarker, bool) {
+	indent := markdownIndent(line)
+	rest := stripMarkdownIndent(line, indent)
+	marker := markdownMarker{indent: indent}
+	if rest == "" {
+		return marker, false
+	}
+	switch rest[0] {
+	case '-', '+', '*':
+		if len(rest) < 2 || (rest[1] != ' ' && rest[1] != '\t') {
+			return marker, false
+		}
+		spaces := 1
+		for spaces < len(rest) && (rest[spaces] == ' ' || rest[spaces] == '\t') {
+			spaces++
+		}
+		marker.text = strings.TrimLeft(rest[spaces:], " \t")
+		marker.contentIndent = indent + spaces
+		return marker, true
+	}
+	digits := 0
+	for digits < len(rest) && rest[digits] >= '0' && rest[digits] <= '9' {
+		digits++
+	}
+	if digits == 0 || digits > 9 || digits >= len(rest) || (rest[digits] != '.' && rest[digits] != ')') {
+		return marker, false
+	}
+	if digits+1 >= len(rest) || (rest[digits+1] != ' ' && rest[digits+1] != '\t') {
+		return marker, false
+	}
+	number, err := strconv.Atoi(rest[:digits])
+	if err != nil {
+		return marker, false
+	}
+	spaces := digits + 1
+	for spaces < len(rest) && (rest[spaces] == ' ' || rest[spaces] == '\t') {
+		spaces++
+	}
+	marker.ordered, marker.number = true, number
+	marker.text = strings.TrimLeft(rest[spaces:], " \t")
+	marker.contentIndent = indent + spaces
+	return marker, true
+}
+
+func markdownATXHeading(line string) (int, string, bool) {
+	indent := markdownIndent(line)
+	if indent > 3 {
+		return 0, "", false
+	}
+	rest := stripMarkdownIndent(line, indent)
+	level := 0
+	for level < len(rest) && rest[level] == '#' {
+		level++
+	}
+	if level == 0 || level > 6 {
+		return 0, "", false
+	}
+	if level < len(rest) && rest[level] != ' ' && rest[level] != '\t' {
+		return 0, "", false
+	}
+	text := strings.TrimSpace(rest[level:])
+	// Closing hashes are optional and must be preceded by whitespace.
+	if end := len(text); end > 0 {
+		j := end
+		for j > 0 && text[j-1] == '#' {
+			j--
+		}
+		if j > 0 && (text[j-1] == ' ' || text[j-1] == '\t') {
+			text = strings.TrimSpace(text[:j])
+		} else if j == 0 {
+			text = ""
+		}
+	}
+	return level, text, true
+}
+
+func markdownSetext(line string) bool {
+	if line == "" {
+		return false
+	}
+	char := line[0]
+	if char != '=' && char != '-' {
+		return false
+	}
+	for i := 0; i < len(line); i++ {
+		if line[i] != char {
+			return false
+		}
+	}
+	return true
+}
+
+func markdownRule(line string) bool {
+	compact := strings.ReplaceAll(line, " ", "")
+	compact = strings.ReplaceAll(compact, "\t", "")
+	if len(compact) < 3 {
+		return false
+	}
+	char := compact[0]
+	if char != '-' && char != '*' && char != '_' {
+		return false
+	}
+	for i := 1; i < len(compact); i++ {
+		if compact[i] != char {
+			return false
+		}
+	}
+	return true
+}
+
+func markdownFence(line string) (byte, int, string, bool) {
+	indent := markdownIndent(line)
+	if indent > 3 {
+		return 0, 0, "", false
+	}
+	rest := stripMarkdownIndent(line, indent)
+	if len(rest) < 3 || (rest[0] != '`' && rest[0] != '~') {
+		return 0, 0, "", false
+	}
+	char := rest[0]
+	count := 0
+	for count < len(rest) && rest[count] == char {
+		count++
+	}
+	if count < 3 {
+		return 0, 0, "", false
+	}
+	return char, count, strings.TrimSpace(rest[count:]), true
+}
+
+func markdownQuoteStart(line string) bool {
+	return markdownIndent(line) <= 3 && strings.HasPrefix(stripMarkdownIndent(line, markdownIndent(line)), ">")
+}
+
+func markdownHTMLStart(line string) bool {
+	if !strings.HasPrefix(line, "<") || len(line) < 2 {
+		return false
+	}
+	rest := line[1:]
+	if strings.HasPrefix(rest, "http://") || strings.HasPrefix(rest, "https://") || strings.HasPrefix(rest, "mailto:") {
+		return false
+	}
+	first := rest[0]
+	return first == '/' || first == '!' || first == '?' || first >= 'A' && first <= 'Z' || first >= 'a' && first <= 'z'
+}
+
+func markdownBlank(line string) bool { return strings.TrimSpace(line) == "" }
+
+func markdownIndent(line string) int {
+	columns := 0
+	for _, r := range line {
+		switch r {
+		case ' ':
+			columns++
+		case '\t':
+			columns += 4
+		default:
+			return columns
+		}
+	}
+	return columns
+}
+
+func stripMarkdownIndent(line string, columns int) string {
+	for columns > 0 && line != "" {
+		switch line[0] {
+		case ' ':
+			line = line[1:]
+			columns--
+		case '\t':
+			line = line[1:]
+			columns -= 4
+		default:
+			return line
+		}
+	}
+	return line
+}
+
+// parseMarkdownInline turns inline Markdown into styled runs. Raw HTML is kept
+// as literal text and never becomes an executable or navigable element.
+func parseMarkdownInline(text string) []markdownInline {
+	var out []markdownInline
+	scanMarkdownInline(text, markdownInline{}, &out)
+	return out
+}
+
+func scanMarkdownInline(text string, style markdownInline, out *[]markdownInline) {
+	appendText := func(value string, current markdownInline) {
+		if value == "" {
+			return
+		}
+		if !current.code {
+			value = html.UnescapeString(value)
+		}
+		if n := len(*out); n > 0 && sameMarkdownStyle((*out)[n-1], current) && !strings.HasSuffix((*out)[n-1].text, "\n") {
+			(*out)[n-1].text += value
+			return
+		}
+		current.text = value
+		*out = append(*out, current)
+	}
+	flushBuffer := func() {}
+	_ = flushBuffer
+	var buffer strings.Builder
+	flush := func() {
+		if buffer.Len() > 0 {
+			appendText(buffer.String(), style)
+			buffer.Reset()
+		}
+	}
+	for i := 0; i < len(text); {
+		if text[i] == '\\' && i+1 < len(text) {
+			flush()
+			if text[i+1] == '\n' {
+				appendText("\n", style)
+			} else {
+				r, size := utf8.DecodeRuneInString(text[i+1:])
+				appendText(string(r), style)
+				i += size
+			}
+			i += 1
+			continue
+		}
+		if text[i] == '\n' {
+			flush()
+			if i >= 2 && text[i-1] == ' ' && text[i-2] == ' ' {
+				appendText("\n", style)
+			} else {
+				appendText(" ", style)
+			}
+			i++
+			continue
+		}
+		if text[i] == '`' {
+			run := 1
+			for i+run < len(text) && text[i+run] == '`' {
+				run++
+			}
+			if end := findMarkdownCodeClose(text, i+run, run); end >= 0 {
+				flush()
+				content := strings.ReplaceAll(text[i+run:end], "\n", " ")
+				if len(content) >= 2 && content[0] == ' ' && content[len(content)-1] == ' ' && strings.TrimSpace(content) != "" {
+					content = content[1 : len(content)-1]
+				}
+				code := style
+				code.code = true
+				appendText(content, code)
+				i = end + run
+				continue
+			}
+		}
+		if strings.HasPrefix(text[i:], "![") || text[i] == '[' {
+			image := strings.HasPrefix(text[i:], "![")
+			start := i
+			if image {
+				start++
+			}
+			if label, destination, end, ok := parseMarkdownLink(text, start); ok {
+				flush()
+				if image {
+					// Keep one marker so layout can reserve a box and paint the
+					// bitmap. The destination stays untrusted until the image
+					// loader validates it; alt text remains available for the
+					// loading and failure states.
+					marker := style
+					marker.image, marker.imageSource = true, destination
+					marker.text, marker.link = label, ""
+					*out = append(*out, marker)
+					i = end
+					continue
+				}
+				url, safe := safeMarkdownURL(destination)
+				inner := style
+				if safe {
+					inner.link = url
+				}
+				before := len(*out)
+				scanMarkdownInline(label, inner, out)
+				if len(*out) == before && label == "" {
+					appendText(destination, inner)
+				}
+				i = end
+				continue
+			}
+		}
+		if text[i] == '<' {
+			if end := strings.IndexByte(text[i:], '>'); end > 1 && !strings.ContainsAny(text[i+1:i+end], " \t\n") {
+				target := text[i+1 : i+end]
+				if url, safe := safeMarkdownURL(target); safe && (strings.Contains(target, "://") || strings.HasPrefix(strings.ToLower(target), "mailto:")) {
+					flush()
+					link := style
+					link.link = url
+					appendText(target, link)
+					i += end + 1
+					continue
+				}
+			}
+			end := strings.IndexByte(text[i:], '>')
+			if end > 0 {
+				flush()
+				literal := style
+				literal.html = true
+				appendText(text[i:i+end+1], literal)
+				i += end + 1
+				continue
+			}
+		}
+		if strings.HasPrefix(text[i:], "**") || strings.HasPrefix(text[i:], "__") {
+			delimiter := text[i : i+2]
+			if end := findMarkdownDelimiter(text, i+2, delimiter); end > i+2 {
+				flush()
+				strong := style
+				strong.bold = true
+				scanMarkdownInline(text[i+2:end], strong, out)
+				i = end + 2
+				continue
+			}
+		}
+		if strings.HasPrefix(text[i:], "~~") {
+			if end := findMarkdownDelimiter(text, i+2, "~~"); end > i+2 {
+				flush()
+				strike := style
+				strike.strike = true
+				scanMarkdownInline(text[i+2:end], strike, out)
+				i = end + 2
+				continue
+			}
+		}
+		if text[i] == '*' || text[i] == '_' {
+			char := text[i]
+			if char == '_' && intrawordUnderscore(text, i) {
+				buffer.WriteByte(char)
+				i++
+				continue
+			}
+			if end := findMarkdownSingleDelimiter(text, i+1, char); end > i+1 {
+				flush()
+				em := style
+				em.italic = true
+				scanMarkdownInline(text[i+1:end], em, out)
+				i = end + 1
+				continue
+			}
+		}
+		r, size := utf8.DecodeRuneInString(text[i:])
+		buffer.WriteRune(r)
+		i += size
+	}
+	flush()
+}
+
+func sameMarkdownStyle(a, b markdownInline) bool {
+	return a.bold == b.bold && a.italic == b.italic && a.strike == b.strike && a.code == b.code &&
+		a.html == b.html && a.image == b.image && a.imageSource == b.imageSource && a.link == b.link
+}
+
+func findMarkdownCodeClose(text string, start, run int) int {
+	for i := start; i < len(text); {
+		if text[i] != '`' {
+			i++
+			continue
+		}
+		count := 1
+		for i+count < len(text) && text[i+count] == '`' {
+			count++
+		}
+		if count == run {
+			return i
+		}
+		i += count
+	}
+	return -1
+}
+
+func findMarkdownDelimiter(text string, start int, delimiter string) int {
+	for i := start; i+len(delimiter) <= len(text); i++ {
+		if text[i] == '\\' {
+			i++
+			continue
+		}
+		if strings.HasPrefix(text[i:], delimiter) {
+			return i
+		}
+	}
+	return -1
+}
+
+func findMarkdownSingleDelimiter(text string, start int, char byte) int {
+	for i := start; i < len(text); i++ {
+		if text[i] == '\\' {
+			i++
+			continue
+		}
+		if text[i] != char {
+			continue
+		}
+		if i+1 < len(text) && text[i+1] == char {
+			i++
+			continue
+		}
+		if i > start {
+			return i
+		}
+	}
+	return -1
+}
+
+func intrawordUnderscore(text string, i int) bool {
+	before, after := rune(0), rune(0)
+	if i > 0 {
+		before, _ = utf8.DecodeLastRuneInString(text[:i])
+	}
+	if i+1 < len(text) {
+		after, _ = utf8.DecodeRuneInString(text[i+1:])
+	}
+	beforeWord := unicode.IsLetter(before) || unicode.IsDigit(before)
+	afterWord := unicode.IsLetter(after) || unicode.IsDigit(after)
+	return beforeWord && afterWord
+}
+
+// parseMarkdownLink reads "[label](destination "title")" beginning at the
+// opening bracket. It returns the end offset just past the closing parenthesis.
+func parseMarkdownLink(text string, start int) (label, destination string, end int, ok bool) {
+	if start >= len(text) || text[start] != '[' {
+		return "", "", start, false
+	}
+	depth, closeBracket := 1, -1
+	for i := start + 1; i < len(text); i++ {
+		if text[i] == '\\' {
+			i++
+			continue
+		}
+		switch text[i] {
+		case '[':
+			depth++
+		case ']':
+			depth--
+			if depth == 0 {
+				closeBracket = i
+			}
+		}
+		if closeBracket >= 0 {
+			break
+		}
+	}
+	if closeBracket < 0 || closeBracket+1 >= len(text) || text[closeBracket+1] != '(' {
+		return "", "", start, false
+	}
+	label = text[start+1 : closeBracket]
+	depth, closeParen := 1, -1
+	for i := closeBracket + 2; i < len(text); i++ {
+		if text[i] == '\\' {
+			i++
+			continue
+		}
+		switch text[i] {
+		case '(':
+			depth++
+		case ')':
+			depth--
+			if depth == 0 {
+				closeParen = i
+			}
+		}
+		if closeParen >= 0 {
+			break
+		}
+	}
+	if closeParen < 0 {
+		return "", "", start, false
+	}
+	inside := strings.TrimSpace(text[closeBracket+2 : closeParen])
+	if inside == "" {
+		return "", "", start, false
+	}
+	if strings.HasPrefix(inside, "<") {
+		if close := strings.IndexByte(inside, '>'); close > 0 {
+			destination = inside[1:close]
+			return label, destination, closeParen + 1, true
+		}
+	}
+	fields := strings.Fields(inside)
+	destination = fields[0]
+	return label, destination, closeParen + 1, true
+}
+
+func safeMarkdownURL(raw string) (string, bool) {
+	raw = strings.TrimSpace(raw)
+	if raw == "" || strings.ContainsAny(raw, "\x00\r\n\t") {
+		return "", false
+	}
+	if strings.HasPrefix(raw, "#") || strings.HasPrefix(raw, "/") || strings.HasPrefix(raw, "./") || strings.HasPrefix(raw, "../") {
+		return raw, true
+	}
+	lower := strings.ToLower(raw)
+	for _, scheme := range []string{"javascript:", "data:", "vbscript:", "file:"} {
+		if strings.HasPrefix(lower, scheme) {
+			return "", false
+		}
+	}
+	if colon := strings.IndexByte(raw, ':'); colon > 0 {
+		if scheme := lower[:colon]; scheme != "http" && scheme != "https" && scheme != "mailto" {
+			return "", false
+		}
+	}
+	return raw, true
+}
+
+// indexLinks assigns activation targets in document order. Consecutive spans
+// with the same link share one target; the same URL later is a separate target.
+func (d *markdownDocument) indexLinks() {
+	previousURL := ""
+	previousIndex := -1
+	var visit func([]markdownBlock)
+	visit = func(blocks []markdownBlock) {
+		for bi := range blocks {
+			block := &blocks[bi]
+			indexSpans := func(spans []markdownInline) {
+				for si := range spans {
+					span := &spans[si]
+					span.linkIndex = -1
+					if span.link == "" {
+						previousURL, previousIndex = "", -1
+						continue
+					}
+					if previousIndex < 0 || span.link != previousURL {
+						previousURL = span.link
+						previousIndex = len(d.links)
+						d.links = append(d.links, markdownLinkRef{url: span.link})
+					}
+					span.linkIndex = previousIndex
+					d.links[previousIndex].label += span.text
+				}
+			}
+			indexSpans(block.spans)
+			if block.table != nil {
+				for ci := range block.table.header {
+					indexSpans(block.table.header[ci].spans)
+				}
+				for ri := range block.table.rows {
+					for ci := range block.table.rows[ri] {
+						indexSpans(block.table.rows[ri][ci].spans)
+					}
+				}
+			}
+			visit(block.children)
+			for ii := range block.items {
+				visit(block.items[ii].blocks)
+			}
+		}
+	}
+	visit(d.blocks)
+	for i := range d.links {
+		d.links[i].label = strings.Join(strings.Fields(d.links[i].label), " ")
+		if d.links[i].label == "" {
+			d.links[i].label = d.links[i].url
+		}
+	}
+}

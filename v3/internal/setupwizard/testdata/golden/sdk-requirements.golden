@@ -1,0 +1,11 @@
+  Android SDK installed=false not_installed | Required for Android source builds; configure ANDROID_HOME and ANDROID_NDK_HOME
+  Android NDK installed=false not_installed | Required for Android source builds; configure ANDROID_HOME and ANDROID_NDK_HOME
+  Android SDK installed=true installed | Required for Android source builds; configure ANDROID_HOME and ANDROID_NDK_HOME
+  Android NDK installed=true installed | Required for Android source builds; configure ANDROID_HOME and ANDROID_NDK_HOME
+---
+  gtk4 development files installed=true installed | Native CGo GUI compilation for linux/amd64
+  webkitgtk-6.0 development files installed=false not_installed | Native CGo GUI compilation for linux/amd64
+---
+  gtk+-3.0 development files installed=false not_installed | Native CGo GUI compilation for linux/amd64
+  webkit2gtk-4.1 development files installed=false not_installed | Native CGo GUI compilation for linux/amd64
+---

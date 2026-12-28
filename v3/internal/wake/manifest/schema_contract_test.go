@@ -452,6 +452,9 @@ func TestEjectionCoversEveryPlatformSchemaField(t *testing.T) {
 		BackgroundModes: []string{"audio"}, VersionName: "1.0", VersionCode: 7, MinimumSDK: 24, TargetSDK: 35,
 	}
 	doc.Targets.Windows, doc.Targets.Darwin, doc.Targets.Linux, doc.Targets.IOS, doc.Targets.Android = all, all, all, all, all
+	for _, name := range []string{"windows", "darwin", "linux", "ios", "android"} {
+		*packageFormatsByName(&doc.Package, name) = []string{"chosen"}
+	}
 	signing := SigningPlatform{Enabled: true, Identity: "identity", Certificate: "certificate", Thumbprint: "thumbprint", TimestampServer: "timestamp", Entitlements: "entitlements", ProvisioningProfile: "profile", KeyAlias: "alias", Credential: "credential", Notarize: true, NotarizationCredential: "notary"}
 	doc.Signing.Windows, doc.Signing.Darwin, doc.Signing.Linux, doc.Signing.IOS, doc.Signing.Android = signing, signing, signing, signing, signing
 
@@ -492,7 +495,7 @@ func TestEjectionCoversEveryPackageSchemaField(t *testing.T) {
 			raw := PackageFormat{
 				RuntimeRoot: "linux-root", RuntimePath: "runtime", GTKVersion: 3,
 				Defines: map[string]string{"EXAMPLE": "value"}, UpdateInfo: "zsync|https://example.test/app.zsync", Checksum: true,
-				Format: format, InstallScope: "user", Publisher: "CN=Publisher", Manifest: "manifest",
+				Format: format, InstallScope: "user", Language: "Welsh", License: "eula.txt", Directory: "Acme", Shortcuts: "desktop", Compression: "lzma", WebView2: "skip", Publisher: "CN=Publisher", Manifest: "manifest",
 				Background: "background", VolumeIcon: "volume", FileIcon: "file", Files: map[string]string{"License": "LICENSE"},
 				WindowWidth: 640, WindowHeight: 480, Icon: "icon", DesktopEntry: "application.desktop",
 				Categories: []string{"Utility"}, Maintainer: "Maintainer", Section: "utils", Dependencies: []string{"dependency"},

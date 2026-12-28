@@ -33,6 +33,7 @@ toolchain) and loaded by a small Java host (`MainActivity` + `WailsBridge`).
 | Window geometry (SetSize/SetPosition/Minimize/...) | Intentional no-ops (apps are fullscreen) |
 | Menus, system tray | Intentional no-ops |
 | Multiple windows | ⚠️ Only the first window is displayed |
+| FluidUI windows (`NewFluidUIWindow`, FluidUI projects) | ✅ OpenGL ES, touch and the input method, see [FluidUI windows](#fluidui-windows) |
 | Emulator + device builds | ✅ emulator: `wails3 task android:run` / `android:deploy-emulator`; physical device: `android:run:device` / `android:deploy-device` |
 | Release signing | ✅ Debug keystore by default; real keystore via env vars |
 | Play Store submission pipeline | ⚠️ Sign a release APK/AAB with your own keystore (see below) |
@@ -200,6 +201,58 @@ OS signals surface as typed application events: `events.Android.BatteryChanged`,
 `app.Event.OnApplicationEvent(events.Common.BatteryChanged, …)` and read the
 payload (battery level, network type, dark-mode flag, …) from the event
 context. The `mobile` example forwards these to its frontend as `sys:*` events.
+
+## FluidUI windows
+
+A native toolkit project (`wails3 init -t fluid-starter`, or any app built on
+`pkg/fluidui/window`) runs on Android from the same `main.go`. Build and run it with
+Wake:
+
+```bash
+wails3 build --targets android/arm64      # APK/AAB in bin/
+wails3 run --target android/arm64         # build, install on the emulator or device, launch, stream logcat
+```
+
+- The first FluidUI window replaces the WebView with `FluidUIView`, a
+  `GLSurfaceView` the Go side draws in with OpenGL ES 3, on its rendering
+  thread. A frame is drawn when something changes or animates, paced by the
+  display; an idle window draws nothing.
+- The content stays clear of the system bars and display cutouts. The area
+  around it and the system bars take the content's page colour, with light or
+  dark bar icons to suit it. From Android 15 the bars are transparent over it.
+- Touches reach the toolkit as touches: tap, drag and scroll. The focused text
+  field is edited with Android's own text controls, through an `EditText` laid
+  out as the toolkit lays out the text it draws: the caret, the selection and
+  its handles, the toolbar, the keyboard and its suggestions are Android's. The
+  magnifier shows from Android 9. The field is kept above the keyboard.
+- A hardware keyboard reaches the content, including every key Ebitengine
+  knows, modifiers and shortcuts. A mouse or trackpad moves the pointer,
+  so things show their hover, and its buttons and wheel are a mouse's.
+- Copy and paste use the system clipboard. Android answers a read only while
+  the app has the focus, which a paste always has.
+- The content follows dark mode, the contrast setting (Android 14 and later), removed
+  animations, the font size, the language and region, the 24-hour clock and the
+  system accent colour (Android 12 and later), as they change.
+- Back with a FluidUI window moves the app to the background, as Home does. The
+  activity is not restarted for configuration changes (rotation, dark mode,
+  font size, locale, keyboard, density); the window adapts. When Android does
+  end the activity and later makes a new one in the same process (for example
+  with "Don't keep activities", or a change not listed), the new activity
+  joins the running application, which starts once per process, and shows its
+  FluidUI window again. Web applications join the running application the same way.
+- TalkBack reads the content: its text, fields, buttons, checkboxes, sliders
+  and scroll areas, with their states, in reading order. Exploring by touch,
+  moving between items, double-tapping to activate, editing text, adjusting
+  sliders and scrolling work, and the content's announcements are spoken.
+- Files dragged in from another application, such as the other side of a split
+  screen, are copied into the app's cache and given to the content
+  (`DropFiles`), where it takes them.
+- The OpenGL ES context is kept while the activity is paused, and the window
+  resumes as it was. What the window has on the GPU is also saved as the
+  activity pauses, so a context Android takes away, or the new context of an
+  activity Android recreates, is given it back and the window goes on.
+- Window geometry, cursors, menus and multiple windows do nothing, as for web
+  windows. Embedded system web views are not yet bridged.
 
 ## Porting an existing desktop app
 

@@ -1,0 +1,74 @@
+package fixture importsApp=false
+ doc=["// Package fixture exercises the collector." "//" "//wails:include static.js" "//wails:include j*:static.js" "//wails:include missing-*.js" "//wails:include xx:static.js" "//wails:inject export const injected = 1;" "//wails:inject t*:export const tsOnly = 1;" "//wails:inject zz:never"]
+includes ["static.js <- static.js"]
+injections ["export const injected = 1;" "export const tsOnly = 1;"]
+index empty=false exportedServices=true exportedModels=true
+stats 1 1 6 1 9
+service Service internal=false hasInternalMethods=true empty=false injections=["export const fromService = true;"]
+  method BadID id=774885863 fqn=.Service.BadID internal=false abstract=false doc=["//wails:id nope"]
+  method Declared id=1479333141 fqn=.Service.Declared internal=false abstract=true
+    param "" int blank=true variadic=false
+    result string
+  method Greet id=4010681600 fqn=.Service.Greet internal=false abstract=false doc=["// Greet takes a context."]
+    param "name" string blank=false variadic=false
+    param "_" int blank=true variadic=false
+    param "rest" fixture.Person blank=false variadic=true
+    result fixture.Box[fixture.Colour, int]
+  method Hidden id=2763242999 fqn=.Service.Hidden internal=true abstract=false doc=["//wails:internal"]
+  method Numbered id=42 fqn=.Service.Numbered internal=false abstract=false doc=["//wails:id 42"]
+    param "" fixture.Text blank=true variadic=false
+    param "" *fixture.Custom blank=true variadic=false
+    result int
+    result fixture.Secret
+  method Promoted id=3032890227 fqn=.Service.Promoted internal=false abstract=false doc=["// Promoted is promoted to Service."]
+model Abstract alias=false internal=false type=interface{Declared(int) (string, error)} typeparams=[]
+  predicates {IsJSONMarshaler:0 MaybeJSONMarshaler:0 IsTextMarshaler:0 MaybeTextMarshaler:0 IsMapKey:false IsTypeParam:false IsStringAlias:false IsNumberAlias:false IsClass:false IsAny:true}
+model Alias alias=true internal=false type=fixture.Person typeparams=[] doc=["// Alias is a true alias."]
+  predicates {IsJSONMarshaler:0 MaybeJSONMarshaler:0 IsTextMarshaler:0 MaybeTextMarshaler:0 IsMapKey:false IsTypeParam:false IsStringAlias:false IsNumberAlias:false IsClass:true IsAny:false}
+model Base alias=false internal=false type=<nil> typeparams=[]
+  predicates {IsJSONMarshaler:0 MaybeJSONMarshaler:0 IsTextMarshaler:0 MaybeTextMarshaler:0 IsMapKey:false IsTypeParam:false IsStringAlias:false IsNumberAlias:false IsClass:true IsAny:false}
+  field[0] Created json="created" type=time.Time optional=false quoted=false blank=false
+  field[1] Raw json="raw" type=json.RawMessage optional=true quoted=false blank=false
+  import encoding/json => json$0 ../../../../../../../../../encoding/json
+model Box alias=false internal=false type=<nil> typeparams=[T _]
+  predicates {IsJSONMarshaler:0 MaybeJSONMarshaler:0 IsTextMarshaler:0 MaybeTextMarshaler:0 IsMapKey:false IsTypeParam:false IsStringAlias:false IsNumberAlias:false IsClass:true IsAny:false}
+  field[0] Value json="Value" type=T optional=false quoted=false blank=false
+model Colour alias=false internal=false type=string typeparams=[]
+  predicates {IsJSONMarshaler:0 MaybeJSONMarshaler:0 IsTextMarshaler:0 MaybeTextMarshaler:0 IsMapKey:true IsTypeParam:false IsStringAlias:true IsNumberAlias:false IsClass:false IsAny:false}
+  value[0][0] Red=red decl spec doc=["// Red doc." "// red trailing"]
+  value[0][1] Green=green decl spec
+  value[0][2] black=black decl spec
+model Custom alias=false internal=false type=any typeparams=[]
+  predicates {IsJSONMarshaler:0 MaybeJSONMarshaler:2 IsTextMarshaler:0 MaybeTextMarshaler:0 IsMapKey:false IsTypeParam:false IsStringAlias:false IsNumberAlias:false IsClass:false IsAny:true}
+model ID alias=false internal=false type=int64 typeparams=[] doc=["// ID is a numeric alias type."]
+  predicates {IsJSONMarshaler:0 MaybeJSONMarshaler:0 IsTextMarshaler:0 MaybeTextMarshaler:0 IsMapKey:true IsTypeParam:false IsStringAlias:false IsNumberAlias:true IsClass:false IsAny:false}
+model Person alias=false internal=false type=<nil> typeparams=[]
+  predicates {IsJSONMarshaler:0 MaybeJSONMarshaler:0 IsTextMarshaler:0 MaybeTextMarshaler:0 IsMapKey:false IsTypeParam:false IsStringAlias:false IsNumberAlias:false IsClass:true IsAny:false}
+  field[0] Created json="created" type=time.Time optional=false quoted=false blank=false
+  field[1] Raw json="raw" type=json.RawMessage optional=true quoted=false blank=false
+  field[2] V json="V" type=int optional=false quoted=false blank=false
+  field[3] Name json="name" type=string optional=false quoted=false blank=false doc=["// Name doc."]
+  field[4] Nick json="nick" type=*string optional=true quoted=false blank=false doc=["// trailing"]
+  field[5] Age json="Age" type=int optional=false quoted=true blank=false
+  field[6] Zero json="zero" type=int optional=true quoted=false blank=false
+  field[7] Dash json="-" type=int optional=false quoted=false blank=false
+  field[8] Bad json="bad name!" type=int optional=false quoted=false blank=false
+  field[9] A json="A" type=bool optional=false quoted=false blank=false
+  field[9] B json="B" type=bool optional=false quoted=false blank=false
+  field[10] Favour json="Favour" type=fixture.Colour optional=false quoted=false blank=false
+  field[11] Levels json="Levels" type=map[dep.Level][]fixture.ID optional=false quoted=false blank=false
+  field[12] Inline json="Inline" type=struct{X float64; Y float64} optional=false quoted=false blank=false
+  field[13] Friends json="Friends" type=[]*fixture.Person optional=false quoted=false blank=false
+  field[14] Anything json="Anything" type=any optional=false quoted=false blank=false
+  import encoding/json => json$0 ../../../../../../../../../encoding/json
+  import github.com/wailsapp/wails/v3/internal/generator/collect/testdata/fixture/dep => dep$0 ./dep
+model Text alias=false internal=false type=string typeparams=[]
+  predicates {IsJSONMarshaler:0 MaybeJSONMarshaler:0 IsTextMarshaler:2 MaybeTextMarshaler:2 IsMapKey:true IsTypeParam:false IsStringAlias:true IsNumberAlias:false IsClass:false IsAny:false}
+model Secret alias=false internal=true type=<nil> typeparams=[] doc=["//wails:internal"]
+  predicates {IsJSONMarshaler:0 MaybeJSONMarshaler:0 IsTextMarshaler:0 MaybeTextMarshaler:0 IsMapKey:false IsTypeParam:false IsStringAlias:false IsNumberAlias:false IsClass:true IsAny:false}
+  field[0] V json="V" type=int optional=false quoted=false blank=false
+error: testdata/fixture/doc.go:6:1: in `wails:include` directive: invalid condition code 'xx': expected format is '(*|j|t)(*|c|i)'
+error: testdata/fixture/doc.go:9:1: in `wails:inject` directive: invalid condition code 'zz': expected format is '(*|j|t)(*|c|i)'
+error: testdata/fixture/fixture.go:111:1: invalid value 'nope' in `wails:id` directive: expected a valid uint32 value
+error: testdata/fixture/fixture.go:95:1: in `wails:inject` directive: invalid condition code 'qq': expected format is '(*|j|t)(*|c|i)'
+warning: testdata/fixture/doc.go:5:1: pattern 'missing-*.js' in `wails:include` directive matched no files

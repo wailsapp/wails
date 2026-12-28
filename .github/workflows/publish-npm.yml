@@ -11,7 +11,7 @@ on:
       - 'v3/internal/version/version.txt'
       - '.github/workflows/publish-npm.yml'
     # Publishing is driven by the release tag so the package is built from
-    # exactly the released commit (a weekly is cut from an older green SHA, not
+    # exactly the released commit (a fortnightly is cut from an older green SHA, not
     # master HEAD). Runtime version == Wails version == version.txt at the tag.
     # NOTE: tags pushed with github.token do not trigger workflows; the release
     # tool needs WAILS_REPO_TOKEN for this to fire.
@@ -211,7 +211,7 @@ jobs:
       - name: Resolve npm dist-tag
         id: dist-tag
         # Same policy function the release tool uses for the GitHub flags:
-        # weekly (vX.Y.0) and hotfix (vX.Y.N) -> latest, nightly (vX.Y.0-nightly.DATE) -> nightly, pre-GA -> latest.
+        # fortnightly (vX.Y.0) and hotfix (vX.Y.N) -> latest, nightly (vX.Y.0-nightly.DATE) -> nightly, pre-GA -> latest.
         env:
           OVERRIDE: ${{ inputs.dist_tag }}
           VERSION: ${{ steps.bump-version.outputs.version }}

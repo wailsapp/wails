@@ -1,0 +1,16 @@
+apt installed: false version="stale" err=exec: "apt": executable file not found in $PATH
+apt available: false version="stale" err=exec: "apt": executable file not found in $PATH
+dnf installed: false version="stale" err=exec: "dnf": executable file not found in $PATH
+dnf available: false version="stale" err=exec: "dnf": executable file not found in $PATH
+emerge installed: false version="stale" err=exec: "emerge": executable file not found in $PATH
+emerge available: false version="stale" err=exec: "emerge": executable file not found in $PATH
+eopkg installed: false version="stale" err=exec: "eopkg": executable file not found in $PATH
+eopkg available: false version="" err=exec: "eopkg": executable file not found in $PATH
+nix installed: false version="stale" err=<nil>
+nix available: false version="stale" err=<nil>
+pacman installed: false version="stale" err=exec: "pacman": executable file not found in $PATH
+pacman available: false version="stale" err=exec: "pacman": executable file not found in $PATH
+xbps installed: false version="stale" err=<nil>
+xbps available: false version="stale" err=<nil>
+zypper installed: false version="stale" err=exec: "zypper": executable file not found in $PATH
+zypper available: false version="stale" err=exec: "zypper": executable file not found in $PATH

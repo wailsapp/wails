@@ -1,0 +1,43 @@
+{
+  "calls": [
+    "window:main.setTitle(\"Changed\")",
+    "window:main.setSize(640, 480)",
+    "window:main.setAlwaysOnTop(true)",
+    "window:main.setMinSize(100, 100)",
+    "window:main.setMaxSize(1000, 900)",
+    "window:main.setMinSize(0, 0)",
+    "window:main.setMaxSize(0, 0)",
+    "window:main.fullscreen()",
+    "window:main.setMinSize(100, 100)",
+    "window:main.setMaxSize(1000, 900)",
+    "window:main.unfullscreen()",
+    "window:main.hide()",
+    "window:main.show()"
+  ],
+  "state": {
+    "Title": "Changed",
+    "URL": "/",
+    "HTML": "",
+    "X": 0,
+    "Y": 0,
+    "Width": 640,
+    "Height": 480,
+    "MinWidth": 100,
+    "MinHeight": 100,
+    "MaxWidth": 1000,
+    "MaxHeight": 900,
+    "Zoom": 1,
+    "Visible": true,
+    "Focused": false,
+    "Minimised": false,
+    "Maximised": false,
+    "Fullscreen": false,
+    "Frameless": false,
+    "AlwaysOnTop": true,
+    "Resizable": true,
+    "Enabled": true,
+    "ContentProtected": false,
+    "IgnoreMouseEvents": false,
+    "Destroyed": false
+  }
+}

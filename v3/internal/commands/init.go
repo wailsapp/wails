@@ -1,8 +1,11 @@
 package commands
 
 import (
+	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
+	"io/fs"
 	"net/url"
 	"os"
 	"path/filepath"
@@ -14,6 +17,7 @@ import (
 	"github.com/wailsapp/wails/v3/internal/features"
 	"github.com/wailsapp/wails/v3/internal/flags"
 	"github.com/wailsapp/wails/v3/internal/git"
+	"github.com/wailsapp/wails/v3/internal/modulename"
 	"github.com/wailsapp/wails/v3/internal/setupwizard"
 	"github.com/wailsapp/wails/v3/internal/templates"
 	"github.com/wailsapp/wails/v3/internal/term"
@@ -21,6 +25,10 @@ import (
 )
 
 var DisableFooter bool
+
+// FooterNotice is a warning for main to print as the last line of output, after the
+// footer, so that it is the thing a person reads last.
+var FooterNotice string
 
 // See https://github.com/git/git/blob/master/Documentation/urls.adoc
 var (
@@ -202,7 +210,13 @@ func Init(options *flags.Init) error {
 }
 
 func initWithWizard(options *flags.Init, runWizard func(*flags.Init) (*setupwizard.WakeSetupConfig, error)) error {
+	options.TemplateName = templates.CanonicalName(options.TemplateName)
 	if options.List {
+		if options.JSON {
+			// Tools read this, so nothing may surround it.
+			DisableFooter = true
+			return printTemplatesJSON(os.Stdout)
+		}
 		term.Header("Available templates")
 		return printTemplates()
 	}
@@ -250,14 +264,47 @@ func initWithWizard(options *flags.Init, runWizard func(*flags.Init) (*setupwiza
 	if options.ModulePath == "" {
 		if options.Git == "" {
 			options.ModulePath = "changeme"
+			if templates.IsNative(options.TemplateName) {
+				options.ModulePath = modulename.FromName(options.ProjectName)
+			}
 		} else {
 			options.ModulePath = gitURLToModulePath(options.Git)
 		}
 	}
 
-	err := templates.Install(options)
+	// Native projects only: web projects keep the values they were given.
+	nativeTemplate := templates.IsNative(options.TemplateName)
+	var placeholdersLeft []string
+	if nativeTemplate && !options.UI {
+		placeholdersLeft = fillInitPlaceholders(options)
+	}
+
+	// Refused here, because go mod tidy would say so after the copy, leaving a
+	// half-made project behind.
+	if nativeTemplate {
+		if err := modulename.Check(options.ModulePath); err != nil {
+			return err
+		}
+	}
+
+	// Install reads the project folder and panics if it cannot, so a native
+	// project looks first and says what is wrong.
+	if nativeTemplate {
+		if err := checkProjectFolder(options); err != nil {
+			return plainInstallError(err)
+		}
+	}
+
+	template, err := templates.Install(options)
 	if err != nil {
+		if nativeTemplate {
+			err = plainInstallError(err)
+		}
 		return err
+	}
+
+	if template == nil {
+		return nil // Remote template confirmation was declined.
 	}
 
 	// Rename gitignore to .gitignore
@@ -280,7 +327,7 @@ func initWithWizard(options *flags.Init, runWizard func(*flags.Init) (*setupwiza
 	// and retain legacy execution until migration is complete instead of
 	// silently switching the project to the built-in pipeline. Templates with
 	// neither file receive the new minimal manifest.
-	if err := initialiseTemplateBuildManifest(options); err != nil {
+	if err := initialiseTemplateBuildManifest(options, template.Native); err != nil {
 		return err
 	}
 	if wakeConfig != nil {
@@ -300,10 +347,91 @@ func initWithWizard(options *flags.Init, runWizard func(*flags.Init) (*setupwiza
 			term.Infof("Initialized git repository with remote: %s\n", options.Git)
 		}
 	}
+	if template.Native && !options.NoGit {
+		commitNewProject(options)
+	}
+	reportPlaceholders(options, placeholdersLeft)
+	if line := gpuTemplateHint(options); line != "" {
+		term.Info(line)
+	}
 	return nil
 }
 
-func initialiseTemplateBuildManifest(options *flags.Init) error {
+// gpuTemplateHint is the line a plain wails3 init ends with, as nothing else there says
+// the GPU template exists. A template someone chose needs no such advice.
+func gpuTemplateHint(options *flags.Init) string {
+	if options.Quiet || options.UI || options.TemplateName != "vanilla" || !features.FluidUIEnabled() {
+		return ""
+	}
+	return "For a FluidUI application with no web frontend, drawn by the GPU, use: wails3 init -n " + options.ProjectName + " -t fluid-starter"
+}
+
+// commitNewProject gives a native project a repository and a first commit. The
+// project is complete without them, so a problem here is reported, never fatal.
+func commitNewProject(options *flags.Init) {
+	dir := options.ProjectDir
+	term.Info(templates.StageGit)
+	if options.Git == "" {
+		if git.InsideWorkTree(dir) {
+			term.Info("This folder is already in a Git repository, so the project joins it.")
+			return
+		}
+		if err := git.Init(dir); err != nil {
+			term.Warningf("The project has no Git repository: %v\n", err)
+			return
+		}
+	}
+	err := git.AddAll(dir)
+	if err == nil {
+		err = git.Commit(dir, "Create "+options.ProjectName+" from the "+options.TemplateName+" template")
+	}
+	if err != nil {
+		term.Warningf("The project was created without a first commit: %v\n", err)
+	}
+}
+
+// checkProjectFolder reports a project folder that cannot be listed, which
+// templates.Install does not handle. A folder that does not exist yet is fine.
+func checkProjectFolder(options *flags.Init) error {
+	base := options.ProjectDir
+	if base == "" || base == "." {
+		wd, err := os.Getwd()
+		if err != nil {
+			return err
+		}
+		base = wd
+	}
+	dir, err := filepath.Abs(filepath.Join(base, options.ProjectName))
+	if err != nil {
+		return err
+	}
+	if _, err := os.Stat(dir); err != nil {
+		if os.IsNotExist(err) {
+			return nil
+		}
+		return err
+	}
+	_, err = os.ReadDir(dir)
+	return err
+}
+
+// plainInstallError says what a person can do about a folder they cannot use. A
+// Constructor dialog shows this, so it should read as a sentence.
+func plainInstallError(err error) error {
+	if !errors.Is(err, fs.ErrPermission) {
+		return err
+	}
+	var failed *fs.PathError
+	if errors.As(err, &failed) {
+		return fmt.Errorf("you do not have permission to use %s; choose another folder or change its permissions", filepath.Dir(failed.Path))
+	}
+	return errors.New("you do not have permission to use that folder; choose another folder or change its permissions")
+}
+
+func initialiseTemplateBuildManifest(options *flags.Init, native bool) error {
+	if native {
+		return initialiseNativeManifest(options)
+	}
 	if !features.WakeEnabled() {
 		return GenerateBuildAssets(&BuildAssetsOptions{
 			Name: options.ProjectName, Dir: filepath.Join(options.ProjectDir, "build"), Silent: true,
@@ -346,6 +474,62 @@ func initialiseTemplateBuildManifest(options *flags.Init) error {
 	return manifest.WriteInitial(options.ProjectDir, state)
 }
 
+// initialiseNativeManifest makes a native project a Wake project: its wails.yaml, and
+// the two pictures that file names, which are the person's to replace.
+func initialiseNativeManifest(options *flags.Init) error {
+	named := *options
+	if named.ProductIdentifier == "" {
+		named.ProductIdentifier = "com.wails." + normaliseName(named.ProjectName)
+	}
+	if named.ProductVersion == "" {
+		named.ProductVersion = "0.1.0"
+	}
+	state, err := initManifestState(&named, manifest.Project{Native: true})
+	if err != nil {
+		return err
+	}
+	state.Project.Native = true
+	// Packaging a native app shows this name, so never ship the flag's placeholder.
+	if state.Project.ProductName == defaultProductName {
+		state.Project.ProductName = options.ProjectName
+	}
+	state.Maintainer = defaultMaintainer(options.ProjectDir, options.ProductCompany)
+	if err := manifest.WriteInitial(options.ProjectDir, state); err != nil {
+		return err
+	}
+	if err := writeNativeEditorSettings(options.ProjectDir); err != nil {
+		return err
+	}
+	for source, destination := range map[string]string{
+		"build_assets/appicon.png":               manifest.NativeIcon,
+		"build_assets/darwin/dmg-background.png": manifest.NativeBackground,
+	} {
+		data, err := buildAssets.ReadFile(source)
+		if err != nil {
+			return err
+		}
+		path := filepath.Join(options.ProjectDir, filepath.FromSlash(destination))
+		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+			return err
+		}
+		if err := os.WriteFile(path, data, 0o644); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// defaultMaintainer is who a Linux package names. A package needs a name and an
+// address, so it is the person making the project when Git knows them, and
+// otherwise the company with a placeholder to change before publishing.
+func defaultMaintainer(directory, company string) string {
+	name, address := git.ConfigValue(directory, "user.name"), git.ConfigValue(directory, "user.email")
+	if name != "" && address != "" {
+		return name + " <" + address + ">"
+	}
+	return company + " <noreply@example.com>"
+}
+
 func initManifestState(options *flags.Init, project manifest.Project) (manifest.InitialState, error) {
 	typescript := templates.IsTypescript(options.TemplateName)
 	state := setupwizard.ProjectConfigState{
@@ -375,6 +559,29 @@ func printTemplates() error {
 	err := pterm.DefaultTable.WithHasHeader(true).WithBoxed(true).WithData(table).Render()
 	pterm.Println()
 	return err
+}
+
+// templateListing is one line of wails3 init -l --json.
+type templateListing struct {
+	Name        string `json:"name"`
+	Title       string `json:"title,omitempty"`
+	Description string `json:"description"`
+	Preview     string `json:"preview,omitempty"`
+	Native      bool   `json:"native,omitempty"`
+	Example     bool   `json:"example,omitempty"`
+	Layout      bool   `json:"layout,omitempty"`
+	Tutorial    bool   `json:"tutorial,omitempty"`
+}
+
+func printTemplatesJSON(out io.Writer) error {
+	available := templates.GetDefaultTemplates()
+	listing := make([]templateListing, 0, len(available))
+	for _, template := range available {
+		listing = append(listing, templateListing{Name: template.Name, Title: template.Title, Description: template.Description, Preview: template.Preview, Native: template.Native, Example: template.Example, Layout: template.Layout, Tutorial: template.Tutorial})
+	}
+	encoder := json.NewEncoder(out)
+	encoder.SetIndent("", "  ")
+	return encoder.Encode(listing)
 }
 
 func sanitizeFileName(fileName string) string {

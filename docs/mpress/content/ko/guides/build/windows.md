@@ -36,6 +36,39 @@ MSIX를 사용하려면 `makeappx.exe`(Windows SDK) 또는 독립 실행형 MSIX
 
 @end
 
+## 설치 프로그램 옵션
+
+Wake 프로젝트에서는 `wails.yaml` 또는 Constructor의 Deploy 단계에서 설치 프로그램 옵션을 설정합니다.
+
+```yaml
+packages:
+  nsis:
+    install_scope: user        # machine or user
+    language: Welsh            # one of NSIS's language files
+    license: build/eula.txt    # a .txt or .rtf that has to be accepted
+    install_directory: Acme\Notes # under Program Files, or the user's Programs folder
+    shortcuts: start_menu      # both, start_menu, desktop or none
+    compression: lzma          # zlib, bzip2 or lzma
+    webview2: skip             # install or skip
+```
+
+## 모든 프로젝트의 기본값
+
+프로젝트에서 생략한 값은 `~/.config/wails/defaults.yaml`에서 가져오며, 프로젝트에서 설정한 값은 빈 값이라도 우선합니다. 이 파일의 `targets` 섹션에는 형식별 블록이 하나씩 있으며, 모든 Linux 패키지에서 공유하는 설정은 `linux`에 있습니다.
+
+```yaml
+targets:
+  nsis:
+    install_scope: user
+    language: Welsh
+  dmg:
+    window_width: 640
+  linux:
+    maintainer: Ada <ada@example.com>
+```
+
+`wails3 build --plan --json`는 각 값의 출처를 보여 줍니다. 기본값 파일에서 가져온 값의 경우 작업의 `origins`에 해당 기본값 파일의 이름이 표시됩니다. 기본값에 지정하는 경로는 전체 경로여야 합니다. 비밀 정보는 여기에 저장되지 않습니다. 서명 암호는 키 체인 또는 환경에 보관됩니다.
+
 ## 설치 프로그램 사용자 지정
 
 NSIS 구성은 `build/windows/nsis/project.nsi`에 있습니다. 다음 항목을 사용자 지정하려면 이 파일을 편집하세요:

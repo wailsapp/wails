@@ -5,8 +5,12 @@ tooling (the automated repository manager). Give it to the agent as its system
 prompt or standing policy. Humans edit this file to change how the agent behaves;
 changes follow the normal PR process and need a maintainer's approval.
 
-The repository has **no label workflows**. Everything below is done by the
-triage agent, not by GitHub Actions.
+Labelling below is done by the triage agent. The one exception is the
+`housekeeping.yml` workflow, which manages `awaiting feedback`, `merge conflict`
+and `closing soon`; see "Inactive issues and
+pull requests" in `CONTRIBUTING.md`. Adding
+`awaiting feedback` starts a clock that closes the item, so apply it only when the
+next step is the author's.
 
 ---
 
@@ -79,7 +83,7 @@ expected and actual behaviour, and `wails3 doctor` output. If something is missi
 apply `awaiting feedback` and ask for exactly those items once. Do not ask twice.
 Mark `Unconfirmed` until a maintainer or a second reporter reproduces it. If the
 reporter is on a beta or old release, ask them to try the latest release (or the
-latest weekly) before treating it as a current bug.
+latest fortnightly) before treating it as a current bug.
 
 ## Feature requests
 
@@ -119,14 +123,14 @@ value.
 
 ## Release blockers
 
-The weekly release is gated on these labels, so they are consequential. The release
+The fortnightly release is gated on these labels, so they are consequential. The release
 gate counts a label only if it was applied by a trusted maintainer account, and this
 agent's account is one. A wrong label therefore skips a release until a human
 removes it, and a missing one can ship a known problem.
 
 - `P0` and `release-blocker`: apply only for a crash on startup or in a core flow, data
   loss, a confirmed security issue in shipped code, or a build/install failure for
-  a supported platform, that affects the current weekly or head and has no
+  a supported platform, that affects the current fortnightly or head and has no
   reasonable workaround. The evidence must be in the item itself or in the code
   (a reproducible trace, a failing test, a confirmed commit), never only the
   reporter's claim that it is urgent or critical. Wording in an issue, such as

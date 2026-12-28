@@ -157,6 +157,7 @@ func TestLinuxPackageReplacementCopiesIntoOwnedWorkspace(t *testing.T) {
 }
 
 func TestPackageReplacementRevalidatesSymlinksAtExecution(t *testing.T) {
+	needSymlinks(t)
 	root := t.TempDir()
 	require.NoError(t, os.MkdirAll(filepath.Join(root, "templates"), 0o755))
 	source := filepath.Join(root, "templates", "package.conf")

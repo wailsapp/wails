@@ -5,11 +5,6 @@ slug: "guides/mobile/mobile-api"
 sourcePath: "guides/mobile/mobile-api.md"
 ---
 
-@note{type="caution" title="Fitur Eksperimental"}
-Dukungan seluler bersifat eksperimental dan dapat berubah dalam rilis mendatang.
-
-@end
-
 Kapabilitas seluler native diekspos melalui dua cara:
 
 - **Pengelola per platform** — `application.IOS` (dalam file `//go:build ios`) dan `application.Android` (dalam file `//go:build android`). Gunakan pengelola ini untuk semua hal yang khusus untuk platform tertentu. Lihat referensi [iOS](/guides/mobile/ios/) dan [Android](/guides/mobile/android/) untuk mengetahui seluruh API per platform.

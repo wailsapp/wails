@@ -1,0 +1,3 @@
+[
+  "if(window._wails&&window._wails.dispatchWailsEvent){var w=window._wails;if(w.__eq){w.__eq=w.__eq.then(function(){w.dispatchWailsEvent({\"name\":\"common:WindowFocus\",\"data\":null});}).catch(function(){});}else{w.dispatchWailsEvent({\"name\":\"common:WindowFocus\",\"data\":null});}}"
+]

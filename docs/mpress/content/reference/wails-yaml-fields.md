@@ -14,6 +14,7 @@ Fields are listed using schema paths. Named maps use placeholders such as `targe
 | `android.comments` | `string` | no |  | `"value"` | `ios,android` | Additional package metadata comments. |
 | `android.company` | `string` | no |  | `"value"` | `ios,android` | Company or organisation name. |
 | `android.display_name` | `string` | no |  | `"Example App"` | `ios,android` | Name displayed by the mobile platform. |
+| `android.formats` | `list(string)` | no |  | `["nsis"]` | `windows,darwin,linux,ios,android` | Artifact formats produced for this profile target, or by wails3 package for this platform. |
 | `android.icon` | `string` | no |  | `"assets/appicon.png"` | `windows,darwin,linux,ios,android` | Project-relative user-owned icon file. |
 | `android.manifest` | `string` | no |  | `"assets/manifest.xml"` | `windows,android` | Project-relative user-owned platform or package manifest. |
 | `android.minimum_sdk` | `integer` | no |  | `24` | `android` | Minimum supported Android SDK level. |
@@ -54,6 +55,7 @@ Fields are listed using schema paths. Named maps use placeholders such as `targe
 | `darwin.build_number` | `integer` | no |  | `1` | `windows,darwin,linux,ios` | Platform build number. |
 | `darwin.capabilities` | `list(string)` | no |  | `["internetClient"]` | `windows,darwin,linux,ios` | Native platform capabilities requested by the application. |
 | `darwin.cf_bundle_icon_name` | `string` | no |  | `"AppIcon"` | `darwin,ios` | Apple asset-catalogue icon set name. |
+| `darwin.formats` | `list(string)` | no |  | `["nsis"]` | `windows,darwin,linux,ios,android` | Artifact formats produced for this profile target, or by wails3 package for this platform. |
 | `darwin.icon` | `string` | no |  | `"assets/appicon.png"` | `windows,darwin,linux,ios,android` | Project-relative user-owned icon file. |
 | `darwin.identifier` | `string` | no |  | `"com.example.app"` | `windows,darwin,linux` | Reverse-domain application identifier. |
 | `darwin.info_plist` | `string` | no |  | `"assets/Info.plist"` | `darwin,ios` | User-owned Apple Info.plist file. |
@@ -122,6 +124,7 @@ Fields are listed using schema paths. Named maps use placeholders such as `targe
 | `ios.comments` | `string` | no |  | `"value"` | `ios,android` | Additional package metadata comments. |
 | `ios.company` | `string` | no |  | `"value"` | `ios,android` | Company or organisation name. |
 | `ios.display_name` | `string` | no |  | `"Example App"` | `ios,android` | Name displayed by the mobile platform. |
+| `ios.formats` | `list(string)` | no |  | `["nsis"]` | `windows,darwin,linux,ios,android` | Artifact formats produced for this profile target, or by wails3 package for this platform. |
 | `ios.icon` | `string` | no |  | `"assets/appicon.png"` | `windows,darwin,linux,ios,android` | Project-relative user-owned icon file. |
 | `ios.info_plist` | `string` | no |  | `"assets/Info.plist"` | `darwin,ios` | User-owned Apple Info.plist file. |
 | `ios.minimum_version` | `string` | no |  | `"12.0"` | `windows,darwin,linux,ios` | Minimum supported operating-system version. |
@@ -138,6 +141,7 @@ Fields are listed using schema paths. Named maps use placeholders such as `targe
 | `linux.build_number` | `integer` | no |  | `1` | `windows,darwin,linux,ios` | Platform build number. |
 | `linux.capabilities` | `list(string)` | no |  | `["internetClient"]` | `windows,darwin,linux,ios` | Native platform capabilities requested by the application. |
 | `linux.desktop_entry` | `string` | no |  | `"assets/app.desktop"` | `linux` | User-owned Linux desktop-entry file. |
+| `linux.formats` | `list(string)` | no |  | `["nsis"]` | `windows,darwin,linux,ios,android` | Artifact formats produced for this profile target, or by wails3 package for this platform. |
 | `linux.icon` | `string` | no |  | `"assets/appicon.png"` | `windows,darwin,linux,ios,android` | Project-relative user-owned icon file. |
 | `linux.identifier` | `string` | no |  | `"com.example.app"` | `windows,darwin,linux` | Reverse-domain application identifier. |
 | `linux.minimum_version` | `string` | no |  | `"12.0"` | `windows,darwin,linux,ios` | Minimum supported operating-system version. |
@@ -155,6 +159,7 @@ Fields are listed using schema paths. Named maps use placeholders such as `targe
 | `packages["format"].background` | `string` | no |  | `"assets/dmg-background.png"` | `dmg` | User-owned DMG background image. |
 | `packages["format"].categories` | `list(string)` | no |  | `["Development"]` | `appimage` | Desktop menu categories. |
 | `packages["format"].checksum` | `boolean` | no |  | `true` | `appimage` | Publish a SHA-256 checksum alongside the AppImage. |
+| `packages["format"].compression` | `string` | no |  | `"lzma"` | `nsis` | NSIS compression: zlib, bzip2 or lzma. Defaults to zlib, NSIS's own default. |
 | `packages["format"].defines` | `map(string)` | no |  | `{KEY: value}` | `nsis` | Literal custom NSIS preprocessor definitions; Wails-owned names are reserved. |
 | `packages["format"].dependencies` | `list(string)` | no |  | `["libgtk-4-1"]` | `deb,rpm,archlinux,void` | Native package dependencies. |
 | `packages["format"].desktop_entry` | `string` | no |  | `"assets/app.desktop"` | `appimage` | User-owned Linux desktop-entry file. |
@@ -162,7 +167,10 @@ Fields are listed using schema paths. Named maps use placeholders such as `targe
 | `packages["format"].files` | `map(string)` | no |  | `{License.pdf: LICENSE.pdf}` | `dmg` | User-owned files copied into the DMG, keyed by destination name. |
 | `packages["format"].gtk_version` | `integer` | no |  | `1` | `appimage` | GTK runtime profile: 3 or 4. Defaults to the GUI executable build tags, including companions; imported CGo libraries must agree. |
 | `packages["format"].icon` | `string` | no |  | `"assets/appicon.png"` | `appimage` | Project-relative user-owned icon file. |
+| `packages["format"].install_directory` | `string` | no |  | `"Acme\\Notes"` | `nsis` | NSIS default install folder, under Program Files or the user's Programs folder according to install_scope. |
 | `packages["format"].install_scope` | `string` | no |  | `"user"` | `nsis` | NSIS installation scope. |
+| `packages["format"].language` | `string` | no |  | `"Welsh"` | `nsis` | NSIS installer language: the name of one of NSIS's language files. |
+| `packages["format"].license` | `string` | no |  | `"build/windows/eula.txt"` | `nsis` | Project-relative .txt or .rtf license the NSIS installer asks people to accept. |
 | `packages["format"].maintainer` | `string` | no |  | `"Example <release@example.com>"` | `deb,rpm,archlinux,void` | Native Linux package maintainer. |
 | `packages["format"].manifest` | `string` | no |  | `"assets/manifest.xml"` | `msix` | Project-relative user-owned platform or package manifest. |
 | `packages["format"].post_install` | `string` | no |  | `"packaging/postinstall.sh"` | `deb,rpm,archlinux,void` | Project-relative Linux post-install script. |
@@ -173,15 +181,17 @@ Fields are listed using schema paths. Named maps use placeholders such as `targe
 | `packages["format"].runtime_path` | `string` | no |  | `"value"` | `appimage` | Project-relative AppImage type-2 runtime ELF; defaults to the pinned, checksum-verified target runtime download. |
 | `packages["format"].runtime_root` | `string` | no |  | `"value"` | `appimage` | Project-relative target Linux root filesystem containing GTK/WebKit libraries and compiled resource caches; defaults to the Linux host root. |
 | `packages["format"].section` | `string` | no |  | `"utils"` | `deb,rpm,archlinux,void` | Linux package repository section. |
+| `packages["format"].shortcuts` | `string` | no |  | `"start_menu"` | `nsis` | NSIS shortcuts: both, start_menu, desktop or none. Defaults to both. |
 | `packages["format"].template` | `string` | no |  | `"packaging/package.tmpl"` | `nsis,dmg,deb,rpm,archlinux` | Complete user-owned package template replacement. |
 | `packages["format"].update_info` | `string` | no |  | `"value"` | `appimage` | AppImage update-information string; generates a matching zsync sidecar in Go. |
 | `packages["format"].volume_icon` | `string` | no |  | `"assets/volume.icns"` | `dmg` | User-owned DMG volume icon. |
+| `packages["format"].webview2` | `string` | no |  | `"skip"` | `nsis` | NSIS WebView2 handling: install bootstraps the runtime when it is missing, skip leaves it out. Defaults to install. A native project has no web view. |
 | `packages["format"].window_height` | `integer` | no |  | `1` | `dmg` | DMG Finder window height in pixels. |
 | `packages["format"].window_width` | `integer` | no |  | `1` | `dmg` | DMG Finder window width in pixels. |
 | `profiles` | `map(object)` | no |  | `{}` |  | Named production build profiles. |
 | `profiles["profile"].targets` | `map(object)` | yes |  | `{}` |  | Named target overrides. |
 | `profiles["profile"].targets["target"].destination` | `string` | no |  | `"device"` |  | Mobile build destination. |
-| `profiles["profile"].targets["target"].formats` | `list(string)` | no |  | `["nsis"]` |  | Artifact formats produced for this profile target. |
+| `profiles["profile"].targets["target"].formats` | `list(string)` | no |  | `["nsis"]` |  | Artifact formats produced for this profile target, or by wails3 package for this platform. |
 | `profiles["profile"].targets["target"].notarize` | `boolean` | no |  | `true` |  | Notarize the produced artifact. |
 | `profiles["profile"].targets["target"].sign` | `boolean` | no |  | `true` |  | Sign the produced artifact. |
 | `project` | `object` | yes |  | `{}` |  | Project identity and metadata. |
@@ -196,6 +206,7 @@ Fields are listed using schema paths. Named maps use placeholders such as `targe
 | `project.identifier` | `string` | yes |  | `"com.example.app"` |  | Reverse-domain application identifier. |
 | `project.kind` | `string` | no | `gui` | `"gui"` |  | Executable kind: gui, cli or server; companions default to cli. |
 | `project.name` | `string` | yes |  | `"value"` |  | Stable project or registration name. |
+| `project.native` | `boolean` | no | `false` | `false` |  | The application is drawn by the Wails toolkit and has no web frontend. Wake then needs no opt-in, generates views, and ad-hoc signs the macOS app. |
 | `project.package` | `string` | no | `.` | `"."` |  | Project-relative directory containing one Go main package. |
 | `project.product_name` | `string` | yes |  | `"value"` |  | Human-readable product name. |
 | `project.supported_platforms` | `list(string)` | no |  | `["linux"]` |  | Platforms supported by this project; empty permits all platforms. |
@@ -230,6 +241,7 @@ Fields are listed using schema paths. Named maps use placeholders such as `targe
 | `windows` | `object` | no |  | `{}` |  | Windows platform settings. |
 | `windows.build_number` | `integer` | no |  | `1` | `windows,darwin,linux,ios` | Platform build number. |
 | `windows.capabilities` | `list(string)` | no |  | `["internetClient"]` | `windows,darwin,linux,ios` | Native platform capabilities requested by the application. |
+| `windows.formats` | `list(string)` | no |  | `["nsis"]` | `windows,darwin,linux,ios,android` | Artifact formats produced for this profile target, or by wails3 package for this platform. |
 | `windows.icon` | `string` | no |  | `"assets/appicon.png"` | `windows,darwin,linux,ios,android` | Project-relative user-owned icon file. |
 | `windows.identifier` | `string` | no |  | `"com.example.app"` | `windows,darwin,linux` | Reverse-domain application identifier. |
 | `windows.manifest` | `string` | no |  | `"assets/manifest.xml"` | `windows,android` | Project-relative user-owned platform or package manifest. |

@@ -3,6 +3,7 @@ package manifest
 import (
 	"bytes"
 	"fmt"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -11,6 +12,9 @@ import (
 )
 
 func encodeInitialYAML(state InitialState) []byte {
+	if state.Project.Native {
+		return encodeNativeInitialYAML(state)
+	}
 	root := yamlMap()
 	root.HeadComment = "yaml-language-server: $schema=" + JSONSchemaURL
 	yamlSet(root, "version", yamlInt(3))
@@ -39,6 +43,60 @@ func encodeInitialYAML(state InitialState) []byte {
 	build := yamlMap()
 	yamlSetString(build, "output", "bin")
 	yamlSet(root, "build", build)
+	data, _ := marshalYAML(root)
+	return data
+}
+
+// encodeNativeInitialYAML is a new native project: everything Constructor edits is
+// here to be read, and everything else is left to its default.
+func encodeNativeInitialYAML(state InitialState) []byte {
+	root := yamlMap()
+	root.HeadComment = "yaml-language-server: $schema=" + JSONSchemaURL
+	yamlSet(root, "version", yamlInt(3))
+	project := yamlMap()
+	yamlSetString(project, "name", state.Project.Name)
+	yamlSetString(project, "product_name", state.Project.ProductName)
+	yamlSetString(project, "identifier", state.Project.Identifier)
+	yamlSetString(project, "version", state.Project.Version)
+	yamlSetString(project, "binary_name", deriveBinaryName(state.Project.Name))
+	yamlSetOptionalString(project, "company", state.Project.CompanyName)
+	yamlSetOptionalString(project, "description", state.Project.Description)
+	yamlSetOptionalString(project, "copyright", state.Project.Copyright)
+	yamlSetOptionalString(project, "comments", state.Project.Comments)
+	yamlSet(project, "native", yamlBool(true))
+	yamlSetString(project, "icon", NativeIcon)
+	yamlSet(root, "project", project)
+	frontend := yamlMap()
+	yamlSet(frontend, "disabled", yamlBool(true))
+	yamlSet(root, "frontend", frontend)
+	build := yamlMap()
+	yamlSetString(build, "output", "bin")
+	yamlSet(root, "build", build)
+	dev := yamlMap()
+	yamlSet(dev, "watch", yamlStrings([]string{"**/*.go", "go.mod", "go.sum", "wails.yaml"}))
+	yamlSet(root, "dev", dev)
+	darwin := yamlMap()
+	// The C in the toolkit and in Go's runtime must target the same macOS as the link,
+	// and this is what current Go builds for.
+	yamlSetString(darwin, "minimum_version", "13.0")
+	yamlSet(darwin, "formats", yamlStrings(NativeFormats["darwin"]))
+	yamlSet(root, "darwin", darwin)
+	windows := yamlMap()
+	yamlSet(windows, "formats", yamlStrings(NativeFormats["windows"]))
+	yamlSet(root, "windows", windows)
+	linux := yamlMap()
+	yamlSet(linux, "formats", yamlStrings(NativeFormats["linux"]))
+	yamlSet(root, "linux", linux)
+	packages := yamlMap()
+	dmg := yamlMap()
+	yamlSetString(dmg, "background", NativeBackground)
+	yamlSet(packages, "dmg", dmg)
+	for _, format := range []string{"deb", "rpm", "archlinux"} {
+		linuxPackage := yamlMap()
+		yamlSetOptionalString(linuxPackage, "maintainer", state.Maintainer)
+		yamlSet(packages, format, linuxPackage)
+	}
+	yamlSet(root, "packages", packages)
 	data, _ := marshalYAML(root)
 	return data
 }
@@ -106,7 +164,15 @@ func encodeConfigYAML(config Config, header string) ([]byte, error) {
 		value   Platform
 		signing SigningPlatform
 	}{{"windows", config.Targets.Windows, config.Signing.Windows}, {"darwin", config.Targets.Darwin, config.Signing.Darwin}, {"linux", config.Targets.Linux, config.Signing.Linux}, {"ios", config.Targets.IOS, config.Signing.IOS}, {"android", config.Targets.Android, config.Signing.Android}} {
-		if platform := encodeYAMLPlatform(item.name, item.value, item.signing); platform != nil {
+		platform := encodeYAMLPlatform(item.name, item.value, item.signing)
+		compiled := defaults(Project{}).Package
+		if formats := *packageFormatsByName(&config.Package, item.name); !slices.Equal(formats, *packageFormatsByName(&compiled, item.name)) {
+			if platform == nil {
+				platform = yamlMap()
+			}
+			yamlSet(platform, "formats", yamlStrings(formats))
+		}
+		if platform != nil {
 			yamlSet(root, item.name, platform)
 		}
 	}
@@ -239,6 +305,9 @@ func encodeYAMLProject(project Project) *yaml.Node {
 	yamlSetString(result, "binary_name", project.BinaryName)
 	yamlSetOptionalString(result, "package", project.Package)
 	yamlSetOptionalString(result, "kind", project.Kind)
+	if project.Native {
+		yamlSet(result, "native", yamlBool(true))
+	}
 	yamlSetOptionalString(result, "version_file", project.VersionFile)
 	yamlSetOptionalString(result, "version_symbol", project.VersionSymbol)
 	yamlSetOptionalString(result, "commit_symbol", project.CommitSymbol)
@@ -387,7 +456,7 @@ func encodeYAMLPackage(format string, value PackageFormat) *yaml.Node {
 	}
 
 	for _, entry := range []struct{ key, value string }{
-		{"template", value.Template}, {"install_scope", value.InstallScope}, {"publisher", value.Publisher}, {"manifest", value.Manifest},
+		{"template", value.Template}, {"install_scope", value.InstallScope}, {"language", value.Language}, {"license", value.License}, {"install_directory", value.Directory}, {"shortcuts", value.Shortcuts}, {"compression", value.Compression}, {"webview2", value.WebView2}, {"publisher", value.Publisher}, {"manifest", value.Manifest},
 		{"background", value.Background}, {"volume_icon", value.VolumeIcon}, {"file_icon", value.FileIcon}, {"icon", value.Icon},
 		{"runtime_root", value.RuntimeRoot}, {"runtime_path", value.RuntimePath},
 		{"desktop_entry", value.DesktopEntry}, {"maintainer", value.Maintainer}, {"section", value.Section},
