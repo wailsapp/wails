@@ -3,10 +3,12 @@ package appimage
 import (
 	"context"
 	"debug/elf"
+	"maps"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"slices"
 	"strings"
 	"testing"
 )
@@ -44,6 +46,51 @@ func TestRuntimeSymlinksRemainWithinSuppliedTree(t *testing.T) {
 	}
 	if _, err := d.library("libgtk-4.so.1"); err == nil {
 		t.Fatal("resolved absent target library from host")
+	}
+}
+
+// /lib and /lib64 are links to /usr on most systems, and are searched first. WebKitGTK knows
+// its files by their real place.
+func TestWebKitFilesAreNamedByTheirRealPlace(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("symlink fixture needs Unix symlinks")
+	}
+	for name, test := range map[string]struct{ helpers, bundle string }{
+		"debian": {"usr/lib/x86_64-linux-gnu/webkitgtk-6.0", "usr/lib/x86_64-linux-gnu/webkitgtk-6.0/injected-bundle"},
+		"fedora": {"usr/libexec/webkitgtk-6.0", "usr/lib64/webkitgtk-6.0/injected-bundle"},
+		"arch":   {"usr/lib/webkitgtk-6.0", "usr/lib/webkitgtk-6.0/injected-bundle"},
+	} {
+		t.Run(name, func(t *testing.T) {
+			root := t.TempDir()
+			want := []string{test.helpers + "/WebKitNetworkProcess", test.helpers + "/WebKitWebProcess", test.bundle + "/libwebkitgtkinjectedbundle.so"}
+			slices.Sort(want)
+			for _, file := range want {
+				if err := os.MkdirAll(filepath.Join(root, filepath.Dir(file)), 0755); err != nil {
+					t.Fatal(err)
+				}
+				if err := os.WriteFile(filepath.Join(root, file), minimalELF("amd64", false), 0755); err != nil {
+					t.Fatal(err)
+				}
+			}
+			for _, link := range []string{"lib", "lib64"} {
+				if err := os.Symlink("usr/"+link, filepath.Join(root, link)); err != nil {
+					t.Fatal(err)
+				}
+			}
+			d, err := newRuntimeDeployment(root, "amd64", 4, nil)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if err := d.webKitHelpers(t.Context()); err != nil {
+				t.Fatal(err)
+			}
+			if !slices.Equal(d.helpers, []string{"/" + test.helpers}) {
+				t.Errorf("the helpers are in %q", d.helpers)
+			}
+			if got := slices.Sorted(maps.Keys(d.files)); !slices.Equal(got, want) {
+				t.Errorf("bundled as\n%q, want\n%q", got, want)
+			}
+		})
 	}
 }
 
