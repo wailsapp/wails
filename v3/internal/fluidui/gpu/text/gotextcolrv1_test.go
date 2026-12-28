@@ -350,6 +350,20 @@ func TestCOLRV1Broken(t *testing.T) {
 		if _, colored := source.GlyphSupport(colrV1ID); colored {
 			t.Errorf("%s: must not be a color glyph", name)
 		}
+		// The square of the base glyph is drawn instead, in the color of the text.
+		const size = 64
+		glyphs := text.AppendGlyphs(nil, colrV1Base, &text.GoTextFace{Source: source, Size: size}, nil)
+		if len(glyphs) != 1 || glyphs[0].Image == nil {
+			t.Errorf("%s: the fallback has no image", name)
+			continue
+		}
+		b := glyphs[0].Image.Bounds()
+		if got := glyphs[0].Image.At(b.Min.X+size/2, b.Min.Y+size/2).(color.RGBA); glyphs[0].Colored || got != (color.RGBA{255, 255, 255, 255}) {
+			t.Errorf("%s: the fallback: got: %v, colored %v, want white", name, got, glyphs[0].Colored)
+		}
+		if b.Dx() > size+2 || b.Dy() > size+2 {
+			t.Errorf("%s: the bounds of the fallback: got: %v, want about %d by %d", name, b, size, size)
+		}
 	}
 	if _, colored := colrV1FontOf(t, be(uint8(11), uint16(0)), nil, 3).GlyphSupport(colrV1ID); !colored {
 		t.Error("a few version 0 layers must be a color glyph")
