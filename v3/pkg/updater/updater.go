@@ -49,6 +49,7 @@ type Updater struct {
 	restarting bool
 
 	dlMu    sync.Mutex     // serialises concurrent DownloadAndInstall calls
+	tryMu   sync.Mutex     // held while Install Update or Try Again is at work
 	sessMu  sync.Mutex     // protects session pointer separately from u.mu
 	session *windowSession // current window session, if any
 

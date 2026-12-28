@@ -75,3 +75,43 @@ func TestUserInstall_TriesAgain(t *testing.T) {
 		})
 	}
 }
+
+// slowProvider answers a check when the test lets it.
+type slowProvider struct {
+	fakeProvider
+	asked, answer chan struct{}
+}
+
+func (p *slowProvider) Check(ctx context.Context, request updater.CheckRequest) (*updater.Release, error) {
+	p.asked <- struct{}{}
+	<-p.answer
+	return p.fakeProvider.Check(ctx, request)
+}
+
+// A second click on Try Again must not start another check beside the first: it could end
+// after the first one's download and throw that away.
+func TestUserInstall_IgnoresASecondClick(t *testing.T) {
+	release := &updater.Release{Version: "2.0.0", Artifact: updater.Artifact{Filename: "app.bin", Size: 1}}
+	provider := &slowProvider{fakeProvider{name: "p", rel: release, body: []byte("x")}, make(chan struct{}, 2), make(chan struct{})}
+	u := newConfigured(t, &fakeHost{}, provider)
+	first := make(chan error)
+	go func() { first <- u.InstallForTest(t.Context()) }()
+	<-provider.asked
+	second := make(chan error)
+	go func() { second <- u.InstallForTest(t.Context()) }()
+	select {
+	case err := <-second:
+		if !errors.Is(err, updater.ErrDownloadInProgress) {
+			t.Errorf("the second click: %v", err)
+		}
+	case <-provider.asked:
+		t.Error("the second click started another check")
+	}
+	close(provider.answer)
+	if err := <-first; err != nil {
+		t.Errorf("the first click: %v", err)
+	}
+	if u.State() != updater.StateReady {
+		t.Errorf("got to %s, want %s", u.State(), updater.StateReady)
+	}
+}

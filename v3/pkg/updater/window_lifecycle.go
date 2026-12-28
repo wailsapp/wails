@@ -21,9 +21,10 @@ const (
 // CheckAndInstall flow, plus all the event-subscription cancel funcs that
 // need to be invoked when the session ends.
 type windowSession struct {
-	mode   windowMode
-	handle WindowHandle
-	cancel []func()
+	mode    windowMode
+	ownPage bool // the updater's own page, which starts with "Checking for Updates…"
+	handle  WindowHandle
+	cancel  []func()
 }
 
 func (s *windowSession) close() {
@@ -69,6 +70,7 @@ func (u *Updater) openSession(ctx context.Context) *windowSession {
 	case windowModeBuiltin:
 		opts := composeWindowOptions(bw)
 		opts.InitialHTML = composeHTML(bw)
+		sess.ownPage = bw == nil || bw.HTML == ""
 		sess.handle = u.host.OpenWindow(opts)
 	}
 
@@ -101,8 +103,13 @@ func (u *Updater) openSession(ctx context.Context) *windowSession {
 }
 
 // install is what Install Update and Try Again do. A check that failed left
-// nothing to install, so trying again starts with the check.
+// nothing to install, so trying again starts with the check. A second click does
+// nothing while the first is at work.
 func (u *Updater) install(ctx context.Context) error {
+	if !u.tryMu.TryLock() {
+		return ErrDownloadInProgress
+	}
+	defer u.tryMu.Unlock()
 	err := u.DownloadAndInstall(ctx)
 	if !errors.Is(err, ErrNoPendingRelease) {
 		return err
@@ -141,7 +148,14 @@ func (u *Updater) replayStateSnapshot() {
 
 	switch state {
 	case StateChecking:
-		u.host.Emit(EventCheckStarted)
+		// The own page knows. It would take this for another check, and wait for that one's
+		// result if the check has ended by now.
+		u.sessMu.Lock()
+		known := u.session != nil && u.session.ownPage
+		u.sessMu.Unlock()
+		if !known {
+			u.host.Emit(EventCheckStarted)
+		}
 	case StateAvailable:
 		u.host.Emit(EventUpdateAvailable, pending)
 	case StateDownloading:

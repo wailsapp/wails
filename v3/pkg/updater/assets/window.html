@@ -589,6 +589,11 @@ body {
 
   /* === State handlers === */
   function onCheckStarted() {
+    // Another check starts over, but not during a download or while the restart is due.
+    if (/^(available|up-to-date|error)$/.test(els.root.getAttribute("data-state"))) {
+      errored = false;
+      rank = 0;
+    }
     if (!setState("checking")) return;
     els.title.textContent = "Checking for Updates…";
     els.spinnerText.textContent = "Contacting update server…";

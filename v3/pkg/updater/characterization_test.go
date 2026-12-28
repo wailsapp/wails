@@ -90,6 +90,27 @@ func TestCheckGrowsTheOpenWindow(t *testing.T) {
 	assert.Equal(t, []string{"size 348x161", EventCheckStarted, "size 520x540", EventUpdateAvailable + " release=2.0.0"}, host.log)
 }
 
+// The own page starts with "Checking for Updates…". Told of the check again, it would wait
+// for another result. Other pages may start with anything.
+func TestReplayOfACheckIsForOtherPages(t *testing.T) {
+	assert.Contains(t, defaultWindowHTML, `id="root" data-state="checking"`)
+	for page, want := range map[*BuiltinWindow][]string{
+		nil:                     {EventMeta + " current=1.0.0 skipped="},
+		{CSS: "body{}"}:         {EventMeta + " current=1.0.0 skipped="},
+		{HTML: "<html></html>"}: {EventMeta + " current=1.0.0 skipped=", EventCheckStarted},
+	} {
+		host := &recordingHost{}
+		u := &Updater{host: host, cfg: &Config{CurrentVersion: "1.0.0"}, state: StateChecking}
+		if page != nil {
+			u.cfg.Window = page
+		}
+		u.session = u.openSession(t.Context())
+		host.log = nil
+		u.replayStateSnapshot()
+		assert.Equal(t, want, host.log)
+	}
+}
+
 type oneRelease struct{}
 
 func (oneRelease) Name() string { return "one" }

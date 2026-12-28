@@ -899,7 +899,9 @@ func (w *WebviewWindow) IsFullscreen() bool {
 	if w.impl == nil || w.isDestroyed() {
 		return false
 	}
-	return InvokeSyncWithResult(w.impl.isFullscreen)
+	return InvokeSyncWithResult(func() bool {
+		return !w.isDestroyed() && w.impl.isFullscreen() // asked here, on the thread that closes windows
+	})
 }
 
 // SetBackgroundColour sets the background colour of the window
