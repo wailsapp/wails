@@ -158,6 +158,7 @@ func (v *MarkdownView) resetSelection() {
 	v.selAnchor, v.selCaret = 0, 0
 	v.selGoalX, v.selHasGoal = 0, false
 	v.selPressed, v.selDragging = false, false
+	v.selUnit = textUnitDrag{}
 }
 
 func (v *MarkdownView) clampSelection() {
@@ -187,8 +188,61 @@ func (v *MarkdownView) selectionAt(x, y float64) int {
 			break
 		}
 	}
+	// The cells of a table row are level with one another, so of the lines at
+	// this height take the last that starts left of the pointer.
+	for i := index + 1; i < len(lines); i++ {
+		best, line := &lines[index], &lines[i]
+		level := line.y == best.y || y >= line.y && y < line.y+line.h
+		if level && line.boundaries[0] <= x && line.boundaries[0] > best.boundaries[0] {
+			index = i
+		}
+	}
 	line := &lines[index]
 	return line.start + markdownNearestBoundary(line.boundaries, x)
+}
+
+// onSelectLine reports whether y is on a line of text that can be selected,
+// rather than on a table, an image or the space between blocks.
+func (v *MarkdownView) onSelectLine(y float64) bool {
+	if v.layout == nil {
+		return false
+	}
+	for _, line := range v.layout.selectLines {
+		if y >= line.y && y < line.y+line.h {
+			return true
+		}
+	}
+	return false
+}
+
+// unitAt returns the word, or the paragraph, at (x, y), as textUnitAt does for
+// a textarea. The lines of a code block are paragraphs of their own.
+func (v *MarkdownView) unitAt(x, y float64, paragraph bool) (start, end int) {
+	offset := v.selectionAt(x, y)
+	index, boundary := v.linePosition(offset)
+	line := v.layout.selectLines[index]
+	before := boundary > 0 && (boundary == utf8.RuneCountInString(line.text) || x < markdownBoundaryX(line, boundary))
+	// Only the paragraph under the pointer is divided into words.
+	text := []rune(v.layout.text)
+	first, last := textUnitAt(&textBoundaries{runes: text}, offset, false, true)
+	b := segmentText(string(text[first:last]))
+	column := offset - first
+	if !before {
+		column = b.snap(column, false) // the offset may be inside a grapheme
+	}
+	start, end = textUnitAt(b, column, before, paragraph)
+	return first + start, first + end
+}
+
+// dragSelectionTo extends the selection to (x, y), by the unit the press
+// selected.
+func (v *MarkdownView) dragSelectionTo(x, y float64) {
+	if v.selUnit.id == "" || v.layout == nil {
+		v.selCaret = v.selectionAt(x, y)
+		return
+	}
+	v.selAnchor, v.selCaret = v.selUnit.selection(v.unitAt(x, y, v.selUnit.paragraph))
+	v.clampSelection() // the document may have been replaced since the press
 }
 
 func markdownNearestBoundary(boundaries []float64, x float64) int {

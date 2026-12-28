@@ -74,6 +74,7 @@ type MarkdownView struct {
 	selHasGoal           bool
 	selPressed           bool
 	selDragging          bool
+	selUnit              textUnitDrag // a double- or triple-click, while it is held
 	selPressX, selPressY float64
 
 	accessibilityLabel string
@@ -524,6 +525,13 @@ func (v *MarkdownView) componentPointer(ui *UI, w *Widget, phase pointerPhase, x
 		v.selHasGoal = false
 		v.selPressed, v.selDragging = true, false
 		v.selPressX, v.selPressY = lx, ly
+		v.selUnit = textUnitDrag{}
+		// A link acts on each click, so clicks on one select nothing more.
+		if clicks := ui.textClickCount(v.content, x, y); clicks >= 2 && v.linkAt(lx, ly) < 0 && v.onSelectLine(ly) {
+			v.selUnit = textUnitDrag{id: v.content.ID, paragraph: clicks > 2}
+			v.selUnit.start, v.selUnit.end = v.unitAt(lx, ly, v.selUnit.paragraph)
+			v.selAnchor, v.selCaret = v.selUnit.start, v.selUnit.end
+		}
 		return false
 	case pointerMove:
 		v.hoverLink = v.linkAt(lx, ly)
@@ -539,12 +547,12 @@ func (v *MarkdownView) componentPointer(ui *UI, w *Widget, phase pointerPhase, x
 			v.pressedLink = -1
 			v.hoverLink = -1
 		}
-		v.selCaret = v.selectionAt(lx, ly)
+		v.dragSelectionTo(lx, ly)
 		v.selHasGoal = false
 		return true
 	case pointerUp:
 		if v.selDragging {
-			v.selCaret = v.selectionAt(lx, ly)
+			v.dragSelectionTo(lx, ly)
 			v.selPressed, v.selDragging = false, false
 			v.selHasGoal = false
 			return true
