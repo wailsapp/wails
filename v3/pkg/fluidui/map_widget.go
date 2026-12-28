@@ -549,7 +549,7 @@ func (m *Map) pinch(from, to geomap.Point, factor float64) {
 	if next.Zoom == before.Zoom { // at a limit, the center can still differ
 		next = before
 	}
-	if m.options.Interaction.PanOnDrag {
+	if m.options.Interaction.PanOnDrag && to != from { // else rounding could move it
 		next = next.PanBy(to.X-from.X, to.Y-from.Y)
 	}
 	if next == before {

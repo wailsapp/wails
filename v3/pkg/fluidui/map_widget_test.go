@@ -347,3 +347,27 @@ func TestAPinchAtTheZoomLimitOnlyMovesAMap(t *testing.T) {
 		t.Fatalf("got %+v, want %+v", got, want)
 	}
 }
+
+// Fingers that rest on a map do not stop a flight.
+func TestAPinchThatChangesNothingLeavesAMapAlone(t *testing.T) {
+	ui, m := mapFixture(t)
+	b, _ := ui.Bounds("map")
+	x, y := b.X+b.W/3, b.Y+b.H/3
+	ui.Update(10 * time.Second) // a flight needs a clock
+	target := m.viewportCamera()
+	target.Center.Lat++
+	m.FlyToCamera(target, time.Second)
+	if !m.animating {
+		t.Fatal("the flight did not begin")
+	}
+	changes := 0
+	m.options.onViewportChange = func(geomap.Camera) { changes++ }
+	before := m.viewportCamera()
+	if !ui.Pinch(x, y, 1) || !ui.HostPinchStart(uihost.Key{}, x, y) {
+		t.Fatal("the map did not take the pinch")
+	}
+	ui.HostPinchMove(uihost.Key{}, x, y, x, y, 1)
+	if m.viewportCamera() != before || !m.animating || changes != 0 {
+		t.Fatalf("got %+v, animating %v, %d changes, want %+v", m.viewportCamera(), m.animating, changes, before)
+	}
+}

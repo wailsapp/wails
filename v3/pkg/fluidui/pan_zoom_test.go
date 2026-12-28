@@ -445,6 +445,15 @@ func TestAPinchEndsWhenItsTargetNoLongerZooms(t *testing.T) {
 				t.Fatalf("gestures %v: got %+v", on, got)
 			}
 		}
+		if !ui.HostPinchStart(uihost.Key{}, 300, 200) {
+			t.Fatal("the surface did not take a new pinch")
+		}
+		surface.SetGestures(false)
+		surface.SetGestures(true)
+		ui.HostPinchMove(uihost.Key{}, 300, 200, 320, 200, 2)
+		if got := surface.Viewport(); got != (flow.Viewport{Zoom: 1}) {
+			t.Fatalf("gestures off and on: got %+v", got)
+		}
 	})
 	t.Run("Flow", func(t *testing.T) {
 		ui := NewUI()

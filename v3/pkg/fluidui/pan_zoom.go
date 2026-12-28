@@ -128,8 +128,13 @@ func (p *PanZoom) SetContentOrigin(x, y float64) {
 }
 
 // SetGestures turns the wheel and dragging on or off. With them off the content has its
-// own wheel, and the canvas stays where it is.
-func (p *PanZoom) SetGestures(on bool) { p.gestures = on }
+// own wheel, and the canvas stays where it is. It ends a pinch under way if set off.
+func (p *PanZoom) SetGestures(on bool) {
+	p.gestures = on
+	if !on && p.ui != nil && p.ui.pinched == p.root {
+		p.ui.pinched = nil
+	}
+}
 
 // SetGrab makes a press anywhere on the canvas pan, over its content too: the usual
 // meaning of holding Space. It ends a drag under way if set off.
