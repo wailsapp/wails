@@ -58,7 +58,8 @@ web.go:7 opens a web window, so these packages ask for WebKitGTK or bring it: ap
 
 It finds web windows in the source that is compiled for Linux, that of other modules included. It
 looks for `app.Window.New`, `app.Window.NewWithOptions` and `application.NewWindow`, and for an
-updater that opens its own window, which is a web page: `updater.WindowNone` turns that off. A
+updater that opens its own window, which is a web page: `updater.WindowNone` turns that off, if
+the configuration names it itself and does not get it from a variable. A
 window inside `if runtime.GOOS == "darwin"` counts too. Put it in a file for that system, such as
 `web_darwin.go`, and it does not.
 

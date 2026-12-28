@@ -46,9 +46,10 @@ func TestWebWindowsInAFile(t *testing.T) {
 		{"two", `func f() { app.Window.New(); app.Window.New() }`, []string{"web.go:2" + window, "web.go:2" + window}},
 
 		{"a native window", app + `func f() { app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{}) }`, nil},
-		{"a window with native content", app + `func f() { app.Window.NewWithOptions(application.WebviewWindowOptions{NativeContent: content}) }`, nil},
+		{"a window with native content", app + `func f() { app.Window.NewWithOptions(application.WebviewWindowOptions{NativeContent: &application.NativeContentOptions{}}) }`, nil},
+		{"a window with native content, or none", app + `func f() { app.Window.NewWithOptions(application.WebviewWindowOptions{NativeContent: content}) }`, []string{"web.go:3" + window}},
 		{"options in a variable, whatever they are", app + `func f() {
-	options := application.WebviewWindowOptions{NativeContent: content}
+	options := application.WebviewWindowOptions{NativeContent: &application.NativeContentOptions{}}
 	if web {
 		options = application.WebviewWindowOptions{URL: "/"}
 	}
@@ -76,7 +77,18 @@ func TestWebWindowsInAFile(t *testing.T) {
 		{"updater, no window in another function", update + "func f() {\n\tapp.Updater.Init(updater.Config{CheckInterval: day})\n}\n\nfunc g() {\n\tc := updater.Config{}\n\tc.Window = updater.WindowNone\n\tother.Updater.Init(c)\n}", []string{"web.go:4" + updater}},
 		{"updater, no window for the one before", update + "func f() {\n\tc := updater.Config{CheckInterval: day}\n\tc.Window = updater.WindowNone\n\tapp.Updater.Init(c)\n\tc = updater.Config{CheckInterval: day}\n\tother.Updater.Init(c)\n}", []string{"web.go:7" + updater}},
 		{"updater, no window when it is too late", update + "func f() {\n\tvar c = updater.Config{CheckInterval: day}\n\tif err := app.Updater.Init(c); err != nil {\n\t\treturn\n\t}\n\tc.Window = updater.WindowNone\n}", []string{"web.go:4" + updater}},
-		{"updater, its window in a variable", update + "func f() {\n\twindow := &updater.BuiltinWindow{CSS: css}\n\tapp.Updater.Init(updater.Config{Window: window, CheckInterval: day})\n}", []string{"web.go:4" + updater}},
+		{"updater, no window that is taken back", update + "func f() {\n\tc := updater.Config{Window: updater.WindowNone, CheckInterval: day}\n\tc.Window = nil\n\tapp.Updater.Init(c)\n}", []string{"web.go:4" + updater}},
+		{"updater, no window that is taken back in some cases", update + "func f() {\n\tc := updater.Config{CheckInterval: day}\n\tc.Window = updater.WindowNone\n\tif shown {\n\t\tc.Window = nil\n\t}\n\tapp.Updater.Init(c)\n}", []string{"web.go:4" + updater}},
+		{"updater, no window that a call may take back", update + "func f() {\n\tc := updater.Config{Window: updater.WindowNone, CheckInterval: day}\n\tc.Window, err = chosen()\n\tapp.Updater.Init(c)\n}", []string{"web.go:4" + updater}},
+		{"updater, no window after all", update + "func f() {\n\tc := updater.Config{CheckInterval: day}\n\tc.Window = nil\n\tc.Window = updater.WindowNone\n\tapp.Updater.Init(c)\n}", nil},
+		{"updater, no window, and it is too late to take that back", update + "func f() {\n\tc := updater.Config{Window: updater.WindowNone, CheckInterval: day}\n\tapp.Updater.Init(c)\n\tc.Window = nil\n}", nil},
+		{"updater, no window that is taken back at once", update + "func f() {\n\tc := updater.Config{CheckInterval: day}\n\tc.Window, c.Window = updater.WindowNone, nil\n\tapp.Updater.Init(c)\n}", []string{"web.go:4" + updater}},
+		{"updater, no window after a declaration that starts it", update + "func f() {\n\tvar (\n\t\tc   = updater.Config{CheckInterval: day}\n\t\terr = app.Updater.Init(c)\n\t)\n\tc.Window = updater.WindowNone\n}", []string{"web.go:5" + updater}},
+		{"updater, its window in a variable", update + "func f() {\n\tapp.Updater.Init(updater.Config{Window: window, CheckInterval: day})\n}", []string{"web.go:4" + updater}},
+		{"updater, its window changed in a variable", update + "func f() {\n\twindow := &updater.BuiltinWindow{CSS: css}\n\tapp.Updater.Init(updater.Config{Window: window, CheckInterval: day})\n}", []string{"web.go:5" + updater}},
+		{"updater, declared alone", update + "func f() {\n\tvar c updater.Config\n\tc.CheckInterval = day\n\tapp.Updater.Init(c)\n}", []string{"web.go:4" + updater}},
+		{"updater, declared alone, without a window", update + "func f() {\n\tvar c updater.Config\n\tc.CheckInterval, c.Window = day, updater.WindowNone\n\tapp.Updater.Init(c)\n}", nil},
+		{"updater, set up elsewhere, its window changed", update + "func f() {\n\tc := load()\n\tc.CheckInterval, c.Window = day, &updater.BuiltinWindow{CSS: css}\n\tapp.Updater.Init(c)\n}", []string{"web.go:5" + updater}},
 		{"updater, by the clock that is set later", update + "func f() {\n\tc := updater.Config{}\n\tif often {\n\t\tc.CheckInterval = hour\n\t}\n\tapp.Updater.Init(c)\n}", []string{"web.go:4" + updater}},
 		{"updater, by the clock that a call sets", update + "func f() {\n\tc := updater.Config{}\n\tc.CheckInterval, err = time.ParseDuration(often)\n\tapp.Updater.Init(c)\n}", []string{"web.go:4" + updater}},
 		{"updater, by the clock that is stopped later", update + "func f() {\n\tc := updater.Config{}\n\tc.CheckInterval = 0\n\tapp.Updater.Init(c)\n}", nil},
