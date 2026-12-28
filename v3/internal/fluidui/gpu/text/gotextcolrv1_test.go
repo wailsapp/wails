@@ -75,8 +75,17 @@ func composite(mode uint8, source, backdrop []byte) []byte {
 	return be(uint8(32), offset24(8), mode, offset24(8+len(source)), source, backdrop)
 }
 
-// colrV1Font has the paint for colrV1Base, and layers for paints that use the layer list.
+// colrV1Font has the paint for colrV1Base, with a clip box of the em above the baseline,
+// and layers for paints that use the layer list.
 func colrV1Font(t *testing.T, paint []byte, layers ...[]byte) *text.GoTextFaceSource {
+	t.Helper()
+	clips := be(uint8(1), uint32(1), uint16(colrV1ID), uint16(colrV1ID), offset24(12), uint8(1), int16(0), int16(0), int16(colrV1Em), int16(colrV1Em))
+	return colrV1FontOf(t, paint, clips, 0, layers...)
+}
+
+// colrV1FontOf has clips as its ClipList, if any, and for glyph 0 v0Layers version 0 layers,
+// each the red square.
+func colrV1FontOf(t *testing.T, paint, clips []byte, v0Layers int, layers ...[]byte) *text.GoTextFaceSource {
 	t.Helper()
 	data, err := os.ReadFile(filepath.Join("testdata", "chromacheck-colr.ttf"))
 	if err != nil {
@@ -94,11 +103,19 @@ func colrV1Font(t *testing.T, paint []byte, layers ...[]byte) *text.GoTextFaceSo
 		at += len(l)
 	}
 	list = append(list, bytes.Join(layers, nil)...)
-	clips := be(uint8(1), uint32(1), uint16(colrV1ID), uint16(colrV1ID), offset24(12), uint8(1), int16(0), int16(0), int16(colrV1Em), int16(colrV1Em))
+	v0 := be(uint16(0), uint16(0), uint16(v0Layers))
+	for range v0Layers {
+		v0 = append(v0, be(uint16(colrV1ID), uint16(red))...)
+	}
 	const header = 34
-	colr := be(uint16(1), uint16(0), uint32(0), uint32(0), uint16(0),
-		uint32(header), uint32(header+len(glyphs)), uint32(header+len(glyphs)+len(list)), uint32(0), uint32(0),
-		glyphs, list, clips)
+	clipsAt := uint32(0)
+	if clips != nil {
+		clipsAt = uint32(header + len(glyphs) + len(list))
+	}
+	v0At := uint32(header + len(glyphs) + len(list) + len(clips))
+	colr := be(uint16(1), uint16(1), v0At, v0At+6, uint16(v0Layers),
+		uint32(header), uint32(header+len(glyphs)), clipsAt, uint32(0), uint32(0),
+		glyphs, list, clips, v0)
 	cpal := be(uint16(0), uint16(4), uint16(1), uint16(4), uint32(14), uint16(0),
 		[]byte{0, 0, 255, 255, 255, 0, 0, 255, 255, 255, 255, 255, 128, 128, 128, 255}) // BGRA
 
@@ -153,6 +170,7 @@ func TestDrawCOLRV1(t *testing.T) {
 	}{
 		{name: "solid", paint: inSquare(solid(red, 1)), want: everywhere(redInk)},
 		{name: "alpha", paint: inSquare(solid(red, 0.5)), want: everywhere(color.RGBA{128, 0, 0, 128})},
+		{name: "too much alpha", paint: inSquare(solid(gray, 1.5)), want: everywhere(color.RGBA{128, 128, 128, 255})},
 		{name: "foreground", paint: inSquare(solid(foreground, 1)), want: everywhere(whiteInk)},
 		{name: "variable solid", paint: inSquare(be(uint8(3), uint16(red), f2dot14(1), uint32(0))), want: everywhere(redInk)},
 		{
@@ -191,6 +209,22 @@ func TestDrawCOLRV1(t *testing.T) {
 			name:  "sweep gradient",
 			paint: inSquare(paintOf(8, colorLine(0, stop{0, red}, stop{0.5, red}, stop{0.5, blue}, stop{1, blue}), mid, mid, f2dot14(-1), f2dot14(1))),
 			want:  []want{{0.5, 0.1, redInk}, {0.5, 0.9, blueInk}},
+		},
+		{
+			name:  "sweep gradient with no angle",
+			paint: inSquare(paintOf(8, redToBlue, mid, mid, f2dot14(0), f2dot14(0))),
+			want:  []want{{0.5, 0.1, redInk}, {0.5, 0.9, blueInk}},
+		},
+		{
+			name:  "repeated sweep gradient with no angle",
+			paint: inSquare(paintOf(8, colorLine(1, stop{0, red}, stop{1, blue}), mid, mid, f2dot14(0), f2dot14(0))),
+			want:  everywhere(none),
+		},
+		{
+			// The image has a column and a row more than the clip box.
+			name:  "clip box",
+			paint: solid(red, 1),
+			want:  []want{{0.5, 0.5, redInk}, {1, 0.5, none}, {0.5, 1, none}},
 		},
 		{name: "transform", paint: transform, want: topRight},
 		{name: "translate", paint: paintOf(14, inSquare(solid(red, 1)), mid, mid), want: topRight},
@@ -250,5 +284,58 @@ func TestCOLRV1Cycle(t *testing.T) {
 	source = colrV1Font(t, both, both, both)
 	if _, colored := source.GlyphSupport(colrV1ID); colored {
 		t.Error("layers that contain themselves must not be a color glyph")
+	}
+}
+
+// Without a clip box, the bounds are those of what is drawn, not of the base glyph.
+func TestCOLRV1WithoutClipBox(t *testing.T) {
+	const size = 64
+	quarter := paintOf(20, inSquare(solid(red, 1)), f2dot14(0.5))
+	source := colrV1FontOf(t, quarter, nil, 0)
+	if supported, colored := source.GlyphSupport(colrV1ID); !supported || !colored {
+		t.Fatalf("GlyphSupport: got: %v, %v, want: true, true", supported, colored)
+	}
+	glyphs := text.AppendGlyphs(nil, colrV1Base, &text.GoTextFace{Source: source, Size: size}, nil)
+	if len(glyphs) != 1 || glyphs[0].Image == nil {
+		t.Fatal("no image")
+	}
+	b := glyphs[0].Image.Bounds()
+	if b.Dx() > size/2+2 || b.Dy() > size/2+2 {
+		t.Errorf("bounds: got: %v, want about %d by %d", b, size/2, size/2)
+	}
+	if got := glyphs[0].Image.At(b.Min.X+size/4, b.Min.Y+size/4).(color.RGBA); got != (color.RGBA{255, 0, 0, 255}) {
+		t.Errorf("got: %v, want red", got)
+	}
+
+	inside := composite(5, solid(blue, 1), inSquare(solid(red, 1)))
+	if _, colored := colrV1FontOf(t, inside, nil, 0).GlyphSupport(colrV1ID); !colored {
+		t.Error("a color within a square has the bounds of the square")
+	}
+	for name, paint := range map[string][]byte{
+		"endless": solid(red, 1),
+		"empty":   paintOf(20, inSquare(solid(red, 1)), f2dot14(0)),
+	} {
+		if _, colored := colrV1FontOf(t, paint, nil, 0).GlyphSupport(colrV1ID); colored {
+			t.Errorf("%s: a glyph without bounds must not be a color glyph", name)
+		}
+	}
+}
+
+// A glyph that a broken font describes is left to the fallbacks.
+func TestCOLRV1Broken(t *testing.T) {
+	manyStops := make([]stop, math.MaxUint16)
+	for name, source := range map[string]*text.GoTextFaceSource{
+		"palette":               colrV1Font(t, inSquare(solid(4, 1))),
+		"palette of a gradient": colrV1Font(t, inSquare(paintOf(6, colorLine(0, stop{0, red}, stop{1, 4}), int16(0), int16(0), uint16(0), int16(0), int16(0), uint16(9)))),
+		"layers that overflow":  colrV1Font(t, be(uint8(1), uint8(2), uint32(math.MaxUint32)), solid(red, 1), solid(red, 1)),
+		"many version 0 layers": colrV1FontOf(t, be(uint8(11), uint16(0)), nil, 40000),
+		"many stops":            colrV1Font(t, inSquare(paintOf(6, colorLine(0, manyStops...), int16(0), int16(0), uint16(0), int16(0), int16(0), uint16(9)))),
+	} {
+		if _, colored := source.GlyphSupport(colrV1ID); colored {
+			t.Errorf("%s: must not be a color glyph", name)
+		}
+	}
+	if _, colored := colrV1FontOf(t, be(uint8(11), uint16(0)), nil, 3).GlyphSupport(colrV1ID); !colored {
+		t.Error("a few version 0 layers must be a color glyph")
 	}
 }

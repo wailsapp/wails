@@ -91,26 +91,58 @@ type colrV1 struct {
 // These keep a broken font from recursing forever or growing without end.
 const (
 	colrV1Depth = 32
-	colrV1Nodes = 4096
+	colrV1Nodes = 1 << 16 // with the color stops; the largest of Segoe UI Emoji has over 4000
 )
 
-// colrV1Tree copies the paint of a color glyph, or returns nil if it is broken or of version 0. The caller must hold g.shapeMu.
-func (g *GoTextFaceSource) colrV1Tree(paint tables.PaintTable) *colrV1 {
+// colrV1Tree copies the paint of a color glyph. It returns nil if that is of version 0, is
+// broken, or has no bounds. The caller must hold g.shapeMu.
+func (g *GoTextFaceSource) colrV1Tree(gid font.GID, paint tables.PaintTable) *colrV1 {
 	if _, v0 := paint.(tables.PaintColrLayersResolved); v0 || g.f.COLR == nil {
 		return nil
 	}
-	left := colrV1Nodes
-	return g.colrV1Node(paint, colrV1Depth, &left)
+	b := colrV1Builder{g: g, left: colrV1Nodes, outlines: map[uint16][]opentype.Segment{}}
+	n := b.clipped(gid, b.node(paint, colrV1Depth))
+	if n == nil || !n.box().drawable() {
+		return nil
+	}
+	return n
 }
 
-func (g *GoTextFaceSource) colrV1Node(paint tables.PaintTable, depth int, left *int) *colrV1 {
-	*left--
-	if depth == 0 || *left < 0 {
+// colrV1Builder copies one tree. left is how many more nodes and color stops it may have.
+type colrV1Builder struct {
+	g        *GoTextFaceSource
+	left     int
+	outlines map[uint16][]opentype.Segment // each is copied once, however often it is used
+}
+
+// spend reports whether the tree may still grow by n.
+func (b *colrV1Builder) spend(n int) bool {
+	b.left -= n
+	return b.left >= 0
+}
+
+// clipped is n inside the clip box of the glyph, if it has one.
+func (b *colrV1Builder) clipped(gid font.GID, n *colrV1) *colrV1 {
+	e, ok := colrClipBoxExtents(b.g.f.COLR.ClipList, gid)
+	if n == nil || !ok {
+		return n
+	}
+	left, right, top, bottom := e.XBearing, e.XBearing+e.Width, e.YBearing, e.YBearing+e.Height
+	outline := make([]opentype.Segment, 4)
+	for i, p := range [4]opentype.SegmentPoint{{X: left, Y: bottom}, {X: right, Y: bottom}, {X: right, Y: top}, {X: left, Y: top}} {
+		outline[i].Op, outline[i].Args[0] = opentype.SegmentOpLineTo, p
+	}
+	outline[0].Op = opentype.SegmentOpMoveTo
+	return &colrV1{kind: colrV1Glyph, outline: outline, parts: []*colrV1{n}}
+}
+
+func (b *colrV1Builder) node(paint tables.PaintTable, depth int) *colrV1 {
+	if depth == 0 || !b.spend(1) {
 		return nil
 	}
 	sub := func(n *colrV1, paints ...tables.PaintTable) *colrV1 {
 		for _, p := range paints {
-			part := g.colrV1Node(p, depth-1, left)
+			part := b.node(p, depth-1)
 			if part == nil {
 				return nil
 			}
@@ -122,10 +154,24 @@ func (g *GoTextFaceSource) colrV1Node(paint tables.PaintTable, depth int, left *
 		return sub(&colrV1{kind: colrV1Transform, move: m}, p)
 	}
 	fill := func(shade func(x, y float64) ink) *colrV1 { return &colrV1{kind: colrV1Fill, shade: shade} }
+	solid := func(index uint16, alpha float64) *colrV1 {
+		c, ok := b.g.colrV1Ink(index, alpha)
+		if !ok {
+			return nil
+		}
+		return fill(func(_, _ float64) ink { return c })
+	}
+	gradient := func(l tables.ColorLine, shade func(colorLine) func(x, y float64) ink) *colrV1 {
+		line, ok := b.line(l)
+		if !ok {
+			return nil
+		}
+		return fill(shade(line))
+	}
 
 	switch p := colrV1Static(paint).(type) {
 	case tables.PaintColrLayers:
-		layers, err := g.f.COLR.LayerList.Resolve(p)
+		layers, err := b.g.f.COLR.LayerList.Resolve(p)
 		if err != nil {
 			return nil
 		}
@@ -133,30 +179,35 @@ func (g *GoTextFaceSource) colrV1Node(paint tables.PaintTable, depth int, left *
 	case tables.PaintColrLayersResolved: // a version 0 glyph used by a version 1 one
 		n := &colrV1{kind: colrV1Layers}
 		for _, l := range p {
-			c := g.colrV1Ink(l.PaletteIndex, 1)
-			n.parts = append(n.parts, &colrV1{kind: colrV1Glyph, outline: g.colrV1Outline(uint16(l.GlyphID)), parts: []*colrV1{fill(func(_, _ float64) ink { return c })}})
+			if !b.spend(2) {
+				return nil
+			}
+			c := solid(l.PaletteIndex, 1)
+			if c == nil {
+				return nil
+			}
+			n.parts = append(n.parts, &colrV1{kind: colrV1Glyph, outline: b.outline(uint16(l.GlyphID)), parts: []*colrV1{c}})
 		}
 		return n
 	case tables.PaintColrGlyph:
-		c, ok := g.f.GlyphDataColor(font.GID(p.GlyphID))
+		c, ok := b.g.f.GlyphDataColor(font.GID(p.GlyphID))
 		if !ok {
 			return nil
 		}
-		return g.colrV1Node(c.Paint, depth-1, left)
+		return b.clipped(font.GID(p.GlyphID), b.node(c.Paint, depth-1))
 	case tables.PaintGlyph:
-		return sub(&colrV1{kind: colrV1Glyph, outline: g.colrV1Outline(p.GlyphID)}, p.Paint)
+		return sub(&colrV1{kind: colrV1Glyph, outline: b.outline(p.GlyphID)}, p.Paint)
 	case tables.PaintComposite:
 		return sub(&colrV1{kind: colrV1Composite, mode: p.CompositeMode}, p.SourcePaint, p.BackdropPaint)
 
 	case tables.PaintSolid:
-		c := g.colrV1Ink(p.PaletteIndex, f214(p.Alpha))
-		return fill(func(_, _ float64) ink { return c })
+		return solid(p.PaletteIndex, f214(p.Alpha))
 	case tables.PaintLinearGradient:
-		return fill(linearShade(p, g.colrV1Line(p.ColorLine)))
+		return gradient(p.ColorLine, func(l colorLine) func(x, y float64) ink { return linearShade(p, l) })
 	case tables.PaintRadialGradient:
-		return fill(radialShade(p, g.colrV1Line(p.ColorLine)))
+		return gradient(p.ColorLine, func(l colorLine) func(x, y float64) ink { return radialShade(p, l) })
 	case tables.PaintSweepGradient:
-		return fill(sweepShade(p, g.colrV1Line(p.ColorLine)))
+		return gradient(p.ColorLine, func(l colorLine) func(x, y float64) ink { return sweepShade(p, l) })
 
 	case tables.PaintTransform:
 		t := p.Transform
@@ -228,27 +279,115 @@ func colrV1StaticLine(l tables.VarColorLine) tables.ColorLine {
 	return out
 }
 
-func (g *GoTextFaceSource) colrV1Outline(gid uint16) []opentype.Segment {
-	o, ok := g.f.GlyphDataOutline(opentype.GID(gid))
+func (b *colrV1Builder) outline(gid uint16) []opentype.Segment {
+	segs, ok := b.outlines[gid]
 	if !ok {
-		return nil
+		o, _ := b.g.f.GlyphDataOutline(opentype.GID(gid))
+		segs = append(segs, o.Segments...)
+		b.outlines[gid] = segs
 	}
-	return append([]opentype.Segment(nil), o.Segments...)
+	return segs
+}
+
+// box is a rectangle in font units. What fills everything has an infinite one.
+type box struct{ x0, y0, x1, y1 float64 }
+
+var everywhere = box{math.Inf(-1), math.Inf(-1), math.Inf(1), math.Inf(1)}
+
+func (b box) empty() bool { return !(b.x0 < b.x1 && b.y0 < b.y1) }
+
+// drawable reports whether an image can hold it: coordinates in a font have 16 bits.
+func (b box) drawable() bool {
+	return !b.empty() && min(b.x0, b.y0) >= math.MinInt16 && max(b.x1, b.y1) <= math.MaxInt16
+}
+
+func (b box) and(c box) box {
+	return box{max(b.x0, c.x0), max(b.y0, c.y0), min(b.x1, c.x1), min(b.y1, c.y1)}
+}
+
+func (b box) or(c box) box {
+	if b.empty() {
+		return c
+	} else if c.empty() {
+		return b
+	}
+	return box{min(b.x0, c.x0), min(b.y0, c.y0), max(b.x1, c.x1), max(b.y1, c.y1)}
+}
+
+// box holds all that n draws. It can be larger, as curves are within their control points.
+func (n *colrV1) box() box {
+	around := func(points func(add func(x, y float64))) box {
+		b := box{math.Inf(1), math.Inf(1), math.Inf(-1), math.Inf(-1)}
+		points(func(x, y float64) { b = box{min(b.x0, x), min(b.y0, y), max(b.x1, x), max(b.y1, y)} })
+		return b
+	}
+	switch n.kind {
+	case colrV1Layers:
+		var all box
+		for _, p := range n.parts {
+			all = all.or(p.box())
+		}
+		return all
+	case colrV1Glyph:
+		return n.parts[0].box().and(around(func(add func(x, y float64)) {
+			for _, s := range n.outline {
+				for _, a := range s.ArgsSlice() {
+					add(float64(a.X), float64(a.Y))
+				}
+			}
+		}))
+	case colrV1Transform:
+		b := n.parts[0].box()
+		if b.empty() || b == everywhere {
+			return b
+		}
+		return around(func(add func(x, y float64)) {
+			for _, c := range [4][2]float64{{b.x0, b.y0}, {b.x1, b.y0}, {b.x0, b.y1}, {b.x1, b.y1}} {
+				add(n.move.apply(c[0], c[1]))
+			}
+		})
+	case colrV1Composite:
+		src, dst := n.parts[0].box(), n.parts[1].box()
+		switch n.mode {
+		case tables.CompositeClear:
+			return box{}
+		case tables.CompositeSrc, tables.CompositeSrcOut, tables.CompositeDestAtop:
+			return src
+		case tables.CompositeDest, tables.CompositeDestOut, tables.CompositeSrcAtop:
+			return dst
+		case tables.CompositeSrcIn, tables.CompositeDestIn:
+			return src.and(dst)
+		}
+		return src.or(dst)
+	}
+	return everywhere
+}
+
+// colrV1Extents are the bounds of a glyph of version 1 that has no clip box.
+//
+// The caller must hold g.shapeMu.
+func (g *GoTextFaceSource) colrV1Extents(gid font.GID, paint tables.PaintTable) (font.GlyphExtents, bool) {
+	n := g.colrV1Tree(gid, paint)
+	if n == nil {
+		return font.GlyphExtents{}, false
+	}
+	b := n.box()
+	return font.GlyphExtents{XBearing: float32(b.x0), YBearing: float32(b.y1), Width: float32(b.x1 - b.x0), Height: float32(b.y0 - b.y1)}, true
 }
 
 // colrV1Ink is a color of the default palette. 0xFFFF is the color of the text, for which
-// white stands, as in version 0.
-func (g *GoTextFaceSource) colrV1Ink(index uint16, alpha float64) ink {
+// white stands, as in version 0. It reports false for one that the palette does not have.
+func (g *GoTextFaceSource) colrV1Ink(index uint16, alpha float64) (ink, bool) {
+	a := float32(max(0, min(1, alpha)))
 	if index == 0xffff {
-		a := float32(alpha)
-		return ink{a, a, a, a}
+		return ink{a, a, a, a}, true
 	}
 	if len(g.f.CPAL) == 0 || int(index) >= len(g.f.CPAL[0]) {
-		return ink{}
+		return ink{}, false
 	}
 	c := g.f.CPAL[0][index]
-	a := float32(alpha) * float32(c.Alpha) / 255
-	return ink{float32(c.Red) / 255 * a, float32(c.Green) / 255 * a, float32(c.Blue) / 255 * a, a}
+	a *= float32(c.Alpha) / 255
+	return ink{float32(c.Red) / 255 * a, float32(c.Green) / 255 * a, float32(c.Blue) / 255 * a, a}, true
 }
 
 // colorLine gives the color at a place along a gradient.
@@ -258,15 +397,22 @@ type colorLine struct {
 	inks   []ink
 }
 
-func (g *GoTextFaceSource) colrV1Line(l tables.ColorLine) colorLine {
+func (b *colrV1Builder) line(l tables.ColorLine) (colorLine, bool) {
+	if !b.spend(len(l.ColorStops)) {
+		return colorLine{}, false
+	}
 	stops := append([]tables.ColorStop(nil), l.ColorStops...)
 	sort.SliceStable(stops, func(i, j int) bool { return stops[i].StopOffset < stops[j].StopOffset })
 	line := colorLine{extend: l.Extend}
 	for _, s := range stops {
+		c, ok := b.g.colrV1Ink(s.PaletteIndex, f214(s.Alpha))
+		if !ok {
+			return colorLine{}, false
+		}
 		line.at = append(line.at, f214(s.StopOffset))
-		line.inks = append(line.inks, g.colrV1Ink(s.PaletteIndex, f214(s.Alpha)))
+		line.inks = append(line.inks, c)
 	}
-	return line
+	return line, true
 }
 
 func (l colorLine) ink(t float64) ink {
@@ -362,13 +508,19 @@ func radialShade(p tables.PaintRadialGradient, line colorLine) func(x, y float64
 func sweepShade(p tables.PaintSweepGradient, line colorLine) func(x, y float64) ink {
 	cx, cy := float64(p.CenterX), float64(p.CenterY)
 	from, to := (f214(p.StartAngle)+1)/2, (f214(p.EndAngle)+1)/2 // in turns
-	if from == to {
+	if from == to && line.extend != tables.ExtendPad {
 		return noShade
 	}
 	return func(x, y float64) ink {
 		turn := math.Atan2(y-cy, x-cx) / (2 * math.Pi)
 		if turn < 0 {
 			turn++
+		}
+		if from == to { // the first color up to the angle, and the last from there
+			if turn < from {
+				return line.ink(math.Inf(-1))
+			}
+			return line.ink(math.Inf(1))
 		}
 		return line.ink((turn - from) / (to - from))
 	}

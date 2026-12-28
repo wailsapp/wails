@@ -70,7 +70,7 @@ func (g *GoTextFaceSource) GlyphSupport(gid uint32) (renderable, colored bool) {
 		if _, ok := data.Paint.(tables.PaintColrLayersResolved); ok {
 			return true, true
 		}
-		if g.colrV1Tree(data.Paint) != nil {
+		if g.colrV1Tree(font.GID(gid), data.Paint) != nil {
 			return true, true
 		}
 		if svg, ok := g.f.GlyphDataSVG(font.GID(gid)); ok && len(svg.Source) > 0 {

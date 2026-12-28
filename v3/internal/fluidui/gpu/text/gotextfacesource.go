@@ -1109,9 +1109,9 @@ func (g *GoTextFaceSource) svgGlyphData(svg font.GlyphSVG, gid font.GID) *svgGly
 // glyphExtents returns the extents of gid. A COLRv0 color glyph
 // resolves to the union of its layers' extents: the layers, not the
 // base glyph's own outline, are what is rendered, and they may extend
-// beyond it. A COLRv1 color glyph resolves to its clip box, if any:
-// such glyphs typically have an empty base outline, and the clip box
-// also bounds the SVG fallback used to render them.
+// beyond it. A COLRv1 color glyph resolves to its clip box, or else to
+// what its paint graph draws: such glyphs typically have an empty base
+// outline. The clip box also bounds the SVG fallback used to render them.
 //
 // The caller must hold g.shapeMu.
 func (g *GoTextFaceSource) glyphExtents(gid font.GID) (font.GlyphExtents, bool) {
@@ -1122,6 +1122,8 @@ func (g *GoTextFaceSource) glyphExtents(gid font.GID) (font.GlyphExtents, bool) 
 					return ext, true
 				}
 			} else if ext, ok := colrClipBoxExtents(g.f.COLR.ClipList, gid); ok {
+				return ext, true
+			} else if ext, ok := g.colrV1Extents(gid, c.Paint); ok {
 				return ext, true
 			}
 		}
@@ -1286,7 +1288,7 @@ func (g *GoTextFaceSource) realizeRenderData(rd *glyphRenderData) {
 			rd.realizedCOLRV0Layers = g.appendCOLRV0Layers(nil, layers, scale)
 		}
 		if !rd.sideways {
-			rd.realizedCOLRV1 = g.colrV1Tree(d.Paint)
+			rd.realizedCOLRV1 = g.colrV1Tree(rd.gid, d.Paint)
 		}
 		if len(rd.realizedCOLRV0Layers) == 0 && rd.realizedCOLRV1 == nil && !rd.sideways {
 			if svg, ok := g.f.GlyphDataSVG(rd.gid); ok {
