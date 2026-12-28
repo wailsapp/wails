@@ -117,8 +117,9 @@ func (fm *FontMap) SetRuneCacheSize(size int) {
 // stored. If the empty string is provided, the FontMap will attempt to infer a correct,
 // platform-dependent cache path.
 //
-// NOTE: On Android, that path is inferred from HOME, which Wails sets to the
-// application's private files folder. Without it, callers must provide one.
+// NOTE: On Android, that path is inferred from XDG_CACHE_HOME if set, else from
+// HOME, which Wails sets to the application's private files folder. Without
+// either, callers must provide one.
 //
 // Multiple font maps may call this method concurrently, without duplicating
 // the work of finding the system fonts.
