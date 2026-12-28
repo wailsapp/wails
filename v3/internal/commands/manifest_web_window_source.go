@@ -120,24 +120,34 @@ type listedPackage struct {
 type webWindowSearch struct {
 	root     string
 	opened   []string
-	updaters []string // updaters set up with the window that comes with them
-	changed  []string // where that window is changed, for updaters set up in another way
-	updates  bool     // and something that opens it
+	updaters []string // updaters set up with a window, which may be the one that comes with them
+	changed  []string // where that window is changed
+	updates  []string // what opens it
+	imported bool     // the updater is used at all
+	pageless bool     // and set up without a page
 }
 
 func (s *webWindowSearch) webWindows() []string {
 	switch {
-	case !s.updates:
+	case !s.imported || len(s.updates) == 0:
 		return s.opened
-	case len(s.updaters) == 0:
+	case len(s.updaters) > 0:
+		return append(s.opened, s.updaters...)
+	case len(s.changed) > 0:
 		return append(s.opened, s.changed...)
+	case s.pageless:
+		return s.opened
 	}
-	return append(s.opened, s.updaters...)
+	return append(s.opened, s.updates...) // it is set up where this does not see how
 }
 
 // read adds what a file does. It goes by names, and by what the file imports, so a window
-// opened in an unusual way escapes it. What is in a variable, or comes from a function, may
-// be anything, nil too, so a window that depends on that counts.
+// opened in an unusual way escapes it.
+//
+// In doubt a window counts: one too many costs the packages a dependency, one too few ends
+// the application. So one that depends on a variable or a function counts, as that may be
+// nil, and an updater has no page only if it is made that way. What is set later may come
+// too late, or not in every case.
 func (s *webWindowSearch) read(from listedPackage, name string, source []byte) error {
 	files := token.NewFileSet()
 	file, err := parser.ParseFile(files, filepath.Join(from.Dir, name), source, parser.SkipObjectResolution)
@@ -162,13 +172,31 @@ func (s *webWindowSearch) read(from listedPackage, name string, source []byte) e
 		} else {
 			imports[path.Base(from)] = from
 		}
+		s.imported = s.imported || from == updaterPackage
 	}
 
 	const page = " uses the updater's own window, a web page"
-	pageless := imports.pagelessUpdaters(file)
+	noPage := func(window ast.Expr) bool {
+		call, ok := window.(*ast.CallExpr)
+		return imports.is(window, updaterPackage, "WindowNone") || ok && imports.is(call.Fun, updaterPackage, "BYOWindow")
+	}
+	pageless := map[string]bool{} // the variables with an updater that is made without a page
+	configure := func(variable, value ast.Expr) {
+		if address, ok := value.(*ast.UnaryExpr); ok {
+			value = address.X
+		}
+		if made, ok := value.(*ast.CompositeLit); ok && imports.is(made.Type, updaterPackage, "Config") && noPage(field(made, "Window")) {
+			pageless[types.ExprString(variable)] = true
+		}
+	}
+	type write struct{ variable, place string }
+	var windows []write // what else is set as the window of a variable
 	ast.Inspect(file, func(node ast.Node) bool {
 		switch node := node.(type) {
 		case *ast.CallExpr:
+			if made, ok := node.Fun.(*ast.Ident); ok && made.Name == "new" && imports.is(lastArgument(node), updaterPackage, "Config") {
+				s.updaters = append(s.updaters, place(node.Pos())+page)
+			}
 			called, ok := node.Fun.(*ast.SelectorExpr)
 			if !ok {
 				return true
@@ -192,34 +220,54 @@ func (s *webWindowSearch) read(from listedPackage, name string, source []byte) e
 					s.opened = append(s.opened, place(called.Sel.Pos())+" opens a web window")
 				}
 			case called.Sel.Name == "CheckAndInstall":
-				s.updates = true
+				s.updates = append(s.updates, place(called.Sel.Pos())+page)
 			}
 		case *ast.CompositeLit:
 			switch {
-			case imports.updaterConfig(node) != nil:
+			case imports.is(node.Type, updaterPackage, "Config"):
 				if field(node, "CheckInterval") != nil {
-					s.updates = true
+					s.updates = append(s.updates, place(node.Pos())+page)
 				}
-				if !pageless[node] {
+				if noPage(field(node, "Window")) {
+					s.pageless = true
+				} else {
 					s.updaters = append(s.updaters, place(node.Pos())+page)
 				}
 			case imports.is(node.Type, updaterPackage, "BuiltinWindow"):
 				s.changed = append(s.changed, place(node.Pos())+page)
 			}
 		case *ast.ValueSpec:
-			if len(node.Values) == 0 && imports.updaterConfig(node.Type) != nil && !pageless[node.Type] {
+			if len(node.Values) == 0 && imports.is(node.Type, updaterPackage, "Config") {
 				s.updaters = append(s.updaters, place(node.Pos())+page)
+			}
+			for i, value := range node.Values {
+				if len(node.Names) == len(node.Values) {
+					configure(node.Names[i], value)
+				}
 			}
 		case *ast.AssignStmt:
 			for i, to := range node.Lhs {
-				never := len(node.Lhs) == len(node.Rhs) && zero(node.Rhs[i])
-				if set, ok := to.(*ast.SelectorExpr); ok && set.Sel.Name == "CheckInterval" && !never {
-					s.updates = true
+				var value ast.Expr // none if one call sets several
+				if len(node.Lhs) == len(node.Rhs) {
+					value = node.Rhs[i]
+				}
+				configure(to, value)
+				set, ok := to.(*ast.SelectorExpr)
+				switch {
+				case ok && set.Sel.Name == "CheckInterval" && !zero(value):
+					s.updates = append(s.updates, place(set.Sel.Pos())+page)
+				case ok && set.Sel.Name == "Window" && !noPage(value):
+					windows = append(windows, write{types.ExprString(set.X), place(set.Sel.Pos())})
 				}
 			}
 		}
 		return true
 	})
+	for _, set := range windows {
+		if pageless[set.variable] {
+			s.updaters = append(s.updaters, set.place+page)
+		}
+	}
 	return nil
 }
 
@@ -234,104 +282,6 @@ func (imports importedPackages) is(expression ast.Expr, from, name string) bool 
 	}
 	on, ok := selector.X.(*ast.Ident)
 	return ok && imports[on.Name] == from
-}
-
-// updaterConfig is what an updater configuration starts as: its literal, a pointer's too,
-// or the type alone.
-func (imports importedPackages) updaterConfig(value ast.Expr) ast.Expr {
-	if address, ok := value.(*ast.UnaryExpr); ok {
-		value = address.X
-	}
-	named := value
-	if literal, ok := value.(*ast.CompositeLit); ok {
-		named = literal.Type
-	}
-	if !imports.is(named, updaterPackage, "Config") {
-		return nil
-	}
-	return value
-}
-
-// pagelessUpdaters is the updater configurations that are certain to open no page. Their
-// literal says so, or a later statement beside it does, and nothing takes that back, even in
-// an if or in a function. Init keeps a copy, so what comes after it is too late.
-func (imports importedPackages) pagelessUpdaters(file *ast.File) map[ast.Expr]bool {
-	noPage := func(value ast.Expr) bool {
-		call, ok := value.(*ast.CallExpr)
-		return imports.is(value, updaterPackage, "WindowNone") || ok && imports.is(call.Fun, updaterPackage, "BYOWindow")
-	}
-	pageless := map[ast.Expr]bool{}
-	ast.Inspect(file, func(node ast.Node) bool {
-		if literal, ok := node.(*ast.CompositeLit); ok && imports.updaterConfig(literal) != nil {
-			pageless[literal] = noPage(field(literal, "Window"))
-		}
-		return true
-	})
-	ast.Inspect(file, func(node ast.Node) bool {
-		block, ok := node.(*ast.BlockStmt)
-		if !ok {
-			return true
-		}
-		configured := map[string]ast.Expr{} // by the variable that has it
-		withWindow := func(variable ast.Expr) ast.Expr {
-			name, ok := strings.CutSuffix(types.ExprString(variable), ".Window")
-			if !ok {
-				return nil
-			}
-			return configured[name]
-		}
-		for _, statement := range block.List {
-			variables, values := assigned(statement)
-			for i, value := range values {
-				if config := imports.updaterConfig(value); config != nil {
-					configured[types.ExprString(variables[i])] = config
-				} else if config := withWindow(variables[i]); config != nil {
-					pageless[config] = noPage(value)
-				}
-			}
-			ast.Inspect(statement, func(node ast.Node) bool {
-				switch node := node.(type) {
-				case *ast.AssignStmt:
-					for i, variable := range node.Lhs {
-						if config := withWindow(variable); config != nil && (len(node.Lhs) != len(node.Rhs) || !noPage(node.Rhs[i])) {
-							pageless[config] = false
-						}
-					}
-				case *ast.CallExpr:
-					if called, ok := node.Fun.(*ast.SelectorExpr); ok && called.Sel.Name == "Init" && len(node.Args) == 1 {
-						delete(configured, strings.TrimPrefix(types.ExprString(node.Args[0]), "*"))
-					}
-				}
-				return true
-			})
-		}
-		return true
-	})
-	return pageless
-}
-
-// assigned is the variables that a statement gives a value, and their values: the type, for
-// one that is only declared.
-func assigned(statement ast.Stmt) (variables, values []ast.Expr) {
-	switch statement := statement.(type) {
-	case *ast.AssignStmt:
-		variables, values = statement.Lhs, statement.Rhs
-	case *ast.DeclStmt:
-		for _, spec := range statement.Decl.(*ast.GenDecl).Specs {
-			if spec, ok := spec.(*ast.ValueSpec); ok {
-				for _, name := range spec.Names {
-					variables = append(variables, name)
-				}
-				if values = append(values, spec.Values...); len(spec.Values) == 0 {
-					values = append(values, slices.Repeat([]ast.Expr{spec.Type}, len(spec.Names))...)
-				}
-			}
-		}
-	}
-	if len(variables) != len(values) { // several from one call
-		return nil, nil
-	}
-	return variables, values
 }
 
 func lastArgument(call *ast.CallExpr) ast.Expr {
