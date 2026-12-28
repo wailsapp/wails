@@ -1,6 +1,7 @@
 package fluidui
 
 import (
+	"slices"
 	"testing"
 	"time"
 )
@@ -127,5 +128,72 @@ func TestPlainContainerIsNotPressable(t *testing.T) {
 				t.Fatalf("role %q, actions %v", n.Role, n.Actions)
 			}
 		})
+	}
+}
+
+// Do on a container is for a press on the container. A control inside it named as
+// one of its parts, id::part, keeps its click to itself.
+func TestPressableContainerDoIgnoresItsPartsClicks(t *testing.T) {
+	ran := make(chan string, 4)
+	note := func(name string) func() error { return func() error { ran <- name; return nil } }
+	ui := NewUI()
+	err := ui.AddTree(Card(Button("Delete").ID("card::delete").Do(note("delete"))).ID("card").Do(note("card")))
+	if err != nil {
+		t.Fatal(err)
+	}
+	next := func() string {
+		t.Helper()
+		select {
+		case name := <-ran:
+			return name
+		case <-time.After(5 * time.Second):
+			t.Fatal("no action ran")
+			return ""
+		}
+	}
+	// Actions run in the order they were queued, so the last one marks the end
+	// of whatever the two clicks queued.
+	ui.Dispatch(Event{ID: "card::delete", Type: Click})
+	ui.Dispatch(Event{ID: "card", Type: Click})
+	ui.Enqueue(Action{Run: note("end")})
+	if got := []string{next(), next(), next()}; !slices.Equal(got, []string{"delete", "card", "end"}) {
+		t.Fatalf("ran %v, want delete, card, end", got)
+	}
+}
+
+// Do on a group acts on what is chosen in it. It does not make the group itself
+// something to press: it would be a Tab stop on which Enter and Space do nothing.
+func TestGroupWithDoIsNotPressable(t *testing.T) {
+	for name, element := range map[string]Element{
+		"radio":      NewRadioGroup(RadioGroupProps{Options: []Choice{{Value: "a", Text: "A"}}}).ID("group"),
+		"toggle":     NewToggleGroup(ToggleGroupProps{Options: []Choice{{Value: "a", Text: "A"}}}).ID("group"),
+		"breadcrumb": NewBreadcrumb(BreadcrumbProps{Items: []BreadcrumbItem{{Value: "a", Text: "A"}}}).ID("group"),
+	} {
+		t.Run(name, func(t *testing.T) {
+			ui := NewUI()
+			if err := ui.AddTree(element.Do(func() error { return nil })); err != nil {
+				t.Fatal(err)
+			}
+			if ui.byID["group"].pressable() {
+				t.Fatal("the group is pressable")
+			}
+			ui.KeyDown(KeyTab, false)
+			if ui.Focused() == "group" {
+				t.Fatal("Tab stopped on the group")
+			}
+		})
+	}
+}
+
+// A role the application chose is kept, even with controls inside.
+func TestPressableContainerKeepsItsGivenRole(t *testing.T) {
+	ui := NewUI()
+	card := Card(Button("Delete").ID("delete")).ID("card").OnClick(func() {})
+	card.Widget.Accessibility = &AccessibilityOptions{Role: AccessibilityButton}
+	if err := ui.AddTree(card); err != nil {
+		t.Fatal(err)
+	}
+	if n := accessibleNode(t, ui, "card"); n.Role != AccessibilityButton {
+		t.Fatalf("role %q", n.Role)
 	}
 }

@@ -97,8 +97,9 @@ func (ui *UI) accessibilityNode(w *Widget) (AccessibilityNode, bool) {
 	}
 	role := accessibilityRole(w)
 	// A button's contents are presentation to many screen readers, so a pressable
-	// container with controls of its own stays a group that can be activated.
-	if role == AccessibilityButton && w.pressableContainer() {
+	// container with controls of its own stays a group that can be activated,
+	// unless the application chose its role.
+	if role == AccessibilityButton && w.pressableContainer() && (w.Accessibility == nil || w.Accessibility.Role == "") {
 		if _, controls := ui.containerContent(w); controls {
 			role = AccessibilityGroup
 		}

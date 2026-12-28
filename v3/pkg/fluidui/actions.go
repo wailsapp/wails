@@ -301,11 +301,14 @@ type doEntry struct {
 	view   *UI
 	action Action
 	event  EventType
+	// own, when set, is the one widget whose events count: a container's action is
+	// for a press on it, not on a control inside it named as its part.
+	own    string
 	forget func()
 }
 
 func (d *doEntry) handle(event Event) {
-	if event.Type == d.event {
+	if event.Type == d.event && (d.own == "" || event.ID == d.own) {
 		d.view.Enqueue(d.action)
 	}
 }
@@ -373,10 +376,17 @@ func (e Element) connectAction(action Action) Element {
 	case !ok:
 		e.err = errors.Join(e.err, fmt.Errorf("a %s has no event to act on", e.Widget.Kind))
 	default:
-		e.Widget.hasAction = true
+		// A group hears its choices, and is not itself something to press.
+		container := e.Widget.Kind == FlexKind && elementGroupKind(e) == ""
+		if e.Widget.Kind != FlexKind || container {
+			e.Widget.hasAction = true
+		}
 		e.Widget.pendingBinds = append(e.Widget.pendingBinds, func(view *UI, id string) error {
 			action.Name = id
 			entry := &doEntry{view: view, action: action, event: event}
+			if container {
+				entry.own = id
+			}
 			var err error
 			if entry.forget, err = view.OnRemove(id, func() { entry.close() }); err != nil {
 				return err
