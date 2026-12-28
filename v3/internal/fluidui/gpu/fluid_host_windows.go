@@ -42,7 +42,7 @@ func (g *HostedDirectXGame) Capture() (*image.RGBA, error) { return g.renderer.C
 // Close drains GPU work while the context is still alive. It is idempotent.
 func (g *HostedDirectXGame) Close() error {
 	err := g.renderer.Close()
-	if !ui.Get().IsRunning() {
+	if err != nil && !ui.Get().IsRunning() {
 		isRunGameEnded_.Store(true)
 	}
 	return err
