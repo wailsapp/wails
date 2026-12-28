@@ -80,6 +80,9 @@ func (u *Updater) openSession(ctx context.Context) *windowSession {
 		// that, so we leave the contents alone.
 	case windowModeBuiltin:
 		opts := composeWindowOptions(bw)
+		if s := u.State(); s.inDownload() {
+			opts.Width, opts.Height = windowSize(s) // on Linux, a new size right after opening can get lost
+		}
 		opts.InitialHTML = composeHTML(bw)
 		sess.ownPage = bw == nil || bw.HTML == ""
 		sess.handle = u.host.OpenWindow(opts)

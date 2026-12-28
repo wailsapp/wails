@@ -124,9 +124,9 @@ func TestInit_CheckInterval_LeavesAStagedUpdateAfterACheck(t *testing.T) {
 // windowThatCloses is a window that a click on its title bar can close, unknown to the updater.
 type windowThatCloses struct {
 	fakeWindow
-	gone          bool
-	raised        int
-	width, height int
+	gone         bool
+	raised       int
+	opened, size [2]int
 }
 
 func (w *windowThatCloses) BringToFront() bool {
@@ -135,22 +135,23 @@ func (w *windowThatCloses) BringToFront() bool {
 	}
 	return !w.gone
 }
-func (w *windowThatCloses) SetSize(width, height int) { w.width, w.height = width, height }
+func (w *windowThatCloses) SetSize(width, height int) { w.size = [2]int{width, height} }
 
 type windowsHost struct {
 	fakeHost
 	windows []*windowThatCloses
 }
 
-func (h *windowsHost) OpenWindow(updater.WindowOptions) updater.WindowHandle {
-	window := &windowThatCloses{}
+func (h *windowsHost) OpenWindow(opts updater.WindowOptions) updater.WindowHandle {
+	size := [2]int{opts.Width, opts.Height}
+	window := &windowThatCloses{opened: size, size: size}
 	h.windows = append(h.windows, window)
 	return window
 }
 
 // Asked for updates during a download, the updater shows the window that has it. One that
-// was closed opens again, with room for the download and told what is downloaded, which is
-// not what a check has found since.
+// was closed opens again, with room for the download from the start, and told what is
+// downloaded, which is not what a check has found since.
 func TestCheckAndInstall_DuringADownload_ShowsIt(t *testing.T) {
 	for name, test := range map[string]struct {
 		install         func(*updater.Updater) error
@@ -183,8 +184,8 @@ func TestCheckAndInstall_DuringADownload_ShowsIt(t *testing.T) {
 					t.Fatalf("%d windows, want %d", len(host.windows), test.windows)
 				}
 				window := host.windows[test.windows-1]
-				if window.closed || window.width != 520 || window.height != 540 {
-					t.Errorf("the window is closed: %v, and has %dx%d", window.closed, window.width, window.height)
+				if full := [2]int{520, 540}; window.closed || window.size != full || test.raised == 0 && window.opened != full {
+					t.Errorf("the window is closed: %v, opened as %v, and is %v", window.closed, window.opened, window.size)
 				}
 				if raised := host.windows[0].raised; raised != test.raised {
 					t.Errorf("the first window came to the front %d times, want %d", raised, test.raised)
@@ -206,10 +207,21 @@ func TestCheckAndInstall_DuringADownload_ShowsIt(t *testing.T) {
 	}
 }
 
-// A window of the application's own is the application's to show.
+// A window of the application's own is the application's to show. It gets room for the
+// download, also if that began without it.
 func TestCheckAndInstall_DuringADownload_LeavesOtherWindows(t *testing.T) {
-	mine := &windowThatCloses{}
-	for _, option := range []updater.WindowOption{updater.WindowNone, updater.BYOWindow(mine)} {
+	for name, test := range map[string]struct {
+		own     bool
+		install func(*updater.Updater) error
+	}{
+		"none":                 {false, withWindow},
+		"its own":              {true, withWindow},
+		"its own from here on": {true, withoutWindow},
+	} {
+		mine, option := &windowThatCloses{}, updater.WindowNone
+		if test.own {
+			option = updater.BYOWindow(mine)
+		}
 		host := &windowsHost{}
 		provider := &heldProvider{fakeProvider{name: "p", rel: version("2.0.0"), body: []byte("x")}, make(chan struct{}), make(chan struct{})}
 		u := updater.New(host)
@@ -217,17 +229,20 @@ func TestCheckAndInstall_DuringADownload_LeavesOtherWindows(t *testing.T) {
 			t.Fatal(err)
 		}
 		ended := make(chan error, 1)
-		go func() { ended <- u.CheckAndInstall(context.Background()) }()
+		go func() { ended <- test.install(u) }()
 		<-provider.started
 		if err := u.CheckAndInstall(context.Background()); !errors.Is(err, updater.ErrDownloadInProgress) {
-			t.Errorf("it said %v", err)
+			t.Errorf("%s: it said %v", name, err)
+		}
+		if test.own && mine.size != [2]int{520, 540} {
+			t.Errorf("%s: its size is %v", name, mine.size)
 		}
 		close(provider.goOn)
 		if err := <-ended; err != nil {
 			t.Fatal(err)
 		}
 		if provider.calls != 1 || len(host.windows) != 0 || mine.closed || mine.raised != 0 {
-			t.Errorf("%d checks, %d windows opened, the own one is closed: %v, and came to the front %d times", provider.calls, len(host.windows), mine.closed, mine.raised)
+			t.Errorf("%s: %d checks, %d windows opened, the own one is closed: %v, and came to the front %d times", name, provider.calls, len(host.windows), mine.closed, mine.raised)
 		}
 	}
 }

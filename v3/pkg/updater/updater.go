@@ -400,7 +400,7 @@ func (u *Updater) CheckAndInstall(ctx context.Context) error {
 	u.sessMu.Unlock()
 	if downloading {
 		if !raised {
-			u.fitWindow(u.State()) // it opened with room for a check
+			u.fitWindow(u.State()) // for a window of the application's own
 		}
 		return ErrDownloadInProgress
 	}
@@ -598,17 +598,19 @@ func (u *Updater) fitWindow(s State) {
 		sizer, _ = u.session.handle.(WindowSizer)
 	}
 	u.sessMu.Unlock()
-	if sizer == nil {
-		return
+	if sizer != nil {
+		sizer.SetSize(windowSize(s))
 	}
+}
+
+func windowSize(s State) (width, height int) {
 	switch {
 	case stateWantsFullSize(s):
-		sizer.SetSize(availableWidth, availableHeight)
+		return availableWidth, availableHeight
 	case s == StateError:
-		sizer.SetSize(errorWidth, errorHeight)
-	default:
-		sizer.SetSize(upToDateWidth, upToDateHeight)
+		return errorWidth, errorHeight
 	}
+	return upToDateWidth, upToDateHeight
 }
 
 // discardStaging removes any temp directory the previous DownloadAndInstall
