@@ -579,7 +579,7 @@ func (e *RichTextEditor) deleteBackward(word bool) {
 	}
 	target := e.graphemeMove(e.caret, false)
 	if word {
-		target = wordBoundary([]rune(e.document.PlainText()), e.caret, false)
+		target = wordBoundary(segmentText(e.document.PlainText()), e.caret, false)
 	}
 	e.recordSnapshot()
 	e.replaceRange(target, e.caret, "", 0)
@@ -605,10 +605,33 @@ func (e *RichTextEditor) deleteForward(word bool) {
 	}
 	target := e.graphemeMove(e.caret, true)
 	if word {
-		target = wordBoundary([]rune(e.document.PlainText()), e.caret, true)
+		target = wordBoundary(segmentText(e.document.PlainText()), e.caret, true)
 	}
 	e.recordSnapshot()
 	e.replaceRange(e.caret, target, "", 0)
+	e.typingMarks = e.marksAt(e.caret)
+	e.typingAttributes = e.attributesAtCaret(e.caret)
+}
+
+// deleteToLineEdge deletes from the caret to the start or end of its row, or the
+// selection if there is one.
+func (e *RichTextEditor) deleteToLineEdge(end bool) {
+	if e.readOnly {
+		return
+	}
+	if start, stop := e.selectionBounds(); start != stop {
+		e.deleteBackward(false)
+		return
+	}
+	from := e.caret
+	e.moveLineEdge(end, false, false)
+	to := e.caret
+	e.setCaret(from, false)
+	if from == to {
+		return
+	}
+	e.recordSnapshot()
+	e.replaceRange(min(from, to), max(from, to), "", 0)
 	e.typingMarks = e.marksAt(e.caret)
 	e.typingAttributes = e.attributesAtCaret(e.caret)
 }
@@ -642,7 +665,7 @@ func (e *RichTextEditor) moveHorizontal(delta int, extend, word bool) {
 	}
 	offset := e.graphemeMove(e.caret, delta > 0)
 	if word {
-		offset = wordBoundary([]rune(e.document.PlainText()), e.caret, delta > 0)
+		offset = wordBoundary(segmentText(e.document.PlainText()), e.caret, delta > 0)
 	}
 	e.setCaret(offset, extend)
 }
@@ -1237,6 +1260,18 @@ func (e *RichTextEditor) key(ui *UI, w *Widget, key Key, mods Modifiers) bool {
 			return true
 		case KeyHome, KeyEnd:
 			e.moveLineEdge(key == KeyEnd, true, mods.Shift)
+			return true
+		case KeyBackspace, KeyDelete:
+			// Ctrl deletes a word; Meta alone deletes to the line's edge, as in
+			// a plain text field.
+			switch {
+			case !mods.Control:
+				e.deleteToLineEdge(key == KeyDelete)
+			case key == KeyDelete:
+				e.deleteForward(true)
+			default:
+				e.deleteBackward(true)
+			}
 			return true
 		case KeyB:
 			e.ToggleBold()

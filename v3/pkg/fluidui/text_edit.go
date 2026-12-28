@@ -3,6 +3,7 @@ package fluidui
 import (
 	"errors"
 	"fmt"
+	"sort"
 	"strings"
 	"unicode"
 )
@@ -505,7 +506,7 @@ func (ui *UI) moveTextCaret(w *Widget, key Key, modifiers Modifiers) int {
 			return ui.textEditHomeEnd(w, key == KeyRight)
 		}
 		if modifiers.Control || modifiers.Alt {
-			next := wordBoundary(text, w.cursor, key == KeyRight)
+			next := wordBoundary(textBoundariesFor(w), w.cursor, key == KeyRight)
 			return textCaretStop(w, next, key == KeyRight)
 		}
 		if key == KeyLeft {
@@ -546,7 +547,7 @@ func (ui *UI) deleteText(w *Widget, key Key, modifiers Modifiers) {
 		if modifiers.Meta && !modifiers.Control {
 			target = ui.textEditHomeEnd(w, key == KeyDelete)
 		} else if modifiers.Control || modifiers.Alt {
-			target = wordBoundary(text, w.cursor, key == KeyDelete)
+			target = wordBoundary(textBoundariesFor(w), w.cursor, key == KeyDelete)
 		} else if key == KeyBackspace {
 			target, end = textBackspaceRange(w)
 		} else {
@@ -561,30 +562,40 @@ func (ui *UI) deleteText(w *Widget, key Key, modifiers Modifiers) {
 }
 
 // wordBoundary groups letters/numbers/marks (including Unicode words), spaces,
-// and punctuation separately. Offsets remain runes, not UTF-8 bytes.
-func wordBoundary(text []rune, at int, forward bool) int {
+// and punctuation separately. It steps over whole graphemes, each of the class
+// of its first rune, so the variation selector of an emoji does not count as a
+// letter. Offsets remain runes, not UTF-8 bytes; one inside a grapheme counts
+// the whole grapheme.
+func wordBoundary(b *textBoundaries, at int, forward bool) int {
+	stops := b.stops
+	at = max(0, min(len(b.runes), at))
+	i := sort.SearchInts(stops, at)
+	class := func(i int) int { return wordClass(b.runes[stops[i]]) }
+	space := func(i int) bool { return unicode.IsSpace(b.runes[stops[i]]) }
+	last := len(stops) - 1
 	if forward {
-		if at < len(text) && !unicode.IsSpace(text[at]) {
-			class := wordClass(text[at])
-			for at < len(text) && wordClass(text[at]) == class {
-				at++
+		if stops[i] != at {
+			i--
+		}
+		if i < last && !space(i) {
+			for first := class(i); i < last && class(i) == first; {
+				i++
 			}
 		}
-		for at < len(text) && unicode.IsSpace(text[at]) {
-			at++
+		for i < last && space(i) {
+			i++
 		}
-		return at
+		return stops[i]
 	}
-	for at > 0 && unicode.IsSpace(text[at-1]) {
-		at--
+	for i > 0 && space(i-1) {
+		i--
 	}
-	if at > 0 {
-		class := wordClass(text[at-1])
-		for at > 0 && wordClass(text[at-1]) == class {
-			at--
+	if i > 0 {
+		for first := class(i - 1); i > 0 && class(i-1) == first; {
+			i--
 		}
 	}
-	return at
+	return stops[i]
 }
 
 func wordClass(r rune) int {
