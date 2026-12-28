@@ -2,9 +2,8 @@ package packager
 
 import "text/template"
 
-// installProfile and removeProfile go to the top of the package's own scripts. Each part
-// runs in a subshell of which nothing is reported, so it can neither end the script nor
-// make the installation fail.
+// These go to the top of the package's own scripts. Nothing is reported, and nothing in them
+// can end the script or make the installation fail.
 
 var installProfile = template.Must(template.New("postinst").Parse(`
 # Ubuntu 24.04 opens web windows only in programs with an AppArmor profile, so wails3 has
@@ -12,7 +11,7 @@ var installProfile = template.Must(template.New("postinst").Parse(`
 {{range .Programs}}(
 	file=/etc/apparmor.d/{{.File}}
 	# Later releases have one for bwrap, which makes the sandbox of a web window.
-	grep -qsE '^[[:space:]]*profile[[:space:]].*/usr/bin/bwrap"?([[:space:]{]|$)' /etc/apparmor.d/* && exit
+	grep -qs '^bwrap (' /sys/kernel/security/apparmor/profiles && exit
 	new=$(mktemp) || exit
 	cat > "$new" << 'END'
 # The package {{$.Package}} replaces this file. Changes go to local/{{.File}}.
@@ -38,14 +37,21 @@ END
 {{end}}
 `))
 
+// An update removes the file before dpkg unpacks the new version, which may have a file of
+// this name itself.
+var updateProfile = template.Must(template.New("prerm").Parse(`
+# The new version brings its own AppArmor profile, if it needs one. Until then this one
+# stays loaded, because the program may be running.
+{{range .Programs}}[ "$1" != upgrade ] || rm -f /etc/apparmor.d/{{.File}} 2> /dev/null || :
+{{end}}
+`))
+
 var removeProfile = template.Must(template.New("postrm").Parse(`
 # Removes the AppArmor profile that postinst has added.
 {{range .Programs}}(
 	file=/etc/apparmor.d/{{.File}}
-	[ -e "$file" ] || exit
 	case $1 in
-	upgrade) ;; # The new version writes its own. Until then a running program needs this one.
-	remove | purge | disappear) apparmor_parser -R "$file" ;;
+	remove | purge | disappear) [ -e "$file" ] && apparmor_parser -R "$file" ;;
 	*) exit ;;
 	esac
 	rm -f "$file"

@@ -135,10 +135,10 @@ func TestAppArmorProfileKeepsTheScripts(t *testing.T) {
 		info.Contents = files.Contents{{Source: program, Destination: "/usr/bin/demo"}}
 		if own != "" {
 			require.NoError(t, os.WriteFile(script, []byte(own), 0o755))
-			info.Scripts.PostInstall, info.Scripts.PostRemove = script, script
+			info.Scripts.PostInstall, info.Scripts.PreRemove, info.Scripts.PostRemove = script, script, script
 		}
 		require.NoError(t, addAppArmorProfile(info, t.TempDir()))
-		for _, path := range []string{info.Scripts.PostInstall, info.Scripts.PostRemove} {
+		for _, path := range []string{info.Scripts.PostInstall, info.Scripts.PreRemove, info.Scripts.PostRemove} {
 			got, err := os.ReadFile(path)
 			require.NoError(t, err)
 			assert.True(t, strings.HasPrefix(string(got), want), "%q starts with %q", own, got[:20])
@@ -146,23 +146,25 @@ func TestAppArmorProfileKeepsTheScripts(t *testing.T) {
 			if !strings.HasPrefix(own, "#!") {
 				rest = own
 			}
-			assert.True(t, strings.HasSuffix(string(got), ") > /dev/null 2>&1 || :\n\n"+rest), "%q ends with %q", own, got[len(got)-40:])
+			assert.True(t, strings.HasSuffix(string(got), " || :\n\n"+rest), "%q ends with %q", own, got[len(got)-40:])
 		}
 	}
 }
 
 // machine runs the scripts of a package as dpkg does, with a directory in place of
-// /etc/apparmor.d and programs in place of AppArmor's that note how they are called.
+// /etc/apparmor.d, a file in place of the kernel's list, and programs in place of AppArmor's
+// that note how they are called.
 type machine struct {
-	t                          *testing.T
-	shell, profiles, bin       string
-	postinst, postrm, calls    string
-	parserFails, apparmorIsOff bool
+	t                            *testing.T
+	shell, profiles, loaded, bin string
+	postinst, prerm, postrm      string
+	calls                        string
+	parserFails, apparmorIsOff   bool
 }
 
 func newMachine(t *testing.T, shell string) *machine {
 	dir := t.TempDir()
-	m := &machine{t: t, shell: shell, profiles: filepath.Join(dir, "apparmor.d"), bin: filepath.Join(dir, "bin"), calls: filepath.Join(dir, "calls")}
+	m := &machine{t: t, shell: shell, profiles: filepath.Join(dir, "apparmor.d"), loaded: filepath.Join(dir, "loaded"), bin: filepath.Join(dir, "bin"), calls: filepath.Join(dir, "calls")}
 	require.NoError(t, os.Mkdir(m.profiles, 0o755))
 	require.NoError(t, os.Mkdir(m.bin, 0o755))
 	program := filepath.Join(dir, "demo")
@@ -171,11 +173,13 @@ func newMachine(t *testing.T, shell string) *machine {
 	info.Depends = []string{"libwebkitgtk-6.0-4"}
 	info.Contents = files.Contents{{Source: program, Destination: "/opt/my demo/demo"}}
 	require.NoError(t, addAppArmorProfile(info, dir))
-	m.postinst, m.postrm = info.Scripts.PostInstall, info.Scripts.PostRemove
-	for _, path := range []string{m.postinst, m.postrm} {
+	m.postinst, m.prerm, m.postrm = info.Scripts.PostInstall, info.Scripts.PreRemove, info.Scripts.PostRemove
+	for _, path := range []string{m.postinst, m.prerm, m.postrm} {
 		script, err := os.ReadFile(path)
 		require.NoError(t, err)
-		require.NoError(t, os.WriteFile(path, bytes.ReplaceAll(script, []byte("/etc/apparmor.d/"), []byte(m.profiles+"/")), 0o755))
+		script = bytes.ReplaceAll(script, []byte("/etc/apparmor.d/"), []byte(m.profiles+"/"))
+		script = bytes.ReplaceAll(script, []byte("/sys/kernel/security/apparmor/profiles"), []byte(m.loaded))
+		require.NoError(t, os.WriteFile(path, script, 0o755))
 	}
 	return m
 }
@@ -248,13 +252,22 @@ profile "demo_opt.my_demo.demo" "/o*t/my demo/demo" flags=(unconfined) {
 			require.NoError(t, err)
 			assert.Equal(t, os.FileMode(0o644), mode.Mode().Perm())
 
-			// An update replaces it, and a failed one leaves it.
-			assert.Equal(t, []string{""}, m.run(m.postrm, "abort-upgrade", "1", "2"))
+			// An update replaces it, and a failed one puts it back. Neither unloads it.
+			for _, end := range [][]string{{"upgrade", "configure"}, {"abort-upgrade", "abort-upgrade"}} {
+				assert.Equal(t, []string{""}, m.run(m.prerm, "upgrade", "2"))
+				assert.Empty(t, m.installed())
+				assert.Equal(t, []string{""}, m.run(m.postrm, end[0], "1", "2"))
+				assert.Contains(t, m.run(m.postinst, end[1], "1"), load)
+				assert.Equal(t, []string{file}, m.installed())
+			}
+
+			// The new version may have a file of this name itself.
+			m.run(m.prerm, "upgrade", "2")
+			require.NoError(t, os.WriteFile(filepath.Join(m.profiles, file), nil, 0o644))
+			m.run(m.postrm, "upgrade", "2")
 			assert.Equal(t, []string{file}, m.installed())
-			assert.Equal(t, []string{""}, m.run(m.postrm, "upgrade", "2"))
-			assert.Empty(t, m.installed())
-			assert.Contains(t, m.run(m.postinst, "configure", "1"), load)
-			assert.Contains(t, m.run(m.postinst, "configure", "2"), load)
+
+			assert.Equal(t, []string{""}, m.run(m.prerm, "remove"))
 			assert.Equal(t, []string{file}, m.installed())
 			assert.Equal(t, []string{unload}, m.run(m.postrm, "remove"))
 			assert.Empty(t, m.installed())
@@ -282,12 +295,11 @@ profile "demo_opt.my_demo.demo" "/o*t/my demo/demo" flags=(unconfined) {
 			require.NoError(t, os.Remove(theirs))
 
 			// Nothing is needed where bwrap has a profile.
-			bwrap := filepath.Join(m.profiles, "bwrap-userns-restrict")
-			ubuntus := "abi <abi/4.0>,\nprofile bwrap /usr/bin/bwrap flags=(attach_disconnected,mediate_deleted) {\n  userns,\n}\n"
-			require.NoError(t, os.WriteFile(bwrap, []byte(ubuntus), 0o644))
+			require.NoError(t, os.WriteFile(m.loaded, []byte("glycin.bwrap (enforce)\nbwrap (enforce)\n"), 0o444))
 			assert.Equal(t, []string{""}, m.run(m.postinst, "configure", ""))
-			assert.Equal(t, []string{"bwrap-userns-restrict"}, m.installed())
-			require.NoError(t, os.WriteFile(bwrap, []byte("# "+strings.ReplaceAll(ubuntus, "\n", "\n# ")), 0o644))
+			assert.Empty(t, m.installed())
+			require.NoError(t, os.Remove(m.loaded))
+			require.NoError(t, os.WriteFile(m.loaded, []byte("glycin.bwrap (enforce)\nbwrap2 (enforce)\n"), 0o444))
 			assert.Contains(t, m.run(m.postinst, "configure", ""), load)
 		})
 	}
@@ -355,9 +367,10 @@ scripts:
 	require.NoError(t, CreatePackageFromConfigWriter(DEB, config, &written))
 	for _, deb := range [][]byte{file, written.Bytes()} {
 		scripts := scriptsOf(t, deb)
-		assert.Len(t, scripts, 2)
+		assert.Len(t, scripts, 3)
 		assert.Contains(t, scripts["postinst"], "\nprofile \"demo_usr.local.bin.demo\" \"/u*r/local/bin/demo\" flags=(unconfined) {")
 		assert.True(t, strings.HasSuffix(scripts["postinst"], "\necho own\n"))
+		assert.Contains(t, scripts["prerm"], "rm -f /etc/apparmor.d/demo_usr.local.bin.demo 2> /dev/null || :\n")
 		assert.Contains(t, scripts["postrm"], "apparmor_parser -R ")
 	}
 

@@ -70,6 +70,7 @@ func addAppArmorProfile(info *nfpm.Info, dir string) error {
 		text   []byte
 	}{
 		{script: &info.Scripts.PostInstall, part: installProfile},
+		{script: &info.Scripts.PreRemove, part: updateProfile},
 		{script: &info.Scripts.PostRemove, part: removeProfile},
 	}
 	for i := range parts {
