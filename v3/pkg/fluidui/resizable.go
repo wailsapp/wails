@@ -124,14 +124,29 @@ func (ui *UI) validateResizableLayout(w *Widget) error {
 	return nil
 }
 
+// A splitter names the handles it makes by its own ID, this infix and a number.
+const resizableHandleInfix = "::handle:"
+
 func (ui *UI) validateResizableChild(w *Widget) error {
 	// Reserve generated IDs before registration so a failed Add cannot leave a
-	// half-created group or panel behind.
-	for _, existing := range ui.widgets {
-		if w.Kind == ResizableKind && strings.HasPrefix(existing.ID, w.ID+"::handle:") {
-			return fmt.Errorf("resizable handle ID %q already exists", existing.ID)
+	// half-created group or panel behind. Every Add comes through here, so only
+	// a new splitter, which is rare, looks at all the widgets there are.
+	if w.Kind == ResizableKind {
+		for _, existing := range ui.widgets {
+			if strings.HasPrefix(existing.ID, w.ID+resizableHandleInfix) {
+				return fmt.Errorf("resizable handle ID %q already exists", existing.ID)
+			}
 		}
-		if existing.Kind == ResizableKind && strings.HasPrefix(w.ID, existing.ID+"::handle:") && !(w.Kind == resizableHandleKind && w.Parent == existing.ID) {
+	}
+	// An ID can only be one of a splitter's handle IDs if it holds the infix,
+	// and then the splitter is named by what comes before it.
+	for at := 0; ; at++ {
+		i := strings.Index(w.ID[at:], resizableHandleInfix)
+		if i < 0 {
+			break
+		}
+		at += i
+		if owner := ui.byID[w.ID[:at]]; owner != nil && owner.Kind == ResizableKind && !(w.Kind == resizableHandleKind && w.Parent == owner.ID) {
 			return fmt.Errorf("resizable handle IDs are reserved")
 		}
 	}
@@ -139,7 +154,7 @@ func (ui *UI) validateResizableChild(w *Widget) error {
 	if p == nil || p.Kind != ResizableKind || w.Kind == resizableHandleKind {
 		return nil
 	}
-	if strings.HasPrefix(w.ID, p.ID+"::handle:") {
+	if strings.HasPrefix(w.ID, p.ID+resizableHandleInfix) {
 		return fmt.Errorf("resizable handle IDs are reserved")
 	}
 	options := make(map[string]ResizablePanelOptions)
@@ -162,7 +177,9 @@ func (ui *UI) initResizable(w *Widget) error {
 	return nil
 }
 
-func resizableHandleID(w *Widget, index int) string { return fmt.Sprintf("%s::handle:%d", w.ID, index) }
+func resizableHandleID(w *Widget, index int) string {
+	return fmt.Sprintf("%s%s%d", w.ID, resizableHandleInfix, index)
+}
 
 func (ui *UI) resizablePanels(w *Widget) []*Widget {
 	var panels []*Widget
