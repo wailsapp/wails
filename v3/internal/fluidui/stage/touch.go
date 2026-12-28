@@ -14,8 +14,16 @@ type touchInput struct {
 	id                        gpu.TouchID
 	x, y                      float64
 	active, blocked           bool
+	fingers                   []touchPoint
+	two                       touchPinch
 	gesture, deliveredGesture uint64
 	owner, deliveredOwner     *fluidui.UI
+}
+
+// touchPoint is a finger on the screen, in logical pixels.
+type touchPoint struct {
+	id   gpu.TouchID
+	x, y float64
 }
 
 // Snapshot before keyboard callbacks: events arriving while a callback yields
@@ -33,17 +41,32 @@ func (g *Stage) pollTouch(focused bool) bool {
 	}
 	t := &g.touch
 	t.ids = gpu.AppendTouchIDs(t.ids[:0])
-	if !focused || len(t.ids) > 1 {
-		if t.active {
-			g.UI.CancelPointer()
-		}
-		t.active, t.blocked = false, len(t.ids) > 0
-		return len(t.ids) > 0
+	t.fingers = t.fingers[:0]
+	for _, id := range t.ids {
+		x, y := gpu.TouchPositionF(id)
+		t.fingers = append(t.fingers, touchPoint{id: id, x: x, y: y})
 	}
-	if len(t.ids) == 0 {
+	return t.follow(g.UI, t.fingers, focused)
+}
+
+// follow takes the fingers that are on the screen now. One is a pointer, and two pinch
+// what zooms. Any others cancel, and nothing more happens until all are lifted.
+func (t *touchInput) follow(app *fluidui.UI, fingers []touchPoint, focused bool) bool {
+	if focused && len(fingers) == 2 && t.pinch(app, fingers[0], fingers[1]) {
+		return true
+	}
+	if !focused || len(fingers) > 1 || t.two.on {
+		if t.active || t.two.on {
+			app.CancelPointer()
+		}
+		busy := len(fingers) > 0 || t.two.on
+		t.active, t.blocked, t.two.on = false, len(fingers) > 0, false
+		return busy
+	}
+	if len(fingers) == 0 {
 		active := t.active
 		if active {
-			g.UI.TouchUp(t.x, t.y)
+			app.TouchUp(t.x, t.y)
 		}
 		t.active, t.blocked = false, false
 		return active
@@ -51,16 +74,15 @@ func (g *Stage) pollTouch(focused bool) bool {
 	if t.blocked {
 		return true
 	}
-	id := t.ids[0]
-	x, y := gpu.TouchPositionF(id)
+	id, x, y := fingers[0].id, fingers[0].x, fingers[0].y
 	if t.active && t.id != id {
-		g.UI.CancelPointer()
+		app.CancelPointer()
 		t.active = false
 	}
 	if !t.active {
-		g.UI.TouchDown(x, y)
+		app.TouchDown(x, y)
 	} else {
-		g.UI.TouchMove(x, y)
+		app.TouchMove(x, y)
 	}
 	t.id, t.x, t.y, t.active = id, x, y, true
 	return true
