@@ -1528,7 +1528,7 @@ func (ui *UI) drawControl(r *Renderer, w *Widget) {
 		ui.noteSurface(r, w)
 		return
 	}
-	if w.acceptsInput() && isDecoration(w.Kind) && s.Focused {
+	if w.acceptsInput() && isDecoration(w.Kind) && cs.Focused {
 		r.Border(w.Bounds.Inset(-3), 6, 3, alpha(r.Theme.Ring, .5))
 	}
 	switch w.Kind {
