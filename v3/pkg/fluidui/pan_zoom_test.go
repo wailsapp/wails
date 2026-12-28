@@ -397,3 +397,90 @@ func TestTwoFingersMoveAndZoomAFlow(t *testing.T) {
 		}
 	}
 }
+
+// Fingers that rest, or that spread at a limit, change nothing.
+func TestAPinchThatChangesNothingIsNotReported(t *testing.T) {
+	ui := NewUI()
+	changes := 0
+	surface, err := ui.AddPanZoom(PanZoomOptions{ID: "surface", Bounds: Rect{X: 100, Y: 50, W: 400, H: 300},
+		OnViewportChange: func(flow.Viewport) { changes++ }})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := ui.Layout(Rect{W: 800, H: 600}); err != nil {
+		t.Fatal(err)
+	}
+	surface.SetViewport(flow.Viewport{X: 1.7, Y: -3.3, Zoom: 1.1})
+	if !ui.HostPinchStart(uihost.Key{}, 233.3, 177.7) {
+		t.Fatal("the surface did not take the pinch")
+	}
+	changes = 0
+	ui.HostPinchMove(uihost.Key{}, 233.3, 177.7, 233.3, 177.7, 1)
+	if changes != 0 {
+		t.Fatalf("fingers at rest: %d changes", changes)
+	}
+	ui.HostPinchMove(uihost.Key{}, 233.3, 177.7, 243.3, 177.7, 1)
+	if changes != 1 {
+		t.Fatalf("fingers that move: %d changes, want 1", changes)
+	}
+	ui.HostPinchMove(uihost.Key{}, 243.3, 177.7, 243.3, 177.7, 1e6)
+	changes = 0
+	ui.HostPinchMove(uihost.Key{}, 243.3, 177.7, 243.3, 177.7, 2)
+	if changes != 0 {
+		t.Fatalf("at the largest zoom: %d changes", changes)
+	}
+}
+
+// What stops zooming while two fingers are on it lets go of them for good.
+func TestAPinchEndsWhenItsTargetNoLongerZooms(t *testing.T) {
+	t.Run("PanZoom", func(t *testing.T) {
+		ui, surface, _ := panZoomFixture(t)
+		if !ui.HostPinchStart(uihost.Key{}, 300, 200) {
+			t.Fatal("the surface did not take the pinch")
+		}
+		for _, on := range []bool{false, true} {
+			surface.SetGestures(on)
+			ui.HostPinchMove(uihost.Key{}, 300, 200, 320, 200, 2)
+			if got := surface.Viewport(); got != (flow.Viewport{Zoom: 1}) {
+				t.Fatalf("gestures %v: got %+v", on, got)
+			}
+		}
+	})
+	t.Run("Flow", func(t *testing.T) {
+		ui := NewUI()
+		graph := NewFlow("graph", FlowProps{Interaction: &FlowInteraction{ZoomOnScroll: true, PanOnDrag: true}})
+		if err := ui.AddTree(graph.Element.Size(400, 300)); err != nil {
+			t.Fatal(err)
+		}
+		if err := ui.Layout(Rect{W: 400, H: 300}); err != nil {
+			t.Fatal(err)
+		}
+		before := graph.Viewport()
+		if !ui.HostPinchStart(uihost.Key{}, 100, 70) {
+			t.Fatal("the flow did not take the pinch")
+		}
+		graph.options.Interaction.ZoomOnScroll = false
+		ui.HostPinchMove(uihost.Key{}, 100, 70, 120, 70, 2)
+		if got := graph.Viewport(); got != before {
+			t.Fatalf("got %+v, want %+v", got, before)
+		}
+	})
+	t.Run("Map", func(t *testing.T) {
+		for name, stop := range map[string]func(*Map){
+			"option": func(m *Map) { m.options.Interaction.ZoomOnScroll = false },
+			"closed": func(m *Map) { m.Close() },
+		} {
+			ui, m := mapFixture(t)
+			b, _ := ui.Bounds("map")
+			before := m.viewportCamera()
+			if !ui.HostPinchStart(uihost.Key{}, b.X+100, b.Y+100) {
+				t.Fatal("the map did not take the pinch")
+			}
+			stop(m)
+			ui.HostPinchMove(uihost.Key{}, b.X+100, b.Y+100, b.X+120, b.Y+100, 2)
+			if got := m.viewportCamera(); got != before {
+				t.Fatalf("%s: got %+v, want %+v", name, got, before)
+			}
+		}
+	})
+}

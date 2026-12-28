@@ -328,3 +328,22 @@ func TestAPinchZoomsAndMovesAMap(t *testing.T) {
 		t.Fatal("a map that does not zoom took a pinch")
 	}
 }
+
+// Near a pole, zooming about a point moves the center even when the zoom is at its limit.
+func TestAPinchAtTheZoomLimitOnlyMovesAMap(t *testing.T) {
+	ui, m := mapFixture(t)
+	m.options.Camera.Center, m.options.Camera.Zoom = geomap.LatLng{}, 1
+	b, _ := ui.Bounds("map")
+	x, y := b.X+b.W/3, b.Y+b.H/20
+	before := m.viewportCamera()
+	if !ui.Pinch(x, y, .5) || m.viewportCamera() != before {
+		t.Fatalf("got %+v, want %+v", m.viewportCamera(), before)
+	}
+	if !ui.HostPinchStart(uihost.Key{}, x, y) {
+		t.Fatal("the map did not take two fingers")
+	}
+	ui.HostPinchMove(uihost.Key{}, x, y, x+40, y, .5)
+	if got, want := m.viewportCamera(), before.PanBy(40, 0); got != want {
+		t.Fatalf("got %+v, want %+v", got, want)
+	}
+}

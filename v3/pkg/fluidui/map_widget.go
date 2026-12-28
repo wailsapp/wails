@@ -546,6 +546,9 @@ func (m *Map) zoomBy(factor float64, at geomap.Point) {
 func (m *Map) pinch(from, to geomap.Point, factor float64) {
 	before := m.viewportCamera()
 	next := before.ZoomByAt(factor, from)
+	if next.Zoom == before.Zoom { // at a limit, the center can still differ
+		next = before
+	}
 	if m.options.Interaction.PanOnDrag {
 		next = next.PanBy(to.X-from.X, to.Y-from.Y)
 	}

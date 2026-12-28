@@ -213,12 +213,17 @@ func (p *PanZoom) wheel(ui *UI, _ *Widget, x, y, dx, dy float64) bool {
 func (p *PanZoom) pinch(from, to flow.XYPosition, factor float64) {
 	fromX, fromY := p.local(from.X, from.Y)
 	toX, toY := p.local(to.X, to.Y)
-	p.SetViewport(pinchedViewport(p.view, fromX, fromY, toX, toY, clamp(p.view.Zoom*factor, p.minZoom, p.maxZoom)))
+	view := pinchedViewport(p.view, fromX, fromY, toX, toY, clamp(p.view.Zoom*factor, p.minZoom, p.maxZoom))
+	if view.Normalize(p.minZoom, p.maxZoom) != p.view {
+		p.SetViewport(view)
+	}
 }
 
 // pinchedViewport is view at zoom, with what was at from now at to.
 func pinchedViewport(view flow.Viewport, fromX, fromY, toX, toY, zoom float64) flow.Viewport {
-	view = view.ZoomAt(fromX, fromY, zoom)
+	if zoom != view.Zoom { // else rounding could move it
+		view = view.ZoomAt(fromX, fromY, zoom)
+	}
 	view.X += toX - fromX
 	view.Y += toY - fromY
 	return view
@@ -248,15 +253,25 @@ func (ui *UI) pinchTarget(x, y float64) *Widget {
 	if top == nil {
 		return nil
 	}
-	switch {
-	case top.Kind == FlowKind && top.Flow != nil && top.Flow.Interaction.ZoomOnScroll:
+	if (top.Kind == FlowKind || top.Kind == MapKind) && pinches(top) {
 		return top
-	case top.Kind == MapKind && top.Map != nil && top.Map.Interaction.ZoomOnScroll:
-		if m := mapController(top); m != nil && !m.closed {
-			return top
-		}
 	}
 	return nil
+}
+
+// pinches reports whether w zooms by a pinch as it is now.
+func pinches(w *Widget) bool {
+	if c := w.component; c != nil && c.pinch != nil {
+		return c.capturesWheel != nil && c.capturesWheel()
+	}
+	switch w.Kind {
+	case FlowKind:
+		return w.Flow != nil && w.Flow.Interaction.ZoomOnScroll
+	case MapKind:
+		m := mapController(w)
+		return m != nil && !m.closed && w.Map != nil && w.Map.Interaction.ZoomOnScroll
+	}
+	return false
 }
 
 // pinch zooms w by a factor about a point on the screen, and moves that point to another.

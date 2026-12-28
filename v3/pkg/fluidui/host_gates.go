@@ -54,13 +54,14 @@ func (ui *UI) HostPinchStart(_ uihost.Key, x, y float64) bool {
 }
 
 // HostPinchMove moves the middle between the fingers of a pinch, and multiplies the size
-// by factor. The gesture stays with what it began on, until CancelPointer.
+// by factor. The gesture stays with what it began on, until CancelPointer or until that
+// no longer zooms.
 func (ui *UI) HostPinchMove(_ uihost.Key, fromX, fromY, toX, toY, factor float64) {
 	w := ui.pinched
 	if w == nil || !finite(fromX) || !finite(fromY) || !finite(toX) || !finite(toY) || !finite(factor) || factor <= 0 {
 		return
 	}
-	if ui.byID[w.ID] != w || !ui.available(w) {
+	if ui.byID[w.ID] != w || !ui.available(w) || !pinches(w) {
 		ui.pinched = nil
 		return
 	}
