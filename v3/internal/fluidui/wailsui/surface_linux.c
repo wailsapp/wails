@@ -48,9 +48,9 @@ struct FluidUISurface {
 
 // Ebitengine owns one atlas/device per process. All areas reuse this exact
 // context so textures, framebuffer objects and vertex arrays remain valid when
-// switching windows. A display context outlives any individual native window.
+// switching windows. A display context outlives any individual native window, and this
+// one stays when there is none, for the next to open.
 static GdkGLContext *renderer_context;
-static unsigned int renderer_surfaces;
 static GtkDragSource *active_drag_source;
 
 // A private boxed value has no MIME serializer. GTK can transfer it between
@@ -352,7 +352,6 @@ FluidUISurface *fluidui_surface_new(GtkWindow *window, uintptr_t handle) {
     g_signal_connect(window, "notify::is-active", G_CALLBACK(window_active_changed), surface);
     g_signal_connect(window, "notify::visible", G_CALLBACK(window_active_changed), surface);
     surface->area = gtk_gl_area_new();
-    renderer_surfaces++;
     g_signal_connect(surface->area, "create-context", G_CALLBACK(create_context), surface);
     gtk_gl_area_set_required_version(GTK_GL_AREA(surface->area), 3, 0);
     gtk_gl_area_set_allowed_apis(GTK_GL_AREA(surface->area), GDK_GL_API_GL | GDK_GL_API_GLES);
@@ -488,7 +487,6 @@ void fluidui_surface_close(FluidUISurface *surface) {
     gtk_im_context_set_client_widget(surface->ime, NULL);
     g_object_unref(surface->ime);
     g_free(surface->drag_token);
-    if (--renderer_surfaces == 0) g_clear_object(&renderer_context);
     g_free(surface);
 }
 

@@ -42,7 +42,7 @@ func (g *HostedMetalGame) Capture() (*image.RGBA, error) { return g.renderer.Cap
 // Close drains GPU work while the context is still alive. It is idempotent.
 func (g *HostedMetalGame) Close() error {
 	err := g.renderer.Close()
-	if !ui.Get().IsRunning() {
+	if err != nil && !ui.Get().IsRunning() {
 		isRunGameEnded_.Store(true)
 	}
 	return err
