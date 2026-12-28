@@ -58,6 +58,10 @@ homepage: https://example.com
 license: MIT
 ```
 
+On Ubuntu 24.04, WebKitGTK can only start its sandbox in programs that have an AppArmor profile. Without one, an app ends when it opens a web window. So a DEB that depends on WebKitGTK installs a profile for your program in `/etc/apparmor.d/`, and removes it with the package. The profile restricts nothing: it lets the program, and the programs it starts, create user namespaces, as every program could before Ubuntu 23.10. Any other profile that somebody makes for the program takes precedence over it. Where none is needed, as on Ubuntu 26.04, the package adds none. If your package brings its own file for `/etc/apparmor.d/`, only that one is used.
+
+An AppImage or a copied program cannot do this. There, users have to add a profile themselves; Wails prints one when the sandbox cannot start.
+
 ### AppImage
 
 AppImage configuration is in `build/linux/appimage/`. The app icon comes from `build/appicon.png`.
