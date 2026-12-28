@@ -90,6 +90,41 @@ func TestCheckGrowsTheOpenWindow(t *testing.T) {
 	assert.Equal(t, []string{"size 348x161", EventCheckStarted, "size 520x540", EventUpdateAvailable + " release=2.0.0"}, host.log)
 }
 
+// The page goes on showing a download while a check beside it finds nothing or fails, so
+// the window keeps its size, too.
+func TestCheckBesideADownloadKeepsTheWindowsSize(t *testing.T) {
+	host := &recordingHost{}
+	failure := EventError + " updater.ErrorInfo"
+	for _, test := range []struct {
+		during State
+		fails  error
+		want   []string
+	}{
+		{StateDownloading, nil, []string{EventCheckStarted, EventNoUpdate}},
+		{StateDownloading, io.ErrUnexpectedEOF, []string{EventCheckStarted, failure}},
+		{StateReady, nil, []string{EventCheckStarted, EventNoUpdate}},
+		{StateReady, io.ErrUnexpectedEOF, []string{EventCheckStarted, failure}},
+		{StateError, nil, []string{"size 348x161", EventCheckStarted, "size 348x161", EventNoUpdate}},
+		{StateError, io.ErrUnexpectedEOF, []string{"size 348x161", EventCheckStarted, "size 420x290", failure}},
+	} {
+		u := New(host)
+		require.NoError(t, u.Init(Config{CurrentVersion: "1.0.0", Providers: []Provider{nothingNew{err: test.fails}}}))
+		u.session = &windowSession{handle: &sizedWindow{host}}
+		u.transition(test.during)
+		host.log = nil
+		_, err := u.Check(t.Context())
+		assert.Equal(t, test.fails != nil, err != nil, err)
+		assert.Equal(t, test.want, host.log, "%s, %v", test.during, test.fails)
+	}
+}
+
+type nothingNew struct {
+	oneRelease
+	err error
+}
+
+func (p nothingNew) Check(context.Context, CheckRequest) (*Release, error) { return nil, p.err }
+
 // The own page starts with "Checking for Updates…". Told of the check again, it would wait
 // for another result. Other pages may start with anything.
 func TestReplayOfACheckIsForOtherPages(t *testing.T) {

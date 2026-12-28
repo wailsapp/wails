@@ -25,6 +25,8 @@ type windowSession struct {
 	ownPage bool // the updater's own page, which starts with "Checking for Updates…"
 	handle  WindowHandle
 	cancel  []func()
+
+	inDownload bool // the page shows an update that is fetched or waits for the restart
 }
 
 func (s *windowSession) close() {

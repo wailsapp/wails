@@ -445,12 +445,12 @@ body {
   var RANK = {
     "":            0,
     "checking":    1,
-    "available":   2, // both are how a check ends, also one beside a download
-    "up-to-date":  2,
-    "downloading": 3,
-    "verifying":   4,
-    "installing":  5,
-    "ready":       6,
+    "available":   2,
+    "up-to-date":  3, // an older "available" is out of date, a download is not
+    "downloading": 4,
+    "verifying":   5,
+    "installing":  6,
+    "ready":       7,
     "error":       99,
   };
   var rank = 0;
@@ -588,13 +588,15 @@ body {
   }
 
   /* === State handlers === */
+  /* While an update is fetched, or waits for the restart, a check changes nothing. */
+  function inDownload() {
+    return /^(downloading|verifying|installing|ready)$/.test(els.root.getAttribute("data-state"));
+  }
   function onCheckStarted() {
-    // Another check starts over, but not during a download or while the restart is due.
-    if (/^(available|up-to-date|error)$/.test(els.root.getAttribute("data-state"))) {
-      errored = false;
-      rank = 0;
-    }
-    if (!setState("checking")) return;
+    if (inDownload()) return;
+    errored = false; // another check starts over
+    rank = 0;
+    setState("checking");
     els.title.textContent = "Checking for Updates…";
     els.spinnerText.textContent = "Contacting update server…";
   }
@@ -661,6 +663,7 @@ body {
     }
   }
   function onError(info) {
+    if (info && info.stage === "check" && inDownload()) return;
     setState("error");
     els.title.textContent = "Update Failed";
     var msg = (info && info.message) ? info.message : "An unexpected error occurred.";
