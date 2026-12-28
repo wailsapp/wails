@@ -261,7 +261,7 @@ Before removing a player from the page, free its clip:
 
 ```js
 function clearMediaSource(player) {
-  delete player.dataset.wanted; // drops any download still in progress
+  delete player.dataset.wanted; // a download still in progress is then ignored
   if (player.src.startsWith("blob:")) URL.revokeObjectURL(player.src);
   player.removeAttribute("src");
   player.load();
