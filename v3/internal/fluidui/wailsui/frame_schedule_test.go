@@ -308,3 +308,47 @@ func TestPostedWorkCannotDrainUnboundedChainBetweenFrames(t *testing.T) {
 		t.Fatal("the next frame did not restore dispatch")
 	}
 }
+
+// A window that is hidden or minimised has no next frame, and its posted work cannot wait
+// for one.
+func TestPostedWorkGoesOnWithoutFrames(t *testing.T) {
+	batches, more := 0, true
+	p := frameSchedule{}
+	p.request = p.suspend // which is all that such a window does
+	defer p.close()
+	p.flushPosted = func() bool {
+		if more {
+			batches++
+		}
+		return more
+	}
+	for range 100 {
+		p.woken()
+	}
+	spent := batches
+	if spent == 0 || spent == 100 {
+		t.Fatalf("%d of 100 wakes ran a batch at once", spent)
+	}
+	if p.timer == nil {
+		t.Fatal("nothing comes back for the work that is left")
+	}
+	p.flushed = time.Now().Add(-hiddenPosts)
+	p.woken()
+	p.woken()
+	if batches != spent+1 {
+		t.Fatalf("%d batches ran after the wait, want 1", batches-spent)
+	}
+	more = false
+	p.flushed = time.Now().Add(-hiddenPosts)
+	p.woken()
+	if p.timer != nil {
+		t.Fatal("a window with nothing to do goes on waking")
+	}
+	p.next = func() time.Duration { return -1 }
+	p.request = func() { p.begin(); p.afterFrame(false) } // it can be seen again
+	p.flushed = time.Now()
+	p.woken()
+	if p.timer != nil {
+		t.Fatal("a window that has drawn waits for its posted work")
+	}
+}
