@@ -8,6 +8,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/wailsapp/wails/v3/internal/fluidui/uihost"
 	geomap "github.com/wailsapp/wails/v3/pkg/fluidui/maps"
 )
 
@@ -294,5 +295,79 @@ func TestMapFlightHonorsGlobalReducedMotion(t *testing.T) {
 				t.Fatal("reduced motion did not retain flight destination", state)
 			}
 		})
+	}
+}
+
+func TestAPinchZoomsAndMovesAMap(t *testing.T) {
+	ui, m := mapFixture(t)
+	b, _ := ui.Bounds("map")
+	x, y := b.X+b.W/3, b.Y+b.H/3
+	place := func(x, y float64) geomap.LatLng {
+		return m.viewportCamera().LocationAt(geomap.Point{X: x - b.X, Y: y - b.Y})
+	}
+	near := func(a, b geomap.LatLng) bool { return math.Hypot(a.Lat-b.Lat, a.Lng-b.Lng) < 1e-6 }
+	held, zoom := place(x, y), m.viewportCamera().Zoom
+
+	if !ui.Pinch(x, y, 2) {
+		t.Fatal("the map did not take a trackpad's pinch")
+	}
+	if got := m.viewportCamera().Zoom; math.Abs(got-zoom-1) > 1e-9 || !near(place(x, y), held) {
+		t.Fatalf("zoom %v, held %v, now %v", got, held, place(x, y))
+	}
+
+	if !ui.HostPinchStart(uihost.Key{}, x, y) {
+		t.Fatal("the map did not take two fingers")
+	}
+	ui.HostPinchMove(uihost.Key{}, x, y, x+40, y+25, .5)
+	if got := m.viewportCamera().Zoom; math.Abs(got-zoom) > 1e-9 || !near(place(x+40, y+25), held) {
+		t.Fatalf("zoom %v, held %v, now %v", got, held, place(x+40, y+25))
+	}
+
+	m.options.Interaction.ZoomOnScroll = false
+	if ui.Pinch(x, y, 2) || ui.HostPinchStart(uihost.Key{}, x, y) {
+		t.Fatal("a map that does not zoom took a pinch")
+	}
+}
+
+// Near a pole, zooming about a point moves the center even when the zoom is at its limit.
+func TestAPinchAtTheZoomLimitOnlyMovesAMap(t *testing.T) {
+	ui, m := mapFixture(t)
+	m.options.Camera.Center, m.options.Camera.Zoom = geomap.LatLng{}, 1
+	b, _ := ui.Bounds("map")
+	x, y := b.X+b.W/3, b.Y+b.H/20
+	before := m.viewportCamera()
+	if !ui.Pinch(x, y, .5) || m.viewportCamera() != before {
+		t.Fatalf("got %+v, want %+v", m.viewportCamera(), before)
+	}
+	if !ui.HostPinchStart(uihost.Key{}, x, y) {
+		t.Fatal("the map did not take two fingers")
+	}
+	ui.HostPinchMove(uihost.Key{}, x, y, x+40, y, .5)
+	if got, want := m.viewportCamera(), before.PanBy(40, 0); got != want {
+		t.Fatalf("got %+v, want %+v", got, want)
+	}
+}
+
+// Fingers that rest on a map do not stop a flight.
+func TestAPinchThatChangesNothingLeavesAMapAlone(t *testing.T) {
+	ui, m := mapFixture(t)
+	b, _ := ui.Bounds("map")
+	x, y := b.X+b.W/3, b.Y+b.H/3
+	ui.Update(10 * time.Second) // a flight needs a clock
+	target := m.viewportCamera()
+	target.Center.Lat++
+	m.FlyToCamera(target, time.Second)
+	if !m.animating {
+		t.Fatal("the flight did not begin")
+	}
+	changes := 0
+	m.options.onViewportChange = func(geomap.Camera) { changes++ }
+	before := m.viewportCamera()
+	if !ui.Pinch(x, y, 1) || !ui.HostPinchStart(uihost.Key{}, x, y) {
+		t.Fatal("the map did not take the pinch")
+	}
+	ui.HostPinchMove(uihost.Key{}, x, y, x, y, 1)
+	if m.viewportCamera() != before || !m.animating || changes != 0 {
+		t.Fatalf("got %+v, animating %v, %d changes, want %+v", m.viewportCamera(), m.animating, changes, before)
 	}
 }

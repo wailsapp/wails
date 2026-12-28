@@ -26,7 +26,9 @@ func (ui *UI) TouchDown(x, y float64) {
 		ui.scrollTouch = &scrollTouch{startX: x, startY: y, x: x, y: y, eligible: true, pending: true, field: w}
 		return
 	}
+	ui.fingerPressing = true
 	ui.PointerDown(x, y)
+	ui.fingerPressing = false
 	eligible := ui.textSelecting == "" && ui.drag == nil && ui.carouselDrag == nil && ui.resizableDrag == nil && ui.scrollDrag == nil && !ui.resizing
 	if w := ui.byID[ui.captured]; w != nil && (w.Kind == SliderKind || w.Kind == InputKind || w.Kind == TextareaKind || w.Kind == TimePickerKind) {
 		eligible = false

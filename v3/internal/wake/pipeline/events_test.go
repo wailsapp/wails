@@ -274,6 +274,35 @@ func TestEventsSayWhatWasUpToDate(t *testing.T) {
 	assert.Equal(t, plan.Nodes[NodeKey(compile)].Output, heard.one(compile, events.StepCached).Output, "an up to date step still says where its result is")
 }
 
+// remarkingHandler has a remark about every package.
+type remarkingHandler struct{ *scriptedHandler }
+
+func (h remarkingHandler) Remark(_ context.Context, node Node) string {
+	if node.Kind != PackageArtifact {
+		return ""
+	}
+	return "The package lacks something."
+}
+
+// A hook hears a remark about a package whether it was made now or before, and whatever
+// making it printed.
+func TestEventsRemarkOnAStepAgain(t *testing.T) {
+	root, plan := eventProject(t, "deb")
+	handler := remarkingHandler{&scriptedHandler{root: root, line: map[NodeKind]string{PackageArtifact: "packing"}}}
+	compile, pack := keyOf(t, plan, CompileApplication), keyOf(t, plan, PackageArtifact)
+	for _, test := range []struct{ compiled, packed []events.Kind }{
+		{[]events.Kind{events.StepStarted, events.StepFinished}, []events.Kind{events.StepStarted, events.StepOutput, events.StepProgress, events.StepFinished}},
+		{[]events.Kind{events.StepStarted, events.StepCached}, []events.Kind{events.StepStarted, events.StepProgress, events.StepCached}},
+	} {
+		var heard record
+		_, err := (Executor{Handler: handler}).Execute(t.Context(), plan, ExecuteOptions{Root: root, Hook: heard.hook})
+		require.NoError(t, err)
+		assert.Equal(t, test.compiled, heard.of(compile), "there is nothing to say about the program")
+		assert.Equal(t, test.packed, heard.of(pack))
+		assert.Equal(t, "The package lacks something.", heard.one(pack, events.StepProgress).Message)
+	}
+}
+
 func TestCancellationEndsTheStepAndTheBuild(t *testing.T) {
 	root, plan := eventProject(t, "deb")
 	ctx, cancel := context.WithCancel(t.Context())

@@ -639,6 +639,22 @@ func (f *Flow) zoomBy(factor, x, y float64) {
 	}
 }
 
+// pinch zooms about a point, and moves that point with the fingers if a drag pans.
+func (f *Flow) pinch(fromX, fromY, toX, toY, factor float64) {
+	o := f.options
+	if !o.Interaction.PanOnDrag {
+		toX, toY = fromX, fromY
+	}
+	view := pinchedViewport(o.Viewport, fromX, fromY, toX, toY, clamp(o.Viewport.Zoom*factor, o.MinZoom, o.MaxZoom))
+	if view == o.Viewport {
+		return
+	}
+	o.Viewport = view
+	if o.onViewportChange != nil {
+		o.onViewportChange(o.Viewport)
+	}
+}
+
 func (f *Flow) notifySelection() {
 	o := f.options
 	if o.onSelectionChange != nil {

@@ -5,6 +5,7 @@ import (
 	"time"
 
 	"github.com/wailsapp/wails/v3/internal/fluidui/uihost"
+	"github.com/wailsapp/wails/v3/pkg/fluidui/flow"
 )
 
 // The functions in this file take a uihost.Key, which can only be named inside
@@ -34,6 +35,40 @@ func (ui *UI) HostWheel(_ uihost.Key, in ScrollInput) (targetOnly bool) {
 	before, pull := scrollVisualOffset(w), scrollPull(w)
 	return ui.HandleScroll(in) && ui.scrollGesture == g && !g.blocked && g.target == w &&
 		!ui.instantScroll(w) && before == scrollVisualOffset(w) && pull == scrollPull(w)
+}
+
+// HostPinchStart begins a pinch of two fingers on a touchscreen, with the middle between
+// them at a point, and reports whether something there zooms. What the first finger was
+// doing is cancelled.
+func (ui *UI) HostPinchStart(_ uihost.Key, x, y float64) bool {
+	if !finite(x) || !finite(y) {
+		return false
+	}
+	w := ui.pinchTarget(x, y)
+	if w == nil {
+		return false
+	}
+	ui.CancelPointer()
+	if ui.pinchTarget(x, y) != w { // what was told of it can have opened something over w
+		return false
+	}
+	ui.pinched = w
+	return true
+}
+
+// HostPinchMove moves the middle between the fingers of a pinch, and multiplies the size
+// by factor. The gesture stays with what it began on, until CancelPointer or until that
+// no longer zooms.
+func (ui *UI) HostPinchMove(_ uihost.Key, fromX, fromY, toX, toY, factor float64) {
+	w := ui.pinched
+	if w == nil || !finite(fromX) || !finite(fromY) || !finite(toX) || !finite(toY) || !finite(factor) || factor <= 0 {
+		return
+	}
+	if ui.byID[w.ID] != w || !ui.available(w) || !pinches(w) {
+		ui.pinched = nil
+		return
+	}
+	ui.pinch(w, flow.XYPosition{X: fromX, Y: fromY}, flow.XYPosition{X: toX, Y: toY}, factor)
 }
 
 // ActionsBusy reports whether an action is queued or running, so that a tool can wait
