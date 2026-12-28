@@ -312,6 +312,14 @@ var releaseCallback = purego.NewCallback(func(gesture uintptr, count int32, x, y
 	s.button(gtk_gesture_single_get_current_button(gesture), false, x, y)
 })
 
+// unshiftedKeyval is what the key types with no modifiers held, in the layout in
+// use, or 0.
+func unshiftedKeyval(n *nativeSurface, controller uintptr, code uint32) uint32 {
+	var keyval uint32
+	gdk_display_translate_key(gtk_widget_get_display(n.area), code, 0, int32(gtk_event_controller_key_get_group(controller)), &keyval, nil, nil, nil)
+	return keyval
+}
+
 var keyPressCallback = purego.NewCallback(func(controller uintptr, key, code, state uint32, data uintptr) uintptr {
 	if activeDragSource != 0 {
 		if key == gdkKeyEscape {
@@ -322,7 +330,7 @@ var keyPressCallback = purego.NewCallback(func(controller uintptr, key, code, st
 	s, n := surfaceOf(data)
 	event := gtk_event_controller_get_current_event(controller)
 	s.beginKeyFilter()
-	s.endKeyFilter(key, state, gtk_im_context_filter_keypress(n.ime, event) != 0)
+	s.endKeyFilter(key, unshiftedKeyval(n, controller, code), state, gtk_im_context_filter_keypress(n.ime, event) != 0)
 	return 1
 })
 
@@ -334,7 +342,7 @@ var keyReleaseCallback = purego.NewCallback(func(controller uintptr, key, code, 
 	// The input method may need the release. The UI hears it either way, and
 	// ignores one for a key it never saw go down.
 	gtk_im_context_filter_keypress(n.ime, gtk_event_controller_get_current_event(controller))
-	s.key(key, state, false)
+	s.key(key, unshiftedKeyval(n, controller, code), state, false)
 })
 
 var commitCallback = purego.NewCallback(func(context, text, data uintptr) {

@@ -13,9 +13,9 @@ extern void fluiduiRender(uintptr_t handle);
 extern void fluiduiUnrealize(uintptr_t handle);
 extern void fluiduiPointer(uintptr_t handle, double x, double y);
 extern void fluiduiButton(uintptr_t handle, unsigned int button, int down, double x, double y);
-extern void fluiduiKey(uintptr_t handle, unsigned int key, unsigned int state, int down);
+extern void fluiduiKey(uintptr_t handle, unsigned int key, unsigned int base, unsigned int state, int down);
 extern void fluiduiKeyFiltering(uintptr_t handle);
-extern void fluiduiKeyFiltered(uintptr_t handle, unsigned int key, unsigned int state, int taken);
+extern void fluiduiKeyFiltered(uintptr_t handle, unsigned int key, unsigned int base, unsigned int state, int taken);
 extern void fluiduiText(uintptr_t handle, char *text);
 extern void fluiduiPreedit(uintptr_t handle, char *text, int cursor);
 extern void fluiduiFocus(uintptr_t handle, int focused);
@@ -208,6 +208,13 @@ static void press(GtkGestureClick *gesture, int count, double x, double y, gpoin
 static void release(GtkGestureClick *gesture, int count, double x, double y, gpointer data) {
     fluiduiButton(((FluidUISurface *)data)->handle, gtk_gesture_single_get_current_button(GTK_GESTURE_SINGLE(gesture)), 0, x, y);
 }
+// The keyval the key types with no modifiers held, in the layout in use, or 0.
+static guint unshifted_keyval(FluidUISurface *surface, GtkEventControllerKey *controller, guint code) {
+    guint keyval = 0;
+    gdk_display_translate_key(gtk_widget_get_display(surface->area), code, 0,
+        gtk_event_controller_key_get_group(controller), &keyval, NULL, NULL, NULL);
+    return keyval;
+}
 static gboolean key_press(GtkEventControllerKey *controller, guint key, guint code, GdkModifierType state, gpointer data) {
     if (active_drag_source) {
         if (key == GDK_KEY_Escape) {
@@ -219,7 +226,7 @@ static gboolean key_press(GtkEventControllerKey *controller, guint key, guint co
     GdkEvent *event = gtk_event_controller_get_current_event(GTK_EVENT_CONTROLLER(controller));
     fluiduiKeyFiltering(surface->handle);
     gboolean taken = gtk_im_context_filter_keypress(surface->ime, event);
-    fluiduiKeyFiltered(surface->handle, key, state, taken);
+    fluiduiKeyFiltered(surface->handle, key, unshifted_keyval(surface, controller, code), state, taken);
     return TRUE;
 }
 static void key_release(GtkEventControllerKey *controller, guint key, guint code, GdkModifierType state, gpointer data) {
@@ -228,7 +235,7 @@ static void key_release(GtkEventControllerKey *controller, guint key, guint code
     // The input method may need the release. The UI hears it either way, and
     // ignores one for a key it never saw go down.
     gtk_im_context_filter_keypress(surface->ime, gtk_event_controller_get_current_event(GTK_EVENT_CONTROLLER(controller)));
-    fluiduiKey(surface->handle, key, state, 0);
+    fluiduiKey(surface->handle, key, unshifted_keyval(surface, controller, code), state, 0);
 }
 static void commit(GtkIMContext *context, char *text, gpointer data) {
     if (active_drag_source) return;

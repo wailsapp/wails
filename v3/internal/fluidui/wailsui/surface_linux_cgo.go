@@ -102,8 +102,8 @@ func fluiduiButton(handle C.uintptr_t, button C.uint, down C.int, x, y C.double)
 }
 
 //export fluiduiKey
-func fluiduiKey(handle C.uintptr_t, keyval, state C.uint, down C.int) {
-	getSurface(uintptr(handle)).key(uint32(keyval), uint32(state), down != 0)
+func fluiduiKey(handle C.uintptr_t, keyval, base, state C.uint, down C.int) {
+	getSurface(uintptr(handle)).key(uint32(keyval), uint32(base), uint32(state), down != 0)
 }
 
 //export fluiduiKeyFiltering
@@ -112,8 +112,8 @@ func fluiduiKeyFiltering(handle C.uintptr_t) {
 }
 
 //export fluiduiKeyFiltered
-func fluiduiKeyFiltered(handle C.uintptr_t, keyval, state C.uint, taken C.int) {
-	getSurface(uintptr(handle)).endKeyFilter(uint32(keyval), uint32(state), taken != 0)
+func fluiduiKeyFiltered(handle C.uintptr_t, keyval, base, state C.uint, taken C.int) {
+	getSurface(uintptr(handle)).endKeyFilter(uint32(keyval), uint32(base), uint32(state), taken != 0)
 }
 
 //export fluiduiText

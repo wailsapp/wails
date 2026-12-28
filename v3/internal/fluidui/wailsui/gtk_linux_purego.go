@@ -163,6 +163,8 @@ var (
 	gdk_event_get_device                          func(uintptr) uintptr
 	gdk_event_get_time                            func(uintptr) uint32
 	gdk_keyval_to_lower                           func(uint32) uint32
+	gdk_display_translate_key                     func(uintptr, uint32, uint32, int32, *uint32, *int32, *int32, *uint32) int32
+	gtk_event_controller_key_get_group            func(uintptr) uint32
 
 	gtk_im_multicontext_new            func() uintptr
 	gtk_im_context_set_client_widget   func(uintptr, uintptr)
@@ -372,6 +374,8 @@ func hostBindings() []hostBinding {
 		{&gtk_gesture_set_state, gtk, "gtk_gesture_set_state"}, {&gdk_event_get_position, gtk, "gdk_event_get_position"},
 		{&gdk_event_get_device, gtk, "gdk_event_get_device"}, {&gdk_event_get_time, gtk, "gdk_event_get_time"},
 		{&gdk_keyval_to_lower, gtk, "gdk_keyval_to_lower"},
+		{&gdk_display_translate_key, gtk, "gdk_display_translate_key"},
+		{&gtk_event_controller_key_get_group, gtk, "gtk_event_controller_key_get_group"},
 
 		{&gtk_im_multicontext_new, gtk, "gtk_im_multicontext_new"},
 		{&gtk_im_context_set_client_widget, gtk, "gtk_im_context_set_client_widget"},

@@ -18,7 +18,7 @@ func pressThroughIME(s *surface, keyval uint32, taken bool, during func()) []str
 	if during != nil {
 		during()
 	}
-	s.endKeyFilter(keyval, 0, taken)
+	s.endKeyFilter(keyval, 0, 0, taken)
 	key, _ := linuxKey(keyval)
 	var got []string
 	for _, e := range s.input {
@@ -71,7 +71,7 @@ func TestTextTypedBeforeAKeyStaysAheadOfIt(t *testing.T) {
 	s.text("x")
 	s.beginKeyFilter()
 	s.text("y")
-	s.endKeyFilter('y', 0, true)
+	s.endKeyFilter('y', 0, 0, true)
 	first, last := s.input[0], s.input[len(s.input)-1]
 	if first != (gpu.HostInput{Kind: "text", Text: "x"}) || last != (gpu.HostInput{Kind: "text", Text: "y"}) {
 		t.Fatalf("input is %+v", s.input)
@@ -99,5 +99,54 @@ func TestADragEndsTheComposition(t *testing.T) {
 	s.dragBegin("tab")
 	if len(s.input) != 0 {
 		t.Errorf("a drag with no composition sent %+v", s.input)
+	}
+}
+
+// Shift changes what digit and punctuation keys type, and the UI still hears the
+// key, as it does on the other desktops.
+func TestShiftedSignsReachTheUI(t *testing.T) {
+	const shift = 1 << 0
+	for _, step := range []struct {
+		name         string
+		keyval, base uint32
+		state        uint32
+		want         gpu.Key
+	}{
+		{"Shift+1", '!', '1', shift, gpu.KeyDigit1},
+		{"Shift+8 on a German layout", '(', '8', shift, gpu.KeyDigit8},
+		{"Shift+/", '?', '/', shift, gpu.KeySlash},
+		{"Shift+=", '+', '=', shift, gpu.KeyEqual},
+		{"a plus key of its own", '+', '+', 0, gpu.KeyEqual},
+		// German ß types "?" when shifted and has no key of its own.
+		{"a sign over a letter", '?', 0x00df, shift, gpu.KeySlash},
+		{"a sign with no known base", ':', 0, shift, gpu.KeySemicolon},
+	} {
+		for _, down := range []bool{true, false} {
+			s := quietSurface()
+			s.key(step.keyval, step.base, step.state, down)
+			want := gpu.HostInput{Kind: "key", Key: int(step.want), Down: down}
+			if !slices.Contains(s.input, want) {
+				t.Errorf("%s (down %t): the UI did not hear %v: %+v", step.name, down, step.want, s.input)
+			}
+		}
+	}
+
+	// A press the input method only types from reaches the UI too.
+	s := quietSurface()
+	s.beginKeyFilter()
+	s.text("!")
+	s.endKeyFilter('!', '1', shift, true)
+	if want := (gpu.HostInput{Kind: "key", Key: int(gpu.KeyDigit1), Down: true}); !slices.Contains(s.input, want) {
+		t.Errorf("Shift+1 through the input method: %+v", s.input)
+	}
+
+	// Without Shift the base of a key is not used: AltGr+E types a euro sign,
+	// which is not the letter e.
+	s = quietSurface()
+	s.key(0x20ac, 'e', 0, true)
+	for _, e := range s.input {
+		if e.Key == int(gpu.KeyE) && e.Down {
+			t.Errorf("AltGr+E was heard as E: %+v", s.input)
+		}
 	}
 }
