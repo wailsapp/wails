@@ -3,6 +3,7 @@
 package wailsui
 
 import (
+	"context"
 	"fmt"
 	"image/color"
 	"image/png"
@@ -10,7 +11,9 @@ import (
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"sync/atomic"
 	"testing"
+	"time"
 
 	"github.com/wailsapp/wails/v3/internal/fluidui/gpu"
 	"github.com/wailsapp/wails/v3/internal/fluidui/internal/gpudevice"
@@ -36,6 +39,16 @@ var (
 // stripes fills a window with images, side by side.
 type stripes []*gpu.Image
 
+// drawnMemory is what imageMemory was when a window of reopenChildApp last drew.
+var drawnMemory atomic.Int64
+
+// imageMemory is the memory of all images on the GPU, in bytes.
+func imageMemory() int64 {
+	var info gpu.DebugInfo
+	gpu.ReadDebugInfo(&info)
+	return info.TotalGPUImageMemoryUsageInBytes
+}
+
 func (stripes) Update() error                       { return nil }
 func (stripes) Layout(width, height int) (int, int) { return width, height }
 func (s stripes) Draw(screen *gpu.Image) {
@@ -46,6 +59,7 @@ func (s stripes) Draw(screen *gpu.Image) {
 		op.GeoM.Scale(float64(size.X)/float64(len(s)), float64(size.Y))
 		screen.DrawImage(stripe, op)
 	}
+	drawnMemory.Store(imageMemory())
 }
 
 func filled(c color.RGBA) *gpu.Image {
@@ -109,6 +123,9 @@ func reopenChildApp() {
 			for _, window := range windows {
 				<-window.Done()
 			}
+			if drawn, left := drawnMemory.Load(), imageMemory(); left >= drawn {
+				fail(fmt.Errorf("closed windows keep their images: %d of %d bytes", left, drawn))
+			}
 			windows = round(names)
 		}
 		app.Quit()
@@ -130,7 +147,9 @@ func TestAWindowOpensAfterTheLastHasClosed(t *testing.T) {
 		t.Fatal(err)
 	}
 	pictures := t.TempDir()
-	cmd := exec.Command(executable)
+	ctx, cancel := context.WithTimeout(t.Context(), time.Minute)
+	defer cancel()
+	cmd := exec.CommandContext(ctx, executable)
 	cmd.Env = append(os.Environ(), childApp+"=reopen", reopenPictures+"="+pictures,
 		"NSZombieEnabled=YES") // macOS then ends a program that uses a window that is gone
 	if output, err := cmd.CombinedOutput(); err != nil {

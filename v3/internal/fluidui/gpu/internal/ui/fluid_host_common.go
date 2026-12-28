@@ -201,6 +201,7 @@ func (w *hostedWindow) close(graphics graphicsdriver.Graphics) (ended bool) {
 	if w.context.screen != nil {
 		w.context.screen.Deallocate()
 	}
+	atlas.FlushDeferred() // or its images would wait for the next frame of another window
 	delete(hostedWindows, w)
 	w.closeErr = atlas.FlushCommands(graphics, false)
 	for remaining := range hostedWindows {
