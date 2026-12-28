@@ -313,6 +313,9 @@ type rowSlot struct {
 	built    []rowProps
 	next     int // where the slot goes in the pass under way
 	selected bool
+	// touched says that a finger is down on the row whose key is touchedKey.
+	touched    bool
+	touchedKey string
 }
 
 // rowProps is what a row's function said of a widget's own state, for telling a new
@@ -601,8 +604,19 @@ func (p *rowPool) newSlot(n int) *rowSlot {
 		Accessibility: &AccessibilityOptions{Role: p.options.rowRole},
 		OnKey:         func(key Key, mods Modifiers) bool { return p.rowKeyDown(slot, key, mods) },
 		OnPointer: func(event PointerEvent) bool {
-			if event.Phase == PointerPress && event.Target == id {
+			// A mouse chooses as it presses. A finger may be about to scroll, so it
+			// chooses as it lifts, if it is still on the row that it touched.
+			switch {
+			case event.Phase == PointerPress && event.Target == id && p.view.fingerPressing:
+				slot.touched = true
+				slot.touchedKey = slot.key
+			case event.Phase == PointerPress && event.Target == id:
 				p.pick(slot.index)
+			case event.Phase == PointerRelease || event.Phase == PointerCancel:
+				if slot.touched && event.Phase == PointerRelease && slot.key == slot.touchedKey && event.Bounds.Contains(event.X, event.Y) {
+					p.pick(slot.index)
+				}
+				slot.touched, slot.touchedKey = false, ""
 			}
 			return false
 		},
