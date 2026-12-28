@@ -308,8 +308,9 @@ func (v *MarkdownView) newTableWidget(index int) *Widget {
 		Hidden: true,
 		Flex:   &FlexStyle{Position: Absolute, NoShrink: true},
 		Accessibility: &AccessibilityOptions{
-			Role: AccessibilityGroup, Label: label,
+			Role: AccessibilityTable, Label: label,
 			Description: "Read-only table. Use the arrow keys to move between cells.",
+			Children:    &markdownTableAccessibility{v, index},
 		},
 		PaintControl: func(*Renderer, *Widget, ControlState) bool { return true },
 	}
