@@ -66,6 +66,11 @@ func CreatePackageFromConfig(pkgType PackageType, configPath string, output stri
 	defer out.Close()
 
 	// Create the package
+	if pkgType == DEB {
+		if err := addAppArmorProfile(info, stageDir); err != nil {
+			return fmt.Errorf("error creating package: %w", err)
+		}
+	}
 	if err := packager.Package(info, out); err != nil {
 		return fmt.Errorf("error creating package: %w", err)
 	}
@@ -107,6 +112,16 @@ func CreatePackageFromConfigWriter(pkgType PackageType, configPath string, outpu
 	}
 
 	// Create the package
+	if pkgType == DEB {
+		dir, err := os.MkdirTemp("", "wails-package-*")
+		if err != nil {
+			return fmt.Errorf("error creating package: %w", err)
+		}
+		defer os.RemoveAll(dir)
+		if err := addAppArmorProfile(info, dir); err != nil {
+			return fmt.Errorf("error creating package: %w", err)
+		}
+	}
 	if err := packager.Package(info, output); err != nil {
 		return fmt.Errorf("error creating package: %w", err)
 	}
