@@ -1,6 +1,11 @@
 package fluidui
 
-import "strings"
+import (
+	"strconv"
+	"strings"
+	"unicode"
+	"unicode/utf8"
+)
 
 // ParseRichTextMarkdown reuses the native Markdown parser. Tables become tabbed
 // paragraphs; other supported blocks retain their document structure.
@@ -128,15 +133,32 @@ func (d RichTextDocument) Markdown() string {
 			continue
 		}
 		out.WriteString(strings.Repeat("  ", b.Indent) + prefix)
+		var previous string
+		write := func(piece string) {
+			joinRichMarkdown(&out, previous, piece)
+			previous = piece
+		}
 		for _, s := range b.Spans {
 			if s.Attributes.Attachment != (RichTextAttachment{}) {
 				a := s.Attributes.Attachment
-				out.WriteString("![" + escapeRichMarkdown(a.Name) + "](" + strings.ReplaceAll(a.Source, ")", "%29") + ")")
+				write("![" + escapeRichMarkdown(a.Name) + "](" + strings.ReplaceAll(a.Source, ")", "%29") + ")")
 				continue
 			}
-			text := escapeRichMarkdown(s.Text)
+			// Emphasis markers beside a space are ordinary characters, so the
+			// spaces at either end of a span go outside them.
+			before, inner, after := "", s.Text, ""
+			if s.Marks&(RichTextBold|RichTextItalic|RichTextStrike) != 0 {
+				inner = strings.TrimSpace(s.Text)
+				if inner == "" {
+					write(escapeRichMarkdown(s.Text))
+					continue
+				}
+				start := strings.Index(s.Text, inner)
+				before, after = s.Text[:start], s.Text[start+len(inner):]
+			}
+			text := escapeRichMarkdown(inner)
 			if s.Marks.Has(RichTextCode) {
-				text = "`" + strings.ReplaceAll(s.Text, "`", "&#96;") + "`"
+				text = "`" + strings.ReplaceAll(inner, "`", "&#96;") + "`"
 			}
 			if s.Marks.Has(RichTextBold) {
 				text = "**" + text + "**"
@@ -153,12 +175,38 @@ func (d RichTextDocument) Markdown() string {
 			if safeRichTextLink(s.Attributes.Link) {
 				text = "[" + text + "](" + strings.ReplaceAll(s.Attributes.Link, ")", "%29") + ")"
 			}
-			out.WriteString(text)
+			write(before + text + after)
 		}
 		out.WriteString(suffix)
 	}
 	return out.String()
 }
+
+// joinRichMarkdown appends piece, which follows previous. An emphasis marker
+// between punctuation and a letter or digit can neither open nor close, so the
+// letter is then written as a character reference, which reads as punctuation.
+func joinRichMarkdown(out *strings.Builder, previous, piece string) {
+	word := func(r rune) bool { return unicode.IsLetter(r) || unicode.IsDigit(r) }
+	punctuation := func(r rune) bool { return unicode.IsPunct(r) || unicode.IsSymbol(r) }
+	reference := func(r rune) string { return "&#" + strconv.Itoa(int(r)) + ";" }
+	const markers = "*~"
+	rest := strings.TrimLeft(piece, markers)
+	first, size := utf8.DecodeRuneInString(rest)
+	if trimmed := strings.TrimRight(previous, markers); trimmed != previous && word(first) {
+		if last, _ := utf8.DecodeLastRuneInString(trimmed); punctuation(last) {
+			piece = piece[:len(piece)-len(rest)] + reference(first) + rest[size:]
+		}
+	}
+	if trimmed := strings.TrimLeft(piece, markers); trimmed != piece {
+		text := out.String()
+		last, size := utf8.DecodeLastRuneInString(text)
+		if next, _ := utf8.DecodeRuneInString(trimmed); word(last) && punctuation(next) {
+			out.Reset()
+			out.WriteString(text[:len(text)-size] + reference(last))
+		}
+	}
+	out.WriteString(piece)
+}
 func escapeRichMarkdown(s string) string {
-	return strings.NewReplacer("\\", "\\\\", "*", "\\*", "_", "\\_", "`", "\\`", "[", "\\[", "]", "\\]", "<", "&lt;", ">", "&gt;").Replace(s)
+	return strings.NewReplacer("\\", "\\\\", "*", "\\*", "_", "\\_", "~", "\\~", "`", "\\`", "[", "\\[", "]", "\\]", "<", "&lt;", ">", "&gt;").Replace(s)
 }
