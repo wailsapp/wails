@@ -69,7 +69,7 @@ func (ui *UI) containerContent(root *Widget) (text string, controls bool) {
 			if ui.skipLayout(w) || isOverlay(w) && !w.Open || w.Inert || w.Accessibility != nil && w.Accessibility.Hidden {
 				continue
 			}
-			if w.acceptsInput() {
+			if w.acceptsInput() && !w.watchingContent() {
 				controls = true
 				continue
 			}
@@ -81,6 +81,26 @@ func (ui *UI) containerContent(root *Widget) (text string, controls bool) {
 	}
 	walk(root, 0)
 	return strings.Join(parts, " "), controls
+}
+
+// watchingContent reports whether a widget that takes input is still only text or
+// a picture to read: one that watches the pointer or moves under it. It is not a
+// control if it takes no keys, cannot be dragged and was given no control's role.
+func (w *Widget) watchingContent() bool {
+	switch w.Kind {
+	case TextKind, LabelKind, BadgeKind, KbdKind, ImageKind, IconKind, AvatarKind:
+	default:
+		return false
+	}
+	if a := w.Accessibility; a != nil {
+		switch a.Role {
+		case "", AccessibilityText, AccessibilityHeading, AccessibilityImage, AccessibilityPresentation:
+		default:
+			return false
+		}
+	}
+	return !w.customInteractive() && !w.Draggable && w.OnKey == nil &&
+		(w.Motion == nil || w.Motion.Drag == nil)
 }
 
 // A found but empty label deliberately yields an empty result. If every ID is

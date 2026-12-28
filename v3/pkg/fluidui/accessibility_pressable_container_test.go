@@ -4,6 +4,8 @@ import (
 	"slices"
 	"testing"
 	"time"
+
+	"github.com/wailsapp/wails/v3/pkg/fluidui/animations"
 )
 
 // A Card, Row or Column given OnClick or Do is used as a button is: by pointer,
@@ -244,4 +246,36 @@ func TestPressableContainerSkipsContentNotShown(t *testing.T) {
 		ui := setup(t, &Widget{ID: "confirm", Parent: "card", Kind: DialogKind, Text: "Delete backups?"})
 		check(t, ui, AccessibilityButton, "Backups")
 	})
+}
+
+// Text or a picture that only watches the pointer, or moves under it, is still
+// part of what a card shows: it names the card and is not a control inside it.
+func TestPressableContainerReadsContentThatWatchesThePointer(t *testing.T) {
+	watch := func(PointerEvent) bool { return false }
+	hover := &MotionSpec{WhileHover: animations.NewProps().WithOpacity(0.5)}
+	for name, test := range map[string]struct {
+		child *Widget
+		role  AccessibilityRole
+		name  string
+	}{
+		"text with a pointer handler": {&Widget{Kind: TextKind, Text: "Every night", OnPointer: watch}, AccessibilityButton, "Backups Every night"},
+		"text with a hover motion":    {&Widget{Kind: TextKind, Text: "Every night", Motion: hover}, AccessibilityButton, "Backups Every night"},
+		"badge with a hover motion":   {&Widget{Kind: BadgeKind, Text: "New", Motion: hover}, AccessibilityButton, "Backups New"},
+		"icon with a hover motion":    {&Widget{Kind: IconKind, Motion: hover}, AccessibilityButton, "Backups"},
+		"text that takes keys":        {&Widget{Kind: TextKind, Text: "Every night", OnKey: func(Key, Modifiers) bool { return true }}, AccessibilityGroup, "Backups"},
+		"text given a control's role": {&Widget{Kind: TextKind, Text: "Every night", OnPointer: watch, Accessibility: &AccessibilityOptions{Role: AccessibilityLink}}, AccessibilityGroup, "Backups"},
+		"custom area":                 {&Widget{Kind: CustomKind, OnPointer: watch}, AccessibilityGroup, "Backups"},
+	} {
+		t.Run(name, func(t *testing.T) {
+			ui := NewUI()
+			if err := ui.AddTree(Card(Text("Backups").ID("title")).ID("card").OnClick(func() {})); err != nil {
+				t.Fatal(err)
+			}
+			test.child.ID, test.child.Parent = "child", "card"
+			addWidget(t, ui, test.child)
+			if n := accessibleNode(t, ui, "card"); n.Role != test.role || n.Name != test.name {
+				t.Fatalf("role %q, name %q, want %q named %q", n.Role, n.Name, test.role, test.name)
+			}
+		})
+	}
 }
