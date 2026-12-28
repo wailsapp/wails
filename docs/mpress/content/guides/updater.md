@@ -281,7 +281,7 @@ Archives carrying more than one top-level entry are rejected: the framework swap
 
 ## The default window
 
-`app.Updater.CheckAndInstall(ctx)` opens a 520×540 framework-owned window with:
+`app.Updater.CheckAndInstall(ctx)` opens a framework-owned window. It is small while it checks and grows to 520×540 when there is an update to show, with:
 
 - A state-driven hero icon (blue ↓ for available/downloading, green ✓ for ready/up-to-date, red ! for error)
 - A version pill: `v1.0.0 → v2.0.1 · 8.8 MB`

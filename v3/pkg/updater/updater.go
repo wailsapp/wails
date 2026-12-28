@@ -256,8 +256,8 @@ func (u *Updater) Check(ctx context.Context) (*Release, error) {
 
 		u.mu.Lock()
 		u.pending = rel
-		u.state = StateAvailable
 		u.mu.Unlock()
+		u.transition(StateAvailable)
 
 		u.host.Emit(EventUpdateAvailable, rel)
 		return rel, nil
@@ -503,10 +503,13 @@ func (u *Updater) DownloadedPath() string {
 
 // Window-sizing constants for the built-in template:
 //
-//   - upToDateWidth/Height — the small "compact" card used for Checking,
-//     Up-to-Date, and Error states. The default window opens at this size,
+//   - upToDateWidth/Height — the small "compact" card used for the Checking
+//     and Up-to-Date states. The default window opens at this size,
 //     so the most common flow (Check → Up-to-Date) involves zero visible
 //     resize: the window is already its target size the moment it appears.
+//
+//   - errorWidth/Height — room for a few lines of what went wrong, above the
+//     buttons.
 //
 //   - availableWidth/Height — the larger "full-flow" card with room for
 //     Markdown-rendered release notes, the progress bar, and the Restart
@@ -517,6 +520,8 @@ func (u *Updater) DownloadedPath() string {
 const (
 	upToDateWidth   = 348
 	upToDateHeight  = 161
+	errorWidth      = 420
+	errorHeight     = 290
 	availableWidth  = 520
 	availableHeight = 540
 )
@@ -551,9 +556,12 @@ func (u *Updater) transition(s State) {
 	if !ok {
 		return
 	}
-	if stateWantsFullSize(s) {
+	switch {
+	case stateWantsFullSize(s):
 		sizer.SetSize(availableWidth, availableHeight)
-	} else {
+	case s == StateError:
+		sizer.SetSize(errorWidth, errorHeight)
+	default:
 		sizer.SetSize(upToDateWidth, upToDateHeight)
 	}
 }

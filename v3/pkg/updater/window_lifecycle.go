@@ -1,6 +1,9 @@
 package updater
 
-import "context"
+import (
+	"context"
+	"errors"
+)
 
 // User-action event names emitted by the default window and any custom
 // template that follows the same contract. The Updater listens to these to
@@ -71,7 +74,7 @@ func (u *Updater) openSession(ctx context.Context) *windowSession {
 
 	sess.cancel = append(sess.cancel,
 		u.host.OnEvent(EventUserInstall, func(any) {
-			go func() { _ = u.DownloadAndInstall(ctx) }()
+			go func() { _ = u.install(ctx) }()
 		}),
 		u.host.OnEvent(EventUserCancel, func(any) {
 			u.closeWindow()
@@ -95,6 +98,19 @@ func (u *Updater) openSession(ctx context.Context) *windowSession {
 		}),
 	)
 	return sess
+}
+
+// install is what Install Update and Try Again do. A check that failed left
+// nothing to install, so trying again starts with the check.
+func (u *Updater) install(ctx context.Context) error {
+	err := u.DownloadAndInstall(ctx)
+	if !errors.Is(err, ErrNoPendingRelease) {
+		return err
+	}
+	if rel, err := u.Check(ctx); err != nil || rel == nil {
+		return err
+	}
+	return u.DownloadAndInstall(ctx)
 }
 
 // replayStateSnapshot re-emits the lifecycle event corresponding to the
