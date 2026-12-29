@@ -120,6 +120,7 @@ func TestCheck_VersionOnEnclosure(t *testing.T) {
 		{"build number and short version", "", `sparkle:version="145" sparkle:shortVersionString="2.0.0"`, "2.0.0"},
 		{"build number on item, short version on enclosure", "<sparkle:version>145</sparkle:version>", `sparkle:shortVersionString="2.0.0"`, "2.0.0"},
 		{"item wins over enclosure", "<sparkle:shortVersionString>2.0.0</sparkle:shortVersionString>", `sparkle:shortVersionString="3.0.0"`, "2.0.0"},
+		{"blank item version falls back to enclosure", "<sparkle:shortVersionString> </sparkle:shortVersionString>", `sparkle:shortVersionString="2.0.0"`, "2.0.0"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

@@ -231,10 +231,10 @@ type item struct {
 // WinSparkle feeds, on the <enclosure>; the <item> wins when both are set.
 func (i *item) shortVersion() string {
 	v := cmp.Or(
-		i.SparkleShortVersion,
-		i.Enclosure.SparkleShortVersion,
-		i.SparkleVersion,
-		i.Enclosure.SparkleVersion,
+		strings.TrimSpace(i.SparkleShortVersion),
+		strings.TrimSpace(i.Enclosure.SparkleShortVersion),
+		strings.TrimSpace(i.SparkleVersion),
+		strings.TrimSpace(i.Enclosure.SparkleVersion),
 	)
 	return strings.TrimPrefix(strings.TrimPrefix(v, "v"), "V")
 }
