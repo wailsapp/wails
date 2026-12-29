@@ -129,6 +129,7 @@ type webWindowSearch struct {
 	pages    []string        // where it gets HTML or CSS
 	styled   []styled        // where something does, which may be that window
 	windows  map[string]bool // what has the type of that window, by its name
+	aliases  []alias         // what has the type of something else
 	near     []string        // the packages that speak of it
 	updates  []string        // what opens it
 	imported bool            // the updater is used at all
@@ -141,6 +142,14 @@ func (s *webWindowSearch) webWindows() []string {
 	case !s.imported || len(s.updates) == 0:
 		return s.opened
 	case s.fluidUI:
+		for more := true; more; { // that can have it from yet another one
+			more = false
+			for _, a := range s.aliases {
+				if s.windows[a.of] && !s.windows[a.name] {
+					s.windows[a.name], more = true, true
+				}
+			}
+		}
 		for _, set := range s.styled {
 			if slices.Contains(s.near, set.from) || s.windows[set.receiver] {
 				s.pages = append(s.pages, set.place)
@@ -159,6 +168,9 @@ func (s *webWindowSearch) webWindows() []string {
 
 // styled is where a package gives something named receiver HTML or CSS.
 type styled struct{ from, receiver, place string }
+
+// alias is something called name that has the type of something else, if it does not say which.
+type alias struct{ name, of string }
 
 // read adds what a file does. It goes by names, and by what the file imports, so a window
 // opened in an unusual way escapes it.
@@ -211,12 +223,24 @@ func (s *webWindowSearch) read(from listedPackage, name string, source []byte) e
 			pageless[types.ExprString(variable)] = true
 		}
 	}
+	// Other packages see a name only if it is exported.
+	named := func(expression ast.Expr) string {
+		name := lastName(expression)
+		if name != "" && !ast.IsExported(name) {
+			name = from.ImportPath + "." + name
+		}
+		return name
+	}
 	declare := func(variable, as ast.Expr) {
 		if s.windows == nil {
 			s.windows = map[string]bool{}
 		}
-		if isBuiltin(imports, as) {
-			s.windows[lastName(variable)] = true
+		switch name, of := named(variable), named(as); {
+		case name == "":
+		case isBuiltin(imports, as):
+			s.windows[name] = true
+		case of != "":
+			s.aliases = append(s.aliases, alias{name, of})
 		}
 	}
 	builtin := func(made *ast.CompositeLit) {
@@ -239,6 +263,10 @@ func (s *webWindowSearch) read(from listedPackage, name string, source []byte) e
 			}
 		case *ast.FuncDecl:
 			declare(node.Name, node.Type)
+		case *ast.TypeSpec:
+			declare(node.Name, node.Type)
+		case *ast.RangeStmt:
+			declare(node.Value, node.X)
 		case *ast.CallExpr:
 			if made, ok := node.Fun.(*ast.Ident); ok && made.Name == "new" && imports.is(lastArgument(node), updaterPackage, "Config") {
 				s.updaters = append(s.updaters, place(node.Pos())+page)
@@ -299,6 +327,8 @@ func (s *webWindowSearch) read(from listedPackage, name string, source []byte) e
 				declare(name, node.Type)
 				if len(node.Names) == len(node.Values) {
 					configure(name, node.Values[i])
+				}
+				if i < len(node.Values) { // of several from one call, the first
 					declare(name, node.Values[i])
 				}
 			}
@@ -309,7 +339,10 @@ func (s *webWindowSearch) read(from listedPackage, name string, source []byte) e
 					value = node.Rhs[i]
 				}
 				configure(to, value)
-				declare(to, value)
+				// What is there already, such as a field, has its type from elsewhere.
+				if i < len(node.Rhs) && (node.Tok == token.DEFINE || isBuiltin(imports, value)) {
+					declare(to, node.Rhs[i])
+				}
 				set, ok := to.(*ast.SelectorExpr)
 				switch {
 				case ok && set.Sel.Name == "CheckInterval" && !zero(value):
@@ -317,7 +350,7 @@ func (s *webWindowSearch) read(from listedPackage, name string, source []byte) e
 				case ok && set.Sel.Name == "Window" && !noPage(value):
 					windows = append(windows, write{types.ExprString(set.X), place(set.Sel.Pos())})
 				case ok && (set.Sel.Name == "HTML" || set.Sel.Name == "CSS") && !zero(value):
-					s.styled = append(s.styled, styled{from.ImportPath, lastName(set.X), place(set.Sel.Pos()) + ownPage})
+					s.styled = append(s.styled, styled{from.ImportPath, named(set.X), place(set.Sel.Pos()) + ownPage})
 				}
 			}
 		}
@@ -344,43 +377,58 @@ func (imports importedPackages) is(expression ast.Expr, from, name string) bool 
 	return ok && imports[on.Name] == from
 }
 
-// isBuiltin reports whether an expression is the type of the updater's window, of several of
-// them or of a function that returns one, or makes one.
+// isBuiltin reports whether an expression makes the updater's window, or is the type of it, of
+// several of them or of a function that returns one.
 func isBuiltin(imports importedPackages, expression ast.Expr) bool {
-	switch expression := expression.(type) {
-	case *ast.UnaryExpr:
-		return isBuiltin(imports, expression.X)
-	case *ast.StarExpr:
-		return isBuiltin(imports, expression.X)
-	case *ast.CompositeLit:
-		return isBuiltin(imports, expression.Type)
-	case *ast.MapType:
-		return isBuiltin(imports, expression.Value)
-	case *ast.ArrayType:
-		return isBuiltin(imports, expression.Elt)
-	case *ast.FuncType:
-		return expression.Results != nil && slices.ContainsFunc(expression.Results.List, func(result *ast.Field) bool { return isBuiltin(imports, result.Type) })
-	case *ast.CallExpr:
-		made, ok := expression.Fun.(*ast.Ident)
-		return ok && made.Name == "new" && isBuiltin(imports, lastArgument(expression))
-	}
-	return imports.is(expression, updaterPackage, "BuiltinWindow")
+	return imports.is(subject(expression), updaterPackage, "BuiltinWindow")
 }
 
-// lastName is what a variable, a field or a function is called, also if one of the things in it,
-// or in its result, is meant.
+// lastName is what the variable, the field, the function or the type is called that an
+// expression comes down to.
 func lastName(expression ast.Expr) string {
-	switch expression := expression.(type) {
+	switch expression := subject(expression).(type) {
 	case *ast.Ident:
 		return expression.Name
 	case *ast.SelectorExpr:
 		return expression.Sel.Name
-	case *ast.IndexExpr:
-		return lastName(expression.X)
-	case *ast.CallExpr:
-		return lastName(expression.Fun)
 	}
 	return ""
+}
+
+// subject is what an expression comes down to, whether it means all of that, a pointer to it or
+// one of the things in it.
+func subject(expression ast.Expr) ast.Expr {
+	switch expression := expression.(type) {
+	case *ast.ParenExpr:
+		return subject(expression.X)
+	case *ast.UnaryExpr:
+		return subject(expression.X)
+	case *ast.StarExpr:
+		return subject(expression.X)
+	case *ast.IndexExpr:
+		return subject(expression.X)
+	case *ast.SliceExpr:
+		return subject(expression.X)
+	case *ast.TypeAssertExpr:
+		return subject(expression.X)
+	case *ast.CompositeLit:
+		return subject(expression.Type)
+	case *ast.MapType:
+		return subject(expression.Value)
+	case *ast.ArrayType:
+		return subject(expression.Elt)
+	case *ast.FuncType:
+		if expression.Results != nil && len(expression.Results.List) > 0 {
+			return subject(expression.Results.List[0].Type)
+		}
+		return nil
+	case *ast.CallExpr:
+		if made, ok := expression.Fun.(*ast.Ident); ok && made.Name == "new" {
+			return subject(lastArgument(expression))
+		}
+		return subject(expression.Fun)
+	}
+	return expression
 }
 
 func lastArgument(call *ast.CallExpr) ast.Expr {
