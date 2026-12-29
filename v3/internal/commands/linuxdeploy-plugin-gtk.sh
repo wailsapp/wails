@@ -323,20 +323,26 @@ gdk_pixbuf_cache_file="$(get_pkgconf_variable "gdk_pixbuf_cache_file" "gdk-pixbu
 gdk_pixbuf_moduledir="$(get_pkgconf_variable "gdk_pixbuf_moduledir" "gdk-pixbuf-2.0" "$gdk_pixbuf_binarydir/loaders")"
 # Note: gdk_pixbuf_query_loaders variable is not defined on some systems
 gdk_pixbuf_query="$(search_tool "gdk-pixbuf-query-loaders" "gdk-pixbuf-2.0")"
-copy_lib_tree "$gdk_pixbuf_binarydir" "$APPDIR/"
-cat >> "$HOOKFILE" <<EOF
+# A gdk-pixbuf that loads images through glycin, as on Arch Linux, installs no
+# loader directory unless a separate loader package adds one.
+if [ -d "$gdk_pixbuf_binarydir" ]; then
+    copy_lib_tree "$gdk_pixbuf_binarydir" "$APPDIR/"
+    cat >> "$HOOKFILE" <<EOF
 export GDK_PIXBUF_MODULE_FILE="\$APPDIR/${gdk_pixbuf_cache_file/$LD_GTK_LIBRARY_PATH//usr/lib}"
 EOF
-if [ -x "$gdk_pixbuf_query" ]; then
-    echo "Updating pixbuf cache in $APPDIR/${gdk_pixbuf_cache_file/$LD_GTK_LIBRARY_PATH//usr/lib}"
-    "$gdk_pixbuf_query" > "$APPDIR/${gdk_pixbuf_cache_file/$LD_GTK_LIBRARY_PATH//usr/lib}"
+    if [ -x "$gdk_pixbuf_query" ]; then
+        echo "Updating pixbuf cache in $APPDIR/${gdk_pixbuf_cache_file/$LD_GTK_LIBRARY_PATH//usr/lib}"
+        "$gdk_pixbuf_query" > "$APPDIR/${gdk_pixbuf_cache_file/$LD_GTK_LIBRARY_PATH//usr/lib}"
+    else
+        echo "WARNING: gdk-pixbuf-query-loaders not found"
+    fi
+    if [ ! -f "$APPDIR/${gdk_pixbuf_cache_file/$LD_GTK_LIBRARY_PATH//usr/lib}" ]; then
+        echo "WARNING: loaders.cache file is missing"
+    fi
+    sed -i "s|$gdk_pixbuf_moduledir/||g" "$APPDIR/${gdk_pixbuf_cache_file/$LD_GTK_LIBRARY_PATH//usr/lib}"
 else
-    echo "WARNING: gdk-pixbuf-query-loaders not found"
+    echo "WARNING: $gdk_pixbuf_binarydir not found, skipping GDK PixBuf loaders"
 fi
-if [ ! -f "$APPDIR/${gdk_pixbuf_cache_file/$LD_GTK_LIBRARY_PATH//usr/lib}" ]; then
-    echo "WARNING: loaders.cache file is missing"
-fi
-sed -i "s|$gdk_pixbuf_moduledir/||g" "$APPDIR/${gdk_pixbuf_cache_file/$LD_GTK_LIBRARY_PATH//usr/lib}"
 
 echo "Copying more libraries"
 gobject_libdir="$(get_pkgconf_variable "libdir" "gobject-2.0" "$LD_GTK_LIBRARY_PATH")"
