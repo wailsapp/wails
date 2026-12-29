@@ -12,6 +12,7 @@ import (
 	"os/signal"
 	"path/filepath"
 	"runtime"
+	"strconv"
 	"testing"
 	"time"
 
@@ -85,6 +86,20 @@ func TestLegacyDevRejectsUnavailablePort(t *testing.T) {
 	port := listener.Addr().(*net.TCPAddr).Port
 	err = Dev(&DevOptions{VitePort: port})
 	assert.Error(t, err)
+}
+
+func TestLegacyDevSkipsOccupiedDefaultPort(t *testing.T) {
+	keepDevEnvironment(t)
+	t.Chdir(t.TempDir())
+	// If this fails, something else already occupies the port, which serves as well.
+	if listener, err := net.Listen("tcp", fmt.Sprintf("localhost:%d", defaultVitePort)); err == nil {
+		defer listener.Close()
+	}
+	require.ErrorIs(t, Dev(&DevOptions{Config: "missing.yml"}), os.ErrNotExist)
+	port, err := strconv.Atoi(os.Getenv(wailsVitePort))
+	require.NoError(t, err)
+	assert.Greater(t, port, defaultVitePort)
+	assert.Equal(t, fmt.Sprintf("http://localhost:%d", port), os.Getenv("FRONTEND_DEVSERVER_URL"))
 }
 
 func TestLegacyDevUsesDefaultPortForInvalidEnvironmentValue(t *testing.T) {
