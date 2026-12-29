@@ -56,12 +56,13 @@
         } catch (error) {
             return Promise.reject(error);
         }
-        if (request.method === "GET" || request.method === "HEAD") {
+        // A request without a body must not gain one. An empty Blob still is a body,
+        // and crashes like any other, so the byte count cannot tell them apart.
+        if (request.method === "GET" || request.method === "HEAD" || request.body === null) {
             return originalFetch.call(self, request);
         }
         return request.clone().arrayBuffer().then(function (bytes) {
-            var empty = !affected && bytes.byteLength === 0;
-            return originalFetch.call(self, empty ? request : new Request(request, {body: bytes}));
+            return originalFetch.call(self, new Request(request, {body: bytes}));
         });
     };
 

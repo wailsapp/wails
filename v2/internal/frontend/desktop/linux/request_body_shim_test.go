@@ -86,6 +86,11 @@ const cases = {
   await env.window.fetch(new Req('/upload', {method: 'POST', body: form()}));
   await checkFetch(env);
  },
+ async 'fetch Request with an empty Blob'(env) {
+  await env.window.fetch(new Req('/upload', {method: 'POST', body: new Blob([])}));
+  buffered(env.body());
+  assert.equal(env.body().byteLength, 0);
+ },
  async 'relative URL follows baseURI, not location'(env) {
   env.window.location.href = 'about:srcdoc';
   await env.window.fetch('/upload', {method: 'POST', body: blob()});
