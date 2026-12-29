@@ -705,9 +705,14 @@ func (p *rowPool) build(slot *rowSlot, i int, sameRow bool) {
 		return
 	}
 	if patchableRow(slot, fresh, parentOf) {
+		var gone []*removalObserver
+		if !sameRow {
+			gone = p.leaveRow(slot)
+		}
 		for n, next := range fresh {
 			p.patch(slot, slot.live[n], next, &slot.built[n], sameRow)
 		}
+		notifyRemoved(gone)
 		return
 	}
 	focus := ""
@@ -729,6 +734,31 @@ func (p *rowPool) build(slot *rowSlot, i int, sameRow bool) {
 	if focus != "" {
 		p.view.Post(func() { p.view.RestoreFocus(focus) })
 	}
+}
+
+// leaveRow ends the row a slot shows before its widgets are patched to show another,
+// as removing the row would: a press, hover or drag on it ends, and its widgets take
+// new accessibility IDs. A press let up, or a screen reader's request for the row
+// that went, then cannot reach the row that came. It returns the OnRemove
+// observers of the row that went, for after the patch.
+func (p *rowPool) leaveRow(slot *rowSlot) []*removalObserver {
+	view := p.view
+	removed := make(map[string]*Widget, len(slot.live))
+	for _, w := range slot.live {
+		removed[w.ID] = w
+	}
+	// The row that went hears the end of its drag before its widgets are patched.
+	view.removingPointerState(removed, func(w *Widget, kind EventType, value any) {
+		if w != nil {
+			view.emit(w, kind, value)
+		}
+	})
+	var observers []*removalObserver
+	for _, w := range slot.live {
+		observers = append(observers, view.takeRemovalObservers(w)...)
+		w.accessibilityID = AccessibilityID(accessibilitySequence.Add(1))
+	}
+	return observers
 }
 
 func (s *rowSlot) mounted() bool { return len(s.live) > 0 }
@@ -854,7 +884,8 @@ func propsOf(w *Widget) rowProps {
 //
 // A row that stays keeps what the user did to it: a value the row's function has
 // not changed stays as it is, and a focused field keeps its text. A slot taking
-// another row keeps only its identity.
+// another row keeps only its widgets' IDs: leaveRow has already given them new
+// accessibility IDs.
 func (p *rowPool) patch(slot *rowSlot, live, next *Widget, built *rowProps, sameRow bool) {
 	view := p.view
 	keep := *live
