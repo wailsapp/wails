@@ -131,6 +131,9 @@ func webKitMissing(missing []string) error {
 		strings.Join(missing, "\n"))
 }
 
+// canShowPages reports whether there can be a webview.
+func canShowPages() bool { return ensureWebKit() == nil }
+
 // requireWebKit stops the application when it makes a webview with no WebKitGTK to make
 // it with, saying what to install, instead of crashing in an unbound call.
 func requireWebKit() {

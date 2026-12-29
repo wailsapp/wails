@@ -14,10 +14,12 @@ type updateWindowContent struct {
 	window *WebviewWindow
 	err    error
 	got    *WebviewWindowOptions
+	// instead is what it got to call if it cannot draw.
+	instead *func() bool
 }
 
-func (c updateWindowContent) NewWindow(_ *App, options WebviewWindowOptions) (*WebviewWindow, error) {
-	*c.got = options
+func (c updateWindowContent) NewUpdateWindow(_ *App, options WebviewWindowOptions, instead func() bool) (*WebviewWindow, error) {
+	*c.got, *c.instead = options, instead
 	return c.window, c.err
 }
 
@@ -27,21 +29,26 @@ func TestUpdaterHostOpensANativeWindow(t *testing.T) {
 	t.Cleanup(func() { updatewindow.Content, globalApplication = content, app })
 	globalApplication = &App{}
 	window := &WebviewWindow{}
+	var (
+		got     WebviewWindowOptions
+		instead func() bool
+	)
 	for _, test := range []struct {
 		name    string
-		content func(got *WebviewWindowOptions) any
+		content any
 		opens   bool
 	}{
-		{"nothing left", func(*WebviewWindowOptions) any { return nil }, false},
-		{"no content", func(*WebviewWindowOptions) any { return "content" }, false},
-		{"a window", func(got *WebviewWindowOptions) any { return updateWindowContent{window: window, got: got} }, true},
-		{"an error", func(got *WebviewWindowOptions) any { return updateWindowContent{err: errors.New("off"), got: got} }, false},
-		{"neither", func(got *WebviewWindowOptions) any { return updateWindowContent{got: got} }, false},
+		{"nothing left", nil, false},
+		{"no content", "content", false},
+		{"a window", updateWindowContent{window: window, got: &got, instead: &instead}, true},
+		{"an error", updateWindowContent{err: errors.New("off"), got: &got, instead: &instead}, false},
+		{"neither", updateWindowContent{got: &got, instead: &instead}, false},
 	} {
 		t.Run(test.name, func(t *testing.T) {
-			var got WebviewWindowOptions
-			updatewindow.Content = test.content(&got)
-			handle := newUpdaterHost(globalApplication).OpenNativeWindow(updater.WindowOptions{Title: "News", Width: 1, Height: 2, Frameless: true, AlwaysOnTop: true, DisableResize: true})
+			got, instead = WebviewWindowOptions{}, nil
+			updatewindow.Content = test.content
+			pages := 0
+			handle := newUpdaterHost(globalApplication).OpenNativeWindow(updater.WindowOptions{Title: "News", Width: 1, Height: 2, Frameless: true, AlwaysOnTop: true, DisableResize: true}, func() { pages++ })
 			if !test.opens {
 				if handle != nil { // not even one that holds nothing
 					t.Fatalf("got %#v", handle)
@@ -53,6 +60,10 @@ func TestUpdaterHostOpensANativeWindow(t *testing.T) {
 			}
 			if want := (WebviewWindowOptions{Title: "News", Width: 1, Height: 2, Frameless: true, AlwaysOnTop: true, DisableResize: true}); !reflect.DeepEqual(got, want) {
 				t.Fatalf("the window got %+v, want %+v", got, want)
+			}
+			// Without WebKitGTK there is no page, and to try would end the application.
+			if opened := instead(); opened != canShowPages() || opened != (pages == 1) {
+				t.Errorf("it opened something instead: %v, and %d pages; there can be pages: %v", opened, pages, canShowPages())
 			}
 		})
 	}

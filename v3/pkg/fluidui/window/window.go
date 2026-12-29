@@ -101,9 +101,10 @@ type WindowOptions struct {
 	ScreenshotPath string
 	// keepSize is true when an earlier run's size outranks SizeToContent.
 	keepSize bool
-	// optional is a window that the application can do without: that it fails is
-	// reported, and never ends the process.
-	optional bool
+	// instead is for a window that the application can do without, so that it fails is no
+	// reason to end the process. If it cannot be drawn at all, this opens something in its
+	// place, and reports whether there is such a thing. It is not run on the main thread.
+	instead func() bool
 }
 
 // Window exposes the registered Wails window and renderer completion.

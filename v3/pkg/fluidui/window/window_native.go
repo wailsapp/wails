@@ -70,16 +70,22 @@ func newWindow(app *application.App, options WindowOptions) (*Window, error) {
 			}
 		})
 	}
-	onError := options.OnError
-	if onError == nil {
-		onError = reportFailure(app, options.optional)
+	onError, started, settle := options.OnError, func() {}, settleKeeps
+	switch {
+	case options.instead != nil:
+		var opened func()
+		started, onError, opened = orInstead(options.instead, wailsui.ShowFailure)
+		settle = func() { settleKeeps(); opened() }
+	case onError == nil:
+		onError = reportFailure(app)
 	}
 	settleAtShutdown.Do(func() { app.OnShutdown(settleKeeps) })
 	host, err := wailsui.NewWindow(app, wailsui.Options{
-		Window: options.Window, OnError: onError, OnEvent: options.OnEvent, Settle: settleKeeps,
-		Transparent: seeThrough(options.Window), KeepSize: options.keepSize, Optional: options.optional, Sized: func(width, height int) { sized.Store(&[2]int{width, height}) },
+		Window: options.Window, OnError: onError, OnEvent: options.OnEvent, Settle: settle,
+		Transparent: seeThrough(options.Window), KeepSize: options.keepSize, Optional: options.instead != nil, Sized: func(width, height int) { sized.Store(&[2]int{width, height}) },
 		FrameLimit: options.FrameLimit, ScreenshotPath: options.ScreenshotPath,
 		Started: func() {
+			started()
 			if announce := serving.Load(); announce != nil {
 				(*announce)()
 			}
@@ -131,9 +137,9 @@ const (
 // another window has started. A failure before that ends the process in wailsui. With
 // a window left the application goes on and says so. With none it has nothing to show,
 // so it ends, with the reason as its last words and a failing status.
-func reportFailure(app *application.App, optional bool) func(error) {
+func reportFailure(app *application.App) func(error) {
 	return func(err error) {
-		if optional || len(app.Window.GetAll()) > 1 {
+		if len(app.Window.GetAll()) > 1 {
 			wailsui.ShowFailure(err)
 			return
 		}

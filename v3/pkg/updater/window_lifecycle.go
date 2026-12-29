@@ -24,6 +24,7 @@ type windowSession struct {
 	mode    windowMode
 	ownPage bool // the updater's own page, which starts with "Checking for Updates…"
 	native  bool // drawn by the host, without a page that says when it is ready
+	late    bool // a page in place of a native window, which has missed what came before
 	handle  WindowHandle
 	cancel  []func()
 }
@@ -87,7 +88,7 @@ func (u *Updater) openSession(ctx context.Context) *windowSession {
 		sess.ownPage = bw == nil || bw.HTML == ""
 		// HTML and CSS of the application's own are for the page.
 		if host, ok := u.host.(nativeWindowHost); ok && (bw == nil || bw.HTML == "" && bw.CSS == "") {
-			sess.handle = host.OpenNativeWindow(opts)
+			sess.handle = host.OpenNativeWindow(opts, func() { u.openPageInstead(sess, bw) })
 		}
 		sess.native = sess.handle != nil
 		if !sess.native {
@@ -125,9 +126,28 @@ func (u *Updater) openSession(ctx context.Context) *windowSession {
 }
 
 // nativeWindowHost is a Host that can show the built-in window without a web
-// page. OpenNativeWindow returns nil when it cannot, and the page is opened.
+// page. OpenNativeWindow returns nil when it cannot, and the page is opened. If it
+// turns out later that the window cannot be drawn, the host calls instead, which
+// opens the page then. It waits for OpenNativeWindow to return.
 type nativeWindowHost interface {
-	OpenNativeWindow(opts WindowOptions) WindowHandle
+	OpenNativeWindow(opts WindowOptions, instead func()) WindowHandle
+}
+
+// openPageInstead gives a session whose native window could not be drawn the page, at the
+// size that the window has by now, unless the session is over.
+func (u *Updater) openPageInstead(sess *windowSession, bw *BuiltinWindow) {
+	u.sessMu.Lock()
+	defer u.sessMu.Unlock()
+	if u.session != sess {
+		return
+	}
+	opts := composeWindowOptions(bw)
+	if s := u.State(); s != StateIdle && s != StateChecking {
+		opts.Width, opts.Height = windowSize(s)
+	}
+	opts.InitialHTML = composeHTML(bw)
+	sess.native, sess.late = false, true
+	sess.handle = u.host.OpenWindow(opts)
 }
 
 // install is what Install Update and Try Again do. A check that failed left
@@ -170,6 +190,7 @@ func (u *Updater) replayStateSnapshot() {
 		currentVersion = u.cfg.CurrentVersion
 	}
 	skipped := u.skipped
+	failure := u.failure
 	u.mu.RUnlock()
 
 	u.host.Emit(EventMeta, Meta{
@@ -199,8 +220,16 @@ func (u *Updater) replayStateSnapshot() {
 		u.host.Emit(EventUpdateReady, release)
 	case StateUpToDate:
 		u.host.Emit(EventNoUpdate)
+	case StateError:
+		// The other windows were there when it happened.
+		u.sessMu.Lock()
+		late := u.session != nil && u.session.late
+		u.sessMu.Unlock()
+		if late {
+			u.host.Emit(EventError, failure)
+		}
 	}
-	// StateIdle / StateUnconfigured / StateError: nothing useful to replay.
+	// StateIdle / StateUnconfigured: nothing useful to replay.
 }
 
 func (u *Updater) closeWindow() {

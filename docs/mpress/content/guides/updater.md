@@ -293,7 +293,9 @@ Archives carrying more than one top-level entry are rejected: the framework swap
 
 It listens to `updater:*` events on the Wails event bus and emits `updater:user:*` actions back to Go.
 
-An application with [FluidUI windows](/experimental/fluidui/windows/) gets a FluidUI window for its updates instead, with the same states and buttons and in the theme of the application, light or dark. No web page is involved, so its Linux packages do not ask for WebKitGTK. There is nothing to set: `pkg/fluidui/window` brings the window along. Only `CSS` and `HTML` need a page, so with one of them, as below, the web window opens there too.
+An application with [FluidUI windows](/experimental/fluidui/windows/) gets a FluidUI window for its updates instead, with the same states and buttons and in the theme of the application, light or dark. It is not a web page, so its Linux packages do not ask for WebKitGTK. There is nothing to set: `pkg/fluidui/window` brings the window along.
+
+Such an application still opens the web window when that has `CSS` or `HTML` of its own, as below, when FluidUI is off (`WAILS_EXP_FLUIDUI=0`), or when FluidUI cannot draw on the computer. On Linux, that takes WebKitGTK. The packages ask for it if the application sets `CSS` or `HTML`. In the other two cases it has to be there already.
 
 ### Theme via CSS variables
 

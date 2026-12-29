@@ -5,6 +5,6 @@
 // no renderer, and shows the web page.
 package updatewindow
 
-// Content is an application.Content that shows how an update is going, or nil.
-// pkg/fluidui/window sets it as the program starts.
+// Content opens the window that shows how an update is going, or is nil. pkg/fluidui/window
+// sets it as the program starts, and pkg/application says what it has to do.
 var Content any

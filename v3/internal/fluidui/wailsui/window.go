@@ -79,8 +79,9 @@ type Options struct {
 	Started func()
 	// Transparent lets what is behind the surface show where nothing is drawn.
 	Transparent bool
-	// Optional is a window whose failure never ends the process, not even before any
-	// other window started. It goes to OnError.
+	// Optional is a window whose failure is no reason to end the process, not even
+	// before any other window started. It goes to OnError. As with any window, an
+	// application that ends with its last one ends if that was it.
 	Optional bool
 	// KeepSize leaves a window that would size to its content at the size it has,
 	// because that is a size the person chose.

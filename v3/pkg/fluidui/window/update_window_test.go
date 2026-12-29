@@ -1,12 +1,17 @@
 package window
 
 import (
+	"bytes"
 	"context"
+	"encoding/base64"
 	"errors"
+	"image"
+	"image/png"
 	"io"
 	"maps"
 	"slices"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -27,7 +32,12 @@ func updateIn(status updateStatus) *update {
 // updateView is the window's view at the size its content has.
 func updateView(t *testing.T, u *update, frameless bool, look *settings, size fluidui.Rect) (*View, uitest.App) {
 	t.Helper()
-	view, err := newContentView(func() fluidui.Element { return u.content(frameless) }, look)
+	return viewOf(t, func() fluidui.Element { return u.content(frameless) }, look, size)
+}
+
+func viewOf(t *testing.T, content func() fluidui.Element, look *settings, size fluidui.Rect) (*View, uitest.App) {
+	t.Helper()
+	view, err := newContentView(content, look)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -360,6 +370,110 @@ func TestUpdateWindowKeepsToTheDownload(t *testing.T) {
 	}
 }
 
+// News that was overtaken by a new check is of the update before it.
+func TestUpdateWindowKeepsToWhatThereIsNow(t *testing.T) {
+	for event, about := range map[string][]updater.State{
+		updater.EventUpdateAvailable: {updater.StateAvailable},
+		updater.EventDownloadStarted: {updater.StateDownloading, updater.StateVerifying, updater.StateInstalling, updater.StateReady},
+		updater.EventVerifying:       {updater.StateVerifying, updater.StateInstalling, updater.StateReady},
+		updater.EventInstalling:      {updater.StateInstalling, updater.StateReady},
+		updater.EventUpdateReady:     {updater.StateReady},
+		updater.EventError:           nil,
+	} {
+		for _, state := range []updater.State{updater.StateIdle, updater.StateChecking, updater.StateUpToDate, updater.StateError, updater.StateAvailable,
+			updater.StateDownloading, updater.StateVerifying, updater.StateInstalling, updater.StateReady} {
+			if got, want := tells(event, state), slices.Contains(about, state); got != want {
+				t.Errorf("%s while it is %s tells of the update: %v, want %v", event, state, got, want)
+			}
+		}
+	}
+
+	source := &updateSource{}
+	app := updatedFrom(t, source)
+	if _, err := app.Updater.Check(t.Context()); err != nil {
+		t.Fatal(err)
+	}
+	u := updateIn(updateStatus{})
+	u.hear(&application.CustomEvent{Name: updater.EventUpdateAvailable, Data: source.release})
+	u.hear(&application.CustomEvent{Name: updater.EventUpdateReady, Data: &updater.Release{Version: "1.9.0"}})
+	if got := u.status.Get(); got.release != source.release || got.state != updater.StateAvailable {
+		t.Errorf("with version %s available it shows %+v", source.release.Version, got)
+	}
+}
+
+// The notes come from elsewhere, so an image in them stays a placeholder with its words.
+func TestUpdateWindowShowsNoImages(t *testing.T) {
+	var picture bytes.Buffer
+	if err := png.Encode(&picture, image.NewNRGBA(image.Rect(0, 0, 300, 300))); err != nil {
+		t.Fatal(err)
+	}
+	notes := "![A picture](data:image/png;base64," + base64.StdEncoding.EncodeToString(picture.Bytes()) + ")"
+	size := fluidui.Rect{W: 504, H: 501}
+	_, window := updateView(t, updateIn(updateStatus{state: updater.StateAvailable, release: &updater.Release{Version: "2", Notes: notes}}), false, collect(nil), size)
+	_, other := viewOf(t, func() fluidui.Element {
+		return fluidui.FlexColumn(fluidui.NewMarkdownView(fluidui.MarkdownViewOptions{Text: notes}).ID("update-notes").Grow(1))
+	}, collect(nil), size)
+	height := func(app uitest.App) float64 {
+		t.Helper()
+		content, err := app.Find(t.Context(), "update-notes::content")
+		if err != nil {
+			t.Fatal(err)
+		}
+		return content.Bounds.H
+	}
+	height(window) // from now on it would load one, and so does the other
+	for deadline := time.Now().Add(10 * time.Second); height(other) < 300; time.Sleep(time.Millisecond) {
+		if time.Now().After(deadline) {
+			t.Fatalf("a view that may show it is %v high", height(other))
+		}
+	}
+	time.Sleep(50 * time.Millisecond)
+	if got := height(window); got >= 300 {
+		t.Errorf("it shows the picture, in notes that are %v high", got)
+	}
+}
+
+// A window that cannot draw opens something else in its place, and does not go before that is
+// there. Another failure is told, and this one, too, where there is nothing else.
+func TestUpdateWindowThatCannotDraw(t *testing.T) {
+	failure := errors.New("no graphics")
+	for _, test := range []struct {
+		name             string
+		draws, page      bool
+		opened, toldOnce bool
+	}{
+		{"before it draws", false, true, true, false},
+		{"with nothing to open instead", false, false, true, true},
+		{"later", true, true, false, true},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			var opened, told atomic.Int32
+			started, failed, settle := orInstead(func() bool {
+				time.Sleep(50 * time.Millisecond) // a window takes a while
+				opened.Add(1)
+				return test.page
+			}, func(err error) {
+				if err != failure {
+					t.Errorf("told of %v", err)
+				}
+				told.Add(1)
+			})
+			settle() // which does not wait for anything yet
+			if test.draws {
+				started()
+			}
+			failed(failure)
+			settle()
+			if got := opened.Load() == 1; got != test.opened {
+				t.Errorf("something else was there when it went: %v, want %v", got, test.opened)
+			}
+			if got := told.Load() == 1; got != test.toldOnce {
+				t.Errorf("told %d times", told.Load())
+			}
+		})
+	}
+}
+
 // The window looks like the application's own, light and dark, and hides what is behind it.
 func TestUpdateWindowHasTheLookOfTheApplication(t *testing.T) {
 	previous := shownLook.Load()
@@ -407,12 +521,12 @@ func TestUpdateWindowHasTheLookOfTheApplication(t *testing.T) {
 }
 
 func TestUpdateWindowIsLeftForTheUpdater(t *testing.T) {
-	content, ok := updatewindow.Content.(application.Content)
+	content, ok := updatewindow.Content.(updateContent)
 	if !ok {
 		t.Fatalf("a program with this package has %T", updatewindow.Content)
 	}
 	t.Setenv(features.FluidUIEnv, "0")
-	if window, err := content.NewWindow(application.New(application.Options{Name: "Update"}), application.WebviewWindowOptions{}); window != nil || !errors.Is(err, ErrDisabled) {
+	if window, err := content.NewUpdateWindow(application.New(application.Options{Name: "Update"}), application.WebviewWindowOptions{}, nil); window != nil || !errors.Is(err, ErrDisabled) {
 		t.Fatalf("with FluidUI off it opened %v, %v", window, err)
 	}
 }

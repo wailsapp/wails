@@ -15,16 +15,17 @@ type nativeHost struct {
 	fakeHost
 	refuses bool
 	native  []updater.WindowOptions
+	instead func() // for a window that turns out to be unable to draw
 }
 
-func (h *nativeHost) OpenNativeWindow(opts updater.WindowOptions) updater.WindowHandle {
+func (h *nativeHost) OpenNativeWindow(opts updater.WindowOptions, instead func()) updater.WindowHandle {
 	h.mu.Lock()
 	defer h.mu.Unlock()
 	h.native = append(h.native, opts)
 	if h.refuses {
 		return nil
 	}
-	h.window = &fakeWindow{}
+	h.window, h.instead = &fakeWindow{}, instead
 	return h.window
 }
 
@@ -80,6 +81,159 @@ func TestCheckAndInstall_NativeWindow(t *testing.T) {
 				}
 			}
 		})
+	}
+}
+
+// A window that turns out to be unable to draw is replaced by the page, which has the size
+// for what there is by now and is told what it has missed. Once closed, neither comes back.
+func TestCheckAndInstall_NativeWindow_ThatCannotDraw(t *testing.T) {
+	for _, test := range []struct {
+		name          string
+		provider      *fakeProvider
+		width, height int
+		told          string
+	}{
+		{"nothing new", &fakeProvider{name: "p"}, 348, 161, updater.EventNoUpdate},
+		{"a check that failed", &fakeProvider{name: "p", checkErr: errors.New("offline")}, 420, 290, updater.EventError},
+		{"an update that is ready", &fakeProvider{name: "p", rel: version("2.0.0"), body: []byte("x")}, 520, 540, updater.EventUpdateReady},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			host := &nativeHost{}
+			u := newConfigured(t, host, test.provider)
+			_ = u.CheckAndInstall(context.Background())
+			first := host.payloadFor(test.told)
+			host.instead()
+			if len(host.openCalls) != 1 {
+				t.Fatalf("opened %d pages", len(host.openCalls))
+			}
+			if page := host.openCalls[0]; page.InitialHTML == "" || page.Width != test.width || page.Height != test.height {
+				t.Errorf("the page has %d characters at %d×%d, want %d×%d", len(page.InitialHTML), page.Width, page.Height, test.width, test.height)
+			}
+			host.mu.Lock()
+			host.events = nil
+			host.mu.Unlock()
+			host.Emit(updater.EventWindowReady) // as the page does
+			if !slices.Contains(host.names(), test.told) || !reflect.DeepEqual(host.payloadFor(test.told), first) {
+				t.Errorf("the page is told %v, not again of %s %+v", host.names(), test.told, first)
+			}
+			host.Emit(updater.EventUserCancel)
+			if !host.window.closed {
+				t.Error("Close left the page open")
+			}
+			if host.instead(); len(host.openCalls) != 1 {
+				t.Error("a window that was closed came back as a page")
+			}
+		})
+	}
+}
+
+// checkedMeanwhile does something while it is asked for a release.
+type checkedMeanwhile struct {
+	fakeProvider
+	does func()
+}
+
+func (p *checkedMeanwhile) Check(ctx context.Context, request updater.CheckRequest) (*updater.Release, error) {
+	p.does()
+	return p.fakeProvider.Check(ctx, request)
+}
+
+// Most such windows fail with their first picture, while the check is still going on. The page
+// starts out as the window did, and an error that comes while it is there is told once.
+func TestCheckAndInstall_NativeWindow_ThatCannotDraw_DuringTheCheck(t *testing.T) {
+	options := updater.WindowOptions{Title: "News", Width: 700, Height: 500, AlwaysOnTop: true}
+	host := &nativeHost{}
+	provider := &checkedMeanwhile{fakeProvider{name: "p", checkErr: errors.New("offline")}, func() { host.instead() }}
+	u := updater.New(host)
+	if err := u.Init(updater.Config{CurrentVersion: "1.0.0", Providers: []updater.Provider{provider}, Window: &updater.BuiltinWindow{Options: options}}); err != nil {
+		t.Fatal(err)
+	}
+	if err := u.CheckAndInstall(context.Background()); err == nil {
+		t.Fatal("the check should fail")
+	}
+	if len(host.openCalls) != 1 || host.openCalls[0].InitialHTML == "" {
+		t.Fatalf("opened %+v", host.openCalls)
+	}
+	page := host.openCalls[0]
+	page.InitialHTML = ""
+	if !reflect.DeepEqual(page, options) {
+		t.Errorf("the page got %+v, want %+v", page, options)
+	}
+}
+
+// A page can be ready just as the check fails, when it gets its size for that and has not been
+// told yet. It is that error it hears of.
+func TestCheckAndInstall_NativeWindow_ThatCannotDraw_AsTheCheckFails(t *testing.T) {
+	host := &askedHost{}
+	provider := &checkedMeanwhile{fakeProvider{name: "p", checkErr: errors.New("offline")}, func() { host.instead() }}
+	err := newConfigured(t, host, provider).CheckAndInstall(context.Background())
+	if err == nil {
+		t.Fatal("the check should fail")
+	}
+	want := updater.ErrorInfo{Stage: updater.StageCheck, Message: err.Error()}
+	told := 0
+	for _, event := range host.events {
+		if event.Name == updater.EventError {
+			if told++; event.Data != want {
+				t.Errorf("it is told %+v, want %+v", event.Data, want)
+			}
+		}
+	}
+	if told != 2 { // as it asks, and as the check ends
+		t.Errorf("it is told %d times", told)
+	}
+}
+
+// askedHost has a page that asks how things stand whenever it gets a new size.
+type askedHost struct{ nativeHost }
+
+func (h *askedHost) OpenWindow(opts updater.WindowOptions) updater.WindowHandle {
+	h.nativeHost.OpenWindow(opts)
+	return askingPage{h.window, h}
+}
+
+type askingPage struct {
+	*fakeWindow
+	host *askedHost
+}
+
+func (p askingPage) SetSize(int, int) { p.host.Emit(updater.EventWindowReady) }
+
+// Where it fails right as it opens, the page waits for the session that it belongs to.
+func TestCheckAndInstall_NativeWindow_ThatFailsAsItOpens(t *testing.T) {
+	host := &failingHost{opened: make(chan struct{})}
+	u := newConfigured(t, host, &fakeProvider{name: "p"})
+	if err := u.CheckAndInstall(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	<-host.opened
+	if len(host.openCalls) != 1 {
+		t.Fatalf("opened %d pages", len(host.openCalls))
+	}
+}
+
+// failingHost wants the page before it has said that there is a window.
+type failingHost struct {
+	fakeHost
+	opened chan struct{}
+}
+
+func (h *failingHost) OpenNativeWindow(_ updater.WindowOptions, instead func()) updater.WindowHandle {
+	go func() { instead(); close(h.opened) }()
+	return &fakeWindow{}
+}
+
+// A window that was there when the check failed has heard so.
+func TestReplayOfAnErrorIsForAPageThatMissedIt(t *testing.T) {
+	host := &fakeHost{}
+	u := newConfigured(t, host, &fakeProvider{name: "p", checkErr: errors.New("offline")})
+	if err := u.CheckAndInstall(context.Background()); err == nil {
+		t.Fatal("the check should fail")
+	}
+	host.events = nil
+	host.Emit(updater.EventWindowReady)
+	if names := host.names(); slices.Contains(names, updater.EventError) {
+		t.Errorf("it is told %v", names)
 	}
 }
 

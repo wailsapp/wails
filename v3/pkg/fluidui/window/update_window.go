@@ -1,9 +1,11 @@
 package window
 
 import (
+	"errors"
 	"fmt"
 	"slices"
 	"strings"
+	"sync"
 	"sync/atomic"
 
 	"github.com/wailsapp/wails/v3/internal/features"
@@ -21,13 +23,13 @@ func init() { updatewindow.Content = updateContent{} }
 // application's windows.
 type updateContent struct{}
 
-func (updateContent) NewWindow(app *application.App, options application.WebviewWindowOptions) (*application.WebviewWindow, error) {
+func (updateContent) NewUpdateWindow(app *application.App, options application.WebviewWindowOptions, instead func() bool) (*application.WebviewWindow, error) {
 	if features.FluidUIDisabled() {
 		return nil, ErrDisabled
 	}
 	update := followUpdate(app)
 	host := hosted{content: func() fluidui.Element { return update.content(options.Frameless) }, settings: appLook()}.windowOptions(options)
-	host.optional = true
+	host.instead = instead
 	window, err := NewWindow(app, host)
 	if err != nil {
 		update.stop()
@@ -38,6 +40,27 @@ func (updateContent) NewWindow(app *application.App, options application.Webview
 		update.stop()
 	}()
 	return window.Native, nil
+}
+
+// orInstead has a window that fails before it has started open something instead. settle waits
+// until that is there, as an application ends with its last window. Any other failure is told,
+// and so is this one if there is nothing to open.
+func orInstead(instead func() bool, tell func(error)) (started func(), failed func(error), settle func()) {
+	var draws atomic.Bool
+	var opening sync.WaitGroup
+	started = func() { draws.Store(true) }
+	failed = func(err error) {
+		if draws.Load() {
+			tell(err)
+			return
+		}
+		opening.Go(func() { // the main thread, which this is on, is needed for a window
+			if !instead() {
+				tell(err)
+			}
+		})
+	}
+	return started, failed, opening.Wait
 }
 
 // update is how far an update has got, from what the updater says.
@@ -85,8 +108,7 @@ func (u *update) hear(event *application.CustomEvent) {
 		}
 		switch said := event.Data.(type) {
 		case *updater.Release:
-			// What a check finds beside a download is not what the window is about.
-			if event.Name != updater.EventUpdateAvailable || s.state == updater.StateAvailable {
+			if tells(event.Name, s.state) {
 				s.release = said
 			}
 		case updater.Progress:
@@ -96,6 +118,21 @@ func (u *update) hear(event *application.CustomEvent) {
 		}
 		return s
 	})
+}
+
+// tells reports whether the release of an event is the one that the update is about now. What a
+// check finds beside a download is not, and neither is what comes late from an update before
+// it: this one has not got as far.
+func tells(event string, state updater.State) bool {
+	events := []string{updater.EventUpdateAvailable, updater.EventDownloadStarted, updater.EventVerifying, updater.EventInstalling, updater.EventUpdateReady}
+	states := []updater.State{updater.StateAvailable, updater.StateDownloading, updater.StateVerifying, updater.StateInstalling, updater.StateReady}
+	at, now := slices.Index(events, event), slices.Index(states, state)
+	return at >= 0 && (at == now || 0 < at && at < now)
+}
+
+// noImages is for the notes of a release, which come from elsewhere.
+func noImages(string) (*fluidui.Bitmap, error) {
+	return nil, errors.New("images are not shown here")
 }
 
 func (u *update) content(frameless bool) fluidui.Element {
@@ -134,7 +171,7 @@ func (u *update) content(frameless bool) fluidui.Element {
 		header,
 		problem.Basis(fluidui.Px(0)).MinHeight(fluidui.Px(0)).Grow(1).BindVisible(during(updater.StateError)),
 		fluidui.FlexColumn(
-			fluidui.NewMarkdownView(fluidui.MarkdownViewOptions{OnLink: u.open}).ID("update-notes").Grow(1).BindText(fluidui.Computed(u.status, updateStatus.notes)),
+			fluidui.NewMarkdownView(fluidui.MarkdownViewOptions{OnLink: u.open, Images: fluidui.MarkdownImageOptions{Load: noImages}}).ID("update-notes").Grow(1).BindText(fluidui.Computed(u.status, updateStatus.notes)),
 		).Border(1, fluidui.Solid(fluidui.ColorBorder)).Radius(8).ClipContent().Grow(1).
 			BindVisible(during(updater.StateAvailable, updater.StateDownloading, updater.StateVerifying, updater.StateInstalling, updater.StateReady)),
 		fluidui.FlexColumn(
