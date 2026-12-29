@@ -129,6 +129,7 @@ type webWindowSearch struct {
 	pages    []string        // where it gets HTML or CSS
 	styled   []styled        // where something does, which may be that window
 	windows  map[string]bool // what has the type of that window, by its name
+	near     []string        // the packages that speak of it
 	updates  []string        // what opens it
 	imported bool            // the updater is used at all
 	pageless bool            // and set up without a page
@@ -141,7 +142,7 @@ func (s *webWindowSearch) webWindows() []string {
 		return s.opened
 	case s.fluidUI:
 		for _, set := range s.styled {
-			if set.near || s.windows[set.receiver] {
+			if slices.Contains(s.near, set.from) || s.windows[set.receiver] {
 				s.pages = append(s.pages, set.place)
 			}
 		}
@@ -156,12 +157,8 @@ func (s *webWindowSearch) webWindows() []string {
 	return append(s.opened, s.updates...) // it is set up where this does not see how
 }
 
-// styled is where something named receiver gets HTML or CSS. near is whether the file
-// speaks of the updater's window.
-type styled struct {
-	receiver, place string
-	near            bool
-}
+// styled is where a package gives something named receiver HTML or CSS.
+type styled struct{ from, receiver, place string }
 
 // read adds what a file does. It goes by names, and by what the file imports, so a window
 // opened in an unusual way escapes it.
@@ -222,13 +219,20 @@ func (s *webWindowSearch) read(from listedPackage, name string, source []byte) e
 			s.windows[lastName(variable)] = true
 		}
 	}
-	near, firstStyled := false, len(s.styled)
+	builtin := func(made *ast.CompositeLit) {
+		s.changed = append(s.changed, place(made.Pos())+page)
+		if field(made, "HTML") != nil || field(made, "CSS") != nil {
+			s.pages = append(s.pages, place(made.Pos())+ownPage)
+		}
+	}
 	type write struct{ variable, place string }
 	var windows []write // what else is set as the window of a variable
 	ast.Inspect(file, func(node ast.Node) bool {
 		switch node := node.(type) {
 		case *ast.SelectorExpr:
-			near = near || imports.is(node, updaterPackage, "BuiltinWindow")
+			if imports.is(node, updaterPackage, "BuiltinWindow") {
+				s.near = append(s.near, from.ImportPath)
+			}
 		case *ast.Field:
 			for _, name := range node.Names {
 				declare(name, node.Type)
@@ -274,9 +278,15 @@ func (s *webWindowSearch) read(from listedPackage, name string, source []byte) e
 					s.updaters = append(s.updaters, place(node.Pos())+page)
 				}
 			case imports.is(node.Type, updaterPackage, "BuiltinWindow"):
-				s.changed = append(s.changed, place(node.Pos())+page)
-				if field(node, "HTML") != nil || field(node, "CSS") != nil {
-					s.pages = append(s.pages, place(node.Pos())+ownPage)
+				builtin(node)
+			case isBuiltin(imports, node.Type): // a map or a list of them, where each can go without its type
+				for _, element := range node.Elts {
+					if pair, ok := element.(*ast.KeyValueExpr); ok {
+						element = pair.Value
+					}
+					if made, ok := element.(*ast.CompositeLit); ok && made.Type == nil {
+						builtin(made)
+					}
 				}
 			}
 		case *ast.ValueSpec:
@@ -305,15 +315,12 @@ func (s *webWindowSearch) read(from listedPackage, name string, source []byte) e
 				case ok && set.Sel.Name == "Window" && !noPage(value):
 					windows = append(windows, write{types.ExprString(set.X), place(set.Sel.Pos())})
 				case ok && (set.Sel.Name == "HTML" || set.Sel.Name == "CSS") && !zero(value):
-					s.styled = append(s.styled, styled{receiver: lastName(set.X), place: place(set.Sel.Pos()) + ownPage})
+					s.styled = append(s.styled, styled{from.ImportPath, lastName(set.X), place(set.Sel.Pos()) + ownPage})
 				}
 			}
 		}
 		return true
 	})
-	for i := range s.styled[firstStyled:] {
-		s.styled[firstStyled+i].near = near
-	}
 	for _, set := range windows {
 		if pageless[set.variable] {
 			s.updaters = append(s.updaters, set.place+page)
@@ -335,7 +342,8 @@ func (imports importedPackages) is(expression ast.Expr, from, name string) bool 
 	return ok && imports[on.Name] == from
 }
 
-// isBuiltin reports whether an expression is the type of the updater's window, or makes one.
+// isBuiltin reports whether an expression is the type of the updater's window, or of several
+// of them, or makes one.
 func isBuiltin(imports importedPackages, expression ast.Expr) bool {
 	switch expression := expression.(type) {
 	case *ast.UnaryExpr:
@@ -344,6 +352,10 @@ func isBuiltin(imports importedPackages, expression ast.Expr) bool {
 		return isBuiltin(imports, expression.X)
 	case *ast.CompositeLit:
 		return isBuiltin(imports, expression.Type)
+	case *ast.MapType:
+		return isBuiltin(imports, expression.Value)
+	case *ast.ArrayType:
+		return isBuiltin(imports, expression.Elt)
 	case *ast.CallExpr:
 		made, ok := expression.Fun.(*ast.Ident)
 		return ok && made.Name == "new" && isBuiltin(imports, lastArgument(expression))
