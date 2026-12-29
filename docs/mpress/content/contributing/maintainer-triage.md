@@ -14,7 +14,7 @@ Issues record reproducible bugs and documentation problems. A WEP (Wails Enhance
 - Confirm that a bug report includes a released version, platform, reproducible steps, expected behaviour, actual behaviour, and `wails3 doctor` output.
 - Label confirmed reports `Bug` and apply the relevant version and platform labels. Ask for a minimal reproduction when needed.
 - Keep documentation reports open when they identify a concrete documentation defect; encourage a PR when the reporter can make the change.
-- Redirect feature requests to the WEP guide, then close them. The automated redirect workflow handles newly labelled enhancement issues; use the same wording for older issues.
+- Label feature requests `WEP Required`, link the WEP guide and leave them open: the issue is the parent of the WEP PR. Automation does this for issues labelled `Enhancement`.
 - Move questions and support requests to GitHub Discussions or Discord.
 
 ## WEP triage
@@ -27,4 +27,4 @@ Issues record reproducible bugs and documentation problems. A WEP (Wails Enhance
 
 ## Existing enhancement issues
 
-Do not silently delete historical enhancement issues. For each still-relevant request, leave the redirect comment and close it; interested contributors can open a WEP. Close duplicates with a link to the existing WEP or decision.
+Do not silently delete historical enhancement issues. Each still-relevant request stays open with the `WEP Required` label; interested contributors can open a WEP that links to it. Close duplicates with a link to the existing WEP or decision.
