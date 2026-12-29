@@ -52,6 +52,7 @@ Check out the [How to add my project in showcase](#how-to-add-my-project-in-show
 <a class="mpress-showcase-card" href="/community/showcase/mqstudio/"><img src="/assets/showcase-images/mqstudio.webp" alt="MQ Studio screenshot" loading="lazy"><span>MQ Studio</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/larvyn/"><img src="/assets/showcase-images/larvyn-agents.webp" alt="Larvyn screenshot" loading="lazy"><span>Larvyn</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/wscreensavers/"><img src="/assets/showcase-images/wscreensavers.png" alt="WScreenSavers screenshot" loading="lazy"><span>WScreenSavers</span></a>
+<a class="mpress-showcase-card" href="/community/showcase/juggler/"><img src="/assets/showcase-images/juggler.webp" alt="Juggler screenshot" loading="lazy"><span>Juggler</span></a>
 </div>
 
 ## How to add my project in showcase

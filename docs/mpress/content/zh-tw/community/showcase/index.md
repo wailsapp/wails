@@ -52,6 +52,7 @@ sourcePath: "community/showcase/index.md"
 <a class="mpress-showcase-card" href="/community/showcase/mqstudio/"><img src="/assets/showcase-images/mqstudio.webp" alt="MQ Studio 螢幕擷取畫面" loading="lazy"><span>MQ Studio</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/larvyn/"><img src="/assets/showcase-images/larvyn-agents.webp" alt="Larvyn 螢幕截圖" loading="lazy"><span>Larvyn</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/wscreensavers/"><img src="/assets/showcase-images/wscreensavers.png" alt="WScreenSavers 螢幕擷取畫面" loading="lazy"><span>WScreenSavers</span></a>
+<a class="mpress-showcase-card" href="/community/showcase/juggler/"><img src="/assets/showcase-images/juggler.webp" alt="Juggler 螢幕截圖" loading="lazy"><span>Juggler</span></a>
 </div>
 
 ## 如何將我的專案新增至展示區
