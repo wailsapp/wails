@@ -237,6 +237,8 @@ func (s *webWindowSearch) read(from listedPackage, name string, source []byte) e
 			for _, name := range node.Names {
 				declare(name, node.Type)
 			}
+		case *ast.FuncDecl:
+			declare(node.Name, node.Type)
 		case *ast.CallExpr:
 			if made, ok := node.Fun.(*ast.Ident); ok && made.Name == "new" && imports.is(lastArgument(node), updaterPackage, "Config") {
 				s.updaters = append(s.updaters, place(node.Pos())+page)
@@ -342,8 +344,8 @@ func (imports importedPackages) is(expression ast.Expr, from, name string) bool 
 	return ok && imports[on.Name] == from
 }
 
-// isBuiltin reports whether an expression is the type of the updater's window, or of several
-// of them, or makes one.
+// isBuiltin reports whether an expression is the type of the updater's window, of several of
+// them or of a function that returns one, or makes one.
 func isBuiltin(imports importedPackages, expression ast.Expr) bool {
 	switch expression := expression.(type) {
 	case *ast.UnaryExpr:
@@ -356,6 +358,8 @@ func isBuiltin(imports importedPackages, expression ast.Expr) bool {
 		return isBuiltin(imports, expression.Value)
 	case *ast.ArrayType:
 		return isBuiltin(imports, expression.Elt)
+	case *ast.FuncType:
+		return expression.Results != nil && slices.ContainsFunc(expression.Results.List, func(result *ast.Field) bool { return isBuiltin(imports, result.Type) })
 	case *ast.CallExpr:
 		made, ok := expression.Fun.(*ast.Ident)
 		return ok && made.Name == "new" && isBuiltin(imports, lastArgument(expression))
@@ -363,13 +367,18 @@ func isBuiltin(imports importedPackages, expression ast.Expr) bool {
 	return imports.is(expression, updaterPackage, "BuiltinWindow")
 }
 
-// lastName is what a variable or a field is called.
+// lastName is what a variable, a field or a function is called, also if one of the things in it,
+// or in its result, is meant.
 func lastName(expression ast.Expr) string {
 	switch expression := expression.(type) {
 	case *ast.Ident:
 		return expression.Name
 	case *ast.SelectorExpr:
 		return expression.Sel.Name
+	case *ast.IndexExpr:
+		return lastName(expression.X)
+	case *ast.CallExpr:
+		return lastName(expression.Fun)
 	}
 	return ""
 }
