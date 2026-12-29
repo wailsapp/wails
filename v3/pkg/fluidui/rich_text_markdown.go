@@ -1,6 +1,8 @@
 package fluidui
 
 import (
+	"html"
+	"regexp"
 	"strconv"
 	"strings"
 	"unicode"
@@ -104,9 +106,28 @@ func ParseRichTextMarkdown(source string) RichTextDocument {
 // colours/fonts and paragraph alignment remain available through HTML/JSON.
 func (d RichTextDocument) Markdown() string {
 	var out strings.Builder
-	for _, b := range d.Normalized().Blocks {
+	blocks := d.Normalized().Blocks
+	// level is how deeply the next list item may nest.
+	level := 0
+	for i := 0; i < len(blocks); i++ {
+		b := blocks[i]
 		prefix := ""
 		suffix := "\n\n"
+		indent := 0
+		list := b.Kind == RichTextList || b.Kind == RichTextTask
+		if list {
+			// Only an item under another item can be indented: elsewhere the
+			// spaces would make a code block.
+			indent = min(b.Indent, level)
+			level = indent + 1
+			// A line straight after an item continues it, so a list ends
+			// with a blank line.
+			if i+1 < len(blocks) && (blocks[i+1].Kind == RichTextList || blocks[i+1].Kind == RichTextTask) {
+				suffix = "\n"
+			}
+		} else {
+			level = 0
+		}
 		switch b.Kind {
 		case RichTextHeading:
 			prefix = strings.Repeat("#", b.Level) + " "
@@ -117,25 +138,30 @@ func (d RichTextDocument) Markdown() string {
 			if b.Ordered {
 				prefix = "1. "
 			}
-			suffix = "\n"
 		case RichTextTask:
 			prefix = "- [ ] "
 			if b.Checked {
 				prefix = "- [x] "
 			}
-			suffix = "\n"
 		case RichTextCodeBlock:
-			out.WriteString("```\n")
-			for _, s := range b.Spans {
-				out.WriteString(s.Text)
+			// The document holds one block for each line of code.
+			var lines []string
+			for ; i < len(blocks) && blocks[i].Kind == RichTextCodeBlock; i++ {
+				var line strings.Builder
+				for _, s := range blocks[i].Spans {
+					line.WriteString(s.Text)
+				}
+				lines = append(lines, line.String())
 			}
-			out.WriteString("\n```\n\n")
+			i--
+			writeRichMarkdownCode(&out, lines)
 			continue
 		}
-		out.WriteString(strings.Repeat("  ", b.Indent) + prefix)
+		out.WriteString(strings.Repeat("  ", indent) + prefix)
+		var body strings.Builder
 		var previous string
 		write := func(piece string) {
-			joinRichMarkdown(&out, previous, piece)
+			joinRichMarkdown(&body, previous, piece)
 			previous = piece
 		}
 		for _, s := range b.Spans {
@@ -177,9 +203,71 @@ func (d RichTextDocument) Markdown() string {
 			}
 			write(before + text + after)
 		}
+		if b.Kind == RichTextHeading {
+			out.WriteString(escapeRichMarkdownHeading(body.String()))
+		} else {
+			out.WriteString(escapeRichMarkdownStart(body.String()))
+		}
 		out.WriteString(suffix)
 	}
 	return out.String()
+}
+
+// writeRichMarkdownCode writes lines as a fenced block, with a fence longer
+// than any among them so that none of them closes it.
+func writeRichMarkdownCode(out *strings.Builder, lines []string) {
+	size := 3
+	for _, line := range lines {
+		if char, count, _, ok := markdownFence(line); ok && char == '`' {
+			size = max(size, count+1)
+		}
+	}
+	fence := strings.Repeat("`", size)
+	out.WriteString(fence + "\n" + strings.Join(lines, "\n") + "\n" + fence + "\n\n")
+}
+
+// escapeRichMarkdownStart keeps the text of a paragraph or list item from
+// reading as a heading, list or rule, and its leading spaces from being lost.
+// Other block markers are already escaped as inline characters.
+func escapeRichMarkdownStart(s string) string {
+	switch {
+	case s == "":
+		return s
+	case s[0] == ' ':
+		return "&#32;" + s[1:]
+	case s[0] == '\t':
+		return "&#9;" + s[1:]
+	}
+	if _, _, ok := markdownATXHeading(s); ok {
+		return "\\" + s
+	}
+	if marker, ok := markdownListMarker(s); ok {
+		if !marker.ordered {
+			return "\\" + s
+		}
+		// A digit cannot be escaped, so the "." or ")" after them is.
+		end := strings.IndexAny(s, ".)")
+		return s[:end] + "\\" + s[end:]
+	}
+	if markdownRule(s) {
+		return "\\" + s
+	}
+	return s
+}
+
+// escapeRichMarkdownHeading keeps the spaces at either end of a heading, and
+// hashes at its end that would read as closing it.
+func escapeRichMarkdownHeading(s string) string {
+	if hashes := strings.TrimRight(s, "#"); hashes != s && (hashes == "" || strings.HasSuffix(hashes, " ") || strings.HasSuffix(hashes, "\t")) {
+		s = s[:len(s)-1] + "\\#"
+	}
+	if s != "" && (s[len(s)-1] == ' ' || s[len(s)-1] == '\t') {
+		s = s[:len(s)-1] + "&#" + strconv.Itoa(int(s[len(s)-1])) + ";"
+	}
+	if s != "" && (s[0] == ' ' || s[0] == '\t') {
+		s = "&#" + strconv.Itoa(int(s[0])) + ";" + s[1:]
+	}
+	return s
 }
 
 // joinRichMarkdown appends piece, which follows previous. An emphasis marker
@@ -207,6 +295,17 @@ func joinRichMarkdown(out *strings.Builder, previous, piece string) {
 	}
 	out.WriteString(piece)
 }
+
+// richMarkdownReference matches what may read as a character reference.
+var richMarkdownReference = regexp.MustCompile(`&#?[0-9A-Za-z]+;?`)
+
 func escapeRichMarkdown(s string) string {
+	// An ampersand the writer typed stays one, as in "&copy;".
+	s = richMarkdownReference.ReplaceAllStringFunc(s, func(reference string) string {
+		if html.UnescapeString(reference) == reference {
+			return reference
+		}
+		return "&amp;" + reference[1:]
+	})
 	return strings.NewReplacer("\\", "\\\\", "*", "\\*", "_", "\\_", "~", "\\~", "`", "\\`", "[", "\\[", "]", "\\]", "<", "&lt;", ">", "&gt;").Replace(s)
 }
