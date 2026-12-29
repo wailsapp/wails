@@ -18,7 +18,9 @@ static void dispatchOnMainThread(unsigned int id) {
 	// the callback on it instead and it is delivered either way.
 	CFRunLoopRef mainLoop = CFRunLoopGetMain();
 	CFRunLoopPerformBlock(mainLoop, kCFRunLoopCommonModes, ^{
-		dispatchOnMainThreadCallback(id);
+		@autoreleasepool {
+			dispatchOnMainThreadCallback(id);
+		}
 	});
 	CFRunLoopWakeUp(mainLoop);
 }
