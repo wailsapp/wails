@@ -59,7 +59,7 @@ func (w *sizedWindow) SetSize(x, y int)            { w.h.log = append(w.h.log, f
 
 func TestStateReplayAndWindowSizeSnapshot(t *testing.T) {
 	host := &recordingHost{}
-	u := &Updater{host: host, cfg: &Config{CurrentVersion: "1.0.0"}, pending: &Release{Version: "2.0.0"}}
+	u := &Updater{host: host, cfg: &Config{CurrentVersion: "1.0.0"}, pending: &Release{Version: "2.0.0"}, underway: &Release{Version: "2.0.0"}}
 	u.session = &windowSession{handle: &sizedWindow{host}}
 	for _, state := range []State{
 		StateUnconfigured, StateIdle, StateChecking, StateUpToDate, StateAvailable,

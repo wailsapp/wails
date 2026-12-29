@@ -26,10 +26,11 @@ type Updater struct {
 	state      State
 	current    string // CurrentVersion, snapshot for State()
 	pending    *Release
-	resolved   string // resolved download path (after install)
-	stagingDir string // staging dir beside the target holding resolved; "" once a helper owns it
-	lastDigest []byte // digest computed streaming during the last successful download
-	skipped    string // version recorded by SkipVersion / the default window Skip button
+	underway   *Release // what is downloaded or staged; pending may be a newer one by now
+	resolved   string   // resolved download path (after install)
+	stagingDir string   // staging dir beside the target holding resolved; "" once a helper owns it
+	lastDigest []byte   // digest computed streaming during the last successful download
+	skipped    string   // version recorded by SkipVersion / the default window Skip button
 
 	// restarting records that Restart has handed the staged payload to a swap
 	// helper, which waits for this process to exit before it renames the
@@ -168,7 +169,7 @@ func (u *Updater) periodicCheckLoop(d time.Duration) {
 			s := u.State()
 			// StateReady: an update is already staged and waits for Restart;
 			// checking again would download the same release on every tick.
-			if s == StateChecking || s == StateDownloading || s == StateVerifying || s == StateInstalling || s == StateReady {
+			if s == StateChecking || s.inDownload() {
 				continue
 			}
 			_ = u.CheckAndInstall(u.periodicCtx)
@@ -195,7 +196,8 @@ func (u *Updater) StopPeriodicCheck() {
 	}
 }
 
-// State returns the Updater's current high-level lifecycle phase.
+// State returns the Updater's current high-level lifecycle phase. A Check beside
+// a download, or while an update waits for Restart, does not change it.
 func (u *Updater) State() State {
 	u.mu.RLock()
 	defer u.mu.RUnlock()
@@ -258,9 +260,8 @@ func (u *Updater) Check(ctx context.Context) (*Release, error) {
 
 		u.mu.Lock()
 		u.pending = rel
-		u.state = StateAvailable
 		u.mu.Unlock()
-		u.fitWindow(StateAvailable, true)
+		u.checkTransition(StateAvailable)
 
 		u.host.Emit(EventUpdateAvailable, rel)
 		return rel, nil
@@ -309,6 +310,9 @@ func (u *Updater) DownloadAndInstall(ctx context.Context) error {
 	if err := u.discardStaging(); err != nil {
 		return err
 	}
+	u.mu.Lock()
+	u.underway = pending
+	u.mu.Unlock()
 
 	tmpPath, tmpDir, err := u.download(ctx, provider, pending)
 	if err != nil {
@@ -372,6 +376,10 @@ func (u *Updater) DownloadAndInstall(ctx context.Context) error {
 // the "You're up to date" panel actually renders matches what users expect
 // from system-style updaters.
 //
+// During a download it does not check again: it brings the window that shows
+// the download to the front, or opens it if it was closed, and returns
+// ErrDownloadInProgress.
+//
 // Apps that want silent background polling should use Config.Window =
 // updater.WindowNone (no window ever opens) or invoke Check() directly and
 // subscribe to EventNoUpdate / EventUpdateAvailable themselves.
@@ -383,13 +391,19 @@ func (u *Updater) CheckAndInstall(ctx context.Context) error {
 	// listeners (caller A opens, caller B closes A then opens its own, and
 	// A's assignment lands on top, leaking B's listeners).
 	u.sessMu.Lock()
-	if u.session != nil {
+	downloading := u.startOver()
+	raised := downloading && u.session.raise()
+	if !raised {
 		u.session.close()
-		u.session = nil
+		u.session = u.openSession(ctx)
 	}
-	sess := u.openSession(ctx)
-	u.session = sess
 	u.sessMu.Unlock()
+	if downloading {
+		if !raised {
+			u.fitWindow(u.State()) // for a window of the application's own
+		}
+		return ErrDownloadInProgress
+	}
 
 	rel, err := u.Check(ctx)
 	if err != nil {
@@ -540,19 +554,36 @@ func stateWantsFullSize(s State) bool {
 	return false
 }
 
+// startOver lets the state follow a new check, also when an update waits for the
+// restart. During a download it does nothing but say so.
+func (u *Updater) startOver() (downloading bool) {
+	u.mu.Lock()
+	defer u.mu.Unlock()
+	if u.state == StateReady {
+		u.state = StateChecking
+	}
+	return u.state.inDownload()
+}
+
 func (u *Updater) transition(s State) {
 	u.mu.Lock()
 	u.state = s
 	u.mu.Unlock()
-	u.fitWindow(s, false)
+	u.fitWindow(s)
 }
 
-// checkTransition is transition for what a check does.
+// checkTransition is transition for what a check does. One beside a download, or
+// while the restart is due, leaves the state and the window as they are.
 func (u *Updater) checkTransition(s State) {
 	u.mu.Lock()
-	u.state = s
+	beside := u.state.inDownload()
+	if !beside {
+		u.state = s
+	}
 	u.mu.Unlock()
-	u.fitWindow(s, true)
+	if !beside {
+		u.fitWindow(s)
+	}
 }
 
 // fitWindow resizes the default window for states that need more (or less) room.
@@ -560,28 +591,26 @@ func (u *Updater) checkTransition(s State) {
 // later transition takes us back to a compact-sized state the window
 // shrinks again. Handles that don't implement WindowSizer (e.g. BYO
 // windows whose owners didn't add SetSize) are silently skipped.
-//
-// A check beside a download, or while the restart is due, leaves the size alone,
-// as the page then goes on showing the download.
-func (u *Updater) fitWindow(s State, check bool) {
+func (u *Updater) fitWindow(s State) {
 	var sizer WindowSizer
 	u.sessMu.Lock()
-	if sess := u.session; sess != nil && !(check && sess.inDownload) {
-		sess.inDownload = !check && s != StateError
-		sizer, _ = sess.handle.(WindowSizer)
+	if u.session != nil {
+		sizer, _ = u.session.handle.(WindowSizer)
 	}
 	u.sessMu.Unlock()
-	if sizer == nil {
-		return
+	if sizer != nil {
+		sizer.SetSize(windowSize(s))
 	}
+}
+
+func windowSize(s State) (width, height int) {
 	switch {
 	case stateWantsFullSize(s):
-		sizer.SetSize(availableWidth, availableHeight)
+		return availableWidth, availableHeight
 	case s == StateError:
-		sizer.SetSize(errorWidth, errorHeight)
-	default:
-		sizer.SetSize(upToDateWidth, upToDateHeight)
+		return errorWidth, errorHeight
 	}
+	return upToDateWidth, upToDateHeight
 }
 
 // discardStaging removes any temp directory the previous DownloadAndInstall
