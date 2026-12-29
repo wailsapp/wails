@@ -1,6 +1,7 @@
 package fluidui
 
 import (
+	"fmt"
 	"slices"
 	"testing"
 )
@@ -77,6 +78,26 @@ func TestAPressStaysWithTheRowItWasMadeOn(t *testing.T) {
 	}
 }
 
+// The pointer's hover on the row that went is not shown on the row that came, until
+// the pointer moves over it.
+func TestAHoverStaysWithTheRowItWasOn(t *testing.T) {
+	s := newSlotReuse(t)
+	b := s.view.worldBounds(s.view.byID[reusedItem])
+	x, y := b.X+b.W/2, b.Y+b.H/2
+	s.view.PointerMove(x, y)
+	if s.view.hover != reusedItem {
+		t.Fatalf("hovering %q, want the first note", s.view.hover)
+	}
+	s.replaceFirst(t)
+	if s.view.hover == reusedItem {
+		t.Fatal("the new note is shown hovered before the pointer moved over it")
+	}
+	s.view.PointerMove(x, y+1)
+	if s.view.hover != reusedItem {
+		t.Fatalf("hovering %q, want the new note", s.view.hover)
+	}
+}
+
 // OnRemove observes one incarnation of a widget. A slot that shows another row
 // ends the incarnation of the row it showed, as replacing the row would.
 func TestARowThatLeavesItsSlotIsRemovedForOnRemove(t *testing.T) {
@@ -88,5 +109,86 @@ func TestARowThatLeavesItsSlotIsRemovedForOnRemove(t *testing.T) {
 	s.replaceFirst(t)
 	if removed != 1 {
 		t.Fatalf("OnRemove ran %d times for the note that went, want 1", removed)
+	}
+}
+
+// dragNotes mounts a source to drag outside the list, and three notes to drag or drop
+// on, and records which note heard each drag event.
+func dragNotes(t *testing.T) (*slotReuse, *[]string) {
+	t.Helper()
+	s := &slotReuse{rows: NewProperty(someNotes(3))}
+	var heard []string
+	s.view = NewUI()
+	renderer, err := newTestRenderer(800, 600, 1, NeutralLight())
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { renderer.Close() })
+	s.view.MeasureWidget = renderer.MeasureWidget
+	s.view.Viewport = Rect{W: 800, H: 600}
+	source := idText("source", "Drag me").Height(Px(40))
+	source.Widget.Draggable, source.Widget.DragType, source.Widget.DragData = true, "note", "payload"
+	list := idList("notes", s.rows, func(n listNote) Element {
+		item := idItem("note", n.Title)
+		item.Widget.Draggable, item.Widget.DragType, item.Widget.DragData = true, "note", n.ID
+		item.Widget.DropTypes = []string{"note"}
+		item.Widget.OnEvent = func(e Event) {
+			if drag, ok := e.Value.(DragEvent); ok && e.Type != DragOver {
+				heard = append(heard, fmt.Sprintf("%s %s cancelled=%v", n.ID, e.Type, drag.Cancelled))
+			}
+		}
+		return idFlexRow("row", item).Height(Px(60))
+	}).Key(noteKey).Element
+	if err := s.view.AddTree(idFlexColumn("page", source, list).Size(800, 600)); err != nil {
+		t.Fatal(err)
+	}
+	layoutTwice(t, s.view)
+	return s, &heard
+}
+
+// A slot takes another row whenever a row scrolls out of view, so a drag held over
+// the list goes on when the row under it leaves its slot. The row that went hears
+// the drag leave, and the row that came hears it arrive.
+func TestADragOverAListOutlastsTheRowUnderIt(t *testing.T) {
+	s, heard := dragNotes(t)
+	from := s.view.worldBounds(s.view.byID["source"])
+	over := s.view.worldBounds(s.view.byID[reusedItem])
+	x, y := over.X+over.W/2, over.Y+over.H/2
+	s.view.PointerDown(from.X+5, from.Y+from.H/2)
+	s.view.PointerMove(x, y)
+	if state, active := s.view.DragState(); !active || state.Target != reusedItem {
+		t.Fatalf("the drag is not over the first note: %+v, %v", state, active)
+	}
+	s.replaceFirst(t)
+	if _, active := s.view.DragState(); !active {
+		t.Fatal("the drag ended when the note under it left its slot")
+	}
+	s.view.PointerMove(x, y+1)
+	want := []string{"n0 drag-enter cancelled=false", "n0 drag-leave cancelled=false", "new drag-enter cancelled=false"}
+	if !slices.Equal(*heard, want) {
+		t.Fatalf("heard %q, want %q", *heard, want)
+	}
+	if state, active := s.view.DragState(); !active || state.Target != reusedItem {
+		t.Fatalf("the drag is not over the new note: %+v, %v", state, active)
+	}
+}
+
+// A drag from a row that goes is cancelled, as it would be if the row were removed,
+// and the row that takes its slot hears nothing of it.
+func TestADragFromARowThatGoesIsCancelled(t *testing.T) {
+	s, heard := dragNotes(t)
+	from := s.view.worldBounds(s.view.byID[reusedItem])
+	s.view.PointerDown(from.X+5, from.Y+from.H/2)
+	s.view.PointerMove(from.X+5, from.Y+from.H/2+100)
+	if state, active := s.view.DragState(); !active || state.Source != reusedItem {
+		t.Fatalf("no drag from the first note: %+v, %v", state, active)
+	}
+	*heard = nil
+	s.replaceFirst(t)
+	if _, active := s.view.DragState(); active {
+		t.Fatal("the drag outlived the note it came from")
+	}
+	if want := []string{"n0 drag-end cancelled=true"}; !slices.Equal(*heard, want) {
+		t.Fatalf("heard %q, want %q", *heard, want)
 	}
 }

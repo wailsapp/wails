@@ -736,23 +736,31 @@ func (p *rowPool) build(slot *rowSlot, i int, sameRow bool) {
 	}
 }
 
-// leaveRow ends the row a slot shows before its widgets are patched to show another,
-// as removing the row would: a press, hover or drag on it ends, and its widgets take
-// new accessibility IDs. A press let up, or a screen reader's request for the row
-// that went, then cannot reach the row that came. It returns the OnRemove
-// observers of the row that went, for after the patch.
+// leaveRow lets go of the row a slot shows before its widgets are patched to show
+// another, as removing the row would. A press, hover or tooltip on the row ends, and
+// its widgets take new accessibility IDs, so neither a press let up nor a screen
+// reader's request for the row that went reaches the row that came. A drag from the
+// row is cancelled, and a drag over it leaves it, while the row's own handlers are
+// there to hear it. Removing the row would cancel a drag over it too, but this one
+// goes on: a slot takes another row whenever a row scrolls out of view, and a drag
+// held over the list must outlast that. A row being dragged keeps its slot, as the
+// focused row does. It returns the OnRemove observers of the row that went, for
+// after the patch.
 func (p *rowPool) leaveRow(slot *rowSlot) []*removalObserver {
 	view := p.view
 	removed := make(map[string]*Widget, len(slot.live))
 	for _, w := range slot.live {
 		removed[w.ID] = w
 	}
-	// The row that went hears the end of its drag before its widgets are patched.
-	view.removingPointerState(removed, func(w *Widget, kind EventType, value any) {
-		if w != nil {
-			view.emit(w, kind, value)
-		}
-	})
+	if d := view.drag; d != nil && removed[d.event.Source] != nil {
+		view.CancelDrag()
+	} else if d != nil && d.active && removed[d.event.Target] != nil {
+		view.setDragTarget(d, nil)
+	}
+	drag := view.drag
+	view.drag = nil
+	view.removingPointerState(removed, func(*Widget, EventType, any) {})
+	view.drag = drag
 	var observers []*removalObserver
 	for _, w := range slot.live {
 		observers = append(observers, view.takeRemovalObservers(w)...)
