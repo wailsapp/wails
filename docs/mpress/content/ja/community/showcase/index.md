@@ -41,6 +41,7 @@ sourcePath: "community/showcase/index.md"
 <a class="mpress-showcase-card" href="/community/showcase/wailsterm/"><img src="/assets/showcase-images/wailsterm.webp" alt="WailsTerm のスクリーンショット" loading="lazy"><span>WailsTerm</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/wally/"><img src="/assets/showcase-images/wally.webp" alt="Wally のスクリーンショット" loading="lazy"><span>Wally</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/warmine/"><img src="/assets/showcase-images/warmine1.png" alt="WarMine のスクリーンショット" loading="lazy"><span>WarMine</span></a>
+<a class="mpress-showcase-card" href="/community/showcase/whatsup/"><img src="/assets/showcase-images/whatsup-bubbly-midnight.png" alt="Bubbly Midnight テーマで表示した WhatsUp のチャット画面" loading="lazy"><span>WhatsUp</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/wombat/"><img src="/assets/showcase-images/wombat.webp" alt="Wombat のスクリーンショット" loading="lazy"><span>Wombat</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/xensql/"><img src="/assets/showcase-images/xensql-1.png" alt="XenSQL のスクリーンショット" loading="lazy"><span>XenSQL</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/ytd/"><img src="/assets/showcase-images/ytd.webp" alt="Ytd のスクリーンショット" loading="lazy"><span>Ytd</span></a>

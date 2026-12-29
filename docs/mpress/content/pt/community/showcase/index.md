@@ -41,6 +41,7 @@ Consulte a seção [Como adicionar meu projeto à galeria](#como-adicionar-meu-p
 <a class="mpress-showcase-card" href="/community/showcase/wailsterm/"><img src="/assets/showcase-images/wailsterm.webp" alt="Captura de tela do WailsTerm" loading="lazy"><span>WailsTerm</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/wally/"><img src="/assets/showcase-images/wally.webp" alt="Captura de tela do Wally" loading="lazy"><span>Wally</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/warmine/"><img src="/assets/showcase-images/warmine1.png" alt="Captura de tela do WarMine" loading="lazy"><span>WarMine</span></a>
+<a class="mpress-showcase-card" href="/community/showcase/whatsup/"><img src="/assets/showcase-images/whatsup-bubbly-midnight.png" alt="Conversa no WhatsUp com o tema Bubbly Midnight" loading="lazy"><span>WhatsUp</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/wombat/"><img src="/assets/showcase-images/wombat.webp" alt="Captura de tela do Wombat" loading="lazy"><span>Wombat</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/xensql/"><img src="/assets/showcase-images/xensql-1.png" alt="Captura de tela do XenSQL" loading="lazy"><span>XenSQL</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/ytd/"><img src="/assets/showcase-images/ytd.webp" alt="Captura de tela do Ytd" loading="lazy"><span>Ytd</span></a>
