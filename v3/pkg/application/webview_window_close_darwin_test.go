@@ -3,6 +3,8 @@
 package application
 
 import (
+	"io"
+	"log/slog"
 	"runtime"
 	"sync"
 	"testing"
@@ -56,6 +58,8 @@ func initDeallocProbe(t *testing.T) {
 
 func attachDeallocSentinel(target objc.ID, key *byte) objc.ID {
 	sentinel := objc.ID(deallocSentinelClass).Send(objc.RegisterName("new"))
+	// Clear any stale entry if the ObjC allocator reused a previously freed address.
+	deallocSentinelDestroyed.Delete(sentinel)
 	objcSetAssociatedObject(target, unsafe.Pointer(key), sentinel, testObjcAssociationRetainNonatomic)
 	sentinel.Send(objc.RegisterName("release"))
 	return sentinel
@@ -97,13 +101,18 @@ func TestMacOSLaunchPolicyDoesNotPinWindowInWorkerAutoreleasePool(t *testing.T) 
 
 	prevApp := globalApplication
 	app := New(Options{
-		Name: "LaunchPolicyLeakTest",
+		Name:      "LaunchPolicyLeakTest",
+		Logger:    slog.New(slog.NewTextHandler(io.Discard, nil)),
+		Transport: nullTransport{},
 		Mac: MacOptions{
 			ApplicationShouldTerminateAfterLastWindowClosed: false,
 			ActivationPolicy: ActivationPolicyRegular,
 		},
 	})
 	t.Cleanup(func() {
+		app.cancel()
+		app.eventPayloads.close()
+		app.streams.close()
 		globalApplication = prevApp
 	})
 	macApp := &macosApp{parent: app}

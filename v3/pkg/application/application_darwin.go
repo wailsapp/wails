@@ -350,19 +350,23 @@ func (m *macosApp) setApplicationMenu(menu *Menu) {
 }
 
 func (m *macosApp) applyLaunchActivationPolicy() {
+	// Evaluate activateAtLaunch before entering the main-thread callback so
+	// we never acquire windowsLock while already holding the main thread.
+	shouldTerminate := m.parent.options.Mac.ApplicationShouldTerminateAfterLastWindowClosed
+	policy := m.parent.options.Mac.ActivationPolicy
+	shouldActivate := m.parent.activateAtLaunch()
+
 	// ApplicationDidFinishLaunching listeners run on a background goroutine;
 	// AppKit requires these calls on the main thread, and running them on a
 	// Go worker thread (which has no RunLoop to drain its implicit autorelease
 	// pool) pins launch-time NSWindows and their WKWebViews for the lifetime of
 	// the process.
 	InvokeSync(func() {
-		C.setApplicationShouldTerminateAfterLastWindowClosed(
-			C.bool(m.parent.options.Mac.ApplicationShouldTerminateAfterLastWindowClosed),
-		)
-		C.setActivationPolicy(C.int(m.parent.options.Mac.ActivationPolicy))
+		C.setApplicationShouldTerminateAfterLastWindowClosed(C.bool(shouldTerminate))
+		C.setActivationPolicy(C.int(policy))
 		// Only a regular (UI) app comes to the foreground, and not when its
 		// windows asked to open behind: see activateAtLaunch.
-		if m.parent.activateAtLaunch() {
+		if shouldActivate {
 			C.activateIgnoringOtherApps()
 		}
 	})
