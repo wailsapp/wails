@@ -13,6 +13,7 @@
 package appcast
 
 import (
+	"cmp"
 	"context"
 	"encoding/base64"
 	"encoding/xml"
@@ -225,11 +226,17 @@ type item struct {
 	Enclosure               enclosure `xml:"enclosure"`
 }
 
+// shortVersion returns the item's display version, falling back to
+// sparkle:version. Either may sit on the <item> or, as in older Sparkle and
+// WinSparkle feeds, on the <enclosure>; the <item> wins when both are set.
 func (i *item) shortVersion() string {
-	if i.SparkleShortVersion != "" {
-		return strings.TrimPrefix(strings.TrimPrefix(i.SparkleShortVersion, "v"), "V")
-	}
-	return strings.TrimPrefix(strings.TrimPrefix(i.SparkleVersion, "v"), "V")
+	v := cmp.Or(
+		i.SparkleShortVersion,
+		i.Enclosure.SparkleShortVersion,
+		i.SparkleVersion,
+		i.Enclosure.SparkleVersion,
+	)
+	return strings.TrimPrefix(strings.TrimPrefix(v, "v"), "V")
 }
 
 func (i *item) published() time.Time {
@@ -249,6 +256,7 @@ type enclosure struct {
 	Length              int64  `xml:"length,attr"`
 	Type                string `xml:"type,attr"`
 	SparkleVersion      string `xml:"http://www.andymatuschak.org/xml-namespaces/sparkle version,attr"`
+	SparkleShortVersion string `xml:"http://www.andymatuschak.org/xml-namespaces/sparkle shortVersionString,attr"`
 	SparkleEdSignature  string `xml:"http://www.andymatuschak.org/xml-namespaces/sparkle edSignature,attr"`
 	SparkleDSASignature string `xml:"http://www.andymatuschak.org/xml-namespaces/sparkle dsaSignature,attr"`
 	SparkleOS           string `xml:"http://www.andymatuschak.org/xml-namespaces/sparkle os,attr"`
