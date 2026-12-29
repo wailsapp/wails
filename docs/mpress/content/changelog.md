@@ -28,6 +28,13 @@ _/
 
 ## [Unreleased]
 
+## v3.3.0-nightly.20261229 - 2026-12-29
+
+## Fixed
+- The updater no longer downloads an update twice when the app checks during a download, and asking for updates again shows the download that is under way. in [PR](https://github.com/wailsapp/wails/pull/6895) by @taliesin-ai
+- skip missing GTK4 module directory when packaging AppImage in [PR](https://github.com/wailsapp/wails/pull/6900) by @chiliec
+- Work that an app posts to a hidden or minimised FluidUI window no longer stops after eight batches. in [PR](https://github.com/wailsapp/wails/pull/6901) by @taliesin-ai
+
 ## v3.3.0-nightly.20261228 - 2026-12-28
 
 ## Breaking Changes
