@@ -28,6 +28,12 @@ func states(ops []paintOp, b fluidui.Rect, theme fluidui.Theme) (wash, ring []pa
 	return wash, ring
 }
 
+// pressedWash says whether a wash is the stronger one drawn for a press.
+func pressedWash(op paintOp, theme fluidui.Theme) bool {
+	want := uint8(float64(color.NRGBAModel.Convert(theme.Foreground).(color.NRGBA).A) * .1)
+	return max(op.ink.A, want)-min(op.ink.A, want) <= 1
+}
+
 // The hover wash and focus ring of a clickable container follow the corners of the
 // box it paints, whoever chose them.
 func TestPressableStatesFollowThePanelsCorners(t *testing.T) {
@@ -86,14 +92,27 @@ func TestShowAsReachesPressableContainersAndItems(t *testing.T) {
 			}
 
 			wash, ring := show(&fluidui.ShownState{Hovered: true, Focused: true})
-			if len(wash) != 1 || len(ring) != 1 {
+			if len(wash) != 1 || len(ring) != 1 || pressedWash(wash[0], l.theme) {
 				t.Fatalf("shown hovered and focused: wash %+v, ring %+v", wash, ring)
 			}
-			s.view.PointerMove(b.X+5, b.Y+b.H/2)
+			if wash, _ = show(&fluidui.ShownState{Pressed: true}); len(wash) != 1 || !pressedWash(wash[0], l.theme) {
+				t.Fatalf("shown pressed: wash %+v", wash)
+			}
+			x, y := b.X+5, b.Y+b.H/2
+			s.view.PointerMove(x, y)
 			s.view.KeyDown(fluidui.KeyTab, false)
 			if wash, ring = show(&fluidui.ShownState{}); len(wash)+len(ring) != 0 {
 				t.Fatalf("shown at rest: wash %+v, ring %+v", wash, ring)
 			}
+			// A press the user holds is drawn, unless the widget is shown at rest.
+			s.view.PointerDown(x, y)
+			if wash, _ = show(nil); len(wash) != 1 || !pressedWash(wash[0], l.theme) {
+				t.Fatalf("held down: wash %+v", wash)
+			}
+			if wash, ring = show(&fluidui.ShownState{}); len(wash)+len(ring) != 0 {
+				t.Fatalf("held down, shown at rest: wash %+v, ring %+v", wash, ring)
+			}
+			s.view.PointerUp(x, y)
 		})
 	}
 }
