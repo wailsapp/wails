@@ -84,12 +84,13 @@ func (w *linuxWebviewWindow) runNativeContent() {
 func (w *linuxWebviewWindow) keepSizeSetWhileOpening() {
 	options := &w.parent.options
 	width, height := options.Width, options.Height
+	opensWidth, opensHeight := w.size() // with a menu bar, if it has one
 	var once sync.Once
 	w.parent.OnWindowEvent(events.Linux.WindowDidResize, func(*WindowEvent) {
 		once.Do(func() {
 			InvokeAsync(func() {
 				changed := options.Width != width || options.Height != height
-				if changed && !w.parent.isDestroyed() && (w.lastWidth != options.Width || w.lastHeight != options.Height) {
+				if changed && !w.parent.isDestroyed() && w.lastWidth == opensWidth && w.lastHeight == opensHeight {
 					w.setSize(options.Width, options.Height)
 				}
 			})
