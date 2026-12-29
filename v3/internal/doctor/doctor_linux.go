@@ -8,6 +8,7 @@ import (
 
 	"github.com/wailsapp/wails/v3/internal/doctor/packagemanager"
 	"github.com/wailsapp/wails/v3/internal/operatingsystem"
+	"github.com/wailsapp/wails/v3/internal/usernssandbox"
 )
 
 func getInfo() (map[string]string, bool) {
@@ -57,13 +58,19 @@ func getNvidiaDriverInfo() string {
 	return versionStr + " (" + strings.TrimSpace(string(srcVersion)) + ")"
 }
 
-func checkPlatformDependencies(result map[string]string, ok *bool) {
+func checkPlatformDependencies(result map[string]string, ok *bool, native bool) {
 	info, _ := operatingsystem.Info()
 
 	pm := packagemanager.Find(info.ID)
 	deps, _ := packagemanager.Dependencies(pm)
 	for _, dep := range deps {
 		var status string
+
+		// A native project has no web frontend: checkCommonDependencies looks for
+		// the npm command itself, and says so when it is not needed.
+		if native && dep.Name == "npm" {
+			continue
+		}
 
 		switch true {
 		case !dep.Installed:
@@ -83,5 +90,29 @@ func checkPlatformDependencies(result map[string]string, ok *bool) {
 		result[dep.Name] = status
 	}
 
-	checkCommonDependencies(result, ok)
+	if !native {
+		// A native project draws without WebKit, unless it opens a webview.
+		checkWebKitSandbox(result, ok)
+	}
+
+	checkCommonDependencies(result, ok, native)
+}
+
+// webKitSandbox is replaced in tests: the answer depends on the machine.
+var webKitSandbox = func() usernssandbox.Result { return usernssandbox.Check(usernssandbox.Env{}, true) }
+
+// checkWebKitSandbox verifies bwrap can create a user namespace, which
+// WebKitGTK's sandbox needs (https://github.com/wailsapp/wails/issues/6172).
+func checkWebKitSandbox(result map[string]string, ok *bool) {
+	const key = "WebKit sandbox (bwrap)"
+	res := webKitSandbox()
+	switch {
+	case res.SandboxDisabled:
+		result[key] = "[Warning] " + usernssandbox.DisableEnvVar + " is set: WebKit runs without its sandbox"
+	case res.Status == usernssandbox.Blocked:
+		*ok = false
+		result[key] = "user namespaces blocked: " + res.Message() + "\n" + res.Advice()
+	case res.Status == usernssandbox.Unknown:
+		result[key] = "[Warning] " + res.Message() + "\n" + res.Advice()
+	}
 }

@@ -1,0 +1,820 @@
+{
+  "recordedBrowser": "151.0.7922.71",
+  "recordedPlatform": "Linux",
+  "cases": [
+    {
+      "name": "empty",
+      "text": "",
+      "anchor": 0,
+      "caret": 0,
+      "want": {
+        "text": "",
+        "anchor": 0,
+        "caret": 0
+      }
+    },
+    {
+      "name": "ascii",
+      "text": "helloz",
+      "anchor": 5,
+      "caret": 5,
+      "want": {
+        "text": "hellz",
+        "anchor": 4,
+        "caret": 4
+      }
+    },
+    {
+      "name": "precomposed",
+      "text": "caf\u00e9z",
+      "anchor": 4,
+      "caret": 4,
+      "want": {
+        "text": "cafz",
+        "anchor": 3,
+        "caret": 3
+      }
+    },
+    {
+      "name": "cjk",
+      "text": "a\u754cz",
+      "anchor": 2,
+      "caret": 2,
+      "want": {
+        "text": "az",
+        "anchor": 1,
+        "caret": 1
+      }
+    },
+    {
+      "name": "accent",
+      "text": "ae\u0301z",
+      "anchor": 3,
+      "caret": 3,
+      "want": {
+        "text": "aez",
+        "anchor": 2,
+        "caret": 2
+      }
+    },
+    {
+      "name": "stacked-accents",
+      "text": "ae\u0301\u0327z",
+      "anchor": 4,
+      "caret": 4,
+      "want": {
+        "text": "ae\u0301z",
+        "anchor": 3,
+        "caret": 3
+      }
+    },
+    {
+      "name": "indic",
+      "text": "a\u0915\u094d\u0937z",
+      "anchor": 4,
+      "caret": 4,
+      "want": {
+        "text": "a\u0915\u094dz",
+        "anchor": 3,
+        "caret": 3
+      }
+    },
+    {
+      "name": "hangul",
+      "text": "a\u1112\u1161\u11abz",
+      "anchor": 4,
+      "caret": 4,
+      "want": {
+        "text": "a\u1112\u1161z",
+        "anchor": 3,
+        "caret": 3
+      }
+    },
+    {
+      "name": "emoji",
+      "text": "a\ud83e\udd8az",
+      "anchor": 2,
+      "caret": 2,
+      "want": {
+        "text": "az",
+        "anchor": 1,
+        "caret": 1
+      }
+    },
+    {
+      "name": "modifier",
+      "text": "a\ud83d\udc69\ud83c\udffdz",
+      "anchor": 3,
+      "caret": 3,
+      "want": {
+        "text": "az",
+        "anchor": 1,
+        "caret": 1
+      }
+    },
+    {
+      "name": "joined-modifier",
+      "text": "a\ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbbz",
+      "anchor": 5,
+      "caret": 5,
+      "want": {
+        "text": "az",
+        "anchor": 1,
+        "caret": 1
+      }
+    },
+    {
+      "name": "family",
+      "text": "a\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67\u200d\ud83d\udc66z",
+      "anchor": 8,
+      "caret": 8,
+      "want": {
+        "text": "az",
+        "anchor": 1,
+        "caret": 1
+      }
+    },
+    {
+      "name": "heart-fire",
+      "text": "a\u2764\ufe0f\u200d\ud83d\udd25z",
+      "anchor": 5,
+      "caret": 5,
+      "want": {
+        "text": "az",
+        "anchor": 1,
+        "caret": 1
+      }
+    },
+    {
+      "name": "two-modifiers",
+      "text": "a\ud83e\uddd1\ud83c\udffe\u200d\ud83e\udd1d\u200d\ud83e\uddd1\ud83c\udffbz",
+      "anchor": 8,
+      "caret": 8,
+      "want": {
+        "text": "az",
+        "anchor": 1,
+        "caret": 1
+      }
+    },
+    {
+      "name": "selector",
+      "text": "a\u2708\ufe0fz",
+      "anchor": 3,
+      "caret": 3,
+      "want": {
+        "text": "az",
+        "anchor": 1,
+        "caret": 1
+      }
+    },
+    {
+      "name": "text-selector",
+      "text": "a\u2708\ufe0ez",
+      "anchor": 3,
+      "caret": 3,
+      "want": {
+        "text": "az",
+        "anchor": 1,
+        "caret": 1
+      }
+    },
+    {
+      "name": "supplementary-selector",
+      "text": "a\u4e00\udb40\udd00z",
+      "anchor": 3,
+      "caret": 3,
+      "want": {
+        "text": "az",
+        "anchor": 1,
+        "caret": 1
+      }
+    },
+    {
+      "name": "mongolian-selector",
+      "text": "a\u1820\u180bz",
+      "anchor": 3,
+      "caret": 3,
+      "want": {
+        "text": "az",
+        "anchor": 1,
+        "caret": 1
+      }
+    },
+    {
+      "name": "nonemoji-selector",
+      "text": "ax\ufe0fz",
+      "anchor": 3,
+      "caret": 3,
+      "want": {
+        "text": "az",
+        "anchor": 1,
+        "caret": 1
+      }
+    },
+    {
+      "name": "accent-selector",
+      "text": "ae\u0301\ufe0fz",
+      "anchor": 4,
+      "caret": 4,
+      "want": {
+        "text": "ae\u0301z",
+        "anchor": 3,
+        "caret": 3
+      }
+    },
+    {
+      "name": "class-zero-mark-selector",
+      "text": "a\u0903\ufe0fz",
+      "anchor": 3,
+      "caret": 3,
+      "want": {
+        "text": "az",
+        "anchor": 1,
+        "caret": 1
+      }
+    },
+    {
+      "name": "new-unicode-combining-selector",
+      "text": "ax\ud839\uddee\ufe0fz",
+      "anchor": 4,
+      "caret": 4,
+      "want": {
+        "text": "ax\ud839\uddeez",
+        "anchor": 3,
+        "caret": 3
+      }
+    },
+    {
+      "name": "repeated-selectors",
+      "text": "a\u2708\ufe0f\ufe0fz",
+      "anchor": 4,
+      "caret": 4,
+      "want": {
+        "text": "a\u2708\ufe0fz",
+        "anchor": 3,
+        "caret": 3
+      }
+    },
+    {
+      "name": "keycap",
+      "text": "a1\ufe0f\u20e3z",
+      "anchor": 4,
+      "caret": 4,
+      "want": {
+        "text": "az",
+        "anchor": 1,
+        "caret": 1
+      }
+    },
+    {
+      "name": "keycap-no-selector",
+      "text": "a#\u20e3z",
+      "anchor": 3,
+      "caret": 3,
+      "want": {
+        "text": "az",
+        "anchor": 1,
+        "caret": 1
+      }
+    },
+    {
+      "name": "keycap-star",
+      "text": "a*\ufe0f\u20e3z",
+      "anchor": 4,
+      "caret": 4,
+      "want": {
+        "text": "az",
+        "anchor": 1,
+        "caret": 1
+      }
+    },
+    {
+      "name": "invalid-keycap-base",
+      "text": "ax\ufe0f\u20e3z",
+      "anchor": 4,
+      "caret": 4,
+      "want": {
+        "text": "ax\ufe0fz",
+        "anchor": 3,
+        "caret": 3
+      }
+    },
+    {
+      "name": "orphan-keycap",
+      "text": "\u20e3z",
+      "anchor": 1,
+      "caret": 1,
+      "want": {
+        "text": "z",
+        "anchor": 0,
+        "caret": 0
+      }
+    },
+    {
+      "name": "orphan-selector",
+      "text": "\ufe0fz",
+      "anchor": 1,
+      "caret": 1,
+      "want": {
+        "text": "z",
+        "anchor": 0,
+        "caret": 0
+      }
+    },
+    {
+      "name": "orphan-modifier",
+      "text": "\ud83c\udffdz",
+      "anchor": 1,
+      "caret": 1,
+      "want": {
+        "text": "z",
+        "anchor": 0,
+        "caret": 0
+      }
+    },
+    {
+      "name": "nonemoji-modifier",
+      "text": "ax\ud83c\udffdz",
+      "anchor": 3,
+      "caret": 3,
+      "want": {
+        "text": "axz",
+        "anchor": 2,
+        "caret": 2
+      }
+    },
+    {
+      "name": "nonmodifier-emoji-base",
+      "text": "a\ud83d\ude80\ud83c\udffdz",
+      "anchor": 3,
+      "caret": 3,
+      "want": {
+        "text": "a\ud83d\ude80z",
+        "anchor": 2,
+        "caret": 2
+      }
+    },
+    {
+      "name": "modifier-selector",
+      "text": "a\ud83d\udc69\ufe0f\ud83c\udffdz",
+      "anchor": 4,
+      "caret": 4,
+      "want": {
+        "text": "az",
+        "anchor": 1,
+        "caret": 1
+      }
+    },
+    {
+      "name": "modifier-repeated-selector",
+      "text": "a\ud83d\udc69\ufe0f\ufe0f\ud83c\udffdz",
+      "anchor": 5,
+      "caret": 5,
+      "want": {
+        "text": "a\ud83d\udc69\ufe0f\ufe0fz",
+        "anchor": 4,
+        "caret": 4
+      }
+    },
+    {
+      "name": "modifier-selector-joined",
+      "text": "a\ud83d\udc69\ufe0f\ud83c\udffd\u200d\ud83d\udcbbz",
+      "anchor": 6,
+      "caret": 6,
+      "want": {
+        "text": "az",
+        "anchor": 1,
+        "caret": 1
+      }
+    },
+    {
+      "name": "modifier-selector-after-join",
+      "text": "a\ud83d\udc68\u200d\ud83d\udc69\ufe0f\ud83c\udffdz",
+      "anchor": 6,
+      "caret": 6,
+      "want": {
+        "text": "a\ud83d\udc68\u200dz",
+        "anchor": 3,
+        "caret": 3
+      }
+    },
+    {
+      "name": "modifier-orphan-join",
+      "text": "\ud83c\udffd\u200d\ud83d\udcbbz",
+      "anchor": 3,
+      "caret": 3,
+      "want": {
+        "text": "z",
+        "anchor": 0,
+        "caret": 0
+      }
+    },
+    {
+      "name": "modifier-selector-before-join",
+      "text": "a\ud83d\udc69\ud83c\udffd\ufe0f\u200d\ud83d\udcbbz",
+      "anchor": 6,
+      "caret": 6,
+      "want": {
+        "text": "a\ud83d\udc69z",
+        "anchor": 2,
+        "caret": 2
+      }
+    },
+    {
+      "name": "dangling-joiner",
+      "text": "a\ud83d\udc69\u200dz",
+      "anchor": 3,
+      "caret": 3,
+      "want": {
+        "text": "a\ud83d\udc69z",
+        "anchor": 2,
+        "caret": 2
+      }
+    },
+    {
+      "name": "nonemoji-join-base",
+      "text": "ax\u200d\ud83d\udcbbz",
+      "anchor": 4,
+      "caret": 4,
+      "want": {
+        "text": "ax\u200dz",
+        "anchor": 3,
+        "caret": 3
+      }
+    },
+    {
+      "name": "nonemoji-join-tail",
+      "text": "a\ud83d\udc69\u200dxz",
+      "anchor": 4,
+      "caret": 4,
+      "want": {
+        "text": "a\ud83d\udc69\u200dz",
+        "anchor": 3,
+        "caret": 3
+      }
+    },
+    {
+      "name": "emoji-accent-join",
+      "text": "a\ud83d\udc69\u0301\u200d\ud83d\udcbbz",
+      "anchor": 5,
+      "caret": 5,
+      "want": {
+        "text": "a\ud83d\udc69\u0301\u200dz",
+        "anchor": 4,
+        "caret": 4
+      }
+    },
+    {
+      "name": "digit-join",
+      "text": "a1\u200d2z",
+      "anchor": 4,
+      "caret": 4,
+      "want": {
+        "text": "az",
+        "anchor": 1,
+        "caret": 1
+      }
+    },
+    {
+      "name": "repeated-joiners",
+      "text": "a\ud83d\udc69\u200d\u200d\ud83d\udcbbz",
+      "anchor": 5,
+      "caret": 5,
+      "want": {
+        "text": "a\ud83d\udc69\u200d\u200dz",
+        "anchor": 4,
+        "caret": 4
+      }
+    },
+    {
+      "name": "selector-join-base",
+      "text": "a\ud83d\udc69\ufe0f\u200d\ud83d\udcbbz",
+      "anchor": 5,
+      "caret": 5,
+      "want": {
+        "text": "az",
+        "anchor": 1,
+        "caret": 1
+      }
+    },
+    {
+      "name": "regional-count-1",
+      "text": "a\ud83c\udde6z",
+      "anchor": 2,
+      "caret": 2,
+      "want": {
+        "text": "az",
+        "anchor": 1,
+        "caret": 1
+      }
+    },
+    {
+      "name": "regional-count-2",
+      "text": "a\ud83c\udde6\ud83c\udde7z",
+      "anchor": 3,
+      "caret": 3,
+      "want": {
+        "text": "az",
+        "anchor": 1,
+        "caret": 1
+      }
+    },
+    {
+      "name": "regional-count-3",
+      "text": "a\ud83c\udde6\ud83c\udde7\ud83c\udde8z",
+      "anchor": 4,
+      "caret": 4,
+      "want": {
+        "text": "a\ud83c\udde6\ud83c\udde7z",
+        "anchor": 3,
+        "caret": 3
+      }
+    },
+    {
+      "name": "regional-count-4",
+      "text": "a\ud83c\udde6\ud83c\udde7\ud83c\udde8\ud83c\udde9z",
+      "anchor": 5,
+      "caret": 5,
+      "want": {
+        "text": "a\ud83c\udde6\ud83c\udde7z",
+        "anchor": 3,
+        "caret": 3
+      }
+    },
+    {
+      "name": "regional-count-5",
+      "text": "a\ud83c\udde6\ud83c\udde7\ud83c\udde8\ud83c\udde9\ud83c\uddeaz",
+      "anchor": 6,
+      "caret": 6,
+      "want": {
+        "text": "a\ud83c\udde6\ud83c\udde7\ud83c\udde8\ud83c\udde9z",
+        "anchor": 5,
+        "caret": 5
+      }
+    },
+    {
+      "name": "regional-count-6",
+      "text": "a\ud83c\udde6\ud83c\udde7\ud83c\udde8\ud83c\udde9\ud83c\uddea\ud83c\uddebz",
+      "anchor": 7,
+      "caret": 7,
+      "want": {
+        "text": "a\ud83c\udde6\ud83c\udde7\ud83c\udde8\ud83c\udde9z",
+        "anchor": 5,
+        "caret": 5
+      }
+    },
+    {
+      "name": "caret-at-start",
+      "text": "a\ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbbz",
+      "anchor": 0,
+      "caret": 0,
+      "want": {
+        "text": "a\ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbbz",
+        "anchor": 0,
+        "caret": 0
+      }
+    },
+    {
+      "name": "caret-inside-accent",
+      "text": "ae\u0301z",
+      "anchor": 2,
+      "caret": 2,
+      "want": {
+        "text": "aez",
+        "anchor": 2,
+        "caret": 2
+      }
+    },
+    {
+      "name": "caret-inside-emoji",
+      "text": "a\ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbbz",
+      "anchor": 3,
+      "caret": 3,
+      "want": {
+        "text": "az",
+        "anchor": 1,
+        "caret": 1
+      }
+    },
+    {
+      "name": "caret-inside-flag",
+      "text": "a\ud83c\udde6\ud83c\uddfaz",
+      "anchor": 2,
+      "caret": 2,
+      "want": {
+        "text": "az",
+        "anchor": 1,
+        "caret": 1
+      }
+    },
+    {
+      "name": "reverse-selection",
+      "text": "a\ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbbz",
+      "anchor": 5,
+      "caret": 1,
+      "want": {
+        "text": "az",
+        "anchor": 1,
+        "caret": 1
+      }
+    },
+    {
+      "name": "forward-selection",
+      "text": "a\ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbbz",
+      "anchor": 1,
+      "caret": 5,
+      "want": {
+        "text": "az",
+        "anchor": 1,
+        "caret": 1
+      }
+    },
+    {
+      "name": "england",
+      "text": "\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7fz",
+      "anchor": 7,
+      "caret": 7,
+      "want": {
+        "text": "z",
+        "anchor": 0,
+        "caret": 0
+      }
+    },
+    {
+      "name": "tag-no-base",
+      "text": "\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7fz",
+      "anchor": 6,
+      "caret": 6,
+      "want": {
+        "text": "z",
+        "anchor": 0,
+        "caret": 0
+      }
+    },
+    {
+      "name": "tag-invalid-base",
+      "text": "x\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7fz",
+      "anchor": 7,
+      "caret": 7,
+      "want": {
+        "text": "xz",
+        "anchor": 1,
+        "caret": 1
+      }
+    },
+    {
+      "name": "tag-incomplete",
+      "text": "\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67z",
+      "anchor": 6,
+      "caret": 6,
+      "want": {
+        "text": "\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6ez",
+        "anchor": 5,
+        "caret": 5
+      }
+    },
+    {
+      "name": "tag-cancel-only",
+      "text": "\udb40\udc7fz",
+      "anchor": 1,
+      "caret": 1,
+      "want": {
+        "text": "z",
+        "anchor": 0,
+        "caret": 0
+      }
+    },
+    {
+      "name": "tag-no-characters",
+      "text": "\ud83c\udff4\udb40\udc7fz",
+      "anchor": 2,
+      "caret": 2,
+      "want": {
+        "text": "\ud83c\udff4z",
+        "anchor": 1,
+        "caret": 1
+      }
+    },
+    {
+      "name": "tag-modifier-base",
+      "text": "\ud83d\udc69\ud83c\udffd\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7fz",
+      "anchor": 8,
+      "caret": 8,
+      "want": {
+        "text": "z",
+        "anchor": 0,
+        "caret": 0
+      }
+    },
+    {
+      "name": "tag-selector-base",
+      "text": "\u2708\ufe0f\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7fz",
+      "anchor": 8,
+      "caret": 8,
+      "want": {
+        "text": "z",
+        "anchor": 0,
+        "caret": 0
+      }
+    },
+    {
+      "name": "tag-joined-base",
+      "text": "\u2764\ufe0f\u200d\ud83d\udd25\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7fz",
+      "anchor": 10,
+      "caret": 10,
+      "want": {
+        "text": "\u2764\ufe0f\u200dz",
+        "anchor": 3,
+        "caret": 3
+      }
+    },
+    {
+      "name": "tag-joined-modifier-base",
+      "text": "\ud83d\udc68\u200d\ud83d\udc69\ud83c\udffd\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7fz",
+      "anchor": 10,
+      "caret": 10,
+      "want": {
+        "text": "\ud83d\udc68\u200dz",
+        "anchor": 2,
+        "caret": 2
+      }
+    },
+    {
+      "name": "tag-incomplete-modifier-base",
+      "text": "\ud83c\udffd\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7fz",
+      "anchor": 7,
+      "caret": 7,
+      "want": {
+        "text": "z",
+        "anchor": 0,
+        "caret": 0
+      }
+    },
+    {
+      "name": "tag-space",
+      "text": "\ud83c\udff4\udb40\udc20\udb40\udc7fz",
+      "anchor": 3,
+      "caret": 3,
+      "want": {
+        "text": "\ud83c\udff4\udb40\udc20z",
+        "anchor": 2,
+        "caret": 2
+      }
+    },
+    {
+      "name": "tag-uppercase",
+      "text": "\ud83c\udff4\udb40\udc41\udb40\udc7fz",
+      "anchor": 3,
+      "caret": 3,
+      "want": {
+        "text": "\ud83c\udff4\udb40\udc41z",
+        "anchor": 2,
+        "caret": 2
+      }
+    },
+    {
+      "name": "tag-punctuation",
+      "text": "\ud83c\udff4\udb40\udc21\udb40\udc7fz",
+      "anchor": 3,
+      "caret": 3,
+      "want": {
+        "text": "\ud83c\udff4\udb40\udc21z",
+        "anchor": 2,
+        "caret": 2
+      }
+    },
+    {
+      "name": "tag-digit",
+      "text": "\ud83c\udff4\udb40\udc31\udb40\udc7fz",
+      "anchor": 3,
+      "caret": 3,
+      "want": {
+        "text": "z",
+        "anchor": 0,
+        "caret": 0
+      }
+    },
+    {
+      "name": "tag-invalid-prefix",
+      "text": "\ud83c\udff4\udb40\udc21\udb40\udc61\udb40\udc7fz",
+      "anchor": 4,
+      "caret": 4,
+      "want": {
+        "text": "\ud83c\udff4\udb40\udc21z",
+        "anchor": 2,
+        "caret": 2
+      }
+    },
+    {
+      "name": "regional-join",
+      "text": "a\ud83c\udde6\u200d\ud83c\udde7z",
+      "anchor": 4,
+      "caret": 4,
+      "want": {
+        "text": "a\ud83c\udde6\u200dz",
+        "anchor": 3,
+        "caret": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MsixPackagingToolTemplate
+    xmlns="http://schemas.microsoft.com/msix/packaging/msixpackagingtool/template/2022">
+    <Settings
+        AllowTelemetry="false"
+        ApplyACLsToPackageFiles="true"
+        GenerateCommandLineFile="true"
+        AllowPromptForPassword="false">
+    </Settings>
+    <Installer
+        Path="app.exe"
+        Arguments=""
+        InstallLocation="C:\Program Files\Char Co\CharApp">
+    </Installer>
+    <PackageInformation
+        PackageName="CharApp"
+        PackageDisplayName="CharApp"
+        PublisherName="CN=Other"
+        PublisherDisplayName="Char Co"
+        Version="1.2.3.0"
+        PackageDescription="A char app">
+        <Capabilities>
+            <Capability Name="runFullTrust" />
+            
+            <Capability Name="documentsLibrary" />
+            
+        </Capabilities>
+        <Applications>
+            <Application
+                Id="com.example.char"
+                Description="A char app"
+                DisplayName="CharApp"
+                ExecutableName="app.exe"
+                EntryPoint="Windows.FullTrustApplication">
+                
+                <Extensions>
+                    <Extension Category="windows.fileTypeAssociation">
+                        <FileTypeAssociation Name="com.example.char">
+                            
+                            <SupportedFileTypes>
+                                <FileType>.char</FileType>
+                            </SupportedFileTypes>
+                            
+                        </FileTypeAssociation>
+                    </Extension>
+                </Extensions>
+                
+            </Application>
+        </Applications>
+        <Resources>
+            <Resource Language="en-us" />
+        </Resources>
+        <Dependencies>
+            <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.19041.0" />
+        </Dependencies>
+        <Properties>
+            <Framework>false</Framework>
+            <DisplayName>CharApp</DisplayName>
+            <PublisherDisplayName>Char Co</PublisherDisplayName>
+            <Description>A char app</Description>
+            <Logo>Assets\AppIcon.png</Logo>
+        </Properties>
+    </PackageInformation>
+    <SaveLocation PackagePath="out/x.msix" />
+    <PackageIntegrity>
+        <CertificatePath>cert.pfx</CertificatePath>
+    </PackageIntegrity>
+</MsixPackagingToolTemplate>

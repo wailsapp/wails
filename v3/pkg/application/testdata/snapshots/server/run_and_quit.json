@@ -1,0 +1,15 @@
+{
+  "applicationContextEnded": true,
+  "defaultTimeouts": [
+    "30s",
+    "30s",
+    "2m0s"
+  ],
+  "eventClientsAfterRun": 1,
+  "listeningAfterRun": false,
+  "runError": "<nil>",
+  "shutdownHooks": [
+    "OnShutdown",
+    "PostShutdown"
+  ]
+}

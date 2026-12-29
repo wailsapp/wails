@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "dec6f761cfa74415699f",
+  "sourceFile": "experimental/fluidui/reference/components/attachment.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "pt",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "6af3ef6ba0a16ed4ddc4ee69436b2029ac0ed2cf60d054bcbcda3cd46eea4016",
+      "machineHash": "6af3ef6ba0a16ed4ddc4ee69436b2029ac0ed2cf60d054bcbcda3cd46eea4016",
+      "machineText": "Exemplo",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:53:32Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "fc2104d0e0564d86e9128f675de4e77c071e6cd5da52b67f45da774a90f9a6a7",
+      "machineHash": "fc2104d0e0564d86e9128f675de4e77c071e6cd5da52b67f45da774a90f9a6a7",
+      "machineText": "Este é o código que gerou a imagem acima. Ele retorna um `Element`, que pode ser colocado em qualquer lugar na árvore de uma janela que aceite um.",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:53:32Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:53:32Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "cb367b7a4a3b5e9b4de6dc228e24f061a36eee398b9213c67d1b5b921207b806",
+      "targetHash": "cb367b7a4a3b5e9b4de6dc228e24f061a36eee398b9213c67d1b5b921207b806",
+      "machineHash": "cb367b7a4a3b5e9b4de6dc228e24f061a36eee398b9213c67d1b5b921207b806",
+      "machineText": "NewAttachment",
+      "status": "machine-translated",
+      "sourcePreview": "NewAttachment",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:53:32Z"
+    },
+    "b0005-heading-01": {
+      "sourceHash": "c3f112aac0951446f0d31b04328a97a25ed3cea7fff1e2df2bf8ec2c194c04f7",
+      "targetHash": "c3f112aac0951446f0d31b04328a97a25ed3cea7fff1e2df2bf8ec2c194c04f7",
+      "machineHash": "c3f112aac0951446f0d31b04328a97a25ed3cea7fff1e2df2bf8ec2c194c04f7",
+      "machineText": "AttachmentProps",
+      "status": "machine-translated",
+      "sourcePreview": "AttachmentProps",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:53:32Z"
+    },
+    "b0006-heading-01": {
+      "sourceHash": "c0b738b86cda6ead8d3800d389ff44e492896ae01ca454120c627762f135c627",
+      "targetHash": "c0b738b86cda6ead8d3800d389ff44e492896ae01ca454120c627762f135c627",
+      "machineHash": "c0b738b86cda6ead8d3800d389ff44e492896ae01ca454120c627762f135c627",
+      "machineText": "AttachmentStatus",
+      "status": "machine-translated",
+      "sourcePreview": "AttachmentStatus",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:53:32Z"
+    },
+    "b0007-text-01": {
+      "sourceHash": "4690c7612d3943f669a54906f929a0fd50c0deb1e0426c52c66dbd5488501fdf",
+      "targetHash": "8b3533a8a09c903595c87aa2f0274004b890fbe399c14958e36b4a76847f3c7e",
+      "machineHash": "8b3533a8a09c903595c87aa2f0274004b890fbe399c14958e36b4a76847f3c7e",
+      "machineText": "Para consultar esta API em um terminal, execute `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewAttachment` com qualquer um dos nomes acima.",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewAttachment`,…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:53:32Z"
+    },
+    "fm-description": {
+      "sourceHash": "d8bc082e3dd1aefa5e8c69e7190658158cef8ef9a54ef96b03f676f99ce9b1ac",
+      "targetHash": "098eb51158e7524fd31b23f0ad7ee48fb0a7a3bd82e5f2718d1eed31f6f59892",
+      "machineHash": "098eb51158e7524fd31b23f0ad7ee48fb0a7a3bd82e5f2718d1eed31f6f59892",
+      "machineText": "Um anexo é um chip de arquivo com nome, descrição e status, como um arquivo concluído, um upload em andamento com uma barra ou um erro. Ele pode ser aberto ou removido.",
+      "status": "machine-translated",
+      "sourcePreview": "An attachment is a file chip with a name, a description and a status, such as a finished file, an up…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:53:32Z"
+    },
+    "fm-title": {
+      "sourceHash": "040d2b3689dd1d4c9661e938f4633914f2c0aa0a1fbc3bc0047f554c0b16fd20",
+      "targetHash": "e186297c35aaf4681737fbf6417d467d7a926c7e77e7ad5a5d59b3bf8e03b16e",
+      "machineHash": "e186297c35aaf4681737fbf6417d467d7a926c7e77e7ad5a5d59b3bf8e03b16e",
+      "machineText": "Anexo",
+      "status": "machine-translated",
+      "sourcePreview": "Attachment",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:53:32Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "b358554b2ef2bc131142ca4c1f85bf41af071dd5ecca07a06a50c482f8079905",
+      "targetHash": "d8a0ff250d578a5adac57ee0fed6ff8f89ee9442b2183d3941004a33f5a42fe9",
+      "machineHash": "d8a0ff250d578a5adac57ee0fed6ff8f89ee9442b2183d3941004a33f5a42fe9",
+      "machineText": "Três chips de arquivo: report.pdf concluído com um botão de remoção, design-assets.zip em upload a 60 por cento e contract.docx em estado de erro",
+      "status": "machine-translated",
+      "sourcePreview": "Three file chips: report.pdf done with a remove button, design-assets.zip uploading at 60 percent, a…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:53:32Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "b358554b2ef2bc131142ca4c1f85bf41af071dd5ecca07a06a50c482f8079905",
+      "targetHash": "d8a0ff250d578a5adac57ee0fed6ff8f89ee9442b2183d3941004a33f5a42fe9",
+      "machineHash": "d8a0ff250d578a5adac57ee0fed6ff8f89ee9442b2183d3941004a33f5a42fe9",
+      "machineText": "Três chips de arquivo: report.pdf concluído com um botão de remoção, design-assets.zip em upload a 60 por cento e contract.docx em estado de erro",
+      "status": "machine-translated",
+      "sourcePreview": "Three file chips: report.pdf done with a remove button, design-assets.zip uploading at 60 percent, a…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:53:32Z"
+    }
+  }
+}

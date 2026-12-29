@@ -1,0 +1,126 @@
+// Package views holds the application's view and the state behind it.
+//
+// chat.view.json pairs with type Chat. The side list, the header and the field you
+// type in are the view. The conversation is Go, in a go-element, because its messages
+// are all different heights: see Conversation. What answers you is in guide.go.
+package views
+
+import (
+	"fmt"
+	"strconv"
+	"strings"
+	"time"
+
+	"github.com/wailsapp/wails/v3/pkg/fluidui"
+	"github.com/wailsapp/wails/v3/pkg/fluidui/animations"
+)
+
+// Chat is the state behind chat.view.json.
+type Chat struct {
+	Birds fluidui.Property[[]Bird] // the side list
+	Count fluidui.Property[string]
+	Draft fluidui.Property[string] // the field you type in
+	Busy  fluidui.Property[bool]   // a reply is being written
+
+	// Post runs a function on the UI thread, which is the only place a widget may be
+	// added. main.go sets it to the view's Post.
+	Post func(func()) bool
+
+	guide    *Guide
+	scroller *fluidui.MessageScroller
+	number   int
+}
+
+// Load runs once, when the window first opens.
+func (c *Chat) Load() error {
+	guide, err := OpenGuide()
+	if err != nil {
+		return err
+	}
+	c.guide = guide
+	c.Birds.Set(guide.Birds)
+	c.Count.Set(fmt.Sprintf("%d birds in the guide", len(guide.Birds)))
+	c.say(reply, "Ask me about the birds in this guide, or choose one on the left. Everything I know is in one file, views/assets/birds.json, so nothing leaves this computer.")
+	c.say(person, "What does a kingfisher eat?")
+	c.say(reply, guide.Answer("What does a kingfisher eat?"))
+	return nil
+}
+
+// Conversation is the go-element in the view. A fluidui.MessageScroller keeps your place
+// as messages arrive, and follows the newest while you are at the bottom.
+func (c *Chat) Conversation() fluidui.Element {
+	return fluidui.NewMessageScroller(fluidui.MessageScrollerOptions{
+		Follow: true, Gap: 14, Padding: fluidui.Edges{Top: 16, Right: 18, Bottom: 16, Left: 18},
+		Flex: &fluidui.FlexStyle{Width: fluidui.Percent(100), Grow: 1, Basis: fluidui.Px(0)},
+	}).ID("messages").Into(&c.scroller)
+}
+
+// Send is the form: it runs for Enter and for the send button.
+func (c *Chat) Send() error {
+	question := strings.TrimSpace(c.Draft.Get())
+	if question == "" || c.Busy.Get() {
+		return nil
+	}
+	c.ask(question)
+	return nil
+}
+
+// Chosen runs when a bird is chosen in the side list.
+func (c *Chat) Chosen(bird Bird) error {
+	if !c.Busy.Get() {
+		c.ask("Tell me about the " + strings.ToLower(bird.Name))
+	}
+	return nil
+}
+
+// ask shows the question, then lets the reply arrive a few words at a time, as it
+// would from anything slower than a file. Actions run one at a time, so the waiting
+// happens on its own goroutine and the window's queue stays free.
+func (c *Chat) ask(question string) {
+	c.say(person, question)
+	answer := c.guide.Answer(question)
+	c.Busy.Set(true)
+	go func() {
+		time.Sleep(450 * time.Millisecond)
+		text := c.say(reply, "")
+		written := ""
+		for word := range strings.FieldsSeq(answer) {
+			time.Sleep(28 * time.Millisecond)
+			written = strings.TrimSpace(written + " " + word)
+			text.Set(written)
+		}
+		c.Busy.Set(false)
+	}()
+}
+
+// The two sides of a conversation.
+const (
+	person = iota
+	reply
+)
+
+// say adds a message, and returns the property holding its text.
+func (c *Chat) say(side int, text string) *fluidui.Property[string] {
+	message := fluidui.NewProperty(text)
+	c.number++
+	id := "message-" + strconv.Itoa(c.number)
+	c.Post(func() { _ = c.scroller.Append(bubble(id, side, message)) })
+	return message
+}
+
+// bubble is one message. Its text is bound, so a reply can grow in place.
+func bubble(id string, side int, text *fluidui.Property[string]) fluidui.Element {
+	// A Text wraps at the width it is given, so the bubble hugs a short message and
+	// a long one wraps inside its 78%.
+	body := fluidui.Card(fluidui.Text("").ID(id+"-text").BindText(text)).ID(id+"-bubble").Padding(10, 14).MaxWidth(fluidui.Percent(78))
+	row := fluidui.FlexRow().ID(id).Width(fluidui.Percent(100))
+	if side == person {
+		body = body.Background(fluidui.Paint{Theme: fluidui.ColorAccent})
+		row = row.Justify(fluidui.JustifyEnd)
+	}
+	return row.WithChildren(body).WithMotion(&fluidui.MotionSpec{
+		Initial:    animations.NewProps().WithOpacity(0).WithY(10),
+		Animate:    animations.NewProps().WithOpacity(1).WithY(0),
+		Transition: animations.Transition{Duration: .22, Easing: animations.EaseOut},
+	})
+}

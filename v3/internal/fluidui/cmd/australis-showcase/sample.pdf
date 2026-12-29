@@ -1,0 +1,76 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+6 0 obj
+<< /Length 443 >>
+stream
+BT /F2 28 Tf 56 730 Td (australis) Tj ET
+BT /F1 14 Tf 56 700 Td (A native PDF viewer: parsed and rasterized in pure Go.) Tj ET
+0.15 0.39 0.92 rg 56 600 120 60 re f
+0.09 0.64 0.29 rg 196 600 120 60 re f
+0.85 0.47 0.02 rg 336 600 120 60 re f
+0 g BT /F1 12 Tf 56 570 Td (Blue) Tj 140 0 Td (Green) Tj 140 0 Td (Amber) Tj ET
+BT /F1 12 Tf 56 520 Td (Use the arrows, the page box, the thumbnails or the zoom buttons.) Tj ET
+0.8 w 56 500 m 556 500 l S
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 6 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+endobj
+8 0 obj
+<< /Length 289 >>
+stream
+BT /F2 24 Tf 56 730 Td (Vector graphics) Tj ET
+0.49 0.23 0.93 RG 3 w 56 400 m 150 600 200 200 300 500 c 400 700 450 300 556 560 c S
+0.86 0.15 0.47 rg 100 220 m 220 220 l 160 330 l f
+0.05 0.58 0.53 rg 300 220 100 100 re f
+0 g BT /F1 12 Tf 56 190 Td (A curve, a triangle and a square.) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 8 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+endobj
+10 0 obj
+<< /Length 313 >>
+stream
+BT /F2 24 Tf 56 730 Td (Text) Tj ET
+BT /F1 12 Tf 14 TL 56 690 Td (The quick brown fox jumps over the lazy dog.) ' (Pack my box with five dozen liquor jugs.) ' (Sphinx of black quartz, judge my vow.) ' ET
+BT /F3 12 Tf 56 620 Td (Courier: monospaced text for code.) Tj ET
+BT /F2 18 Tf 56 580 Td (Bold heading) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 10 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000128 00000 n 
+0000000198 00000 n 
+0000000273 00000 n 
+0000000341 00000 n 
+0000000835 00000 n 
+0000000981 00000 n 
+0000001321 00000 n 
+0000001467 00000 n 
+0000001832 00000 n 
+trailer
+<< /Size 12 /Root 1 0 R /Info << /Title (australis sample) >> >>
+startxref
+1980
+%%EOF

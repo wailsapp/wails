@@ -63,9 +63,9 @@ void SetAsApplicationMenu(void *inctx, void *inMenu);
 void UpdateApplicationMenu(void *inctx);
 
 void SetAbout(void *inctx, const char* title, const char* description, void* imagedata, int datalen);
-void* AppendMenuItem(void* inctx, void* nsmenu, const char* label, const char* shortcutKey, int modifiers, int disabled, int checked, int menuItemID);
+void AppendMenuItem(void* inctx, void* nsmenu, const char* label, const char* shortcutKey, int modifiers, int disabled, int checked, int menuItemID);
 void AppendSeparator(void* inMenu);
-void UpdateMenuItem(void* nsmenuitem, int checked);
+void UpdateMenuItem(int menuItemID, int checked);
 void RunMainLoop(void);
 void ReleaseContext(void *inctx);
 

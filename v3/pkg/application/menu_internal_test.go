@@ -2,6 +2,7 @@ package application
 
 import (
 	"testing"
+	"time"
 )
 
 func TestNewMenu(t *testing.T) {
@@ -230,6 +231,74 @@ func TestMenu_Clear(t *testing.T) {
 	}
 }
 
+func TestMenu_Clear_UnrenderedReleasesIDs(t *testing.T) {
+	menu := NewMenu()
+	item := menu.Add("First")
+
+	menu.Clear()
+	if getMenuItemByID(item.id) != nil {
+		t.Error("a menu that was never rendered should release cleared IDs immediately")
+	}
+}
+
+type stubMenuImpl struct{}
+
+func (stubMenuImpl) update() {}
+
+// A systray menu can be updated while it is open, so clicks can still arrive
+// for the cleared rows (#4719).
+func TestMenu_Clear_RenderedKeepsIDsForOneGeneration(t *testing.T) {
+	menu := NewMenu()
+	menu.impl = stubMenuImpl{}
+	gen0 := menu.Add("Gen 0")
+
+	menu.Clear()
+	gen1 := menu.Add("Gen 1")
+	if getMenuItemByID(gen0.id) != gen0 {
+		t.Fatal("cleared item should still resolve until the next Clear")
+	}
+
+	menu.Clear()
+	if getMenuItemByID(gen0.id) != nil {
+		t.Error("second Clear should release the first generation")
+	}
+	if getMenuItemByID(gen1.id) != gen1 {
+		t.Error("second Clear should keep the previous generation resolvable")
+	}
+
+	menu.Destroy()
+	if getMenuItemByID(gen1.id) != nil {
+		t.Error("Destroy should release retired IDs")
+	}
+}
+
+// While the menu is on screen it may be updated any number of times, and the
+// rows shown are still those of the first generation.
+func TestMenu_Clear_DisplayedKeepsAllIDs(t *testing.T) {
+	menu := NewMenu()
+	menu.impl = stubMenuImpl{}
+	defer menu.Destroy()
+	shown := menu.Add("Shown")
+
+	menu.displayed.Store(true)
+	menu.Clear()
+	menu.Add("Gen 1")
+	menu.Clear()
+	gen2 := menu.Add("Gen 2")
+	if getMenuItemByID(shown.id) != shown {
+		t.Fatal("Clear released the IDs of rows still on screen")
+	}
+
+	menu.displayed.Store(false)
+	menu.Clear()
+	if getMenuItemByID(shown.id) != nil {
+		t.Error("first Clear after close should release the earlier generations")
+	}
+	if getMenuItemByID(gen2.id) != gen2 {
+		t.Error("first Clear after close should keep the last generation resolvable")
+	}
+}
+
 func TestMenu_Append(t *testing.T) {
 	menu1 := NewMenu()
 	menu1.Add("Item 1")
@@ -400,4 +469,95 @@ func TestMenu_SetContextData(t *testing.T) {
 
 	// Clean up
 	menu.Destroy()
+}
+
+type spyMenuImpl struct {
+	calls  int
+	onMain []bool
+}
+
+func (s *spyMenuImpl) update() {
+	s.calls++
+	if globalApplication != nil && globalApplication.impl != nil {
+		s.onMain = append(s.onMain, globalApplication.impl.isOnMainThread())
+	}
+}
+
+func TestMenu_UpdateDispatchesToMainThread(t *testing.T) {
+	probe := &threadProbeApp{}
+	prev := globalApplication
+	globalApplication = &App{
+		impl:    probe,
+		running: true,
+	}
+	t.Cleanup(func() { globalApplication = prev })
+
+	spy := &spyMenuImpl{}
+	menu := NewMenu()
+	menu.impl = spy
+	t.Cleanup(menu.Destroy)
+
+	// Calling Menu.Update off the main thread must dispatch to the main thread
+	// rather than running impl.update() on the calling goroutine (#6649).
+	done := make(chan struct{})
+	go func() {
+		defer close(done)
+		menu.Update()
+	}()
+
+	deadline := time.Now().Add(time.Second)
+	for probe.pendingCount() == 0 {
+		select {
+		case <-done:
+			t.Fatalf("Menu.Update completed without dispatching to main thread (onMain=%v)", spy.onMain)
+		default:
+		}
+		if time.Now().After(deadline) {
+			t.Fatal("timed out waiting for Menu.Update to dispatch to main thread")
+		}
+		time.Sleep(time.Millisecond)
+	}
+
+	if spy.calls != 0 {
+		t.Fatalf("impl.update ran %d times before main thread processed dispatch", spy.calls)
+	}
+
+	probe.runPending()
+	select {
+	case <-done:
+	case <-time.After(time.Second):
+		t.Fatal("Menu.Update did not return after main thread drained dispatch")
+	}
+
+	if len(spy.onMain) != 1 || !spy.onMain[0] {
+		t.Fatalf("impl.update main-thread flags = %v, want [true]", spy.onMain)
+	}
+
+	// Calling Menu.Update on the main thread runs inline without queuing.
+	probe.onMain.Store(true)
+	menu.Update()
+	if probe.pendingCount() != 0 {
+		t.Fatalf("expected inline execution on main thread, got %d pending tasks", probe.pendingCount())
+	}
+	if len(spy.onMain) != 2 || !spy.onMain[1] {
+		t.Fatalf("impl.update main-thread flags = %v, want [true true]", spy.onMain)
+	}
+}
+
+func TestMenu_UpdateWithoutPlatformAppRunsInline(t *testing.T) {
+	prev := globalApplication
+	globalApplication = &App{
+		running: true,
+	}
+	t.Cleanup(func() { globalApplication = prev })
+
+	spy := &spyMenuImpl{}
+	menu := NewMenu()
+	menu.impl = spy
+	t.Cleanup(menu.Destroy)
+
+	menu.Update()
+	if spy.calls != 1 {
+		t.Fatalf("impl.update calls = %d, want 1", spy.calls)
+	}
 }

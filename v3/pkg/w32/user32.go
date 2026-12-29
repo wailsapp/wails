@@ -10,6 +10,7 @@ package w32
 import (
 	"fmt"
 	"runtime"
+	"strconv"
 	"syscall"
 	"unsafe"
 
@@ -52,10 +53,6 @@ var (
 	procScreenToClient                = moduser32.NewProc("ScreenToClient")
 	procCallWindowProc                = moduser32.NewProc("CallWindowProcW")
 	procSetWindowLong                 = moduser32.NewProc("SetWindowLongW")
-	// Wails v3 does not support 32-bit Windows. On 32-bit Windows these Ptr
-	// APIs are C macros over SetWindowLongW/GetWindowLongW and are not exported
-	// from user32.dll, so keep the real 64-bit exports here instead of adding a
-	// 386 fallback.
 	procSetWindowLongPtr              = moduser32.NewProc("SetWindowLongPtrW")
 	procGetWindowLong                 = moduser32.NewProc("GetWindowLongW")
 	procGetWindowLongPtr              = moduser32.NewProc("GetWindowLongPtrW")
@@ -66,6 +63,7 @@ var (
 	procGetFocus                      = moduser32.NewProc("GetFocus")
 	procSetActiveWindow               = moduser32.NewProc("SetActiveWindow")
 	procSetForegroundWindow           = moduser32.NewProc("SetForegroundWindow")
+	procAllowSetForegroundWindow      = moduser32.NewProc("AllowSetForegroundWindow")
 	procBringWindowToTop              = moduser32.NewProc("BringWindowToTop")
 	procInvalidateRect                = moduser32.NewProc("InvalidateRect")
 	procGetClientRect                 = moduser32.NewProc("GetClientRect")
@@ -102,6 +100,7 @@ var (
 	procRemoveMenu                    = moduser32.NewProc("RemoveMenu")
 	procGetMenuItemPosition           = moduser32.NewProc("GetMenuItemPosition")
 	procDestroyMenu                   = moduser32.NewProc("DestroyMenu")
+	procIsMenu                        = moduser32.NewProc("IsMenu")
 	procCreatePopupMenu               = moduser32.NewProc("CreatePopupMenu")
 	procCheckMenuRadioItem            = moduser32.NewProc("CheckMenuRadioItem")
 	procCreateIconFromResourceEx      = moduser32.NewProc("CreateIconFromResourceEx")
@@ -114,6 +113,7 @@ var (
 	procPeekMessage                   = moduser32.NewProc("PeekMessageW")
 	procTranslateAccelerator          = moduser32.NewProc("TranslateAcceleratorW")
 	procSetWindowPos                  = moduser32.NewProc("SetWindowPos")
+	procSetWindowRgn                  = moduser32.NewProc("SetWindowRgn")
 	procFillRect                      = moduser32.NewProc("FillRect")
 	procFrameRect                     = moduser32.NewProc("FrameRect")
 	procDrawText                      = moduser32.NewProc("DrawTextW")
@@ -671,7 +671,12 @@ func SetWindowLong(hwnd HWND, index int, value uint32) uint32 {
 }
 
 func SetWindowLongPtr(hwnd HWND, index int, value uintptr) uintptr {
-	ret, _, _ := procSetWindowLongPtr.Call(
+	proc := procSetWindowLongPtr
+	if strconv.IntSize == 32 {
+		proc = procSetWindowLong
+	}
+
+	ret, _, _ := proc.Call(
 		uintptr(hwnd),
 		uintptr(index),
 		value)
@@ -688,7 +693,12 @@ func GetWindowLong(hwnd HWND, index int) int32 {
 }
 
 func GetWindowLongPtr(hwnd HWND, index int) uintptr {
-	ret, _, _ := procGetWindowLongPtr.Call(
+	proc := procGetWindowLongPtr
+	if strconv.IntSize == 32 {
+		proc = procGetWindowLong
+	}
+
+	ret, _, _ := proc.Call(
 		uintptr(hwnd),
 		uintptr(index))
 
@@ -732,6 +742,17 @@ func SetActiveWindow(hwnd HWND) HWND {
 
 func BringWindowToTop(hwnd HWND) bool {
 	ret, _, _ := procBringWindowToTop.Call(uintptr(hwnd))
+	return ret != 0
+}
+
+// ASFW_ANY is every process, to AllowSetForegroundWindow.
+const ASFW_ANY = ^uint32(0)
+
+// AllowSetForegroundWindow lets process pid take the foreground, which the system
+// otherwise keeps from it. Only the process with the foreground can give this, and it
+// lasts until the next input.
+func AllowSetForegroundWindow(pid uint32) bool {
+	ret, _, _ := procAllowSetForegroundWindow.Call(uintptr(pid))
 	return ret != 0
 }
 
@@ -1145,6 +1166,16 @@ func TranslateAccelerator(hwnd HWND, hAccTable HACCEL, lpMsg *MSG) bool {
 	return ret != 0
 }
 
+// SetWindowRgn cuts a window to region, which then belongs to the system.
+func SetWindowRgn(hwnd HWND, region HRGN, redraw bool) bool {
+	var repaint uintptr
+	if redraw {
+		repaint = 1
+	}
+	ret, _, _ := procSetWindowRgn.Call(uintptr(hwnd), uintptr(region), repaint)
+	return ret != 0
+}
+
 func SetWindowPos(hwnd, hWndInsertAfter HWND, x, y, cx, cy int, uFlags uint) bool {
 	ret, _, _ := procSetWindowPos.Call(
 		uintptr(hwnd),
@@ -1346,9 +1377,11 @@ func DestroyIcon(icon HICON) bool {
 }
 
 func MonitorFromPoint(x, y int, dwFlags uint32) HMONITOR {
+	// The API takes a POINT by value, which is passed as a single 64-bit
+	// argument (x in the low 32 bits, y in the high 32 bits).
+	pt := uint64(uint32(int32(x))) | uint64(uint32(int32(y)))<<32
 	ret, _, _ := procMonitorFromPoint.Call(
-		uintptr(x),
-		uintptr(y),
+		uintptr(pt),
 		uintptr(dwFlags),
 	)
 	return HMONITOR(ret)
@@ -1484,6 +1517,14 @@ func GetKeyState(nVirtKey int32) int16 {
 
 func DestroyMenu(hMenu HMENU) bool {
 	ret, _, _ := procDestroyMenu.Call(uintptr(hMenu))
+	return ret != 0
+}
+
+// IsMenu reports whether the handle is still a menu. A destroyed menu handle
+// is not, which is what makes it possible to tell that a menu was actually
+// freed rather than merely dropped.
+func IsMenu(hMenu HMENU) bool {
+	ret, _, _ := procIsMenu.Call(uintptr(hMenu))
 	return ret != 0
 }
 

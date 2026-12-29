@@ -2,65 +2,107 @@ package types
 
 import (
 	"bytes"
-	"github.com/leaanthony/slicer"
+	"fmt"
 	"io"
 	"log"
+	"slices"
 	"strings"
 	"text/template"
 )
 
 type InterfaceDeclaration struct {
-	Header    *InterfaceHeader   `parser:"'[' @@ ']'"`
-	Name      string             `parser:"'interface' @Ident"`
-	BaseClass string             `parser:" ':' @Ident '{' "`
-	Methods   []*InterfaceMethod `parser:"@@+ '}'"`
+	Header    *InterfaceHeader
+	Name      string
+	BaseClass string
+	Methods   []*InterfaceMethod
 
-	// private
+	// Derived by Process; excluded from the parsed model.
 	decl         *Declaration
-	InvokeMethod *InterfaceMethod
-	includes     slicer.StringSlicer
+	InvokeMethod *InterfaceMethod `json:"-"`
+	includes     []string
 }
 
 func (d *InterfaceDeclaration) Process(decl *Declaration) error {
 	d.decl = decl
 
-	// Find Invoke method
+	// A forward-declared base is accepted so partial IDL (the fixtures) still
+	// generates; a full SDK without the base's definition fails the compile
+	// gate (TestCommittedBindingsCompile).
+	if d.BaseClass != "IUnknown" && !decl.library.isInterface(d.BaseClass) {
+		return fmt.Errorf("interface %s derives from undeclared %s", d.Name, d.BaseClass)
+	}
+	seen := map[string]bool{d.Name: true}
+	for base := d.BaseClass; base != "IUnknown"; {
+		if seen[base] {
+			return fmt.Errorf("interface %s has cyclic inheritance through %s", d.Name, base)
+		}
+		seen[base] = true
+		parent := decl.library.interfaces[base]
+		if parent == nil {
+			break
+		}
+		base = parent.BaseClass
+	}
 	for _, method := range d.Methods {
 		err := method.Process(d)
 		if err != nil {
 			return err
 		}
-		if string(method.Name) == "Invoke" {
+		if string(method.Name) == "Invoke" && d.InvokeMethod == nil {
 			d.InvokeMethod = method
-			break
 		}
 	}
-	d.includes.AddUnique(`"unsafe"`)
-	if len(d.Methods) == 1 && d.Methods[0] == d.InvokeMethod {
-		return nil
-	}
-	d.includes.AddUnique(`"syscall"`)
-	d.includes.AddUnique(`"golang.org/x/sys/windows"`)
+	d.addImport(`"unsafe"`)
 	return nil
 }
 
+// IsHandler reports whether the interface is a Go-implemented callback: its
+// only method is Invoke.
+func (d *InterfaceDeclaration) IsHandler() bool {
+	return len(d.Methods) == 1 && d.Methods[0] == d.InvokeMethod
+}
+
+// ParentVtbl is the vtable struct this interface's vtable extends. Embedding
+// it keeps every inherited slot at its COM index (wailsapp/wails#6129).
+func (d *InterfaceDeclaration) ParentVtbl() string {
+	return d.BaseClass + "Vtbl"
+}
+
+// Root is the first interface of this one's inheritance chain below
+// IUnknown: the type a caller already holds when it asks for a newer
+// version, so QueryInterface helpers hang off it.
+func (d *InterfaceDeclaration) Root() string {
+	current := d
+	for current.BaseClass != "IUnknown" {
+		parent := current.decl.library.interfaces[current.BaseClass]
+		if parent == nil {
+			return current.Name
+		}
+		current = parent
+	}
+	return current.Name
+}
+
+func (d *InterfaceDeclaration) addImport(path string) {
+	if !slices.Contains(d.includes, path) {
+		d.includes = append(d.includes, path)
+	}
+}
+
 func (d *InterfaceDeclaration) Generate(packageName string, w io.Writer) error {
-	err := d.generateVtbl(packageName, w)
-	if err != nil {
+	// Render the bodies first: they register the imports the header lists.
+	var body bytes.Buffer
+	if err := d.generateInvoke(&body); err != nil {
 		return err
 	}
-
-	err = d.generateInvoke(w)
-	if err != nil {
+	if err := d.generateInterfaceMethods(&body); err != nil {
 		return err
 	}
-
-	err = d.generateInterfaceMethods(w)
-	if err != nil {
+	if err := d.generateVtbl(packageName, w); err != nil {
 		return err
 	}
-
-	return nil
+	_, err := body.WriteTo(w)
+	return err
 }
 
 func (d *InterfaceDeclaration) generateVtbl(packageName string, w io.Writer) error {
@@ -70,19 +112,21 @@ func (d *InterfaceDeclaration) generateVtbl(packageName string, w io.Writer) err
 		Methods         []*InterfaceMethod
 		HasInvokeMethod bool
 		Includes        []string
-		BaseClass       string
+		ParentVtbl      string
+		Root            string
 		Header          *InterfaceHeader
 	}{
 		PackageName:     packageName,
-		BaseClass:       d.BaseClass,
 		Header:          d.Header,
 		Name:            d.Name,
 		Methods:         d.Methods,
 		HasInvokeMethod: d.HasInvokeMethod(),
-		Includes:        d.includes.AsSlice(),
+		Includes:        d.includes,
+		ParentVtbl:      d.ParentVtbl(),
+		Root:            d.Root(),
 	}
-	if d.BaseClass == "IUnknown" {
-		data.BaseClass = ""
+	if data.Root == d.Name {
+		data.Root = ""
 	}
 	mustTemplate("Interface Vtbl", "interfacevtbl.tmpl", &data, w)
 	return nil
@@ -99,14 +143,30 @@ func (d *InterfaceDeclaration) generateInvoke(w io.Writer) error {
 	if d.InvokeMethod == nil {
 		return nil
 	}
+	params, err := d.InvokeMethod.callbackParams()
+	if err != nil {
+		return fmt.Errorf("%s: %w", d.Name, err)
+	}
+	var raw, goParams, convert []string
+	for _, p := range params {
+		raw = append(raw, p.Name+" "+p.RawType)
+		goParams = append(goParams, p.Name+" "+p.GoType)
+		convert = append(convert, p.Convert)
+	}
 	data := struct {
 		Name         string
 		InvokeMethod *InterfaceMethod
 		Declaration  *InterfaceDeclaration
+		RawInputs    string
+		GoInputs     string
+		Arguments    string
 	}{
 		Declaration:  d,
 		Name:         d.Name,
 		InvokeMethod: d.InvokeMethod,
+		RawInputs:    strings.Join(raw, ", "),
+		GoInputs:     strings.Join(goParams, ", "),
+		Arguments:    strings.Join(convert, ", "),
 	}
 	mustTemplate("Interface Invoke", "interfaceInvoke.tmpl", &data, w)
 	return nil
@@ -132,42 +192,31 @@ func mustTemplate(templateName string, filename string, data interface{}, w io.W
 }
 
 func (d *InterfaceDeclaration) generateInterfaceMethods(w io.Writer) error {
-	if len(d.Methods) == 1 && d.Methods[0] == d.InvokeMethod {
+	if d.IsHandler() {
 		return nil
 	}
 	for _, method := range d.Methods {
-		data := struct {
-			Name   string
-			Method *InterfaceMethod
-		}{
-			Name:   d.Name,
-			Method: method,
+		body, err := method.generateBody(d.Name)
+		if err != nil {
+			return err
 		}
-		mustTemplate("Interface Methods", "interfaceMethod.tmpl", &data, w)
+		if _, err := io.WriteString(w, body); err != nil {
+			return err
+		}
 	}
 	return nil
 }
 
 type InterfaceMethod struct {
-	Prop       *Prop               `parser:"('[' @('propget'|'propput') ']')?"`
-	ReturnType string              `parser:"@Ident"`
-	Name       InterfaceMethodName `parser:"@Ident '('"`
-	Params     []*Param            `parser:" @@* ')' ';'"`
+	Prop       *Prop
+	ReturnType string
+	Name       InterfaceMethodName
+	Params     []*Param
 
-	// private
-	GoMethodName string
-
-	GoInputs        string
-	InputParamNames string
-
-	GoReturnTypes string
-
-	ProcessedName    string
-	inputParams      []*Param
-	outputParams     []*Param
-	OutputParamNames string
-	GoOutputs        string
-	decl             *InterfaceDeclaration
+	// Derived by Process; excluded from the parsed model.
+	GoMethodName  string `json:"-"`
+	ProcessedName string `json:"-"`
+	decl          *InterfaceDeclaration
 }
 
 func (m *InterfaceMethod) Process(decl *InterfaceDeclaration) error {
@@ -182,127 +231,11 @@ func (m *InterfaceMethod) Process(decl *InterfaceDeclaration) error {
 	if m.Prop != nil {
 		m.ProcessedName = string(*m.Prop) + m.ProcessedName
 	}
-	m.processParams()
-
 	return nil
 }
 
-func (m *InterfaceMethod) processParams() {
-	for _, param := range m.Params {
-		param.Process(m)
-		if param.IsOutputParam() {
-			m.outputParams = append(m.outputParams, param)
-		} else {
-			m.inputParams = append(m.inputParams, param)
-		}
-	}
-
-	m.processInputParams()
-	m.processOutputParams()
-}
-
-func (m *InterfaceMethod) processInputParams() {
-	var inputs slicer.StringSlicer
-	var inputParamNames slicer.StringSlicer
-	for _, param := range m.inputParams {
-		inputs.Add(param.Name + " " + param.AsInputType())
-		inputParamNames.Add(param.Name)
-		param.processSetup()
-	}
-	m.GoInputs = inputs.Join(", ")
-	m.InputParamNames = inputParamNames.Join(", ")
-}
-
-func (m *InterfaceMethod) processOutputParams() {
-	var outputs slicer.StringSlicer
-	var outputParamNames slicer.StringSlicer
-	var outputParamTypes slicer.StringSlicer
-	for _, param := range m.outputParams {
-		outputs.Add(param.Name + " " + param.GoType)
-		outputParamNames.Add(param.Name)
-		outputParamTypes.Add(param.GoType)
-		param.processSetup()
-	}
-	// Add the mandatory error
-	outputs.Add("err error")
-	outputParamNames.Add("err")
-	outputParamTypes.Add("error")
-
-	m.GoOutputs = outputs.Join(", ")
-	m.OutputParamNames = outputParamNames.Join(", ")
-	m.GoReturnTypes = outputParamTypes.Join(", ")
-	if outputParamTypes.Length() > 1 {
-		m.GoReturnTypes = "(" + m.GoReturnTypes + ")"
-	}
-}
-
-func (m *InterfaceMethod) SetupCode() string {
-	var buffer bytes.Buffer
-	for _, param := range m.Params {
-		param.SetupCode(&buffer)
-	}
-	return buffer.String()
-}
-
-func (m *InterfaceMethod) CleanupCode() string {
-	var buffer bytes.Buffer
-	for _, param := range m.Params {
-		param.CleanupCode(&buffer)
-	}
-	return buffer.String()
-}
-
-func (m *InterfaceMethod) VtableCallInputs() string {
-	var buffer bytes.Buffer
-	for _, input := range m.Params {
-		buffer.WriteString("\t\t" + input.VtableCallInput + ",\n")
-	}
-	return buffer.String()
-}
-
-func (m *InterfaceMethod) ReturnsHRESULT() bool {
-	return m.ReturnType == "HRESULT"
-}
-
-func (m *InterfaceMethod) ErrorValues() string {
-	var errorValues slicer.StringSlicer
-	for _, outputParam := range m.outputParams {
-		errorValues.Add(outputParam.defaultErrorValue())
-	}
-	errorValues.Add("err")
-	return errorValues.Join(", ")
-}
-func (m *InterfaceMethod) ErrorValuesHRESULT() string {
-	var errorValues slicer.StringSlicer
-	for _, outputParam := range m.outputParams {
-		errorValues.Add(outputParam.defaultErrorValue())
-	}
-	if m.ReturnsHRESULT() {
-		errorValues.Add("syscall.Errno(hr)")
-	} else {
-		errorValues.Add("err")
-	}
-	return errorValues.Join(", ")
-}
-
-func (m *InterfaceMethod) GetHResultVariable() string {
-	if m.ReturnsHRESULT() {
-		return "hr"
-	}
-	return "_"
-}
-
-func (m *InterfaceMethod) SuccessValues() string {
-	var successValues slicer.StringSlicer
-	for _, outputParam := range m.outputParams {
-		successValues.Add(outputParam.GetReturnVariableName())
-	}
-	successValues.Add("err")
-	return successValues.Join(", ")
-}
-
 type InterfaceHeader struct {
-	UUID *UUID `parser:"'uuid' '(' @UUID ')' ',' 'object' ',' 'pointer_default' '(' 'unique' ')'"`
+	UUID *UUID
 }
 
 func (h *InterfaceHeader) AsString() string {

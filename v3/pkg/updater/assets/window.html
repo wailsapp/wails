@@ -254,13 +254,15 @@ body {
 
 /* === Error banner === */
 .u__error {
+  overflow-wrap: anywhere;
   background: rgba(255, 59, 48, 0.12);
   border: 1px solid var(--error);
   color: var(--error);
   padding: 10px 14px;
   border-radius: var(--radius);
   font-size: 12.5px;
-  flex: 0 0 auto;
+  flex: 0 1 auto; /* a long message scrolls, the buttons stay */
+  overflow-y: auto;
 }
 
 /* === Buttons === */
@@ -444,11 +446,11 @@ body {
     "":            0,
     "checking":    1,
     "available":   2,
-    "downloading": 3,
-    "verifying":   4,
-    "installing":  5,
-    "ready":       6,
-    "up-to-date":  6,
+    "up-to-date":  3, // an older "available" is out of date, a download is not
+    "downloading": 4,
+    "verifying":   5,
+    "installing":  6,
+    "ready":       7,
     "error":       99,
   };
   var rank = 0;
@@ -586,8 +588,22 @@ body {
   }
 
   /* === State handlers === */
+  /* While an update is fetched, or waits for the restart, a check changes nothing. */
+  function inDownload() {
+    return /^(downloading|verifying|installing|ready)$/.test(els.root.getAttribute("data-state"));
+  }
+  /* Each step of a download says what is downloaded. A window that opened since it began has
+     not heard of it, and a check beside it may have found something else. */
+  function ofDownload(rel) {
+    if (!rel) return;
+    currentRelease = rel;
+    renderSubtitle(rel);
+  }
   function onCheckStarted() {
-    if (!setState("checking")) return;
+    if (inDownload()) return;
+    errored = false; // another check starts over
+    rank = 0;
+    setState("checking");
     els.title.textContent = "Checking for Updates…";
     els.spinnerText.textContent = "Contacting update server…";
   }
@@ -616,6 +632,7 @@ body {
   }
   function onDownloadStarted(rel) {
     if (!setState("downloading")) return;
+    ofDownload(rel);
     els.title.textContent = "Downloading Update";
     els.progressState.textContent = "Starting download…";
     els.progressRate.textContent = "";
@@ -635,25 +652,28 @@ body {
     }
     els.progressRate.textContent = p.rate ? fmtRate(p.rate) : "";
   }
-  function onVerifying() {
+  function onVerifying(rel) {
     if (!setState("verifying")) return;
+    ofDownload(rel);
     els.title.textContent = "Verifying Update";
     els.spinnerText.textContent = "Checking signature…";
   }
-  function onInstalling() {
+  function onInstalling(rel) {
     if (!setState("installing")) return;
+    ofDownload(rel);
     els.title.textContent = "Installing Update";
     els.spinnerText.textContent = "Unpacking and staging…";
   }
-  function onUpdateReady() {
+  function onUpdateReady(rel) {
     if (!setState("ready")) return;
+    ofDownload(rel);
     els.title.textContent = "Update Ready";
-    if (currentRelease) renderSubtitle(currentRelease);
     if (currentRelease && currentRelease.notes && els.notes) {
       els.notes.innerHTML = renderMarkdown(currentRelease.notes);
     }
   }
   function onError(info) {
+    if (info && info.stage === "check" && inDownload()) return;
     setState("error");
     els.title.textContent = "Update Failed";
     var msg = (info && info.message) ? info.message : "An unexpected error occurred.";
@@ -673,9 +693,9 @@ body {
   Events.On("wails:updater:download-started",  function (e) { onDownloadStarted(e && (e.data != null ? e.data : e)); });
   Events.On("wails:updater:download-progress", function (e) { onDownloadProgress(e && (e.data != null ? e.data : e)); });
   Events.On("wails:updater:download-complete", function () {});
-  Events.On("wails:updater:verifying",         function () { onVerifying(); });
-  Events.On("wails:updater:installing",        function () { onInstalling(); });
-  Events.On("wails:updater:update-ready",      function (e) { onUpdateReady(); });
+  Events.On("wails:updater:verifying",         function (e) { onVerifying(e && (e.data != null ? e.data : e)); });
+  Events.On("wails:updater:installing",        function (e) { onInstalling(e && (e.data != null ? e.data : e)); });
+  Events.On("wails:updater:update-ready",      function (e) { onUpdateReady(e && (e.data != null ? e.data : e)); });
   Events.On("wails:updater:error",             function (e) { onError(e && (e.data != null ? e.data : e)); });
 
   if (els.btnInstall) els.btnInstall.addEventListener("click", function () { Events.Emit("wails:updater:user:install"); });
@@ -683,7 +703,11 @@ body {
   if (els.btnRemind)  els.btnRemind.addEventListener ("click", function () { Events.Emit("wails:updater:user:remind"); });
   if (els.btnCancel)  els.btnCancel.addEventListener ("click", function () { Events.Emit("wails:updater:user:cancel"); });
   if (els.btnRestart) els.btnRestart.addEventListener("click", function () { Events.Emit("wails:updater:user:restart"); });
-  if (els.btnRetry)   els.btnRetry.addEventListener  ("click", function () { Events.Emit("wails:updater:user:install"); });
+  if (els.btnRetry)   els.btnRetry.addEventListener  ("click", function () {
+    errored = false; // what comes next counts again
+    rank = 0;
+    Events.Emit("wails:updater:user:install");
+  });
 
   /* Wails queues ExecJS calls (including dispatchWailsEvent pushes) until
      the page invokes "wails:runtime:ready" — see HandleMessage in

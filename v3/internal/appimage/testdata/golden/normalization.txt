@@ -1,0 +1,26 @@
+native valid: <nil>
+external valid: <nil>
+native no binaries: AppImage needs binaries, icon and desktop file
+external no binaries: AppImage needs a runner, binaries, icon and desktop file
+native no icon: AppImage needs binaries, icon and desktop file
+external no icon: AppImage needs a runner, binaries, icon and desktop file
+native no desktop file: AppImage needs binaries, icon and desktop file
+external no desktop file: AppImage needs a runner, binaries, icon and desktop file
+native arch: unsupported AppImage architecture "riscv64"
+external arch: AppImage tooling for riscv64 requires a matching Linux host or container
+native gtk: AppImage GTK version must be 3 or 4
+external gtk: <nil>
+native name: invalid AppImage name "a/b"
+external name: invalid AppImage name "a/b"
+native update info: AppImage updateInfo must be a single line
+external update info: AppImage updateInfo must be a single line
+native icon name: invalid bundled icon name ".DirIcon"
+external icon name: <nil>
+native binary name: invalid or duplicate AppImage executable ".."
+external binary name: invalid or duplicate AppImage executable ".."
+native duplicate: invalid or duplicate AppImage executable "app"
+external duplicate: invalid or duplicate AppImage executable "app"
+native output is input: AppImage output conflicts with input $ROOT/icon.png
+external output is input: <nil>
+native zsync is input: AppImage output conflicts with input $ROOT/x.zsync
+external zsync is input: <nil>

@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "d43031a455e4d0838175",
+  "sourceFile": "experimental/fluidui/reference/components/pagination.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "de",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "2071c7736acd16f6cea3727d3b7ecde53f4c2e97b421f3550248e19d7309c636",
+      "machineHash": "2071c7736acd16f6cea3727d3b7ecde53f4c2e97b421f3550248e19d7309c636",
+      "machineText": "Beispiel",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:14:41Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "6d174f649763d657024443406099b3c6e2aecbfe44591c13d4ba2bf9a5c8fab1",
+      "machineHash": "6d174f649763d657024443406099b3c6e2aecbfe44591c13d4ba2bf9a5c8fab1",
+      "machineText": "Dies ist der Code, der die obige Abbildung erzeugt hat. Er gibt ein `Element` zurück, das überall verwendet werden kann, wo der Baum eines Fensters ein solches Element akzeptiert.",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:14:41Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:14:41Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "589c8d7e23f869723b5544d8e00347dea63b9cce4f9e1f29c2c43d7815933010",
+      "targetHash": "589c8d7e23f869723b5544d8e00347dea63b9cce4f9e1f29c2c43d7815933010",
+      "machineHash": "589c8d7e23f869723b5544d8e00347dea63b9cce4f9e1f29c2c43d7815933010",
+      "machineText": "NewPagination",
+      "status": "machine-translated",
+      "sourcePreview": "NewPagination",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:14:41Z"
+    },
+    "b0005-heading-01": {
+      "sourceHash": "f7ee8e19a348bbde5c344ad9f1fedea55bc3ae8180e9ee3bc7faa23c046f7988",
+      "targetHash": "f7ee8e19a348bbde5c344ad9f1fedea55bc3ae8180e9ee3bc7faa23c046f7988",
+      "machineHash": "f7ee8e19a348bbde5c344ad9f1fedea55bc3ae8180e9ee3bc7faa23c046f7988",
+      "machineText": "PaginationProps",
+      "status": "machine-translated",
+      "sourcePreview": "PaginationProps",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:14:41Z"
+    },
+    "b0006-text-01": {
+      "sourceHash": "573af6370df9e5cdafa0100356ba33b48a12048f4d7917cb6e693a1f183af66d",
+      "targetHash": "66245f7a629b5bfeaeff97ccabb690d41d3db4be1734f8fd3d9b435af83536b3",
+      "machineHash": "66245f7a629b5bfeaeff97ccabb690d41d3db4be1734f8fd3d9b435af83536b3",
+      "machineText": "PaginationProps verwendet Seitennummern ab eins; für Page gleich null wird Seite eins ausgewählt.",
+      "status": "machine-translated",
+      "sourcePreview": "PaginationProps uses one-based page numbers; zero Page selects page one.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:14:41Z"
+    },
+    "b0007-text-01": {
+      "sourceHash": "384e5b0e04110d3387580caee61dcfde87125b247e68e599af07ce9787103b1b",
+      "targetHash": "d5a3ecdb94f088c19f49cc9e05b68e0bc66f212691638d500a48e34fec172284",
+      "machineHash": "d5a3ecdb94f088c19f49cc9e05b68e0bc66f212691638d500a48e34fec172284",
+      "machineText": "Um diese API in einem Terminal anzuzeigen, führe `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewPagination` mit einem der oben genannten Namen aus.",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewPagination`,…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:14:41Z"
+    },
+    "fm-description": {
+      "sourceHash": "413fa836ec14bbdf99b47a419cd7d381f2887dba39a412b39c69af9889ea3aca",
+      "targetHash": "5c14f52c0e646b010fc04268d5ac3c3220aaecbf7cc06991534ca7fc62652e17",
+      "machineHash": "5c14f52c0e646b010fc04268d5ac3c3220aaecbf7cc06991534ca7fc62652e17",
+      "machineText": "Mit der Seitennavigation können Benutzer eine lange Liste seitenweise anhand nummerierter Seiten durchgehen. Die Seitennummerierung beginnt bei eins.",
+      "status": "machine-translated",
+      "sourcePreview": "Pagination lets the user move through a long list one page at a time, with numbered pages. Pages are…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:14:41Z"
+    },
+    "fm-title": {
+      "sourceHash": "7b3f674b625e7226021fc07d6f2aaf437f44f1fd6afaf5d885ad8d63210c0b46",
+      "targetHash": "436fa1b34f8aa46d03fa74a3d4d2c63b6aade530d58a88fc62db2081cdfa0a52",
+      "machineHash": "436fa1b34f8aa46d03fa74a3d4d2c63b6aade530d58a88fc62db2081cdfa0a52",
+      "machineText": "Seitennavigation",
+      "status": "machine-translated",
+      "sourcePreview": "Pagination",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:14:41Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "1247e65c1cbc7bf2f67754d9cd573abc0aad4a34a2394de1be296b099a54c374",
+      "targetHash": "309f22c3640abba7d265bfa8bba19ac59ae4c5d4d721c2281faa13227fc9304a",
+      "machineHash": "309f22c3640abba7d265bfa8bba19ac59ae4c5d4d721c2281faa13227fc9304a",
+      "machineText": "Eine Reihe von Seitennummern von 1 bis 12, wobei Seite 4 als aktuelle Seite umrandet ist, über einer Zeile mit dem Text „Seite 4 von 12“",
+      "status": "machine-translated",
+      "sourcePreview": "A row of page numbers 1 to 12 with page 4 outlined as the current page, above a line reading Page 4 …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:14:41Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "1247e65c1cbc7bf2f67754d9cd573abc0aad4a34a2394de1be296b099a54c374",
+      "targetHash": "309f22c3640abba7d265bfa8bba19ac59ae4c5d4d721c2281faa13227fc9304a",
+      "machineHash": "309f22c3640abba7d265bfa8bba19ac59ae4c5d4d721c2281faa13227fc9304a",
+      "machineText": "Eine Reihe von Seitennummern von 1 bis 12, wobei Seite 4 als aktuelle Seite umrandet ist, über einer Zeile mit dem Text „Seite 4 von 12“",
+      "status": "machine-translated",
+      "sourcePreview": "A row of page numbers 1 to 12 with page 4 outlined as the current page, above a line reading Page 4 …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:14:41Z"
+    }
+  }
+}

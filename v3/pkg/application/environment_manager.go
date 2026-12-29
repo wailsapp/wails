@@ -55,13 +55,8 @@ func (em *EnvironmentManager) OpenFileManager(path string, selectFile bool) erro
 	})
 }
 
+// HasFocusFollowsMouse reports whether the desktop gives the focus to the window under
+// the pointer, as tiling window managers on Linux do.
 func (em *EnvironmentManager) HasFocusFollowsMouse() bool {
-	if runtime.GOOS != "linux" {
-		return false
-	}
-	info := em.app.platformEnvironment()
-	if ffm, ok := info["focusFollowsMouse"].(bool); ok {
-		return ffm
-	}
-	return false
+	return !isServerBuild && detectFocusFollowsMouse()
 }

@@ -39,8 +39,36 @@
 @end
 
 
+// Glass effect style constants. These match the Go MacLiquidGlassStyle
+// constants and are shared with the build-guarded implementations in
+// mac_private_api_darwin.go and mac_public_api_darwin.go.
+typedef NS_ENUM(NSInteger, MacLiquidGlassStyle) {
+    LiquidGlassStyleAutomatic = 0,
+    LiquidGlassStyleLight = 1,
+    LiquidGlassStyleDark = 2,
+    LiquidGlassStyleVibrant = 3
+};
+
 NSString* acceleratorStringFromKeyEvent(NSEvent* event);
 BOOL dispatchKeyEquivalent(NSEvent* event, NSWindow* window);
+
+// windowDropsEscapeCommand reports whether a window's doCommandBySelector:
+// should drop selector for DisableEscapeExitsFullscreen. In fullscreen,
+// -[NSWindow doCommandBySelector:] leaves fullscreen for cancelOperation: (the
+// command WebKit sends for an unhandled Escape) without calling the window's
+// cancelOperation:, unless the delegate implements it.
+static inline BOOL windowDropsEscapeCommand(NSWindow<WailsWebviewWindow>* window, SEL selector) {
+    if (selector != @selector(cancelOperation:)) {
+        return NO;
+    }
+    if (!window.disableEscapeExitsFullscreen) {
+        return NO;
+    }
+    if ((window.styleMask & NSWindowStyleMaskFullScreen) != NSWindowStyleMaskFullScreen) {
+        return NO;
+    }
+    return ![window.delegate respondsToSelector:selector];
+}
 
 void windowSetScreen(void* window, void* screen, int yOffset);
 

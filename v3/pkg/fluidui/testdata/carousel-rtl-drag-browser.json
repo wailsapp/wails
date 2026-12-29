@@ -1,0 +1,1560 @@
+[
+  {
+    "name": "rtl",
+    "theme": "light",
+    "step": 0,
+    "offset": 103,
+    "motion": {
+      "location": 103,
+      "target": 103,
+      "velocity": 0,
+      "duration": 0,
+      "dragging": true
+    },
+    "index": 0,
+    "count": 3,
+    "previous": true,
+    "next": true,
+    "loop": true,
+    "visible": [
+      {
+        "id": "0",
+        "x": 105.5,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "1",
+        "x": -103,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "2",
+        "x": 313.5,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      }
+    ]
+  },
+  {
+    "name": "rtl",
+    "theme": "light",
+    "step": 1,
+    "offset": 103,
+    "motion": {
+      "location": 103,
+      "target": 103,
+      "velocity": 0,
+      "duration": 0,
+      "dragging": true
+    },
+    "index": 0,
+    "count": 3,
+    "previous": true,
+    "next": true,
+    "loop": true,
+    "visible": [
+      {
+        "id": "0",
+        "x": 105.5,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "1",
+        "x": -103,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "2",
+        "x": 313.5,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      }
+    ]
+  },
+  {
+    "name": "rtl",
+    "theme": "light",
+    "step": 3,
+    "offset": 103,
+    "motion": {
+      "location": 91,
+      "target": 73,
+      "velocity": -12,
+      "duration": 0.75,
+      "dragging": true
+    },
+    "index": 0,
+    "count": 3,
+    "previous": true,
+    "next": true,
+    "loop": true,
+    "visible": [
+      {
+        "id": "0",
+        "x": 105.5,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "1",
+        "x": -103,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "2",
+        "x": 313.5,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      }
+    ]
+  },
+  {
+    "name": "rtl",
+    "theme": "light",
+    "step": 4,
+    "offset": 91,
+    "motion": {
+      "location": 80.2,
+      "target": 73,
+      "velocity": -10.799999999999999,
+      "duration": 0.75,
+      "dragging": true
+    },
+    "index": 0,
+    "count": 3,
+    "previous": true,
+    "next": true,
+    "loop": true,
+    "visible": [
+      {
+        "id": "0",
+        "x": 117.5,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "1",
+        "x": -91,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "2",
+        "x": 325.5,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      }
+    ]
+  },
+  {
+    "name": "rtl",
+    "theme": "light",
+    "step": 6,
+    "offset": 74.08,
+    "motion": {
+      "location": 71.812,
+      "target": 33,
+      "velocity": -2.2679999999999993,
+      "duration": 0.75,
+      "dragging": true
+    },
+    "index": 0,
+    "count": 3,
+    "previous": true,
+    "next": true,
+    "loop": true,
+    "visible": [
+      {
+        "id": "0",
+        "x": 134.42,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "1",
+        "x": -74.08,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "2",
+        "x": 342.42,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      }
+    ]
+  },
+  {
+    "name": "rtl",
+    "theme": "light",
+    "step": 7,
+    "offset": 71.812,
+    "motion": {
+      "location": 55.6068,
+      "target": 33,
+      "velocity": -16.205199999999998,
+      "duration": 0.75,
+      "dragging": true
+    },
+    "index": 0,
+    "count": 3,
+    "previous": true,
+    "next": true,
+    "loop": true,
+    "visible": [
+      {
+        "id": "0",
+        "x": 136.69,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "1",
+        "x": -71.81,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "2",
+        "x": 344.69,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      }
+    ]
+  },
+  {
+    "name": "rtl",
+    "theme": "light",
+    "step": 8,
+    "offset": 55.6068,
+    "motion": {
+      "location": 41.70252,
+      "target": -104,
+      "velocity": -13.90428,
+      "duration": 23.6984126984127,
+      "dragging": false
+    },
+    "index": 1,
+    "count": 3,
+    "previous": true,
+    "next": true,
+    "loop": true,
+    "visible": [
+      {
+        "id": "0",
+        "x": 152.89,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "1",
+        "x": -55.61,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "2",
+        "x": 360.89,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      }
+    ]
+  },
+  {
+    "name": "rtl",
+    "theme": "light",
+    "step": 9,
+    "offset": 41.70252,
+    "motion": {
+      "location": 28.014635248990526,
+      "target": -104,
+      "velocity": -13.687884751009474,
+      "duration": 23.6984126984127,
+      "dragging": false
+    },
+    "index": 1,
+    "count": 3,
+    "previous": true,
+    "next": true,
+    "loop": true,
+    "visible": [
+      {
+        "id": "0",
+        "x": 166.8,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "1",
+        "x": -41.7,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "2",
+        "x": 374.8,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      }
+    ]
+  },
+  {
+    "name": "rtl",
+    "theme": "light",
+    "step": 15,
+    "offset": -29.330321510573857,
+    "motion": {
+      "location": -38.08046445913194,
+      "target": -104,
+      "velocity": -8.750142948558084,
+      "duration": 23.6984126984127,
+      "dragging": false
+    },
+    "index": 1,
+    "count": 3,
+    "previous": true,
+    "next": true,
+    "loop": true,
+    "visible": [
+      {
+        "id": "0",
+        "x": 237.83,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "1",
+        "x": 29.33,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "2",
+        "x": -179.17,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      }
+    ]
+  },
+  {
+    "name": "rtl",
+    "theme": "light",
+    "step": 16,
+    "offset": -38.08046445913194,
+    "motion": {
+      "location": -45.95206969107505,
+      "target": -104,
+      "velocity": -7.871605231943112,
+      "duration": 23.6984126984127,
+      "dragging": false
+    },
+    "index": 1,
+    "count": 3,
+    "previous": true,
+    "next": true,
+    "loop": true,
+    "visible": [
+      {
+        "id": "0",
+        "x": 246.58,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "1",
+        "x": 38.08,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "2",
+        "x": -170.42,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      }
+    ]
+  },
+  {
+    "name": "rtl",
+    "theme": "light",
+    "step": 17,
+    "offset": -45.95206969107505,
+    "motion": {
+      "location": -52.99725053285815,
+      "target": -104,
+      "velocity": -7.0451808417830994,
+      "duration": 23.6984126984127,
+      "dragging": false
+    },
+    "index": 1,
+    "count": 3,
+    "previous": true,
+    "next": true,
+    "loop": true,
+    "visible": [
+      {
+        "id": "0",
+        "x": 254.45,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "1",
+        "x": 45.95,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "2",
+        "x": -162.55,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      }
+    ]
+  },
+  {
+    "name": "rtl",
+    "theme": "light",
+    "step": 29,
+    "offset": -92.80212222865984,
+    "motion": {
+      "location": -94.29580627384004,
+      "target": -104,
+      "velocity": -1.4936840451802096,
+      "duration": 23.6984126984127,
+      "dragging": false
+    },
+    "index": 1,
+    "count": 3,
+    "previous": true,
+    "next": true,
+    "loop": true,
+    "visible": [
+      {
+        "id": "0",
+        "x": 301.3,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "1",
+        "x": 92.8,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "2",
+        "x": -115.7,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      }
+    ]
+  },
+  {
+    "name": "rtl",
+    "theme": "light",
+    "step": 30,
+    "offset": -94.29580627384004,
+    "motion": {
+      "location": -95.5949169230988,
+      "target": -104,
+      "velocity": -1.2991106492587463,
+      "duration": 23.6984126984127,
+      "dragging": false
+    },
+    "index": 1,
+    "count": 3,
+    "previous": true,
+    "next": true,
+    "loop": true,
+    "visible": [
+      {
+        "id": "0",
+        "x": 302.8,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "1",
+        "x": 94.3,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "2",
+        "x": -114.2,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      }
+    ]
+  },
+  {
+    "name": "rtl",
+    "theme": "light",
+    "step": 31,
+    "offset": -95.5949169230988,
+    "motion": {
+      "location": -96.72379189515698,
+      "target": -104,
+      "velocity": -1.1288749720581803,
+      "duration": 23.6984126984127,
+      "dragging": false
+    },
+    "index": 1,
+    "count": 3,
+    "previous": true,
+    "next": true,
+    "loop": true,
+    "visible": [
+      {
+        "id": "0",
+        "x": 304.09,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "1",
+        "x": 95.59,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "2",
+        "x": -112.91,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      }
+    ]
+  },
+  {
+    "name": "rtl",
+    "theme": "light",
+    "step": 45,
+    "offset": -102.91738668068345,
+    "motion": {
+      "location": -103.06637263895803,
+      "target": -104,
+      "velocity": -0.14898595827457295,
+      "duration": 23.6984126984127,
+      "dragging": false
+    },
+    "index": 1,
+    "count": 3,
+    "previous": true,
+    "next": true,
+    "loop": true,
+    "visible": [
+      {
+        "id": "0",
+        "x": 311.42,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "1",
+        "x": 102.92,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "2",
+        "x": -105.58,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      }
+    ]
+  },
+  {
+    "name": "rtl",
+    "theme": "light",
+    "step": 80,
+    "offset": -103.99414758285117,
+    "motion": {
+      "location": -103.99496085839056,
+      "target": -104,
+      "velocity": -0.0008132755393905572,
+      "duration": 23.6984126984127,
+      "dragging": false
+    },
+    "index": 1,
+    "count": 3,
+    "previous": true,
+    "next": true,
+    "loop": true,
+    "visible": [
+      {
+        "id": "0",
+        "x": 312.49,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "1",
+        "x": 103.99,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "2",
+        "x": -104.51,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      }
+    ]
+  },
+  {
+    "name": "rtl",
+    "theme": "light",
+    "step": 120,
+    "offset": -103.99916357455727,
+    "motion": {
+      "location": -103.99927985057265,
+      "target": -104,
+      "velocity": -0.00011627601537880658,
+      "duration": 23.6984126984127,
+      "dragging": false
+    },
+    "index": 1,
+    "count": 3,
+    "previous": true,
+    "next": true,
+    "loop": true,
+    "visible": [
+      {
+        "id": "0",
+        "x": 312.5,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "1",
+        "x": 104,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "2",
+        "x": -104.5,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      }
+    ]
+  },
+  {
+    "name": "rtl",
+    "theme": "light",
+    "step": 180,
+    "offset": -103.99916357455727,
+    "motion": {
+      "location": -103.99927985057265,
+      "target": -104,
+      "velocity": -0.00011627601537880658,
+      "duration": 23.6984126984127,
+      "dragging": false
+    },
+    "index": 1,
+    "count": 3,
+    "previous": true,
+    "next": true,
+    "loop": true,
+    "visible": [
+      {
+        "id": "0",
+        "x": 312.5,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "1",
+        "x": 104,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "2",
+        "x": -104.5,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      }
+    ]
+  },
+  {
+    "name": "rtl",
+    "theme": "light",
+    "step": 240,
+    "offset": -103.99916357455727,
+    "motion": {
+      "location": -103.99927985057265,
+      "target": -104,
+      "velocity": -0.00011627601537880658,
+      "duration": 23.6984126984127,
+      "dragging": false
+    },
+    "index": 1,
+    "count": 3,
+    "previous": true,
+    "next": true,
+    "loop": true,
+    "visible": [
+      {
+        "id": "0",
+        "x": 312.5,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "1",
+        "x": 104,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "2",
+        "x": -104.5,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      }
+    ]
+  },
+  {
+    "name": "rtl",
+    "theme": "dark",
+    "step": 0,
+    "offset": 103,
+    "motion": {
+      "location": 103,
+      "target": 103,
+      "velocity": 0,
+      "duration": 0,
+      "dragging": true
+    },
+    "index": 0,
+    "count": 3,
+    "previous": true,
+    "next": true,
+    "loop": true,
+    "visible": [
+      {
+        "id": "0",
+        "x": 105.5,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "1",
+        "x": -103,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "2",
+        "x": 313.5,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      }
+    ]
+  },
+  {
+    "name": "rtl",
+    "theme": "dark",
+    "step": 1,
+    "offset": 103,
+    "motion": {
+      "location": 103,
+      "target": 103,
+      "velocity": 0,
+      "duration": 0,
+      "dragging": true
+    },
+    "index": 0,
+    "count": 3,
+    "previous": true,
+    "next": true,
+    "loop": true,
+    "visible": [
+      {
+        "id": "0",
+        "x": 105.5,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "1",
+        "x": -103,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "2",
+        "x": 313.5,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      }
+    ]
+  },
+  {
+    "name": "rtl",
+    "theme": "dark",
+    "step": 3,
+    "offset": 103,
+    "motion": {
+      "location": 91,
+      "target": 73,
+      "velocity": -12,
+      "duration": 0.75,
+      "dragging": true
+    },
+    "index": 0,
+    "count": 3,
+    "previous": true,
+    "next": true,
+    "loop": true,
+    "visible": [
+      {
+        "id": "0",
+        "x": 105.5,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "1",
+        "x": -103,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "2",
+        "x": 313.5,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      }
+    ]
+  },
+  {
+    "name": "rtl",
+    "theme": "dark",
+    "step": 4,
+    "offset": 91,
+    "motion": {
+      "location": 80.2,
+      "target": 73,
+      "velocity": -10.799999999999999,
+      "duration": 0.75,
+      "dragging": true
+    },
+    "index": 0,
+    "count": 3,
+    "previous": true,
+    "next": true,
+    "loop": true,
+    "visible": [
+      {
+        "id": "0",
+        "x": 117.5,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "1",
+        "x": -91,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "2",
+        "x": 325.5,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      }
+    ]
+  },
+  {
+    "name": "rtl",
+    "theme": "dark",
+    "step": 6,
+    "offset": 74.08,
+    "motion": {
+      "location": 71.812,
+      "target": 33,
+      "velocity": -2.2679999999999993,
+      "duration": 0.75,
+      "dragging": true
+    },
+    "index": 0,
+    "count": 3,
+    "previous": true,
+    "next": true,
+    "loop": true,
+    "visible": [
+      {
+        "id": "0",
+        "x": 134.42,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "1",
+        "x": -74.08,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "2",
+        "x": 342.42,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      }
+    ]
+  },
+  {
+    "name": "rtl",
+    "theme": "dark",
+    "step": 7,
+    "offset": 71.812,
+    "motion": {
+      "location": 55.6068,
+      "target": 33,
+      "velocity": -16.205199999999998,
+      "duration": 0.75,
+      "dragging": true
+    },
+    "index": 0,
+    "count": 3,
+    "previous": true,
+    "next": true,
+    "loop": true,
+    "visible": [
+      {
+        "id": "0",
+        "x": 136.69,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "1",
+        "x": -71.81,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "2",
+        "x": 344.69,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      }
+    ]
+  },
+  {
+    "name": "rtl",
+    "theme": "dark",
+    "step": 8,
+    "offset": 55.6068,
+    "motion": {
+      "location": 41.70252,
+      "target": -104,
+      "velocity": -13.90428,
+      "duration": 23.6984126984127,
+      "dragging": false
+    },
+    "index": 1,
+    "count": 3,
+    "previous": true,
+    "next": true,
+    "loop": true,
+    "visible": [
+      {
+        "id": "0",
+        "x": 152.89,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "1",
+        "x": -55.61,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "2",
+        "x": 360.89,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      }
+    ]
+  },
+  {
+    "name": "rtl",
+    "theme": "dark",
+    "step": 9,
+    "offset": 41.70252,
+    "motion": {
+      "location": 28.014635248990526,
+      "target": -104,
+      "velocity": -13.687884751009474,
+      "duration": 23.6984126984127,
+      "dragging": false
+    },
+    "index": 1,
+    "count": 3,
+    "previous": true,
+    "next": true,
+    "loop": true,
+    "visible": [
+      {
+        "id": "0",
+        "x": 166.8,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "1",
+        "x": -41.7,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "2",
+        "x": 374.8,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      }
+    ]
+  },
+  {
+    "name": "rtl",
+    "theme": "dark",
+    "step": 15,
+    "offset": -29.330321510573857,
+    "motion": {
+      "location": -38.08046445913194,
+      "target": -104,
+      "velocity": -8.750142948558084,
+      "duration": 23.6984126984127,
+      "dragging": false
+    },
+    "index": 1,
+    "count": 3,
+    "previous": true,
+    "next": true,
+    "loop": true,
+    "visible": [
+      {
+        "id": "0",
+        "x": 237.83,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "1",
+        "x": 29.33,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "2",
+        "x": -179.17,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      }
+    ]
+  },
+  {
+    "name": "rtl",
+    "theme": "dark",
+    "step": 16,
+    "offset": -38.08046445913194,
+    "motion": {
+      "location": -45.95206969107505,
+      "target": -104,
+      "velocity": -7.871605231943112,
+      "duration": 23.6984126984127,
+      "dragging": false
+    },
+    "index": 1,
+    "count": 3,
+    "previous": true,
+    "next": true,
+    "loop": true,
+    "visible": [
+      {
+        "id": "0",
+        "x": 246.58,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "1",
+        "x": 38.08,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "2",
+        "x": -170.42,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      }
+    ]
+  },
+  {
+    "name": "rtl",
+    "theme": "dark",
+    "step": 17,
+    "offset": -45.95206969107505,
+    "motion": {
+      "location": -52.99725053285815,
+      "target": -104,
+      "velocity": -7.0451808417830994,
+      "duration": 23.6984126984127,
+      "dragging": false
+    },
+    "index": 1,
+    "count": 3,
+    "previous": true,
+    "next": true,
+    "loop": true,
+    "visible": [
+      {
+        "id": "0",
+        "x": 254.45,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "1",
+        "x": 45.95,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "2",
+        "x": -162.55,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      }
+    ]
+  },
+  {
+    "name": "rtl",
+    "theme": "dark",
+    "step": 29,
+    "offset": -92.80212222865984,
+    "motion": {
+      "location": -94.29580627384004,
+      "target": -104,
+      "velocity": -1.4936840451802096,
+      "duration": 23.6984126984127,
+      "dragging": false
+    },
+    "index": 1,
+    "count": 3,
+    "previous": true,
+    "next": true,
+    "loop": true,
+    "visible": [
+      {
+        "id": "0",
+        "x": 301.3,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "1",
+        "x": 92.8,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "2",
+        "x": -115.7,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      }
+    ]
+  },
+  {
+    "name": "rtl",
+    "theme": "dark",
+    "step": 30,
+    "offset": -94.29580627384004,
+    "motion": {
+      "location": -95.5949169230988,
+      "target": -104,
+      "velocity": -1.2991106492587463,
+      "duration": 23.6984126984127,
+      "dragging": false
+    },
+    "index": 1,
+    "count": 3,
+    "previous": true,
+    "next": true,
+    "loop": true,
+    "visible": [
+      {
+        "id": "0",
+        "x": 302.8,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "1",
+        "x": 94.3,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "2",
+        "x": -114.2,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      }
+    ]
+  },
+  {
+    "name": "rtl",
+    "theme": "dark",
+    "step": 31,
+    "offset": -95.5949169230988,
+    "motion": {
+      "location": -96.72379189515698,
+      "target": -104,
+      "velocity": -1.1288749720581803,
+      "duration": 23.6984126984127,
+      "dragging": false
+    },
+    "index": 1,
+    "count": 3,
+    "previous": true,
+    "next": true,
+    "loop": true,
+    "visible": [
+      {
+        "id": "0",
+        "x": 304.09,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "1",
+        "x": 95.59,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "2",
+        "x": -112.91,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      }
+    ]
+  },
+  {
+    "name": "rtl",
+    "theme": "dark",
+    "step": 45,
+    "offset": -102.91738668068345,
+    "motion": {
+      "location": -103.06637263895803,
+      "target": -104,
+      "velocity": -0.14898595827457295,
+      "duration": 23.6984126984127,
+      "dragging": false
+    },
+    "index": 1,
+    "count": 3,
+    "previous": true,
+    "next": true,
+    "loop": true,
+    "visible": [
+      {
+        "id": "0",
+        "x": 311.42,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "1",
+        "x": 102.92,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "2",
+        "x": -105.58,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      }
+    ]
+  },
+  {
+    "name": "rtl",
+    "theme": "dark",
+    "step": 80,
+    "offset": -103.99414758285117,
+    "motion": {
+      "location": -103.99496085839056,
+      "target": -104,
+      "velocity": -0.0008132755393905572,
+      "duration": 23.6984126984127,
+      "dragging": false
+    },
+    "index": 1,
+    "count": 3,
+    "previous": true,
+    "next": true,
+    "loop": true,
+    "visible": [
+      {
+        "id": "0",
+        "x": 312.49,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "1",
+        "x": 103.99,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "2",
+        "x": -104.51,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      }
+    ]
+  },
+  {
+    "name": "rtl",
+    "theme": "dark",
+    "step": 120,
+    "offset": -103.99916357455727,
+    "motion": {
+      "location": -103.99927985057265,
+      "target": -104,
+      "velocity": -0.00011627601537880658,
+      "duration": 23.6984126984127,
+      "dragging": false
+    },
+    "index": 1,
+    "count": 3,
+    "previous": true,
+    "next": true,
+    "loop": true,
+    "visible": [
+      {
+        "id": "0",
+        "x": 312.5,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "1",
+        "x": 104,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "2",
+        "x": -104.5,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      }
+    ]
+  },
+  {
+    "name": "rtl",
+    "theme": "dark",
+    "step": 180,
+    "offset": -103.99916357455727,
+    "motion": {
+      "location": -103.99927985057265,
+      "target": -104,
+      "velocity": -0.00011627601537880658,
+      "duration": 23.6984126984127,
+      "dragging": false
+    },
+    "index": 1,
+    "count": 3,
+    "previous": true,
+    "next": true,
+    "loop": true,
+    "visible": [
+      {
+        "id": "0",
+        "x": 312.5,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "1",
+        "x": 104,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "2",
+        "x": -104.5,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      }
+    ]
+  },
+  {
+    "name": "rtl",
+    "theme": "dark",
+    "step": 240,
+    "offset": -103.99916357455727,
+    "motion": {
+      "location": -103.99927985057265,
+      "target": -104,
+      "velocity": -0.00011627601537880658,
+      "duration": 23.6984126984127,
+      "dragging": false
+    },
+    "index": 1,
+    "count": 3,
+    "previous": true,
+    "next": true,
+    "loop": true,
+    "visible": [
+      {
+        "id": "0",
+        "x": 312.5,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "1",
+        "x": 104,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      },
+      {
+        "id": "2",
+        "x": -104.5,
+        "y": 0,
+        "w": 192.5,
+        "h": 180
+      }
+    ]
+  }
+]

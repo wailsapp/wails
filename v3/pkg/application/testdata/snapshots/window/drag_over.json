@@ -1,0 +1,7 @@
+[
+  "window:w.execJS(\"window._wails.handleDragEnter();\")",
+  "window:w.execJS(\"window._wails.handleDragOver(5,0)\")",
+  "window:w.execJS(\"window._wails.handleDragOver(9,5)\")",
+  "window:w.execJS(\"window._wails.handleDragOver(4,5)\")",
+  "window:w.execJS(\"window._wails.handleDragOver(0,0)\")"
+]

@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "properties": [
+    {
+      "name": "notes.current",
+      "type": "Note",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "go": "ID"
+        },
+        {
+          "name": "title",
+          "type": "string"
+        },
+        {
+          "name": "body",
+          "type": "string"
+        },
+        {
+          "name": "edited",
+          "type": "string"
+        },
+        {
+          "name": "preview",
+          "type": "string"
+        },
+        {
+          "name": "when",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "notes.current.body",
+      "type": "string"
+    },
+    {
+      "name": "notes.current.edited",
+      "type": "string"
+    },
+    {
+      "name": "notes.current.id",
+      "type": "string"
+    },
+    {
+      "name": "notes.current.preview",
+      "type": "string"
+    },
+    {
+      "name": "notes.current.title",
+      "type": "string"
+    },
+    {
+      "name": "notes.current.when",
+      "type": "string"
+    },
+    {
+      "name": "notes.dirty",
+      "type": "bool"
+    },
+    {
+      "name": "notes.search",
+      "type": "string"
+    },
+    {
+      "name": "notes.shown",
+      "type": "[]Note",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "go": "ID"
+        },
+        {
+          "name": "title",
+          "type": "string"
+        },
+        {
+          "name": "body",
+          "type": "string"
+        },
+        {
+          "name": "edited",
+          "type": "string"
+        },
+        {
+          "name": "preview",
+          "type": "string"
+        },
+        {
+          "name": "when",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "notes.status",
+      "type": "string"
+    },
+    {
+      "name": "notes.summary",
+      "type": "string"
+    },
+    {
+      "name": "notes.words",
+      "type": "string"
+    }
+  ],
+  "actions": [
+    "notes.delete",
+    "notes.edited",
+    "notes.filter",
+    "notes.load",
+    "notes.new",
+    "notes.opened",
+    "notes.save"
+  ],
+  "structs": [
+    {
+      "name": "Note",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "go": "ID"
+        },
+        {
+          "name": "title",
+          "type": "string"
+        },
+        {
+          "name": "body",
+          "type": "string"
+        },
+        {
+          "name": "edited",
+          "type": "string"
+        },
+        {
+          "name": "preview",
+          "type": "string"
+        },
+        {
+          "name": "when",
+          "type": "string"
+        }
+      ]
+    }
+  ]
+}

@@ -11,6 +11,7 @@ import (
 	"os"
 	"os/signal"
 	"strconv"
+	"sync/atomic"
 	"syscall"
 	"time"
 	"unsafe"
@@ -28,6 +29,10 @@ type serverApp struct {
 	server      *http.Server
 	listener    net.Listener
 	broadcaster *WebSocketBroadcaster
+	bindHost    string
+	// destroying is set by the first destroy, and destroyed is closed when that one has run the app's cleanup.
+	destroying atomic.Bool
+	destroyed  chan struct{}
 }
 
 // newPlatformApp creates a new server-mode platform app.
@@ -35,7 +40,8 @@ type serverApp struct {
 func newPlatformApp(app *App) *serverApp {
 	app.info("Server mode enabled (built with -tags server)")
 	return &serverApp{
-		app: app,
+		app:       app,
+		destroyed: make(chan struct{}),
 	}
 }
 
@@ -49,6 +55,20 @@ func parsePort(s string) (int, error) {
 		return 0, errors.New("port out of range")
 	}
 	return p, nil
+}
+
+// resolveServerHost returns the address the server binds to. The
+// WAILS_SERVER_HOST environment variable overrides the configured host
+// (useful for Docker/containers), and the default is localhost.
+func resolveServerHost(opts ServerOptions) string {
+	host := os.Getenv("WAILS_SERVER_HOST")
+	if host == "" {
+		host = opts.Host
+	}
+	if host == "" {
+		host = "localhost"
+	}
+	return host
 }
 
 // run starts the HTTP server and blocks until shutdown.
@@ -65,14 +85,8 @@ func (h *serverApp) run() error {
 
 	opts := h.app.options.Server
 
-	// Environment variables override config (useful for Docker/containers)
-	host := os.Getenv("WAILS_SERVER_HOST")
-	if host == "" {
-		host = opts.Host
-	}
-	if host == "" {
-		host = "localhost"
-	}
+	host := resolveServerHost(opts)
+	h.bindHost = host
 
 	port := opts.Port
 	if envPort := os.Getenv("WAILS_SERVER_PORT"); envPort != "" {
@@ -99,11 +113,6 @@ func (h *serverApp) run() error {
 		idleTimeout = 120 * time.Second
 	}
 
-	shutdownTimeout := opts.ShutdownTimeout
-	if shutdownTimeout == 0 {
-		shutdownTimeout = 30 * time.Second
-	}
-
 	addr := fmt.Sprintf("%s:%d", host, port)
 
 	// Create HTTP handler from asset server
@@ -116,6 +125,12 @@ func (h *serverApp) run() error {
 		WriteTimeout: writeTimeout,
 		IdleTimeout:  idleTimeout,
 	}
+
+	// Registered before listening, so a caller that can connect knows a signal now reaches this select; stopped on
+	// return so a later run does not share the signal.
+	quit := make(chan os.Signal, 1)
+	signal.Notify(quit, syscall.SIGINT, syscall.SIGTERM)
+	defer signal.Stop(quit)
 
 	// Create listener
 	var err error
@@ -137,14 +152,14 @@ func (h *serverApp) run() error {
 	}()
 
 	// Wait for shutdown signal or error
-	quit := make(chan os.Signal, 1)
-	signal.Notify(quit, syscall.SIGINT, syscall.SIGTERM)
-
+	quitting := false
 	select {
 	case err := <-errCh:
 		if err != nil && !errors.Is(err, http.ErrServerClosed) {
 			return err
 		}
+		// Only destroy closes the server before this point.
+		quitting = true
 	case <-quit:
 		h.app.info("Shutdown signal received")
 	case <-h.app.ctx.Done():
@@ -152,9 +167,23 @@ func (h *serverApp) run() error {
 	}
 
 	// Graceful shutdown
-	ctx, cancel := context.WithTimeout(context.Background(), shutdownTimeout)
+	ctx, cancel := context.WithTimeout(context.Background(), h.shutdownTimeout())
 	defer cancel()
 
+	// A signal ends server mode here rather than through Quit, so the app's shutdown hooks (OnShutdown) run now.
+	// The same signal also reaches the default signal handler, and a Quit cancels the context this select waits
+	// on, so another goroutine may already be running the hooks; Run must not return, letting the process exit,
+	// until they have finished.
+	defer func() {
+		if quitting {
+			// destroy runs the hooks itself, so that Quit returns after they have finished; starting them here could
+			// make Quit return first.
+			<-h.destroyed
+		} else {
+			h.app.cleanup()
+		}
+		h.app.waitForCleanup()
+	}()
 	if err := h.server.Shutdown(ctx); err != nil {
 		return fmt.Errorf("server shutdown error: %w", err)
 	}
@@ -227,13 +256,27 @@ func (h *serverApp) createHandler() http.Handler {
 	// Serve all other requests through the asset server
 	mux.Handle("/", h.app.assets)
 
-	return mux
+	// A loopback bind is reachable only from this machine, so reject Host
+	// headers that a DNS-rebound page would send before any route runs.
+	return requireAllowedHost(mux, h.app, h.bindHost, h.app.options.Server)
+}
+
+// shutdownTimeout is how long open requests may take to finish when the server stops.
+func (h *serverApp) shutdownTimeout() time.Duration {
+	if timeout := h.app.options.Server.ShutdownTimeout; timeout != 0 {
+		return timeout
+	}
+	return 30 * time.Second
 }
 
 // destroy stops the server and cleans up.
 func (h *serverApp) destroy() {
+	if h.destroying.CompareAndSwap(false, true) {
+		defer close(h.destroyed)
+	}
 	if h.server != nil {
-		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		// Run waits for this too, so it may not take longer than the configured timeout.
+		ctx, cancel := context.WithTimeout(context.Background(), min(5*time.Second, h.shutdownTimeout()))
 		defer cancel()
 		h.server.Shutdown(ctx)
 	}

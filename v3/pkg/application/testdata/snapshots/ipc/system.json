@@ -1,0 +1,45 @@
+[
+  {
+    "name": "dark mode",
+    "method": 0,
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": true
+    }
+  },
+  {
+    "name": "capabilities",
+    "method": 2,
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {
+        "GTKVersion": 4,
+        "HasNativeDrag": true,
+        "WebKitVersion": "1.2.3"
+      }
+    }
+  },
+  {
+    "name": "flags",
+    "method": 3,
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {
+        "enableResize": true,
+        "port": 1234
+      }
+    }
+  },
+  {
+    "name": "unknown",
+    "method": 99,
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid system call: unknown method: 99"
+    }
+  }
+]

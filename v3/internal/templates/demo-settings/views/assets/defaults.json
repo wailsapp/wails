@@ -1,0 +1,12 @@
+{
+  "name": "Ada Marsh",
+  "email": "ada@example.com",
+  "language": "English",
+  "skin": "Borealis",
+  "mode": "System",
+  "accent": "Default",
+  "updates": true,
+  "sounds": false,
+  "digest": true,
+  "quiet": 8
+}

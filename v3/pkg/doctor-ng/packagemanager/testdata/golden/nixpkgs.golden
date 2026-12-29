@@ -1,0 +1,43 @@
+found
+  installed: true version="13.2.0" err=<nil>
+  available: true version="13.2.0" err=<nil>
+other attribute
+  installed: false version="stale" err=<nil>
+  available: true version="1" err=<nil>
+empty
+  installed: false version="stale" err=<nil>
+  available: true version="stale" err=<nil>
+bad json
+  installed: false version="stale" err=unexpected end of JSON input
+  available: false version="stale" err=unexpected end of JSON input
+failure
+  installed: false version="stale" err=<nil>
+  available: false version="stale" err=<nil>
+nixos in closure
+  available: true version="13.2.0" err=<nil>
+  installed: true err=<nil>
+  argv:
+nix-env --json -qaA nixos.gcc
+nix-env --json -qA nixos.gcc
+sh -c nix-store --query --requisites /run/current-system | cut -d- -f2- | sort | uniq | grep '^gcc'
+nixos library in closure
+  available: true version="13.2.0" err=<nil>
+  installed: true err=<nil>
+  argv:
+nix-env --json -qaA nixos.gcc
+nix-env --json -qA nixos.gcc
+sh -c nix-store --query --requisites /run/current-system | cut -d- -f2- | sort | uniq | grep '^gcc' | grep 'dev$'
+nixos not in closure
+  available: true version="13.2.0" err=<nil>
+  installed: false err=<nil>
+  argv:
+nix-env --json -qaA nixos.gcc
+nix-env --json -qA nixos.gcc
+sh -c nix-store --query --requisites /run/current-system | cut -d- -f2- | sort | uniq | grep '^gcc'
+nixos pipeline fails
+  available: true version="13.2.0" err=<nil>
+  installed: false err=<nil>
+  argv:
+nix-env --json -qaA nixos.gcc
+nix-env --json -qA nixos.gcc
+sh -c nix-store --query --requisites /run/current-system | cut -d- -f2- | sort | uniq | grep '^gcc'

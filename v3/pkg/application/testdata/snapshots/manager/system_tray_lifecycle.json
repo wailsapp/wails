@@ -1,0 +1,44 @@
+{
+  "beforeRun": [],
+  "calls": [
+    "tray:1.run()",
+    "tray:1.setIcon(1)",
+    "tray:1.setDarkModeIcon(2)",
+    "tray:1.setMenu([{\"label\":\"Quit\",\"type\":\"text\"}])",
+    "tray:1.setIconPosition(3)",
+    "tray:1.setTemplateIcon(3)",
+    "tray:1.setLabel(\"label2\")",
+    "tray:1.setTooltip(\"tooltip2\")",
+    "tray:1.Show()",
+    "tray:1.Hide()",
+    "tray:1.openMenu()",
+    "tray:1.openMenu()",
+    "tray:1.setMenu(null)",
+    "tray:1.positionWindow(\"w\", 3)",
+    "tray:1.destroy()"
+  ],
+  "state": {
+    "darkModeIcon": 2,
+    "debounceMs": 1000,
+    "handlers": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "hasMenu": true,
+    "icon": 3,
+    "iconPosition": 1,
+    "iconPositionAfterRun": 1,
+    "label": "label",
+    "offset": 7,
+    "pending": 1,
+    "positionError": "system tray not running",
+    "positionFailure": "nope",
+    "registered": [
+      true,
+      false
+    ],
+    "template": true
+  }
+}

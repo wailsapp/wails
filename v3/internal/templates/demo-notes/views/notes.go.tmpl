@@ -1,0 +1,233 @@
+// Package views holds the application's view and the state behind it.
+//
+// notes.view.json pairs with type Notes. A fluidui.Property field can be bound and a
+// func() error method can be an action, so notes.search in the view is the Search
+// field and notes.save is the Save method. Connections in Constructor draws those
+// lines. views_gen.go is generated from this file.
+package views
+
+import (
+	"cmp"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io/fs"
+	"os"
+	"path/filepath"
+	"slices"
+	"strconv"
+	"strings"
+	"time"
+
+	"github.com/wailsapp/wails/v3/pkg/fluidui"
+)
+
+// Note is one row of the list, the draft in the editor, and one record on disk.
+type Note struct {
+	ID      string `json:"id"`
+	Title   string `json:"title"`
+	Body    string `json:"body"`
+	Edited  string `json:"edited"`
+	Preview string `json:"-"`
+	When    string `json:"-"`
+}
+
+// Notes is the state behind notes.view.json.
+type Notes struct {
+	Shown   fluidui.Property[[]Note] // the rows the search lets through
+	Current fluidui.Property[Note]   // a draft: the list keeps its copy until Save
+	Search  fluidui.Property[string]
+	Dirty   fluidui.Property[bool]
+	Summary fluidui.Property[string]
+	Status  fluidui.Property[string]
+	Words   fluidui.Property[string]
+
+	all   []Note
+	draft Note // the draft as it last changed, read when another note is chosen
+}
+
+// notesFile is where the notes live: a plain JSON file you can open and read.
+func notesFile() (string, error) {
+	folder, err := os.UserConfigDir()
+	if err != nil {
+		return "", err
+	}
+	return filepath.Join(folder, "{{.BinaryName}}", "notes.json"), nil
+}
+
+// Load runs once, when the window first opens, because the view's page names it.
+// A first run has no file, so it starts from the bundled notes.
+func (n *Notes) Load() error {
+	path, err := notesFile()
+	if err != nil {
+		return err
+	}
+	saved, err := os.ReadFile(path)
+	if errors.Is(err, fs.ErrNotExist) {
+		saved, err = Files.ReadFile("assets/sample-notes.json")
+	}
+	if err != nil {
+		return err
+	}
+	if err := json.Unmarshal(saved, &n.all); err != nil {
+		return fmt.Errorf("read %s: %w", path, err)
+	}
+	n.Current.Watch(func(Note) { n.follow() })
+	n.Status.Set("All saved")
+	n.show()
+	if rows := n.Shown.Get(); len(rows) > 0 {
+		n.Current.Set(rows[0])
+		n.draft = rows[0]
+		return nil
+	}
+	return n.New()
+}
+
+// New starts a note. It has no row until it is saved, so nothing is selected.
+func (n *Notes) New() error {
+	if err := n.keep(); err != nil {
+		return err
+	}
+	n.Current.Set(Note{ID: strconv.FormatInt(time.Now().UnixNano(), 36)})
+	n.draft = n.Current.Get()
+	return nil
+}
+
+// Opened runs when a row is chosen. The list has already replaced Current, so an
+// unsaved draft is kept from the last time it changed.
+func (n *Notes) Opened() error {
+	if err := n.keep(); err != nil {
+		return err
+	}
+	n.draft = n.Current.Get()
+	return nil
+}
+
+// Save puts the draft in the list and writes every note to disk.
+func (n *Notes) Save() error {
+	n.draft = n.Current.Get()
+	if err := n.store(n.draft); err != nil {
+		return err
+	}
+	i := slices.IndexFunc(n.all, func(o Note) bool { return o.ID == n.draft.ID })
+	n.Current.Set(decorate(n.all[i]))
+	return nil
+}
+
+// keep saves a draft that was left with changes in it, so that nothing is lost by
+// choosing another note.
+func (n *Notes) keep() error {
+	if !n.Dirty.Get() {
+		return nil
+	}
+	return n.store(n.draft)
+}
+
+func (n *Notes) store(note Note) error {
+	note.Title = cmp.Or(strings.TrimSpace(note.Title), "Untitled")
+	note.Edited = time.Now().Format(time.RFC3339)
+	if i := slices.IndexFunc(n.all, func(o Note) bool { return o.ID == note.ID }); i >= 0 {
+		n.all[i] = note
+	} else {
+		n.all = append(n.all, note)
+	}
+	if err := n.write(); err != nil {
+		return err
+	}
+	n.show()
+	n.Dirty.Set(false)
+	n.Status.Set("Saved at " + time.Now().Format("15:04"))
+	return nil
+}
+
+// Delete removes the note being edited.
+func (n *Notes) Delete() error {
+	id := n.Current.Get().ID
+	n.all = slices.DeleteFunc(n.all, func(o Note) bool { return o.ID == id })
+	if err := n.write(); err != nil {
+		return err
+	}
+	n.show()
+	n.Dirty.Set(false)
+	n.Status.Set("Deleted")
+	if rows := n.Shown.Get(); len(rows) > 0 {
+		n.Current.Set(rows[0])
+		n.draft = rows[0]
+		return nil
+	}
+	return n.New()
+}
+
+// Filter runs as the search changes.
+func (n *Notes) Filter() error {
+	n.show()
+	return nil
+}
+
+// Edited runs as the title or text changes.
+func (n *Notes) Edited() error {
+	n.draft = n.Current.Get()
+	n.Dirty.Set(true)
+	n.Status.Set("Not saved yet")
+	return nil
+}
+
+func (n *Notes) write() error {
+	path, err := notesFile()
+	if err != nil {
+		return err
+	}
+	data, err := json.MarshalIndent(n.all, "", "  ")
+	if err != nil {
+		return err
+	}
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		return err
+	}
+	return os.WriteFile(path, data, 0o644)
+}
+
+// show works out the rows: newest first, and only those the search matches.
+func (n *Notes) show() {
+	search := strings.ToLower(strings.TrimSpace(n.Search.Get()))
+	var rows []Note
+	for _, note := range n.all {
+		if strings.Contains(strings.ToLower(note.Title+" "+note.Body), search) {
+			rows = append(rows, decorate(note))
+		}
+	}
+	slices.SortStableFunc(rows, func(a, b Note) int { return strings.Compare(b.Edited, a.Edited) })
+	n.Shown.Set(rows)
+	switch count := len(n.all); {
+	case search != "":
+		n.Summary.Set(fmt.Sprintf("%d of %d match", len(rows), count))
+	case count == 1:
+		n.Summary.Set("1 note")
+	default:
+		n.Summary.Set(fmt.Sprintf("%d notes", count))
+	}
+}
+
+// follow keeps what depends on the draft up to date.
+func (n *Notes) follow() {
+	n.Words.Set(fmt.Sprintf("%d words", len(strings.Fields(n.Current.Get().Body))))
+}
+
+// decorate fills in the two fields a row shows and the file does not keep.
+func decorate(note Note) Note {
+	note.Preview = firstLine(note.Body)
+	if edited, err := time.Parse(time.RFC3339, note.Edited); err == nil {
+		note.When = edited.Format("2 Jan")
+	}
+	return note
+}
+
+// firstLine is how a note begins, short enough for one line of the list: rows are
+// all one height, so a long one would make every row tall.
+func firstLine(body string) string {
+	line, _, _ := strings.Cut(strings.TrimSpace(body), "\n")
+	if runes := []rune(line); len(runes) > 34 {
+		return strings.TrimSpace(string(runes[:33])) + "…"
+	}
+	return line
+}

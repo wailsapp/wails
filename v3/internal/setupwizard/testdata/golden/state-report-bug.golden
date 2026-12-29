@@ -1,0 +1,25 @@
+200 application/json
+{
+  "wakeEnabled": false,
+  "dependencies": null,
+  "system": {
+    "os": "os",
+    "arch": "arch",
+    "wailsVersion": "w",
+    "goVersion": "g",
+    "homeDir": "/h"
+  },
+  "startTime": "2020-01-02T03:04:05Z"
+}
+200 application/json
+{
+  "body": "**What went wrong?**\n\n\n\n**What were you doing when the issue occurred?**\n\n\n\n---\n\n| | |\n|--|--|\n| Platform | os |\n| Arch | arch |\n| Wails | w |\n| Go | g |\n| Step | unknown |\n",
+  "status": "ready",
+  "url": "https://github.com/wailsapp/wails/issues/4904#issue-comment-box"
+}
+200 application/json
+{
+  "body": "**What went wrong?**\n\n\n\n**What were you doing when the issue occurred?**\n\n\n\n---\n\n| | |\n|--|--|\n| Platform | os |\n| Arch | arch |\n| Wails | w |\n| Go | g |\n| Step | docker |\n",
+  "status": "ready",
+  "url": "https://github.com/wailsapp/wails/issues/4904#issue-comment-box"
+}

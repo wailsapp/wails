@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "985c56d560bbc1db46a9",
+  "sourceFile": "experimental/fluidui/reference/components/separator.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "id",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "2fd3eecb763018d3572d6126a34f9e21e27126a14c38fb23f4cdc4976b0b56c4",
+      "machineHash": "2fd3eecb763018d3572d6126a34f9e21e27126a14c38fb23f4cdc4976b0b56c4",
+      "machineText": "Contoh",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:17:34Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "b6bdd370cce290cc74b3ea1480784899ef147877e969e22ddcb4333870171e12",
+      "machineHash": "b6bdd370cce290cc74b3ea1480784899ef147877e969e22ddcb4333870171e12",
+      "machineText": "Berikut adalah kode yang menggambar gambar di atas. Kode ini mengembalikan `Element`, yang dapat Anda tempatkan di mana pun dalam pohon jendela yang menerima nilai tersebut.",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:17:34Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:17:34Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "f9591462ab3e49c8e7d7dd0f8ec31089b62b360e68610841f8d13d27298900cc",
+      "targetHash": "f9591462ab3e49c8e7d7dd0f8ec31089b62b360e68610841f8d13d27298900cc",
+      "machineHash": "f9591462ab3e49c8e7d7dd0f8ec31089b62b360e68610841f8d13d27298900cc",
+      "machineText": "NewSeparator",
+      "status": "machine-translated",
+      "sourcePreview": "NewSeparator",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:17:34Z"
+    },
+    "b0005-text-01": {
+      "sourceHash": "3efe40f391e755e287abe2eb8d2ed9c0975e00d5b1d6577ba9b9e8e644a03a92",
+      "targetHash": "69d268d0130ef166825940121e4367c82bbb319dc0202b1d425371ef866cbb19",
+      "machineHash": "69d268d0130ef166825940121e4367c82bbb319dc0202b1d425371ef866cbb19",
+      "machineText": "Untuk membaca API ini di terminal, jalankan `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewSeparator` dengan nama mana pun di atas.",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewSeparator`, …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:17:34Z"
+    },
+    "fm-description": {
+      "sourceHash": "b45abeb8523c71075f783e29bf907f3e593c8e8e0474421b48ad463c3342f913",
+      "targetHash": "70930c6069a4dfc44502fc6a068f60d9149f1bd7d22198e6fcfb31012d607c2b",
+      "machineHash": "70930c6069a4dfc44502fc6a068f60d9149f1bd7d22198e6fcfb31012d607c2b",
+      "machineText": "Pemisah adalah garis tipis yang membagi konten, baik melintasi kolom maupun di antara elemen yang bersebelahan dalam satu baris. Berikan tinggi satu piksel agar garis membentang melintang, atau lebar satu piksel dan tinggi tertentu agar garis berdiri di antara item.",
+      "status": "machine-translated",
+      "sourcePreview": "A separator is a thin line that divides content, across a column or between neighbours in a row. Giv…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:17:34Z"
+    },
+    "fm-title": {
+      "sourceHash": "be237eda7fff4fd3596647c9665e5ec5f502602c74167b939b587a2abcbda156",
+      "targetHash": "88ffa7bea5ecb9852aa740dccc3c19cf9acee148bc05505e1e6d8be7280de794",
+      "machineHash": "88ffa7bea5ecb9852aa740dccc3c19cf9acee148bc05505e1e6d8be7280de794",
+      "machineText": "Pemisah",
+      "status": "machine-translated",
+      "sourcePreview": "Separator",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:17:34Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "377d6cf85e5c1ad3660ccea71c3c7c473df3c2d73540f20d6ed0056000d39591",
+      "targetHash": "c727d31fbc59dc885d3535d86b50a911025923a0656bbab36a2fd53480ae05b7",
+      "machineHash": "c727d31fbc59dc885d3535d86b50a911025923a0656bbab36a2fd53480ae05b7",
+      "machineText": "Judul dan slogan, garis horizontal, lalu tiga tautan di bawahnya—Docs, Source, dan Blog—yang dipisahkan oleh garis vertikal pendek",
+      "status": "machine-translated",
+      "sourcePreview": "A heading and tagline, a horizontal line, and below it three links, Docs, Source and Blog, divided b…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:17:34Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "377d6cf85e5c1ad3660ccea71c3c7c473df3c2d73540f20d6ed0056000d39591",
+      "targetHash": "c727d31fbc59dc885d3535d86b50a911025923a0656bbab36a2fd53480ae05b7",
+      "machineHash": "c727d31fbc59dc885d3535d86b50a911025923a0656bbab36a2fd53480ae05b7",
+      "machineText": "Judul dan slogan, garis horizontal, lalu tiga tautan di bawahnya—Docs, Source, dan Blog—yang dipisahkan oleh garis vertikal pendek",
+      "status": "machine-translated",
+      "sourcePreview": "A heading and tagline, a horizontal line, and below it three links, Docs, Source and Blog, divided b…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:17:34Z"
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "ab2b1700a4fb81fbd719",
+  "sourceFile": "experimental/fluidui/reference/components/label.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "zh-tw",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "38a5716e46c9a1227975a23700bd666df5311decf8c21788f5b5b3e04dadb030",
+      "machineHash": "38a5716e46c9a1227975a23700bd666df5311decf8c21788f5b5b3e04dadb030",
+      "machineText": "範例",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:15:15Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "86cafaad17ae34560e40e12adb9722b07ea8b2b72915c0605c7013176826d240",
+      "machineHash": "86cafaad17ae34560e40e12adb9722b07ea8b2b72915c0605c7013176826d240",
+      "machineText": "以下程式碼繪製了上圖。它會傳回 `Element`，您可以將其放在視窗樹中任何接受此類元素的位置。",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:15:15Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:15:15Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "7183f31246d9beaf3fac56fd8bae4d502532c483870ec6936955e410de014058",
+      "targetHash": "7183f31246d9beaf3fac56fd8bae4d502532c483870ec6936955e410de014058",
+      "machineHash": "7183f31246d9beaf3fac56fd8bae4d502532c483870ec6936955e410de014058",
+      "machineText": "NewLabel",
+      "status": "machine-translated",
+      "sourcePreview": "NewLabel",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:15:15Z"
+    },
+    "b0005-heading-01": {
+      "sourceHash": "d141b551814ce467d631823c77a57cb691b4d59fbbe11236cbcc7e89254f3a8e",
+      "targetHash": "d141b551814ce467d631823c77a57cb691b4d59fbbe11236cbcc7e89254f3a8e",
+      "machineHash": "d141b551814ce467d631823c77a57cb691b4d59fbbe11236cbcc7e89254f3a8e",
+      "machineText": "Element.For",
+      "status": "machine-translated",
+      "sourcePreview": "Element.For",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:15:15Z"
+    },
+    "b0006-text-01": {
+      "sourceHash": "74164e8ea205b70e011bc80e23111219773b104c6013ee11a97d2eb5da82fbf0",
+      "targetHash": "934f82334f8520b78dcabfcfaa3505fc5bc2eb6a5c520590615f9cd28d07d69f",
+      "machineHash": "934f82334f8520b78dcabfcfaa3505fc5bc2eb6a5c520590615f9cd28d07d69f",
+      "machineText": "For 會讓 Label 成為指定 ID 控制項的標題：按下標籤會使控制項取得焦點；若控制項是 Checkbox、Switch、Radio 或 Toggle，還會將其啟用，效果如同按一下控制項本身。",
+      "status": "machine-translated",
+      "sourcePreview": "For makes a Label act as the caption of the control with the given ID: pressing the label focuses th…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:15:15Z"
+    },
+    "b0007-text-01": {
+      "sourceHash": "ca8bfb94027d7f9c1730ff43d7147a15cb7a5fe5682c76456e7ac212887b388f",
+      "targetHash": "9826f227a008bdb93ecdd91106a9a3730186cf1b93bf04a55314d89a424c85fa",
+      "machineHash": "9826f227a008bdb93ecdd91106a9a3730186cf1b93bf04a55314d89a424c85fa",
+      "machineText": "若要在終端機中閱讀此 API，請執行 `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewLabel`，並使用上述任一名稱。",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewLabel`, with…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:15:15Z"
+    },
+    "fm-description": {
+      "sourceHash": "b7802a0593783e302aabd222ab3abd283cd966c299da1577da52f8749b14125f",
+      "targetHash": "d2d2207ae3942e09b495a07da4406d429e0f3c309e01696fcb1e1c99268f0e3c",
+      "machineHash": "d2d2207ae3942e09b495a07da4406d429e0f3c309e01696fcb1e1c99268f0e3c",
+      "machineText": "標籤是控制項的可見名稱。使用 For 將標籤與控制項連結後，按一下標籤會使控制項取得焦點，並將該標籤設為控制項的無障礙名稱。",
+      "status": "machine-translated",
+      "sourcePreview": "A label is the visible name of a control. Linking it with For makes a click on the label focus the c…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:15:15Z"
+    },
+    "fm-title": {
+      "sourceHash": "0e66373f45dcf3dd656151e519f7ee5e3d558d9c22cb87df339bbdd2b6c6a3c1",
+      "targetHash": "9b423a3fa339d3d721594c06a90c6d1ee031496b599887bcb24a8d3559cd7495",
+      "machineHash": "9b423a3fa339d3d721594c06a90c6d1ee031496b599887bcb24a8d3559cd7495",
+      "machineText": "標籤",
+      "status": "machine-translated",
+      "sourcePreview": "Label",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:15:15Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "b235b2309b806b874c8b09b2b5a0fe892f912407c2ee8a69f2dfa82fd24c0379",
+      "targetHash": "f52c97f389777144224be1146c33b1c36883c96e955f5e4f6aa0138ca0605163",
+      "machineHash": "f52c97f389777144224be1146c33b1c36883c96e955f5e4f6aa0138ca0605163",
+      "machineText": "空白文字輸入框上方的「電子郵件地址」標籤，輸入框的預留位置文字為 name@example.com",
+      "status": "machine-translated",
+      "sourcePreview": "The label Email address above an empty text input with the placeholder name@example.com",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:15:15Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "b235b2309b806b874c8b09b2b5a0fe892f912407c2ee8a69f2dfa82fd24c0379",
+      "targetHash": "f52c97f389777144224be1146c33b1c36883c96e955f5e4f6aa0138ca0605163",
+      "machineHash": "f52c97f389777144224be1146c33b1c36883c96e955f5e4f6aa0138ca0605163",
+      "machineText": "空白文字輸入框上方的「電子郵件地址」標籤，輸入框的預留位置文字為 name@example.com",
+      "status": "machine-translated",
+      "sourcePreview": "The label Email address above an empty text input with the placeholder name@example.com",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:15:15Z"
+    }
+  }
+}

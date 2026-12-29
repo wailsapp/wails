@@ -1,0 +1,91 @@
+## no input
+error: --input is required
+## unsupported
+error: unsupported file type: .zip
+## app no identity
+error: --identity is required for macOS signing (set via `wails3 setup` or --identity flag)
+## app
+xattr -cr A.app
+codesign --force --deep --sign Developer ID: T --entitlements e.plist --options runtime A.app
+codesign --verify --deep --strict A.app
+error: <nil>
+## app xattr fails
+xattr -cr A.app
+error: could not clear bundle metadata before signing: exit status 1: 
+## app codesign fails
+xattr -cr A.app
+codesign --force --deep --sign Developer ID: T A.app
+error: codesign failed (if Finder metadata is reattached, move the bundle to an unsynced directory): exit status 1
+## app notarize without profile
+xattr -cr A.app
+codesign --force --deep --sign Developer ID: T --options runtime A.app
+codesign --verify --deep --strict A.app
+error: --keychain-profile is required for notarization (set via `wails3 setup` or --keychain-profile flag)
+## app notarize
+xattr -cr A.app
+codesign --force --deep --sign Developer ID: T --options runtime A.app
+codesign --verify --deep --strict A.app
+xcrun notarytool submit <tmp>/application.zip --keychain-profile p --wait
+error: <nil>
+## app notarize rejected
+xattr -cr A.app
+codesign --force --deep --sign Developer ID: T --options runtime A.app
+codesign --verify --deep --strict A.app
+xcrun notarytool submit <tmp>/application.zip --keychain-profile p --wait
+error: notarization failed: exit status 1: denied
+## app staple fails
+xattr -cr A.app
+codesign --force --deep --sign Developer ID: T --options runtime A.app
+codesign --verify --deep --strict A.app
+xcrun notarytool submit <tmp>/application.zip --keychain-profile p --wait
+error: stapling failed: assert.AnError general error for testing
+## dmg staple fails
+codesign --force --sign Developer ID: T a.dmg
+xcrun notarytool submit a.dmg --keychain-profile p --wait
+error: disk image stapling failed: assert.AnError general error for testing
+## dmg no identity
+error: --identity is required for macOS disk image signing (set via `wails3 setup` or --identity flag)
+## dmg
+codesign --force --sign Developer ID: T a.dmg
+error: <nil>
+## dmg codesign fails
+codesign --force --sign Developer ID: T a.dmg
+error: codesign disk image failed: exit status 1
+## dmg notarize without profile
+codesign --force --sign Developer ID: T a.dmg
+error: --keychain-profile is required for notarization (set via `wails3 setup` or --keychain-profile flag)
+## dmg notarize
+codesign --force --sign Developer ID: T a.dmg
+xcrun notarytool submit a.dmg --keychain-profile p --wait
+error: <nil>
+## dmg notarize rejected
+codesign --force --sign Developer ID: T a.dmg
+xcrun notarytool submit a.dmg --keychain-profile p --wait
+error: notarization failed: exit status 1: denied
+## deb no key
+error: no PGP signing key found for DEB signing — configure linux.signing in wails.yaml, pass --pgp-key, or run `wails3 setup` / `wails3 setup signing`
+## deb key id
+dpkg-sig -k ABCD --sign builder a.deb
+error: <nil>
+## deb password and role
+dpkg-sig -k ABCD --sign origin --gpg-options --batch --passphrase pw a.deb
+error: <nil>
+## deb dpkg-sig fails
+dpkg-sig -k ABCD --sign builder a.deb
+error: dpkg-sig not found - please install dpkg-sig or use a Linux system
+## rpm no key
+error: no PGP signing key found for RPM signing — configure linux.signing in wails.yaml, pass --pgp-key, or run `wails3 setup` / `wails3 setup signing`
+## rpm key id
+rpmsign --addsign a.rpm
+error: <nil>
+## rpm no password
+rpmsign --addsign a.rpm
+error: <nil>
+## rpm fails
+rpmsign --addsign a.rpm
+error: rpmsign failed: exit status 1
+## windows no certificate
+error: either --certificate or --thumbprint is required for Windows signing
+## binary mac direct
+codesign --force --sign Developer ID: T --entitlements e.plist --options runtime bin
+error: <nil>

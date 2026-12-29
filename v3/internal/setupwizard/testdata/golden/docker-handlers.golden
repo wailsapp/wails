@@ -1,0 +1,111 @@
+[not installed]
+200 application/json
+{
+  "reason": "not_installed",
+  "started": false,
+  "status": {
+    "installed": false,
+    "running": false,
+    "imageBuilt": false,
+    "imageName": "ghcr.io/wailsapp/wails-cross",
+    "updateAvailable": false,
+    "pullProgress": 0,
+    "pullStatus": "idle"
+  }
+}
+[not running]
+200 application/json
+{
+  "reason": "not_running",
+  "started": false,
+  "status": {
+    "installed": true,
+    "running": false,
+    "version": "2",
+    "imageBuilt": false,
+    "imageName": "ghcr.io/wailsapp/wails-cross",
+    "updateAvailable": false,
+    "pullProgress": 0,
+    "pullStatus": "idle"
+  }
+}
+[already built]
+200 application/json
+{
+  "reason": "already_built",
+  "started": false,
+  "status": {
+    "installed": true,
+    "running": true,
+    "version": "27.0.1",
+    "imageBuilt": true,
+    "imageName": "ghcr.io/wailsapp/wails-cross",
+    "imageSize": "1.2GB",
+    "imageVersion": "v9",
+    "sdkVersion": "14.5",
+    "updateAvailable": false,
+    "pullProgress": 0,
+    "pullStatus": "idle"
+  }
+}
+[status]
+200 application/json
+{
+  "installed": true,
+  "running": true,
+  "version": "27.0.1",
+  "imageBuilt": true,
+  "imageName": "ghcr.io/wailsapp/wails-cross",
+  "imageSize": "1.2GB",
+  "imageVersion": "v9",
+  "sdkVersion": "14.5",
+  "updateAvailable": false,
+  "pullProgress": 0,
+  "pullStatus": "idle"
+}
+[build with GET]
+405 text/plain
+Method not allowed
+[build]
+200 application/json
+{
+  "status": "started"
+}
+[status after build]
+200 application/json
+{
+  "installed": true,
+  "running": true,
+  "version": "27.0.1",
+  "imageBuilt": true,
+  "imageName": "ghcr.io/wailsapp/wails-cross",
+  "imageSize": "1.2GB",
+  "imageVersion": "v9",
+  "sdkVersion": "14.5",
+  "updateAvailable": false,
+  "pullProgress": 100,
+  "pullMessage": "Complete",
+  "pullStatus": "complete"
+}
+[logs]
+200 text/plain
+latest: Pulling from x
+done
+[stream after build]
+200 text/event-stream
+data: {"installed":true,"running":true,"version":"27.0.1","imageBuilt":true,"imageName":"ghcr.io/wailsapp/wails-cross","imageSize":"1.2GB","imageVersion":"v9","sdkVersion":"14.5","updateAvailable":false,"pullProgress":100,"pullMessage":"Complete","pullStatus":"complete"}
+[background start]
+200 application/json
+{
+  "started": true,
+  "status": {
+    "installed": true,
+    "running": true,
+    "version": "2",
+    "imageBuilt": false,
+    "imageName": "ghcr.io/wailsapp/wails-cross",
+    "updateAvailable": false,
+    "pullProgress": 0,
+    "pullStatus": "idle"
+  }
+}

@@ -1,0 +1,119 @@
+[missing]
+{
+  "name": "npm",
+  "installed": false,
+  "status": "not_installed",
+  "required": false,
+  "message": "Required for frontend development",
+  "installCommand": "Install Node.js from https://nodejs.org/",
+  "helpUrl": "https://nodejs.org/",
+  "imageBuilt": false
+}
+{
+  "name": "docker",
+  "installed": false,
+  "status": "not_installed",
+  "required": false,
+  "message": "Enables cross-platform builds",
+  "installCommand": "Install Docker from https://docs.docker.com/get-docker/",
+  "helpUrl": "https://docs.docker.com/get-docker/",
+  "imageBuilt": false
+}
+{
+  "installed": false,
+  "running": false,
+  "imageBuilt": false,
+  "imageName": "ghcr.io/wailsapp/wails-cross",
+  "updateAvailable": false,
+  "pullProgress": 0,
+  "pullStatus": "idle"
+}
+[old npm, daemon down]
+{
+  "name": "npm",
+  "installed": true,
+  "version": "6.0.0",
+  "status": "needs_update",
+  "required": false,
+  "message": "npm 7.0.0 or higher recommended",
+  "helpUrl": "https://nodejs.org/",
+  "imageBuilt": false
+}
+{
+  "name": "docker",
+  "installed": true,
+  "version": "1.0",
+  "status": "installed",
+  "required": false,
+  "message": "Start Docker to enable cross-compilation",
+  "imageBuilt": false
+}
+{
+  "installed": true,
+  "running": false,
+  "version": "1.0",
+  "imageBuilt": false,
+  "imageName": "ghcr.io/wailsapp/wails-cross",
+  "updateAvailable": false,
+  "pullProgress": 0,
+  "pullStatus": "idle"
+}
+[current, image built]
+{
+  "name": "npm",
+  "installed": true,
+  "version": "10.0.0",
+  "status": "installed",
+  "required": false,
+  "imageBuilt": false
+}
+{
+  "name": "docker",
+  "installed": true,
+  "version": "27.0.1",
+  "status": "installed",
+  "required": false,
+  "message": "Cross-compilation ready",
+  "imageBuilt": true
+}
+{
+  "installed": true,
+  "running": true,
+  "version": "27.0.1",
+  "imageBuilt": true,
+  "imageName": "ghcr.io/wailsapp/wails-cross",
+  "imageSize": "1.2GB",
+  "imageVersion": "v9",
+  "sdkVersion": "14.5",
+  "updateAvailable": false,
+  "pullProgress": 0,
+  "pullStatus": "idle"
+}
+[image absent]
+{
+  "name": "npm",
+  "installed": true,
+  "version": "7",
+  "status": "installed",
+  "required": false,
+  "imageBuilt": false
+}
+{
+  "name": "docker",
+  "installed": true,
+  "version": "1.0",
+  "status": "installed",
+  "required": false,
+  "message": "Run 'wails3 task setup:docker' to build cross-compilation image",
+  "imageBuilt": false
+}
+{
+  "installed": true,
+  "running": true,
+  "version": "1.0",
+  "imageBuilt": true,
+  "imageName": "ghcr.io/wailsapp/wails-cross",
+  "updateAvailable": false,
+  "pullProgress": 0,
+  "pullStatus": "idle"
+}

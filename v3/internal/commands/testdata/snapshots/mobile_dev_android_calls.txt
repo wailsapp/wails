@@ -1,0 +1,8 @@
+adb -s phone shell getprop ro.product.cpu.abilist
+adb -s phone install -r <stage>/app.apk
+adb -s phone reverse --no-rebind tcp:5173 tcp:5173
+adb -s phone reverse --no-rebind tcp:<ready-port> tcp:<ready-port>
+adb -s phone shell am start -S -n com.example.char/com.wails.app.MainActivity --es WAILS_INTERNAL_DEV_READY_URL http://127.0.0.1:<port>/ready --es WAILS_INTERNAL_DEV_READY_TOKEN <token> --es FRONTEND_DEVSERVER_URL http://127.0.0.1:5173 --es WAILS_VITE_PORT 5173
+adb -s phone shell am force-stop com.example.char
+adb -s phone reverse --remove tcp:5173
+adb -s phone reverse --remove tcp:<ready-port>

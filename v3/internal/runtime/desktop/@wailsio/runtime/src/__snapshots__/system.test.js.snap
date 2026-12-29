@@ -1,0 +1,42 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`environment predicates > android 1`] = `
+[
+  "IsAndroid",
+  "IsMobile",
+]
+`;
+
+exports[`environment predicates > darwin/arm64 1`] = `
+[
+  "IsMac",
+  "IsDesktop",
+  "IsARM64",
+]
+`;
+
+exports[`environment predicates > ios 1`] = `
+[
+  "IsIOS",
+  "IsMobile",
+]
+`;
+
+exports[`environment predicates > linux/arm 1`] = `
+[
+  "IsLinux",
+  "IsDesktop",
+  "IsARM",
+]
+`;
+
+exports[`environment predicates > no environment 1`] = `[]`;
+
+exports[`environment predicates > windows/amd64 debug 1`] = `
+[
+  "IsWindows",
+  "IsDesktop",
+  "IsAMD64",
+  "IsDebug",
+]
+`;

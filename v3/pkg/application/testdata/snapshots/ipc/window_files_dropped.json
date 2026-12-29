@@ -1,0 +1,12 @@
+[
+  {
+    "name": "FilesDropped",
+    "method": 50,
+    "args": "{\"filenames\":[\"a.txt\"],\"x\":5,\"y\":6,\"elementDetails\":{\"id\":\"zone\",\"classList\":[\"c\"],\"attributes\":{\"k\":\"v\"}}}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {}
+    }
+  }
+]

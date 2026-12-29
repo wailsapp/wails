@@ -1,0 +1,40 @@
+{
+  "eventTransports": 1,
+  "keyBindings": [
+    "Shift+A"
+  ],
+  "reports": [
+    "error: invalid keybinding: 'bogus' is not a valid modifier"
+  ],
+  "served": {
+    "GET /file": {
+      "asset": true,
+      "middleware": "yes",
+      "status": 200
+    },
+    "GET /wails/custom.js": {
+      "middleware": "yes",
+      "status": 404
+    },
+    "GET /wails/eventpayload/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {
+      "middleware": "yes",
+      "status": 404
+    },
+    "GET /wails/eventpayload/short": {
+      "middleware": "yes",
+      "status": 404
+    },
+    "GET /wails/runtime.js": {
+      "middleware": "yes",
+      "status": 200
+    },
+    "GET /wails/transport.js": {
+      "middleware": "yes",
+      "status": 200
+    },
+    "POST /wails/eventpayload/short": {
+      "middleware": "yes",
+      "status": 405
+    }
+  }
+}

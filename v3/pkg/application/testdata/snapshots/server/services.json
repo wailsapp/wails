@@ -1,0 +1,34 @@
+{
+  "autostart": {
+    "disable": "autostart is not supported on this platform",
+    "enable": "autostart is not supported on this platform",
+    "isEnabled": "false autostart is not supported on this platform",
+    "isNotSupportedErr": true,
+    "status": "{Enabled:false Path: Strategy:} autostart is not supported on this platform"
+  },
+  "clipboard": "SetText=false Text=\"\",false",
+  "globalShortcut": {
+    "registerAfterStart": "failed to register global shortcut \"Ctrl+Shift+L\": global shortcuts are not supported on this platform",
+    "registerBeforeStart": "<nil>",
+    "registeredAfterStart": false,
+    "registeredBeforeStart": true,
+    "unregisterAll": "<nil>"
+  },
+  "logs": [
+    "error: failed to register global shortcut \"Ctrl+Shift+K\": global shortcuts are not supported on this platform"
+  ],
+  "messageDialogButtonClicked": false,
+  "openFile": "\"\" file dialogs not available in server mode",
+  "openFiles": "0 file dialogs not available in server mode",
+  "saveFile": "\"\" file dialogs not available in server mode",
+  "singleInstance": {
+    "acquireFirst": "<nil>",
+    "acquireSecond": "<nil>",
+    "notify": "single instance not supported in server mode"
+  },
+  "systemTray": {
+    "bounds": "<nil> system tray not available in server mode",
+    "positionWindow": "system tray not available in server mode",
+    "screen": "<nil> system tray not available in server mode"
+  }
+}
