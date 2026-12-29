@@ -92,11 +92,13 @@ func NewWindow(appoptions *options.App, debug bool, devtoolsEnabled bool) *Windo
 	C.webkit_user_script_unref(guard)
 	C.free(unsafe.Pointer(guardSource))
 
-	shimSource := C.CString(requestBodyShimJS)
-	shim := C.webkit_user_script_new(shimSource, C.WEBKIT_USER_CONTENT_INJECT_ALL_FRAMES, C.WEBKIT_USER_SCRIPT_INJECT_AT_DOCUMENT_START, nil, nil)
-	C.webkit_user_content_manager_add_script(result.cWebKitUserContentManager(), shim)
-	C.webkit_user_script_unref(shim)
-	C.free(unsafe.Pointer(shimSource))
+	if useRequestBodyShim {
+		shimSource := C.CString(requestBodyShimJS)
+		shim := C.webkit_user_script_new(shimSource, C.WEBKIT_USER_CONTENT_INJECT_ALL_FRAMES, C.WEBKIT_USER_SCRIPT_INJECT_AT_DOCUMENT_START, nil, nil)
+		C.webkit_user_content_manager_add_script(result.cWebKitUserContentManager(), shim)
+		C.webkit_user_script_unref(shim)
+		C.free(unsafe.Pointer(shimSource))
+	}
 
 	external := C.CString("external")
 	defer C.free(unsafe.Pointer(external))

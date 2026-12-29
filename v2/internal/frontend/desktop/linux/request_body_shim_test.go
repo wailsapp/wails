@@ -17,87 +17,168 @@ func TestRequestBodyShim(t *testing.T) {
 const vm = require('vm');
 const assert = require('assert');
 const shim = ` + strconv.Quote(requestBodyShimJS) + `;
+const base = 'wails://wails/';
 
-const sent = [];
-class XHR extends EventTarget {
- open() { this.headers = {}; }
- setRequestHeader(name, value) { this.headers[name] = value; }
- send(body) { sent.push({body, headers: this.headers}); }
- abort() {}
+// Req remembers what its body was made from, which Request itself hides.
+class Req extends Request {
+ constructor(input, init) {
+  super(typeof input === 'string' ? new URL(input, base) : input, init);
+  this.source = init && init.body != null ? init.body : input instanceof Req ? input.source : undefined;
+ }
 }
 // Node has no ProgressEvent.
 class ProgressEvent extends Event {}
-let fetched;
-const base = 'wails://wails/';
-class Req extends Request {
- constructor(input, init) { super(typeof input === 'string' ? new URL(input, base) : input, init); }
+
+// "foreign" gives the shim different constructors from the ones that made the
+// bodies, as when a same-origin frame passes its own objects to this window.
+function setup(foreign) {
+ const env = {sent: [], fetched: null};
+ env.XHR = class extends EventTarget {
+  open(method) { this.method = method; this.headers = {}; }
+  setRequestHeader(name, value) { this.headers[name] = value; }
+  send(body) { env.sent.push({body, headers: this.headers}); }
+  abort() {}
+ };
+ env.window = {
+  location: {href: base},
+  document: {baseURI: base},
+  XMLHttpRequest: env.XHR,
+  fetch: async (input, init) => { env.fetched = {input, init}; },
+ };
+ const sub = (type) => foreign ? class extends type {} : type;
+ vm.runInNewContext(shim, {window: env.window, URL, Blob: sub(Blob), FormData: sub(FormData), Request: sub(Req), Response, Headers, WeakMap, DOMException, ProgressEvent});
+ env.body = () => env.fetched.init && env.fetched.init.body != null ? env.fetched.init.body : env.fetched.input.source;
+ env.outgoing = () => new Req(env.fetched.input, env.fetched.init);
+ return env;
 }
-const window = {location: {href: base}, XMLHttpRequest: XHR, fetch: async (input, init) => { fetched = {input, init}; }};
-vm.runInNewContext(shim, {window, URL, Blob, FormData, Response, Headers, Request: Req, WeakMap, DOMException, ProgressEvent});
 
 const form = () => { const f = new FormData(); f.append('note', 'spike'); f.append('file', new Blob(['abc']), 'a.bin'); return f; };
+const textForm = () => { const f = new FormData(); f.append('note', 'spike'); return f; };
+const unfilledForm = () => { const f = textForm(); f.append('file', new Blob([]), ''); return f; };
+const blob = () => new Blob(['abc'], {type: 'text/x-probe'});
 const text = (bytes) => Buffer.from(bytes).toString();
 const tick = () => new Promise((resolve) => setTimeout(resolve, 20));
+const buffered = (bytes) => assert.equal(Object.prototype.toString.call(bytes), '[object ArrayBuffer]', 'body was not buffered');
 const checkForm = (bytes, type) => {
- assert.ok(bytes instanceof ArrayBuffer, 'body was not buffered');
+ buffered(bytes);
  assert.ok(type.startsWith('multipart/form-data; boundary='), type);
  assert.ok(text(bytes).includes(type.split('boundary=')[1]));
  assert.ok(text(bytes).includes('filename="a.bin"') && text(bytes).includes('abc'));
 };
+const checkFetch = async (env) => checkForm(env.body(), env.outgoing().headers.get('content-type'));
+
+const cases = {
+ async 'fetch FormData, as it was at call time'(env) {
+  const body = form();
+  const done = env.window.fetch('/upload', {method: 'POST', body});
+  body.append('late', 'change');
+  await done;
+  await checkFetch(env);
+  assert.ok(!text(env.body()).includes('late'));
+ },
+ async 'fetch Blob'(env) {
+  await env.window.fetch('/upload', {method: 'POST', body: blob()});
+  buffered(env.body());
+  assert.equal(text(env.body()), 'abc');
+  assert.equal(env.outgoing().headers.get('content-type'), 'text/x-probe');
+ },
+ async 'fetch Request with FormData'(env) {
+  await env.window.fetch(new Req('/upload', {method: 'POST', body: form()}));
+  await checkFetch(env);
+ },
+ async 'relative URL follows baseURI, not location'(env) {
+  env.window.location.href = 'about:srcdoc';
+  await env.window.fetch('/upload', {method: 'POST', body: blob()});
+  buffered(env.body());
+  env.window.location.href = base;
+  env.window.document.baseURI = 'https://example.com/';
+  const init = {method: 'POST', body: blob()};
+  await env.window.fetch('/upload', init);
+  assert.strictEqual(env.fetched.init, init);
+ },
+ async 'init can override a Request method with GET'(env) {
+  await env.window.fetch(new Req('/upload', {method: 'POST'}), {method: 'GET'});
+  assert.equal(env.outgoing().method, 'GET');
+ },
+ async 'init is read at call time'(env) {
+  const init = {method: 'POST', body: blob()};
+  const done = env.window.fetch('/upload', init);
+  init.method = 'PUT';
+  await done;
+  assert.equal(env.outgoing().method, 'POST');
+ },
+ async 'Request without a body gains none'(env) {
+  await env.window.fetch(new Req('/upload', {method: 'POST'}));
+  assert.equal(env.outgoing().body, null);
+ },
+ async 'text, unfilled file inputs and other schemes are left alone'(env) {
+  for (const [url, body] of [['/upload', textForm()], ['/upload', unfilledForm()], ['https://example.com/upload', form()]]) {
+   const init = {method: 'POST', body};
+   await env.window.fetch(url, init);
+   assert.strictEqual(env.fetched.init, init);
+   const xhr = new env.XHR();
+   xhr.open('POST', url, false);
+   xhr.send(body);
+   assert.strictEqual(env.sent.pop().body, body);
+  }
+ },
+ async 'XHR FormData'(env) {
+  const xhr = new env.XHR();
+  xhr.open('POST', '/upload');
+  xhr.send(form());
+  assert.throws(() => xhr.send('again'), {name: 'InvalidStateError'});
+  await tick();
+  assert.equal(env.sent.length, 1);
+  checkForm(env.sent[0].body, env.sent[0].headers['Content-Type']);
+ },
+ async 'XHR Blob keeps the caller content type'(env) {
+  const xhr = new env.XHR();
+  xhr.open('POST', '/upload');
+  xhr.setRequestHeader('content-type', 'text/custom');
+  xhr.send(blob());
+  await tick();
+  assert.deepEqual(env.sent[0].headers, {'content-type': 'text/custom'});
+  buffered(env.sent[0].body);
+ },
+ async 'XHR abort while reading'(env) {
+  const events = [];
+  const xhr = new env.XHR();
+  xhr.addEventListener('abort', () => events.push('abort'));
+  xhr.addEventListener('loadend', () => events.push('loadend'));
+  xhr.open('POST', '/upload');
+  xhr.send(form());
+  xhr.abort();
+  await tick();
+  assert.equal(env.sent.length, 0);
+  assert.deepEqual(events, ['abort', 'loadend']);
+ },
+ async 'synchronous XHR with a Blob throws'(env) {
+  const xhr = new env.XHR();
+  xhr.open('POST', '/upload', false);
+  assert.throws(() => xhr.send(blob()), {name: 'NotSupportedError'});
+ },
+ async 'GET ignores a Blob passed to send'(env) {
+  const xhr = new env.XHR();
+  xhr.open('get', '/upload', false);
+  xhr.send(blob());
+  assert.equal(env.sent.length, 1);
+ },
+};
 
 (async () => {
- const body = form();
- const done = window.fetch('/upload', {method: 'POST', body});
- body.append('late', 'change');
- await done;
- checkForm(fetched.init.body, fetched.init.headers.get('content-type'));
- assert.ok(!text(fetched.init.body).includes('late'));
-
- await window.fetch('/upload', {method: 'POST', body: new Blob(['abc'], {type: 'text/x-probe'})});
- assert.equal(text(fetched.init.body), 'abc');
- assert.equal(fetched.init.headers.get('content-type'), 'text/x-probe');
-
- await window.fetch(new Req('/upload', {method: 'POST', body: form()}));
- checkForm(await fetched.input.arrayBuffer(), fetched.input.headers.get('content-type'));
-
- const external = {method: 'POST', body: form()};
- await window.fetch('https://example.com/upload', external);
- assert.strictEqual(fetched.init, external);
-
- let xhr = new XHR();
- xhr.open('POST', '/upload');
- xhr.send(form());
- assert.throws(() => xhr.send('again'), {name: 'InvalidStateError'});
- await tick();
- assert.equal(sent.length, 1);
- checkForm(sent[0].body, sent[0].headers['Content-Type']);
-
- xhr.open('POST', '/upload');
- xhr.setRequestHeader('content-type', 'text/custom');
- xhr.send(new Blob(['abc'], {type: 'text/x-probe'}));
- await tick();
- assert.deepEqual(sent[1].headers, {'content-type': 'text/custom'});
- assert.equal(text(sent[1].body), 'abc');
-
- const events = [];
- xhr = new XHR();
- xhr.addEventListener('abort', () => events.push('abort'));
- xhr.addEventListener('loadend', () => events.push('loadend'));
- xhr.open('POST', '/upload');
- xhr.send(form());
- xhr.abort();
- await tick();
- assert.equal(sent.length, 2);
- assert.deepEqual(events, ['abort', 'loadend']);
-
- xhr.open('POST', '/upload', false);
- assert.throws(() => xhr.send(form()), {name: 'NotSupportedError'});
-
- const untouched = form();
- xhr.open('POST', 'https://example.com/upload');
- xhr.send(untouched);
- assert.strictEqual(sent[2].body, untouched);
-})().catch((error) => { console.error(error); process.exit(1); });
+ let failed = false;
+ for (const foreign of [false, true]) {
+  for (const [name, run] of Object.entries(cases)) {
+   try {
+    await run(setup(foreign));
+   } catch (error) {
+    failed = true;
+    console.log('case failed: ' + (foreign ? 'other frame: ' : '') + name + ': ' + error.message.split('\n')[0]);
+   }
+  }
+ }
+ process.exit(failed ? 1 : 0);
+})();
 `
 	if output, err := exec.Command(node, "-e", script).CombinedOutput(); err != nil {
 		t.Fatalf("request body shim: %v\n%s", err, output)

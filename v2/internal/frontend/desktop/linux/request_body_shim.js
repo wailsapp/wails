@@ -1,24 +1,37 @@
 // WebKitGTK crashes the whole process when the native side asks for the body of a
-// wails:// request that is backed by a Blob or FormData. Read such bodies into an
-// ArrayBuffer before WebKit sees them. Other schemes and body types are untouched.
+// wails:// request that is backed by a Blob, including one inside FormData. Read
+// such bodies into an ArrayBuffer before WebKit sees them.
 (function () {
     "use strict";
 
     function isWailsURL(url) {
         try {
-            return new URL(url, window.location.href).protocol === "wails:";
+            return new URL(url, window.document.baseURI).protocol === "wails:";
         } catch (_) {
             return false;
         }
     }
 
+    // Not instanceof: the object may come from another frame.
+    function kind(value) {
+        return Object.prototype.toString.call(value).slice(8, -1);
+    }
+
+    // Only bodies backed by a Blob crash. FormData made of text and unfilled file
+    // inputs (an empty file with no name) works natively.
     function needsBuffering(body) {
-        return body instanceof Blob || body instanceof FormData;
+        var type = kind(body);
+        if (type === "FormData") {
+            return Array.from(body.values()).some(function (value) {
+                return typeof value !== "string" && (value.size > 0 || value.name !== "");
+            });
+        }
+        return type === "Blob" || type === "File";
     }
 
     // Must be called synchronously so later changes to a FormData are not sent.
     function encode(body) {
-        if (body instanceof Blob) {
+        if (kind(body) !== "FormData") {
             return {type: body.type, bytes: body.arrayBuffer()};
         }
         var response = new Response(body);
@@ -27,35 +40,29 @@
 
     var originalFetch = window.fetch;
     window.fetch = function (input, init) {
-        var request = input instanceof Request ? input : null;
-        if (!isWailsURL(request ? request.url : String(input))) {
-            return originalFetch.apply(this, arguments);
-        }
-
         var self = this;
-        var body = init ? init.body : null;
+        var request;
+        var affected;
         try {
-            if (needsBuffering(body)) {
-                var headers = new Headers(init.headers || (request ? request.headers : undefined));
-                var encoded = encode(body);
-                if (encoded.type && !headers.has("Content-Type")) {
-                    headers.set("Content-Type", encoded.type);
-                }
-                return encoded.bytes.then(function (bytes) {
-                    return originalFetch.call(self, input, Object.assign({}, init, {body: bytes, headers: headers}));
-                });
+            var isRequest = kind(input) === "Request";
+            var body = init ? init.body : null;
+            affected = needsBuffering(body);
+            // What a Request's body was made from is hidden, so read every one.
+            if (!(affected || (isRequest && body == null)) || !isWailsURL(isRequest ? input.url : input)) {
+                return originalFetch.apply(this, arguments);
             }
-            // A Request built by the caller hides what its body was made from.
-            if (request && body == null && request.method !== "GET" && request.method !== "HEAD") {
-                var pending = new Request(request, init);
-                return pending.clone().arrayBuffer().then(function (bytes) {
-                    return originalFetch.call(self, new Request(pending, {body: bytes}));
-                });
-            }
+            // Applies init now, the way fetch would, including later-changed objects.
+            request = new Request(input, init);
         } catch (error) {
             return Promise.reject(error);
         }
-        return originalFetch.apply(this, arguments);
+        if (request.method === "GET" || request.method === "HEAD") {
+            return originalFetch.call(self, request);
+        }
+        return request.clone().arrayBuffer().then(function (bytes) {
+            var empty = !affected && bytes.byteLength === 0;
+            return originalFetch.call(self, empty ? request : new Request(request, {body: bytes}));
+        });
     };
 
     var proto = window.XMLHttpRequest.prototype;
@@ -68,7 +75,9 @@
     proto.open = function (method, url, async) {
         var result = originalOpen.apply(this, arguments);
         states.set(this, {
-            wails: isWailsURL(String(url)),
+            wails: isWailsURL(url),
+            // send() ignores the body of these.
+            bodyless: /^(get|head)$/i.test(method),
             async: arguments.length < 3 || !!async,
             hasContentType: false,
             pending: false
@@ -96,7 +105,7 @@
         if (state && state.pending) {
             throw new DOMException("send() has already been called", "InvalidStateError");
         }
-        if (!state || !state.wails || !needsBuffering(body)) {
+        if (!state || !state.wails || state.bodyless || !needsBuffering(body)) {
             return originalSend.apply(xhr, arguments);
         }
         if (!state.async) {
