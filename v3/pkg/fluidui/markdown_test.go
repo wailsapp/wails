@@ -648,17 +648,20 @@ func TestMarkdownTablePaintsHeaderAndCells(t *testing.T) {
 // The words of a code span and the spaces between them are in one box, not each in its
 // own. Another span has another box, and so has the part of a span on the next line.
 func TestMarkdownCodeSpansHaveOneBoxEach(t *testing.T) {
+	const text = "Use `pair pack  now` or `pair` `unpack`."
 	for _, test := range []struct {
+		text  string
 		width float64
 		want  []string
 	}{
-		{1000, []string{"pair pack  now", "pair", "unpack"}},
-		{150, []string{"pair ", "pack  now", "pair", "unpack"}},
+		{text, 1000, []string{"pair pack  now", "pair", "unpack"}},
+		{text, 150, []string{"pair ", "pack  now", "pair", "unpack"}},
+		{"Use `pair`**`unpack`**`info x`.", 1000, []string{"pair", "unpack", "info x"}}, // nothing between them
 	} {
 		ui := NewUI()
 		ui.MeasureWidget = func(w *Widget) (float64, float64) { return float64(len(w.Text)) * 10, 20 }
 		bounds := Rect{W: test.width, H: 1000}
-		view, err := ui.AddMarkdownView(MarkdownViewOptions{ID: "code", Text: "Use `pair pack  now` or `pair` `unpack`.", Bounds: bounds})
+		view, err := ui.AddMarkdownView(MarkdownViewOptions{ID: "code", Text: test.text, Bounds: bounds})
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -681,7 +684,7 @@ func TestMarkdownCodeSpansHaveOneBoxEach(t *testing.T) {
 			got = append(got, text)
 		}
 		if !slices.Equal(got, test.want) {
-			t.Errorf("%v wide: the boxes hold %q, want %q", test.width, got, test.want)
+			t.Errorf("%q, %v wide: the boxes hold %q, want %q", test.text, test.width, got, test.want)
 		}
 	}
 }

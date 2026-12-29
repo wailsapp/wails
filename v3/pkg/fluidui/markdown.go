@@ -646,6 +646,7 @@ type markdownRun struct {
 	code      bool
 	html      bool
 	muted     bool
+	span      int // which of the paragraph's spans it is from
 	linkIndex int
 	// clip bounds table cell content in layout coordinates. W <= 0 means the
 	// run paints without an additional cell clip.
@@ -885,6 +886,7 @@ func markdownHeadingMetrics(level int) (size, line float64, weight int) {
 type markdownToken struct {
 	text  string
 	span  markdownInline
+	from  int // the place of span among the others
 	space bool
 	br    bool
 	image bool
@@ -892,7 +894,7 @@ type markdownToken struct {
 
 func markdownTokens(spans []markdownInline) []markdownToken {
 	var tokens []markdownToken
-	for _, span := range spans {
+	for from, span := range spans {
 		if span.image {
 			tokens = append(tokens, markdownToken{span: span, image: true})
 			continue
@@ -913,7 +915,7 @@ func markdownTokens(spans []markdownInline) []markdownToken {
 				if span.code {
 					space = text[:start]
 				}
-				tokens = append(tokens, markdownToken{span: span, space: true, text: space})
+				tokens = append(tokens, markdownToken{span: span, from: from, space: true, text: space})
 				text = text[start:]
 				continue
 			}
@@ -924,7 +926,7 @@ func markdownTokens(spans []markdownInline) []markdownToken {
 			if end == 0 {
 				break
 			}
-			tokens = append(tokens, markdownToken{span: span, text: text[:end]})
+			tokens = append(tokens, markdownToken{span: span, from: from, text: text[:end]})
 			text = text[end:]
 		}
 	}
@@ -1000,7 +1002,7 @@ func (c *markdownLayoutContext) inline(spans []markdownInline, x, y, width, size
 				if run.linkIndex >= 0 && run.linkIndex < len(c.layout.links) {
 					c.layout.links[run.linkIndex].rects = append(c.layout.links[run.linkIndex].rects, Rect{run.x, lineY, run.w, lineHeight})
 				}
-				if run.code && i > 0 && runs[i-1].code {
+				if run.code && i > 0 && runs[i-1].code && runs[i-1].span == run.span {
 					box := &c.layout.boxes[len(c.layout.boxes)-1].rect // the words of a span share one
 					box.W = run.x + run.w - box.X
 				} else if run.code {
@@ -1014,12 +1016,13 @@ func (c *markdownLayoutContext) inline(spans []markdownInline, x, y, width, size
 		hasContent = false
 		nextBreak = markdownBreakHard
 	}
-	add := func(text string, span markdownInline, runWidth float64) {
+	add := func(text string, token markdownToken, runWidth float64) {
+		span := token.span
 		runSize, runWeight, family := markdownRunMetrics(span, size, weight)
 		run := markdownRun{
 			x: cursor, w: runWidth, text: text, size: runSize, weight: runWeight,
 			family: family, italic: span.italic, strike: span.strike, code: span.code,
-			html: span.html, muted: c.muted, linkIndex: span.linkIndex,
+			html: span.html, muted: c.muted, span: token.from, linkIndex: span.linkIndex,
 		}
 		runs = append(runs, run)
 		cursor += runWidth
@@ -1049,7 +1052,7 @@ func (c *markdownLayoutContext) inline(spans []markdownInline, x, y, width, size
 			if hasContent {
 				// Spaces are runs so copied plain text and selection geometry
 				// include the gaps between words.
-				add(token.text, token.span, c.measure(token.text, runSize, runWeight, family))
+				add(token.text, token, c.measure(token.text, runSize, runWeight, family))
 			}
 			continue
 		}
@@ -1068,11 +1071,11 @@ func (c *markdownLayoutContext) inline(spans []markdownInline, x, y, width, size
 					flush()
 					nextBreak = markdownBreakJoin
 				}
-				add(piece, token.span, pieceWidth)
+				add(piece, token, pieceWidth)
 			}
 			continue
 		}
-		add(token.text, token.span, wordWidth)
+		add(token.text, token, wordWidth)
 	}
 	flush()
 	return lineY
