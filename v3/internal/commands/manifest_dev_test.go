@@ -90,6 +90,7 @@ func TestLegacyDevRejectsUnavailablePort(t *testing.T) {
 
 func TestLegacyDevSkipsOccupiedDefaultPort(t *testing.T) {
 	keepDevEnvironment(t)
+	t.Setenv(wailsVitePort, "")
 	t.Chdir(t.TempDir())
 	// If this fails, something else already occupies the port, which serves as well.
 	if listener, err := net.Listen("tcp", fmt.Sprintf("localhost:%d", defaultVitePort)); err == nil {
