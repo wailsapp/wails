@@ -3,6 +3,10 @@ package commands
 import (
 	"context"
 	"errors"
+	"fmt"
+	"go/ast"
+	"go/parser"
+	"maps"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -10,7 +14,9 @@ import (
 	"path/filepath"
 	"reflect"
 	"runtime"
+	"strconv"
 	"strings"
+	"sync"
 	"sync/atomic"
 	"testing"
 	"time"
@@ -19,12 +25,78 @@ import (
 	"github.com/wailsapp/wails/v3/internal/wake/pipeline"
 )
 
-// Each file opens the web windows it is said to, on these lines, and nothing that only
+// thisWails is the packages of Wails that a program can use, and what they import.
+var thisWails = sync.OnceValues(func() (*webWindowSearch, error) {
+	root, err := filepath.Abs(filepath.Join("..", ".."))
+	if err != nil {
+		return nil, err
+	}
+	packages, err := listPackages(context.Background(), root, pipeline.CompileSpec{Package: "pkg/application", TargetOS: "linux", TargetArch: "amd64", CGOEnabled: "0"}, nil)
+	if err != nil {
+		return nil, err
+	}
+	search := newWebWindowSearch(root)
+	search.parse(packages)
+	for _, listed := range packages {
+		_ = search.check(listed)
+	}
+	if len(search.wails) != len(windowNames[applicationPackage])+len(windowNames[updaterPackage]) || search.config == nil {
+		return nil, fmt.Errorf("of %v, Wails has %v", windowNames, search.wails)
+	}
+	return search, nil
+})
+
+// searchProgram checks a program that is written for this Wails. It is the package app, in web.go
+// and beside.go, and the package elsewhere, which uses app. Each file declares what its source
+// says, from line 2 on, and gets the imports it needs.
+func searchProgram(t *testing.T, web, beside, elsewhere string) *webWindowSearch {
+	t.Helper()
+	wails, err := thisWails()
+	if err != nil {
+		t.Fatal(err)
+	}
+	search := *wails
+	search.root, search.packages = t.TempDir(), maps.Clone(wails.packages)
+	parse := func(name, source string) *ast.File {
+		header := "package " + strings.TrimSuffix(path.Base(path.Dir("app/"+name)), "/")
+		for _, from := range []string{"context", "time", applicationPackage, updaterPackage, "example.com/app"} {
+			if used := path.Base(from) + "."; strings.Contains(source, used) && (used != "app." || strings.Contains(name, "/")) {
+				header += "; import " + strconv.Quote(from)
+			}
+		}
+		file, err := parser.ParseFile(search.files, filepath.Join(search.root, filepath.FromSlash(name)), header+"\n"+source, parser.SkipObjectResolution)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return file
+	}
+	const given = `
+var (
+	app             *application.App
+	ctx             context.Context
+	day             time.Duration
+	css, html       string
+	own             updater.WindowHandle
+	small           updater.WindowOptions
+	often           bool
+)
+
+type Look struct{ CSS, HTML string }`
+	for _, listed := range []*listedPackage{
+		{ImportPath: "example.com/app", read: true, files: []*ast.File{parse("given.go", given), parse("web.go", web), parse("beside.go", beside)}},
+		{ImportPath: "example.com/app/elsewhere", read: true, files: []*ast.File{parse("elsewhere/elsewhere.go", elsewhere)}},
+	} {
+		if err := search.check(listed); err != nil {
+			t.Fatal(err)
+		}
+	}
+	return &search
+}
+
+// Each program opens the web windows it is said to, on these lines, and nothing that only
 // looks like one counts.
-func TestWebWindowsInAFile(t *testing.T) {
+func TestWebWindowsOfAProgram(t *testing.T) {
 	const (
-		app     = `import "github.com/wailsapp/wails/v3/pkg/application"` + "\n"
-		update  = `import "github.com/wailsapp/wails/v3/pkg/updater"` + "\n"
 		window  = " opens a web window"
 		updater = " uses the updater's own window, a web page"
 	)
@@ -32,70 +104,74 @@ func TestWebWindowsInAFile(t *testing.T) {
 		name, source string
 		want         []string
 	}{
-		{"options", app + `func f(a *application.App) { a.Window.NewWithOptions(application.WebviewWindowOptions{URL: "/"}) }`, []string{"web.go:3" + window}},
-		{"options in a variable", app + "func f(a *application.App) {\n\toptions := application.WebviewWindowOptions{}\n\ta.Window.NewWithOptions(options)\n}", []string{"web.go:5" + window}},
+		{"options", `func f() { app.Window.NewWithOptions(application.WebviewWindowOptions{URL: "/"}) }`, []string{"web.go:2" + window}},
+		{"options in a variable", "func f() {\n\toptions := application.WebviewWindowOptions{}\n\tapp.Window.NewWithOptions(options)\n}", []string{"web.go:4" + window}},
 		{"no options", `func f() { app.Window.New() }`, []string{"web.go:2" + window}},
-		{"the running application", app + `func f() { application.Get().Window.New() }`, []string{"web.go:3" + window}},
-		{"over several lines", `func f() { app.
-	Window.
-	New().
-	Show() }`, []string{"web.go:4" + window}},
-		{"for a tray", app + `func f() { tray.AttachWindow(app.Window.NewWithOptions(application.WebviewWindowOptions{Hidden: true})) }`, []string{"web.go:3" + window}},
-		{"a manager by another name", app + `func f(windows *application.WindowManager) { windows.NewWithOptions(application.WebviewWindowOptions{}) }`, []string{"web.go:3" + window}},
-		{"the package's function", app + `func f() { application.NewWindow(options) }`, []string{"web.go:3" + window}},
+		{"the running application", `func f() { application.Get().Window.New() }`, []string{"web.go:2" + window}},
+		{"over several lines", "func f() { app.\n\tWindow.\n\tNew().\n\tShow() }", []string{"web.go:4" + window}},
+		{"for a tray", `func f(tray *application.SystemTray) { tray.AttachWindow(app.Window.NewWithOptions(application.WebviewWindowOptions{Hidden: true})) }`, []string{"web.go:2" + window}},
+		{"a manager by another name", `func f(windows *application.WindowManager) { windows.New() }`, []string{"web.go:2" + window}},
+		{"a manager inside something else", "type studio struct{ *application.WindowManager }\n\nfunc f(s studio) { s.New() }", []string{"web.go:4" + window}},
+		{"a manager behind an interface", "type windows interface{ New() *application.WebviewWindow }\n\nfunc f(w windows) { w.New() }", []string{"web.go:4" + window}},
+		{"a manager of some type", "func f[W interface{ New() *application.WebviewWindow }](w W) { w.New() }", []string{"web.go:2" + window}},
+		{"later", "func f() { defer show(app.Window.New) }\n\nfunc show(open func() *application.WebviewWindow) { open() }", []string{"web.go:2" + window}},
+		{"the package's function", `func f(options application.WebviewWindowOptions) { application.NewWindow(options) }`, []string{"web.go:2" + window}},
 		{"the package by another name", `import wails "github.com/wailsapp/wails/v3/pkg/application"` + "\n" + `func f() { wails.NewWindow(wails.WebviewWindowOptions{}) }`, []string{"web.go:3" + window}},
+		{"the package without a name", `import . "github.com/wailsapp/wails/v3/pkg/application"` + "\n" + `func f() { NewWindow(WebviewWindowOptions{}) }`, []string{"web.go:3" + window}},
 		{"two", `func f() { app.Window.New(); app.Window.New() }`, []string{"web.go:2" + window, "web.go:2" + window}},
 
-		{"a native window", app + `func f() { app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{}) }`, nil},
-		{"a window with native content", app + `func f() { app.Window.NewWithOptions(application.WebviewWindowOptions{NativeContent: &application.NativeContentOptions{}}) }`, nil},
-		{"a window with native content, or none", app + `func f() { app.Window.NewWithOptions(application.WebviewWindowOptions{NativeContent: content}) }`, []string{"web.go:3" + window}},
-		{"options in a variable, whatever they are", app + `func f() {
+		{"a native window", `func f() { app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{}) }`, nil},
+		{"a window with native content", `func f() { app.Window.NewWithOptions(application.WebviewWindowOptions{NativeContent: &application.NativeContentOptions{}}) }`, nil},
+		{"a window with native content that has a web window", "func f() {\n\tapp.Window.NewWithOptions(application.WebviewWindowOptions{\n\t\tNativeContent: &application.NativeContentOptions{},\n\t\tName: app.Window.New().Name(),\n\t})\n}", []string{"web.go:5" + window}},
+		{"a window with native content, or none", `func f(content *application.NativeContentOptions) { app.Window.NewWithOptions(application.WebviewWindowOptions{NativeContent: content}) }`, []string{"web.go:2" + window}},
+		{"a window with no native content", `func f() { app.Window.NewWithOptions(application.WebviewWindowOptions{NativeContent: nil}) }`, []string{"web.go:2" + window}},
+		{"options in a variable, whatever they are", `func f() {
 	options := application.WebviewWindowOptions{NativeContent: &application.NativeContentOptions{}}
-	if web {
+	if often {
 		options = application.WebviewWindowOptions{URL: "/"}
 	}
 	app.Window.NewWithOptions(options)
-}`, []string{"web.go:8" + window}},
-		{"a window with no native content", app + `func f() { app.Window.NewWithOptions(application.WebviewWindowOptions{NativeContent: nil}) }`, []string{"web.go:3" + window}},
-		{"other things that are new", app + `func f() { app.Menu.New(); app.SystemTray.New(); dock.NewWithOptions(dock.BadgeOptions{}); window.NewWindow(app, options) }`, nil},
-		{"a window that only macOS has", app + `func f() { app.Window.NewNotchWindow(application.NotchWindowOptions{WindowOptions: application.WebviewWindowOptions{}}) }`, nil},
-		{"another package's function", `import "example.com/application"` + "\n" + `func f() { application.NewWindow(options) }`, nil},
+}`, []string{"web.go:7" + window}},
+		{"other things that are new", `func f() { app.Menu.New(); app.SystemTray.New() }`, nil},
+		{"other things that are new, behind an interface", "type menus interface{ New() *application.Menu }\n\nfunc f(m menus) { m.New() }", nil},
+		{"a window that only macOS has", `func f() { app.Window.NewNotchWindow(application.NotchWindowOptions{WindowOptions: application.WebviewWindowOptions{}}) }`, nil},
+		{"the application's own function", "type studio struct{ Window studios }\n\ntype studios struct{}\n\nfunc (studios) New() {}\n\nfunc NewWindow() { studio{}.Window.New() }\n\nfunc f() { NewWindow() }", nil},
 		{"words", `// app.Window.New()` + "\n" + `const s = "app.Window.New()"`, nil},
 
-		{"updater", update + `func f() { app.Updater.Init(updater.Config{CurrentVersion: "1"}); app.Updater.CheckAndInstall(ctx) }`, []string{"web.go:3" + updater}},
-		{"updater, by the clock", update + `func f() { app.Updater.Init(updater.Config{CheckInterval: day}) }`, []string{"web.go:3" + updater}},
-		{"updater, no window named", update + `func f() { app.Updater.Init(updater.Config{Window: nil, CheckInterval: day}) }`, []string{"web.go:3" + updater}},
-		{"updater, its window changed", update + `func f() { app.Updater.Init(updater.Config{Window: &updater.BuiltinWindow{CSS: css}, CheckInterval: day}) }`, []string{"web.go:3" + updater}},
-		{"updater, never by the clock", update + `func f() { app.Updater.Init(updater.Config{CheckInterval: 0}) }`, nil},
-		{"updater that is only asked", update + `func f() { app.Updater.Init(updater.Config{}); app.Updater.Check(ctx); app.Updater.DownloadAndInstall(ctx) }`, nil},
-		{"updater without a window", update + `func f() { app.Updater.Init(updater.Config{Window: updater.WindowNone, CheckInterval: day}) }`, nil},
-		{"updater with the application's window", update + `func f() { app.Updater.Init(updater.Config{Window: updater.BYOWindow(mine), CheckInterval: day}) }`, nil},
-		{"updater without a window, in a variable", update + "func f() {\n\tvar name, c = \"app\", &updater.Config{Window: updater.WindowNone, CheckInterval: day}\n\tapp.Updater.Init(*c)\n}", nil},
-		{"updater, no window that is set later", update + "func f() {\n\tc := updater.Config{CheckInterval: day}\n\tc.Window = updater.WindowNone\n\tapp.Updater.Init(c)\n}", []string{"web.go:4" + updater}},
-		{"updater, no window that is taken back", update + "func f() {\n\tc := updater.Config{Window: updater.WindowNone, CheckInterval: day}\n\tif shown {\n\t\tc.Window = nil\n\t}\n\tapp.Updater.Init(c)\n}", []string{"web.go:6" + updater}},
-		{"updater, no window that a function takes back", update + "var c = updater.Config{Window: updater.WindowNone, CheckInterval: day}\n\nfunc f() { c.Window, err = chosen() }", []string{"web.go:5" + updater}},
-		{"updater, no window, and the window of something else", update + "func f() {\n\tc := updater.Config{Window: updater.WindowNone, CheckInterval: day}\n\tstudio.Window = window\n\tapp.Updater.Init(c)\n}", nil},
-		{"updater, no window for one of two", update + "func f() {\n\tapp.Updater.Init(updater.Config{Window: updater.WindowNone, CheckInterval: day})\n\tother.Updater.Init(updater.Config{})\n}", []string{"web.go:5" + updater}},
-		{"updater, its window in a variable", update + "func f() {\n\tapp.Updater.Init(updater.Config{Window: window, CheckInterval: day})\n}", []string{"web.go:4" + updater}},
-		{"updater, its window changed in a variable", update + "func f() {\n\twindow := &updater.BuiltinWindow{CSS: css}\n\tapp.Updater.Init(updater.Config{Window: window, CheckInterval: day})\n}", []string{"web.go:5" + updater}},
-		{"updater, its window changed for one without", update + "func f() {\n\tc := without()\n\tc.Window = &updater.BuiltinWindow{CSS: css}\n\tapp.Updater.Init(c)\n}\n\nfunc without() updater.Config { return updater.Config{Window: updater.WindowNone, CheckInterval: day} }", []string{"web.go:5" + updater}},
-		{"updater, declared alone", update + "func f() {\n\tvar a, b updater.Config\n\ta.CheckInterval, a.Window = day, updater.WindowNone\n\tapp.Updater.Init(b)\n}", []string{"web.go:4" + updater}},
-		{"updater, allocated", update + "func f() {\n\tvar c = new(updater.Config)\n\tc.CheckInterval = day\n\tapp.Updater.Init(*c)\n}", []string{"web.go:4" + updater}},
-		{"updater, set up out of sight", update + "type settings struct{ updates updater.Config }\n\nfunc f(s settings) {\n\tapp.Updater.Init(s.updates)\n\tapp.Updater.CheckAndInstall(ctx)\n}", []string{"web.go:7" + updater}},
-		{"updater, by the clock that is set later", update + "func f() {\n\tc := updater.Config{}\n\tif often {\n\t\tc.CheckInterval = hour\n\t}\n\tapp.Updater.Init(c)\n}", []string{"web.go:4" + updater}},
-		{"updater, by the clock that a call sets", update + "func f() {\n\tc := updater.Config{}\n\tc.CheckInterval, err = time.ParseDuration(often)\n\tapp.Updater.Init(c)\n}", []string{"web.go:4" + updater}},
-		{"updater, by the clock that is stopped later", update + "func f() {\n\tc := updater.Config{}\n\tc.CheckInterval = 0\n\tapp.Updater.Init(c)\n}", nil},
-		{"updater, only a comment says no window", update + `func f() { app.Updater.Init(updater.Config{CheckInterval: day}) } // not updater.WindowNone`, []string{"web.go:3" + updater}},
-		{"something else that installs", `func f() { tool.CheckAndInstall(ctx); c.CheckInterval = day }`, nil},
-		{"another configuration", `import "example.com/updater"` + "\n" + `func f() { updater.Start(updater.Config{CheckInterval: day}) }`, nil},
+		{"updater", `func f() { app.Updater.Init(updater.Config{CurrentVersion: "1"}); app.Updater.CheckAndInstall(ctx) }`, []string{"web.go:2" + updater}},
+		{"updater, by the clock", `func f() { app.Updater.Init(updater.Config{CheckInterval: day}) }`, []string{"web.go:2" + updater}},
+		{"updater, in a list", `var all = []*updater.Config{{CheckInterval: day}}`, []string{"web.go:2" + updater}},
+		{"updater, of the application's own type", "type (\n\tupdates updater.Config\n\tsame    = updates\n)\n\nfunc f() { app.Updater.Init(updater.Config(same{CheckInterval: day})) }", []string{"web.go:7" + updater}},
+		{"updater, no window named", `func f() { app.Updater.Init(updater.Config{Window: nil, CheckInterval: day}) }`, []string{"web.go:2" + updater}},
+		{"updater, its window changed", `func f() { app.Updater.Init(updater.Config{Window: &updater.BuiltinWindow{CSS: css}, CheckInterval: day}) }`, []string{"web.go:2" + updater}},
+		{"updater, never by the clock", "const never = 0\n\nfunc f() { app.Updater.Init(updater.Config{CheckInterval: 0}); app.Updater.Init(updater.Config{CheckInterval: never * time.Hour}) }", nil},
+		{"updater that is only asked", `func f() { app.Updater.Init(updater.Config{}); app.Updater.Check(ctx); app.Updater.DownloadAndInstall(ctx) }`, nil},
+		{"updater without a window", `func f() { app.Updater.Init(updater.Config{Window: updater.WindowNone, CheckInterval: day}) }`, nil},
+		{"updater with the application's window", `func f() { app.Updater.Init(updater.Config{Window: updater.BYOWindow(own), CheckInterval: day}) }`, nil},
+		{"updater without a window, in a variable", "func f() {\n\tvar name, c = \"app\", &updater.Config{Window: (updater.WindowNone), CheckInterval: day}\n\tc.CurrentVersion = name\n\tapp.Updater.Init(*c)\n}", nil},
+		{"updater, no window that is set later", "func f() {\n\tc := updater.Config{CheckInterval: day}\n\tc.Window = updater.WindowNone\n\tapp.Updater.Init(c)\n}", []string{"web.go:3" + updater}},
+		{"updater, no window that is taken back", "func f() {\n\tc := updater.Config{Window: updater.WindowNone, CheckInterval: day}\n\tif often {\n\t\tc.Window = nil\n\t}\n\tapp.Updater.Init(c)\n}", []string{"web.go:5" + updater}},
+		{"updater, no window that a function takes back", "var c = updater.Config{Window: updater.WindowNone, CheckInterval: day}\n\nfunc f() (err error) { c.Window, err = chosen(); return }\n\nfunc chosen() (updater.WindowOption, error) { return nil, nil }", []string{"web.go:4" + updater}},
+		{"updater, no window that can be taken back anywhere", "func f(change func(*updater.WindowOption)) {\n\tc := updater.Config{Window: updater.WindowNone, CheckInterval: day}\n\tchange(&c.Window)\n}", []string{"web.go:4" + updater}},
+		{"updater, no window, and the window of something else", "type studio struct{ Window string }\n\nfunc f(s studio) {\n\tapp.Updater.Init(updater.Config{Window: updater.WindowNone, CheckInterval: day})\n\ts.Window = css\n}", nil},
+		{"updater, no window for one of two", "func f(other *application.App) {\n\tapp.Updater.Init(updater.Config{Window: updater.WindowNone, CheckInterval: day})\n\tother.Updater.Init(updater.Config{})\n}", []string{"web.go:4" + updater}},
+		{"updater, its window in a variable", "func f(window updater.WindowOption) {\n\tapp.Updater.Init(updater.Config{Window: window, CheckInterval: day})\n}", []string{"web.go:3" + updater}},
+		{"updater, its window changed in a variable", "func f() {\n\twindow := &updater.BuiltinWindow{CSS: css}\n\tapp.Updater.Init(updater.Config{Window: window, CheckInterval: day})\n}", []string{"web.go:4" + updater}},
+		{"updater, its window changed for one without", "func f() {\n\tc := without()\n\tc.Window = &updater.BuiltinWindow{CSS: css}\n\tapp.Updater.Init(c)\n}\n\nfunc without() updater.Config { return updater.Config{Window: updater.WindowNone, CheckInterval: day} }", []string{"web.go:4" + updater}},
+		{"updater, declared alone", "func f() {\n\tvar a, b updater.Config\n\ta.CheckInterval, a.Window = day, updater.WindowNone\n\tapp.Updater.Init(b)\n}", []string{"web.go:3" + updater}},
+		{"updater, allocated", "func f() {\n\tvar c = new(updater.Config)\n\tc.CheckInterval = day\n\tapp.Updater.Init(*c)\n}", []string{"web.go:3" + updater}},
+		{"updater, set up out of sight", "type settings struct{ updates updater.Config }\n\nfunc f(s settings) {\n\tapp.Updater.Init(s.updates)\n\tapp.Updater.CheckAndInstall(ctx)\n}", []string{"web.go:6" + updater}},
+		{"updater, asked later", "func f() { go do(app.Updater.CheckAndInstall) }\n\nfunc do(install func(context.Context) error) { install(ctx) }", []string{"web.go:2" + updater}},
+		{"updater behind an interface", "type installer interface{ CheckAndInstall(context.Context) error }\n\nfunc f(i installer) { i.CheckAndInstall(ctx) }", []string{"web.go:4" + updater}},
+		{"updater, by the clock that is set later", "func f() {\n\tc := updater.Config{}\n\tif often {\n\t\tc.CheckInterval = time.Hour\n\t}\n\tapp.Updater.Init(c)\n}", []string{"web.go:3" + updater}},
+		{"updater, by the clock that a call sets", "func f() (err error) {\n\tc := updater.Config{}\n\tc.CheckInterval, err = time.ParseDuration(css)\n\tapp.Updater.Init(c)\n\treturn\n}", []string{"web.go:3" + updater}},
+		{"updater, by the clock that is stopped later", "func f() {\n\tc := updater.Config{}\n\tc.CheckInterval = 0\n\tapp.Updater.Init(c)\n}", nil},
+		{"updater, only a comment says no window", `func f() { app.Updater.Init(updater.Config{CheckInterval: day}) } // not updater.WindowNone`, []string{"web.go:2" + updater}},
+		{"something else that installs", "type tool struct{ CheckInterval time.Duration }\n\nfunc (tool) CheckAndInstall() {}\n\nfunc f(t tool) { t.CheckAndInstall(); t.CheckInterval = day }", nil},
+		{"another configuration", "type Config struct {\n\tCheckInterval time.Duration\n\tWindow        updater.WindowOption\n}\n\nvar c = Config{CheckInterval: day}", nil},
 	} {
 		t.Run(test.name, func(t *testing.T) {
-			root := t.TempDir()
-			search := webWindowSearch{root: root}
-			if err := search.read(listedPackage{ImportPath: "example.com/app", Dir: root}, "web.go", []byte("package main\n"+test.source)); err != nil {
-				t.Fatal(err)
-			}
-			if got := search.webWindows(); !reflect.DeepEqual(got, test.want) {
+			if got := searchProgram(t, test.source, "", "").webWindows(); !reflect.DeepEqual(got, test.want) {
 				t.Fatalf("got %q, want %q", got, test.want)
 			}
 		})
@@ -103,58 +179,58 @@ func TestWebWindowsInAFile(t *testing.T) {
 }
 
 // Where FluidUI is part of the program, it draws the updater's window. One with HTML or
-// CSS of its own stays a web page. In a package that speaks of that window, whatever gets
-// HTML or CSS counts, and in another one what is called as it is.
+// CSS of its own stays a web page, however the source comes by it.
 func TestUpdaterWindowsWithFluidUI(t *testing.T) {
 	const page = " makes the updater's window a web page with HTML or CSS"
+	here, there := func(line int) []string { return []string{fmt.Sprint("web.go:", line, page)} }, []string{"elsewhere/elsewhere.go:2" + page}
 	for _, test := range []struct {
-		name, source      string
-		beside, elsewhere string // in another file of the package, and in another package
+		name, web         string // web.go, after an updater that asks by the clock
+		beside, elsewhere string // other files, the second one of another package
 		want              []string
 	}{
-		{name: "as it comes", source: `updater.Config{CheckInterval: day}`, beside: "e.CSS = css"},
-		{name: "another size", source: `updater.Config{Window: &updater.BuiltinWindow{Options: small}, CheckInterval: day}`, elsewhere: "e.CSS = css"},
-		{name: "CSS", source: `updater.Config{Window: &updater.BuiltinWindow{CSS: css}, CheckInterval: day}`, want: []string{"web.go:4" + page}},
-		{name: "HTML", source: `updater.Config{Window: &updater.BuiltinWindow{HTML: html}, CheckInterval: day}`, want: []string{"web.go:4" + page}},
-		{name: "neither", source: "updater.Config{Window: &updater.BuiltinWindow{HTML: \"\", CSS: ``}, CheckInterval: day}"},
-		{name: "never opened", source: `updater.Config{Window: &updater.BuiltinWindow{CSS: css}}`},
-		{name: "CSS set later", source: "updater.Config{CheckInterval: day}\n\twindow := &updater.BuiltinWindow{}\n\twindow.CSS = css\n\tc.Window = window", want: []string{"web.go:6" + page}},
-		{name: "no CSS set later", source: "updater.Config{CheckInterval: day}\n\twindow := &updater.BuiltinWindow{}\n\twindow.CSS = \"\"\n\tc.Window = window"},
-		{name: "CSS set in another file", source: "updater.Config{CheckInterval: day}\n\tupdates := &updater.BuiltinWindow{}", beside: "alias := updates; alias.CSS = css", want: []string{"beside.go:2" + page}},
-		{name: "CSS set in another package", source: "updater.Config{CheckInterval: day}\n\tapp.Updates = &updater.BuiltinWindow{}", elsewhere: "e.CSS, app.Updates.CSS = css, css", want: []string{"elsewhere/elsewhere.go:2" + page}},
-		{name: "CSS set for a parameter", source: "updater.Config{CheckInterval: day}\n}\n\nfunc change(updates *updater.BuiltinWindow) {\n\tupdates.CSS = css", want: []string{"web.go:8" + page}},
-		{name: "CSS of something that has the same name in another package", source: "updater.Config{CheckInterval: day}\n\tupdates := &updater.BuiltinWindow{}", elsewhere: "updates.CSS = css"},
-		{name: "CSS of one in a map", source: "updater.Config{CheckInterval: day}\n\twindows := map[string]*updater.BuiltinWindow{\"updates\": {CSS: css}, \"plain\": {}}\n\tc.Window = windows[\"updates\"]", want: []string{"web.go:5" + page}},
-		{name: "CSS set for one in a map in another package", source: "updater.Config{CheckInterval: day}\n}\n\ntype settings struct{ Windows map[string]*updater.BuiltinWindow }\n\nfunc change() {", elsewhere: "settings.Windows[\"updates\"].CSS, settings.Themes[\"dark\"].CSS = css, css", want: []string{"elsewhere/elsewhere.go:2" + page}},
-		{name: "CSS set for one that a function returns", source: "updater.Config{CheckInterval: day}\n}\n\nfunc (r *registry) All() map[string]*updater.BuiltinWindow {", elsewhere: "r.All()[\"updates\"].CSS, r.Themes()[\"dark\"].CSS = css, css", want: []string{"elsewhere/elsewhere.go:2" + page}},
-		{name: "CSS set under another name", source: "updater.Config{CheckInterval: day}\n}\n\ntype settings struct{ Windows map[string]*updater.BuiltinWindow }\n\nfunc change() {", elsewhere: "window, ok := settings.Windows[\"updates\"]; window.CSS = css; theme := settings.Themes[\"dark\"]; theme.CSS = css", want: []string{"elsewhere/elsewhere.go:2" + page}},
-		{name: "CSS set for what a function returned", source: "updater.Config{CheckInterval: day}\n}\n\nfunc (r *registry) Updates() (*updater.BuiltinWindow, error) {", elsewhere: "var window, err = r.Updates(); window.CSS = css; theme := r.Theme(); theme.CSS = css", want: []string{"elsewhere/elsewhere.go:2" + page}},
-		{name: "CSS set for what else a function returned", source: "updater.Config{CheckInterval: day}\n}\n\nfunc (r *registry) Both() (*updater.BuiltinWindow, *Theme) {", elsewhere: "_, theme := r.Both(); theme.CSS = css; var window, other = r.Both(); other.CSS = css"},
-		{name: "CSS set for each", source: "updater.Config{CheckInterval: day}\n}\n\ntype settings struct{ Windows map[string]*updater.BuiltinWindow }\n\nfunc change() {", elsewhere: "for _, window := range settings.Windows { window.CSS = css }; for _, theme := range settings.Themes { theme.CSS = css }", want: []string{"elsewhere/elsewhere.go:2" + page}},
-		{name: "CSS set under a third name", source: "updater.Config{CheckInterval: day}\n\tapp.Updates = &updater.BuiltinWindow{}", elsewhere: "window := &app.Updates; shown := (*window); shown.CSS = css", want: []string{"elsewhere/elsewhere.go:2" + page}},
-		{name: "CSS of a field that has the name of the configured one", source: "updater.Config{Window: &updater.BuiltinWindow{Options: small}, CheckInterval: day}", elsewhere: "theme := settings.Window; theme.CSS = css"},
-		{name: "CSS set for one of a named type", source: "updater.Config{CheckInterval: day}\n}\n\ntype themed map[string]*updater.BuiltinWindow\n\ntype settings struct{ Windows themed }\n\nfunc change() {", elsewhere: "settings.Windows[\"updates\"].CSS = css", want: []string{"elsewhere/elsewhere.go:2" + page}},
-		{name: "HTML of one in a list", source: "updater.Config{CheckInterval: day}\n\twindows := []updater.BuiltinWindow{{}, {HTML: html}}\n\tc.Window = &windows[1]", want: []string{"web.go:5" + page}},
-		{name: "CSS of something else", source: "updater.Config{Window: updater.WindowNone, CheckInterval: day}\n\tstyle.CSS = css\n\tthemes := map[string]*Theme{\"dark\": {CSS: css}}"},
-		{name: "a web window beside it", source: "updater.Config{CheckInterval: day}\n\tapp.Window.New()", want: []string{"web.go:5 opens a web window"}},
+		{name: "as it comes", beside: "func g(t *Look) { t.CSS = css }"},
+		{name: "another size", web: `var w = updater.BuiltinWindow{Options: small}`, elsewhere: `func g(t *app.Look) { t.CSS = "a" }`},
+		{name: "CSS", web: `var w = updater.BuiltinWindow{CSS: css}`, want: here(3)},
+		{name: "HTML", web: `var w = &updater.BuiltinWindow{HTML: html}`, want: here(3)},
+		{name: "both", web: `var w = &updater.BuiltinWindow{HTML: html, CSS: css}`, want: here(3)},
+		{name: "neither", web: "const none = \"\"\n\nvar w = updater.BuiltinWindow{HTML: none, CSS: ``}"},
+		{name: "without the names of the fields", web: "var w, plain = updater.BuiltinWindow{html, \"\", small}, updater.BuiltinWindow{\"\", \"\", small}", want: here(3)},
+		{name: "in the configuration", web: `func h() { app.Updater.Init(updater.Config{Window: &updater.BuiltinWindow{CSS: css}}) }`, want: here(3)},
+		{name: "set later", web: "func h() {\n\tw := &updater.BuiltinWindow{}\n\tw.CSS = css\n}", want: here(5)},
+		{name: "added to", web: "func h(w *updater.BuiltinWindow) { w.CSS += css }", want: here(3)},
+		{name: "none set later", web: "func h(w *updater.BuiltinWindow) { w.CSS = \"\" }"},
+		{name: "read", web: "func h(w *updater.BuiltinWindow) { css = w.CSS }"},
+		{name: "set where a pointer points", web: "func h(w *updater.BuiltinWindow) { to := &w.CSS; *to = css }", want: here(3)},
+		{name: "set by a call", web: "func h(w *updater.BuiltinWindow) (err error) { w.CSS, err = style(); return }\n\nfunc style() (string, error) { return css, nil }", want: here(3)},
+		{name: "set by a loop", web: "func h(w *updater.BuiltinWindow, all []string) { for _, w.CSS = range all {} }", want: here(3)},
+		{name: "in another file", web: "var updates = &updater.BuiltinWindow{}", beside: "func g() { same := updates; same.CSS = css }", want: []string{"beside.go:2" + page}},
+		{name: "in another package", web: "var Updates = &updater.BuiltinWindow{}\n\nvar Dark Look", elsewhere: `func g() { app.Updates.CSS, app.Dark.CSS = "a", "b" }`, want: there},
+		{name: "of a field with the same name", web: "type Settings struct{ Window *Look }", elsewhere: `func g(s app.Settings) { s.Window.CSS = "a" }`},
+		{name: "of one in a map", web: `var windows = map[string]*updater.BuiltinWindow{"updates": {CSS: css}, "plain": {}}`, want: here(3)},
+		{name: "of one in a list", web: `var windows = []updater.BuiltinWindow{{}, {HTML: html}}`, want: here(3)},
+		{name: "of one in the map of another package", web: "type windows map[string]*updater.BuiltinWindow\n\ntype Settings struct {\n\tWindows windows\n\tThemes  map[string]*Look\n}", elsewhere: `func g(s app.Settings) { s.Windows["a"].CSS, s.Themes["a"].CSS = "a", "b" }`, want: there},
+		{name: "of each in the map of another package", web: "type Settings struct{ Windows map[string]*updater.BuiltinWindow }", elsewhere: `func g(s app.Settings) { for _, w := range s.Windows { w.CSS = "a" } }`, want: there},
+		{name: "of what a function of another package returns", web: "type Settings struct{}\n\nfunc (Settings) Make() (*Look, *updater.BuiltinWindow) { return nil, nil }", elsewhere: `func g(s app.Settings) { _, w := s.Make(); w.CSS = "a" }`, want: there},
+		{name: "of what else that function returns", web: "type Settings struct{}\n\nfunc (Settings) Make() (*Look, *updater.BuiltinWindow) { return nil, nil }", elsewhere: `func g(s app.Settings) { theme, _ := s.Make(); theme.CSS = "a" }`},
+		{name: "of a type of the application's own", web: "type (\n\tWindow = updater.BuiltinWindow\n\tother  Window\n)\n\nvar a, b = &Window{CSS: css}, other{HTML: html}", want: append(here(8), here(8)...)},
+		{name: "of a window inside something else", web: "type themed struct {\n\tupdater.BuiltinWindow\n\tname string\n}\n\nfunc h(t *themed) { t.CSS = css }", want: here(8)},
+		{name: "of what an interface has", web: "func h(all []updater.WindowOption) {\n\tif w, ok := all[0].(*updater.BuiltinWindow); ok {\n\t\tw.CSS = css\n\t}\n}", want: here(5)},
+		{name: "of a generic type", web: "type box[T any] struct{ in T }\n\nfunc h(b box[*updater.BuiltinWindow], t box[*Look]) { b.in.CSS, t.in.CSS = css, css }", want: here(5)},
+		{name: "of another type beside the window", web: "var w updater.BuiltinWindow\n\nvar themes = map[string]*Look{\"dark\": {CSS: css}}\n\nfunc h(t Look) { t.HTML = html }"},
+		{name: "a web window beside it", web: "func h() { app.Window.New() }", want: []string{"web.go:3 opens a web window"}},
 	} {
 		t.Run(test.name, func(t *testing.T) {
-			root := t.TempDir()
-			search := webWindowSearch{root: root, fluidUI: true}
-			for _, file := range []struct{ folder, name, source string }{
-				{"", "web.go", "package main\nimport \"github.com/wailsapp/wails/v3/pkg/updater\"\nfunc f() {\n\tc := " + test.source + "\n\tapp.Updater.Init(c)\n}\n"},
-				{"", "beside.go", "package main\nfunc g(e *Element) { " + test.beside + " }\n"},
-				{"elsewhere", "elsewhere.go", "package elsewhere\nfunc g(e *Element) { " + test.elsewhere + " }\n"},
-			} {
-				from := listedPackage{ImportPath: path.Join("example.com/app", file.folder), Dir: filepath.Join(root, file.folder)}
-				if err := search.read(from, file.name, []byte(file.source)); err != nil {
-					t.Fatal(err)
-				}
-			}
+			search := searchProgram(t, "var c = updater.Config{CheckInterval: day}\n"+test.web, test.beside, test.elsewhere)
+			search.fluidUI = true
 			if got := search.webWindows(); !reflect.DeepEqual(got, test.want) {
 				t.Fatalf("got %q, want %q", got, test.want)
 			}
 		})
+	}
+	// What never opens needs no page.
+	search := searchProgram(t, `var c = updater.Config{Window: &updater.BuiltinWindow{CSS: css}}`, "", "")
+	if search.fluidUI = true; search.webWindows() != nil {
+		t.Fatalf("got %q for an updater that opens no window", search.webWindows())
 	}
 }
 
@@ -214,6 +290,10 @@ func TestFindWebWindows(t *testing.T) {
 		{name: "without its tag", files: map[string]string{"web.go": "//go:build web\n\n" + opensWebWindow}},
 		{name: "with its tag", files: map[string]string{"web.go": "//go:build web\n\n" + opensWebWindow}, program: pipeline.CompileSpec{Tags: []string{"production", "web"}}, want: []string{"web.go:7 opens a web window"}},
 		{name: "with cgo", files: map[string]string{"web.go": strings.Replace(opensWebWindow, "import", "import \"C\"\n\nimport", 1)}, program: pipeline.CompileSpec{CGOEnabled: "1"}, want: []string{"web.go:7 opens a web window"}},
+		{name: "with types from C", files: map[string]string{
+			"web.go":   opensWebWindow,
+			"point.go": "package main\n\n// struct point { int x; };\nimport \"C\"\n\ntype point C.struct_point\n\nfunc (p *point) at() C.int { return p.x }\n",
+		}, program: pipeline.CompileSpec{CGOEnabled: "1"}, want: []string{"web.go:5 opens a web window"}},
 		{name: "with cgo, for a program without it", files: map[string]string{"web.go": "//go:build cgo\n\n" + opensWebWindow}, program: pipeline.CompileSpec{CGOEnabled: "0"}},
 		{name: "without cgo", files: map[string]string{"web.go": "//go:build !cgo\n\n" + opensWebWindow}, program: pipeline.CompileSpec{CGOEnabled: "0"}, want: []string{"web.go:7 opens a web window"}},
 		{name: "in a package of the project", files: map[string]string{
@@ -257,10 +337,11 @@ func TestFindWebWindowsWithoutSource(t *testing.T) {
 		spec  pipeline.CompileSpec
 		path  string
 	}{
-		"no such package": {spec: pipeline.CompileSpec{Package: "cmd/absent"}},
-		"broken go.mod":   {files: map[string]string{"go.mod": "module\n"}},
-		"broken file":     {files: map[string]string{"web.go": "package main\n\nimport \"github.com/wailsapp/wails/v3/pkg/application\"\n\nfunc web( {}\n"}},
-		"no Go":           {path: t.TempDir()},
+		"no such package":   {spec: pipeline.CompileSpec{Package: "cmd/absent"}},
+		"broken go.mod":     {files: map[string]string{"go.mod": "module\n"}},
+		"broken file":       {files: map[string]string{"web.go": "package main\n\nimport \"github.com/wailsapp/wails/v3/pkg/application\"\n\nfunc web( {}\n"}},
+		"what is not there": {files: map[string]string{"web.go": "package main\n\nvar web = absent()\n"}},
+		"no Go":             {path: t.TempDir()},
 	} {
 		t.Run(name, func(t *testing.T) {
 			if test.path != "" {
@@ -278,8 +359,12 @@ func TestFindWebWindowsWithoutSource(t *testing.T) {
 	if want := []string{"b.go:5 opens a web window"}; err == nil || !strings.Contains(err.Error(), "a.go:5") || !strings.Contains(err.Error(), "c.go:5") || !reflect.DeepEqual(got, want) {
 		t.Fatalf("got %q and %v, want %q and an error about each broken file", got, err, want)
 	}
-	// What the module cache lacks is not fetched. The project's own files are read all the same,
-	// and Wails itself is not needed. Without another module a window may have been missed.
+	unfit := "package main\n\nvar a = absent()\n"
+	got, err = findWebWindows(t.Context(), webWindowProject(t, map[string]string{"a.go": unfit, "b.go": opensWebWindow}), spec, nil)
+	if want := []string{"b.go:5 opens a web window"}; err == nil || !strings.Contains(err.Error(), "a.go:3") || !reflect.DeepEqual(got, want) {
+		t.Fatalf("got %q and %v, want %q and an error about what is not there", got, err, want)
+	}
+	// What the module cache lacks is not fetched. Without it a window may have been missed.
 	var asked atomic.Int32
 	proxy := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		asked.Add(1)
@@ -289,21 +374,21 @@ func TestFindWebWindowsWithoutSource(t *testing.T) {
 	t.Setenv("GOPROXY", proxy.URL)
 	t.Setenv("GOMODCACHE", t.TempDir())
 	const wails, sum = "github.com/wailsapp/wails/v3 v3.0.0", " h1:47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=\n"
-	root := webWindowProject(t, map[string]string{
+	got, err = findWebWindows(t.Context(), webWindowProject(t, map[string]string{
+		"go.mod":  "module example.com/app\n\ngo 1.25\n\nrequire " + wails + "\n\nreplace github.com/wailsapp/wails/v3 => ./modules/wails\n",
+		"web.go":  opensWebWindow,
+		"help.go": "package main\n\nimport _ \"example.com/plugin/help\"\n",
+	}), spec, nil)
+	if want := []string{"web.go:5 opens a web window"}; err == nil || !strings.Contains(err.Error(), "example.com/plugin/help") || !reflect.DeepEqual(got, want) {
+		t.Fatalf("got %q and %v, want %q and an error about the plugin", got, err, want)
+	}
+	got, err = findWebWindows(t.Context(), webWindowProject(t, map[string]string{
 		"go.mod": "module example.com/app\n\ngo 1.25\n\nrequire " + wails + "\n",
 		"go.sum": wails + sum + wails + "/go.mod" + sum,
 		"web.go": opensWebWindow,
-	})
-	got, err = findWebWindows(t.Context(), root, spec, nil)
-	if want := []string{"web.go:5 opens a web window"}; err != nil || !reflect.DeepEqual(got, want) {
-		t.Fatalf("got %q and %v, want %q", got, err, want)
-	}
-	if err := os.WriteFile(filepath.Join(root, "help.go"), []byte("package main\n\nimport _ \"example.com/plugin/help\"\n"), 0o644); err != nil {
-		t.Fatal(err)
-	}
-	got, err = findWebWindows(t.Context(), root, spec, nil)
-	if want := []string{"web.go:5 opens a web window"}; err == nil || !strings.Contains(err.Error(), "example.com/plugin/help") || !reflect.DeepEqual(got, want) {
-		t.Fatalf("got %q and %v, want %q and an error about the plugin", got, err, want)
+	}), spec, nil)
+	if err == nil || !strings.Contains(firstLine(err.Error()), applicationPackage) || got != nil {
+		t.Fatalf("got %q and %v, want an error about Wails", got, err)
 	}
 	if n := asked.Load(); n != 0 {
 		t.Fatalf("asked the module proxy %d times", n)
