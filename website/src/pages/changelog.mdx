@@ -14,10 +14,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Fixed
-
-- Fixed a Linux crash (`SIGSEGV` in `webkit_uri_scheme_request_get_http_body`) when the page sent a `Blob`, or `FormData` containing a file or blob, to the asset server with `fetch` or `XMLHttpRequest` (a plain `Blob` sent with `XMLHttpRequest` did not crash, but arrived empty). Synchronous `XMLHttpRequest` calls with these bodies now throw `NotSupportedError`: before, `FormData` with a file or blob crashed the app and a plain `Blob` completed with an empty body [#6068](https://github.com/wailsapp/wails/issues/6068) by @voida6
-
 ## v2.17.7 - 2026-12-29
 
 ### Fixed
