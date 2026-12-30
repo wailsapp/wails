@@ -114,7 +114,7 @@ Las instrucciones de instalacion se encuentran en nuestra
 ## Patrocinadores
 
 Este Proyecto cuenta con el apoyo de estas amables personas/ compañías:
-<img src="website/static/img/sponsors.svg" style="width:100%;max-width:800px;"/>
+<img src="docs/mpress/static/img/sponsors.svg" style="width:100%;max-width:800px;"/>
 
 <p align="center">
 <img src="https://v2.wails.io/img/sponsor/jetbrains-grayscale.webp" style="width: 100px"/>
@@ -148,7 +148,7 @@ Este Proyecto cuenta con el apoyo de estas amables personas/ compañías:
 ## Estrellas a lo Largo del Tiempo
 
 <a href="https://github.com/wailsapp/wails/stargazers">
-  <img alt="Star History Chart" src="website/static/img/star-history.svg" width="800" />
+  <img alt="Star History Chart" src="docs/mpress/static/img/star-history.svg" width="800" />
 </a>
 
 ## Colaboradores

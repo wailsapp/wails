@@ -7,7 +7,6 @@ This repository contains multiple generations of Wails and the supporting projec
 - [`v2/`](v2/AGENTS.md) is the maintained Wails v2 codebase and release line.
 - [`v3/`](v3/AGENTS.md) is the Wails v3 codebase, CLI, runtime, platform integrations, examples, and tests.
 - [`docs/`](docs/AGENTS.md) is the current M-Press documentation source for Wails v3.
-- [`website/`](website/AGENTS.md) is the Docusaurus website, including the v2 documentation and versioned historical documentation.
 - [`scripts/`](scripts/AGENTS.md) and [`tools/`](tools/AGENTS.md) contain repository automation and supporting utilities.
 - [`assets/`](assets/AGENTS.md) contains shared artwork and other repository-wide static assets.
 

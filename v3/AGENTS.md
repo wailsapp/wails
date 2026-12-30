@@ -32,5 +32,5 @@ Read the [repository-wide agent instructions](../AGENTS.md) first. This file sco
 ## Out of scope
 
 - Wails v2 code or release decisions; use `v2/`.
-- The main M-Press site source in `docs/` or Docusaurus source in `website/`, except when the task explicitly includes documentation or website changes.
+- The main M-Press site source in `docs/`, except when the task explicitly includes documentation or website changes.
 - Unrelated changes to the root repository, shared automation, or assets.

@@ -107,7 +107,7 @@ O'rnatish bo'yicha ko'rsatmalar [Rasmiy veb saytda](https://wails.io/quick-start
 ## Homiylar
 
 Ushbu loyiha quyidagi mehribon odamlar / kompaniyalar tomonidan qo'llab-quvvatlanadi:
-<img src="website/static/img/sponsors.svg" style="width:100%;max-width:800px;"/>
+<img src="docs/mpress/static/img/sponsors.svg" style="width:100%;max-width:800px;"/>
 
 <p align="center">
 <img src="https://v2.wails.io/img/sponsor/jetbrains-grayscale.webp" style="width: 100px"/>
@@ -134,7 +134,7 @@ Ushbu loyiha quyidagi mehribon odamlar / kompaniyalar tomonidan qo'llab-quvvatla
 ## Vaqt o'tishi bilan yulduzlar
 
 <a href="https://github.com/wailsapp/wails/stargazers">
-  <img alt="Yulduzlar tarixi jadvali" src="website/static/img/star-history.svg" width="800" />
+  <img alt="Yulduzlar tarixi jadvali" src="docs/mpress/static/img/star-history.svg" width="800" />
 </a>
 
 ## Ishtirokchilar

@@ -106,7 +106,7 @@ Die Installationsinstruktionen sind auf der [offiziellen Website](https://wails.
 ## Sponsoren
 
 Dieses Projekt wird von diesen freundlichen Leuten und Firmen unterstützt:
-<img src="website/static/img/sponsors.svg" style="width:100%;max-width:800px;"/>
+<img src="docs/mpress/static/img/sponsors.svg" style="width:100%;max-width:800px;"/>
 
 <p align="center">
 <img src="https://v2.wails.io/img/sponsor/jetbrains-grayscale.webp" style="width: 100px"/>
@@ -135,7 +135,7 @@ Dieses Projekt wird von diesen freundlichen Leuten und Firmen unterstützt:
 ## Sterne Überblick
 
 <a href="https://github.com/wailsapp/wails/stargazers">
-  <img alt="Star History Chart" src="website/static/img/star-history.svg" width="800" />
+  <img alt="Star History Chart" src="docs/mpress/static/img/star-history.svg" width="800" />
 </a>
 
 ## Mitwirkende

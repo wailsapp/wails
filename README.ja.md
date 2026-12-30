@@ -109,7 +109,7 @@ Wails では Go のコードとウェブフロントエンドを単一のバイ�
 ## スポンサー
 
 このプロジェクトは、以下の方々・企業によって支えられています。
-<img src="website/static/img/sponsors.svg" style="width:100%;max-width:800px;"/>
+<img src="docs/mpress/static/img/sponsors.svg" style="width:100%;max-width:800px;"/>
 
 ## FAQ
 
@@ -132,7 +132,7 @@ Wails では Go のコードとウェブフロントエンドを単一のバイ�
 ## スター数の推移
 
 <a href="https://github.com/wailsapp/wails/stargazers">
-  <img alt="Star History Chart" src="website/static/img/star-history.svg" width="800" />
+  <img alt="Star History Chart" src="docs/mpress/static/img/star-history.svg" width="800" />
 </a>
 
 ## コントリビューター

@@ -103,7 +103,7 @@ Les instructions d'installation se trouvent sur le site [site officiel](https://
 ## Les sponsors
 
 Ce projet est soutenu par ces personnes aimables et entreprises:
-<img src="website/static/img/sponsors.svg" style="width:100%;max-width:800px;"/>
+<img src="docs/mpress/static/img/sponsors.svg" style="width:100%;max-width:800px;"/>
 
 <p align="center">
 <img src="https://v2.wails.io/img/sponsor/jetbrains-grayscale.webp" style="width: 100px"/>
@@ -126,7 +126,7 @@ Ce projet est soutenu par ces personnes aimables et entreprises:
 ## Les étoiles au fil du temps
 
 <a href="https://github.com/wailsapp/wails/stargazers">
-  <img alt="Graphique de l'histoire des étoiles" src="website/static/img/star-history.svg" width="800" />
+  <img alt="Graphique de l'histoire des étoiles" src="docs/mpress/static/img/star-history.svg" width="800" />
 </a>
 
 ## Les contributeurs

@@ -106,7 +106,7 @@ Kurulum talimatları [resmi web sitesinde](https://wails.io/quick-start/installa
 ## Sponsorlar
 
 Bu proje, aşağıdaki nazik insanlar / şirketler tarafından desteklenmektedir:
-<img src="website/static/img/sponsors.svg" style="width:100%;max-width:800px;"/>
+<img src="docs/mpress/static/img/sponsors.svg" style="width:100%;max-width:800px;"/>
 
 <p align="center">
 <img src="https://v2.wails.io/img/sponsor/jetbrains-grayscale.webp" style="width: 100px"/>
@@ -130,7 +130,7 @@ Bu proje, aşağıdaki nazik insanlar / şirketler tarafından desteklenmektedir
 ## Zaman içinda yıldızlayanlar
 
 <a href="https://github.com/wailsapp/wails/stargazers">
-  <img alt="Star History Chart" src="website/static/img/star-history.svg" width="800" />
+  <img alt="Star History Chart" src="docs/mpress/static/img/star-history.svg" width="800" />
 </a>
 
 ## Katkıda Bulunanlar

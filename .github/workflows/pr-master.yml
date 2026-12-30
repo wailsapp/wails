@@ -23,31 +23,6 @@ permissions:
   contents: read
 
 jobs:
-  check_docs:
-    name: Check Docs
-    if: >
-      github.repository == 'wailsapp/wails' &&
-      (
-        github.event_name == 'workflow_dispatch' ||
-        github.event.pull_request.base.ref == 'master' ||
-        startsWith(github.event.pull_request.base.ref, 'releases/')
-      )
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Verify Changed files
-        uses: step-security/changed-files@3dbe17c78367e7d60f00d78ae6781a35be47b4a1 # v45.0.1
-        id: verify-changed-files
-        with:
-          files: |
-            website/**/*.mdx
-            website/**/*.md
-      - name: Run step only when files change.
-        if: steps.verify-changed-files.outputs.files_changed != 'true'
-        run: |
-          echo "::warning::Feature branch does not contain any changes to the website."
-
   test_go:
     name: Run Go Tests
     runs-on: ${{ matrix.os }}

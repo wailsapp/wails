@@ -1,7 +1,5 @@
 {
-  "files": [
-    "website/src/pages/credits.mdx"
-  ],
+  "files": [],
   "imageSize": 75,
   "commit": false,
   "badgeTemplate": "<a href='#contributors'><img src='https://img.shields.io/badge/all_contributors-1-orange.svg?style=flat' alt='Contributors'/></a>",
