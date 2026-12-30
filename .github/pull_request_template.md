@@ -53,7 +53,7 @@ Please paste the output of `wails doctor`. If you are unable to run this command
 
 # Checklist:
 
-- [ ] (v2 only) My commit titles explain the user-visible change; they become the release notes
+- [ ] (v2 only) My commit titles explain the user-visible change; for commits that change `v2/`, they become the release notes
 - [ ] (v3 only) My PR title and description explain the user-visible change; I have left generated changelog entries to release automation and have not recreated `v3/UNRELEASED_CHANGELOG.md`
 - [ ] My code follows the general coding style of this project
 - [ ] I have performed a self-review of my own code
