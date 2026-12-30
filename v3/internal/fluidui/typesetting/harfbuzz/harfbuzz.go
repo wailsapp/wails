@@ -268,6 +268,23 @@ func (p *parser) parseUint32() (uint32, bool) {
 	return uint32(out), err == nil
 }
 
+// parseIndex reads a buffer index. One past math.MaxInt32, which is past any
+// buffer, is capped there so that it fits in an int on every platform.
+func (p *parser) parseIndex() (int, bool) {
+	start := p.pos
+	for p.pos < len(p.data) && isAlnum(p.data[p.pos]) {
+		p.pos++
+	}
+	v, err := strconv.ParseUint(string(p.data[start:p.pos]), 10, 64)
+	if err != nil && !errors.Is(err, strconv.ErrRange) {
+		return 0, false
+	}
+	if v < math.MaxInt32 {
+		return int(v), true
+	}
+	return math.MaxInt32, true
+}
+
 func (p *parser) parseBool() (uint32, bool) {
 	p.skipSpaces()
 
@@ -359,22 +376,17 @@ func (p *parser) parseFeatureIndices() (start, end int, err error) {
 		return start, end, nil
 	}
 
-	startU, hasStart := p.parseUint32()
-	// An index past any buffer stays past it, also where int has 32 bits.
-	start = math.MaxInt32 - 1
-	if startU < math.MaxInt32-1 {
-		start = int(startU)
-	}
+	startIndex, hasStart := p.parseIndex()
+	start = startIndex
 
 	if p.parseChar(':') || p.parseChar(';') {
-		if endU, ok := p.parseUint32(); ok {
-			end = math.MaxInt32
-			if endU < math.MaxInt32 {
-				end = int(endU)
-			}
+		if endIndex, ok := p.parseIndex(); ok {
+			end = endIndex
 		}
 	} else {
 		if hasStart {
+			// Leave room for the end of a one-index range where int has 32 bits.
+			start = min(start, math.MaxInt32-1)
 			end = start + 1
 		}
 	}
