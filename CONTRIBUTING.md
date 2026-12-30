@@ -7,7 +7,7 @@ Thanks for your interest in contributing! Wails has two active tracks. Pick the 
 - Source: the `v2/` directory on the `master` branch.
 - Docs: [v2.wails.io](https://v2.wails.io/).
 - Detailed contributor guide: [v2.wails.io/community-guide](https://v2.wails.io/community-guide).
-- Changelog: none to edit. Release notes are published on [GitHub Releases](https://github.com/wailsapp/wails/releases) from commit titles.
+- Changelog: none to edit. Release notes are published on [GitHub Releases](https://github.com/wailsapp/wails/releases) from the titles of commits that change `v2/`.
 
 ## v3
 
@@ -22,7 +22,7 @@ Thanks for your interest in contributing! Wails has two active tracks. Pick the 
 ## Pull request checklist
 
 - One feature or fix per PR.
-- For v2, update its changelog. For v3, describe the change in the PR and leave the generated changelog files to automation.
+- For v2, write commit titles that explain the change to users. For v3, describe the change in the PR and leave the generated changelog files to automation.
 - Follow the existing coding style in the area you're touching.
 - Add tests where it makes sense.
 
