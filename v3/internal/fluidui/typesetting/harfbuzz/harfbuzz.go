@@ -361,17 +361,17 @@ func (p *parser) parseFeatureIndices() (start, end int, err error) {
 
 	startU, hasStart := p.parseUint32()
 	// An index past any buffer stays past it, also where int has 32 bits.
-	if startU >= math.MaxInt32 {
-		startU = math.MaxInt32 - 1
+	start = math.MaxInt32 - 1
+	if startU < math.MaxInt32-1 {
+		start = int(startU)
 	}
-	start = int(startU)
 
 	if p.parseChar(':') || p.parseChar(';') {
 		if endU, ok := p.parseUint32(); ok {
-			if endU > math.MaxInt32 {
-				endU = math.MaxInt32
+			end = math.MaxInt32
+			if endU < math.MaxInt32 {
+				end = int(endU)
 			}
-			end = int(endU)
 		}
 	} else {
 		if hasStart {
