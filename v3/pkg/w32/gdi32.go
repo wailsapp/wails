@@ -16,6 +16,8 @@ var (
 
 	procGetDeviceCaps             = modgdi32.NewProc("GetDeviceCaps")
 	procDeleteObject              = modgdi32.NewProc("DeleteObject")
+	procCreateRectRgn             = modgdi32.NewProc("CreateRectRgn")
+	procCombineRgn                = modgdi32.NewProc("CombineRgn")
 	procCreateFontIndirect        = modgdi32.NewProc("CreateFontIndirectW")
 	procAbortDoc                  = modgdi32.NewProc("AbortDoc")
 	procBitBlt                    = modgdi32.NewProc("BitBlt")
@@ -76,6 +78,21 @@ func GetDeviceCaps(hdc HDC, index int) int {
 		uintptr(hdc),
 		uintptr(index))
 
+	return int(ret)
+}
+
+// RGN_OR is the union of two regions, for CombineRgn.
+const RGN_OR = 2
+
+// CreateRectRgn makes a rectangular region. Free it with DeleteObject.
+func CreateRectRgn(left, top, right, bottom int32) HRGN {
+	ret, _, _ := procCreateRectRgn.Call(uintptr(left), uintptr(top), uintptr(right), uintptr(bottom))
+	return HRGN(ret)
+}
+
+// CombineRgn sets destination to source1 and source2 combined by mode.
+func CombineRgn(destination, source1, source2 HRGN, mode int) int {
+	ret, _, _ := procCombineRgn.Call(uintptr(destination), uintptr(source1), uintptr(source2), uintptr(mode))
 	return int(ret)
 }
 

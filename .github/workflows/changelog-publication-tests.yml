@@ -14,6 +14,7 @@ on:
       - 'v3/UNRELEASED_CHANGELOG.md'
       - '.github/workflows/**'
       - '.github/scripts/test_release_ci.py'
+      - '.github/scripts/sync-release-to-master.sh'
 
 permissions:
   contents: read

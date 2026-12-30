@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "5ff14535f6900f7c5ee8",
+  "sourceFile": "experimental/fluidui/reference/components/marker.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "ru",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "fab313a94604a96150cd1eb009b7486a12b0c9fda83de27f0d9efb61f8b955a7",
+      "machineHash": "fab313a94604a96150cd1eb009b7486a12b0c9fda83de27f0d9efb61f8b955a7",
+      "machineText": "Пример",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:13:29Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "b440e91ff517385ae136eb898a753d182df1291492d58c49c4b5aef2204494bc",
+      "machineHash": "b440e91ff517385ae136eb898a753d182df1291492d58c49c4b5aef2204494bc",
+      "machineText": "Это код, с помощью которого создано изображение выше. Он возвращает `Element`, который можно поместить в любое место дерева окна, где допускается такое значение.",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:13:29Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:13:29Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "5b9abbdc72e43a9198e14dcd27021f9ba711141c2d2f5ce82eb2c1ddec6b2902",
+      "targetHash": "5b9abbdc72e43a9198e14dcd27021f9ba711141c2d2f5ce82eb2c1ddec6b2902",
+      "machineHash": "5b9abbdc72e43a9198e14dcd27021f9ba711141c2d2f5ce82eb2c1ddec6b2902",
+      "machineText": "NewMarker",
+      "status": "machine-translated",
+      "sourcePreview": "NewMarker",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:13:29Z"
+    },
+    "b0005-heading-01": {
+      "sourceHash": "1272fc59824609afba0fa54561aa7146151594b2586e5d7e93032a605903316a",
+      "targetHash": "1272fc59824609afba0fa54561aa7146151594b2586e5d7e93032a605903316a",
+      "machineHash": "1272fc59824609afba0fa54561aa7146151594b2586e5d7e93032a605903316a",
+      "machineText": "MarkerProps",
+      "status": "machine-translated",
+      "sourcePreview": "MarkerProps",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:13:29Z"
+    },
+    "b0006-text-01": {
+      "sourceHash": "aa1364e16f2124c299c2d47145cfdb8e7775c5e30a5f5f22b49cf9cb13212d48",
+      "targetHash": "ebc3125fdef21172f78bb1c88b157b570c35218aa43a43a597b9e45ab456d654",
+      "machineHash": "ebc3125fdef21172f78bb1c88b157b570c35218aa43a43a597b9e45ab456d654",
+      "machineText": "Чтобы прочитать документацию по этому API в терминале, выполните команду `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewMarker`, указав любое из приведённых выше имён.",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewMarker`, wit…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:13:29Z"
+    },
+    "fm-description": {
+      "sourceHash": "a7a831529aaa60a1510fcddfd31771b3afecb6f0d2e51992da0dbd48c9213581",
+      "targetHash": "b14893c93ff477c5333fb2a4fba699a57adab9b6ded7cec9a99c8b5c257d31c6",
+      "machineHash": "b14893c93ff477c5333fb2a4fba699a57adab9b6ded7cec9a99c8b5c257d31c6",
+      "machineText": "Маркер — это подписанная линия, которая разделяет сообщения в чате, например заголовок дня или место, с которого начинаются непрочитанные сообщения.",
+      "status": "machine-translated",
+      "sourcePreview": "A marker is a labelled line in a chat that separates it, such as a day heading or the place where un…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:13:29Z"
+    },
+    "fm-title": {
+      "sourceHash": "13ce08699c85c1f2eabd78ce556e0b4ba587ed039a284169361f53172cc73507",
+      "targetHash": "09715de08400b85690173d3838c084d5199be0c2afd870b0f242dea194aa2bed",
+      "machineHash": "09715de08400b85690173d3838c084d5199be0c2afd870b0f242dea194aa2bed",
+      "machineText": "Маркер",
+      "status": "machine-translated",
+      "sourcePreview": "Marker",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:13:29Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "1445cbde483ba22a01795ff4f32b5a489bdc21f58361a1cd928d9fa29f3cab0c",
+      "targetHash": "7ea77406fe9d83bc71e0be45e1b4428335f049b4ad323e7814c05b80e3c91b67",
+      "machineHash": "7ea77406fe9d83bc71e0be45e1b4428335f049b4ad323e7814c05b80e3c91b67",
+      "machineText": "Маркер «Сегодня» над сообщением и расположенный ниже маркер «Непрочитанные сообщения» с примечанием о том, что здесь начинаются новые сообщения",
+      "status": "machine-translated",
+      "sourcePreview": "A Today marker above a message, and below it an Unread messages marker with a note that new activity…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:13:29Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "1445cbde483ba22a01795ff4f32b5a489bdc21f58361a1cd928d9fa29f3cab0c",
+      "targetHash": "7ea77406fe9d83bc71e0be45e1b4428335f049b4ad323e7814c05b80e3c91b67",
+      "machineHash": "7ea77406fe9d83bc71e0be45e1b4428335f049b4ad323e7814c05b80e3c91b67",
+      "machineText": "Маркер «Сегодня» над сообщением и расположенный ниже маркер «Непрочитанные сообщения» с примечанием о том, что здесь начинаются новые сообщения",
+      "status": "machine-translated",
+      "sourcePreview": "A Today marker above a message, and below it an Unread messages marker with a note that new activity…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:13:29Z"
+    }
+  }
+}

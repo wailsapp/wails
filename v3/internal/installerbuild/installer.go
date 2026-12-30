@@ -29,6 +29,16 @@ type Options struct {
 	Prepare      func(context.Context, string) error
 	Defines      map[string]string
 	SkipWebView2 bool
+	// Language names one of NSIS's language files.
+	Language string
+	// License is a .txt or .rtf file the installer shows before anything else.
+	License string
+	// InstallDirectory is a folder under the scope's own place for programs.
+	InstallDirectory string
+	// Shortcuts is both, start_menu, desktop or none.
+	Shortcuts string
+	// Compression is zlib, bzip2 or lzma.
+	Compression string
 }
 
 type Compile func(ctx context.Context, directory string, args []string) error
@@ -46,7 +56,10 @@ func (o Options) Validate() error {
 	if o.Script == "" || o.Output == "" {
 		return fmt.Errorf("NSIS script and output are required")
 	}
-	for _, path := range []string{o.Script, o.Output} {
+	if err := o.validateChoices(); err != nil {
+		return err
+	}
+	for _, path := range []string{o.Script, o.Output, o.License} {
 		if err := validateSourcePath(path); err != nil {
 			return err
 		}
@@ -57,6 +70,38 @@ func (o Options) Validate() error {
 	if o.Version != nil {
 		_, err := o.Version.Windows()
 		return err
+	}
+	return nil
+}
+
+// validateChoices holds the settings to what the installer script can do with them,
+// so that a mistake is named here rather than by makensis in terms of its script.
+func (o Options) validateChoices() error {
+	if strings.Trim(o.Language, "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ") != "" {
+		return fmt.Errorf("NSIS language must be the name of a language file, such as English, got %q", o.Language)
+	}
+	if !slices.Contains([]string{"", "both", "start_menu", "desktop", "none"}, o.Shortcuts) {
+		return fmt.Errorf("NSIS shortcuts must be both, start_menu, desktop or none, got %q", o.Shortcuts)
+	}
+	if !slices.Contains([]string{"", "zlib", "bzip2", "lzma"}, o.Compression) {
+		return fmt.Errorf("NSIS compression must be zlib, bzip2 or lzma, got %q", o.Compression)
+	}
+	if extension := strings.ToLower(filepath.Ext(o.License)); o.License != "" && extension != ".txt" && extension != ".rtf" {
+		return fmt.Errorf("an NSIS license must be a .txt or .rtf file, got %q", o.License)
+	}
+	return validateInstallDirectory(o.InstallDirectory)
+}
+
+// validateInstallDirectory keeps a folder inside the place the scope installs to, and
+// free of what NSIS would take for its own variables.
+func validateInstallDirectory(folder string) error {
+	if strings.ContainsAny(folder, "$\"<>|?*:\x00\r\n") || strings.HasPrefix(folder, `\`) || strings.HasPrefix(folder, "/") {
+		return fmt.Errorf("NSIS install directory must be a folder name or path under Program Files, got %q", folder)
+	}
+	for _, part := range strings.FieldsFunc(folder, func(c rune) bool { return c == '\\' || c == '/' }) {
+		if part == ".." || part == "." {
+			return fmt.Errorf("NSIS install directory must stay under Program Files, got %q", folder)
+		}
 	}
 	return nil
 }
@@ -150,6 +195,11 @@ func (options Options) prepare(ctx context.Context, path string) error {
 func wrapperScript(script, output string, options Options) (string, error) {
 	var text strings.Builder
 	define := func(name, value string) { fmt.Fprintf(&text, "!define %s %s\n", name, quote(value)) }
+	// First, because nothing can be compressed before it is said how. It holds for a
+	// project's own script as well.
+	if options.Compression != "" {
+		fmt.Fprintf(&text, "SetCompressor /SOLID %s\n", options.Compression)
+	}
 	keys := make([]string, 0, len(options.Defines))
 	for name := range options.Defines {
 		keys = append(keys, name)
@@ -175,6 +225,25 @@ func wrapperScript(script, output string, options Options) (string, error) {
 	}
 	if options.Version != nil {
 		define("INFO_PRODUCTVERSION", options.Version.Core)
+	}
+	if options.Language != "" {
+		define("WAILS_LANGUAGE", options.Language)
+	}
+	if options.License != "" {
+		path, err := filepath.Abs(options.License)
+		if err != nil {
+			return "", err
+		}
+		fmt.Fprintf(&text, "!define WAILS_LICENSE_FILE %s\n", sourceQuote(path))
+	}
+	if options.InstallDirectory != "" {
+		define("WAILS_INSTALL_DIRECTORY", strings.ReplaceAll(options.InstallDirectory, "/", `\`))
+	}
+	if options.Shortcuts == "start_menu" || options.Shortcuts == "none" {
+		define("WAILS_NO_DESKTOP_SHORTCUT", "1")
+	}
+	if options.Shortcuts == "desktop" || options.Shortcuts == "none" {
+		define("WAILS_NO_START_MENU_SHORTCUT", "1")
 	}
 	fmt.Fprintf(&text, "!include %s\n", sourceQuote(filepath.Base(script)))
 	if len(options.Companions) > 0 {
@@ -217,7 +286,7 @@ func validateDefines(defines map[string]string) error {
 			}
 		}
 		switch name {
-		case "PRODUCT_EXECUTABLE", "WAILS_INSTALL_SCOPE", "REQUEST_EXECUTION_LEVEL", "INFO_PRODUCTVERSION", "WAILS_SKIP_WEBVIEW2":
+		case "PRODUCT_EXECUTABLE", "WAILS_INSTALL_SCOPE", "REQUEST_EXECUTION_LEVEL", "INFO_PRODUCTVERSION", "WAILS_SKIP_WEBVIEW2", "WAILS_LANGUAGE", "WAILS_LICENSE_FILE", "WAILS_INSTALL_DIRECTORY", "WAILS_NO_DESKTOP_SHORTCUT", "WAILS_NO_START_MENU_SHORTCUT":
 			return fmt.Errorf("NSIS define %s is owned by Wake", name)
 		}
 		if strings.HasPrefix(name, "ARG_WAILS_") {

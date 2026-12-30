@@ -1,0 +1,7 @@
+without usr/lib/libsoup-3.0.so.0: Linux $HOSTARCH runtime library libsoup-3.0.so.0 not found in $ROOT
+without usr/lib/libX11.so.6: <nil>
+without usr/lib/webkitgtk-6.0/WebKitWebProcess: no webkitgtk-6.0 helpers in runtime tree
+without usr/lib/webkitgtk-6.0/WebKitNetworkProcess: lstat $ROOT/usr/lib/webkitgtk-6.0/WebKitNetworkProcess: no such file or directory
+without usr/lib/webkitgtk-6.0/injected-bundle/libwebkitgtkinjectedbundle.so: no webkitgtk-6.0 injected bundle in runtime tree
+without usr/share/glib-2.0/schemas/gschemas.compiled: runtime tree must contain compiled GLib schemas: lstat $ROOT/usr/share/glib-2.0/schemas/gschemas.compiled: no such file or directory
+without usr/lib/gio: <nil>

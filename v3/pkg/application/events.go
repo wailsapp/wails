@@ -68,9 +68,11 @@ func (e *CustomEvent) IsCancelled() bool {
 }
 
 func (e *CustomEvent) ToJSON() string {
-	marshal, err := json.Marshal(&e)
+	marshal, err := marshalJSON(&e)
 	if err != nil {
-		// TODO: Fatal error? log?
+		if globalApplication != nil {
+			globalApplication.error("unable to encode event %q as JSON: %w", e.Name, err)
+		}
 		return ""
 	}
 	return string(marshal)

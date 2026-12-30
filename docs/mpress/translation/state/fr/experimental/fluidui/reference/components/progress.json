@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "d89e6be143b7552ad068",
+  "sourceFile": "experimental/fluidui/reference/components/progress.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "fr",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "732831dee7586347aa8c7b2861b27f0f369783ee8cda63c1cfe215be8cd31b2d",
+      "machineHash": "732831dee7586347aa8c7b2861b27f0f369783ee8cda63c1cfe215be8cd31b2d",
+      "machineText": "Exemple",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:18:08Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "eb57f8310d922d960eb8714c45046abe3d8feb75782105cee6393f0ac2a3b634",
+      "machineHash": "eb57f8310d922d960eb8714c45046abe3d8feb75782105cee6393f0ac2a3b634",
+      "machineText": "Voici le code qui a produit l’image ci-dessus. Il renvoie un `Element`, que vous pouvez placer partout où l’arborescence d’une fenêtre en accepte un.",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:18:08Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:18:08Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "2fbff00dca4ad4a8e7383428f594a81af5d4a3b59113a3dbf3b11809d42436ef",
+      "targetHash": "2fbff00dca4ad4a8e7383428f594a81af5d4a3b59113a3dbf3b11809d42436ef",
+      "machineHash": "2fbff00dca4ad4a8e7383428f594a81af5d4a3b59113a3dbf3b11809d42436ef",
+      "machineText": "NewProgress",
+      "status": "machine-translated",
+      "sourcePreview": "NewProgress",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:18:08Z"
+    },
+    "b0005-text-01": {
+      "sourceHash": "93fde6a9438651227c3e558c3ef192d0f1384958f08453c7027d6c8f43d0fab0",
+      "targetHash": "594cb7106474a6f87b1fa3487dae576776a48f83517818a44b7dc2a3d770bbab",
+      "machineHash": "594cb7106474a6f87b1fa3487dae576776a48f83517818a44b7dc2a3d770bbab",
+      "machineText": "NewProgress indique l’avancement d’une tâche à l’aide d’une valeur comprise entre 0 (rien) et 1 (terminé). Modifiez Widget.Value à mesure que le travail avance, ou liez-le avec BindNumber.",
+      "status": "machine-translated",
+      "sourcePreview": "NewProgress shows how far a task has got, as value from 0 (nothing) to 1 (done). Change Widget.Value…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:18:08Z"
+    },
+    "b0006-text-01": {
+      "sourceHash": "c7248fcb6570880b8979224da63936cb41cdd33598d746be4089b113daa5173e",
+      "targetHash": "26a80a51a291cfb5a81abbcfced8a38b135596c880c90881e10dc88504ef6fcb",
+      "machineHash": "26a80a51a291cfb5a81abbcfced8a38b135596c880c90881e10dc88504ef6fcb",
+      "machineText": "Pour consulter cette API dans un terminal, exécutez `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewProgress` en utilisant n’importe quel nom ci-dessus.",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewProgress`, w…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:18:08Z"
+    },
+    "fm-description": {
+      "sourceHash": "0150124638e90507155a6a0725b5d7593c58b954381a7883134f7a38cf1c26f7",
+      "targetHash": "1c13cd364739ef57f96ed07a52293707a0898718b0d616ee2504b9c077b59c62",
+      "machineHash": "1c13cd364739ef57f96ed07a52293707a0898718b0d616ee2504b9c077b59c62",
+      "machineText": "Une barre de progression indique l’avancement d’une tâche sous la forme d’une fraction comprise entre 0 et 1. Modifiez sa propriété Widget.Value à mesure que le travail avance, ou liez-la à un nombre.",
+      "status": "machine-translated",
+      "sourcePreview": "A progress bar shows how far along a task is, as a fraction from 0 to 1. Change its Widget.Value as …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:18:08Z"
+    },
+    "fm-title": {
+      "sourceHash": "4664827f8e89019280ba99cd889f9ea31eaeecf6fc1bb7541c4a0e546685599f",
+      "targetHash": "f193d07c37765ecb1de9acb1af52d788851273a68ddd8b3791e4288c5e85ef77",
+      "machineHash": "f193d07c37765ecb1de9acb1af52d788851273a68ddd8b3791e4288c5e85ef77",
+      "machineText": "Progression",
+      "status": "machine-translated",
+      "sourcePreview": "Progress",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:18:08Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "3af7a6b086087df457fe4afcd676e3ba242679d72c01280bab346b35b5dadc2a",
+      "targetHash": "26f97d1f798e3a3f8a58e184794befe951b7ec4e517b7f22b6fa47d10949b883",
+      "machineHash": "26f97d1f798e3a3f8a58e184794befe951b7ec4e517b7f22b6fa47d10949b883",
+      "machineText": "Deux barres de progression avec des légendes : Téléversement des photos à 60 %, partiellement remplie, et Sauvegarde terminée, entièrement remplie",
+      "status": "machine-translated",
+      "sourcePreview": "Two progress bars with captions: Uploading photos at 60 percent, partly filled, and Backup complete,…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:18:08Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "3af7a6b086087df457fe4afcd676e3ba242679d72c01280bab346b35b5dadc2a",
+      "targetHash": "26f97d1f798e3a3f8a58e184794befe951b7ec4e517b7f22b6fa47d10949b883",
+      "machineHash": "26f97d1f798e3a3f8a58e184794befe951b7ec4e517b7f22b6fa47d10949b883",
+      "machineText": "Deux barres de progression avec des légendes : Téléversement des photos à 60 %, partiellement remplie, et Sauvegarde terminée, entièrement remplie",
+      "status": "machine-translated",
+      "sourcePreview": "Two progress bars with captions: Uploading photos at 60 percent, partly filled, and Backup complete,…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:18:08Z"
+    }
+  }
+}

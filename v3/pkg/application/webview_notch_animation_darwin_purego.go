@@ -13,6 +13,7 @@ import (
 	"sync"
 
 	"github.com/ebitengine/purego/objc"
+	"github.com/wailsapp/wails/v3/internal/objcblock"
 )
 
 // AppKit tracking-area options (NSTrackingArea.h of the macOS 26 SDK).
@@ -261,14 +262,14 @@ func notchHideAnimated(win id, animated bool, duration float64) {
 func notchRunAnimation(win id, plan notchAnimationPlan, done func()) {
 	timing := class("CAMediaTimingFunction").send("functionWithControlPoints::::",
 		float32(plan.Timing[0]), float32(plan.Timing[1]), float32(plan.Timing[2]), float32(plan.Timing[3]))
-	animate := objc.NewBlock(func(_ objc.Block, context objc.ID) {
+	animate := objcblock.New(func(_ objc.Block, context objc.ID) {
 		ctx := id(context)
 		ctx.send("setDuration:", plan.Duration)
 		ctx.send("setTimingFunction:", timing)
 		win.send("animator").send("setFrame:display:", plan.EndFrame, true)
 		win.send("animator").send("setAlphaValue:", plan.EndAlpha)
 	})
-	completion := objc.NewBlock(func(objc.Block) { done() })
+	completion := objcblock.New(func(objc.Block) { done() })
 	class("NSAnimationContext").send("runAnimationGroup:completionHandler:", animate, completion)
 	// AppKit copies both blocks it keeps; drop our creation references.
 	animate.Release()

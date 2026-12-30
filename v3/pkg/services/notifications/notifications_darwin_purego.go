@@ -33,6 +33,7 @@ import (
 
 	"github.com/ebitengine/purego"
 	"github.com/ebitengine/purego/objc"
+	"github.com/wailsapp/wails/v3/internal/objcblock"
 
 	"github.com/wailsapp/wails/v3/pkg/application"
 )
@@ -593,7 +594,7 @@ func requestNotificationAuthorization(channelID int) {
 		center := notificationCenter()
 		options := uintptr(unAuthorizationOptionAlert | unAuthorizationOptionSound | unAuthorizationOptionBadge)
 
-		handler := objc.NewBlock(func(_ objc.Block, granted bool, err objc.ID) {
+		handler := objcblock.New(func(_ objc.Block, granted bool, err objc.ID) {
 			if e := id(err); !e.isNil() {
 				captureResult(channelID, false, errorDescription(e))
 			} else {
@@ -614,7 +615,7 @@ func checkNotificationAuthorization(channelID int) {
 		}
 
 		center := notificationCenter()
-		handler := objc.NewBlock(func(_ objc.Block, settings objc.ID) {
+		handler := objcblock.New(func(_ objc.Block, settings objc.ID) {
 			status := get[int](id(settings), "authorizationStatus")
 			captureResult(channelID, status == unAuthorizationStatusAuthorized, "")
 		})
@@ -787,7 +788,7 @@ func sendNotification(channelID int, options NotificationOptions, withActions bo
 		content.send("release")
 
 		center := notificationCenter()
-		handler := objc.NewBlock(func(_ objc.Block, err objc.ID) {
+		handler := objcblock.New(func(_ objc.Block, err objc.ID) {
 			if e := id(err); !e.isNil() {
 				captureResult(channelID, false, errorDescription(e))
 			} else {
@@ -859,7 +860,7 @@ func registerNotificationCategory(channelID int, category NotificationCategory) 
 		nsCategoryID.send("retain")
 		newCategory.send("retain")
 
-		handler := objc.NewBlock(func(_ objc.Block, categories objc.ID) {
+		handler := objcblock.New(func(_ objc.Block, categories objc.ID) {
 			updated := class("NSMutableSet").send("setWithSet:", id(categories))
 
 			// Remove any existing category with the same identifier.
@@ -903,7 +904,7 @@ func removeNotificationCategory(channelID int, categoryID string) {
 		// NSString now and release it inside the block once it is done with it.
 		nsCategoryID.send("retain")
 
-		handler := objc.NewBlock(func(_ objc.Block, categories objc.ID) {
+		handler := objcblock.New(func(_ objc.Block, categories objc.ID) {
 			updated := class("NSMutableSet").send("setWithSet:", id(categories))
 
 			var toRemove id

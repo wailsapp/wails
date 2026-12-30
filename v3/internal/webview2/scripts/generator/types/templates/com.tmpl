@@ -3,10 +3,13 @@
 package {{.PackageName}}
 
 import (
-	"golang.org/x/sys/windows"
+	"io"
+	"math"
+	"runtime"
 	"syscall"
 	"unsafe"
-	"io"
+
+	"golang.org/x/sys/windows"
 )
 
 // ComProc stores a COM procedure.
@@ -32,12 +35,33 @@ type IUnknownVtbl struct {
 	Release        ComProc
 }
 
-func (i *IUnknownVtbl) CallRelease(this unsafe.Pointer) error {
-	_, _, err := i.Release.Call(
-		uintptr(this),
+// CallRelease releases this and returns the remaining reference count.
+func (i *IUnknownVtbl) CallRelease(this unsafe.Pointer) uint32 {
+	refCount, _, _ := i.Release.Call(uintptr(this))
+	return uint32(refCount)
+}
+
+// AddRef increments the COM reference count and returns the new count.
+func (i *IUnknown) AddRef() uint32 {
+	refCount, _, _ := i.Vtbl.AddRef.Call(uintptr(unsafe.Pointer(i)))
+	return uint32(refCount)
+}
+
+// Release decrements the COM reference count and returns the new count.
+func (i *IUnknown) Release() uint32 {
+	return i.Vtbl.CallRelease(unsafe.Pointer(i))
+}
+
+// QueryInterface asks the object for the interface iid. On success the
+// caller owns the reference stored in object.
+func (i *IUnknown) QueryInterface(iid *GUID, object unsafe.Pointer) error {
+	hr, _, _ := i.Vtbl.QueryInterface.Call(
+		uintptr(unsafe.Pointer(i)),
+		uintptr(unsafe.Pointer(iid)),
+		uintptr(object),
 	)
-	if err != windows.ERROR_SUCCESS {
-		return err
+	if int32(hr) < 0 {
+		return syscall.Errno(uint32(hr))
 	}
 	return nil
 }
@@ -48,10 +72,59 @@ type IUnknownImpl interface {
 	Release() uintptr
 }
 
-// Call calls a COM procedure.
+// Call calls a COM procedure. COM methods report failure through their
+// HRESULT (r1); lastErr is the thread's stale GetLastError value and is not
+// meaningful for them.
+//
 //go:uintptrescapes
 func (p ComProc) Call(a ...uintptr) (r1, r2 uintptr, lastErr error) {
 	return syscall.SyscallN(uintptr(p), a...)
+}
+
+// comArgs assembles the call words of a method whose arguments do not map
+// one-to-one onto machine words: by-value aggregates and 64-bit integers
+// take a different number of words per architecture (see appendValueArg).
+// Go memory referenced by a word is pinned until release, because the
+// words are plain uintptrs that the garbage collector cannot see.
+type comArgs struct {
+	words   []uintptr
+	floatAt []int // indexes of words holding by-value doubles
+	pin     runtime.Pinner
+}
+
+func (a *comArgs) word(w uintptr) { a.words = append(a.words, w) }
+
+func (a *comArgs) ptr(p unsafe.Pointer) {
+	if p != nil {
+		a.pin.Pin(p)
+	}
+	a.words = append(a.words, uintptr(p))
+}
+
+func (a *comArgs) value(p unsafe.Pointer, size uintptr) {
+	a.words = appendValueArg(a.words, &a.pin, p, size)
+}
+
+// float appends a by-value double: its bit pattern, laid out like a
+// 64-bit integer. doublecall.CallFloats moves it into a floating-point
+// register where the ABI needs one.
+func (a *comArgs) float(v float64) {
+	a.floatAt = append(a.floatAt, len(a.words))
+	a.value(unsafe.Pointer(&v), unsafe.Sizeof(v))
+}
+
+func (a *comArgs) release() { a.pin.Unpin() }
+
+// loadWords copies size bytes at p into whole call words, zero-padding the
+// last one.
+func loadWords(args []uintptr, p unsafe.Pointer, size, wordSize uintptr) []uintptr {
+	for offset := uintptr(0); offset < size; offset += wordSize {
+		var w uintptr
+		n := min(wordSize, size-offset)
+		copy(unsafe.Slice((*byte)(unsafe.Pointer(&w)), n), unsafe.Slice((*byte)(unsafe.Add(p, offset)), n))
+		args = append(args, w)
+	}
+	return args
 }
 
 type POINT struct {
@@ -72,8 +145,15 @@ type HMENU uintptr
 type HMODULE uintptr
 type HWND uintptr
 
-// NOTE: For sure, this is wrong!
-type VARIANT uintptr
+// VARIANT has the Windows layout: an 8-byte header followed by a union of
+// two pointers (24 bytes on 64-bit Windows, 16 on 32-bit).
+type VARIANT struct {
+	VT         uint16
+	WReserved1 uint16
+	WReserved2 uint16
+	WReserved3 uint16
+	Val        [2]uintptr
+}
 
 type IDataObject struct {
 	IUnknown
@@ -330,35 +410,35 @@ type IStream struct {
 	Vtbl *IStreamVtbl
 }
 
-func (i *IStream) Release() error {
+// Release decrements the COM reference count and returns the new count.
+func (i *IStream) Release() uint32 {
 	return i.Vtbl.CallRelease(unsafe.Pointer(i))
 }
 
 func (i *IStream) Read(p []byte) (int, error) {
-	bufLen := len(p)
-	if bufLen == 0 {
+	// cb is a ULONG: read at most 4 GiB - 1 bytes per call.
+	cb := uint32(min(uint64(len(p)), math.MaxUint32))
+	if cb == 0 {
 		return 0, nil
 	}
 
-	var n int
-	res, _, err := i.Vtbl.Read.Call(
+	// ISequentialStream::Read(void *pv, ULONG cb, ULONG *pcbRead)
+	var n uint32
+	res, _, _ := i.Vtbl.Read.Call(
 		uintptr(unsafe.Pointer(i)),
 		uintptr(unsafe.Pointer(&p[0])),
-		uintptr(bufLen),
+		uintptr(cb),
 		uintptr(unsafe.Pointer(&n)),
 	)
-	if err != windows.ERROR_SUCCESS {
-		return 0, err
-	}
 
-	switch windows.Handle(res) {
+	switch windows.Handle(uint32(res)) {
 	case windows.S_OK:
 		// The buffer has been completely filled
-		return n, nil
+		return int(n), nil
 	case windows.S_FALSE:
 		// The buffer has been filled with less than len data and the stream is EOF
-		return n, io.EOF
+		return int(n), io.EOF
 	default:
-		return 0, syscall.Errno(res)
+		return 0, syscall.Errno(uint32(res))
 	}
 }

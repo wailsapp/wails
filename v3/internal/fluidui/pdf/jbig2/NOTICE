@@ -1,0 +1,9 @@
+The JBIG2 decoder in this directory is an in-repository implementation. It is
+derived in part from the Apache-2.0 licensed gobig2 project and retains the
+applicable copyright and license notices in its source files. See LICENSE in
+this directory.
+
+It has been repackaged under the FluidUI PDF reader and keeps the segment,
+arithmetic, MMR, Huffman, generic-region, symbol, text-region, halftone and
+page-composition decoders needed for PDF JBIG2Decode streams and
+JBIG2Globals.

@@ -1,0 +1,816 @@
+{
+  "version": 1,
+  "name": "Control Room",
+  "config": {
+    "productName": "Control Room",
+    "companyName": "Wails Examples",
+    "productIdentifier": "com.example.controlroom",
+    "description": "Preferences-centric multi-window app",
+    "copyright": "(c) 2026, Wails Examples",
+    "comments": "",
+    "version": "0.1.0",
+    "goModule": "control-room",
+    "binaryName": "control-room",
+    "frontend": "static",
+    "platforms": [
+      "macos",
+      "windows",
+      "linux"
+    ],
+    "singleInstance": false,
+    "quitOnLastWindowClosed": true,
+    "devTools": false,
+    "disableDefaultContextMenu": false,
+    "logLevel": "info",
+    "mac": {
+      "minimumSystemVersion": "12.0.0",
+      "category": "public.app-category.utilities",
+      "activationPolicy": "regular"
+    },
+    "windows": {
+      "installer": "nsis"
+    },
+    "linux": {
+      "packages": [
+        "appimage",
+        "deb"
+      ]
+    },
+    "ios": {},
+    "android": {}
+  },
+  "theme": {
+    "mode": "auto",
+    "accent": "#3b82f6",
+    "font": "system",
+    "radius": 10,
+    "density": "comfortable"
+  },
+  "windows": [
+    {
+      "id": "main",
+      "name": "Control Room",
+      "title": "Control Room",
+      "kind": "main",
+      "main": true,
+      "width": 900,
+      "height": 620,
+      "minWidth": 360,
+      "minHeight": 240,
+      "hidden": false,
+      "frameless": false,
+      "alwaysOnTop": false,
+      "resizable": true,
+      "centered": true,
+      "modal": false,
+      "hideOnClose": false,
+      "transparent": false,
+      "root": {
+        "id": "hub_n16",
+        "type": "page",
+        "name": "Page",
+        "children": [
+          {
+            "id": "hub_n8",
+            "type": "titlebar",
+            "children": [
+              {
+                "id": "hub_n7",
+                "type": "heading",
+                "props": {
+                  "level": 4,
+                  "text": "Control Room"
+                }
+              },
+              {
+                "id": "hub_n5",
+                "type": "spacer"
+              },
+              {
+                "id": "hub_n6",
+                "type": "theme-toggle"
+              }
+            ]
+          },
+          {
+            "id": "hub_n15",
+            "type": "column",
+            "props": {
+              "gap": 12
+            },
+            "style": {
+              "padding": "24px"
+            },
+            "children": [
+              {
+                "id": "hub_n9",
+                "type": "heading",
+                "props": {
+                  "level": 1,
+                  "text": "Welcome back"
+                }
+              },
+              {
+                "id": "hub_n10",
+                "type": "text",
+                "props": {
+                  "text": "Everything here is configured through a separate Preferences window. Change a setting there and watch this window react."
+                }
+              },
+              {
+                "id": "hub_n12",
+                "type": "row",
+                "props": {
+                  "align": "center",
+                  "gap": 12
+                },
+                "children": [
+                  {
+                    "id": "hub_n2",
+                    "type": "button",
+                    "name": "OpenPrefsBtn",
+                    "props": {
+                      "label": "Open preferences",
+                      "variant": "primary"
+                    }
+                  },
+                  {
+                    "id": "hub_n3",
+                    "type": "button",
+                    "name": "OpenAboutBtn",
+                    "props": {
+                      "label": "About",
+                      "variant": "ghost"
+                    }
+                  },
+                  {
+                    "id": "hub_n11",
+                    "type": "spacer"
+                  },
+                  {
+                    "id": "hub_n1",
+                    "type": "text",
+                    "name": "ThemeLabel",
+                    "props": {
+                      "muted": true,
+                      "text": "Theme: system"
+                    },
+                    "style": {
+                      "opacity": "0.7"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "hub_n13",
+                "type": "alert",
+                "props": {
+                  "message": "Preferences publishes 'settings:changed'. A rule here listens for that event and applies the theme. Another rule shows the Preferences window whenever 'settings:open' is published - from the menu, a button or code.",
+                  "title": "How it works",
+                  "variant": "info"
+                }
+              },
+              {
+                "id": "hub_n14",
+                "type": "card",
+                "props": {
+                  "title": "Live event log"
+                },
+                "children": [
+                  {
+                    "id": "hub_n4",
+                    "type": "event-log",
+                    "name": "EventLog",
+                    "props": {
+                      "event": "settings:*",
+                      "timestamps": true
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "settings",
+      "name": "Preferences",
+      "title": "Preferences",
+      "kind": "dialog",
+      "main": false,
+      "width": 480,
+      "height": 420,
+      "minWidth": 360,
+      "minHeight": 240,
+      "hidden": true,
+      "frameless": false,
+      "alwaysOnTop": false,
+      "resizable": false,
+      "centered": true,
+      "modal": true,
+      "hideOnClose": true,
+      "transparent": false,
+      "disableMinimise": true,
+      "disableMaximise": true,
+      "root": {
+        "id": "hub_n31",
+        "type": "page",
+        "name": "Page",
+        "children": [
+          {
+            "id": "hub_n30",
+            "type": "column",
+            "props": {
+              "gap": 12
+            },
+            "style": {
+              "height": "100%",
+              "padding": "20px"
+            },
+            "children": [
+              {
+                "id": "hub_n25",
+                "type": "heading",
+                "props": {
+                  "level": 2,
+                  "text": "Preferences"
+                }
+              },
+              {
+                "id": "hub_n26",
+                "type": "tabs",
+                "children": [
+                  {
+                    "id": "hub_n23",
+                    "type": "tab",
+                    "props": {
+                      "label": "General"
+                    },
+                    "children": [
+                      {
+                        "id": "hub_n17",
+                        "type": "radio-group",
+                        "name": "ThemeChoice",
+                        "props": {
+                          "label": "Appearance",
+                          "options": [
+                            "auto",
+                            "light",
+                            "dark"
+                          ],
+                          "value": "auto"
+                        }
+                      },
+                      {
+                        "id": "hub_n18",
+                        "type": "select",
+                        "name": "AccentChoice",
+                        "props": {
+                          "label": "Accent",
+                          "options": [
+                            "blue",
+                            "green",
+                            "purple",
+                            "orange"
+                          ],
+                          "value": "blue"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hub_n24",
+                    "type": "tab",
+                    "props": {
+                      "label": "Behaviour"
+                    },
+                    "children": [
+                      {
+                        "id": "hub_n19",
+                        "type": "switch",
+                        "name": "NotifSwitch",
+                        "props": {
+                          "checked": true,
+                          "label": "Enable notifications"
+                        }
+                      },
+                      {
+                        "id": "hub_n20",
+                        "type": "switch",
+                        "name": "StartupSwitch",
+                        "props": {
+                          "checked": false,
+                          "label": "Launch at login"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "hub_n27",
+                "type": "spacer"
+              },
+              {
+                "id": "hub_n29",
+                "type": "row",
+                "props": {
+                  "align": "center",
+                  "gap": 12
+                },
+                "children": [
+                  {
+                    "id": "hub_n28",
+                    "type": "spacer"
+                  },
+                  {
+                    "id": "hub_n22",
+                    "type": "button",
+                    "name": "ClosePrefsBtn",
+                    "props": {
+                      "label": "Close",
+                      "variant": "ghost"
+                    }
+                  },
+                  {
+                    "id": "hub_n21",
+                    "type": "button",
+                    "name": "ApplyBtn",
+                    "props": {
+                      "label": "Apply",
+                      "variant": "primary"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "about",
+      "name": "About Control Room",
+      "title": "About Control Room",
+      "kind": "dialog",
+      "main": false,
+      "width": 380,
+      "height": 360,
+      "minWidth": 360,
+      "minHeight": 240,
+      "hidden": true,
+      "frameless": false,
+      "alwaysOnTop": false,
+      "resizable": false,
+      "centered": true,
+      "modal": false,
+      "hideOnClose": true,
+      "transparent": false,
+      "disableMinimise": true,
+      "disableMaximise": true,
+      "root": {
+        "id": "hub_n39",
+        "type": "page",
+        "name": "Page",
+        "children": [
+          {
+            "id": "hub_n38",
+            "type": "column",
+            "props": {
+              "gap": 12
+            },
+            "style": {
+              "align-items": "center",
+              "padding": "24px",
+              "text-align": "center"
+            },
+            "children": [
+              {
+                "id": "hub_n32",
+                "type": "icon",
+                "props": {
+                  "name": "rocket"
+                }
+              },
+              {
+                "id": "hub_n33",
+                "type": "heading",
+                "props": {
+                  "level": 2,
+                  "text": "Control Room"
+                }
+              },
+              {
+                "id": "hub_n34",
+                "type": "text",
+                "props": {
+                  "muted": true,
+                  "text": "Version 1.0.0"
+                },
+                "style": {
+                  "opacity": "0.7"
+                }
+              },
+              {
+                "id": "hub_n35",
+                "type": "text",
+                "props": {
+                  "text": "A showcase of event-driven multi-window apps built with the Wails Application Constructor."
+                }
+              },
+              {
+                "id": "hub_n36",
+                "type": "system-info"
+              },
+              {
+                "id": "hub_n37",
+                "type": "button",
+                "name": "CloseAboutBtn",
+                "props": {
+                  "label": "Close",
+                  "variant": "primary"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "menus": [
+    {
+      "id": "main",
+      "name": "Application menu",
+      "kind": "app",
+      "items": [
+        {
+          "id": "hub_app",
+          "type": "submenu",
+          "label": "App",
+          "items": [
+            {
+              "id": "hub_role1",
+              "type": "role",
+              "role": "about"
+            },
+            {
+              "id": "hub_sep2",
+              "type": "separator"
+            },
+            {
+              "id": "hub_role3",
+              "type": "role",
+              "role": "hide"
+            },
+            {
+              "id": "hub_sep4",
+              "type": "separator"
+            },
+            {
+              "id": "hub_role5",
+              "type": "role",
+              "role": "quit"
+            }
+          ]
+        },
+        {
+          "id": "hub_app2",
+          "type": "submenu",
+          "label": "Control Room",
+          "items": [
+            {
+              "id": "hub_prefs",
+              "type": "item",
+              "label": "Preferences...",
+              "accelerator": "CmdOrCtrl+,"
+            },
+            {
+              "id": "hub_about",
+              "type": "item",
+              "label": "About Control Room"
+            }
+          ]
+        },
+        {
+          "id": "hub_edit",
+          "type": "submenu",
+          "label": "Edit",
+          "items": [
+            {
+              "id": "hub_role6",
+              "type": "role",
+              "role": "undo"
+            },
+            {
+              "id": "hub_role7",
+              "type": "role",
+              "role": "redo"
+            },
+            {
+              "id": "hub_sep8",
+              "type": "separator"
+            },
+            {
+              "id": "hub_role9",
+              "type": "role",
+              "role": "cut"
+            },
+            {
+              "id": "hub_role10",
+              "type": "role",
+              "role": "copy"
+            },
+            {
+              "id": "hub_role11",
+              "type": "role",
+              "role": "paste"
+            },
+            {
+              "id": "hub_role12",
+              "type": "role",
+              "role": "selectAll"
+            }
+          ]
+        },
+        {
+          "id": "hub_windowmenu",
+          "type": "submenu",
+          "label": "Window",
+          "items": [
+            {
+              "id": "hub_role13",
+              "type": "role",
+              "role": "minimise"
+            },
+            {
+              "id": "hub_role14",
+              "type": "role",
+              "role": "zoom"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "services": [],
+  "events": [
+    {
+      "name": "settings:open",
+      "description": "Request the Preferences window.",
+      "source": "declared"
+    },
+    {
+      "name": "settings:changed",
+      "dataType": "map[string]any",
+      "description": "Preferences were applied: theme, accent, notifications.",
+      "source": "declared"
+    }
+  ],
+  "rules": [
+    {
+      "id": "hub_r1",
+      "name": "Menu: Preferences...",
+      "enabled": true,
+      "trigger": {
+        "type": "menu",
+        "params": {
+          "item": "hub_prefs"
+        }
+      },
+      "actions": [
+        {
+          "id": "hub_a1",
+          "type": "event.emit",
+          "params": {
+            "name": "settings:open"
+          }
+        }
+      ],
+      "notes": "Cmd/Ctrl+Comma. The menu only publishes an event; the next rule owns the window logic."
+    },
+    {
+      "id": "hub_r2",
+      "name": "Button: open preferences",
+      "enabled": true,
+      "trigger": {
+        "type": "element",
+        "params": {
+          "dom": "click",
+          "node": "hub_n2"
+        }
+      },
+      "actions": [
+        {
+          "id": "hub_a2",
+          "type": "event.emit",
+          "params": {
+            "name": "settings:open"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hub_r3",
+      "name": "Dialog appears when 'settings:open' is published",
+      "enabled": true,
+      "trigger": {
+        "type": "event",
+        "params": {
+          "name": "settings:open"
+        }
+      },
+      "actions": [
+        {
+          "id": "hub_a3",
+          "type": "window.show",
+          "params": {
+            "window": "settings"
+          }
+        },
+        {
+          "id": "hub_a4",
+          "type": "window.focus",
+          "params": {
+            "window": "settings"
+          }
+        }
+      ],
+      "notes": "THE PATTERN: any part of the app (menu, button, service, another window) can publish 'settings:open'; this single rule decides what happens. Change it here and every entry point follows."
+    },
+    {
+      "id": "hub_r4",
+      "name": "Apply settings",
+      "enabled": true,
+      "trigger": {
+        "type": "element",
+        "params": {
+          "dom": "click",
+          "node": "hub_n21"
+        }
+      },
+      "actions": [
+        {
+          "id": "hub_a5",
+          "type": "event.emit",
+          "params": {
+            "data": {
+              "accent": "${value:AccentChoice}",
+              "theme": "${value:ThemeChoice}"
+            },
+            "name": "settings:changed"
+          }
+        },
+        {
+          "id": "hub_a6",
+          "type": "window.hide",
+          "params": {
+            "window": "settings"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hub_r5",
+      "name": "Apply theme",
+      "enabled": true,
+      "trigger": {
+        "type": "event",
+        "params": {
+          "name": "settings:changed"
+        }
+      },
+      "actions": [
+        {
+          "id": "hub_a7",
+          "type": "element.setText",
+          "params": {
+            "node": "hub_n1",
+            "value": "Theme: ${event.theme} / accent: ${event.accent}"
+          }
+        },
+        {
+          "id": "hub_a8",
+          "type": "js.run",
+          "params": {
+            "code": "document.documentElement.dataset.theme = '${event.theme}' === 'auto' ? '' : '${event.theme}'"
+          }
+        },
+        {
+          "id": "hub_a9",
+          "type": "notification.send",
+          "params": {
+            "body": "Theme: ${event.theme}",
+            "title": "Settings applied"
+          }
+        }
+      ],
+      "notes": "Another window reacts to the published settings."
+    },
+    {
+      "id": "hub_r6",
+      "name": "Close preferences",
+      "enabled": true,
+      "trigger": {
+        "type": "element",
+        "params": {
+          "dom": "click",
+          "node": "hub_n22"
+        }
+      },
+      "actions": [
+        {
+          "id": "hub_a10",
+          "type": "window.hide",
+          "params": {
+            "window": "settings"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hub_r7",
+      "name": "Menu: About",
+      "enabled": true,
+      "trigger": {
+        "type": "menu",
+        "params": {
+          "item": "hub_about"
+        }
+      },
+      "actions": [
+        {
+          "id": "hub_a11",
+          "type": "window.show",
+          "params": {
+            "window": "about"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hub_r8",
+      "name": "Button: About",
+      "enabled": true,
+      "trigger": {
+        "type": "element",
+        "params": {
+          "dom": "click",
+          "node": "hub_n3"
+        }
+      },
+      "actions": [
+        {
+          "id": "hub_a12",
+          "type": "window.show",
+          "params": {
+            "window": "about"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hub_r9",
+      "name": "Close about",
+      "enabled": true,
+      "trigger": {
+        "type": "element",
+        "params": {
+          "dom": "click",
+          "node": "hub_n37"
+        }
+      },
+      "actions": [
+        {
+          "id": "hub_a13",
+          "type": "window.hide",
+          "params": {
+            "window": "about"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hub_r10",
+      "name": "Preferences closed",
+      "enabled": true,
+      "trigger": {
+        "type": "window.event",
+        "params": {
+          "event": "hide",
+          "window": "settings"
+        }
+      },
+      "actions": [
+        {
+          "id": "hub_a14",
+          "type": "log",
+          "params": {
+            "message": "Preferences closed"
+          }
+        }
+      ],
+      "notes": "Window events can drive rules too."
+    }
+  ]
+}

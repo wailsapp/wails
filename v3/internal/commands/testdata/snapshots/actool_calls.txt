@@ -1,0 +1,2 @@
+actool --version
+actool <root>/My.icon --compile <root>/out --notices --warnings --errors --output-partial-info-plist <root>/out/temp.plist --app-icon My --enable-on-demand-resources NO --development-region en --target-device mac --minimum-deployment-target 26.0 --platform macosx

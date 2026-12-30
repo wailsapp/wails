@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "ab2b1700a4fb81fbd719",
+  "sourceFile": "experimental/fluidui/reference/components/label.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "id",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "2fd3eecb763018d3572d6126a34f9e21e27126a14c38fb23f4cdc4976b0b56c4",
+      "machineHash": "2fd3eecb763018d3572d6126a34f9e21e27126a14c38fb23f4cdc4976b0b56c4",
+      "machineText": "Contoh",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:09:08Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "e4837acfe891e2d93f006f21aef58e1895fa757eb741dfdeb1fea7e1451bac2c",
+      "machineHash": "e4837acfe891e2d93f006f21aef58e1895fa757eb741dfdeb1fea7e1451bac2c",
+      "machineText": "Ini adalah kode yang menggambar gambar di atas. Kode ini mengembalikan `Element`, yang dapat Anda tempatkan di mana pun dalam pohon jendela yang menerima elemen tersebut.",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:09:08Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:09:08Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "7183f31246d9beaf3fac56fd8bae4d502532c483870ec6936955e410de014058",
+      "targetHash": "7183f31246d9beaf3fac56fd8bae4d502532c483870ec6936955e410de014058",
+      "machineHash": "7183f31246d9beaf3fac56fd8bae4d502532c483870ec6936955e410de014058",
+      "machineText": "NewLabel",
+      "status": "machine-translated",
+      "sourcePreview": "NewLabel",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:09:08Z"
+    },
+    "b0005-heading-01": {
+      "sourceHash": "d141b551814ce467d631823c77a57cb691b4d59fbbe11236cbcc7e89254f3a8e",
+      "targetHash": "d141b551814ce467d631823c77a57cb691b4d59fbbe11236cbcc7e89254f3a8e",
+      "machineHash": "d141b551814ce467d631823c77a57cb691b4d59fbbe11236cbcc7e89254f3a8e",
+      "machineText": "Element.For",
+      "status": "machine-translated",
+      "sourcePreview": "Element.For",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:09:08Z"
+    },
+    "b0006-text-01": {
+      "sourceHash": "74164e8ea205b70e011bc80e23111219773b104c6013ee11a97d2eb5da82fbf0",
+      "targetHash": "77ce30cfd40b551f4b012a3a921e282920dc229f2973a47ca0dcf5f9345ec125",
+      "machineHash": "77ce30cfd40b551f4b012a3a921e282920dc229f2973a47ca0dcf5f9345ec125",
+      "machineText": "For membuat Label berfungsi sebagai keterangan kontrol dengan ID yang diberikan: menekan label akan memfokuskan kontrol dan, untuk Checkbox, Switch, Radio, atau Toggle, mengaktifkannya seperti ketika kontrol itu sendiri diklik.",
+      "status": "machine-translated",
+      "sourcePreview": "For makes a Label act as the caption of the control with the given ID: pressing the label focuses th…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:09:08Z"
+    },
+    "b0007-text-01": {
+      "sourceHash": "ca8bfb94027d7f9c1730ff43d7147a15cb7a5fe5682c76456e7ac212887b388f",
+      "targetHash": "694f1fa737c62ecad4a62bfae21847f4fd7e07833d0ff5ce0cbc8e4837acb627",
+      "machineHash": "694f1fa737c62ecad4a62bfae21847f4fd7e07833d0ff5ce0cbc8e4837acb627",
+      "machineText": "Untuk membaca API ini di terminal, jalankan `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewLabel` dengan salah satu nama di atas.",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewLabel`, with…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:09:08Z"
+    },
+    "fm-description": {
+      "sourceHash": "b7802a0593783e302aabd222ab3abd283cd966c299da1577da52f8749b14125f",
+      "targetHash": "0c19d1ae5d892e09d951759c7f0753c72a3d5364b6ebabad88378b6882d5be55",
+      "machineHash": "0c19d1ae5d892e09d951759c7f0753c72a3d5364b6ebabad88378b6882d5be55",
+      "machineText": "Label adalah nama kontrol yang terlihat. Menautkannya dengan For membuat klik pada label memfokuskan kontrol dan memberikan nama aksesibel kepada kontrol tersebut.",
+      "status": "machine-translated",
+      "sourcePreview": "A label is the visible name of a control. Linking it with For makes a click on the label focus the c…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:09:08Z"
+    },
+    "fm-title": {
+      "sourceHash": "0e66373f45dcf3dd656151e519f7ee5e3d558d9c22cb87df339bbdd2b6c6a3c1",
+      "targetHash": "0e66373f45dcf3dd656151e519f7ee5e3d558d9c22cb87df339bbdd2b6c6a3c1",
+      "machineHash": "0e66373f45dcf3dd656151e519f7ee5e3d558d9c22cb87df339bbdd2b6c6a3c1",
+      "machineText": "Label",
+      "status": "machine-translated",
+      "sourcePreview": "Label",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:09:08Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "b235b2309b806b874c8b09b2b5a0fe892f912407c2ee8a69f2dfa82fd24c0379",
+      "targetHash": "cf2f90791316542090fcec6b2f6fa1ee3326a7e7ce58d3533328d6125e21cc17",
+      "machineHash": "cf2f90791316542090fcec6b2f6fa1ee3326a7e7ce58d3533328d6125e21cc17",
+      "machineText": "Label Alamat email di atas input teks kosong dengan placeholder name@example.com",
+      "status": "machine-translated",
+      "sourcePreview": "The label Email address above an empty text input with the placeholder name@example.com",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:09:08Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "b235b2309b806b874c8b09b2b5a0fe892f912407c2ee8a69f2dfa82fd24c0379",
+      "targetHash": "cf2f90791316542090fcec6b2f6fa1ee3326a7e7ce58d3533328d6125e21cc17",
+      "machineHash": "cf2f90791316542090fcec6b2f6fa1ee3326a7e7ce58d3533328d6125e21cc17",
+      "machineText": "Label Alamat email di atas input teks kosong dengan placeholder name@example.com",
+      "status": "machine-translated",
+      "sourcePreview": "The label Email address above an empty text input with the placeholder name@example.com",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:09:08Z"
+    }
+  }
+}

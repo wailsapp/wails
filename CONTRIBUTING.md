@@ -7,12 +7,12 @@ Thanks for your interest in contributing! Wails has two active tracks. Pick the 
 - Source: the `v2/` directory on the `master` branch.
 - Docs: [v2.wails.io](https://v2.wails.io/).
 - Detailed contributor guide: [v2.wails.io/community-guide](https://v2.wails.io/community-guide).
-- Changelog: update `website/src/pages/changelog.mdx` under the `[Unreleased]` heading.
+- Changelog: none to edit. Release notes are published on [GitHub Releases](https://github.com/wailsapp/wails/releases) from the titles of commits that change `v2/`.
 
 ## v3
 
 - Source: the `v3/` directory on `master`. Target ordinary contributions at `master`; release branches are maintainer-managed.
-- Release scope: fixes and new features ship in the weekly release, which bumps the minor version (`vX.Y.0`); dated nightly pre-releases preview it. Urgent fixes ship as hotfixes, which bump the patch version. See the [release policy](docs/mpress/content/contributing/release-policy.md).
+- Release scope: fixes and new features ship in the fortnightly release, which bumps the minor version (`vX.Y.0`); dated nightly pre-releases preview it. Urgent fixes ship as hotfixes, which bump the patch version. See the [release policy](docs/mpress/content/contributing/release-policy.md).
 - Docs: [wails.io](https://wails.io/).
 - Detailed contributor guide: [wails.io/contributing](https://wails.io/contributing/).
 - **Documentation contributions:** [download M-Press and follow the contributor walkthrough](docs/mpress/content/contributing/documentation.md). You can preview and edit the docs without building Wails.
@@ -22,9 +22,15 @@ Thanks for your interest in contributing! Wails has two active tracks. Pick the 
 ## Pull request checklist
 
 - One feature or fix per PR.
-- For v2, update its changelog. For v3, describe the change in the PR and leave the generated changelog files to automation.
+- For v2, write commit titles that explain the change to users. For v3, describe the change in the PR and leave the generated changelog files to automation.
 - Follow the existing coding style in the area you're touching.
 - Add tests where it makes sense.
+
+## Inactive issues and pull requests
+
+If we're waiting on you, or your PR has merge conflicts, we'll remind you after 14 quiet days and close it 14 days later. A comment or a push keeps it open, and you're welcome to reopen anything we close.
+
+`v3/UNRELEASED_CHANGELOG.md` has been removed. If it conflicts, merge `master`, then run `git rm v3/UNRELEASED_CHANGELOG.md` and commit.
 
 ## Licence and provenance
 

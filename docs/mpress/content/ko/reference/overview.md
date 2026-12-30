@@ -19,7 +19,7 @@ sourcePath: "reference/overview.md"
 - [프런트엔드 런타임](/reference/frontend-runtime/) - 프런트엔드 런타임 API
 - [CLI 명령 개요](/reference/cli/) - 용도별로 분류된 명령. [플래그 및 예제](/guides/cli/)에서는 개별 명령을 자세히 설명합니다.
 - [업데이트 매니페스트 프로토콜](/reference/update-manifest/) - 업데이트 메타데이터 및 검증 필드
-- [모바일 API](/guides/mobile/mobile-api/) - 실험적 모바일 API
+- [모바일 API](/guides/mobile/mobile-api/) - 모바일 API
 
 ## API 규칙
 

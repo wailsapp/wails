@@ -1,0 +1,42 @@
+== plain
+status=200 body=GET uri=/a host=app.local remote=192.0.2.1:1234 length=0 header="" body=""
+== query and fragment
+status=200 body=GET uri=/a?b=1 host=app.local remote=192.0.2.1:1234 length=0 header="" body=""
+== unknown length body
+status=200 body=GET uri=/a host=app.local remote=192.0.2.1:1234 length=-1 header="" body="data"
+== declared length
+status=200 body=GET uri=/a host=app.local remote=192.0.2.1:1234 length=4 header="4" body="data"
+== host header
+status=500 body=expected host 'app.local' in request, but was 'evil'
+level=ERROR msg="Error processing request (HttpResponse=500)" details=/a error="expected host 'app.local' in request, but was 'evil'"
+== wrong host
+status=500 body=expected host 'app.local' in request, but was 'other'
+level=ERROR msg="Error processing request (HttpResponse=500)" details=/a error="expected host 'app.local' in request, but was 'other'"
+== wails scheme skips host check
+status=200 body=GET uri=/a host=localhost remote=192.0.2.1:1234 length=0 header="" body=""
+== silent handler
+status=501 body=
+== bad url
+status=500 body=HTTP-Request: parse ...
+level=ERROR msg="Error processing request (HttpResponse=500)" details=http://[::1 error="HTTP-Request: parse ...
+== bad method
+status=500 body=HTTP-Request: net/http: invalid method "a b"
+level=ERROR msg="Error processing request (HttpResponse=500)" details=/a error="HTTP-Request: net/http: invalid method \"a b\""
+== url error
+status=500 body=URL: url failed
+level=ERROR msg="Error processing request (HttpResponse=500)" details=/a error="URL: url failed"
+== method error
+status=500 body=HTTP-Method: method failed
+level=ERROR msg="Error processing request (HttpResponse=500)" details=/a error="HTTP-Method: method failed"
+== header error
+status=500 body=HTTP-Header: header failed
+level=ERROR msg="Error processing request (HttpResponse=500)" details=/a error="HTTP-Header: header failed"
+== body error
+status=500 body=HTTP-Body: body failed
+level=ERROR msg="Error processing request (HttpResponse=500)" details=/a error="HTTP-Body: body failed"
+== close error
+status=200 body=GET uri=/a host=app.local remote=192.0.2.1:1234 length=0 header="" body=""
+level=ERROR msg="Unable to call close for request for uri." uri=http://app.local/a
+== finish error
+status=200 body=GET uri=/a host=app.local remote=192.0.2.1:1234 length=0 header="" body=""
+level=ERROR msg="Error finishing request." uri=http://app.local/a error="finish failed"

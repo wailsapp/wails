@@ -111,6 +111,35 @@ func TestTransportLargeMessageAndEvent(t *testing.T) {
 	}
 }
 
+type panickingJSON struct{}
+
+func (panickingJSON) MarshalJSON() ([]byte, error) { panic("changed while encoding") }
+
+func TestTransportSurvivesValuesThatPanicWhileEncoding(t *testing.T) {
+	transport, conn, messages := connectTransport(t)
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+
+	transport.sendResponse(ctx, messages, "bad", panickingJSON{}, nil)
+	transport.DispatchWailsEvent(&application.CustomEvent{Name: "bad", Data: panickingJSON{}})
+	transport.DispatchWailsEvent(&application.CustomEvent{Name: "good", Data: 1, Sender: "main"})
+
+	var response, event WebSocketMessage
+	if err := wsjson.Read(ctx, conn, &response); err != nil {
+		t.Fatal(err)
+	}
+	if response.ID != "bad" || response.Response == nil || response.Response.StatusCode != 422 {
+		t.Errorf("response = %+v, want call bad rejected with 422", response)
+	}
+	// The bad event is dropped, so the good one is next.
+	if err := wsjson.Read(ctx, conn, &event); err != nil {
+		t.Fatal(err)
+	}
+	if event.Event == nil || event.Event.Name != "good" || event.Event.Data != 1.0 || event.Event.Sender != "main" {
+		t.Errorf("event = %+v, want the good event unchanged", event.Event)
+	}
+}
+
 func TestTransportStopClosesConnections(t *testing.T) {
 	transport, conn, _ := connectTransport(t)
 	transport.server = &http.Server{}

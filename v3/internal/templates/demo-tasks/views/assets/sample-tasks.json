@@ -1,0 +1,13 @@
+[
+  { "id": "t1", "title": "Write the release notes", "label": "Docs", "due": "12 Nov", "status": "todo" },
+  { "id": "t2", "title": "Sketch the new start page", "label": "Design", "due": "14 Nov", "status": "todo" },
+  { "id": "t3", "title": "Crash when a file has no name", "label": "Bug", "due": "10 Nov", "status": "todo" },
+  { "id": "t4", "title": "Add an export to CSV", "label": "Feature", "due": "21 Nov", "status": "todo" },
+  { "id": "t5", "title": "Try the icon on a dark desktop", "label": "Design", "due": "18 Nov", "status": "todo" },
+  { "id": "t6", "title": "Remember the window size", "label": "Feature", "due": "11 Nov", "status": "doing" },
+  { "id": "t7", "title": "Search is slow in big folders", "label": "Bug", "due": "9 Nov", "status": "doing" },
+  { "id": "t8", "title": "Keyboard shortcuts page", "label": "Docs", "due": "13 Nov", "status": "doing" },
+  { "id": "t9", "title": "Choose a name for the beta", "label": "Design", "due": "3 Nov", "status": "done" },
+  { "id": "t10", "title": "Sign the macOS build", "label": "Feature", "due": "4 Nov", "status": "done" },
+  { "id": "t11", "title": "Fix the blurry toolbar", "label": "Bug", "due": "5 Nov", "status": "done" }
+]

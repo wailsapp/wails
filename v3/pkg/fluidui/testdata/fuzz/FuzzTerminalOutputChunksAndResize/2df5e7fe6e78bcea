@@ -1,0 +1,4 @@
+go test fuzz v1
+[]byte("\x1b[0C\x1b[0@")
+byte('A')
+byte('\x06')

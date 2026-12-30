@@ -1,0 +1,36 @@
+==  
+== pre.sh 
+#!/bin/sh
+set -e
+case "$1" in
+pre)
+(
+echo pre
+)
+;;
+esac
+==  post.sh
+#!/bin/sh
+set -e
+case "$1" in
+post)
+(
+echo post
+)
+;;
+esac
+== pre.sh post.sh
+#!/bin/sh
+set -e
+case "$1" in
+pre)
+(
+echo pre
+)
+;;
+post)
+(
+echo post
+)
+;;
+esac

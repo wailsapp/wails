@@ -76,7 +76,7 @@ func TestRegistryDefinesFormatsModesAndDefensiveEnumeration(t *testing.T) {
 func TestRegistryOwnsOutputHostAndToolchainRules(t *testing.T) {
 	wantPaths := map[string]string{
 		"nsis": "dist/example-installer.exe", "msix": "dist/example.msix", "dmg": "dist/example.dmg",
-		"appimage": "dist/example-arm64.AppImage", "deb": "dist/example_1.2.3_arm64.deb",
+		"appimage": "dist/example-1.2.3-arm64.AppImage", "deb": "dist/example_1.2.3_arm64.deb",
 		"rpm": "dist/example-1.2.3.arm64.rpm", "archlinux": "dist/example-1.2.3-arm64.pkg.tar.zst",
 		"ipa": "dist/example.ipa", "aab": "dist/example.aab", "apk": "dist/example.apk",
 	}

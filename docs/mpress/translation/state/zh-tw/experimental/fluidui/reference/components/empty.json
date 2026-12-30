@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "bdb9b474b6e6b54c960a",
+  "sourceFile": "experimental/fluidui/reference/components/empty.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "zh-tw",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "38a5716e46c9a1227975a23700bd666df5311decf8c21788f5b5b3e04dadb030",
+      "machineHash": "38a5716e46c9a1227975a23700bd666df5311decf8c21788f5b5b3e04dadb030",
+      "machineText": "範例",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:07:52Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "4327bc3842c05ea270e9898766f51fcaf69fa28b405e591ba506ac51259e9a34",
+      "machineHash": "4327bc3842c05ea270e9898766f51fcaf69fa28b405e591ba506ac51259e9a34",
+      "machineText": "這是繪製上圖的程式碼。它會傳回一個`Element`，您可以將其放在視窗樹中任何可接受此物件的位置。",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:07:52Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:07:52Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "c78cccde64947297f76eeacbf8d1140c901f7bfa5c414fd615624fee2752927b",
+      "targetHash": "c78cccde64947297f76eeacbf8d1140c901f7bfa5c414fd615624fee2752927b",
+      "machineHash": "c78cccde64947297f76eeacbf8d1140c901f7bfa5c414fd615624fee2752927b",
+      "machineText": "NewEmpty",
+      "status": "machine-translated",
+      "sourcePreview": "NewEmpty",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:07:52Z"
+    },
+    "b0005-heading-01": {
+      "sourceHash": "e4bdf195755701b34a80f515e2e7ff753885c438ec74d1864569b76cff7a1690",
+      "targetHash": "e4bdf195755701b34a80f515e2e7ff753885c438ec74d1864569b76cff7a1690",
+      "machineHash": "e4bdf195755701b34a80f515e2e7ff753885c438ec74d1864569b76cff7a1690",
+      "machineText": "EmptyProps",
+      "status": "machine-translated",
+      "sourcePreview": "EmptyProps",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:07:52Z"
+    },
+    "b0006-text-01": {
+      "sourceHash": "82b8f121555a7ed6c6d7ba492ccdb8dbbce0e7fd087ebed1b405e23f13c06420",
+      "targetHash": "f6a48f146a9f475022aa38fa93d6d3c767785049763f30b2446ad1850eae16e8",
+      "machineHash": "f6a48f146a9f475022aa38fa93d6d3c767785049763f30b2446ad1850eae16e8",
+      "machineText": "若要在終端機中閱讀此 API，請使用上述任一名稱執行`go doc github.com/wailsapp/wails/v3/pkg/fluidui NewEmpty`。",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewEmpty`, with…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:07:52Z"
+    },
+    "fm-description": {
+      "sourceHash": "62e14142d67a80a2ea14bef69975018e41b5e709ac21beed14d7b4e5d41149a0",
+      "targetHash": "0f34aefb74be5a473088e788781407623077653b42fdb41b462cd0f1b03739c1",
+      "machineHash": "0f34aefb74be5a473088e788781407623077653b42fdb41b462cd0f1b03739c1",
+      "machineText": "空白狀態會填滿尚無內容的空間，說明缺少什麼以及該如何處理。請搭配一個可啟動第一個操作的按鈕。",
+      "status": "machine-translated",
+      "sourcePreview": "An empty state fills a space that has nothing in it yet, saying what is missing and what to do about…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:07:52Z"
+    },
+    "fm-title": {
+      "sourceHash": "b725568f17565cd943857a7613339696e7026a0047501f066eaa0095c784dfd3",
+      "targetHash": "974049e7306f2fbfa3279f4895acd1354cdeea696a4b8ba397d1bd434f40d0d0",
+      "machineHash": "974049e7306f2fbfa3279f4895acd1354cdeea696a4b8ba397d1bd434f40d0d0",
+      "machineText": "空白狀態",
+      "status": "machine-translated",
+      "sourcePreview": "Empty state",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:07:52Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "3f80ed8d28992f5b98d9a11205d72f66f0a50ae2bb9efde3c531138ad0845f2b",
+      "targetHash": "f57dbb49095641f8848827d49dc57f250c0863366d0caf11e77e5401a60fcb2d",
+      "machineHash": "f57dbb49095641f8848827d49dc57f250c0863366d0caf11e77e5401a60fcb2d",
+      "machineText": "置中的資料夾圖示，下方依序是「尚無專案」標題、一行說明文字和「建立專案」按鈕",
+      "status": "machine-translated",
+      "sourcePreview": "A folder icon over the title No projects yet, a line of description and a Create project button, cen…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:07:52Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "3f80ed8d28992f5b98d9a11205d72f66f0a50ae2bb9efde3c531138ad0845f2b",
+      "targetHash": "f57dbb49095641f8848827d49dc57f250c0863366d0caf11e77e5401a60fcb2d",
+      "machineHash": "f57dbb49095641f8848827d49dc57f250c0863366d0caf11e77e5401a60fcb2d",
+      "machineText": "置中的資料夾圖示，下方依序是「尚無專案」標題、一行說明文字和「建立專案」按鈕",
+      "status": "machine-translated",
+      "sourcePreview": "A folder icon over the title No projects yet, a line of description and a Create project button, cen…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:07:52Z"
+    }
+  }
+}

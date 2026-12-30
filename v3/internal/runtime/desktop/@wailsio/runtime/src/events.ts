@@ -83,6 +83,13 @@ export class WailsEvent<E extends WailsEventName = WailsEventName> {
     }
 }
 
+// hasCreator reports whether the creator table has an own entry for the event
+// name. Checking an own property keeps names inherited from Object.prototype
+// ("toString", "constructor", "valueOf") from being called as creators.
+function hasCreator(name: string): boolean {
+    return Object.prototype.hasOwnProperty.call(Create, name);
+}
+
 function dispatchWailsEvent(event: any) {
     let listeners = eventListeners.get(event.name);
     if (!listeners) {
@@ -91,7 +98,7 @@ function dispatchWailsEvent(event: any) {
 
     let wailsEvent = new WailsEvent(
         event.name,
-        (event.name in Create) ? Create[event.name](event.data) : event.data
+        hasCreator(event.name) ? Create[event.name](event.data) : event.data
     );
     if ('sender' in event) {
         wailsEvent.sender = event.sender;

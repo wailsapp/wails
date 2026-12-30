@@ -1,0 +1,137 @@
+[windows purego]
+200 application/json
+{
+  "requirements": [
+    {
+      "name": "go",
+      "installed": false,
+      "status": "not_installed",
+      "required": true,
+      "message": "Generate bindings; Compile windows/amd64 (windows/amd64)",
+      "imageBuilt": false
+    },
+    {
+      "name": "npm",
+      "installed": false,
+      "status": "not_installed",
+      "required": true,
+      "message": "Build frontend; Install frontend dependencies",
+      "imageBuilt": false
+    },
+    {
+      "name": "Build configuration on this host",
+      "installed": false,
+      "status": "needs_config",
+      "required": true,
+      "message": "$DIR1/wails-init-preview-N/wails.yaml:20:1: build: bindings generation requires tool \"go\"",
+      "imageBuilt": false
+    }
+  ],
+  "errors": [],
+  "warnings": [
+    "$DIR1/wails-init-preview-N/wails.yaml:20:1: build: bindings generation requires tool \"go\"",
+    "The build backend is project-wide. Other profiles that inherit build settings may also use the selected backend.",
+    "Pure Go is experimental. GUI applications still require the target operating system's graphical libraries at runtime."
+  ],
+  "command": "wails3 build setup"
+}
+[prebuilt linux]
+200 application/json
+{
+  "requirements": [],
+  "errors": [
+    "new project templates create GUI source applications; headless and prebuilt configuration is not supported"
+  ],
+  "warnings": [],
+  "command": "wails3 build setup --skip-build"
+}
+[signed linux]
+200 application/json
+{
+  "requirements": [
+    {
+      "name": "cc",
+      "installed": false,
+      "status": "not_installed",
+      "required": true,
+      "message": "Compile linux/amd64 (linux/amd64)",
+      "imageBuilt": false
+    },
+    {
+      "name": "go",
+      "installed": false,
+      "status": "not_installed",
+      "required": true,
+      "message": "Generate bindings; Compile linux/amd64 (linux/amd64)",
+      "imageBuilt": false
+    },
+    {
+      "name": "npm",
+      "installed": false,
+      "status": "not_installed",
+      "required": true,
+      "message": "Build frontend; Install frontend dependencies",
+      "imageBuilt": false
+    },
+    {
+      "name": "pkg-config",
+      "installed": false,
+      "status": "not_installed",
+      "required": true,
+      "message": "Compile linux/amd64 (linux/amd64) and target GTK/WebKit development files",
+      "imageBuilt": false
+    },
+    {
+      "name": "rpmsign",
+      "installed": false,
+      "status": "not_installed",
+      "required": true,
+      "message": "Sign probe-1.0.0.amd64.rpm",
+      "imageBuilt": false
+    },
+    {
+      "name": "Build configuration on this host",
+      "installed": false,
+      "status": "needs_config",
+      "required": true,
+      "message": "$DIR1/wails-init-preview-N/wails.yaml:20:1: build: bindings generation requires tool \"go\"",
+      "imageBuilt": false
+    },
+    {
+      "name": "gtk4 development files",
+      "installed": false,
+      "status": "not_installed",
+      "required": true,
+      "message": "Native CGo GUI compilation for linux/amd64",
+      "imageBuilt": false
+    },
+    {
+      "name": "webkitgtk-6.0 development files",
+      "installed": false,
+      "status": "not_installed",
+      "required": true,
+      "message": "Native CGo GUI compilation for linux/amd64",
+      "imageBuilt": false
+    }
+  ],
+  "errors": [],
+  "warnings": [
+    "$DIR1/wails-init-preview-N/wails.yaml:20:1: build: bindings generation requires tool \"go\"",
+    "The build backend is project-wide. Other profiles that inherit build settings may also use the selected backend."
+  ],
+  "command": "wails3 build setup"
+}
+[invalid]
+200 application/json
+{
+  "requirements": [],
+  "errors": [
+    "backend must be cgo or purego"
+  ],
+  "warnings": [],
+  "command": "wails3 build setup"
+}
+405 text/plain
+Method not allowed
+400 text/plain
+Setup request must contain one JSON value

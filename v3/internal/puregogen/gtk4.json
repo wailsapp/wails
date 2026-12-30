@@ -1,6 +1,6 @@
 {
   "package": "application",
-  "build": "linux && purego && !gtk3 && !android && !server",
+  "build": "linux && (purego || fluidui) && !gtk3 && !android && !server",
   "headers": [
     "gtk/gtk.h",
     "webkit/webkit.h",
@@ -14,6 +14,7 @@
     "webkitgtk-6.0",
     "gio-unix-2.0"
   ],
+  "web_libraries": ["libWebKit", "libJSC", "libSoup"],
   "functions": [
     {
       "name": "g_action_get_state",
@@ -212,6 +213,10 @@
     },
     {
       "name": "g_object_ref_sink",
+      "library": "libGObject"
+    },
+    {
+      "name": "g_object_run_dispose",
       "library": "libGObject"
     },
     {
@@ -478,6 +483,11 @@
       "library": "libGtk"
     },
     {
+      "name": "gdk_x11_display_get_primary_monitor",
+      "library": "libGtk",
+      "optional": true
+    },
+    {
       "name": "gdk_x11_display_get_xdisplay",
       "library": "libGtk",
       "optional": true
@@ -531,6 +541,10 @@
     },
     {
       "name": "gtk_box_prepend",
+      "library": "libGtk"
+    },
+    {
+      "name": "gtk_box_remove",
       "library": "libGtk"
     },
     {
@@ -854,6 +868,10 @@
       "library": "libGtk"
     },
     {
+      "name": "gtk_widget_get_parent",
+      "library": "libGtk"
+    },
+    {
       "name": "gtk_widget_get_realized",
       "library": "libGtk"
     },
@@ -1003,6 +1021,10 @@
     },
     {
       "name": "gtk_window_set_default_widget",
+      "library": "libGtk"
+    },
+    {
+      "name": "gtk_window_set_focus",
       "library": "libGtk"
     },
     {

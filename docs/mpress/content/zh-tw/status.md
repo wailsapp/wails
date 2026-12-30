@@ -9,7 +9,7 @@ sourcePath: "status.md"
 
 請查看[變更記錄](/changelog/)以瞭解最新狀態。
 
-本文件涵蓋 Wails v3.0.0。v3.0.0之後，修正與改進會透過每週版本發布，期間則提供標註日期的每夜預覽版，緊急問題另以緊急修正版處理。請參閱[發布政策](/contributing/release-policy/)。
+本文件適用於 Wails v3.0.0。v3.0.0之後，修正與改進會透過每兩週一次的版本發布推出，兩次發布之間另有標註日期的每夜預覽版，遇到緊急問題時則會發布緊急修補程式。請參閱[發布政策](/contributing/release-policy/)。
 
 ## 桌面平台相容性
 
@@ -21,7 +21,7 @@ v3.0.0 相容性承諾涵蓋桌面應用程式：
 | macOS | Intel 與 Apple Silicon | 安裝指南中記載的 macOS 與 WebKit 版本 |
 | Linux | amd64 與 arm64 | 預設使用 GTK4 + WebKitGTK 6.0；GTK3 + WebKit2GTK 4.1在 v3.0.x 期間仍是`-tags gtk3`舊版選項，並於 v3.1 移除 |
 
-所有目標平台的開發作業都需要 Go 1.26 或更新版本。Android 與 iOS 支援仍處於實驗階段，不屬於穩定版桌面平台相容性承諾的範圍。
+所有目標平台的開發皆需要 Go 1.26 或更新版本。Android 和 iOS 自 v3.2.0 起受到支援。
 
 ## 如何參與貢獻
 

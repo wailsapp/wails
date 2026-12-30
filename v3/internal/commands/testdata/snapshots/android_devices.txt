@@ -1,0 +1,3 @@
+SERIAL	TYPE	STATE	MODEL
+emulator-5554	emulator	device	Pixel
+ABC123	device	unauthorized	

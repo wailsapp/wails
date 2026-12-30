@@ -151,16 +151,16 @@
       "updatedAt": "2026-10-25T22:07:38Z"
     },
     "b0012-text-01": {
-      "sourceHash": "0984477b6862ad35b0ad5a3b82427eb7a46e4b4566960b13628477b736386304",
-      "targetHash": "f4a5c65bd5f1f60994316fc82f5f0b89f12fe2b668a00a36cc6d50a43e8361e8",
-      "machineHash": "f4a5c65bd5f1f60994316fc82f5f0b89f12fe2b668a00a36cc6d50a43e8361e8",
-      "machineText": "[Mobile API](/guides/mobile/mobile-api/) – Experimentelle APIs für Mobilgeräte",
+      "sourceHash": "6a0e402d4cb753f38ca9a66dfa112e7b151ce4ec39b1c9c496354ca89c687d11",
+      "targetHash": "577f697a040cce4709fbadf84d5a3d5bbe0601bd6b01d73b47b373f014a87e4e",
+      "machineHash": "577f697a040cce4709fbadf84d5a3d5bbe0601bd6b01d73b47b373f014a87e4e",
+      "machineText": "[Mobile-API](/guides/mobile/mobile-api/) – Mobile-APIs",
       "status": "machine-translated",
-      "sourcePreview": "[Mobile API](/guides/mobile/mobile-api/) - Experimental mobile APIs",
+      "sourcePreview": "[Mobile API](/guides/mobile/mobile-api/) - Mobile APIs",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T22:07:38Z"
+      "updatedAt": "2026-12-22T09:02:23Z"
     },
     "b0013-heading-01": {
       "sourceHash": "94e21ae11c20c00d24d58b3f9bc7c9ea8cfc4104e133ac85aa7a140d46e0d39d",

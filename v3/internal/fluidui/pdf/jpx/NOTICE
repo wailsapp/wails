@@ -1,0 +1,7 @@
+The JPEG 2000 decoder in this directory is an in-repository, decode-only
+implementation. It is derived in part from the Apache-2.0 licensed
+go-jpeg2000 project and retains the applicable copyright and license notices
+in its source files. See LICENSE in this directory.
+
+It has been adapted for the FluidUI PDF reader with a scalar (non-SIMD) DWT and
+color pipeline and no encoder, rate-control or packet-writing code.

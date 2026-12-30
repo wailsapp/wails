@@ -8,7 +8,6 @@ import (
 	"sync/atomic"
 
 	"github.com/coder/websocket"
-	"github.com/coder/websocket/wsjson"
 	"github.com/wailsapp/wails/v3/internal/mailbox"
 )
 
@@ -112,7 +111,12 @@ func (b *WebSocketBroadcaster) register(conn *websocket.Conn, window *BrowserWin
 		window: window,
 	}
 	client.events = mailbox.New(func(event *CustomEvent) {
-		if err := wsjson.Write(b.app.ctx, client.conn, event); err != nil {
+		payload := event.ToJSON()
+		if payload == "" {
+			// The event could not be encoded, and ToJSON has reported why.
+			return
+		}
+		if err := client.conn.Write(b.app.ctx, websocket.MessageText, []byte(payload)); err != nil {
 			b.app.debug("WebSocket write error", "error", err, "client", client.window.Name())
 		}
 	})

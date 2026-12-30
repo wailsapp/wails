@@ -17,7 +17,7 @@ sourcePath: "tutorials/04-self-update-a-wails-app.md"
 
 @note{type="tip" title="必要條件"}
 - Go 1.26或更新版本
-- 已安裝`wails3` CLI（`go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0`）
+- 已安裝`wails3` CLI（`go install github.com/wailsapp/wails/v3/cmd/wails3@latest`）
 - 一個你可以推送版本的 GitHub 儲存庫
 - 熟悉[QR Code Service 教學](/tutorials/01-creating-a-service/)會有幫助，但不是必要條件
 

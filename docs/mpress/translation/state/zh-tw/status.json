@@ -31,16 +31,16 @@
       "updatedAt": "2026-11-06T10:49:58Z"
     },
     "b0003-text-01": {
-      "sourceHash": "708f73ec31d2b49e6915fe082b5e0b06367f78b202252faf5438f11a7bd6ceb6",
-      "targetHash": "d3fabfec29c574c1843b03590fc17f569b07b8116c2310600a77ac29696826d9",
-      "machineHash": "d3fabfec29c574c1843b03590fc17f569b07b8116c2310600a77ac29696826d9",
-      "machineText": "本文件涵蓋 Wails v3.0.0。v3.0.0之後，修正與改進會透過每週版本發布，期間則提供標註日期的每夜預覽版，緊急問題另以緊急修正版處理。請參閱[發布政策](/contributing/release-policy/)。",
+      "sourceHash": "ef576a1b3f31bc7dde12716437b488c5bb6ba64e8a14b009b789d9b97fcaf106",
+      "targetHash": "3a103618ee270c134d46f3f71789d6eee34fe6d220c9fc02219abbc00976fbfb",
+      "machineHash": "3a103618ee270c134d46f3f71789d6eee34fe6d220c9fc02219abbc00976fbfb",
+      "machineText": "本文件適用於 Wails v3.0.0。v3.0.0之後，修正與改進會透過每兩週一次的版本發布推出，兩次發布之間另有標註日期的每夜預覽版，遇到緊急問題時則會發布緊急修補程式。請參閱[發布政策](/contributing/release-policy/)。",
       "status": "machine-translated",
-      "sourcePreview": "This documentation covers Wails v3.0.0. After v3.0.0, fixes and improvements ship in weekly releases…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+      "sourcePreview": "This documentation covers Wails v3.0.0. After v3.0.0, fixes and improvements ship in fortnightly rel…",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-06T10:49:58Z"
+      "updatedAt": "2026-12-01T22:49:53Z"
     },
     "b0004-heading-01": {
       "sourceHash": "01a154329233e99f7f4ca0bc0aca16d4f4be071adfe5fb60e9b163dd5cb2c41c",
@@ -211,16 +211,16 @@
       "updatedAt": "2026-11-06T10:49:58Z"
     },
     "b0018-text-01": {
-      "sourceHash": "8fbdd2427e630e82f603b23588f28106196db80e4e1491cafb98faeab9333a9e",
-      "targetHash": "bc5af7754ef2061c939f07f532a98914c8d3a50a5e64cfb492cb554cbd9f450d",
-      "machineHash": "bc5af7754ef2061c939f07f532a98914c8d3a50a5e64cfb492cb554cbd9f450d",
-      "machineText": "所有目標平台的開發作業都需要 Go 1.26 或更新版本。Android 與 iOS 支援仍處於實驗階段，不屬於穩定版桌面平台相容性承諾的範圍。",
+      "sourceHash": "5e30f21b6ce8b3f9f62aeb17e6efaa60398a13a5f4ec7b91ae9b92f5aed7ac8a",
+      "targetHash": "9cc2fa2f9e8fc79657fb4f46a645ad930a59f4945faa80bcd369eda4e7ea6e70",
+      "machineHash": "9cc2fa2f9e8fc79657fb4f46a645ad930a59f4945faa80bcd369eda4e7ea6e70",
+      "machineText": "所有目標平台的開發皆需要 Go 1.26 或更新版本。Android 和 iOS 自 v3.2.0 起受到支援。",
       "status": "machine-translated",
-      "sourcePreview": "All targets require Go 1.26 or later for development. Android and iOS support remains experimental a…",
+      "sourcePreview": "All targets require Go 1.26 or later for development. Android and iOS are supported from v3.2.0.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-06T10:49:58Z"
+      "updatedAt": "2026-12-22T09:02:28Z"
     },
     "b0019-heading-01": {
       "sourceHash": "7aad44b6e5937d7791a08b63d897581eee3f061ffec55566fa1dcff2a5e15b31",

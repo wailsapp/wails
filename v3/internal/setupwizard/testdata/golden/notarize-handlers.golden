@@ -1,0 +1,28 @@
+> GET /api/signing/notarize/validate?profile=p
+200 application/json
+{
+  "error": "Notarization profiles are only available on macOS",
+  "valid": false
+}
+> GET /api/signing/notarize/create
+405 text/plain
+Method not allowed
+> POST /api/signing/notarize/create
+200 application/json
+{
+  "error": "Notarization profiles can only be created on macOS",
+  "success": false
+}
+> GET /api/signing/notarize/status
+200 application/json
+{
+  "state": "idle"
+}
+> GET /api/signing/notarize/cancel
+405 text/plain
+Method not allowed
+> POST /api/signing/notarize/cancel
+200 application/json
+{
+  "success": true
+}

@@ -1,0 +1,120 @@
+[no tools]
+200 application/json
+{
+  "host": "linux",
+  "darwin": {
+    "hasIdentity": false,
+    "hasNotarization": false
+  },
+  "windows": {
+    "hasCertificate": false,
+    "hasSignTool": false,
+    "timestampServer": "http://timestamp.digicert.com",
+    "opensslAvailable": false
+  },
+  "linux": {
+    "hasGpgKey": false,
+    "gpgAvailable": false
+  }
+}
+[keyring]
+200 application/json
+{
+  "host": "linux",
+  "darwin": {
+    "hasIdentity": false,
+    "hasNotarization": false
+  },
+  "windows": {
+    "hasCertificate": false,
+    "hasSignTool": false,
+    "timestampServer": "http://timestamp.digicert.com",
+    "opensslAvailable": true
+  },
+  "linux": {
+    "hasGpgKey": true,
+    "gpgKeyID": "ABCDEF0123456789",
+    "gpgAvailable": true,
+    "gpgKeys": [
+      {
+        "keyID": "ABCDEF0123456789",
+        "uid": "Old \u003ca@b.c\u003e"
+      },
+      {
+        "keyID": "0123456789ABCDEF",
+        "uid": "New \u003ca@b.c\u003e"
+      }
+    ],
+    "configSource": "gpg"
+  }
+}
+[configured]
+200 application/json
+{
+  "host": "linux",
+  "darwin": {
+    "hasIdentity": true,
+    "identity": "me",
+    "hasNotarization": true,
+    "configSource": "defaults.yaml"
+  },
+  "windows": {
+    "hasCertificate": true,
+    "certificateType": "store",
+    "hasSignTool": false,
+    "timestampServer": "http://timestamp.digicert.com",
+    "configSource": "defaults.yaml",
+    "opensslAvailable": true
+  },
+  "linux": {
+    "hasGpgKey": true,
+    "gpgKeyID": "CONFIGURED",
+    "gpgAvailable": true,
+    "gpgKeys": [
+      {
+        "keyID": "ABCDEF0123456789",
+        "uid": "Old \u003ca@b.c\u003e"
+      },
+      {
+        "keyID": "0123456789ABCDEF",
+        "uid": "New \u003ca@b.c\u003e"
+      }
+    ],
+    "configSource": "defaults.yaml"
+  }
+}
+[cloud]
+200 application/json
+{
+  "host": "linux",
+  "darwin": {
+    "hasIdentity": true,
+    "identity": "me",
+    "hasNotarization": true,
+    "configSource": "defaults.yaml"
+  },
+  "windows": {
+    "hasCertificate": true,
+    "certificateType": "cloud:azure",
+    "hasSignTool": false,
+    "timestampServer": "http://ts.invalid",
+    "configSource": "defaults.yaml",
+    "opensslAvailable": true
+  },
+  "linux": {
+    "hasGpgKey": true,
+    "gpgKeyID": "CONFIGURED",
+    "gpgAvailable": true,
+    "gpgKeys": [
+      {
+        "keyID": "ABCDEF0123456789",
+        "uid": "Old \u003ca@b.c\u003e"
+      },
+      {
+        "keyID": "0123456789ABCDEF",
+        "uid": "New \u003ca@b.c\u003e"
+      }
+    ],
+    "configSource": "defaults.yaml"
+  }
+}

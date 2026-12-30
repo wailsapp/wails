@@ -15,7 +15,7 @@ import (
 )
 
 // Release model under test (see docs/mpress/content/contributing/release-policy.md):
-//   weekly  vX.Y.0                   normal release, make_latest, npm latest
+//   fortnightly  vX.Y.0                   normal release, make_latest, npm latest
 //   hotfix  vX.Y.Z (Z>0, manual)     normal release, make_latest, npm latest
 //   nightly vX.(Y+1).0-nightly.DATE  prerelease, not latest, npm nightly
 //   legacy  vX.Y.Z-beta.N            prerelease, not latest, npm latest (pre-GA)
@@ -31,8 +31,8 @@ func TestPolicyByVersionShape(t *testing.T) {
 		want    releasePolicy
 	}{
 		{"v3.0.0-beta.34", releasePolicy{kindPrerelease, true, "false", "latest"}},
-		{"v3.0.0", releasePolicy{kindWeekly, false, "true", "latest"}},
-		{"v3.1.0", releasePolicy{kindWeekly, false, "true", "latest"}},
+		{"v3.0.0", releasePolicy{kindFortnightly, false, "true", "latest"}},
+		{"v3.1.0", releasePolicy{kindFortnightly, false, "true", "latest"}},
 		{"v3.1.1", releasePolicy{kindHotfix, false, "true", "latest"}},
 		{"v3.1.0-nightly.20261026", releasePolicy{kindNightly, true, "false", "nightly"}},
 		{"v3.1.0-nightly.20261026.2", releasePolicy{kindNightly, true, "false", "nightly"}},
@@ -78,8 +78,8 @@ func TestVersionSequence(t *testing.T) {
 			t.Fatalf("@latest = %s, want v3.0.0", goLatest(tags))
 		}
 	}
-	// Weekly sorts above all of its own nightlies and becomes @latest.
-	step("weekly", day(2026, time.November, 1), "v3.1.0", kindWeekly)
+	// Fortnightly sorts above all of its own nightlies and becomes @latest.
+	step("fortnightly", day(2026, time.November, 1), "v3.1.0", kindFortnightly)
 	if goLatest(tags) != "v3.1.0" {
 		t.Fatalf("@latest = %s", goLatest(tags))
 	}
@@ -103,8 +103,8 @@ func TestVersionSequence(t *testing.T) {
 		t.Fatalf("@latest after hotfix = %s", goLatest(tags))
 	}
 	step("nightly", day(2026, time.November, 5), "v3.2.0-nightly.20261105", kindNightly)
-	// Next weekly is v3.2.0, above the hotfix and every nightly.
-	step("weekly", day(2026, time.November, 8), "v3.2.0", kindWeekly)
+	// Next fortnightly is v3.2.0, above the hotfix and every nightly.
+	step("fortnightly", day(2026, time.November, 8), "v3.2.0", kindFortnightly)
 	if goLatest(tags) != "v3.2.0" {
 		t.Fatalf("@latest = %s", goLatest(tags))
 	}
@@ -112,19 +112,19 @@ func TestVersionSequence(t *testing.T) {
 }
 
 func TestFromV300AndBetaSeries(t *testing.T) {
-	// First nightly / weekly after the GA tag.
+	// First nightly / fortnightly after the GA tag.
 	if got, _ := nextAutoVersion("v3.0.0", "nightly", []string{"v3.0.0"}, day(2026, 10, 26)); got != "v3.1.0-nightly.20261026" {
 		t.Errorf("first nightly = %s", got)
 	}
-	if got, _ := nextAutoVersion("v3.0.0", "weekly", []string{"v3.0.0"}, day(2026, 11, 1)); got != "v3.1.0" {
-		t.Errorf("first weekly = %s", got)
+	if got, _ := nextAutoVersion("v3.0.0", "fortnightly", []string{"v3.0.0"}, day(2026, 11, 1)); got != "v3.1.0" {
+		t.Errorf("first fortnightly = %s", got)
 	}
 	// Beta series untouched until GA: legacy increment, tags ignored if only prereleases.
 	if got, _ := nextAutoVersion("v3.0.0-beta.34", "nightly", []string{"v3.0.0-beta.34"}, day(2026, 10, 26)); got != "v3.0.0-beta.35" {
 		t.Errorf("beta nightly = %s", got)
 	}
-	if _, err := nextAutoVersion("v3.0.0-beta.34", "weekly", nil, day(2026, 10, 26)); err == nil {
-		t.Error("weekly from a beta needs explicit v3.0.0")
+	if _, err := nextAutoVersion("v3.0.0-beta.34", "fortnightly", nil, day(2026, 10, 26)); err == nil {
+		t.Error("fortnightly from a beta needs explicit v3.0.0")
 	}
 	// Stale version.txt does not matter once release tags exist.
 	if got, _ := nextAutoVersion("v3.0.0-beta.34", "nightly", []string{"v3.0.0", "v3.1.0"}, day(2026, 11, 2)); got != "v3.2.0-nightly.20261102" {
@@ -142,10 +142,10 @@ func TestReleaseBodiesByKind(t *testing.T) {
 		wantIn    []string
 		wantNotIn []string
 	}{
-		{"v3.1.0", []string{"## Wails v3 Weekly Release - v3.1.0", "not with features", "@v3.1.0", "pin"}, []string{"stable", "Nightly preview of"}},
+		{"v3.1.0", []string{"## Wails v3 Fortnightly Release - v3.1.0", "not with features", "@v3.1.0", "pin"}, []string{"stable", "Nightly preview of"}},
 		{"v3.1.1", []string{"Hotfix Release - v3.1.1"}, []string{"stable"}},
-		{"v3.2.0-nightly.20261102", []string{"## Wails v3 Nightly - v3.2.0-nightly.20261102", "Nightly preview of the upcoming v3.2.0.", "not selected by `@latest`", "pin"}, []string{"Weekly Release", "stable"}},
-		{"v3.0.0-beta.35", []string{"Beta Release", "Beta Warning"}, []string{"Weekly", "Nightly preview of"}},
+		{"v3.2.0-nightly.20261102", []string{"## Wails v3 Nightly - v3.2.0-nightly.20261102", "Nightly preview of the upcoming v3.2.0.", "not selected by `@latest`", "pin"}, []string{"Fortnightly Release", "stable"}},
+		{"v3.0.0-beta.35", []string{"Beta Release", "Beta Warning"}, []string{"Fortnightly", "Nightly preview of"}},
 	}
 	for _, c := range cases {
 		body := buildReleaseBody(c.version, cl)
@@ -195,7 +195,7 @@ func TestTagListingAndMonotonic(t *testing.T) {
 	if checkMonotonic("v3.2.0-nightly.20261103", "v3.2.0-nightly.20261102") != nil {
 		t.Error("later nightly must pass")
 	}
-	// A weekly sorts above its own nightlies; a nightly sorts below its weekly.
+	// A fortnightly sorts above its own nightlies; a nightly sorts below its fortnightly.
 	if checkMonotonic("v3.2.0", "v3.2.0-nightly.20261109") != nil || checkMonotonic("v3.2.0-nightly.20261109", "v3.2.0") == nil {
 		t.Error("pre-release < release ordering broken")
 	}
@@ -250,16 +250,16 @@ func TestDryRunScenarios(t *testing.T) {
 		wantErr       string
 	}{
 		{"beta.34 auto (pre-GA)", "v3.0.0-beta.34", releaseOptions{}, true, nil, []string{"release_version=v3.0.0-beta.35", "release_kind=prerelease", "release_prerelease=true", "release_npm_tag=latest"}, ""},
-		{"beta.34 -> explicit GA v3.0.0", "v3.0.0-beta.34", releaseOptions{version: "v3.0.0"}, true, nil, []string{"release_version=v3.0.0", "release_kind=weekly", "release_prerelease=false", "release_npm_tag=latest"}, ""},
+		{"beta.34 -> explicit GA v3.0.0", "v3.0.0-beta.34", releaseOptions{version: "v3.0.0"}, true, nil, []string{"release_version=v3.0.0", "release_kind=fortnightly", "release_prerelease=false", "release_npm_tag=latest"}, ""},
 		{"v3.0.0 first nightly", "v3.0.0", releaseOptions{}, true, []string{"v3.0.0"}, []string{"release_version=v3.1.0-nightly.20261102", "release_kind=nightly", "release_prerelease=true", "release_npm_tag=nightly"}, ""},
 		{"v3.1.0 nightly previews v3.2.0", "v3.1.0", releaseOptions{}, true, ga, []string{"release_version=v3.2.0-nightly.20261102", "release_kind=nightly"}, ""},
 		{"same-day re-run", "v3.1.0", releaseOptions{}, true, append([]string{"v3.2.0-nightly.20261102"}, ga...), []string{"release_version=v3.2.0-nightly.20261102.1"}, ""},
-		{"first weekly", "v3.0.0", releaseOptions{channel: "weekly"}, true, []string{"v3.0.0", "v3.1.0-nightly.20261031"}, []string{"release_version=v3.1.0", "release_kind=weekly", "release_prerelease=false", "release_npm_tag=latest"}, ""},
-		{"weekly, empty changelog still releases", "v3.0.0", releaseOptions{channel: "weekly"}, false, []string{"v3.0.0"}, []string{"release_version=v3.1.0"}, ""},
+		{"first fortnightly", "v3.0.0", releaseOptions{channel: "fortnightly"}, true, []string{"v3.0.0", "v3.1.0-nightly.20261031"}, []string{"release_version=v3.1.0", "release_kind=fortnightly", "release_prerelease=false", "release_npm_tag=latest"}, ""},
+		{"fortnightly, empty changelog still releases", "v3.0.0", releaseOptions{channel: "fortnightly"}, false, []string{"v3.0.0"}, []string{"release_version=v3.1.0"}, ""},
 		{"nightly, empty changelog skips", "v3.1.0", releaseOptions{}, false, ga, []string{"release_skipped=true"}, ""},
 		{"hotfix v3.1.1 explicit", "v3.1.0", releaseOptions{version: "v3.1.1"}, true, ga, []string{"release_version=v3.1.1", "release_kind=hotfix", "release_prerelease=false", "release_npm_tag=latest"}, ""},
-		{"weekly after hotfix", "v3.1.1", releaseOptions{channel: "weekly"}, true, append([]string{"v3.1.1"}, ga...), []string{"release_version=v3.2.0", "release_kind=weekly"}, ""},
-		{"beta weekly refused", "v3.0.0-beta.34", releaseOptions{channel: "weekly"}, true, nil, nil, "explicit --version"},
+		{"fortnightly after hotfix", "v3.1.1", releaseOptions{channel: "fortnightly"}, true, append([]string{"v3.1.1"}, ga...), []string{"release_version=v3.2.0", "release_kind=fortnightly"}, ""},
+		{"beta fortnightly refused", "v3.0.0-beta.34", releaseOptions{channel: "fortnightly"}, true, nil, nil, "explicit --version"},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
@@ -282,9 +282,9 @@ func TestDryRunScenarios(t *testing.T) {
 	}
 }
 
-func TestWeeklyTagOnlyIgnoresStaleCommit(t *testing.T) {
+func TestFortnightlyTagOnlyIgnoresStaleCommit(t *testing.T) {
 	// Green commit's version.txt is old; tags are the source of truth.
-	got, err := dryRun(t, "v3.0.0-beta.34", releaseOptions{channel: "weekly", tagOnly: true}, true, "v3.0.0", "v3.1.0", "v3.2.0-nightly.20261031")
+	got, err := dryRun(t, "v3.0.0-beta.34", releaseOptions{channel: "fortnightly", tagOnly: true}, true, "v3.0.0", "v3.1.0", "v3.2.0-nightly.20261031")
 	if err != nil || !strings.Contains(got, "release_version=v3.2.0\n") {
 		t.Fatalf("err=%v\n%s", err, got)
 	}

@@ -19,8 +19,9 @@ sourcePath: "tutorials/overview.md"
 | [TODO 목록](/tutorials/02-todo-vanilla/) | 애플리케이션 데이터 생성, 업데이트 및 삭제하기 |
 | [메모 앱](/tutorials/03-notes-vanilla/) | 네이티브 대화 상자를 사용하고 데이터를 파일에 저장하기 |
 | [자동 업데이트 앱](/tutorials/04-self-update-a-wails-app/) | GitHub Releases에서 업데이트를 확인하고 적용하기 |
+| [FluidUI를 사용한 Go 메모 앱](/tutorials/05-notes-fluidui/) | 웹 프런트엔드 없이 전체 애플리케이션을 Go로 작성하고, GPU로 렌더링하며, SQLite에 데이터를 저장합니다(실험적 기능). |
 
-선택적으로 모바일 강의를 진행하려면 [첫 번째 모바일 앱](/guides/mobile/first-mobile-app/)을 따라 하세요. 모바일 지원은 실험적 기능입니다.
+선택 사항인 모바일 강의를 진행하려면 [첫 번째 모바일 앱](/guides/mobile/first-mobile-app/)을 따라 하세요.
 
 기존 앱에서 특정 작업을 완료해야 한다면 대신 [방법 가이드](/quick-start/next-steps/#features)를 선택하세요. 설계 배경을 알아보려면 [핵심 개념](/concepts/architecture/)을 참고하세요.
 
@@ -33,7 +34,7 @@ sourcePath: "tutorials/overview.md"
 
 ![QR 코드 예제](/assets/qr1.png)
 
-QR 코드 생성기를 만들며 Wails 서비스의 기초를 익히세요. 이 튜토리얼에서는 애플리케이션 로직을 재사용 가능한 서비스로 구성하는 핵심 개념을 소개합니다.
+QR 코드 생성기를 만들면서 Wails 서비스의 기초를 익힙니다. 이 튜토리얼에서는 애플리케이션 로직을 재사용 가능한 서비스로 구성하는 핵심 개념을 소개합니다.
 
 **학습 내용:**
 
@@ -99,7 +100,7 @@ QR 코드 생성기를 만들며 Wails 서비스의 기초를 익히세요. 이 
 
 ---
 
-### 자동 업데이트 Wails 앱
+### 자동 업데이트되는 Wails 앱
 
 새 `wails3 init`에서 시작해 서명된 릴리스 검증과 헬퍼 모드 바이너리 교체까지 구현하여 Wails 애플리케이션에 인앱 자동 업데이트를 추가하세요. 업데이트 소스로 GitHub Releases를 사용합니다.
 

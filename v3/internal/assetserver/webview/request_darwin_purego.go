@@ -33,6 +33,7 @@ import (
 
 	"github.com/ebitengine/purego"
 	"github.com/ebitengine/purego/objc"
+	"github.com/wailsapp/wails/v3/internal/objcblock"
 )
 
 // ---------------------------------------------------------------------------
@@ -93,7 +94,7 @@ func runOnMainSync(fn func()) {
 		return
 	}
 	dispatchInit()
-	block := objc.NewBlock(func(objc.Block) { fn() })
+	block := objcblock.New(func(objc.Block) { fn() })
 	dispatchSyncFn(dispatchMainQueue, block)
 	block.Release()
 }

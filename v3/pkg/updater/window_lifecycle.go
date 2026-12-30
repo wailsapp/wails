@@ -1,6 +1,9 @@
 package updater
 
-import "context"
+import (
+	"context"
+	"errors"
+)
 
 // User-action event names emitted by the default window and any custom
 // template that follows the same contract. The Updater listens to these to
@@ -18,9 +21,21 @@ const (
 // CheckAndInstall flow, plus all the event-subscription cancel funcs that
 // need to be invoked when the session ends.
 type windowSession struct {
-	mode   windowMode
-	handle WindowHandle
-	cancel []func()
+	mode    windowMode
+	ownPage bool // the updater's own page, which starts with "Checking for Updates…"
+	handle  WindowHandle
+	cancel  []func()
+}
+
+// raise brings the window to the front. It returns false if there is none any more: the
+// updater does not hear of a click on the title bar that closed it. Windows of the
+// application's own are not touched.
+func (s *windowSession) raise() bool {
+	if s == nil {
+		return false
+	}
+	window, ok := s.handle.(interface{ BringToFront() bool })
+	return !ok || s.mode != windowModeBuiltin || window.BringToFront()
 }
 
 func (s *windowSession) close() {
@@ -65,13 +80,17 @@ func (u *Updater) openSession(ctx context.Context) *windowSession {
 		// that, so we leave the contents alone.
 	case windowModeBuiltin:
 		opts := composeWindowOptions(bw)
+		if s := u.State(); s.inDownload() {
+			opts.Width, opts.Height = windowSize(s) // on Linux, a new size right after opening can get lost
+		}
 		opts.InitialHTML = composeHTML(bw)
+		sess.ownPage = bw == nil || bw.HTML == ""
 		sess.handle = u.host.OpenWindow(opts)
 	}
 
 	sess.cancel = append(sess.cancel,
 		u.host.OnEvent(EventUserInstall, func(any) {
-			go func() { _ = u.DownloadAndInstall(ctx) }()
+			go func() { _ = u.install(ctx) }()
 		}),
 		u.host.OnEvent(EventUserCancel, func(any) {
 			u.closeWindow()
@@ -97,6 +116,24 @@ func (u *Updater) openSession(ctx context.Context) *windowSession {
 	return sess
 }
 
+// install is what Install Update and Try Again do. A check that failed left
+// nothing to install, so trying again starts with the check. A second click does
+// nothing while the first is at work.
+func (u *Updater) install(ctx context.Context) error {
+	if !u.tryMu.TryLock() {
+		return ErrDownloadInProgress
+	}
+	defer u.tryMu.Unlock()
+	err := u.DownloadAndInstall(ctx)
+	if !errors.Is(err, ErrNoPendingRelease) {
+		return err
+	}
+	if rel, err := u.Check(ctx); err != nil || rel == nil {
+		return err
+	}
+	return u.DownloadAndInstall(ctx)
+}
+
 // replayStateSnapshot re-emits the lifecycle event corresponding to the
 // current state. The default window subscribes to these events for normal
 // updates; replaying the latest one whenever the window asks for a snapshot
@@ -110,7 +147,10 @@ func (u *Updater) openSession(ctx context.Context) *windowSession {
 func (u *Updater) replayStateSnapshot() {
 	u.mu.RLock()
 	state := u.state
-	pending := u.pending
+	release := u.pending
+	if state.inDownload() {
+		release = u.underway
+	}
 	currentVersion := ""
 	if u.cfg != nil {
 		currentVersion = u.cfg.CurrentVersion
@@ -125,17 +165,24 @@ func (u *Updater) replayStateSnapshot() {
 
 	switch state {
 	case StateChecking:
-		u.host.Emit(EventCheckStarted)
+		// The own page knows. It would take this for another check, and wait for that one's
+		// result if the check has ended by now.
+		u.sessMu.Lock()
+		known := u.session != nil && u.session.ownPage
+		u.sessMu.Unlock()
+		if !known {
+			u.host.Emit(EventCheckStarted)
+		}
 	case StateAvailable:
-		u.host.Emit(EventUpdateAvailable, pending)
+		u.host.Emit(EventUpdateAvailable, release)
 	case StateDownloading:
-		u.host.Emit(EventDownloadStarted, pending)
+		u.host.Emit(EventDownloadStarted, release)
 	case StateVerifying:
-		u.host.Emit(EventVerifying, pending)
+		u.host.Emit(EventVerifying, release)
 	case StateInstalling:
-		u.host.Emit(EventInstalling, pending)
+		u.host.Emit(EventInstalling, release)
 	case StateReady:
-		u.host.Emit(EventUpdateReady, pending)
+		u.host.Emit(EventUpdateReady, release)
 	case StateUpToDate:
 		u.host.Emit(EventNoUpdate)
 	}

@@ -23,6 +23,13 @@
           "description": "Name displayed by the mobile platform.",
           "type": "string"
         },
+        "formats": {
+          "description": "Artifact formats produced for this profile target, or by wails3 package for this platform.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
         "icon": {
           "description": "Project-relative user-owned icon file.",
           "type": "string"
@@ -233,6 +240,13 @@
         "cf_bundle_icon_name": {
           "description": "Apple asset-catalogue icon set name.",
           "type": "string"
+        },
+        "formats": {
+          "description": "Artifact formats produced for this profile target, or by wails3 package for this platform.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         },
         "icon": {
           "description": "Project-relative user-owned icon file.",
@@ -634,6 +648,13 @@
           "description": "Name displayed by the mobile platform.",
           "type": "string"
         },
+        "formats": {
+          "description": "Artifact formats produced for this profile target, or by wails3 package for this platform.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
         "icon": {
           "description": "Project-relative user-owned icon file.",
           "type": "string"
@@ -704,6 +725,13 @@
         "desktop_entry": {
           "description": "User-owned Linux desktop-entry file.",
           "type": "string"
+        },
+        "formats": {
+          "description": "Artifact formats produced for this profile target, or by wails3 package for this platform.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         },
         "icon": {
           "description": "Project-relative user-owned icon file.",
@@ -942,6 +970,10 @@
         "nsis": {
           "additionalProperties": false,
           "properties": {
+            "compression": {
+              "description": "NSIS compression: zlib, bzip2 or lzma. Defaults to zlib, NSIS's own default.",
+              "type": "string"
+            },
             "defines": {
               "additionalProperties": {
                 "type": "string"
@@ -949,12 +981,32 @@
               "description": "Literal custom NSIS preprocessor definitions; Wails-owned names are reserved.",
               "type": "object"
             },
+            "install_directory": {
+              "description": "NSIS default install folder, under Program Files or the user's Programs folder according to install_scope.",
+              "type": "string"
+            },
             "install_scope": {
               "description": "NSIS installation scope.",
               "type": "string"
             },
+            "language": {
+              "description": "NSIS installer language: the name of one of NSIS's language files.",
+              "type": "string"
+            },
+            "license": {
+              "description": "Project-relative .txt or .rtf license the NSIS installer asks people to accept.",
+              "type": "string"
+            },
+            "shortcuts": {
+              "description": "NSIS shortcuts: both, start_menu, desktop or none. Defaults to both.",
+              "type": "string"
+            },
             "template": {
               "description": "Complete user-owned package template replacement.",
+              "type": "string"
+            },
+            "webview2": {
+              "description": "NSIS WebView2 handling: install bootstraps the runtime when it is missing, skip leaves it out. Defaults to install. A native project has no web view.",
               "type": "string"
             }
           },
@@ -1054,7 +1106,7 @@
                   "type": "string"
                 },
                 "formats": {
-                  "description": "Artifact formats produced for this profile target.",
+                  "description": "Artifact formats produced for this profile target, or by wails3 package for this platform.",
                   "items": {
                     "type": "string"
                   },
@@ -1150,6 +1202,11 @@
           "description": "Stable project or registration name.",
           "minLength": 1,
           "type": "string"
+        },
+        "native": {
+          "default": false,
+          "description": "The application is drawn by the Wails toolkit and has no web frontend. Wake then needs no opt-in, generates views, and ad-hoc signs the macOS app.",
+          "type": "boolean"
         },
         "package": {
           "default": ".",
@@ -1378,6 +1435,13 @@
         },
         "capabilities": {
           "description": "Native platform capabilities requested by the application.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "formats": {
+          "description": "Artifact formats produced for this profile target, or by wails3 package for this platform.",
           "items": {
             "type": "string"
           },

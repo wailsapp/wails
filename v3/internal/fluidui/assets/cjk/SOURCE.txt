@@ -1,0 +1,18 @@
+Noto Sans CJK SC Regular 2.004
+
+Upstream: https://github.com/notofonts/noto-cjk/tree/Sans2.004
+Font (raw): https://raw.githubusercontent.com/notofonts/noto-cjk/Sans2.004/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf
+Font (default download URL, CORS-enabled, same bytes):
+  https://cdn.jsdelivr.net/gh/notofonts/noto-cjk@Sans2.004/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf
+License: https://raw.githubusercontent.com/notofonts/noto-cjk/Sans2.004/LICENSE
+SHA-256: 2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b
+Size: 16437364 bytes (15.7 MiB)
+
+The font file is not stored in this repository. The cjk package downloads it on
+first use and refuses any content whose SHA-256 differs from the value above.
+The font is unmodified and not subsetted. It supplies broad Han, kana and
+Hangul coverage; it does not cover all Unicode scripts. Shared Han characters
+use Simplified Chinese regional forms. A Japanese/Korean/Traditional Chinese
+application can supply its own regional font through gpudraw.FallbackFontData.
+
+Distribution is permitted under the bundled SIL Open Font License 1.1.

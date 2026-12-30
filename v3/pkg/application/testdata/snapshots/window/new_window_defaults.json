@@ -1,0 +1,33 @@
+{
+  "AlwaysOnTop": false,
+  "BackgroundColour": {
+    "Red": 0,
+    "Green": 0,
+    "Blue": 0,
+    "Alpha": 0
+  },
+  "CloseButtonState": 0,
+  "ContentProtectionEnabled": false,
+  "DisableResize": false,
+  "Frameless": false,
+  "FullscreenButtonState": 0,
+  "HTML": "",
+  "Height": 600,
+  "Hidden": false,
+  "IgnoreMouseEvents": false,
+  "InitialPosition": 0,
+  "MaxHeight": 0,
+  "MaxWidth": 0,
+  "MaximiseButtonState": 0,
+  "MinHeight": 0,
+  "MinWidth": 0,
+  "MinimiseButtonState": 0,
+  "Screen": "",
+  "StartState": 0,
+  "Title": "",
+  "URL": "/",
+  "Width": 800,
+  "X": 0,
+  "Y": 0,
+  "Zoom": 0
+}

@@ -1,0 +1,111 @@
+[
+  {
+    "name": "short",
+    "text": "Save changes",
+    "width": 400,
+    "maxWidth": 220,
+    "want": {
+      "X": 18,
+      "Y": 162,
+      "W": 103.625,
+      "H": 28
+    },
+    "lines": [
+      "Save changes"
+    ]
+  },
+  {
+    "name": "wrapped",
+    "text": "Native text wraps to keep every word readable when the available width changes.",
+    "width": 400,
+    "maxWidth": 220,
+    "want": {
+      "X": 8,
+      "Y": 130,
+      "W": 220,
+      "H": 60
+    },
+    "lines": [
+      "Native text wraps to keep",
+      "every word readable when",
+      "the available width changes."
+    ]
+  },
+  {
+    "name": "narrow",
+    "text": "Native text wraps to keep every word readable when the available width changes.",
+    "width": 160,
+    "maxWidth": 220,
+    "want": {
+      "X": 8,
+      "Y": 98,
+      "W": 144,
+      "H": 92
+    },
+    "lines": [
+      "Native text wraps",
+      "to keep every",
+      "word readable",
+      "when the available",
+      "width changes."
+    ]
+  },
+  {
+    "name": "spaces",
+    "text": "  Save\t changes\nwithout\r\nlosing   your place  ",
+    "width": 400,
+    "maxWidth": 180,
+    "want": {
+      "X": 8,
+      "Y": 146,
+      "W": 180,
+      "H": 44
+    },
+    "lines": [
+      "Save changes without",
+      "losing your place"
+    ]
+  },
+  {
+    "name": "nonbreaking",
+    "text": "Keep this pair together when wrapping the tooltip.",
+    "width": 400,
+    "maxWidth": 180,
+    "want": {
+      "X": 8,
+      "Y": 146,
+      "W": 180,
+      "H": 44
+    },
+    "lines": [
+      "Keep this pair together",
+      "when wrapping the tooltip."
+    ]
+  },
+  {
+    "name": "whitespace-only",
+    "text": "   \t\n  ",
+    "width": 400,
+    "maxWidth": 220,
+    "want": {"X": 58, "Y": 178, "W": 24, "H": 12},
+    "lines": []
+  },
+  {
+    "name": "soft-hyphen-broken",
+    "text": "extra\u00adordinary words",
+    "width": 400,
+    "maxWidth": 98,
+    "want": {"X": 21, "Y": 130, "W": 98, "H": 60},
+    "lines": ["extra\u2010", "ordinary", "words"],
+    "softHyphenVisible": true
+  },
+  {
+    "name": "soft-hyphen-unbroken",
+    "text": "extra\u00adordinary words",
+    "width": 400,
+    "maxWidth": 100,
+    "want": {"X": 20, "Y": 146, "W": 100, "H": 44},
+    "lines": ["extraordinary", "words"],
+    "softHyphenVisible": false
+  }
+]

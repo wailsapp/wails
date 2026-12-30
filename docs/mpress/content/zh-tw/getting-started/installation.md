@@ -73,7 +73,7 @@ Linux 除了需要標準的 `gcc` 建置工具外，還需要 `gtk4` 和 `webkit
 若要使用 Go Modules 安裝 Wails CLI，請執行下列命令：
 
 ```shell
-go install -v github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0
+go install -v github.com/wailsapp/wails/v3/cmd/wails3@latest
 ```
 
 若要安裝最新的開發版本，請執行下列命令：

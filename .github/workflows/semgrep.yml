@@ -10,6 +10,9 @@ on:
         required: false
   workflow_dispatch: {}
   pull_request: {}
+  # semgrep/ci is a required check on master, so the merge queue must post it.
+  merge_group:
+    types: [checks_requested]
   push:
     branches:
     - master

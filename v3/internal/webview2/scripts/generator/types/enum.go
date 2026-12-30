@@ -42,7 +42,6 @@ func (d *EnumDeclaration) Process(decl *Declaration) error {
 			value.Value.Process()
 		}
 	}
-	decl.library.enums = append(decl.library.enums, d.Name)
 	return nil
 }
 

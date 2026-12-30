@@ -148,7 +148,7 @@ func TestLinuxPackageReplacementCopiesIntoOwnedWorkspace(t *testing.T) {
 	spec.Binary = "bin/example"
 	spec.Config.Template = "templates/nfpm.yaml.tmpl"
 
-	path, err := (&manifestHandler{root: root}).prepareLinuxPackageConfig(spec)
+	path, err := (&manifestHandler{root: root}).prepareLinuxPackageConfig(t.Context(), spec)
 	require.NoError(t, err)
 	assert.Equal(t, filepath.Join(root, ".wails", "build", "default", "linux-amd64", "package", "deb", "nfpm.yaml"), path)
 	data, err := os.ReadFile(path)
@@ -157,6 +157,7 @@ func TestLinuxPackageReplacementCopiesIntoOwnedWorkspace(t *testing.T) {
 }
 
 func TestPackageReplacementRevalidatesSymlinksAtExecution(t *testing.T) {
+	needSymlinks(t)
 	root := t.TempDir()
 	require.NoError(t, os.MkdirAll(filepath.Join(root, "templates"), 0o755))
 	source := filepath.Join(root, "templates", "package.conf")
@@ -241,7 +242,7 @@ func TestGeneratedPackageWorkspacePreparationPreservesLastCompleteState(t *testi
 				return spec
 			}(),
 			prepare: func(handler *manifestHandler, spec pipeline.PackageSpec) error {
-				_, err := handler.prepareLinuxPackageConfig(spec)
+				_, err := handler.prepareLinuxPackageConfig(t.Context(), spec)
 				return err
 			},
 		},

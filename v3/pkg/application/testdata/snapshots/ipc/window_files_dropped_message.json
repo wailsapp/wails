@@ -1,0 +1,17 @@
+{
+  "filenames": [
+    "a.txt"
+  ],
+  "forThisWindow": true,
+  "target": {
+    "x": 5,
+    "y": 6,
+    "id": "zone",
+    "classList": [
+      "c"
+    ],
+    "attributes": {
+      "k": "v"
+    }
+  }
+}

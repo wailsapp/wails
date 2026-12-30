@@ -15,6 +15,9 @@ var testfiles embed.FS
 func testfile(path string) *bytes.Buffer {
 	f, err := testfiles.ReadFile("testfiles/" + path)
 	if err != nil {
+		if updatingFixtures { // a missing golden is recreated
+			return new(bytes.Buffer)
+		}
 		panic(err)
 	}
 	return bytes.NewBuffer(f)

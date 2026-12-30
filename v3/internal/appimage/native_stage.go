@@ -101,7 +101,7 @@ func (options Options) collectRuntime(ctx context.Context) (*runtimeDeployment, 
 	if root == "" {
 		if runtime.GOOS == "linux" {
 			root = "/"
-		} else if options.WebKit {
+		} else if options.GTK || options.WebKit {
 			return nil, fmt.Errorf("GUI AppImage creation on %s requires a Linux runtime root", runtime.GOOS)
 		} else {
 			root = options.Root
@@ -116,11 +116,11 @@ func (options Options) collectRuntime(ctx context.Context) (*runtimeDeployment, 
 	if err := deployment.dependencies(ctx, inputs); err != nil {
 		return nil, err
 	}
-	if options.WebKit {
+	if options.GTK || options.WebKit {
 		if deployment.gtk == 0 {
 			deployment.gtk = 4
 		}
-		if err := deployment.profile(ctx); err != nil {
+		if err := deployment.profile(ctx, options.WebKit); err != nil {
 			return nil, err
 		}
 	}
