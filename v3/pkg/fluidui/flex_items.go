@@ -72,7 +72,7 @@ func (ui *UI) intrinsicInset(w *Widget, availableWidth, availableHeight, across 
 	height, heightSet := s.Height.resolve(availableHeight)
 	measureWidth, measureHeight := availableWidth, availableHeight
 	if widthSet {
-		measureWidth = width
+		measureWidth = dimensionLimit(width, s.MinWidth, s.MaxWidth, availableWidth)
 	} else if finite(availableWidth) {
 		measureWidth = dimensionLimit(availableWidth-across, s.MinWidth, s.MaxWidth, availableWidth)
 	}
