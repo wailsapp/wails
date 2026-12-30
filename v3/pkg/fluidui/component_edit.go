@@ -578,11 +578,11 @@ func (ui *UI) controlBeingPressed(removed map[string]bool) *pressedControl {
 // pressSurvivesReplace reports whether the capture is all there is to a press on w.
 // The other widgets also keep what was pressed inside them, which goes with them.
 func pressSurvivesReplace(w *Widget) bool {
-	if w.custom != nil || isTextEditor(w) {
+	if w.custom != nil || isTextEditor(w) || w.component != nil && w.component.pointer != nil {
 		return false
 	}
 	switch w.Kind {
-	case CalendarKind, ChartKind, CommandKind, ForceGraphKind, TimePickerKind, honeycombKind, resizableHandleKind:
+	case CalendarKind, ChartKind, CommandKind, FlowKind, ForceGraphKind, MapKind, TimePickerKind, honeycombKind, resizableHandleKind:
 		return false
 	}
 	return true

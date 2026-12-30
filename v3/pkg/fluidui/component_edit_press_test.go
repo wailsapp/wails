@@ -1,8 +1,13 @@
 package fluidui
 
 import (
+	"context"
+	"image"
+	"image/color"
 	"slices"
 	"testing"
+
+	geomap "github.com/wailsapp/wails/v3/pkg/fluidui/maps"
 )
 
 func TestReplaceKeepsThePressedControl(t *testing.T) {
@@ -174,6 +179,49 @@ func TestReplaceKeepsThePressedControl(t *testing.T) {
 			t.Fatalf("%d clicks, want 0", clicks)
 		}
 	})
+	// Each keeps the press in its controller, and a new widget has a new controller.
+	for name, root := range map[string]func() *Widget{
+		"map": func() *Widget {
+			tiles := geomap.TileProviderFunc(func(context.Context, geomap.TileID) (image.Image, error) {
+				return mapTestImage(color.NRGBA{A: 255}), nil
+			})
+			return NewMap("canvas", MapProps{TileProvider: tiles}).Root()
+		},
+		"flow":       func() *Widget { return NewFlow("canvas", FlowProps{}).Root() },
+		"pixel grid": func() *Widget { return idNewPixelGrid("canvas", PixelGridOptions{Rows: 8, Cols: 8}).Widget },
+	} {
+		t.Run("no click from a new "+name, func(t *testing.T) {
+			clicks = 0
+			canvas := func() *Widget {
+				w := root()
+				w.Bounds = Rect{W: 300, H: 300}
+				w.OnEvent = func(e Event) {
+					if e.Type == Click {
+						clicks++
+					}
+				}
+				return w
+			}
+			app := NewUI()
+			if err := app.AddWidgets(canvas()); err != nil {
+				t.Fatal(err)
+			}
+			if err := app.Layout(Rect{W: 400, H: 300}); err != nil {
+				t.Fatal(err)
+			}
+			app.PointerDown(60, 60)
+			if app.captured != "canvas" {
+				t.Fatalf("captured %q", app.captured)
+			}
+			if err := app.Replace("canvas", canvas()); err != nil {
+				t.Fatal(err)
+			}
+			app.PointerUp(60, 60)
+			if clicks != 0 {
+				t.Fatalf("%d clicks, want 0", clicks)
+			}
+		})
+	}
 	t.Run("no date from a new calendar", func(t *testing.T) {
 		app := NewUI()
 		calendar := func() *Widget {
