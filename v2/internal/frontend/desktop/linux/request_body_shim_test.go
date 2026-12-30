@@ -33,6 +33,10 @@ class ProgressEvent extends Event {}
 // bodies, as when a same-origin frame passes its own objects to this window.
 function setup(foreign) {
  const env = {sent: [], fetched: null};
+ let onSend;
+ const firstSend = new Promise((resolve) => { onSend = resolve; });
+ // Resolves once the native send() has been called.
+ env.whenSent = () => bounded(firstSend, 'native send');
  env.XHR = class extends EventTarget {
   open(method) {
    if (method === 'TRACE') throw new DOMException('forbidden method', 'SecurityError');
@@ -40,7 +44,7 @@ function setup(foreign) {
    if (this.onreadystatechange) this.onreadystatechange();
   }
   setRequestHeader(name, value) { this.headers[name] = value; }
-  send(body) { env.sent.push({body, headers: this.headers}); }
+  send(body) { env.sent.push({body, headers: this.headers}); onSend(); this.dispatchEvent(new Event('native')); }
   abort() {}
  };
  env.window = {
@@ -61,7 +65,24 @@ const textForm = () => { const f = new FormData(); f.append('note', 'spike'); re
 const unfilledForm = () => { const f = textForm(); f.append('file', new Blob([]), ''); return f; };
 const blob = () => new Blob(['abc'], {type: 'text/x-probe'});
 const text = (bytes) => Buffer.from(bytes).toString();
-const tick = () => new Promise((resolve) => setTimeout(resolve, 20));
+const bounded = (promise, what) => {
+ let timer;
+ const late = new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('timed out waiting for ' + what)), 5000); });
+ return Promise.race([promise, late]).finally(() => clearTimeout(timer));
+};
+// A Blob whose read finishes only when the test says so.
+const held = (content) => {
+ const body = new Blob([content]);
+ let finish;
+ const read = new Promise((resolve) => { finish = resolve; });
+ body.arrayBuffer = () => read;
+ const release = async () => {
+  finish(new TextEncoder().encode(content).buffer);
+  // Lets everything that was waiting for the read run first.
+  await new Promise(setImmediate);
+ };
+ return {body, release};
+};
 const buffered = (bytes) => assert.equal(Object.prototype.toString.call(bytes), '[object ArrayBuffer]', 'body was not buffered');
 const checkForm = (bytes, type) => {
  buffered(bytes);
@@ -136,7 +157,7 @@ const cases = {
   xhr.open('POST', '/upload');
   xhr.send(form());
   assert.throws(() => xhr.send('again'), {name: 'InvalidStateError'});
-  await tick();
+  await env.whenSent();
   assert.equal(env.sent.length, 1);
   checkForm(env.sent[0].body, env.sent[0].headers['Content-Type']);
  },
@@ -145,7 +166,7 @@ const cases = {
   xhr.open('POST', '/upload');
   xhr.setRequestHeader('content-type', 'text/custom');
   xhr.send(blob());
-  await tick();
+  await env.whenSent();
   assert.deepEqual(env.sent[0].headers, {'content-type': 'text/custom'});
   buffered(env.sent[0].body);
  },
@@ -155,9 +176,10 @@ const cases = {
   xhr.addEventListener('abort', () => events.push('abort'));
   xhr.addEventListener('loadend', () => events.push('loadend'));
   xhr.open('POST', '/upload');
-  xhr.send(form());
+  const read = held('old');
+  xhr.send(read.body);
   xhr.abort();
-  await tick();
+  await read.release();
   assert.equal(env.sent.length, 0);
   assert.deepEqual(events, ['abort', 'loadend']);
  },
@@ -167,9 +189,36 @@ const cases = {
   assert.ok(env.fetched.input.signal.aborted);
   assert.equal(Object.prototype.toString.call(env.body()), '[object Blob]');
  },
+ async 'fetch aborted while reading rejects at once'(env) {
+  const controller = new AbortController();
+  // Never closed, so reading it never finishes.
+  const body = new ReadableStream();
+  const done = env.window.fetch(new Req('/upload', {method: 'POST', body, duplex: 'half', signal: controller.signal}));
+  controller.abort();
+  await assert.rejects(bounded(done, 'the abort'), {name: 'AbortError'});
+  assert.equal(env.fetched, null);
+ },
+ async 'XHR second send throws once the native send has started'(env) {
+  for (const first of ['text', blob()]) {
+   const xhr = new env.XHR();
+   let sends = 0;
+   let started;
+   const native = new Promise((resolve) => { started = resolve; });
+   xhr.addEventListener('native', () => { sends++; started(); });
+   xhr.open('POST', '/upload');
+   xhr.send(first);
+   await bounded(native, 'native send');
+   assert.throws(() => xhr.send(blob()), {name: 'InvalidStateError'});
+   assert.equal(sends, 1);
+   xhr.open('POST', '/upload');
+   xhr.send('again');
+   assert.equal(sends, 2);
+  }
+ },
  async 'fetch keeps the referrer and its policy'(env) {
   await env.window.fetch('/upload', {method: 'POST', body: blob(), referrer: '', referrerPolicy: 'no-referrer'});
-  const outgoing = env.outgoing();
+  // Building another Request here would reset both in some Node versions.
+  const outgoing = env.fetched.input;
   assert.equal(outgoing.referrer, '');
   assert.equal(outgoing.referrerPolicy, 'no-referrer');
  },
@@ -177,7 +226,7 @@ const cases = {
   const xhr = new env.XHR();
   xhr.onreadystatechange = () => xhr.send(blob());
   xhr.open('POST', '/upload');
-  await tick();
+  await env.whenSent();
   assert.equal(env.sent.length, 1);
   buffered(env.sent[0].body);
  },
@@ -186,7 +235,7 @@ const cases = {
   xhr.open('POST', '/upload');
   xhr.send(blob());
   assert.throws(() => xhr.open('TRACE', '/upload'), {name: 'SecurityError'});
-  await tick();
+  await env.whenSent();
   assert.equal(env.sent.length, 1);
  },
  async 'XHR headers are closed while reading'(env) {
@@ -194,16 +243,18 @@ const cases = {
   xhr.open('POST', '/upload');
   xhr.send(blob());
   assert.throws(() => xhr.setRequestHeader('x-late', '1'), {name: 'InvalidStateError'});
-  await tick();
+  await env.whenSent();
   assert.ok(!('x-late' in env.sent[0].headers));
  },
  async 'XHR send after abort sends only the new body'(env) {
   const xhr = new env.XHR();
   xhr.open('POST', '/upload');
-  xhr.send(new Blob(['old']));
+  const read = held('old');
+  xhr.send(read.body);
   xhr.abort();
   xhr.send(new Blob(['new']));
-  await tick();
+  await env.whenSent();
+  await read.release();
   assert.equal(env.sent.length, 1);
   assert.equal(text(env.sent[0].body), 'new');
  },

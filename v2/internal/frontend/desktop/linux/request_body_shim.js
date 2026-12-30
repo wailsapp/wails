@@ -65,7 +65,19 @@
         if (request.method === "GET" || request.method === "HEAD" || request.body === null) {
             return originalFetch.call(self, request);
         }
-        return request.clone().arrayBuffer().then(function (bytes) {
+        // Reading can take a while, and an abort must not wait for it.
+        var signal = request.signal;
+        var onAbort;
+        var aborted = new Promise(function (_, reject) {
+            onAbort = function () {
+                reject(signal.reason || new DOMException("The operation was aborted.", "AbortError"));
+            };
+            signal.addEventListener("abort", onAbort);
+        });
+        var read = request.clone().arrayBuffer();
+        return Promise.race([read, aborted]).finally(function () {
+            signal.removeEventListener("abort", onAbort);
+        }).then(function (bytes) {
             // Any init resets the referrer and its policy unless they are repeated.
             return originalFetch.call(self, new Request(request, {
                 body: bytes,
@@ -93,7 +105,9 @@
             async: arguments.length < 3 || !!async,
             hasContentType: false,
             // Identifies the send() whose body is still being read.
-            pending: null
+            pending: null,
+            // Set once the native send() has been called.
+            sent: false
         });
         try {
             return originalOpen.apply(this, arguments);
@@ -120,14 +134,33 @@
         xhr.dispatchEvent(new ProgressEvent("loadend"));
     }
 
+    // Called before the native send(), as its events may call send() again.
+    function nativeSend(xhr, state, args) {
+        var sent = state.sent;
+        state.sent = true;
+        try {
+            return originalSend.apply(xhr, args);
+        } catch (error) {
+            state.sent = sent;
+            throw error;
+        }
+    }
+
     proto.send = function (body) {
         var xhr = this;
         var state = states.get(xhr);
         if (state && state.pending) {
             throw new DOMException("send() has already been called", "InvalidStateError");
         }
-        if (!state || !state.wails || state.bodyless || !needsBuffering(body)) {
+        if (!state || !state.wails) {
             return originalSend.apply(xhr, arguments);
+        }
+        if (state.bodyless || !needsBuffering(body)) {
+            return nativeSend(xhr, state, arguments);
+        }
+        // Native send() would only throw after the body had been read.
+        if (state.sent) {
+            throw new DOMException("send() has already been called", "InvalidStateError");
         }
         if (!state.async) {
             // There is no way to read the body synchronously.
@@ -145,7 +178,7 @@
             if (encoded.type && !state.hasContentType) {
                 originalSetRequestHeader.call(xhr, "Content-Type", encoded.type);
             }
-            originalSend.call(xhr, bytes);
+            nativeSend(xhr, state, [bytes]);
         }).catch(function () {
             if (states.get(xhr) !== state || state.pending !== encoded) {
                 return;
