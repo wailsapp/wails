@@ -1,6 +1,7 @@
 package commands
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"runtime"
@@ -89,6 +90,9 @@ func GenerateSyso(options *SysoOptions) (err error) {
 			if err := v.UnmarshalJSON(infoData); err != nil {
 				return err
 			}
+			if err := ensureFileVersionString(&v, infoData); err != nil {
+				return err
+			}
 			rs.SetVersionInfo(v)
 		}
 	}
@@ -111,6 +115,36 @@ func GenerateSyso(options *SysoOptions) (err error) {
 	err = rs.WriteObject(outputFile, targetArch)
 	if err != nil {
 		return err
+	}
+	return nil
+}
+
+// System.Diagnostics.FileVersionInfo returns empty string properties when a
+// string table omits FileVersion or leaves it empty.
+func ensureFileVersionString(v *version.Info, infoData []byte) error {
+	// winres parses fixed.file_version into [4]uint16, losing the original
+	// string formatting (e.g. "0.1.0" becomes "0.1.0.0").
+	var raw struct {
+		Fixed struct {
+			FileVersion string `json:"file_version"`
+		} `json:"fixed"`
+	}
+	if err := json.Unmarshal(infoData, &raw); err != nil {
+		return err
+	}
+	for langID, table := range v.Table() {
+		if table == nil || len(*table) == 0 || (*table)[version.FileVersion] != "" {
+			continue
+		}
+		fileVersion := raw.Fixed.FileVersion
+		if fileVersion == "" {
+			fileVersion = (*table)[version.ProductVersion]
+		}
+		if fileVersion != "" {
+			if err := v.Set(langID, version.FileVersion, fileVersion); err != nil {
+				return err
+			}
+		}
 	}
 	return nil
 }
