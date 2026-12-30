@@ -272,7 +272,7 @@ func (ui *UI) cancelCustomInteraction(w *Widget) {
 		ui.customEvent(w, CustomElementEvent{Kind: CustomPointer, Pointer: ui.customPointer(w, PointerCancel, ui.pointerX, ui.pointerY)})
 	}
 	if b.hovered {
-		b.hovered = false
+		b.hovered, b.hover = false, PointerEvent{}
 		ui.customEvent(w, CustomElementEvent{Kind: CustomPointerLeave, Pointer: ui.customPointer(w, "", ui.pointerX, ui.pointerY)})
 	}
 }
@@ -297,6 +297,8 @@ func (ui *UI) updateCustomElement(w *Widget, elapsed time.Duration, under *point
 		kind := CustomPointerLeave
 		if hovered {
 			kind = CustomPointerEnter
+		} else {
+			b.hover = PointerEvent{}
 		}
 		ui.customEvent(w, CustomElementEvent{Kind: kind, Pointer: ui.customPointer(w, "", ui.pointerX, ui.pointerY)})
 		b.dirty = true

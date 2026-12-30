@@ -133,4 +133,13 @@ func TestAPointerRestingOnACustomElementLetsTheHostRest(t *testing.T) {
 	ui.PointerMove(20, 10)
 	update()
 	heard(15)
+
+	// And so is the pointer being on it again after it left, both without moving.
+	for _, disabled := range []bool{true, false} {
+		ui.byID["probe"].Disabled = disabled
+		update()
+	}
+	ui.PointerMove(20, 10)
+	update()
+	heard(15)
 }
