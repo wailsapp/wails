@@ -112,6 +112,26 @@ func Dependencies(pkgType PackageType, configPath string) ([]string, error) {
 	return info.Depends, nil
 }
 
+// Contents is where the package that CreatePackageFromConfig makes from a configuration
+// file installs its files, and the source of each.
+func Contents(pkgType PackageType, configPath string) (map[string]string, error) {
+	config, err := nfpm.ParseFile(configPath)
+	if err != nil {
+		return nil, fmt.Errorf("error parsing config file: %w", err)
+	}
+	info, err := config.Get(string(pkgType))
+	if err != nil {
+		return nil, fmt.Errorf("error getting packager info: %w", err)
+	}
+	contents := make(map[string]string, len(info.Contents))
+	for _, entry := range info.Contents {
+		if entry.Packager == "" || entry.Packager == string(pkgType) {
+			contents[entry.Destination] = entry.Source
+		}
+	}
+	return contents, nil
+}
+
 // CreatePackageFromConfigWriter loads a configuration file and writes the package to the provided writer
 func CreatePackageFromConfigWriter(pkgType PackageType, configPath string, output io.Writer) error {
 	// Parse nfpm config
