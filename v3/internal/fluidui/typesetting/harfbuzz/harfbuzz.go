@@ -264,7 +264,7 @@ func (p *parser) parseUint32() (uint32, bool) {
 	for p.pos < len(p.data) && isAlnum(p.data[p.pos]) {
 		p.pos++
 	}
-	out, err := strconv.Atoi(string(p.data[start:p.pos]))
+	out, err := strconv.ParseUint(string(p.data[start:p.pos]), 10, 32)
 	return uint32(out), err == nil
 }
 
@@ -360,10 +360,17 @@ func (p *parser) parseFeatureIndices() (start, end int, err error) {
 	}
 
 	startU, hasStart := p.parseUint32()
+	// An index past any buffer stays past it, also where int has 32 bits.
+	if startU >= math.MaxInt32 {
+		startU = math.MaxInt32 - 1
+	}
 	start = int(startU)
 
 	if p.parseChar(':') || p.parseChar(';') {
 		if endU, ok := p.parseUint32(); ok {
+			if endU > math.MaxInt32 {
+				endU = math.MaxInt32
+			}
 			end = int(endU)
 		}
 	} else {
