@@ -1,0 +1,138 @@
+package fluidui
+
+import (
+	"slices"
+	"testing"
+)
+
+func TestReplaceKeepsThePressedControl(t *testing.T) {
+	clicks := 0
+	row := func(kind Kind, x float64, disabled bool) []*Widget {
+		return []*Widget{
+			{ID: "row", Kind: FlexKind, Bounds: Rect{X: x, Y: 10, W: 200, H: 40}},
+			{ID: "open", Parent: "row", Kind: kind, Text: "Open", Disabled: disabled, Bounds: Rect{X: 0, Y: 0, W: 100, H: 32},
+				OnEvent: func(e Event) {
+					if e.Type == Click {
+						clicks++
+					}
+				}},
+		}
+	}
+	fixture := func(t *testing.T, kind Kind) *UI {
+		t.Helper()
+		clicks = 0
+		app := NewUI()
+		if err := app.AddWidgets(row(kind, 10, false)...); err != nil {
+			t.Fatal(err)
+		}
+		if err := app.Layout(Rect{W: 400, H: 300}); err != nil {
+			t.Fatal(err)
+		}
+		return app
+	}
+	replace := func(t *testing.T, app *UI, widgets []*Widget) {
+		t.Helper()
+		if err := app.Replace("row", widgets...); err != nil {
+			t.Fatal(err)
+		}
+	}
+	const x, y = 60, 26
+	for _, kind := range []Kind{ButtonKind, CheckboxKind} {
+		t.Run("the release clicks the new "+string(kind), func(t *testing.T) {
+			app := fixture(t, kind)
+			app.PointerMove(x, y)
+			app.PointerDown(x, y)
+			replace(t, app, row(kind, 10, false))
+			if w := app.byID["open"]; app.captured != "open" || !app.pointerPressed || app.hover != "open" {
+				t.Fatalf("%q does not look pressed", w.ID)
+			}
+			app.PointerUp(x, y)
+			app.PointerUp(x, y)
+			if clicks != 1 {
+				t.Fatalf("%d clicks, want 1", clicks)
+			}
+		})
+	}
+	t.Run("a tap clicks it", func(t *testing.T) {
+		app := fixture(t, ButtonKind)
+		app.TouchDown(x, y)
+		replace(t, app, row(ButtonKind, 10, false))
+		app.TouchUp(x, y)
+		if clicks != 1 {
+			t.Fatalf("%d clicks, want 1", clicks)
+		}
+	})
+	t.Run("a pointer handler gets the release", func(t *testing.T) {
+		var phases []PointerPhase
+		card := func() []*Widget {
+			widgets := row(CardKind, 10, false)
+			widgets[1].OnPointer = func(e PointerEvent) bool {
+				phases = append(phases, e.Phase)
+				return false
+			}
+			return widgets
+		}
+		app := fixture(t, ButtonKind)
+		replace(t, app, card())
+		app.PointerDown(x, y)
+		replace(t, app, card())
+		app.PointerUp(x, y)
+		if want := []PointerPhase{PointerPress, PointerRelease}; !slices.Equal(phases, want) || clicks != 1 {
+			t.Fatalf("phases %v and %d clicks, want %v and 1", phases, clicks, want)
+		}
+	})
+	t.Run("a slider follows the pointer", func(t *testing.T) {
+		slider := func() []*Widget {
+			widgets := row(SliderKind, 10, false)
+			widgets[1].Max, widgets[1].Step = 100, 1
+			return widgets
+		}
+		app := fixture(t, ButtonKind)
+		replace(t, app, slider())
+		app.PointerDown(x, y)
+		replace(t, app, slider())
+		app.PointerMove(900, y)
+		if value := app.byID["open"].Value; value != 100 {
+			t.Fatalf("value %v, want 100", value)
+		}
+	})
+	for name, test := range map[string]struct {
+		widgets  []*Widget
+		releaseX float64
+	}{
+		"a release outside it":       {row(ButtonKind, 10, false), 150},
+		"a control that moved away":  {row(ButtonKind, 180, false), x},
+		"a disabled control":         {row(ButtonKind, 10, true), x},
+		"another kind of control":    {row(SwitchKind, 10, false), x},
+		"a control that is not back": {row(ButtonKind, 10, false)[:1], x},
+	} {
+		t.Run("no click from "+name, func(t *testing.T) {
+			app := fixture(t, ButtonKind)
+			app.PointerDown(x, y)
+			replace(t, app, test.widgets)
+			app.PointerUp(test.releaseX, y)
+			if clicks != 0 {
+				t.Fatalf("%d clicks, want 0", clicks)
+			}
+		})
+	}
+	t.Run("no date from a new calendar", func(t *testing.T) {
+		app := NewUI()
+		calendar := func() *Widget {
+			return &Widget{ID: "calendar", Kind: CalendarKind, Bounds: Rect{X: 0, Y: 0, W: 280, H: 300}, Calendar: &CalendarOptions{}}
+		}
+		if err := app.AddWidgets(calendar()); err != nil {
+			t.Fatal(err)
+		}
+		if err := app.Layout(Rect{W: 400, H: 300}); err != nil {
+			t.Fatal(err)
+		}
+		app.PointerDown(140, 150)
+		if err := app.Replace("calendar", calendar()); err != nil {
+			t.Fatal(err)
+		}
+		if app.captured != "" {
+			t.Fatalf("captured %q", app.captured)
+		}
+	})
+}

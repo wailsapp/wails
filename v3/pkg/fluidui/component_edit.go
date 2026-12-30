@@ -125,7 +125,8 @@ func (ui *UI) AddWidgets(widgets ...*Widget) error {
 // As with AddWidgets, definitions are copied. Removal does not emit UI events,
 // but detached components still release resources through their removal hooks.
 // A focused text field that comes back with the same ID and kind stays focused,
-// and keeps its caret and selection if its text is the same.
+// and keeps its caret and selection if its text is the same. A pressed control
+// that comes back with the same ID and kind stays pressed, so the release clicks it.
 func (ui *UI) Replace(id string, widgets ...*Widget) error {
 	if id == "" || len(widgets) == 0 {
 		return fmt.Errorf("replacement requires a widget ID and root widget")
@@ -310,6 +311,7 @@ func (ui *UI) stageTreeEditRetained(removed map[string]bool, index int, prepared
 
 func (ui *UI) commitTreeEdit(staged *UI, removed map[string]bool, definitions, prepared []*Widget) {
 	typing := ui.fieldBeingEdited(removed)
+	press := ui.controlBeingPressed(removed)
 	ui.clearRemovedInteraction(removed)
 	old := ui.byID
 	oldWidgets := ui.widgets
@@ -364,6 +366,7 @@ func (ui *UI) commitTreeEdit(staged *UI, removed map[string]bool, definitions, p
 		ui.focused, ui.focusVisible = staged.focused, staged.focusVisible
 	}
 	ui.resumeEditing(typing)
+	ui.resumePress(press)
 	// Recompute only topology-derived state on retained components. Their
 	// configuration pointers and callback closures keep their original identity.
 	for _, w := range ui.widgets {
@@ -542,6 +545,54 @@ func (ui *UI) resumeEditing(field *editedField) {
 	}
 	w.cursor = min(field.caret, len([]rune(w.Text)))
 	w.selectionAnchor = w.cursor
+}
+
+// pressedControl is a control under a held pointer as a tree edit found it.
+type pressedControl struct {
+	id      string
+	kind    Kind
+	hovered bool
+	touch   *scrollTouch
+}
+
+// controlBeingPressed notes the pressed control an edit is about to remove. New data
+// can arrive between the press and the release of a click, and a tree rebuilt from it
+// must not lose the click.
+func (ui *UI) controlBeingPressed(removed map[string]bool) *pressedControl {
+	w := ui.byID[ui.captured]
+	if w == nil || !removed[w.ID] || !ui.pointerPressed || ui.resizing || !pressSurvivesReplace(w) {
+		return nil
+	}
+	return &pressedControl{id: w.ID, kind: w.Kind, hovered: ui.hover == w.ID, touch: ui.scrollTouch}
+}
+
+// pressSurvivesReplace reports whether the capture is all there is to a press on w.
+// The other widgets also keep what was pressed inside them, which goes with them.
+func pressSurvivesReplace(w *Widget) bool {
+	if w.custom != nil || isTextEditor(w) {
+		return false
+	}
+	switch w.Kind {
+	case CalendarKind, ChartKind, CommandKind, ForceGraphKind, TimePickerKind, honeycombKind, resizableHandleKind:
+		return false
+	}
+	return true
+}
+
+// resumePress gives the press back, if the control returned as the same kind and can
+// still be used.
+func (ui *UI) resumePress(press *pressedControl) {
+	if press == nil {
+		return
+	}
+	w := ui.byID[press.id]
+	if w == nil || w.Kind != press.kind || !pressSurvivesReplace(w) || !ui.enabled(w) {
+		return
+	}
+	ui.captured, ui.pointerPressed, ui.scrollTouch = w.ID, true, press.touch
+	if press.hovered {
+		ui.hover = w.ID
+	}
 }
 
 func (ui *UI) clearRemovedInteraction(removed map[string]bool) {
