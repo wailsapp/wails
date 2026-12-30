@@ -29,6 +29,7 @@ Sieh dir den Abschnitt [So fügst du dein Projekt zum Showcase hinzu](#so-fgst-d
 <a class="mpress-showcase-card" href="/community/showcase/mollywallet/"><img src="/assets/showcase-images/mollywallet.webp" alt="Screenshot von Molly Wallet" loading="lazy"><span>Molly Wallet</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/october/"><img src="/assets/showcase-images/october.webp" alt="Screenshot von October" loading="lazy"><span>October</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/optimus/"><img src="/assets/showcase-images/optimus.webp" alt="Screenshot von Optimus" loading="lazy"><span>Optimus</span></a>
+<a class="mpress-showcase-card" href="/community/showcase/clipsync/"><img src="/assets/showcase-images/clipsync-poster.png" alt="ClipSync-Demo" loading="lazy"><span>ClipSync</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/portfall/"><img src="/assets/showcase-images/portfall.webp" alt="Screenshot von Portfall" loading="lazy"><span>Portfall</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/redisviewer/"><img src="/assets/showcase-images/redisviewer-overview1.webp" alt="Screenshot von Redis Viewer" loading="lazy"><span>Redis Viewer</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/resizem/"><img src="/assets/showcase-images/resizem.webp" alt="Screenshot von Resizem" loading="lazy"><span>Resizem</span></a>
@@ -41,6 +42,7 @@ Sieh dir den Abschnitt [So fügst du dein Projekt zum Showcase hinzu](#so-fgst-d
 <a class="mpress-showcase-card" href="/community/showcase/wailsterm/"><img src="/assets/showcase-images/wailsterm.webp" alt="Screenshot von WailsTerm" loading="lazy"><span>WailsTerm</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/wally/"><img src="/assets/showcase-images/wally.webp" alt="Screenshot von Wally" loading="lazy"><span>Wally</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/warmine/"><img src="/assets/showcase-images/warmine1.png" alt="Screenshot von WarMine" loading="lazy"><span>WarMine</span></a>
+<a class="mpress-showcase-card" href="/community/showcase/whatsup/"><img src="/assets/showcase-images/whatsup-bubbly-midnight.png" alt="WhatsUp-Chat im Bubbly-Midnight-Design" loading="lazy"><span>WhatsUp</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/wombat/"><img src="/assets/showcase-images/wombat.webp" alt="Screenshot von Wombat" loading="lazy"><span>Wombat</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/xensql/"><img src="/assets/showcase-images/xensql-1.png" alt="Screenshot von XenSQL" loading="lazy"><span>XenSQL</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/ytd/"><img src="/assets/showcase-images/ytd.webp" alt="Screenshot von Ytd" loading="lazy"><span>Ytd</span></a>
@@ -50,6 +52,7 @@ Sieh dir den Abschnitt [So fügst du dein Projekt zum Showcase hinzu](#so-fgst-d
 <a class="mpress-showcase-card" href="/community/showcase/mqstudio/"><img src="/assets/showcase-images/mqstudio.webp" alt="Bildschirmaufnahme von MQ Studio" loading="lazy"><span>MQ Studio</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/larvyn/"><img src="/assets/showcase-images/larvyn-agents.webp" alt="Screenshot von Larvyn" loading="lazy"><span>Larvyn</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/lyyyra/"><img src="/assets/showcase-images/lyyyra.webp" alt="Screenshot von Lyyyra" loading="lazy"><span>Lyyyra</span></a>
+<a class="mpress-showcase-card" href="/community/showcase/wscreensavers/"><img src="/assets/showcase-images/wscreensavers.png" alt="Screenshot von WScreenSavers" loading="lazy"><span>WScreenSavers</span></a>
 </div>
 
 ## So fügst du dein Projekt zum Showcase hinzu
