@@ -274,7 +274,7 @@ html[data-theme="light"] .docs-page .mpress-admonition-danger { --notice: hsl(33
 .morph-word-title { display: inline-block; width: 4.5em; text-align: left; }
 .morph-word-title span { display: inline-block; transition: opacity .65s ease, filter .65s ease, transform .65s ease; }
 .morph-word-title span.morph-word-out { opacity: 0; filter: blur(8px); transform: translateY(-.18em); }
-.browser-footnote { display: block; margin-top: .45rem; font-size: .65em; font-style: italic; opacity: .65; }
+.browser-footnote { display: block; margin-top: .45rem; font-size: .65em; font-style: italic; opacity: .78; }
 
 .landing-page .landing-main > h2,
 .landing-page .landing-main > p,
