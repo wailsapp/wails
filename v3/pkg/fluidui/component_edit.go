@@ -126,7 +126,9 @@ func (ui *UI) AddWidgets(widgets ...*Widget) error {
 // but detached components still release resources through their removal hooks.
 // A focused text field that comes back with the same ID and kind stays focused,
 // and keeps its caret and selection if its text is the same. A pressed control
-// that comes back with the same ID and kind stays pressed, so the release clicks it.
+// that comes back enabled with the same ID and kind stays pressed, and the release
+// acts as it does without the replacement. A press on a text editor, a custom
+// component or a control that tracks its own parts, such as a calendar, ends.
 func (ui *UI) Replace(id string, widgets ...*Widget) error {
 	if id == "" || len(widgets) == 0 {
 		return fmt.Errorf("replacement requires a widget ID and root widget")
