@@ -26,11 +26,12 @@ type Updater struct {
 	state      State
 	current    string // CurrentVersion, snapshot for State()
 	pending    *Release
-	underway   *Release // what is downloaded or staged; pending may be a newer one by now
-	resolved   string   // resolved download path (after install)
-	stagingDir string   // staging dir beside the target holding resolved; "" once a helper owns it
-	lastDigest []byte   // digest computed streaming during the last successful download
-	skipped    string   // version recorded by SkipVersion / the default window Skip button
+	underway   *Release  // what is downloaded or staged; pending may be a newer one by now
+	resolved   string    // resolved download path (after install)
+	stagingDir string    // staging dir beside the target holding resolved; "" once a helper owns it
+	lastDigest []byte    // digest computed streaming during the last successful download
+	skipped    string    // version recorded by SkipVersion / the default window Skip button
+	failure    ErrorInfo // the last one told
 
 	// restarting records that Restart has handed the staged payload to a swap
 	// helper, which waits for this process to exit before it renames the
@@ -268,9 +269,17 @@ func (u *Updater) Check(ctx context.Context) (*Release, error) {
 	}
 
 	err := joinErrors("all providers failed", failures)
-	u.checkTransition(StateError)
-	u.host.Emit(EventError, ErrorInfo{Stage: StageCheck, Message: err.Error()})
+	u.fail(u.checkTransition, ErrorInfo{Stage: StageCheck, Message: err.Error()})
 	return nil, err
+}
+
+// fail tells of an error. It is kept before the state says so, for a page that opens in between.
+func (u *Updater) fail(transition func(State), failure ErrorInfo) {
+	u.mu.Lock()
+	u.failure = failure
+	u.mu.Unlock()
+	transition(StateError)
+	u.host.Emit(EventError, failure)
 }
 
 // DownloadAndInstall downloads the pending release (set by a previous Check),
@@ -316,8 +325,7 @@ func (u *Updater) DownloadAndInstall(ctx context.Context) error {
 
 	tmpPath, tmpDir, err := u.download(ctx, provider, pending)
 	if err != nil {
-		u.transition(StateError)
-		u.host.Emit(EventError, ErrorInfo{Stage: StageDownload, Message: err.Error(), Provider: provider.Name()})
+		u.fail(u.transition, ErrorInfo{Stage: StageDownload, Message: err.Error(), Provider: provider.Name()})
 		return err
 	}
 
@@ -326,8 +334,7 @@ func (u *Updater) DownloadAndInstall(ctx context.Context) error {
 
 	if err := u.verify(tmpPath, pending); err != nil {
 		_ = os.RemoveAll(tmpDir)
-		u.transition(StateError)
-		u.host.Emit(EventError, ErrorInfo{Stage: StageVerify, Message: err.Error(), Provider: provider.Name()})
+		u.fail(u.transition, ErrorInfo{Stage: StageVerify, Message: err.Error(), Provider: provider.Name()})
 		return err
 	}
 
@@ -337,8 +344,7 @@ func (u *Updater) DownloadAndInstall(ctx context.Context) error {
 	finalPath, err := finaliseDownload(tmpPath, pending.Artifact.Filename)
 	if err != nil {
 		_ = os.RemoveAll(tmpDir)
-		u.transition(StateError)
-		u.host.Emit(EventError, ErrorInfo{Stage: StageInstall, Message: err.Error(), Provider: provider.Name()})
+		u.fail(u.transition, ErrorInfo{Stage: StageInstall, Message: err.Error(), Provider: provider.Name()})
 		return err
 	}
 
@@ -350,8 +356,7 @@ func (u *Updater) DownloadAndInstall(ctx context.Context) error {
 	finalPath, _, err = maybeExtractInto(finalPath)
 	if err != nil {
 		_ = os.RemoveAll(tmpDir)
-		u.transition(StateError)
-		u.host.Emit(EventError, ErrorInfo{Stage: StageInstall, Message: err.Error(), Provider: provider.Name()})
+		u.fail(u.transition, ErrorInfo{Stage: StageInstall, Message: err.Error(), Provider: provider.Name()})
 		return err
 	}
 
@@ -397,7 +402,11 @@ func (u *Updater) CheckAndInstall(ctx context.Context) error {
 		u.session.close()
 		u.session = u.openSession(ctx)
 	}
+	opened := !raised && u.session.native
 	u.sessMu.Unlock()
+	if opened {
+		u.host.Emit(EventWindowReady) // it has no page to load that would say so
+	}
 	if downloading {
 		if !raised {
 			u.fitWindow(u.State()) // for a window of the application's own

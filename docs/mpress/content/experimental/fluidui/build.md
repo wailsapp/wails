@@ -58,8 +58,9 @@ web.go:7 opens a web window, so these packages ask for WebKitGTK or bring it: ap
 
 It finds web windows in the source that is compiled for Linux, that of other modules included. It
 looks for `app.Window.New`, `app.Window.NewWithOptions` and `application.NewWindow`, and for an
-updater that opens its own window, which is a web page. One without has
-`Window: updater.WindowNone` in its `updater.Config{…}`: set later, it does not count. A
+updater whose window has `HTML` or `CSS` of your own, because that is a web page. In a program
+without FluidUI windows, any window of the updater is one: `Window: updater.WindowNone` in its
+`updater.Config{…}` turns it off, but not if it is set later. A
 window inside `if runtime.GOOS == "darwin"` counts too. Put it in a file for that system, such as
 `web_darwin.go`, and it does not.
 

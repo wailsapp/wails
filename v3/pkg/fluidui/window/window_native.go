@@ -70,16 +70,22 @@ func newWindow(app *application.App, options WindowOptions) (*Window, error) {
 			}
 		})
 	}
-	onError := options.OnError
-	if onError == nil {
+	onError, started, settle := options.OnError, func() {}, settleKeeps
+	switch {
+	case options.instead != nil:
+		var opened func()
+		started, onError, opened = orInstead(options.instead, wailsui.ShowFailure)
+		settle = func() { settleKeeps(); opened() }
+	case onError == nil:
 		onError = reportFailure(app)
 	}
 	settleAtShutdown.Do(func() { app.OnShutdown(settleKeeps) })
 	host, err := wailsui.NewWindow(app, wailsui.Options{
-		Window: options.Window, OnError: onError, OnEvent: options.OnEvent, Settle: settleKeeps,
-		Transparent: seeThrough(options.Window), KeepSize: options.keepSize, Sized: func(width, height int) { sized.Store(&[2]int{width, height}) },
+		Window: options.Window, OnError: onError, OnEvent: options.OnEvent, Settle: settle,
+		Transparent: seeThrough(options.Window), KeepSize: options.keepSize, Optional: options.instead != nil, Sized: func(width, height int) { sized.Store(&[2]int{width, height}) },
 		FrameLimit: options.FrameLimit, ScreenshotPath: options.ScreenshotPath,
 		Started: func() {
+			started()
 			if announce := serving.Load(); announce != nil {
 				(*announce)()
 			}
@@ -169,6 +175,7 @@ func newSession(m wailsui.Metrics, factory func() (*View, error), options applic
 		view.showBehindPage(sidebarOpacity(options, wailsui.CompositorBlurs()))
 	}
 	view.applyDefaults()
+	view.keepLook()
 	view.UI.SetHostKeys(uihost.Key{}, keys)
 	stopAutomation = view.startAutomation(options.Title, closeWindow)
 	// Linux reads motion with the other portal settings before the first update.
@@ -397,6 +404,7 @@ func (g *viewGame) tick() bool {
 		} else {
 			g.err = g.MorphTheme(g.view.Theme)
 		}
+		g.view.keepLook()
 		changed = true
 	}
 	g.view.themeAtOnce = false

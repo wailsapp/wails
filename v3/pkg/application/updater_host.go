@@ -1,6 +1,7 @@
 package application
 
 import (
+	"github.com/wailsapp/wails/v3/internal/updatewindow"
 	"github.com/wailsapp/wails/v3/pkg/updater"
 )
 
@@ -35,6 +36,42 @@ func (h *updaterHost) OnEvent(name string, cb func(payload any)) func() {
 		}
 		cb(d)
 	})
+}
+
+// updateContent is what FluidUI leaves in updatewindow.Content. On some systems it only turns
+// out in the open window that it cannot be drawn. Then the window calls instead, not from the
+// main thread, and closes after that. If there is nothing to open instead, that returns false.
+type updateContent interface {
+	NewUpdateWindow(app *App, options WebviewWindowOptions, instead func() bool) (*WebviewWindow, error)
+}
+
+// OpenNativeWindow opens the update window that FluidUI draws, in an application that
+// uses FluidUI. It returns nil in any other, and where FluidUI is off or cannot run: the
+// updater then opens its page with OpenWindow. It does so in instead, too.
+func (h *updaterHost) OpenNativeWindow(opts updater.WindowOptions, instead func()) updater.WindowHandle {
+	content, ok := updatewindow.Content.(updateContent)
+	if !ok {
+		return nil
+	}
+	win, err := content.NewUpdateWindow(h.app, WebviewWindowOptions{
+		Title:         opts.Title,
+		Width:         opts.Width,
+		Height:        opts.Height,
+		Frameless:     opts.Frameless,
+		AlwaysOnTop:   opts.AlwaysOnTop,
+		DisableResize: opts.DisableResize,
+	}, func() bool {
+		if !canShowPages() { // to try would end the application
+			return false
+		}
+		instead()
+		return true
+	})
+	if err != nil || win == nil {
+		return nil
+	}
+	win.Show()
+	return &updaterWindowHandle{win: win}
 }
 
 // OpenWindow creates a real webview window with the supplied options and

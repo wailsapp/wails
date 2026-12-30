@@ -4,10 +4,12 @@ package application
 
 import (
 	"fmt"
+	"sync"
 	"time"
 
 	"github.com/wailsapp/wails/v3/internal/capabilities"
 	"github.com/wailsapp/wails/v3/internal/debounce"
+	"github.com/wailsapp/wails/v3/pkg/events"
 )
 
 // runNativeContent creates the same registered GtkApplicationWindow used by
@@ -57,6 +59,7 @@ func (w *linuxWebviewWindow) runNativeContent() {
 		return
 	}
 	w.parent.sizeToContent()
+	w.keepSizeSetWhileOpening()
 	switch options.StartState {
 	case WindowStateMaximised:
 		w.maximise()
@@ -73,6 +76,26 @@ func (w *linuxWebviewWindow) runNativeContent() {
 		}
 		w.applyScreenPlacement()
 	}
+}
+
+// keepSizeSetWhileOpening sets the size once more that the application has set while the
+// window was opening. X11 reports the size a window opened at a moment later, and GTK
+// takes that for the one that is wanted, so a newer one would be lost.
+func (w *linuxWebviewWindow) keepSizeSetWhileOpening() {
+	options := &w.parent.options
+	width, height := options.Width, options.Height
+	opensWidth, opensHeight := w.size() // with a menu bar, if it has one
+	var once sync.Once
+	w.parent.OnWindowEvent(events.Linux.WindowDidResize, func(*WindowEvent) {
+		once.Do(func() {
+			InvokeAsync(func() {
+				changed := options.Width != width || options.Height != height
+				if changed && !w.parent.isDestroyed() && w.lastWidth == opensWidth && w.lastHeight == opensHeight {
+					w.setSize(options.Width, options.Height)
+				}
+			})
+		})
+	})
 }
 
 // contentChrome is a menu bar in the window. GTK puts a title bar outside the default

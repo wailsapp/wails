@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"go/ast"
+	"go/constant"
 	"go/parser"
 	"go/token"
 	"go/types"
@@ -15,6 +16,7 @@ import (
 	"os/exec"
 	"path"
 	"path/filepath"
+	"runtime"
 	"slices"
 	"strconv"
 	"strings"
@@ -28,7 +30,16 @@ const (
 	wailsModule        = "github.com/wailsapp/wails/v3"
 	applicationPackage = wailsModule + "/pkg/application"
 	updaterPackage     = wailsModule + "/pkg/updater"
+	fluidWindowPackage = wailsModule + "/pkg/fluidui/window"
 )
+
+// windowNames is what of Wails has to do with web windows: a function, a variable, or a type
+// and one of its fields or methods.
+var windowNames = map[string][]string{
+	applicationPackage: {"NewWindow", "WindowManager.New", "WindowManager.NewWithOptions", "WebviewWindowOptions.NativeContent"},
+	updaterPackage: {"WindowNone", "BYOWindow", "Config.Window", "Config.CheckInterval",
+		"Updater.CheckAndInstall", "BuiltinWindow.HTML", "BuiltinWindow.CSS"},
+}
 
 // webWindows is each place where the programs of a package open a web window, read from
 // their source. The programs themselves do not say: Wails keeps every method of app.Window
@@ -48,15 +59,58 @@ func (h *manifestHandler) webWindows(ctx context.Context, spec pipeline.PackageS
 
 // findWebWindows reads the source that a program is compiled from, for the system and with
 // the tags it is compiled for: its own packages and those of other modules, but not Wails.
-// It downloads nothing. With an error, the source could not be read, or not all of it.
+// It downloads nothing, and needs no C compiler. With an error, the source could not be read,
+// or not all of it.
 func findWebWindows(ctx context.Context, root string, program pipeline.CompileSpec, overrides []string) ([]string, error) {
+	packages, err := listPackages(ctx, root, program, overrides)
+	if err != nil {
+		return nil, err
+	}
+	search := newWebWindowSearch(root)
+	search.parse(packages)
+	var missing []error
+	for _, listed := range packages {
+		if err := ctx.Err(); err != nil {
+			return nil, err
+		}
+		if listed.Error != nil && len(listed.GoFiles)+len(listed.CgoFiles) == 0 {
+			missing = append(missing, fmt.Errorf("%s: %s", listed.ImportPath, firstLine(listed.Error.Err)))
+		}
+		if listed.read {
+			missing = append(missing, listed.broken...)
+		}
+		// What is missing gives more errors, which say no more.
+		if err := search.check(listed); len(missing) == 0 && err != nil {
+			missing = append(missing, err)
+		}
+		if listed.ImportPath == fluidWindowPackage && !slices.Contains(program.Tags, "gtk3") {
+			search.fluidUI = true
+		}
+	}
+	return search.webWindows(), errors.Join(missing...)
+}
+
+// listedPackage is what `go list` says about a package.
+type listedPackage struct {
+	ImportPath, Dir            string
+	GoFiles, CgoFiles, Imports []string
+	ImportMap                  map[string]string // the packages that it knows by another path
+	Error                      *struct{ Err string }
+
+	read   bool // whether it can open a window
+	files  []*ast.File
+	broken []error // why others are not among them
+}
+
+// listPackages is all packages of a program, each after those it imports.
+func listPackages(ctx context.Context, root string, program pipeline.CompileSpec, overrides []string) (packages []*listedPackage, err error) {
 	environment, err := nativeCompileEnvironment(program, overrides)
 	if err != nil {
 		return nil, err
 	}
 	ctx, cancel := context.WithTimeout(ctx, time.Minute)
 	defer cancel()
-	arguments := []string{"list", "-e", "-deps", "-buildvcs=false", "-json=ImportPath,Dir,Standard,GoFiles,CgoFiles,Imports,Error"}
+	arguments := []string{"list", "-e", "-deps", "-buildvcs=false", "-json=ImportPath,Dir,GoFiles,CgoFiles,Imports,ImportMap,Error"}
 	if len(program.Tags) > 0 {
 		arguments = append(arguments, "-tags", strings.Join(program.Tags, ","))
 	}
@@ -72,248 +126,334 @@ func findWebWindows(ctx context.Context, root string, program pipeline.CompileSp
 		return nil, fmt.Errorf("go list: %w", err)
 	}
 
-	search := webWindowSearch{root: root}
-	var missing []error
-	// Go lists a package after those it imports. One that reaches neither of these opens
-	// no window.
+	// One that reaches neither of these opens no window.
 	reaches := map[string]bool{applicationPackage: true, updaterPackage: true}
-	for packages := json.NewDecoder(bytes.NewReader(output)); ; {
-		var listed listedPackage
-		if err := packages.Decode(&listed); errors.Is(err, io.EOF) {
-			return search.webWindows(), errors.Join(missing...)
+	for all := json.NewDecoder(bytes.NewReader(output)); ; {
+		listed := &listedPackage{}
+		if err := all.Decode(listed); errors.Is(err, io.EOF) {
+			return packages, nil
 		} else if err != nil {
-			return search.webWindows(), fmt.Errorf("go list: %w", err)
+			return nil, fmt.Errorf("go list: %w", err)
 		}
-		files := slices.Concat(listed.GoFiles, listed.CgoFiles)
-		inWails := strings.HasPrefix(listed.ImportPath, wailsModule+"/pkg/") || strings.HasPrefix(listed.ImportPath, wailsModule+"/internal/")
-		if listed.Error != nil && len(files) == 0 && !inWails {
-			missing = append(missing, fmt.Errorf("%s: %s", listed.ImportPath, firstLine(listed.Error.Err)))
+		if slices.ContainsFunc(listed.Imports, func(name string) bool { return reaches[name] }) {
+			reaches[listed.ImportPath] = true
+			listed.read = !strings.HasPrefix(listed.ImportPath, wailsModule+"/pkg/") && !strings.HasPrefix(listed.ImportPath, wailsModule+"/internal/")
 		}
-		if listed.Standard || !slices.ContainsFunc(listed.Imports, func(name string) bool { return reaches[name] }) {
-			continue
-		}
-		reaches[listed.ImportPath] = true
-		if inWails {
-			continue
-		}
-		for _, name := range files {
-			source, err := os.ReadFile(filepath.Join(listed.Dir, name))
-			if err == nil {
-				err = search.read(listed, name, source)
-			}
-			if err != nil {
-				missing = append(missing, err)
-			}
-		}
+		packages = append(packages, listed)
 	}
 }
 
-// listedPackage is what `go list` says about a package.
-type listedPackage struct {
-	ImportPath, Dir            string
-	Standard                   bool
-	GoFiles, CgoFiles, Imports []string
-	Error                      *struct{ Err string }
-}
-
-// webWindowSearch is what the files read so far do about web windows.
+// webWindowSearch checks the types of a program's packages, and has what they do about web
+// windows.
 type webWindowSearch struct {
 	root     string
+	files    *token.FileSet
+	packages map[string]*types.Package // those that are checked
+	wails    map[types.Object]string   // what windowNames says, as the type checker has it
+	config   *types.Struct             // and what the updater is set up with
+
 	opened   []string
 	updaters []string // updaters set up with a window, which may be the one that comes with them
-	changed  []string // where that window is changed
+	pages    []string // where that window gets HTML or CSS
 	updates  []string // what opens it
-	imported bool     // the updater is used at all
-	pageless bool     // and set up without a page
+	pageless bool     // an updater is set up without a page
+	fluidUI  bool     // and has its window drawn, unless that has HTML or CSS
+}
+
+func newWebWindowSearch(root string) *webWindowSearch {
+	return &webWindowSearch{
+		root: root, files: token.NewFileSet(),
+		packages: map[string]*types.Package{"unsafe": types.Unsafe}, wails: map[types.Object]string{},
+	}
 }
 
 func (s *webWindowSearch) webWindows() []string {
 	switch {
-	case !s.imported || len(s.updates) == 0:
+	case len(s.updates) == 0:
 		return s.opened
+	case s.fluidUI:
+		return append(s.opened, s.pages...)
 	case len(s.updaters) > 0:
 		return append(s.opened, s.updaters...)
-	case len(s.changed) > 0:
-		return append(s.opened, s.changed...)
 	case s.pageless:
 		return s.opened
 	}
 	return append(s.opened, s.updates...) // it is set up where this does not see how
 }
 
-// read adds what a file does. It goes by names, and by what the file imports, so a window
-// opened in an unusual way escapes it.
+// parse reads the files of all packages. Of one that opens no window only the declarations
+// count, so it drops the rest, which is most of a program.
+func (s *webWindowSearch) parse(packages []*listedPackage) {
+	var parsing sync.WaitGroup
+	free := make(chan struct{}, runtime.GOMAXPROCS(0))
+	for _, listed := range packages {
+		parsing.Go(func() {
+			free <- struct{}{}
+			defer func() { <-free }()
+			for _, name := range slices.Concat(listed.GoFiles, listed.CgoFiles) {
+				file, err := parser.ParseFile(s.files, filepath.Join(listed.Dir, name), nil, parser.SkipObjectResolution)
+				if err != nil {
+					listed.broken = append(listed.broken, err)
+					continue
+				}
+				for _, declared := range file.Decls {
+					if function, ok := declared.(*ast.FuncDecl); ok && !listed.read {
+						function.Body = nil
+					}
+				}
+				listed.files = append(listed.files, file)
+			}
+		})
+	}
+	parsing.Wait()
+}
+
+// check adds a package, after those it imports, and reads it if it can open a window. The
+// error is what in it makes no sense, if there is no C. A program that compiles has nothing like it.
+func (s *webWindowSearch) check(listed *listedPackage) (wrong error) {
+	if len(listed.files) == 0 || s.packages[listed.ImportPath] != nil {
+		return nil
+	}
+	config := types.Config{
+		Importer: importedPackages{s.packages, listed.ImportMap}, FakeImportC: true, IgnoreFuncBodies: !listed.read,
+		Error: func(err error) { // what comes from C is not known here, and looks wrong where it is used
+			if wrong == nil && listed.read && len(listed.CgoFiles) == 0 {
+				wrong = err
+			}
+		},
+	}
+	info := &types.Info{}
+	if listed.read {
+		info.Types, info.Uses = map[ast.Expr]types.TypeAndValue{}, map[*ast.Ident]types.Object{}
+	}
+	checked, _ := config.Check(listed.ImportPath, s.files, listed.files, info)
+	s.packages[listed.ImportPath] = checked
+
+	for _, name := range windowNames[listed.ImportPath] { // some are not in every version of Wails
+		owner, member, inside := strings.Cut(name, ".")
+		object := checked.Scope().Lookup(owner)
+		if object == nil {
+			continue
+		}
+		if owner == "Config" {
+			s.config, _ = object.Type().Underlying().(*types.Struct)
+		}
+		if inside {
+			object, _, _ = types.LookupFieldOrMethod(object.Type(), true, checked, member)
+		}
+		if object != nil {
+			s.wails[object] = name
+		}
+	}
+	if listed.read {
+		s.read(listed, info)
+	}
+	listed.files = nil
+	return wrong
+}
+
+// importedPackages is where the type checker finds what a package imports.
+type importedPackages struct {
+	checked map[string]*types.Package
+	paths   map[string]string
+}
+
+func (p importedPackages) Import(name string) (*types.Package, error) {
+	if other := p.paths[name]; other != "" {
+		name = other
+	}
+	if found := p.checked[name]; found != nil {
+		return found, nil
+	}
+	return nil, errors.New("it is missing")
+}
+
+// read adds what a package does. It goes by what a name in the source stands for, whatever
+// that is called there and however the source comes by it.
 //
 // In doubt a window counts: one too many costs the packages a dependency, one too few ends
 // the application. So one that depends on a variable or a function counts, as that may be
 // nil, and an updater has no page only if it is made that way. What is set later may come
 // too late, or not in every case.
-func (s *webWindowSearch) read(from listedPackage, name string, source []byte) error {
-	files := token.NewFileSet()
-	file, err := parser.ParseFile(files, filepath.Join(from.Dir, name), source, parser.SkipObjectResolution)
-	if err != nil {
-		return err
-	}
+func (s *webWindowSearch) read(from *listedPackage, info *types.Info) {
 	place := func(at token.Pos) string {
-		shown := path.Join(from.ImportPath, name)
-		if inside, err := filepath.Rel(s.root, filepath.Join(from.Dir, name)); err == nil && filepath.IsLocal(inside) {
+		position := s.files.PositionFor(at, false)
+		shown := path.Join(from.ImportPath, filepath.Base(position.Filename))
+		if inside, err := filepath.Rel(s.root, position.Filename); err == nil && filepath.IsLocal(inside) {
 			shown = filepath.ToSlash(inside)
 		}
-		return shown + ":" + strconv.Itoa(files.PositionFor(at, false).Line)
+		return shown + ":" + strconv.Itoa(position.Line)
 	}
-	imports := importedPackages{}
-	for _, imported := range file.Imports {
-		from, err := strconv.Unquote(imported.Path.Value)
-		if err != nil {
-			return err
+	const (
+		page    = " uses the updater's own window, a web page"
+		ownPage = " makes the updater's window a web page with HTML or CSS"
+	)
+
+	// named is the identifier at the end of an expression, and means what it is of windowNames.
+	named := func(expression ast.Expr) *ast.Ident {
+		expression = ast.Unparen(expression)
+		if selector, ok := expression.(*ast.SelectorExpr); ok {
+			return selector.Sel
 		}
-		if imported.Name != nil {
-			imports[imported.Name.Name] = from
-		} else {
-			imports[path.Base(from)] = from
+		name, _ := expression.(*ast.Ident)
+		return name
+	}
+	means := func(expression ast.Expr) string {
+		object := info.Uses[named(expression)]
+		if name := s.wails[object]; name != "" {
+			return name
 		}
-		s.imported = s.imported || from == updaterPackage
+		// An interface can have the same method, and then what is behind it can be from Wails.
+		if method, ok := object.(*types.Func); ok && inInterface(method) {
+			for of, name := range s.wails {
+				if like, ok := of.(*types.Func); ok && like.Signature().Recv() != nil && like.Name() == method.Name() && types.Identical(like.Signature(), method.Signature()) {
+					return name
+				}
+			}
+		}
+		return ""
+	}
+	// zero reports whether a value is always nil, 0 or "".
+	zero := func(value ast.Expr) bool {
+		is := info.Types[value]
+		switch {
+		case is.Value == nil:
+			return is.IsNil()
+		case is.Value.Kind() == constant.String:
+			return constant.StringVal(is.Value) == ""
+		}
+		return is.Value.Kind() == constant.Int && constant.Sign(is.Value) == 0
+	}
+	// given is what a struct literal has for the fields in windowNames, but not nil, 0 or "".
+	given := func(literal *ast.CompositeLit) map[string]ast.Expr {
+		fields := structOf(info.TypeOf(literal))
+		if fields == nil {
+			return nil
+		}
+		all := map[string]ast.Expr{}
+		for i, value := range literal.Elts {
+			name := ""
+			if pair, ok := value.(*ast.KeyValueExpr); ok {
+				name, value = means(pair.Key), pair.Value
+			} else if i < fields.NumFields() {
+				name = s.wails[fields.Field(i)]
+			}
+			if name != "" && !zero(value) {
+				all[name] = value
+			}
+		}
+		return all
+	}
+	noPage := func(window ast.Expr) bool {
+		call, ok := ast.Unparen(window).(*ast.CallExpr)
+		return means(window) == "WindowNone" || ok && means(call.Fun) == "BYOWindow"
+	}
+	// set is for a variable that gets a value. It is nil if that can be any.
+	set := func(variable, value ast.Expr) {
+		switch means(variable) {
+		case "Config.CheckInterval":
+			if !zero(value) {
+				s.updates = append(s.updates, place(named(variable).Pos())+page)
+			}
+		case "Config.Window":
+			if !noPage(value) {
+				s.updaters = append(s.updaters, place(named(variable).Pos())+page)
+			}
+		case "BuiltinWindow.HTML", "BuiltinWindow.CSS":
+			if !zero(value) {
+				s.pages = append(s.pages, place(named(variable).Pos())+ownPage)
+			}
+		}
+	}
+	isConfig := func(expression ast.Expr) bool {
+		is := info.Types[expression]
+		return is.IsType() && is.Type.Underlying() == types.Type(s.config)
 	}
 
-	const page = " uses the updater's own window, a web page"
-	noPage := func(window ast.Expr) bool {
-		call, ok := window.(*ast.CallExpr)
-		return imports.is(window, updaterPackage, "WindowNone") || ok && imports.is(call.Fun, updaterPackage, "BYOWindow")
-	}
-	pageless := map[string]bool{} // the variables with an updater that is made without a page
-	configure := func(variable, value ast.Expr) {
-		if address, ok := value.(*ast.UnaryExpr); ok {
-			value = address.X
-		}
-		if made, ok := value.(*ast.CompositeLit); ok && imports.is(made.Type, updaterPackage, "Config") && noPage(field(made, "Window")) {
-			pageless[types.ExprString(variable)] = true
-		}
-	}
-	type write struct{ variable, place string }
-	var windows []write // what else is set as the window of a variable
-	ast.Inspect(file, func(node ast.Node) bool {
+	native := map[*ast.Ident]bool{} // what is called for a window that has other content than a page
+	see := func(node ast.Node) bool {
 		switch node := node.(type) {
-		case *ast.CallExpr:
-			if made, ok := node.Fun.(*ast.Ident); ok && made.Name == "new" && imports.is(lastArgument(node), updaterPackage, "Config") {
-				s.updaters = append(s.updaters, place(node.Pos())+page)
+		case *ast.Ident:
+			switch means(node) {
+			case "NewWindow", "WindowManager.New", "WindowManager.NewWithOptions":
+				if !native[node] {
+					s.opened = append(s.opened, place(node.Pos())+" opens a web window")
+				}
+			case "Updater.CheckAndInstall":
+				s.updates = append(s.updates, place(node.Pos())+page)
 			}
-			called, ok := node.Fun.(*ast.SelectorExpr)
-			if !ok {
+		case *ast.CallExpr:
+			if len(node.Args) != 1 {
 				return true
 			}
-			options, _ := lastArgument(node).(*ast.CompositeLit)
-			if options != nil && !imports.is(options.Type, applicationPackage, "WebviewWindowOptions") {
-				options = nil
+			if options, ok := ast.Unparen(node.Args[0]).(*ast.CompositeLit); ok {
+				content, ok := given(options)["WebviewWindowOptions.NativeContent"].(*ast.UnaryExpr)
+				native[named(node.Fun)] = ok && content.Op == token.AND // which is never nil
 			}
-			manager, _ := called.X.(*ast.SelectorExpr)
-			onWindow := manager != nil && manager.Sel.Name == "Window" // app.Window
-			switch {
-			case imports.is(called, applicationPackage, "NewWindow"),
-				called.Sel.Name == "New" && onWindow && len(node.Args) == 0,
-				called.Sel.Name == "NewWithOptions" && len(node.Args) == 1 && (onWindow || options != nil):
-				native := false
-				if options != nil {
-					address, ok := field(options, "NativeContent").(*ast.UnaryExpr)
-					native = ok && address.Op == token.AND // which is never nil
-				}
-				if !native {
-					s.opened = append(s.opened, place(called.Sel.Pos())+" opens a web window")
-				}
-			case called.Sel.Name == "CheckAndInstall":
-				s.updates = append(s.updates, place(called.Sel.Pos())+page)
-			}
-		case *ast.CompositeLit:
-			switch {
-			case imports.is(node.Type, updaterPackage, "Config"):
-				if field(node, "CheckInterval") != nil {
-					s.updates = append(s.updates, place(node.Pos())+page)
-				}
-				if noPage(field(node, "Window")) {
-					s.pageless = true
-				} else {
-					s.updaters = append(s.updaters, place(node.Pos())+page)
-				}
-			case imports.is(node.Type, updaterPackage, "BuiltinWindow"):
-				s.changed = append(s.changed, place(node.Pos())+page)
-			}
-		case *ast.ValueSpec:
-			if len(node.Values) == 0 && imports.is(node.Type, updaterPackage, "Config") {
+			if info.Types[node.Fun].IsBuiltin() && isConfig(node.Args[0]) { // new
 				s.updaters = append(s.updaters, place(node.Pos())+page)
 			}
-			for i, value := range node.Values {
-				if len(node.Names) == len(node.Values) {
-					configure(node.Names[i], value)
-				}
+		case *ast.CompositeLit:
+			fields := given(node)
+			if fields["BuiltinWindow.HTML"] != nil || fields["BuiltinWindow.CSS"] != nil {
+				s.pages = append(s.pages, place(node.Pos())+ownPage)
+			}
+			if made := structOf(info.TypeOf(node)); made == nil || made != s.config {
+				return true
+			}
+			if fields["Config.CheckInterval"] != nil {
+				s.updates = append(s.updates, place(node.Pos())+page)
+			}
+			if noPage(fields["Config.Window"]) {
+				s.pageless = true
+			} else {
+				s.updaters = append(s.updaters, place(node.Pos())+page)
+			}
+		case *ast.ValueSpec:
+			if len(node.Values) == 0 && isConfig(node.Type) {
+				s.updaters = append(s.updaters, place(node.Pos())+page)
 			}
 		case *ast.AssignStmt:
-			for i, to := range node.Lhs {
-				var value ast.Expr // none if one call sets several
-				if len(node.Lhs) == len(node.Rhs) {
+			for i, variable := range node.Lhs {
+				var value ast.Expr // not known if one call sets several, or if it adds to what is there
+				if len(node.Lhs) == len(node.Rhs) && node.Tok == token.ASSIGN {
 					value = node.Rhs[i]
 				}
-				configure(to, value)
-				set, ok := to.(*ast.SelectorExpr)
-				switch {
-				case ok && set.Sel.Name == "CheckInterval" && !zero(value):
-					s.updates = append(s.updates, place(set.Sel.Pos())+page)
-				case ok && set.Sel.Name == "Window" && !noPage(value):
-					windows = append(windows, write{types.ExprString(set.X), place(set.Sel.Pos())})
-				}
+				set(variable, value)
+			}
+		case *ast.IncDecStmt:
+			set(node.X, nil)
+		case *ast.RangeStmt:
+			set(node.Key, nil)
+			set(node.Value, nil)
+		case *ast.UnaryExpr:
+			if node.Op == token.AND {
+				set(node.X, nil) // where it is taken to
 			}
 		}
 		return true
-	})
-	for _, set := range windows {
-		if pageless[set.variable] {
-			s.updaters = append(s.updaters, set.place+page)
-		}
 	}
-	return nil
+	for _, file := range from.files {
+		ast.Inspect(file, see)
+	}
 }
 
-// importedPackages is the packages that a file imports, by the names it has for them.
-type importedPackages map[string]string
-
-// is reports whether an expression is a name from a package.
-func (imports importedPackages) is(expression ast.Expr, from, name string) bool {
-	selector, ok := expression.(*ast.SelectorExpr)
-	if !ok || selector.Sel.Name != name {
-		return false
-	}
-	on, ok := selector.X.(*ast.Ident)
-	return ok && imports[on.Name] == from
-}
-
-func lastArgument(call *ast.CallExpr) ast.Expr {
-	if len(call.Args) == 0 {
+// structOf is the struct that a type is, or points to. A type that is declared as another
+// one has the same.
+func structOf(of types.Type) *types.Struct {
+	if of == nil {
 		return nil
 	}
-	return call.Args[len(call.Args)-1]
-}
-
-// field is the value a struct literal gives a field, unless that is nil or 0.
-func field(literal *ast.CompositeLit, name string) ast.Expr {
-	for _, element := range literal.Elts {
-		pair, ok := element.(*ast.KeyValueExpr)
-		if !ok {
-			continue
-		}
-		if key, ok := pair.Key.(*ast.Ident); !ok || key.Name != name {
-			continue
-		}
-		if zero(pair.Value) {
-			return nil
-		}
-		return pair.Value
+	if pointer, ok := of.Underlying().(*types.Pointer); ok {
+		of = pointer.Elem()
 	}
-	return nil
+	fields, _ := of.Underlying().(*types.Struct)
+	return fields
 }
 
-// zero reports whether a value is nil or 0, as far as it shows.
-func zero(value ast.Expr) bool {
-	name, _ := value.(*ast.Ident)
-	number, _ := value.(*ast.BasicLit)
-	return name != nil && name.Name == "nil" || number != nil && number.Value == "0"
+func inInterface(method *types.Func) bool {
+	receiver := method.Signature().Recv()
+	return receiver != nil && types.IsInterface(receiver.Type())
 }
 
 func firstLine(text string) string {
