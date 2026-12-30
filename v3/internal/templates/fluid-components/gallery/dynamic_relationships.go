@@ -182,14 +182,19 @@ func dynamicEditorExample(d *Demo) dynamicExample {
 	hint := studioText("dynamic-editor-status", "Saved record · select Edit to update", 11, 400, true)
 	for _, field := range fields {
 		field.Inert = true
-		frame := field.PaintFrame
+		// The frame fades in for editing. It is the skin's own, drawn faded.
 		field.PaintFrame = func(r *fluidui.Renderer, w *fluidui.Widget, state fluidui.ControlState) bool {
 			amount := motion.amount()
 			if state.Focused || state.Invalid {
 				amount = 1
 			}
-			r.WithOpacity(amount, func() { frame(r, w, state) })
-			return true
+			// A frame faded out entirely is not drawn, and counts as painted.
+			painted := true
+			r.WithOpacity(amount, func() {
+				skin := d.UI.Skin()
+				painted = skin != nil && skin.PaintFrame(r, w, state)
+			})
+			return painted
 		}
 		field.OnEvent = func(event fluidui.Event) {
 			if event.Type == fluidui.Change && editing {
