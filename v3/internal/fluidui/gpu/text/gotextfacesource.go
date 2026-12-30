@@ -66,6 +66,8 @@ type goTextGlyph struct {
 
 type goTextOutputCacheValue struct {
 	outputs []shaping.Output
+	// width is the sum of the advances of outputs.
+	width fixed.Int26_6
 
 	// advances is lazily built by ensureAdvances from outputs. The text
 	// used to derive advances is implied by the cache key, so it is passed
@@ -79,17 +81,14 @@ type goTextOutputCacheValue struct {
 	glyphsOnce sync.Once
 }
 
-// advanceAt uses the already shaped run advances for a whole line. Only
-// caret positioning inside a line needs the per-byte cluster table.
+// advanceAt returns the advance from the start of text to index. An index at or
+// past the end of text is the width of the whole line, which needs no per-byte
+// cluster table.
 func (v *goTextOutputCacheValue) advanceAt(text string, index int) fixed.Int26_6 {
 	if index < len(text) {
 		return v.ensureAdvances(text)[max(0, index)]
 	}
-	var width fixed.Int26_6
-	for i := range v.outputs {
-		width += v.outputs[i].Advance
-	}
-	return width
+	return v.width
 }
 
 // ensureAdvances returns the leading-edge X for each byte position in
@@ -756,9 +755,13 @@ func (g *GoTextFaceSource) outputCacheValue(text string, face *GoTextFace) *goTe
 	return g.outputCache.getOrCreate(key, func() (*goTextOutputCacheValue, bool) {
 		g.shapeMu.Lock()
 		defer g.shapeMu.Unlock()
-		return &goTextOutputCacheValue{
+		v := &goTextOutputCacheValue{
 			outputs: g.buildOutputs(text, face),
-		}, true
+		}
+		for i := range v.outputs {
+			v.width += v.outputs[i].Advance
+		}
+		return v, true
 	})
 }
 

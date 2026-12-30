@@ -202,8 +202,9 @@ func (f *FallbackFace) shape(value string) *fallbackLine {
 	for _, i := range appendL2VisualOrder(nil, fallbackLevels(runes, inputs, f.primary.Direction)) {
 		run := inputs[i]
 		out := run.shape()
-		line.runs = append(line.runs, fallbackRun{face: run.face, value: goTextOutputCacheValue{outputs: []shaping.Output{out}}})
+		line.runs = append(line.runs, fallbackRun{face: run.face, value: goTextOutputCacheValue{outputs: []shaping.Output{out}, width: out.Advance}})
 		line.value.outputs = append(line.value.outputs, out)
+		line.value.width += out.Advance
 	}
 	return line
 }
