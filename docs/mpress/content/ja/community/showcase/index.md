@@ -23,6 +23,7 @@ sourcePath: "community/showcase/index.md"
 <a class="mpress-showcase-card" href="/community/showcase/kira/"><img src="/assets/showcase-images/kira_screenshot_1.png" alt="Kira のスクリーンショット" loading="lazy"><span>Kira</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/ltools/"><img src="/assets/showcase-images/ltools.webp" alt="LTools のスクリーンショット" loading="lazy"><span>LTools</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/mchat/"><img src="/assets/showcase-images/mchat.png" alt="Mchat のスクリーンショット" loading="lazy"><span>Mchat</span></a>
+<a class="mpress-showcase-card" href="/community/showcase/mendifold/"><img src="/assets/showcase-images/mendifold-inspection.png" alt="Mendifold のスクリーンショット" loading="lazy"><span>Mendifold</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/minecraftupdater/"><img src="/assets/showcase-images/minecraft-mod-updater.webp" alt="Minecraft Updater のスクリーンショット" loading="lazy"><span>Minecraft Updater</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/minesweeper-xp/"><img src="/assets/showcase-images/minesweeper-xp.webp" alt="Minesweeper XP のスクリーンショット" loading="lazy"><span>Minesweeper XP</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/modalfilemanager/"><img src="/assets/showcase-images/modalfilemanager.webp" alt="Modal File Manager のスクリーンショット" loading="lazy"><span>Modal File Manager</span></a>
@@ -49,7 +50,6 @@ sourcePath: "community/showcase/index.md"
 <a class="mpress-showcase-card" href="/community/showcase/condui/"><img src="/assets/showcase-images/condui.png" alt="Condui のスクリーンショット" loading="lazy"><span>Condui</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/mqstudio/"><img src="/assets/showcase-images/mqstudio.webp" alt="MQ Studio のスクリーンショット" loading="lazy"><span>MQ Studio</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/larvyn/"><img src="/assets/showcase-images/larvyn-agents.webp" alt="Larvyn のスクリーンショット" loading="lazy"><span>Larvyn</span></a>
-<a class="mpress-showcase-card" href="/community/showcase/mendifold/"><img src="/assets/showcase-images/mendifold-inspection.png" alt="Mendifold のスクリーンショット" loading="lazy"><span>Mendifold</span></a>
 </div>
 
 ## ショーケースにプロジェクトを追加する方法
