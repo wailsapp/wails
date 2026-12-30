@@ -40,6 +40,17 @@ if [[ "$mpress_bin" != /* || ! -x "$mpress_bin" ]]; then
   exit 1
 fi
 cd "$project_root"
+# "Last updated" comes from each page's last commit. Cloudflare Pages and GitHub
+# Actions fetch only one, so fetch the rest, without the old file contents.
+if [[ -n ${CI:-}${CF_PAGES:-} && $(git rev-parse --is-shallow-repository 2>/dev/null) == true ]]; then
+  echo "Fetching Git history for page dates"
+  git fetch --quiet --unshallow --filter=blob:none origin "$(git rev-parse HEAD)"
+  if [[ $(git rev-parse --is-shallow-repository) != false ]]; then
+    echo "Git history is still shallow: every page would be dated today" >&2
+    exit 1
+  fi
+  echo "Fetched $(git rev-list --count HEAD) commits"
+fi
 python3 docs/mpress/scripts/check_translations.py --mpress "$mpress_bin"
 # The imported home-page animation adds CSS classes at runtime.
 "$mpress_bin" build --strict --no-purge-css
