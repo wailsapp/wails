@@ -278,10 +278,11 @@ func clearLeftMouseDown(win id) {
 	}
 }
 
-// takeLeftMouseDown returns the retained mouse-down event for the window, or
-// nil. Ownership stays with the map (released on mouse-up / next mouse-down).
+// takeLeftMouseDown consumes and returns the retained mouse-down event for the
+// window, or 0 if none is stored. Ownership transfers to the caller, which
+// must release a non-zero result.
 func takeLeftMouseDown(win id) id {
-	if v, ok := lastLeftMouseDown.Load(win.ptr()); ok {
+	if v, loaded := lastLeftMouseDown.LoadAndDelete(win.ptr()); loaded {
 		return v.(id)
 	}
 	return 0
