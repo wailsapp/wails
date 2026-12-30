@@ -63,6 +63,7 @@ var (
 	procGetFocus                      = moduser32.NewProc("GetFocus")
 	procSetActiveWindow               = moduser32.NewProc("SetActiveWindow")
 	procSetForegroundWindow           = moduser32.NewProc("SetForegroundWindow")
+	procAllowSetForegroundWindow      = moduser32.NewProc("AllowSetForegroundWindow")
 	procBringWindowToTop              = moduser32.NewProc("BringWindowToTop")
 	procInvalidateRect                = moduser32.NewProc("InvalidateRect")
 	procGetClientRect                 = moduser32.NewProc("GetClientRect")
@@ -112,6 +113,7 @@ var (
 	procPeekMessage                   = moduser32.NewProc("PeekMessageW")
 	procTranslateAccelerator          = moduser32.NewProc("TranslateAcceleratorW")
 	procSetWindowPos                  = moduser32.NewProc("SetWindowPos")
+	procSetWindowRgn                  = moduser32.NewProc("SetWindowRgn")
 	procFillRect                      = moduser32.NewProc("FillRect")
 	procFrameRect                     = moduser32.NewProc("FrameRect")
 	procDrawText                      = moduser32.NewProc("DrawTextW")
@@ -743,6 +745,17 @@ func BringWindowToTop(hwnd HWND) bool {
 	return ret != 0
 }
 
+// ASFW_ANY is every process, to AllowSetForegroundWindow.
+const ASFW_ANY = ^uint32(0)
+
+// AllowSetForegroundWindow lets process pid take the foreground, which the system
+// otherwise keeps from it. Only the process with the foreground can give this, and it
+// lasts until the next input.
+func AllowSetForegroundWindow(pid uint32) bool {
+	ret, _, _ := procAllowSetForegroundWindow.Call(uintptr(pid))
+	return ret != 0
+}
+
 func SetForegroundWindow(hwnd HWND) HWND {
 	ret, _, _ := procSetForegroundWindow.Call(
 		uintptr(hwnd))
@@ -1150,6 +1163,16 @@ func TranslateAccelerator(hwnd HWND, hAccTable HACCEL, lpMsg *MSG) bool {
 		uintptr(hAccTable),
 		uintptr(unsafe.Pointer(lpMsg)))
 
+	return ret != 0
+}
+
+// SetWindowRgn cuts a window to region, which then belongs to the system.
+func SetWindowRgn(hwnd HWND, region HRGN, redraw bool) bool {
+	var repaint uintptr
+	if redraw {
+		repaint = 1
+	}
+	ret, _, _ := procSetWindowRgn.Call(uintptr(hwnd), uintptr(region), repaint)
 	return ret != 0
 }
 

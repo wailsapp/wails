@@ -1,0 +1,10 @@
+wails.yaml: migration output "wails.yaml" must be an inactive project-owned YAML file
+WAILS.YAML: migration output "WAILS.YAML" must be an inactive project-owned YAML file
+wails.ejected.yaml: migration output "wails.ejected.yaml" must be an inactive project-owned YAML file
+.: migration output "." must be an inactive project-owned YAML file
+.wails/x.yaml: migration output ".wails/x.yaml" must be an inactive project-owned YAML file
+draft.txt: migration output "draft.txt" must use the .yaml or .yml extension
+../outside.yaml: migration output: must be project-relative, got "../outside.yaml"
+eject profile: wails3 eject does not accept profiles; it writes the complete resolved manifest
+eject without manifest: could not find wails.yaml from $ROOT
+eject again: wails.ejected.yaml already exists; use --force to replace it

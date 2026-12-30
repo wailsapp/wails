@@ -269,7 +269,7 @@ require (
 **Aktualisieren:**
 
 ```bash
-go get github.com/wailsapp/wails/v3@v3.0.0
+go get github.com/wailsapp/wails/v3@latest
 go mod tidy
 ```
 
@@ -683,7 +683,7 @@ wails3 generate bindings
 
 **F: Kann ich v2 und v3 parallel verwenden?** A: Ja, sie verwenden unterschiedliche Importpfade.
 
-**F: Ist v3 produktionsreif?** Wails v3.0.0 ist die stabile Version für Desktopanwendungen unter Windows, macOS und Linux. Die Unterstützung für Android und iOS bleibt experimentell und fällt nicht unter die stabile Kompatibilitätszusage für Desktopanwendungen.
+**F: Ist v3 produktionsreif?** Wails v3.0.0 ist die stabile Version für Desktopanwendungen unter Windows, macOS und Linux. Android und iOS werden ab v3.2.0 unterstützt.
 
 **F: Wird v2 weiterhin gepflegt?** A: Ja, v2 erhält kritische Updates.
 

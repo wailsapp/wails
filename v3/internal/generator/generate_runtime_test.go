@@ -60,6 +60,7 @@ func testGeneratedJavaScript(t *testing.T, node, name, assertions string) {
 	t.Helper()
 	outputDir := t.TempDir()
 	options := &flags.GenerateBindingsOptions{
+		BuildFlagsString:  testBuildFlags(),
 		ModelsFilename:    "models",
 		IndexFilename:     "index",
 		UseBundledRuntime: true,

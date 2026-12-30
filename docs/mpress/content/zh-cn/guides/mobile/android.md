@@ -5,11 +5,6 @@ slug: "guides/mobile/android"
 sourcePath: "guides/mobile/android.md"
 ---
 
-@note{type="caution" title="实验性功能"}
-Android 支持尚处于实验阶段，未来版本中可能会发生变化。
-
-@end
-
 @note{type="tip"}
 刚开始使用 Wails 进行移动端开发？请先阅读[您的第一个移动应用 →](/guides/mobile/first-mobile-app/)，按照分步指南操作，然后返回此处查看完整参考资料。
 
@@ -110,7 +105,7 @@ ANDROID_KEY_PASSWORD=... \
 | 屏幕 API | ✅ WindowMetrics，包括系统栏以外的工作区 |
 | 生命周期事件（`events.Android.*`） | ✅ |
 | 触觉反馈、设备信息、Toast | ✅ `Android.*`运行时 API |
-| 模拟器和真机构建 | ✅ `android:run`、`android:run:device`、`android:deploy-emulator`、`android:deploy-device` |
+| 模拟器和真机构建 | ✅ `android:run`, `android:run:device`, `android:deploy-emulator`, `android:deploy-device` |
 | 窗口几何属性、菜单、系统托盘 | 有意设计为空操作 |
 | 多个窗口 | 仅显示第一个窗口 |
 

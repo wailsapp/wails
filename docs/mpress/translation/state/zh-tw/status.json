@@ -211,16 +211,16 @@
       "updatedAt": "2026-11-06T10:49:58Z"
     },
     "b0018-text-01": {
-      "sourceHash": "8fbdd2427e630e82f603b23588f28106196db80e4e1491cafb98faeab9333a9e",
-      "targetHash": "bc5af7754ef2061c939f07f532a98914c8d3a50a5e64cfb492cb554cbd9f450d",
-      "machineHash": "bc5af7754ef2061c939f07f532a98914c8d3a50a5e64cfb492cb554cbd9f450d",
-      "machineText": "所有目標平台的開發作業都需要 Go 1.26 或更新版本。Android 與 iOS 支援仍處於實驗階段，不屬於穩定版桌面平台相容性承諾的範圍。",
+      "sourceHash": "5e30f21b6ce8b3f9f62aeb17e6efaa60398a13a5f4ec7b91ae9b92f5aed7ac8a",
+      "targetHash": "9cc2fa2f9e8fc79657fb4f46a645ad930a59f4945faa80bcd369eda4e7ea6e70",
+      "machineHash": "9cc2fa2f9e8fc79657fb4f46a645ad930a59f4945faa80bcd369eda4e7ea6e70",
+      "machineText": "所有目標平台的開發皆需要 Go 1.26 或更新版本。Android 和 iOS 自 v3.2.0 起受到支援。",
       "status": "machine-translated",
-      "sourcePreview": "All targets require Go 1.26 or later for development. Android and iOS support remains experimental a…",
+      "sourcePreview": "All targets require Go 1.26 or later for development. Android and iOS are supported from v3.2.0.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-06T10:49:58Z"
+      "updatedAt": "2026-12-22T09:02:28Z"
     },
     "b0019-heading-01": {
       "sourceHash": "7aad44b6e5937d7791a08b63d897581eee3f061ffec55566fa1dcff2a5e15b31",

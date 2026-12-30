@@ -1,0 +1,108 @@
+> GET /api/defaults 
+200 application/json
+{
+  "author": {
+    "name": "",
+    "company": ""
+  },
+  "project": {
+    "productIdentifierPrefix": "com.example",
+    "defaultTemplate": "vanilla",
+    "copyrightTemplate": "© {year}, {company}",
+    "descriptionTemplate": "A {name} application",
+    "defaultVersion": "0.1.0",
+    "useInterfaces": true
+  },
+  "signing": {
+    "darwin": {},
+    "windows": {},
+    "linux": {}
+  }
+}
+> GET /api/defaults 
+200 application/json
+{
+  "author": {
+    "name": "Git Person",
+    "company": ""
+  },
+  "project": {
+    "productIdentifierPrefix": "com.example",
+    "defaultTemplate": "vanilla",
+    "copyrightTemplate": "© {year}, {company}",
+    "descriptionTemplate": "A {name} application",
+    "defaultVersion": "0.1.0",
+    "useInterfaces": true
+  },
+  "signing": {
+    "darwin": {},
+    "windows": {},
+    "linux": {}
+  }
+}
+> POST /api/defaults {"author":{"company":"Acme"}}
+200 application/json
+{
+  "path": "$DIR0/.config/wails/defaults.yaml",
+  "status": "saved"
+}
+> POST /api/signing {"darwin":{"identity":"me"},"linux":{"gpgKeyID":"K"}}
+200 application/json
+{
+  "status": "saved"
+}
+> GET /api/signing 
+200 application/json
+{
+  "darwin": {
+    "identity": "me"
+  },
+  "windows": {},
+  "linux": {
+    "gpgKeyID": "K"
+  }
+}
+> POST /api/defaults {"author":{"name":"N"}}
+200 application/json
+{
+  "path": "$DIR0/.config/wails/defaults.yaml",
+  "status": "saved"
+}
+> GET /api/defaults 
+200 application/json
+{
+  "author": {
+    "name": "N",
+    "company": "Acme"
+  },
+  "project": {
+    "productIdentifierPrefix": "com.example",
+    "defaultTemplate": "vanilla",
+    "copyrightTemplate": "© {year}, {company}",
+    "descriptionTemplate": "A {name} application",
+    "defaultVersion": "0.1.0",
+    "useInterfaces": true
+  },
+  "signing": {
+    "darwin": {
+      "identity": "me"
+    },
+    "windows": {},
+    "linux": {
+      "gpgKeyID": "K"
+    }
+  }
+}
+> POST /api/defaults {
+400 text/plain
+unexpected EOF
+> POST /api/signing {
+400 text/plain
+unexpected EOF
+> PUT /api/defaults 
+405 text/plain
+Method not allowed
+> PUT /api/signing 
+405 text/plain
+Method not allowed
+broken config: [500 500 500 500]

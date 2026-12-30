@@ -14,6 +14,18 @@ import (
 
 const devControlsHelp = "Controls (press Enter): r rebuild/restart, b bindings, f frontend restart, c clear, q quit, h help"
 
+// devControlsHelpFresh is the help of a session that keeps the app's state across a
+// restart, which n restarts without.
+const devControlsHelpFresh = "Controls (press Enter): r rebuild/restart, n restart with nothing kept, b bindings, f frontend restart, c clear, q quit, h help"
+
+// help is the controls line for this session.
+func (control sessionControls) help() string {
+	if control.Fresh != nil {
+		return devControlsHelpFresh
+	}
+	return devControlsHelp
+}
+
 type forceRebuildKey struct{}
 
 func WithForcedRebuild(ctx context.Context) context.Context {
@@ -25,8 +37,10 @@ func IsForcedRebuild(ctx context.Context) bool {
 }
 
 type sessionControls struct {
-	Output          *Output
-	Rebuild         func(force, bindings bool)
+	Output  *Output
+	Rebuild func(force, bindings bool)
+	// Fresh makes the next restart keep nothing of the app's state. It may be nil.
+	Fresh           func()
 	RestartFrontend func() error
 }
 
@@ -36,6 +50,11 @@ func (control sessionControls) handle(command string) (bool, error) {
 		return true, nil
 	case "r", "restart":
 		control.Rebuild(true, false)
+	case "n", "fresh":
+		if control.Fresh != nil {
+			control.Fresh()
+		}
+		control.Rebuild(true, false)
 	case "b", "bindings":
 		control.Rebuild(false, true)
 	case "f", "frontend":
@@ -43,7 +62,7 @@ func (control sessionControls) handle(command string) (bool, error) {
 	case "c", "clear":
 		control.Output.Clear()
 	case "h", "help", "?":
-		control.Output.Status(0, "session", "controls", devControlsHelp)
+		control.Output.Status(0, "session", "controls", control.help())
 	}
 	return false, nil
 }

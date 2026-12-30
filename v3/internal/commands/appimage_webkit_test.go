@@ -63,3 +63,26 @@ func TestRelocateWebKitHelpers(t *testing.T) {
 		t.Error("expected an error when no WebKit library references the helper directory")
 	}
 }
+
+// A library that has only a longer path with this end would look for its helpers in a place
+// that does not exist.
+func TestRelocateWebKitHelpersNeedsTheWholePath(t *testing.T) {
+	appDir := t.TempDir()
+	helperDir := "/lib/x86_64-linux-gnu/webkitgtk-6.0"
+	for _, dir := range []string{helperDir, "usr/lib"} {
+		if err := os.MkdirAll(filepath.Join(appDir, dir), 0755); err != nil {
+			t.Fatal(err)
+		}
+	}
+	original := []byte("\x00/usr/lib/x86_64-linux-gnu/webkitgtk-6.0\x00")
+	lib := filepath.Join(appDir, "usr", "lib", "libwebkitgtk-6.0.so.4")
+	if err := os.WriteFile(lib, original, 0755); err != nil {
+		t.Fatal(err)
+	}
+	if err := relocateWebKitHelpers(appDir, []string{helperDir}); err == nil {
+		t.Error("expected an error when the library has another path")
+	}
+	if got, err := os.ReadFile(lib); err != nil || !bytes.Equal(got, original) {
+		t.Errorf("the library was changed: %q, %v", got, err)
+	}
+}

@@ -1,0 +1,245 @@
+[
+  {
+    "step": "unknown path",
+    "status": 404,
+    "body": "404 page not found\n"
+  },
+  {
+    "step": "HEAD poll",
+    "status": 405,
+    "headers": {
+      "allow": "GET"
+    },
+    "body": "method not allowed\n"
+  },
+  {
+    "step": "GET send",
+    "status": 405,
+    "headers": {
+      "allow": "POST"
+    },
+    "body": "method not allowed\n"
+  },
+  {
+    "step": "no session",
+    "status": 400,
+    "body": "missing session\n"
+  },
+  {
+    "step": "long session",
+    "status": 400,
+    "body": "missing session\n"
+  },
+  {
+    "step": "no generation",
+    "status": 410,
+    "body": "stream runtime is out of date\n"
+  },
+  {
+    "step": "zero generation",
+    "status": 400,
+    "body": "bad session generation\n"
+  },
+  {
+    "step": "bad generation",
+    "status": 400,
+    "body": "bad session generation\n"
+  },
+  {
+    "step": "bad conn",
+    "status": 400,
+    "body": "bad connection id\n"
+  },
+  {
+    "step": "bad kind",
+    "status": 400,
+    "body": "bad frame kind\n"
+  },
+  {
+    "step": "error kind",
+    "status": 400,
+    "body": "unknown frame kind\n"
+  },
+  {
+    "step": "batched close",
+    "status": 400,
+    "body": "invalid batched frame\n"
+  },
+  {
+    "step": "open without name",
+    "status": 400,
+    "body": "invalid stream name\n"
+  },
+  {
+    "step": "open with body",
+    "status": 400,
+    "body": "control frame must not carry a body\n"
+  },
+  {
+    "step": "close with body",
+    "status": 400,
+    "body": "control frame must not carry a body\n"
+  },
+  {
+    "step": "data without session",
+    "status": 410,
+    "body": "session closed\n"
+  },
+  {
+    "step": "close without session",
+    "status": 410,
+    "body": "session closed\n"
+  },
+  {
+    "step": "open",
+    "status": 204
+  },
+  {
+    "step": "unknown connection",
+    "status": 410,
+    "body": "unknown connection\n"
+  },
+  {
+    "step": "other window",
+    "status": 403,
+    "body": "session belongs to another window\n"
+  },
+  {
+    "step": "other generation",
+    "status": 403,
+    "body": "session generation mismatch\n"
+  },
+  {
+    "step": "bad batch",
+    "status": 400,
+    "body": "unable to read frame body\n"
+  },
+  {
+    "step": "empty batch",
+    "status": 400,
+    "body": "unable to read frame body\n"
+  },
+  {
+    "step": "truncated batch",
+    "status": 400,
+    "body": "unable to read frame body\n"
+  },
+  {
+    "step": "long chunk id",
+    "status": 400,
+    "body": "invalid chunk headers\n"
+  },
+  {
+    "step": "bad chunk total",
+    "status": 400,
+    "body": "invalid chunk headers\n"
+  },
+  {
+    "step": "bad chunk index",
+    "status": 400,
+    "body": "invalid chunk headers\n"
+  },
+  {
+    "step": "first chunk",
+    "status": 204
+  },
+  {
+    "step": "duplicate chunk",
+    "status": 400,
+    "body": "duplicate chunk index\n"
+  },
+  {
+    "step": "chunk a",
+    "status": 204
+  },
+  {
+    "step": "chunk total changes",
+    "status": 400,
+    "body": "conflicting chunk total\n"
+  },
+  {
+    "step": "whole chunk 1",
+    "status": 204
+  },
+  {
+    "step": "whole chunk 0",
+    "status": 204
+  },
+  {
+    "step": "broken body",
+    "status": 400,
+    "body": "unable to read frame body\n"
+  },
+  {
+    "step": "no content length",
+    "status": 204
+  },
+  {
+    "step": "batch partly accepted",
+    "status": 429,
+    "headers": {
+      "retry-after": "0",
+      "x-wails-stream-batch": "1"
+    },
+    "body": "receiver is behind\n"
+  },
+  {
+    "step": "inbox full",
+    "status": 429,
+    "headers": {
+      "retry-after": "0"
+    },
+    "body": "receiver is behind\n"
+  },
+  {
+    "step": "chunk when full",
+    "status": 429,
+    "headers": {
+      "retry-after": "0"
+    },
+    "body": "receiver is behind\n"
+  },
+  {
+    "step": "chunk retry when full",
+    "status": 429,
+    "headers": {
+      "retry-after": "0"
+    },
+    "body": "receiver is behind\n"
+  },
+  {
+    "step": "new page",
+    "status": 204,
+    "headers": {
+      "cache-control": "no-store"
+    }
+  },
+  {
+    "step": "old page data",
+    "status": 410,
+    "body": "session closed\n"
+  },
+  {
+    "step": "old page poll",
+    "status": 410,
+    "body": "session closed\n"
+  },
+  {
+    "step": "too many sessions",
+    "status": 429,
+    "headers": {
+      "retry-after": "0"
+    },
+    "body": "stream session capacity reached\n"
+  },
+  {
+    "step": "after shutdown",
+    "status": 410,
+    "body": "session closed\n"
+  },
+  {
+    "step": "no stream manager",
+    "status": 404,
+    "body": "404 page not found\n"
+  }
+]

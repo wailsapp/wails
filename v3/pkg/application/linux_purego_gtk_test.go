@@ -1,4 +1,4 @@
-//go:build linux && purego && !gtk3 && !android && !server
+//go:build linux && (purego || fluidui) && !gtk3 && !android && !server
 
 package application
 
@@ -30,6 +30,8 @@ import (
 	"unsafe"
 
 	"github.com/ebitengine/purego"
+
+	"github.com/wailsapp/wails/v3/internal/usernssandbox"
 )
 
 // Test-only bindings. The production bindings in linux_purego_generated.go
@@ -79,6 +81,7 @@ func bindTestNatives() {
 		purego.RegisterLibFunc(&tGtkWidgetGetSizeRequest, libGtk, "gtk_widget_get_size_request")
 		purego.RegisterLibFunc(&tGtkWidgetGetFirstChild, libGtk, "gtk_widget_get_first_child")
 		purego.RegisterLibFunc(&tGtkApplicationGetAccelsForAction, libGtk, "gtk_application_get_accels_for_action")
+		requireWebKit()
 		purego.RegisterLibFunc(&tWebkitGetBackgroundColor, libWebKit, "webkit_web_view_get_background_color")
 		purego.RegisterLibFunc(&tGtkPopoverMenuBarGetMenuModel, libGtk, "gtk_popover_menu_bar_get_menu_model")
 		purego.RegisterLibFunc(&tGtkWidgetGetNextSibling, libGtk, "gtk_widget_get_next_sibling")
@@ -273,11 +276,19 @@ func TestGTKWindowTitle(t *testing.T) {
 		t.Fatalf("title = %q", got)
 	}
 
-	// Frameless windows keep their title unset: setTitle is a no-op there.
+	// Frameless windows are titled too: the title names the window to
+	// taskbars and window switchers, and draws no titlebar.
 	w.parent.options.Frameless = true
-	w.setTitle("hidden")
-	if got := tGtkWindowGetTitle(uintptr(w.window)); got != "Wails coverage" {
-		t.Fatalf("frameless window title changed to %q", got)
+	w.setTitle("frameless")
+	if got := tGtkWindowGetTitle(uintptr(w.window)); got != "frameless" {
+		t.Fatalf("frameless window title = %q", got)
+	}
+
+	// A frameless FluidUI window still needs one, for task switchers and accessibility.
+	w.parent.options.NativeContent = &NativeContentOptions{}
+	w.setTitle("frameless FluidUI")
+	if got := tGtkWindowGetTitle(uintptr(w.window)); got != "frameless FluidUI" {
+		t.Fatalf("frameless FluidUI window title = %q", got)
 	}
 }
 
@@ -309,6 +320,11 @@ func TestGTKWindowGeometryHints(t *testing.T) {
 
 	windowSetGeometryHints(w.window, 120, 90, 0, 0)
 	var minW, minH int32
+	// uintptr arguments do not keep these on the heap; see internal/objcblock.
+	var pinner runtime.Pinner
+	pinner.Pin(&minW)
+	pinner.Pin(&minH)
+	defer pinner.Unpin()
 	tGtkWidgetGetSizeRequest(uintptr(w.window), uintptr(unsafe.Pointer(&minW)), uintptr(unsafe.Pointer(&minH)))
 	if minW != 120 || minH != 90 {
 		t.Fatalf("min size request = %dx%d, want 120x90", minW, minH)
@@ -319,6 +335,27 @@ func TestGTKWindowGeometryHints(t *testing.T) {
 	tGtkWidgetGetSizeRequest(uintptr(w.window), uintptr(unsafe.Pointer(&minW)), uintptr(unsafe.Pointer(&minH)))
 	if minW != 120 || minH != 90 {
 		t.Fatalf("zero minimum overwrote request: %dx%d", minW, minH)
+	}
+}
+
+// Looking at WebKit's sandbox runs a program and can print a page of advice, so it is for
+// an application that shows a web view, and once is enough.
+func TestGTKOnlyAWebViewChecksTheSandbox(t *testing.T) {
+	if !runGTKTestInChild(t) {
+		return
+	}
+	checks := 0
+	checkWebKitSandbox = func() usernssandbox.Result { checks++; return usernssandbox.Result{} }
+	app := newTestLinuxApp(t)
+	gpu, _, _, _ := windowNewContent(app.application, nilPointer, LinuxMenuStyleMenuBar, 1010, WebviewGpuPolicyNever, true)
+	t.Cleanup(func() { gtk_window_destroy(uintptr(gpu)) })
+	if checks != 0 {
+		t.Fatal("a GPU window looked at WebKit's sandbox")
+	}
+	newTestWindow(t, app, 1011, nilPointer, LinuxMenuStyleMenuBar)
+	newTestWindow(t, app, 1012, nilPointer, LinuxMenuStyleMenuBar)
+	if checks != 1 {
+		t.Fatalf("two web windows looked at the sandbox %d times, want once", checks)
 	}
 }
 
@@ -423,6 +460,10 @@ func TestGTKWindowBackgroundColour(t *testing.T) {
 
 	w.setBackgroundColour(NewRGBA(255, 0, 0, 255))
 	var rgba gdkRGBA
+	// uintptr arguments do not keep these on the heap; see internal/objcblock.
+	var pinner runtime.Pinner
+	pinner.Pin(&rgba)
+	defer pinner.Unpin()
 	tWebkitGetBackgroundColor(w.webKitWebView(), uintptr(unsafe.Pointer(&rgba)))
 	if rgba.red != 1 || rgba.green != 0 || rgba.blue != 0 || rgba.alpha != 1 {
 		t.Fatalf("background = %+v, want opaque red", rgba)
@@ -476,9 +517,14 @@ func TestGTKWindowStateDefaults(t *testing.T) {
 	if _, err := w.getScreen(); err == nil {
 		t.Fatal("getScreen on an unmapped window returned no error")
 	}
+	// Center needs a monitor before the window is shown: the primary one.
+	primary, err := getPrimaryScreen()
+	if err != nil {
+		t.Fatal(err)
+	}
 	x, y, width, height, scale := w.getCurrentMonitorGeometry()
-	if x != -1 || y != -1 || width != -1 || height != -1 || scale != 1 {
-		t.Fatalf("unmapped monitor geometry = %d,%d %dx%d @%v", x, y, width, height, scale)
+	if x != primary.X || y != primary.Y || width != primary.Size.Width || height != primary.Size.Height || float32(scale) != primary.ScaleFactor {
+		t.Fatalf("unmapped monitor geometry = %d,%d %dx%d @%v, want %+v", x, y, width, height, scale, primary)
 	}
 	if w.webKitWebView() != uintptr(w.webview) {
 		t.Fatal("webKitWebView is not the window's webview")

@@ -1,0 +1,71 @@
+[
+  {
+    "status": 200,
+    "body": ""
+  },
+  {
+    "status": 200,
+    "body": ""
+  },
+  {
+    "status": 200,
+    "body": ""
+  },
+  {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {},
+    "calls": [
+      "clipboard.setText(\"chunked\")"
+    ]
+  },
+  {
+    "status": 422,
+    "contentType": "text/plain",
+    "body": "Invalid runtime call: invalid chunk total: 0"
+  },
+  {
+    "status": 422,
+    "contentType": "text/plain",
+    "body": "Invalid runtime call: invalid chunk total: x"
+  },
+  {
+    "status": 422,
+    "contentType": "text/plain",
+    "body": "Invalid runtime call: invalid chunk total: 1025"
+  },
+  {
+    "status": 422,
+    "contentType": "text/plain",
+    "body": "Invalid runtime call: invalid chunk index: -1"
+  },
+  {
+    "status": 422,
+    "contentType": "text/plain",
+    "body": "Invalid runtime call: invalid chunk index: 2"
+  },
+  {
+    "status": 422,
+    "contentType": "text/plain",
+    "body": "Invalid runtime call: invalid chunk index: x"
+  },
+  {
+    "status": 200,
+    "body": ""
+  },
+  {
+    "status": 422,
+    "contentType": "text/plain",
+    "body": "Invalid runtime call: inconsistent chunk total"
+  },
+  {
+    "status": 422,
+    "contentType": "text/plain",
+    "body": "Invalid runtime call: unable to read chunk body: http: request body too large"
+  },
+  {
+    "status": 422,
+    "contentType": "text/plain",
+    "body": "Invalid runtime call: unable to read chunk body: broken pipe"
+  }
+]

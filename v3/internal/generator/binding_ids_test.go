@@ -156,10 +156,11 @@ func TestBindingIDMetadataSourceUnknownPackage(t *testing.T) {
 
 func TestObfuscatedBindingsRejectNameCalls(t *testing.T) {
 	generator := NewGenerator(&flags.GenerateBindingsOptions{
-		ModelsFilename: "models",
-		IndexFilename:  "index",
-		Obfuscated:     true,
-		UseNames:       true,
+		BuildFlagsString: testBuildFlags(),
+		ModelsFilename:   "models",
+		IndexFilename:    "index",
+		Obfuscated:       true,
+		UseNames:         true,
 	}, nil, nil)
 
 	err := generator.validateFileNames()

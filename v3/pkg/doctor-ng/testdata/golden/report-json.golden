@@ -1,0 +1,115 @@
+{
+  "timestamp": "2020-01-02T03:04:05Z",
+  "system": {
+    "os": {
+      "name": "n",
+      "version": "v",
+      "id": "i",
+      "branding": "b",
+      "platform": "p",
+      "arch": "a"
+    },
+    "hardware": {
+      "cpus": [
+        {
+          "model": "c",
+          "cores": 4
+        }
+      ],
+      "gpus": [
+        {
+          "name": "g",
+          "vendor": "v",
+          "driver": "d"
+        }
+      ],
+      "memory": "1GB"
+    },
+    "environment": null,
+    "platform_extras": {
+      "k": "v"
+    }
+  },
+  "build": {
+    "wails_version": "w",
+    "go_version": "g",
+    "build_mode": "exe",
+    "compiler": "gc",
+    "cgo_enabled": true
+  },
+  "dependencies": [
+    {
+      "name": "0",
+      "status": "unknown",
+      "required": false
+    },
+    {
+      "name": "1",
+      "status": "ok",
+      "required": false
+    },
+    {
+      "name": "2",
+      "status": "warning",
+      "required": false
+    },
+    {
+      "name": "3",
+      "status": "error",
+      "required": false
+    },
+    {
+      "name": "4",
+      "status": "missing",
+      "required": false
+    },
+    {
+      "name": "5",
+      "status": "unknown",
+      "required": false
+    }
+  ],
+  "diagnostics": [
+    {
+      "name": "info",
+      "message": "",
+      "severity": 0,
+      "fix": {
+        "description": "d",
+        "command": "c",
+        "requires_sudo": true,
+        "manual_steps": [
+          "m"
+        ]
+      }
+    },
+    {
+      "name": "warning",
+      "message": "",
+      "severity": 1,
+      "fix": {
+        "description": "d",
+        "command": "c",
+        "requires_sudo": true,
+        "manual_steps": [
+          "m"
+        ]
+      }
+    },
+    {
+      "name": "error",
+      "message": "",
+      "severity": 2,
+      "fix": {
+        "description": "d",
+        "command": "c",
+        "requires_sudo": true,
+        "manual_steps": [
+          "m"
+        ]
+      }
+    }
+  ],
+  "ready": false,
+  "summary": ""
+}

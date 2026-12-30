@@ -1,0 +1,92 @@
+[
+  {
+    "name": "set",
+    "method": 0,
+    "args": "{\"text\":\"hello\"}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {},
+      "calls": [
+        "clipboard.setText(\"hello\")"
+      ]
+    }
+  },
+  {
+    "name": "get",
+    "method": 1,
+    "reply": {
+      "status": 200,
+      "contentType": "text/plain",
+      "body": "hello",
+      "calls": [
+        "clipboard.text()"
+      ]
+    }
+  },
+  {
+    "name": "set number is stringified",
+    "method": 0,
+    "args": "{\"text\":12.5}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {},
+      "calls": [
+        "clipboard.setText(\"12.5\")"
+      ]
+    }
+  },
+  {
+    "name": "set empty",
+    "method": 0,
+    "args": "{\"text\":\"\"}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {},
+      "calls": [
+        "clipboard.setText(\"\")"
+      ]
+    }
+  },
+  {
+    "name": "set null",
+    "method": 0,
+    "args": "{\"text\":null}",
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid clipboard call: missing argument 'text'"
+    }
+  },
+  {
+    "name": "set missing",
+    "method": 0,
+    "args": "{}",
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid clipboard call: missing argument 'text'"
+    }
+  },
+  {
+    "name": "set non-object args",
+    "method": 0,
+    "args": "[1]",
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid clipboard call: missing argument 'text'"
+    }
+  },
+  {
+    "name": "unknown",
+    "method": 99,
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid clipboard call: unknown method: 99"
+    }
+  }
+]

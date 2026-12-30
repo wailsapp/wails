@@ -6,6 +6,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"slices"
 
 	"github.com/goreleaser/nfpm/v2"
 	_ "github.com/goreleaser/nfpm/v2/apk"  // Register APK packager
@@ -66,6 +67,11 @@ func CreatePackageFromConfig(pkgType PackageType, configPath string, output stri
 	defer out.Close()
 
 	// Create the package
+	if pkgType == DEB {
+		if err := addAppArmorProfile(info, stageDir); err != nil {
+			return fmt.Errorf("error creating package: %w", err)
+		}
+	}
 	if err := packager.Package(info, out); err != nil {
 		return fmt.Errorf("error creating package: %w", err)
 	}
@@ -84,6 +90,26 @@ func CreatePackageFromConfig(pkgType PackageType, configPath string, output stri
 	}
 
 	return nil
+}
+
+// Dependencies is what the package that CreatePackageFromConfig makes from a configuration
+// file asks a package manager to install with it.
+func Dependencies(pkgType PackageType, configPath string) ([]string, error) {
+	config, err := nfpm.ParseFile(configPath)
+	if err != nil {
+		return nil, fmt.Errorf("error parsing config file: %w", err)
+	}
+	info, err := config.Get(string(pkgType))
+	if err != nil {
+		return nil, fmt.Errorf("error getting packager info: %w", err)
+	}
+	switch pkgType {
+	case DEB:
+		return slices.Concat(info.Deb.Predepends, info.Depends, info.Recommends), nil
+	case RPM:
+		return slices.Concat(info.Depends, info.Recommends), nil
+	}
+	return info.Depends, nil
 }
 
 // CreatePackageFromConfigWriter loads a configuration file and writes the package to the provided writer
@@ -107,6 +133,16 @@ func CreatePackageFromConfigWriter(pkgType PackageType, configPath string, outpu
 	}
 
 	// Create the package
+	if pkgType == DEB {
+		dir, err := os.MkdirTemp("", "wails-package-*")
+		if err != nil {
+			return fmt.Errorf("error creating package: %w", err)
+		}
+		defer os.RemoveAll(dir)
+		if err := addAppArmorProfile(info, dir); err != nil {
+			return fmt.Errorf("error creating package: %w", err)
+		}
+	}
 	if err := packager.Package(info, output); err != nil {
 		return fmt.Errorf("error creating package: %w", err)
 	}

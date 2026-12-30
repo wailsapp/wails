@@ -1,0 +1,3 @@
+git -C $PROJECT init --quiet
+git -C $PROJECT remote add -- origin git@example.com:me/app.git
+git -C $PROJECT add .

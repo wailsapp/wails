@@ -1,0 +1,850 @@
+common.ApplicationOpenedWithFile ApplicationEventType 1024 "common:ApplicationOpenedWithFile"
+common.ApplicationStarted ApplicationEventType 1025 "common:ApplicationStarted"
+common.ApplicationLaunchedWithUrl ApplicationEventType 1026 "common:ApplicationLaunchedWithUrl"
+common.ThemeChanged ApplicationEventType 1027 "common:ThemeChanged"
+common.SystemDidWake ApplicationEventType 1028 "common:SystemDidWake"
+common.SystemWillSleep ApplicationEventType 1029 "common:SystemWillSleep"
+common.WindowClosing WindowEventType 1030 "common:WindowClosing"
+common.WindowDidMove WindowEventType 1031 "common:WindowDidMove"
+common.WindowDidResize WindowEventType 1032 "common:WindowDidResize"
+common.WindowDPIChanged WindowEventType 1033 "common:WindowDPIChanged"
+common.WindowFilesDropped WindowEventType 1034 "common:WindowFilesDropped"
+common.WindowFocus WindowEventType 1035 "common:WindowFocus"
+common.WindowFullscreen WindowEventType 1036 "common:WindowFullscreen"
+common.WindowHide WindowEventType 1037 "common:WindowHide"
+common.WindowLostFocus WindowEventType 1038 "common:WindowLostFocus"
+common.WindowMaximise WindowEventType 1039 "common:WindowMaximise"
+common.WindowMinimise WindowEventType 1040 "common:WindowMinimise"
+common.WindowToggleFrameless WindowEventType 1041 "common:WindowToggleFrameless"
+common.WindowRestore WindowEventType 1042 "common:WindowRestore"
+common.WindowRuntimeReady WindowEventType 1043 "common:WindowRuntimeReady"
+common.WindowShow WindowEventType 1044 "common:WindowShow"
+common.WindowUnFullscreen WindowEventType 1045 "common:WindowUnFullscreen"
+common.WindowUnMaximise WindowEventType 1046 "common:WindowUnMaximise"
+common.WindowUnMinimise WindowEventType 1047 "common:WindowUnMinimise"
+common.WindowZoom WindowEventType 1048 "common:WindowZoom"
+common.WindowZoomIn WindowEventType 1049 "common:WindowZoomIn"
+common.WindowZoomOut WindowEventType 1050 "common:WindowZoomOut"
+common.WindowZoomReset WindowEventType 1051 "common:WindowZoomReset"
+common.BatteryChanged ApplicationEventType 1287 "common:BatteryChanged"
+common.NetworkChanged ApplicationEventType 1288 "common:NetworkChanged"
+common.ScreenLocked ApplicationEventType 1289 "common:ScreenLocked"
+common.ScreenUnlocked ApplicationEventType 1290 "common:ScreenUnlocked"
+common.LowMemory ApplicationEventType 1291 "common:LowMemory"
+linux.ApplicationStartup ApplicationEventType 1052 "linux:ApplicationStartup"
+linux.SystemDidWake ApplicationEventType 1053 "linux:SystemDidWake"
+linux.SystemThemeChanged ApplicationEventType 1054 "linux:SystemThemeChanged"
+linux.SystemWillSleep ApplicationEventType 1055 "linux:SystemWillSleep"
+linux.WindowDeleteEvent WindowEventType 1056 "linux:WindowDeleteEvent"
+linux.WindowDidMove WindowEventType 1057 "linux:WindowDidMove"
+linux.WindowDidResize WindowEventType 1058 "linux:WindowDidResize"
+linux.WindowFocusIn WindowEventType 1059 "linux:WindowFocusIn"
+linux.WindowFocusOut WindowEventType 1060 "linux:WindowFocusOut"
+linux.WindowLoadStarted WindowEventType 1061 "linux:WindowLoadStarted"
+linux.WindowLoadRedirected WindowEventType 1062 "linux:WindowLoadRedirected"
+linux.WindowLoadCommitted WindowEventType 1063 "linux:WindowLoadCommitted"
+linux.WindowLoadFinished WindowEventType 1064 "linux:WindowLoadFinished"
+mac.ApplicationDidBecomeActive ApplicationEventType 1065 "mac:ApplicationDidBecomeActive"
+mac.ApplicationDidChangeBackingProperties ApplicationEventType 1066 "mac:ApplicationDidChangeBackingProperties"
+mac.ApplicationDidChangeEffectiveAppearance ApplicationEventType 1067 "mac:ApplicationDidChangeEffectiveAppearance"
+mac.ApplicationDidChangeIcon ApplicationEventType 1068 "mac:ApplicationDidChangeIcon"
+mac.ApplicationDidChangeOcclusionState ApplicationEventType 1069 "mac:ApplicationDidChangeOcclusionState"
+mac.ApplicationDidChangeScreenParameters ApplicationEventType 1070 "mac:ApplicationDidChangeScreenParameters"
+mac.ApplicationDidChangeStatusBarFrame ApplicationEventType 1071 "mac:ApplicationDidChangeStatusBarFrame"
+mac.ApplicationDidChangeStatusBarOrientation ApplicationEventType 1072 "mac:ApplicationDidChangeStatusBarOrientation"
+mac.ApplicationDidChangeTheme ApplicationEventType 1073 "mac:ApplicationDidChangeTheme"
+mac.ApplicationDidFinishLaunching ApplicationEventType 1074 "mac:ApplicationDidFinishLaunching"
+mac.ApplicationDidHide ApplicationEventType 1075 "mac:ApplicationDidHide"
+mac.ApplicationDidResignActive ApplicationEventType 1076 "mac:ApplicationDidResignActive"
+mac.ApplicationDidUnhide ApplicationEventType 1077 "mac:ApplicationDidUnhide"
+mac.ApplicationDidUpdate ApplicationEventType 1078 "mac:ApplicationDidUpdate"
+mac.ApplicationDidWake ApplicationEventType 1079 "mac:ApplicationDidWake"
+mac.ApplicationScreensDidSleep ApplicationEventType 1080 "mac:ApplicationScreensDidSleep"
+mac.ApplicationScreensDidWake ApplicationEventType 1081 "mac:ApplicationScreensDidWake"
+mac.ApplicationShouldHandleReopen ApplicationEventType 1082 "mac:ApplicationShouldHandleReopen"
+mac.ApplicationWillBecomeActive ApplicationEventType 1083 "mac:ApplicationWillBecomeActive"
+mac.ApplicationWillFinishLaunching ApplicationEventType 1084 "mac:ApplicationWillFinishLaunching"
+mac.ApplicationWillHide ApplicationEventType 1085 "mac:ApplicationWillHide"
+mac.ApplicationWillResignActive ApplicationEventType 1086 "mac:ApplicationWillResignActive"
+mac.ApplicationWillSleep ApplicationEventType 1087 "mac:ApplicationWillSleep"
+mac.ApplicationWillTerminate ApplicationEventType 1088 "mac:ApplicationWillTerminate"
+mac.ApplicationWillUnhide ApplicationEventType 1089 "mac:ApplicationWillUnhide"
+mac.ApplicationWillUpdate ApplicationEventType 1090 "mac:ApplicationWillUpdate"
+mac.MenuDidAddItem ApplicationEventType 1091 "mac:MenuDidAddItem"
+mac.MenuDidBeginTracking ApplicationEventType 1092 "mac:MenuDidBeginTracking"
+mac.MenuDidClose ApplicationEventType 1093 "mac:MenuDidClose"
+mac.MenuDidDisplayItem ApplicationEventType 1094 "mac:MenuDidDisplayItem"
+mac.MenuDidEndTracking ApplicationEventType 1095 "mac:MenuDidEndTracking"
+mac.MenuDidHighlightItem ApplicationEventType 1096 "mac:MenuDidHighlightItem"
+mac.MenuDidOpen ApplicationEventType 1097 "mac:MenuDidOpen"
+mac.MenuDidPopUp ApplicationEventType 1098 "mac:MenuDidPopUp"
+mac.MenuDidRemoveItem ApplicationEventType 1099 "mac:MenuDidRemoveItem"
+mac.MenuDidSendAction ApplicationEventType 1100 "mac:MenuDidSendAction"
+mac.MenuDidSendActionToItem ApplicationEventType 1101 "mac:MenuDidSendActionToItem"
+mac.MenuDidUpdate ApplicationEventType 1102 "mac:MenuDidUpdate"
+mac.MenuWillAddItem ApplicationEventType 1103 "mac:MenuWillAddItem"
+mac.MenuWillBeginTracking ApplicationEventType 1104 "mac:MenuWillBeginTracking"
+mac.MenuWillDisplayItem ApplicationEventType 1105 "mac:MenuWillDisplayItem"
+mac.MenuWillEndTracking ApplicationEventType 1106 "mac:MenuWillEndTracking"
+mac.MenuWillHighlightItem ApplicationEventType 1107 "mac:MenuWillHighlightItem"
+mac.MenuWillOpen ApplicationEventType 1108 "mac:MenuWillOpen"
+mac.MenuWillPopUp ApplicationEventType 1109 "mac:MenuWillPopUp"
+mac.MenuWillRemoveItem ApplicationEventType 1110 "mac:MenuWillRemoveItem"
+mac.MenuWillSendAction ApplicationEventType 1111 "mac:MenuWillSendAction"
+mac.MenuWillSendActionToItem ApplicationEventType 1112 "mac:MenuWillSendActionToItem"
+mac.MenuWillUpdate ApplicationEventType 1113 "mac:MenuWillUpdate"
+mac.WebViewDidCommitNavigation WindowEventType 1114 "mac:WebViewDidCommitNavigation"
+mac.WebViewDidFinishNavigation WindowEventType 1115 "mac:WebViewDidFinishNavigation"
+mac.WebViewDidReceiveServerRedirectForProvisionalNavigation WindowEventType 1116 "mac:WebViewDidReceiveServerRedirectForProvisionalNavigation"
+mac.WebViewDidStartProvisionalNavigation WindowEventType 1117 "mac:WebViewDidStartProvisionalNavigation"
+mac.WindowDidBecomeKey WindowEventType 1118 "mac:WindowDidBecomeKey"
+mac.WindowDidBecomeMain WindowEventType 1119 "mac:WindowDidBecomeMain"
+mac.WindowDidBeginSheet WindowEventType 1120 "mac:WindowDidBeginSheet"
+mac.WindowDidChangeAlpha WindowEventType 1121 "mac:WindowDidChangeAlpha"
+mac.WindowDidChangeBackingLocation WindowEventType 1122 "mac:WindowDidChangeBackingLocation"
+mac.WindowDidChangeBackingProperties WindowEventType 1123 "mac:WindowDidChangeBackingProperties"
+mac.WindowDidChangeCollectionBehavior WindowEventType 1124 "mac:WindowDidChangeCollectionBehavior"
+mac.WindowDidChangeEffectiveAppearance WindowEventType 1125 "mac:WindowDidChangeEffectiveAppearance"
+mac.WindowDidChangeOcclusionState WindowEventType 1126 "mac:WindowDidChangeOcclusionState"
+mac.WindowDidChangeOrderingMode WindowEventType 1127 "mac:WindowDidChangeOrderingMode"
+mac.WindowDidChangeScreen WindowEventType 1128 "mac:WindowDidChangeScreen"
+mac.WindowDidChangeScreenParameters WindowEventType 1129 "mac:WindowDidChangeScreenParameters"
+mac.WindowDidChangeScreenProfile WindowEventType 1130 "mac:WindowDidChangeScreenProfile"
+mac.WindowDidChangeScreenSpace WindowEventType 1131 "mac:WindowDidChangeScreenSpace"
+mac.WindowDidChangeScreenSpaceProperties WindowEventType 1132 "mac:WindowDidChangeScreenSpaceProperties"
+mac.WindowDidChangeSharingType WindowEventType 1133 "mac:WindowDidChangeSharingType"
+mac.WindowDidChangeSpace WindowEventType 1134 "mac:WindowDidChangeSpace"
+mac.WindowDidChangeSpaceOrderingMode WindowEventType 1135 "mac:WindowDidChangeSpaceOrderingMode"
+mac.WindowDidChangeTitle WindowEventType 1136 "mac:WindowDidChangeTitle"
+mac.WindowDidChangeToolbar WindowEventType 1137 "mac:WindowDidChangeToolbar"
+mac.WindowDidDeminiaturize WindowEventType 1138 "mac:WindowDidDeminiaturize"
+mac.WindowDidEndSheet WindowEventType 1139 "mac:WindowDidEndSheet"
+mac.WindowDidEnterFullScreen WindowEventType 1140 "mac:WindowDidEnterFullScreen"
+mac.WindowDidEnterVersionBrowser WindowEventType 1141 "mac:WindowDidEnterVersionBrowser"
+mac.WindowDidExitFullScreen WindowEventType 1142 "mac:WindowDidExitFullScreen"
+mac.WindowDidExitVersionBrowser WindowEventType 1143 "mac:WindowDidExitVersionBrowser"
+mac.WindowDidExpose WindowEventType 1144 "mac:WindowDidExpose"
+mac.WindowDidFocus WindowEventType 1145 "mac:WindowDidFocus"
+mac.WindowDidMiniaturize WindowEventType 1146 "mac:WindowDidMiniaturize"
+mac.WindowDidMove WindowEventType 1147 "mac:WindowDidMove"
+mac.WindowDidOrderOffScreen WindowEventType 1148 "mac:WindowDidOrderOffScreen"
+mac.WindowDidOrderOnScreen WindowEventType 1149 "mac:WindowDidOrderOnScreen"
+mac.WindowDidResignKey WindowEventType 1150 "mac:WindowDidResignKey"
+mac.WindowDidResignMain WindowEventType 1151 "mac:WindowDidResignMain"
+mac.WindowDidResize WindowEventType 1152 "mac:WindowDidResize"
+mac.WindowDidUpdate WindowEventType 1153 "mac:WindowDidUpdate"
+mac.WindowDidUpdateAlpha WindowEventType 1154 "mac:WindowDidUpdateAlpha"
+mac.WindowDidUpdateCollectionBehavior WindowEventType 1155 "mac:WindowDidUpdateCollectionBehavior"
+mac.WindowDidUpdateCollectionProperties WindowEventType 1156 "mac:WindowDidUpdateCollectionProperties"
+mac.WindowDidUpdateShadow WindowEventType 1157 "mac:WindowDidUpdateShadow"
+mac.WindowDidUpdateTitle WindowEventType 1158 "mac:WindowDidUpdateTitle"
+mac.WindowDidUpdateToolbar WindowEventType 1159 "mac:WindowDidUpdateToolbar"
+mac.WindowDidZoom WindowEventType 1160 "mac:WindowDidZoom"
+mac.WindowFileDraggingEntered WindowEventType 1161 "mac:WindowFileDraggingEntered"
+mac.WindowFileDraggingExited WindowEventType 1162 "mac:WindowFileDraggingExited"
+mac.WindowFileDraggingPerformed WindowEventType 1163 "mac:WindowFileDraggingPerformed"
+mac.WindowHide WindowEventType 1164 "mac:WindowHide"
+mac.WindowMaximise WindowEventType 1165 "mac:WindowMaximise"
+mac.WindowUnMaximise WindowEventType 1166 "mac:WindowUnMaximise"
+mac.WindowMinimise WindowEventType 1167 "mac:WindowMinimise"
+mac.WindowUnMinimise WindowEventType 1168 "mac:WindowUnMinimise"
+mac.WindowShouldClose WindowEventType 1169 "mac:WindowShouldClose"
+mac.WindowShow WindowEventType 1170 "mac:WindowShow"
+mac.WindowWillBecomeKey WindowEventType 1171 "mac:WindowWillBecomeKey"
+mac.WindowWillBecomeMain WindowEventType 1172 "mac:WindowWillBecomeMain"
+mac.WindowWillBeginSheet WindowEventType 1173 "mac:WindowWillBeginSheet"
+mac.WindowWillChangeOrderingMode WindowEventType 1174 "mac:WindowWillChangeOrderingMode"
+mac.WindowWillClose WindowEventType 1175 "mac:WindowWillClose"
+mac.WindowWillDeminiaturize WindowEventType 1176 "mac:WindowWillDeminiaturize"
+mac.WindowWillEnterFullScreen WindowEventType 1177 "mac:WindowWillEnterFullScreen"
+mac.WindowWillEnterVersionBrowser WindowEventType 1178 "mac:WindowWillEnterVersionBrowser"
+mac.WindowWillExitFullScreen WindowEventType 1179 "mac:WindowWillExitFullScreen"
+mac.WindowWillExitVersionBrowser WindowEventType 1180 "mac:WindowWillExitVersionBrowser"
+mac.WindowWillFocus WindowEventType 1181 "mac:WindowWillFocus"
+mac.WindowWillMiniaturize WindowEventType 1182 "mac:WindowWillMiniaturize"
+mac.WindowWillMove WindowEventType 1183 "mac:WindowWillMove"
+mac.WindowWillOrderOffScreen WindowEventType 1184 "mac:WindowWillOrderOffScreen"
+mac.WindowWillOrderOnScreen WindowEventType 1185 "mac:WindowWillOrderOnScreen"
+mac.WindowWillResignMain WindowEventType 1186 "mac:WindowWillResignMain"
+mac.WindowWillResize WindowEventType 1187 "mac:WindowWillResize"
+mac.WindowWillUnfocus WindowEventType 1188 "mac:WindowWillUnfocus"
+mac.WindowWillUpdate WindowEventType 1189 "mac:WindowWillUpdate"
+mac.WindowWillUpdateAlpha WindowEventType 1190 "mac:WindowWillUpdateAlpha"
+mac.WindowWillUpdateCollectionBehavior WindowEventType 1191 "mac:WindowWillUpdateCollectionBehavior"
+mac.WindowWillUpdateCollectionProperties WindowEventType 1192 "mac:WindowWillUpdateCollectionProperties"
+mac.WindowWillUpdateShadow WindowEventType 1193 "mac:WindowWillUpdateShadow"
+mac.WindowWillUpdateTitle WindowEventType 1194 "mac:WindowWillUpdateTitle"
+mac.WindowWillUpdateToolbar WindowEventType 1195 "mac:WindowWillUpdateToolbar"
+mac.WindowWillUpdateVisibility WindowEventType 1196 "mac:WindowWillUpdateVisibility"
+mac.WindowWillUseStandardFrame WindowEventType 1197 "mac:WindowWillUseStandardFrame"
+mac.WindowZoomIn WindowEventType 1198 "mac:WindowZoomIn"
+mac.WindowZoomOut WindowEventType 1199 "mac:WindowZoomOut"
+mac.WindowZoomReset WindowEventType 1200 "mac:WindowZoomReset"
+mac.WebViewWebContentProcessDidTerminate WindowEventType 1267 "mac:WebViewWebContentProcessDidTerminate"
+windows.APMPowerSettingChange ApplicationEventType 1201 "windows:APMPowerSettingChange"
+windows.APMPowerStatusChange ApplicationEventType 1202 "windows:APMPowerStatusChange"
+windows.APMResumeAutomatic ApplicationEventType 1203 "windows:APMResumeAutomatic"
+windows.APMResumeSuspend ApplicationEventType 1204 "windows:APMResumeSuspend"
+windows.APMSuspend ApplicationEventType 1205 "windows:APMSuspend"
+windows.ApplicationStarted ApplicationEventType 1206 "windows:ApplicationStarted"
+windows.SystemThemeChanged ApplicationEventType 1207 "windows:SystemThemeChanged"
+windows.WebViewNavigationCompleted WindowEventType 1208 "windows:WebViewNavigationCompleted"
+windows.WindowActive WindowEventType 1209 "windows:WindowActive"
+windows.WindowBackgroundErase WindowEventType 1210 "windows:WindowBackgroundErase"
+windows.WindowClickActive WindowEventType 1211 "windows:WindowClickActive"
+windows.WindowClosing WindowEventType 1212 "windows:WindowClosing"
+windows.WindowDidMove WindowEventType 1213 "windows:WindowDidMove"
+windows.WindowDidResize WindowEventType 1214 "windows:WindowDidResize"
+windows.WindowDPIChanged WindowEventType 1215 "windows:WindowDPIChanged"
+windows.WindowDragDrop WindowEventType 1216 "windows:WindowDragDrop"
+windows.WindowDragEnter WindowEventType 1217 "windows:WindowDragEnter"
+windows.WindowDragLeave WindowEventType 1218 "windows:WindowDragLeave"
+windows.WindowDragOver WindowEventType 1219 "windows:WindowDragOver"
+windows.WindowEndMove WindowEventType 1220 "windows:WindowEndMove"
+windows.WindowEndResize WindowEventType 1221 "windows:WindowEndResize"
+windows.WindowFullscreen WindowEventType 1222 "windows:WindowFullscreen"
+windows.WindowHide WindowEventType 1223 "windows:WindowHide"
+windows.WindowInactive WindowEventType 1224 "windows:WindowInactive"
+windows.WindowKeyDown WindowEventType 1225 "windows:WindowKeyDown"
+windows.WindowKeyUp WindowEventType 1226 "windows:WindowKeyUp"
+windows.WindowKillFocus WindowEventType 1227 "windows:WindowKillFocus"
+windows.WindowNonClientHit WindowEventType 1228 "windows:WindowNonClientHit"
+windows.WindowNonClientMouseDown WindowEventType 1229 "windows:WindowNonClientMouseDown"
+windows.WindowNonClientMouseLeave WindowEventType 1230 "windows:WindowNonClientMouseLeave"
+windows.WindowNonClientMouseMove WindowEventType 1231 "windows:WindowNonClientMouseMove"
+windows.WindowNonClientMouseUp WindowEventType 1232 "windows:WindowNonClientMouseUp"
+windows.WindowPaint WindowEventType 1233 "windows:WindowPaint"
+windows.WindowRestore WindowEventType 1234 "windows:WindowRestore"
+windows.WindowSetFocus WindowEventType 1235 "windows:WindowSetFocus"
+windows.WindowShow WindowEventType 1236 "windows:WindowShow"
+windows.WindowStartMove WindowEventType 1237 "windows:WindowStartMove"
+windows.WindowStartResize WindowEventType 1238 "windows:WindowStartResize"
+windows.WindowUnFullscreen WindowEventType 1239 "windows:WindowUnFullscreen"
+windows.WindowZOrderChanged WindowEventType 1240 "windows:WindowZOrderChanged"
+windows.WindowMinimise WindowEventType 1241 "windows:WindowMinimise"
+windows.WindowUnMinimise WindowEventType 1242 "windows:WindowUnMinimise"
+windows.WindowMaximise WindowEventType 1243 "windows:WindowMaximise"
+windows.WindowUnMaximise WindowEventType 1244 "windows:WindowUnMaximise"
+ios.ApplicationDidBecomeActive ApplicationEventType 1245 "ios:ApplicationDidBecomeActive"
+ios.ApplicationDidEnterBackground ApplicationEventType 1246 "ios:ApplicationDidEnterBackground"
+ios.ApplicationDidFinishLaunching ApplicationEventType 1247 "ios:ApplicationDidFinishLaunching"
+ios.ApplicationDidReceiveMemoryWarning ApplicationEventType 1248 "ios:ApplicationDidReceiveMemoryWarning"
+ios.ApplicationWillEnterForeground ApplicationEventType 1249 "ios:ApplicationWillEnterForeground"
+ios.ApplicationWillResignActive ApplicationEventType 1250 "ios:ApplicationWillResignActive"
+ios.ApplicationWillTerminate ApplicationEventType 1251 "ios:ApplicationWillTerminate"
+ios.WindowDidLoad WindowEventType 1252 "ios:WindowDidLoad"
+ios.WindowWillAppear WindowEventType 1253 "ios:WindowWillAppear"
+ios.WindowDidAppear WindowEventType 1254 "ios:WindowDidAppear"
+ios.WindowWillDisappear WindowEventType 1255 "ios:WindowWillDisappear"
+ios.WindowDidDisappear WindowEventType 1256 "ios:WindowDidDisappear"
+ios.WindowSafeAreaInsetsChanged WindowEventType 1257 "ios:WindowSafeAreaInsetsChanged"
+ios.WindowOrientationChanged WindowEventType 1258 "ios:WindowOrientationChanged"
+ios.WindowTouchBegan WindowEventType 1259 "ios:WindowTouchBegan"
+ios.WindowTouchMoved WindowEventType 1260 "ios:WindowTouchMoved"
+ios.WindowTouchEnded WindowEventType 1261 "ios:WindowTouchEnded"
+ios.WindowTouchCancelled WindowEventType 1262 "ios:WindowTouchCancelled"
+ios.WebViewDidStartNavigation WindowEventType 1263 "ios:WebViewDidStartNavigation"
+ios.WebViewDidFinishNavigation WindowEventType 1264 "ios:WebViewDidFinishNavigation"
+ios.WebViewDidFailNavigation WindowEventType 1265 "ios:WebViewDidFailNavigation"
+ios.WebViewDecidePolicyForNavigationAction WindowEventType 1266 "ios:WebViewDecidePolicyForNavigationAction"
+ios.BatteryChanged ApplicationEventType 1277 "ios:BatteryChanged"
+ios.NetworkChanged ApplicationEventType 1278 "ios:NetworkChanged"
+ios.ThemeChanged ApplicationEventType 1279 "ios:ThemeChanged"
+ios.ScreenLocked ApplicationEventType 1280 "ios:ScreenLocked"
+ios.ScreenUnlocked ApplicationEventType 1281 "ios:ScreenUnlocked"
+android.ActivityCreated ApplicationEventType 1268 "android:ActivityCreated"
+android.ActivityStarted ApplicationEventType 1269 "android:ActivityStarted"
+android.ActivityResumed ApplicationEventType 1270 "android:ActivityResumed"
+android.ActivityPaused ApplicationEventType 1271 "android:ActivityPaused"
+android.ActivityStopped ApplicationEventType 1272 "android:ActivityStopped"
+android.ActivityDestroyed ApplicationEventType 1273 "android:ActivityDestroyed"
+android.ApplicationLowMemory ApplicationEventType 1274 "android:ApplicationLowMemory"
+android.WebViewPageStarted WindowEventType 1275 "android:WebViewPageStarted"
+android.WebViewPageFinished WindowEventType 1276 "android:WebViewPageFinished"
+android.BatteryChanged ApplicationEventType 1282 "android:BatteryChanged"
+android.NetworkChanged ApplicationEventType 1283 "android:NetworkChanged"
+android.ThemeChanged ApplicationEventType 1284 "android:ThemeChanged"
+android.ScreenLocked ApplicationEventType 1285 "android:ScreenLocked"
+android.ScreenUnlocked ApplicationEventType 1286 "android:ScreenUnlocked"
+-- eventToJS --
+1024 common:ApplicationOpenedWithFile
+1025 common:ApplicationStarted
+1026 common:ApplicationLaunchedWithUrl
+1027 common:ThemeChanged
+1028 common:SystemDidWake
+1029 common:SystemWillSleep
+1030 common:WindowClosing
+1031 common:WindowDidMove
+1032 common:WindowDidResize
+1033 common:WindowDPIChanged
+1034 common:WindowFilesDropped
+1035 common:WindowFocus
+1036 common:WindowFullscreen
+1037 common:WindowHide
+1038 common:WindowLostFocus
+1039 common:WindowMaximise
+1040 common:WindowMinimise
+1041 common:WindowToggleFrameless
+1042 common:WindowRestore
+1043 common:WindowRuntimeReady
+1044 common:WindowShow
+1045 common:WindowUnFullscreen
+1046 common:WindowUnMaximise
+1047 common:WindowUnMinimise
+1048 common:WindowZoom
+1049 common:WindowZoomIn
+1050 common:WindowZoomOut
+1051 common:WindowZoomReset
+1052 linux:ApplicationStartup
+1053 linux:SystemDidWake
+1054 linux:SystemThemeChanged
+1055 linux:SystemWillSleep
+1056 linux:WindowDeleteEvent
+1057 linux:WindowDidMove
+1058 linux:WindowDidResize
+1059 linux:WindowFocusIn
+1060 linux:WindowFocusOut
+1061 linux:WindowLoadStarted
+1062 linux:WindowLoadRedirected
+1063 linux:WindowLoadCommitted
+1064 linux:WindowLoadFinished
+1065 mac:ApplicationDidBecomeActive
+1066 mac:ApplicationDidChangeBackingProperties
+1067 mac:ApplicationDidChangeEffectiveAppearance
+1068 mac:ApplicationDidChangeIcon
+1069 mac:ApplicationDidChangeOcclusionState
+1070 mac:ApplicationDidChangeScreenParameters
+1071 mac:ApplicationDidChangeStatusBarFrame
+1072 mac:ApplicationDidChangeStatusBarOrientation
+1073 mac:ApplicationDidChangeTheme
+1074 mac:ApplicationDidFinishLaunching
+1075 mac:ApplicationDidHide
+1076 mac:ApplicationDidResignActive
+1077 mac:ApplicationDidUnhide
+1078 mac:ApplicationDidUpdate
+1079 mac:ApplicationDidWake
+1080 mac:ApplicationScreensDidSleep
+1081 mac:ApplicationScreensDidWake
+1082 mac:ApplicationShouldHandleReopen
+1083 mac:ApplicationWillBecomeActive
+1084 mac:ApplicationWillFinishLaunching
+1085 mac:ApplicationWillHide
+1086 mac:ApplicationWillResignActive
+1087 mac:ApplicationWillSleep
+1088 mac:ApplicationWillTerminate
+1089 mac:ApplicationWillUnhide
+1090 mac:ApplicationWillUpdate
+1091 mac:MenuDidAddItem
+1092 mac:MenuDidBeginTracking
+1093 mac:MenuDidClose
+1094 mac:MenuDidDisplayItem
+1095 mac:MenuDidEndTracking
+1096 mac:MenuDidHighlightItem
+1097 mac:MenuDidOpen
+1098 mac:MenuDidPopUp
+1099 mac:MenuDidRemoveItem
+1100 mac:MenuDidSendAction
+1101 mac:MenuDidSendActionToItem
+1102 mac:MenuDidUpdate
+1103 mac:MenuWillAddItem
+1104 mac:MenuWillBeginTracking
+1105 mac:MenuWillDisplayItem
+1106 mac:MenuWillEndTracking
+1107 mac:MenuWillHighlightItem
+1108 mac:MenuWillOpen
+1109 mac:MenuWillPopUp
+1110 mac:MenuWillRemoveItem
+1111 mac:MenuWillSendAction
+1112 mac:MenuWillSendActionToItem
+1113 mac:MenuWillUpdate
+1114 mac:WebViewDidCommitNavigation
+1115 mac:WebViewDidFinishNavigation
+1116 mac:WebViewDidReceiveServerRedirectForProvisionalNavigation
+1117 mac:WebViewDidStartProvisionalNavigation
+1118 mac:WindowDidBecomeKey
+1119 mac:WindowDidBecomeMain
+1120 mac:WindowDidBeginSheet
+1121 mac:WindowDidChangeAlpha
+1122 mac:WindowDidChangeBackingLocation
+1123 mac:WindowDidChangeBackingProperties
+1124 mac:WindowDidChangeCollectionBehavior
+1125 mac:WindowDidChangeEffectiveAppearance
+1126 mac:WindowDidChangeOcclusionState
+1127 mac:WindowDidChangeOrderingMode
+1128 mac:WindowDidChangeScreen
+1129 mac:WindowDidChangeScreenParameters
+1130 mac:WindowDidChangeScreenProfile
+1131 mac:WindowDidChangeScreenSpace
+1132 mac:WindowDidChangeScreenSpaceProperties
+1133 mac:WindowDidChangeSharingType
+1134 mac:WindowDidChangeSpace
+1135 mac:WindowDidChangeSpaceOrderingMode
+1136 mac:WindowDidChangeTitle
+1137 mac:WindowDidChangeToolbar
+1138 mac:WindowDidDeminiaturize
+1139 mac:WindowDidEndSheet
+1140 mac:WindowDidEnterFullScreen
+1141 mac:WindowDidEnterVersionBrowser
+1142 mac:WindowDidExitFullScreen
+1143 mac:WindowDidExitVersionBrowser
+1144 mac:WindowDidExpose
+1145 mac:WindowDidFocus
+1146 mac:WindowDidMiniaturize
+1147 mac:WindowDidMove
+1148 mac:WindowDidOrderOffScreen
+1149 mac:WindowDidOrderOnScreen
+1150 mac:WindowDidResignKey
+1151 mac:WindowDidResignMain
+1152 mac:WindowDidResize
+1153 mac:WindowDidUpdate
+1154 mac:WindowDidUpdateAlpha
+1155 mac:WindowDidUpdateCollectionBehavior
+1156 mac:WindowDidUpdateCollectionProperties
+1157 mac:WindowDidUpdateShadow
+1158 mac:WindowDidUpdateTitle
+1159 mac:WindowDidUpdateToolbar
+1160 mac:WindowDidZoom
+1161 mac:WindowFileDraggingEntered
+1162 mac:WindowFileDraggingExited
+1163 mac:WindowFileDraggingPerformed
+1164 mac:WindowHide
+1165 mac:WindowMaximise
+1166 mac:WindowUnMaximise
+1167 mac:WindowMinimise
+1168 mac:WindowUnMinimise
+1169 mac:WindowShouldClose
+1170 mac:WindowShow
+1171 mac:WindowWillBecomeKey
+1172 mac:WindowWillBecomeMain
+1173 mac:WindowWillBeginSheet
+1174 mac:WindowWillChangeOrderingMode
+1175 mac:WindowWillClose
+1176 mac:WindowWillDeminiaturize
+1177 mac:WindowWillEnterFullScreen
+1178 mac:WindowWillEnterVersionBrowser
+1179 mac:WindowWillExitFullScreen
+1180 mac:WindowWillExitVersionBrowser
+1181 mac:WindowWillFocus
+1182 mac:WindowWillMiniaturize
+1183 mac:WindowWillMove
+1184 mac:WindowWillOrderOffScreen
+1185 mac:WindowWillOrderOnScreen
+1186 mac:WindowWillResignMain
+1187 mac:WindowWillResize
+1188 mac:WindowWillUnfocus
+1189 mac:WindowWillUpdate
+1190 mac:WindowWillUpdateAlpha
+1191 mac:WindowWillUpdateCollectionBehavior
+1192 mac:WindowWillUpdateCollectionProperties
+1193 mac:WindowWillUpdateShadow
+1194 mac:WindowWillUpdateTitle
+1195 mac:WindowWillUpdateToolbar
+1196 mac:WindowWillUpdateVisibility
+1197 mac:WindowWillUseStandardFrame
+1198 mac:WindowZoomIn
+1199 mac:WindowZoomOut
+1200 mac:WindowZoomReset
+1201 windows:APMPowerSettingChange
+1202 windows:APMPowerStatusChange
+1203 windows:APMResumeAutomatic
+1204 windows:APMResumeSuspend
+1205 windows:APMSuspend
+1206 windows:ApplicationStarted
+1207 windows:SystemThemeChanged
+1208 windows:WebViewNavigationCompleted
+1209 windows:WindowActive
+1210 windows:WindowBackgroundErase
+1211 windows:WindowClickActive
+1212 windows:WindowClosing
+1213 windows:WindowDidMove
+1214 windows:WindowDidResize
+1215 windows:WindowDPIChanged
+1216 windows:WindowDragDrop
+1217 windows:WindowDragEnter
+1218 windows:WindowDragLeave
+1219 windows:WindowDragOver
+1220 windows:WindowEndMove
+1221 windows:WindowEndResize
+1222 windows:WindowFullscreen
+1223 windows:WindowHide
+1224 windows:WindowInactive
+1225 windows:WindowKeyDown
+1226 windows:WindowKeyUp
+1227 windows:WindowKillFocus
+1228 windows:WindowNonClientHit
+1229 windows:WindowNonClientMouseDown
+1230 windows:WindowNonClientMouseLeave
+1231 windows:WindowNonClientMouseMove
+1232 windows:WindowNonClientMouseUp
+1233 windows:WindowPaint
+1234 windows:WindowRestore
+1235 windows:WindowSetFocus
+1236 windows:WindowShow
+1237 windows:WindowStartMove
+1238 windows:WindowStartResize
+1239 windows:WindowUnFullscreen
+1240 windows:WindowZOrderChanged
+1241 windows:WindowMinimise
+1242 windows:WindowUnMinimise
+1243 windows:WindowMaximise
+1244 windows:WindowUnMaximise
+1245 ios:ApplicationDidBecomeActive
+1246 ios:ApplicationDidEnterBackground
+1247 ios:ApplicationDidFinishLaunching
+1248 ios:ApplicationDidReceiveMemoryWarning
+1249 ios:ApplicationWillEnterForeground
+1250 ios:ApplicationWillResignActive
+1251 ios:ApplicationWillTerminate
+1252 ios:WindowDidLoad
+1253 ios:WindowWillAppear
+1254 ios:WindowDidAppear
+1255 ios:WindowWillDisappear
+1256 ios:WindowDidDisappear
+1257 ios:WindowSafeAreaInsetsChanged
+1258 ios:WindowOrientationChanged
+1259 ios:WindowTouchBegan
+1260 ios:WindowTouchMoved
+1261 ios:WindowTouchEnded
+1262 ios:WindowTouchCancelled
+1263 ios:WebViewDidStartNavigation
+1264 ios:WebViewDidFinishNavigation
+1265 ios:WebViewDidFailNavigation
+1266 ios:WebViewDecidePolicyForNavigationAction
+1267 mac:WebViewWebContentProcessDidTerminate
+1268 android:ActivityCreated
+1269 android:ActivityStarted
+1270 android:ActivityResumed
+1271 android:ActivityPaused
+1272 android:ActivityStopped
+1273 android:ActivityDestroyed
+1274 android:ApplicationLowMemory
+1275 android:WebViewPageStarted
+1276 android:WebViewPageFinished
+1277 ios:BatteryChanged
+1278 ios:NetworkChanged
+1279 ios:ThemeChanged
+1280 ios:ScreenLocked
+1281 ios:ScreenUnlocked
+1282 android:BatteryChanged
+1283 android:NetworkChanged
+1284 android:ThemeChanged
+1285 android:ScreenLocked
+1286 android:ScreenUnlocked
+1287 common:BatteryChanged
+1288 common:NetworkChanged
+1289 common:ScreenLocked
+1290 common:ScreenUnlocked
+1291 common:LowMemory
+-- knownEvents --
+android:ActivityCreated
+android:ActivityDestroyed
+android:ActivityPaused
+android:ActivityResumed
+android:ActivityStarted
+android:ActivityStopped
+android:ApplicationLowMemory
+android:BatteryChanged
+android:NetworkChanged
+android:ScreenLocked
+android:ScreenUnlocked
+android:ThemeChanged
+android:WebViewPageFinished
+android:WebViewPageStarted
+common:ApplicationLaunchedWithUrl
+common:ApplicationOpenedWithFile
+common:ApplicationStarted
+common:BatteryChanged
+common:LowMemory
+common:NetworkChanged
+common:ScreenLocked
+common:ScreenUnlocked
+common:SystemDidWake
+common:SystemWillSleep
+common:ThemeChanged
+common:WindowClosing
+common:WindowDPIChanged
+common:WindowDidMove
+common:WindowDidResize
+common:WindowFilesDropped
+common:WindowFocus
+common:WindowFullscreen
+common:WindowHide
+common:WindowLostFocus
+common:WindowMaximise
+common:WindowMinimise
+common:WindowRestore
+common:WindowRuntimeReady
+common:WindowShow
+common:WindowToggleFrameless
+common:WindowUnFullscreen
+common:WindowUnMaximise
+common:WindowUnMinimise
+common:WindowZoom
+common:WindowZoomIn
+common:WindowZoomOut
+common:WindowZoomReset
+ios:ApplicationDidBecomeActive
+ios:ApplicationDidEnterBackground
+ios:ApplicationDidFinishLaunching
+ios:ApplicationDidReceiveMemoryWarning
+ios:ApplicationWillEnterForeground
+ios:ApplicationWillResignActive
+ios:ApplicationWillTerminate
+ios:BatteryChanged
+ios:NetworkChanged
+ios:ScreenLocked
+ios:ScreenUnlocked
+ios:ThemeChanged
+ios:WebViewDecidePolicyForNavigationAction
+ios:WebViewDidFailNavigation
+ios:WebViewDidFinishNavigation
+ios:WebViewDidStartNavigation
+ios:WindowDidAppear
+ios:WindowDidDisappear
+ios:WindowDidLoad
+ios:WindowOrientationChanged
+ios:WindowSafeAreaInsetsChanged
+ios:WindowTouchBegan
+ios:WindowTouchCancelled
+ios:WindowTouchEnded
+ios:WindowTouchMoved
+ios:WindowWillAppear
+ios:WindowWillDisappear
+linux:ApplicationStartup
+linux:SystemDidWake
+linux:SystemThemeChanged
+linux:SystemWillSleep
+linux:WindowDeleteEvent
+linux:WindowDidMove
+linux:WindowDidResize
+linux:WindowFocusIn
+linux:WindowFocusOut
+linux:WindowLoadCommitted
+linux:WindowLoadFinished
+linux:WindowLoadRedirected
+linux:WindowLoadStarted
+mac:ApplicationDidBecomeActive
+mac:ApplicationDidChangeBackingProperties
+mac:ApplicationDidChangeEffectiveAppearance
+mac:ApplicationDidChangeIcon
+mac:ApplicationDidChangeOcclusionState
+mac:ApplicationDidChangeScreenParameters
+mac:ApplicationDidChangeStatusBarFrame
+mac:ApplicationDidChangeStatusBarOrientation
+mac:ApplicationDidChangeTheme
+mac:ApplicationDidFinishLaunching
+mac:ApplicationDidHide
+mac:ApplicationDidResignActive
+mac:ApplicationDidUnhide
+mac:ApplicationDidUpdate
+mac:ApplicationDidWake
+mac:ApplicationScreensDidSleep
+mac:ApplicationScreensDidWake
+mac:ApplicationShouldHandleReopen
+mac:ApplicationWillBecomeActive
+mac:ApplicationWillFinishLaunching
+mac:ApplicationWillHide
+mac:ApplicationWillResignActive
+mac:ApplicationWillSleep
+mac:ApplicationWillTerminate
+mac:ApplicationWillUnhide
+mac:ApplicationWillUpdate
+mac:MenuDidAddItem
+mac:MenuDidBeginTracking
+mac:MenuDidClose
+mac:MenuDidDisplayItem
+mac:MenuDidEndTracking
+mac:MenuDidHighlightItem
+mac:MenuDidOpen
+mac:MenuDidPopUp
+mac:MenuDidRemoveItem
+mac:MenuDidSendAction
+mac:MenuDidSendActionToItem
+mac:MenuDidUpdate
+mac:MenuWillAddItem
+mac:MenuWillBeginTracking
+mac:MenuWillDisplayItem
+mac:MenuWillEndTracking
+mac:MenuWillHighlightItem
+mac:MenuWillOpen
+mac:MenuWillPopUp
+mac:MenuWillRemoveItem
+mac:MenuWillSendAction
+mac:MenuWillSendActionToItem
+mac:MenuWillUpdate
+mac:WebViewDidCommitNavigation
+mac:WebViewDidFinishNavigation
+mac:WebViewDidReceiveServerRedirectForProvisionalNavigation
+mac:WebViewDidStartProvisionalNavigation
+mac:WebViewWebContentProcessDidTerminate
+mac:WindowDidBecomeKey
+mac:WindowDidBecomeMain
+mac:WindowDidBeginSheet
+mac:WindowDidChangeAlpha
+mac:WindowDidChangeBackingLocation
+mac:WindowDidChangeBackingProperties
+mac:WindowDidChangeCollectionBehavior
+mac:WindowDidChangeEffectiveAppearance
+mac:WindowDidChangeOcclusionState
+mac:WindowDidChangeOrderingMode
+mac:WindowDidChangeScreen
+mac:WindowDidChangeScreenParameters
+mac:WindowDidChangeScreenProfile
+mac:WindowDidChangeScreenSpace
+mac:WindowDidChangeScreenSpaceProperties
+mac:WindowDidChangeSharingType
+mac:WindowDidChangeSpace
+mac:WindowDidChangeSpaceOrderingMode
+mac:WindowDidChangeTitle
+mac:WindowDidChangeToolbar
+mac:WindowDidDeminiaturize
+mac:WindowDidEndSheet
+mac:WindowDidEnterFullScreen
+mac:WindowDidEnterVersionBrowser
+mac:WindowDidExitFullScreen
+mac:WindowDidExitVersionBrowser
+mac:WindowDidExpose
+mac:WindowDidFocus
+mac:WindowDidMiniaturize
+mac:WindowDidMove
+mac:WindowDidOrderOffScreen
+mac:WindowDidOrderOnScreen
+mac:WindowDidResignKey
+mac:WindowDidResignMain
+mac:WindowDidResize
+mac:WindowDidUpdate
+mac:WindowDidUpdateAlpha
+mac:WindowDidUpdateCollectionBehavior
+mac:WindowDidUpdateCollectionProperties
+mac:WindowDidUpdateShadow
+mac:WindowDidUpdateTitle
+mac:WindowDidUpdateToolbar
+mac:WindowDidZoom
+mac:WindowFileDraggingEntered
+mac:WindowFileDraggingExited
+mac:WindowFileDraggingPerformed
+mac:WindowHide
+mac:WindowMaximise
+mac:WindowMinimise
+mac:WindowShouldClose
+mac:WindowShow
+mac:WindowUnMaximise
+mac:WindowUnMinimise
+mac:WindowWillBecomeKey
+mac:WindowWillBecomeMain
+mac:WindowWillBeginSheet
+mac:WindowWillChangeOrderingMode
+mac:WindowWillClose
+mac:WindowWillDeminiaturize
+mac:WindowWillEnterFullScreen
+mac:WindowWillEnterVersionBrowser
+mac:WindowWillExitFullScreen
+mac:WindowWillExitVersionBrowser
+mac:WindowWillFocus
+mac:WindowWillMiniaturize
+mac:WindowWillMove
+mac:WindowWillOrderOffScreen
+mac:WindowWillOrderOnScreen
+mac:WindowWillResignMain
+mac:WindowWillResize
+mac:WindowWillUnfocus
+mac:WindowWillUpdate
+mac:WindowWillUpdateAlpha
+mac:WindowWillUpdateCollectionBehavior
+mac:WindowWillUpdateCollectionProperties
+mac:WindowWillUpdateShadow
+mac:WindowWillUpdateTitle
+mac:WindowWillUpdateToolbar
+mac:WindowWillUpdateVisibility
+mac:WindowWillUseStandardFrame
+mac:WindowZoomIn
+mac:WindowZoomOut
+mac:WindowZoomReset
+windows:APMPowerSettingChange
+windows:APMPowerStatusChange
+windows:APMResumeAutomatic
+windows:APMResumeSuspend
+windows:APMSuspend
+windows:ApplicationStarted
+windows:SystemThemeChanged
+windows:WebViewNavigationCompleted
+windows:WindowActive
+windows:WindowBackgroundErase
+windows:WindowClickActive
+windows:WindowClosing
+windows:WindowDPIChanged
+windows:WindowDidMove
+windows:WindowDidResize
+windows:WindowDragDrop
+windows:WindowDragEnter
+windows:WindowDragLeave
+windows:WindowDragOver
+windows:WindowEndMove
+windows:WindowEndResize
+windows:WindowFullscreen
+windows:WindowHide
+windows:WindowInactive
+windows:WindowKeyDown
+windows:WindowKeyUp
+windows:WindowKillFocus
+windows:WindowMaximise
+windows:WindowMinimise
+windows:WindowNonClientHit
+windows:WindowNonClientMouseDown
+windows:WindowNonClientMouseLeave
+windows:WindowNonClientMouseMove
+windows:WindowNonClientMouseUp
+windows:WindowPaint
+windows:WindowRestore
+windows:WindowSetFocus
+windows:WindowShow
+windows:WindowStartMove
+windows:WindowStartResize
+windows:WindowUnFullscreen
+windows:WindowUnMaximise
+windows:WindowUnMinimise
+windows:WindowZOrderChanged
+-- defaultWindowEventMapping darwin --
+mac:WindowDidBecomeKey => common:WindowFocus
+mac:WindowDidDeminiaturize => common:WindowUnMinimise
+mac:WindowDidEnterFullScreen => common:WindowFullscreen
+mac:WindowDidExitFullScreen => common:WindowUnFullscreen
+mac:WindowDidMiniaturize => common:WindowMinimise
+mac:WindowDidMove => common:WindowDidMove
+mac:WindowDidResignKey => common:WindowLostFocus
+mac:WindowDidResize => common:WindowDidResize
+mac:WindowDidZoom => common:WindowMaximise
+mac:WindowHide => common:WindowHide
+mac:WindowMaximise => common:WindowMaximise
+mac:WindowUnMaximise => common:WindowUnMaximise
+mac:WindowShouldClose => common:WindowClosing
+mac:WindowShow => common:WindowShow
+mac:WindowZoomIn => common:WindowZoomIn
+mac:WindowZoomOut => common:WindowZoomOut
+mac:WindowZoomReset => common:WindowZoomReset
+-- defaultWindowEventMapping linux --
+linux:WindowDeleteEvent => common:WindowClosing
+linux:WindowDidMove => common:WindowDidMove
+linux:WindowDidResize => common:WindowDidResize
+linux:WindowFocusIn => common:WindowFocus
+linux:WindowFocusOut => common:WindowLostFocus
+linux:WindowLoadFinished => common:WindowShow
+-- defaultWindowEventMapping windows --
+windows:WindowActive => common:WindowFocus
+windows:WindowClickActive => common:WindowFocus
+windows:WindowClosing => common:WindowClosing
+windows:WindowDidMove => common:WindowDidMove
+windows:WindowDidResize => common:WindowDidResize
+windows:WindowDPIChanged => common:WindowDPIChanged
+windows:WindowFullscreen => common:WindowFullscreen
+windows:WindowHide => common:WindowHide
+windows:WindowInactive => common:WindowLostFocus
+windows:WindowKillFocus => common:WindowLostFocus
+windows:WindowRestore => common:WindowRestore
+windows:WindowSetFocus => common:WindowFocus
+windows:WindowShow => common:WindowShow
+windows:WindowUnFullscreen => common:WindowUnFullscreen
+windows:WindowMinimise => common:WindowMinimise
+windows:WindowUnMinimise => common:WindowUnMinimise
+windows:WindowMaximise => common:WindowMaximise
+windows:WindowUnMaximise => common:WindowUnMaximise

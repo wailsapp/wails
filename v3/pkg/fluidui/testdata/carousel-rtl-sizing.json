@@ -1,0 +1,424 @@
+[
+  {
+    "name": "rtl-full",
+    "basis": [
+      "",
+      "",
+      ""
+    ],
+    "align": "center",
+    "loop": false,
+    "vertical": false,
+    "gap": 16,
+    "width": 320,
+    "height": 180,
+    "actions": [
+      {
+        "index": 0
+      },
+      {
+        "index": 1
+      },
+      {
+        "index": 2
+      },
+      {
+        "index": 99
+      },
+      {
+        "index": -1
+      }
+    ],
+    "direction": "rtl"
+  },
+  {
+    "name": "rtl-half-start",
+    "basis": [
+      "50%",
+      "50%",
+      "50%",
+      "50%",
+      "50%"
+    ],
+    "align": "start",
+    "loop": false,
+    "vertical": false,
+    "gap": 16,
+    "width": 320,
+    "height": 180,
+    "actions": [
+      {
+        "index": 0
+      },
+      {
+        "index": 1
+      },
+      {
+        "index": 2
+      },
+      {
+        "index": 99
+      },
+      {
+        "index": -1
+      }
+    ],
+    "direction": "rtl"
+  },
+  {
+    "name": "rtl-half-center",
+    "basis": [
+      "50%",
+      "50%",
+      "50%",
+      "50%",
+      "50%"
+    ],
+    "align": "center",
+    "loop": false,
+    "vertical": false,
+    "gap": 16,
+    "width": 320,
+    "height": 180,
+    "actions": [
+      {
+        "index": 0
+      },
+      {
+        "index": 1
+      },
+      {
+        "index": 2
+      },
+      {
+        "index": 99
+      },
+      {
+        "index": -1
+      }
+    ],
+    "direction": "rtl"
+  },
+  {
+    "name": "rtl-half-end",
+    "basis": [
+      "50%",
+      "50%",
+      "50%",
+      "50%",
+      "50%"
+    ],
+    "align": "end",
+    "loop": false,
+    "vertical": false,
+    "gap": 16,
+    "width": 320,
+    "height": 180,
+    "actions": [
+      {
+        "index": 0
+      },
+      {
+        "index": 1
+      },
+      {
+        "index": 2
+      },
+      {
+        "index": 99
+      },
+      {
+        "index": -1
+      }
+    ],
+    "direction": "rtl"
+  },
+  {
+    "name": "rtl-variable",
+    "basis": [
+      "180px",
+      "35%",
+      "220px",
+      "40%",
+      "120px"
+    ],
+    "align": "center",
+    "loop": false,
+    "vertical": false,
+    "gap": 16,
+    "width": 367,
+    "height": 180,
+    "actions": [
+      {
+        "index": 0
+      },
+      {
+        "index": 1
+      },
+      {
+        "index": 2
+      },
+      {
+        "index": 99
+      },
+      {
+        "index": -1
+      }
+    ],
+    "direction": "rtl"
+  },
+  {
+    "name": "rtl-half-loop",
+    "basis": [
+      "50%",
+      "50%",
+      "50%",
+      "50%",
+      "50%"
+    ],
+    "align": "center",
+    "loop": true,
+    "vertical": false,
+    "gap": 16,
+    "width": 320,
+    "height": 180,
+    "actions": [
+      {
+        "index": 0
+      },
+      {
+        "index": 1
+      },
+      {
+        "index": 2
+      },
+      {
+        "index": 99
+      },
+      {
+        "index": -1
+      }
+    ],
+    "direction": "rtl"
+  },
+  {
+    "name": "rtl-variable-loop",
+    "basis": [
+      "180px",
+      "35%",
+      "220px",
+      "40%",
+      "120px"
+    ],
+    "align": "center",
+    "loop": true,
+    "vertical": false,
+    "gap": 16,
+    "width": 367,
+    "height": 180,
+    "actions": [
+      {
+        "index": 0
+      },
+      {
+        "index": 1
+      },
+      {
+        "index": 2
+      },
+      {
+        "index": 99
+      },
+      {
+        "index": -1
+      }
+    ],
+    "direction": "rtl"
+  },
+  {
+    "name": "rtl-vertical",
+    "basis": [
+      "50%",
+      "50%",
+      "50%",
+      "50%",
+      "50%"
+    ],
+    "align": "center",
+    "loop": false,
+    "vertical": true,
+    "gap": 24,
+    "width": 160,
+    "height": 256,
+    "actions": [
+      {
+        "index": 0
+      },
+      {
+        "index": 1
+      },
+      {
+        "index": 2
+      },
+      {
+        "index": 99
+      },
+      {
+        "index": -1
+      }
+    ],
+    "direction": "rtl"
+  },
+  {
+    "name": "rtl-vertical-loop",
+    "basis": [
+      "33.3333333333%",
+      "33.3333333333%",
+      "33.3333333333%",
+      "33.3333333333%",
+      "33.3333333333%",
+      "33.3333333333%"
+    ],
+    "align": "center",
+    "loop": true,
+    "vertical": true,
+    "gap": 16,
+    "width": 160,
+    "height": 281,
+    "actions": [
+      {
+        "index": 0
+      },
+      {
+        "index": 1
+      },
+      {
+        "index": 2
+      },
+      {
+        "index": 99
+      },
+      {
+        "index": -1
+      }
+    ],
+    "direction": "rtl"
+  },
+  {
+    "name": "rtl-resizing",
+    "basis": [
+      "50%",
+      "50%",
+      "50%",
+      "50%",
+      "50%"
+    ],
+    "align": "center",
+    "loop": false,
+    "vertical": false,
+    "gap": 16,
+    "width": 320,
+    "height": 180,
+    "actions": [
+      {
+        "index": 0
+      },
+      {
+        "index": 1
+      },
+      {
+        "index": 2,
+        "width": 401
+      },
+      {
+        "index": 2,
+        "width": 240,
+        "basis": [
+          "100%",
+          "100%",
+          "100%",
+          "100%",
+          "100%"
+        ]
+      },
+      {
+        "index": 99,
+        "width": 620,
+        "basis": [
+          "33.3333333333%",
+          "33.3333333333%",
+          "33.3333333333%",
+          "33.3333333333%",
+          "33.3333333333%"
+        ]
+      }
+    ],
+    "direction": "rtl"
+  },
+  {
+    "name": "rtl-fractional-loop",
+    "basis": [
+      "50%",
+      "50%",
+      "50%",
+      "50%",
+      "50%"
+    ],
+    "align": "center",
+    "loop": true,
+    "vertical": false,
+    "gap": 16,
+    "width": 401,
+    "height": 180,
+    "actions": [
+      {
+        "index": 0
+      },
+      {
+        "index": 1
+      },
+      {
+        "index": 2
+      },
+      {
+        "index": 99
+      },
+      {
+        "index": -1
+      }
+    ],
+    "direction": "rtl"
+  },
+  {
+    "name": "rtl-minimal-loop",
+    "basis": [
+      "50%",
+      "50%",
+      "50%"
+    ],
+    "align": "center",
+    "loop": true,
+    "vertical": false,
+    "gap": 16,
+    "width": 401,
+    "height": 180,
+    "actions": [
+      {
+        "index": 0
+      },
+      {
+        "index": 1
+      },
+      {
+        "index": 2
+      },
+      {
+        "index": 99
+      },
+      {
+        "index": -1
+      }
+    ],
+    "direction": "rtl"
+  }
+]

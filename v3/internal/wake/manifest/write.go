@@ -17,6 +17,21 @@ type InitialState struct {
 	Project    Project
 	TypeScript bool
 	Interfaces bool
+	// Maintainer is who a native project's Linux packages name.
+	Maintainer string
+}
+
+// Native project defaults, written out so that each has one place to be changed.
+const (
+	NativeIcon       = "build/appicon.png"
+	NativeBackground = "build/darwin/dmg-background.png"
+)
+
+// NativeFormats is what a new native project packages, by platform.
+var NativeFormats = map[string][]string{
+	"darwin":  {"dmg"},
+	"windows": {"nsis"},
+	"linux":   {"deb", "rpm", "archlinux", "appimage"},
 }
 
 func Minimal(project Project) []byte {

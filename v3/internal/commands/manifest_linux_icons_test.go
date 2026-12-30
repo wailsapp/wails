@@ -43,7 +43,7 @@ func debIcons(t *testing.T, data []byte, binary string) map[string][]byte {
 // never generated build/linux/icons.
 func TestLinuxPackageGeneratesHicolorIcons(t *testing.T) {
 	handler, spec := linuxPackageFixture(t)
-	if _, err := handler.packageLinux(spec); err != nil {
+	if _, err := handler.packageLinux(t.Context(), spec); err != nil {
 		t.Fatal(err)
 	}
 	data, err := os.ReadFile(filepath.Join(handler.root, spec.Output))
@@ -85,7 +85,7 @@ func TestLinuxPackageKeepsTheProjectsIcons(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(dir, "16x16.png"), own, 0o644); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := handler.packageLinux(spec); err != nil {
+	if _, err := handler.packageLinux(t.Context(), spec); err != nil {
 		t.Fatal(err)
 	}
 	data, err := os.ReadFile(filepath.Join(handler.root, spec.Output))
@@ -115,7 +115,7 @@ func TestLinuxPackageReportsAnUnreadableIcon(t *testing.T) {
 		t.Fatal(err)
 	}
 	t.Cleanup(func() { _ = os.Chmod(dir, 0o755) })
-	_, err := handler.packageLinux(spec)
+	_, err := handler.packageLinux(t.Context(), spec)
 	if err == nil || !strings.Contains(err.Error(), "16x16.png") {
 		t.Fatalf("err = %v, want an error that names the icon", err)
 	}
@@ -135,7 +135,7 @@ func TestLinuxPackageChecksEveryIcon(t *testing.T) {
 	if err := os.Symlink("32x32.png", filepath.Join(dir, "32x32.png")); err != nil {
 		t.Fatal(err)
 	}
-	_, err := handler.packageLinux(spec)
+	_, err := handler.packageLinux(t.Context(), spec)
 	if err == nil || !strings.Contains(err.Error(), "32x32.png") {
 		t.Fatalf("err = %v, want an error that names 32x32.png", err)
 	}

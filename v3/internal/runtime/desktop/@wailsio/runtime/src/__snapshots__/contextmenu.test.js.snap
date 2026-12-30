@@ -1,0 +1,16 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`custom context menu > opens it with position and data 1`] = `
+[
+  {
+    "args": {
+      "data": "d",
+      "id": "menu1",
+      "x": 11,
+      "y": 22,
+    },
+    "method": 0,
+    "object": 4,
+  },
+]
+`;

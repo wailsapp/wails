@@ -17,7 +17,7 @@ Nous utiliserons **GitHub Releases** comme source de mise à jour, car ce servic
 
 @note{type="tip" title="Prérequis"}
 - Go 1.26 ou une version ultérieure
-- Interface en ligne de commande `wails3` installée (`go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0`)
+- CLI `wails3` installée (`go install github.com/wailsapp/wails/v3/cmd/wails3@latest`)
 - Un dépôt GitHub sur lequel vous pouvez publier des versions
 - Une connaissance du [tutoriel sur le service de codes QR](/tutorials/01-creating-a-service/) est utile, mais pas obligatoire
 

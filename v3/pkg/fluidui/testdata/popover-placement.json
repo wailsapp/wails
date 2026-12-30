@@ -1,0 +1,12 @@
+[
+  {"name":"bottom","anchor":{"X":120,"Y":80,"W":80,"H":30},"options":{},"want":{"X":60,"Y":114,"W":200,"H":100}},
+  {"name":"top-flip","anchor":{"X":120,"Y":250,"W":80,"H":30},"options":{},"want":{"X":60,"Y":146,"W":200,"H":100}},
+  {"name":"left-flip","anchor":{"X":260,"Y":80,"W":30,"H":40},"options":{"Side":"right"},"want":{"X":56,"Y":50,"W":200,"H":100}},
+  {"name":"right-flip","anchor":{"X":10,"Y":80,"W":30,"H":40},"options":{"Side":"left"},"want":{"X":44,"Y":50,"W":200,"H":100}},
+  {"name":"shift","anchor":{"X":5,"Y":80,"W":30,"H":40},"options":{"CollisionPadding":8},"want":{"X":8,"Y":124,"W":200,"H":100}},
+  {"name":"start-offset","anchor":{"X":80,"Y":80,"W":80,"H":30},"options":{"Align":"start","AlignOffset":7,"SideOffset":9},"want":{"X":87,"Y":119,"W":200,"H":100}},
+  {"name":"end-offset","anchor":{"X":200,"Y":80,"W":80,"H":30},"options":{"Align":"end","AlignOffset":7,"SideOffset":0},"want":{"X":73,"Y":110,"W":200,"H":100}},
+  {"name":"rtl-start","anchor":{"X":200,"Y":80,"W":80,"H":30},"direction":"rtl","options":{"Align":"start","AlignOffset":7},"want":{"X":73,"Y":114,"W":200,"H":100}},
+  {"name":"bottom-flip","anchor":{"X":120,"Y":10,"W":80,"H":30},"options":{"Side":"top"},"want":{"X":60,"Y":44,"W":200,"H":100}},
+  {"name":"collisions-disabled","anchor":{"X":120,"Y":250,"W":80,"H":30},"options":{"DisableCollisions":true},"want":{"X":60,"Y":284,"W":200,"H":100}}
+]

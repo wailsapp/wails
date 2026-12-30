@@ -1,0 +1,37 @@
+{
+  "": [
+    {
+      "Text": "",
+      "FgColor": "",
+      "BgColor": ""
+    }
+  ],
+  "\u001b[31mred\u001b[0m!": [
+    {
+      "Text": "red!",
+      "FgColor": "",
+      "BgColor": ""
+    }
+  ],
+  "a\u001b[unterminated": [
+    {
+      "Text": "ainated",
+      "FgColor": "",
+      "BgColor": ""
+    }
+  ],
+  "plain": [
+    {
+      "Text": "plain",
+      "FgColor": "",
+      "BgColor": ""
+    }
+  ],
+  "tail\u001b": [
+    {
+      "Text": "tail\u001b",
+      "FgColor": "",
+      "BgColor": ""
+    }
+  ]
+}

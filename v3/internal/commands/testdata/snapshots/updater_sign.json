@@ -1,0 +1,10 @@
+[
+  {
+    "filename": "app-linux-amd64",
+    "size": 6,
+    "digestAlgo": "sha512",
+    "digest": "pmPvbtUXt4iWp/C3jVeODZpHCnx880TJyw3sBq6DLUiqCKexIdTvHfrO5Qyf73LFq0o5sObi0YU0zQCauQi5sA==",
+    "signatureAlgo": "ed25519ph",
+    "signature": "\u003csignature\u003e"
+  }
+]

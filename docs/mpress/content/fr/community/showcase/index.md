@@ -30,6 +30,7 @@ Consultez la section [Comment ajouter mon projet à la vitrine](#comment-ajouter
 <a class="mpress-showcase-card" href="/community/showcase/mollywallet/"><img src="/assets/showcase-images/mollywallet.webp" alt="Capture d’écran de Molly Wallet" loading="lazy"><span>Molly Wallet</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/october/"><img src="/assets/showcase-images/october.webp" alt="Capture d’écran d’October" loading="lazy"><span>October</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/optimus/"><img src="/assets/showcase-images/optimus.webp" alt="Capture d’écran d’Optimus" loading="lazy"><span>Optimus</span></a>
+<a class="mpress-showcase-card" href="/community/showcase/clipsync/"><img src="/assets/showcase-images/clipsync-poster.png" alt="Démonstration de ClipSync" loading="lazy"><span>ClipSync</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/portfall/"><img src="/assets/showcase-images/portfall.webp" alt="Capture d’écran de Portfall" loading="lazy"><span>Portfall</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/redisviewer/"><img src="/assets/showcase-images/redisviewer-overview1.webp" alt="Capture d’écran de Redis Viewer" loading="lazy"><span>Redis Viewer</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/resizem/"><img src="/assets/showcase-images/resizem.webp" alt="Capture d’écran de Resizem" loading="lazy"><span>Resizem</span></a>
@@ -42,6 +43,7 @@ Consultez la section [Comment ajouter mon projet à la vitrine](#comment-ajouter
 <a class="mpress-showcase-card" href="/community/showcase/wailsterm/"><img src="/assets/showcase-images/wailsterm.webp" alt="Capture d’écran de WailsTerm" loading="lazy"><span>WailsTerm</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/wally/"><img src="/assets/showcase-images/wally.webp" alt="Capture d’écran de Wally" loading="lazy"><span>Wally</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/warmine/"><img src="/assets/showcase-images/warmine1.png" alt="Capture d’écran de WarMine" loading="lazy"><span>WarMine</span></a>
+<a class="mpress-showcase-card" href="/community/showcase/whatsup/"><img src="/assets/showcase-images/whatsup-bubbly-midnight.png" alt="Conversation WhatsUp avec le thème Bubbly Midnight" loading="lazy"><span>WhatsUp</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/wombat/"><img src="/assets/showcase-images/wombat.webp" alt="Capture d’écran de Wombat" loading="lazy"><span>Wombat</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/xensql/"><img src="/assets/showcase-images/xensql-1.png" alt="Capture d’écran de XenSQL" loading="lazy"><span>XenSQL</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/ytd/"><img src="/assets/showcase-images/ytd.webp" alt="Capture d’écran de Ytd" loading="lazy"><span>Ytd</span></a>
@@ -50,6 +52,7 @@ Consultez la section [Comment ajouter mon projet à la vitrine](#comment-ajouter
 <a class="mpress-showcase-card" href="/community/showcase/condui/"><img src="/assets/showcase-images/condui.png" alt="Capture d’écran de Condui" loading="lazy"><span>Condui</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/mqstudio/"><img src="/assets/showcase-images/mqstudio.webp" alt="Capture d’écran de MQ Studio" loading="lazy"><span>MQ Studio</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/larvyn/"><img src="/assets/showcase-images/larvyn-agents.webp" alt="Capture d’écran de Larvyn" loading="lazy"><span>Larvyn</span></a>
+<a class="mpress-showcase-card" href="/community/showcase/wscreensavers/"><img src="/assets/showcase-images/wscreensavers.png" alt="Capture d’écran de WScreenSavers" loading="lazy"><span>WScreenSavers</span></a>
 </div>
 
 ## Comment ajouter mon projet à la vitrine

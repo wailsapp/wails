@@ -1,0 +1,12 @@
+{
+  "\" 80\"": "0 strconv.Atoi: parsing \" 80\": invalid syntax",
+  "\"\"": "0 strconv.Atoi: parsing \"\": invalid syntax",
+  "\"+80\"": "80 <nil>",
+  "\"-1\"": "0 port out of range",
+  "\"0\"": "0 port out of range",
+  "\"1\"": "1 <nil>",
+  "\"65535\"": "65535 <nil>",
+  "\"65536\"": "0 port out of range",
+  "\"8080\"": "8080 <nil>",
+  "\"80a\"": "0 strconv.Atoi: parsing \"80a\": invalid syntax"
+}

@@ -39,6 +39,25 @@ an explicit `changelog:added|changed|fixed|deprecated|removed|security` label is
 present. `skip-changelog` always excludes a PR. Multiple category labels fail the
 run. The generator uses no external model or reviewer service.
 
+Breaking changes come first, in their own `## Breaking Changes` section. A PR is a
+breaking change when its conventional title has `!` (for example
+`fix(mobile)!: return browser launch errors`), when it has the `breaking-change`
+label, when the PR template's "Breaking change" box is ticked, or when its
+description has a `## Breaking changes` section. The text of that section tells
+users what to change, and the notes show it after the PR's link and author, on one
+line and with single spaces. If a command or an example needs its exact line breaks
+or spaces, put it in the migration guide and give the address of the guide. An empty
+section, or one that says only "None", does not count. A breaking PR is listed
+once, under Breaking Changes, not again under Added, Fixed or another section. A
+breaking change is always user-visible, so an internal type such as `chore!` is
+included too. `skip-changelog` still excludes the PR.
+
+A link in that text is shown as plain text with its address, because an address
+that works in the PR can be broken in the release or on the website. The
+generator stops if all notes together have more than 120,000 characters: GitHub
+refuses a release text over 125,000, and the release tool adds its own text.
+Shorten the notes in the PR descriptions and generate them again.
+
 After generation, the existing release commands consume the same notes:
 
 ```sh

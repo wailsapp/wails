@@ -1,0 +1,8 @@
+AppxManifest.xml
+Assets/FileIcon.png 44x44
+Assets/SplashScreen.png 620x300
+Assets/Square150x150Logo.png 150x150
+Assets/Square44x44Logo.png 44x44
+Assets/StoreLogo.png 50x50
+Assets/Wide310x150Logo.png 310x150
+app.exe

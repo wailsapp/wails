@@ -1,0 +1,1 @@
+Wails project MCP session. Allowed root: <root>. Session token: secret. Include the token in mutating and process-control tool arguments as `token`. The token is scoped to this server process and is not a substitute for user approval.

@@ -1,0 +1,17 @@
+short: EOF
+magic: portable signing requires a little-endian 64-bit Mach-O
+cpu: portable signing supports amd64 and arm64
+file type: Mach-O is not an executable, dylib, or bundle
+command bounds: invalid Mach-O load-command bounds
+too many commands: truncated Mach-O command
+too few commands: Mach-O command count disagrees with table size
+command size: invalid Mach-O command size
+short segment: truncated Mach-O segment
+segment outside: Mach-O segment outside file
+sections: truncated Mach-O sections
+no linkedit: Mach-O needs a final LINKEDIT segment
+linkedit not last: existing signature must occupy the end of its Mach-O slice
+old build version: portable signing requires macOS 10.12 or later
+version min of the wrong size is ignored: <nil>
+encrypted: encrypted Mach-O cannot be signed
+bad signature command: invalid or repeated code-signature command

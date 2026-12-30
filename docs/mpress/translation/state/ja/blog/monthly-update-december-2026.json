@@ -19,12 +19,12 @@
       "updatedAt": "2026-12-02T11:25:48Z"
     },
     "a0002-alt-01": {
-      "sourceHash": "10194f4657dce902cc03f62ffabdcbd60ee15705876bd93149f8bf9f9c791740",
-      "targetHash": "bedf32751558e2f2a0459de40c26871fde56cf652331f701bbb87664054b5dc5",
-      "machineHash": "bedf32751558e2f2a0459de40c26871fde56cf652331f701bbb87664054b5dc5",
-      "machineText": "GPU UI ツールキットで描画された wails3 セットアップウィザードの Welcome ステップ。Wails のロゴ、Let's Start ボタン、7 つのセットアップ段階を一覧表示するサイドバーがあります。",
+      "sourceHash": "f823bd26ab0dfddedd2eea8a7da85176970ccda2f0ad3dc43ed15e12995bf7e8",
+      "targetHash": "6873955f8f8340cb2d387a07d77ed07f540ac074e46387c24c82fd58cb64f6d5",
+      "machineHash": "6873955f8f8340cb2d387a07d77ed07f540ac074e46387c24c82fd58cb64f6d5",
+      "machineText": "FluidUI ツールキットで描画された wails3 セットアップウィザードの Welcome ステップ。Wails のロゴ、Let's Start ボタン、7 つのセットアップ段階を一覧表示するサイドバーがあります。",
       "status": "machine-translated",
-      "sourcePreview": "The Welcome step of the wails3 setup wizard drawn by the GPU UI toolkit, with the Wails logo, a Let'…",
+      "sourcePreview": "The Welcome step of the wails3 setup wizard drawn by the FluidUI toolkit, with the Wails logo, a Let…",
       "provider": "claude",
       "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",

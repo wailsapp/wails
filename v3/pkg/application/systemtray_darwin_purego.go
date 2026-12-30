@@ -27,6 +27,7 @@ import (
 	"unsafe"
 
 	"github.com/ebitengine/purego/objc"
+	"github.com/wailsapp/wails/v3/internal/objcblock"
 )
 
 // macosSystemTrayNative is the purego backend's per-tray native state.
@@ -200,7 +201,7 @@ func (s *macosSystemTray) createStatusItem() id {
 	// Install a local event monitor that fires BEFORE the button processes the
 	// mouse-down. When the pre-click callback says "show menu" we temporarily
 	// set statusItem.menu so the button enters native menu tracking.
-	handler := objc.NewBlock(func(_ objc.Block, event objc.ID) objc.ID {
+	handler := objcblock.New(func(_ objc.Block, event objc.ID) objc.ID {
 		ev := id(event)
 		if ev.send("window").ptr() != button.send("window").ptr() {
 			return event
@@ -357,7 +358,7 @@ func (s *macosSystemTray) applyIcon(icon []byte) {
 // menu-tracking run loop inside the real click's sendAction, and would make
 // OpenMenu() block until the menu is dismissed.
 func (s *macosSystemTray) showMenu() {
-	block := objc.NewBlock(func(objc.Block) {
+	block := objcblock.New(func(objc.Block) {
 		if s.nsStatusItem == nil || s.nsMenu == nil {
 			return
 		}

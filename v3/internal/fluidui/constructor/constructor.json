@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "name": "Workspace",
+  "config": {},
+  "events": [],
+  "menus": [],
+  "rules": [],
+  "services": [],
+  "theme": {
+    "primary": "#5268e8",
+    "radius": 8
+  },
+  "windows": [
+    {
+      "id": "main",
+      "name": "Preferences",
+      "title": "Preferences",
+      "width": 640,
+      "height": 540,
+      "centered": true,
+      "kind": "main",
+      "main": true,
+      "resizable": true,
+      "root": {
+        "id": "page",
+        "type": "page",
+        "name": "Page",
+        "props": {
+          "center": false,
+          "gap": "14px",
+          "padding": "32px",
+          "scroll": true
+        },
+        "children": [
+          {
+            "id": "heading",
+            "type": "heading",
+            "name": "Heading",
+            "props": {
+              "align": "left",
+              "level": 2,
+              "text": "Make yourself at home"
+            }
+          },
+          {
+            "id": "intro",
+            "type": "text",
+            "name": "Introduction",
+            "props": {
+              "align": "left",
+              "muted": true,
+              "size": "md",
+              "text": "A workspace that feels like yours. Adjust the essentials below.",
+              "weight": "normal"
+            }
+          },
+          {
+            "id": "preferences",
+            "type": "card",
+            "name": "Preferences",
+            "props": {
+              "bordered": true,
+              "elevated": false,
+              "gap": "18px",
+              "padding": "24px",
+              "title": "Your preferences"
+            },
+            "style": {
+              "margin-top": "8px"
+            },
+            "children": [
+              {
+                "id": "display-name",
+                "type": "input",
+                "name": "Display name",
+                "props": {
+                  "disabled": false,
+                  "inputType": "text",
+                  "label": "Display name",
+                  "placeholder": "Your name",
+                  "readonly": false,
+                  "required": false,
+                  "value": "Alex Morgan"
+                }
+              },
+              {
+                "id": "role",
+                "type": "select",
+                "name": "Role",
+                "props": {
+                  "disabled": false,
+                  "label": "Your role",
+                  "options": [
+                    "Designer",
+                    "Developer",
+                    "Product manager"
+                  ],
+                  "value": "Designer"
+                }
+              },
+              {
+                "id": "notifications",
+                "type": "switch",
+                "name": "Notifications",
+                "props": {
+                  "checked": true,
+                  "disabled": false,
+                  "label": "Desktop notifications"
+                }
+              }
+            ]
+          },
+          {
+            "id": "actions",
+            "type": "row",
+            "name": "Actions",
+            "props": {
+              "align": "start",
+              "gap": "10px",
+              "justify": "end",
+              "padding": "0",
+              "wrap": false
+            },
+            "children": [
+              {
+                "id": "cancel",
+                "type": "button",
+                "name": "Cancel",
+                "props": {
+                  "buttonType": "button",
+                  "disabled": false,
+                  "fullWidth": false,
+                  "label": "Cancel",
+                  "size": "md",
+                  "variant": "outline"
+                }
+              },
+              {
+                "id": "save",
+                "type": "button",
+                "name": "Save changes",
+                "props": {
+                  "buttonType": "button",
+                  "disabled": false,
+                  "fullWidth": false,
+                  "label": "Save changes",
+                  "size": "md",
+                  "variant": "primary"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

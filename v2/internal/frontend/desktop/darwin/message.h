@@ -21,6 +21,7 @@ void processMessageDialogResponse(int);
 void processOpenFileDialogResponse(const char*);
 void processSaveFileDialogResponse(const char*);
 void processCallback(int);
+void processMenuItemFreed(int);
 
 #ifdef __cplusplus
 }

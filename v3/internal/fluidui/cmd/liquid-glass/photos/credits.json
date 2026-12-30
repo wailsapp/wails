@@ -1,0 +1,113 @@
+{
+  "source": "Unsplash",
+  "retrieved_on": "2026-10-04",
+  "purpose": "Local demo artwork for comparing GPU glass against varied photographic backdrops. These JPEGs are embedded at build time; the application performs no network downloads.",
+  "transformation": "600 by 600 pixel center crops, JPEG quality82, served by the source CDN.",
+  "license_url": "https://unsplash.com/license",
+  "photos": [
+    {
+      "file": "moraine-lake.jpg",
+      "title": "Moraine Lake",
+      "photographer": "Ali Kazal",
+      "photo_page_url": "https://unsplash.com/photos/a-mountain-lake-surrounded-by-trees-and-rocks-DXQUIS4Tl9w",
+      "original_download_url": "https://images.unsplash.com/photo-1694125398686-fdbce8ca1054?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
+      "download_url": "https://images.unsplash.com/photo-1694125398686-fdbce8ca1054?fit=crop&crop=center&fm=jpg&q=82&w=600&h=600",
+      "license_url": "https://unsplash.com/license",
+      "width": 600,
+      "height": 600,
+      "bytes": 75214,
+      "sha256": "d978467b2bf7a42e8b293c8f13d2d1c1b74da160e6ca09908382c7a7e9592004"
+    },
+    {
+      "file": "miami-neon.jpg",
+      "title": "Eternity Now, Miami",
+      "photographer": "Andre Benz",
+      "photo_page_url": "https://unsplash.com/photos/eternity-now-neon-light-sign-4jAXjAHqfZE",
+      "original_download_url": "https://images.unsplash.com/photo-1490854099039-edb56bb6a18e?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
+      "download_url": "https://images.unsplash.com/photo-1490854099039-edb56bb6a18e?fit=crop&crop=center&fm=jpg&q=82&w=600&h=600",
+      "license_url": "https://unsplash.com/license",
+      "width": 600,
+      "height": 600,
+      "bytes": 72285,
+      "sha256": "0cebe5123e9eae67c772086953cfbff5a772ad247c01e8e11b93c5a8a0b312dc"
+    },
+    {
+      "file": "desert-sunset.jpg",
+      "title": "Mesquite Flat Sand Dunes sunset",
+      "photographer": "Denys Nevozhai",
+      "photo_page_url": "https://unsplash.com/photos/orange-desert-under-gray-cloudy-sky-at-day-qR9aHNJituA",
+      "original_download_url": "https://images.unsplash.com/photo-1485991364613-b0eb925d173a?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
+      "download_url": "https://images.unsplash.com/photo-1485991364613-b0eb925d173a?fit=crop&crop=center&fm=jpg&q=82&w=600&h=600",
+      "license_url": "https://unsplash.com/license",
+      "width": 600,
+      "height": 600,
+      "bytes": 44664,
+      "sha256": "a8f3b1b2bf4c1e13e8a8e858cd48cb9bc9c07a2a44df1074035305358e94cbf6"
+    },
+    {
+      "file": "yellow-daffodils.jpg",
+      "title": "Yellow daffodils in bloom",
+      "photographer": "Yoksel Zok",
+      "photo_page_url": "https://unsplash.com/photos/a-field-of-bright-yellow-daffodils-in-bloom-yaIcADzXuRY",
+      "original_download_url": "https://images.unsplash.com/photo-1772832021775-4624220f44ad?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
+      "download_url": "https://images.unsplash.com/photo-1772832021775-4624220f44ad?fit=crop&crop=center&fm=jpg&q=82&w=600&h=600",
+      "license_url": "https://unsplash.com/license",
+      "width": 600,
+      "height": 600,
+      "bytes": 75952,
+      "sha256": "7b83ce2d45ab553d7b8c9b14338b87d69493f49a3eb710c13314920f6c2e695f"
+    },
+    {
+      "file": "ocean-waves.jpg",
+      "title": "Deep Blue, South Beach",
+      "photographer": "Guzmán Barquín",
+      "photo_page_url": "https://unsplash.com/photos/aerial-view-of-ocean-waves-SGRKqRz77Sg",
+      "original_download_url": "https://images.unsplash.com/photo-1521245488535-7d14e2e27b0f?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
+      "download_url": "https://images.unsplash.com/photo-1521245488535-7d14e2e27b0f?fit=crop&crop=center&fm=jpg&q=82&w=600&h=600",
+      "license_url": "https://unsplash.com/license",
+      "width": 600,
+      "height": 600,
+      "bytes": 66460,
+      "sha256": "811078c351cd805a4afa774885ce0843926b5dbbf521dd51a1b54dcafde70f4d"
+    },
+    {
+      "file": "bluebell-garden.jpg",
+      "title": "Bluebells in sunshine",
+      "photographer": "Yoksel Zok",
+      "photo_page_url": "https://unsplash.com/photos/bluebells-and-other-flowers-bloom-in-the-sunshine-MQkL1Q5GOcI",
+      "original_download_url": "https://images.unsplash.com/photo-1745863539594-4864421f34a8?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
+      "download_url": "https://images.unsplash.com/photo-1745863539594-4864421f34a8?fit=crop&crop=center&fm=jpg&q=82&w=600&h=600",
+      "license_url": "https://unsplash.com/license",
+      "width": 600,
+      "height": 600,
+      "bytes": 101257,
+      "sha256": "5cfed8f17c7851a58768ca74a9b87eb4de2ab13c8ebeff35c990a8a8bd4dc098"
+    },
+    {
+      "file": "fern-thicket.jpg",
+      "title": "Fern thicket, Michigan",
+      "photographer": "Peter Mason",
+      "photo_page_url": "https://unsplash.com/photos/green-fern-plants-CJfXTyAwa0o",
+      "original_download_url": "https://images.unsplash.com/photo-1497619168626-9382280835a1?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
+      "download_url": "https://images.unsplash.com/photo-1497619168626-9382280835a1?fit=crop&crop=center&fm=jpg&q=82&w=600&h=600",
+      "license_url": "https://unsplash.com/license",
+      "width": 600,
+      "height": 600,
+      "bytes": 97618,
+      "sha256": "0ee66560cbe183bd697bbd286bfa58edaf0764cc4a9b38ae60bc615f7ed436c8"
+    },
+    {
+      "file": "tokyo-night.jpg",
+      "title": "Lost in the Lights, Tokyo",
+      "photographer": "Andre Benz",
+      "photo_page_url": "https://unsplash.com/photos/person-standing-between-buildings-JZn6wQiX4lE",
+      "original_download_url": "https://images.unsplash.com/photo-1493514995503-6afba7c6fa08?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
+      "download_url": "https://images.unsplash.com/photo-1493514995503-6afba7c6fa08?fit=crop&crop=center&fm=jpg&q=82&w=600&h=600",
+      "license_url": "https://unsplash.com/license",
+      "width": 600,
+      "height": 600,
+      "bytes": 87548,
+      "sha256": "f57a732d56c42eb7877fcd940e54cd2d8c7a3158339070267d25f68d41202e87"
+    }
+  ]
+}

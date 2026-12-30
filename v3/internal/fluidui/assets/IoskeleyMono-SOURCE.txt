@@ -1,0 +1,5 @@
+Ioskeley Mono Term v2.1.0
+Copyright (c) 2025, Ahmed Hatem
+Source: https://github.com/ahatem/IoskeleyMono/releases/tag/v2.1.0
+Variant: Normal / Unhinted, Regular and SemiBold
+License: SIL Open Font License 1.1 (see IoskeleyMono-OFL.txt)

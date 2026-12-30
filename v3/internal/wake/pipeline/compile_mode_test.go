@@ -114,3 +114,104 @@ func TestWindowsCGoUsesZigWhenDefaultCompilerIsUnavailable(t *testing.T) {
 		t.Fatalf("missing GCC should select available Zig: %+v", spec)
 	}
 }
+
+// A native project built for Linux uses cgo, as a webview project does: on Linux it
+// needs a C compiler, and from another system a container. CGO_ENABLED=0 chooses the
+// Go-only backend, which needs neither.
+func TestNativeLinuxBuildsWithCGoByDefault(t *testing.T) {
+	for _, test := range []struct {
+		name                 string
+		host                 string
+		native, noC          bool
+		cgo, declared        string
+		wantMode, wantChain  string
+		wantPurego, wantFail bool
+	}{
+		{name: "from a Mac", host: "darwin", native: true, wantFail: true},
+		{name: "from Windows", host: "windows", native: true, wantFail: true},
+		{name: "on Linux", host: "linux", native: true, wantMode: "1", wantChain: "native"},
+		{name: "on Linux with no C compiler", host: "linux", native: true, noC: true, wantFail: true},
+		{name: "a webview project on Linux", host: "linux", native: false, wantMode: "1", wantChain: "native"},
+		{name: "on Linux told not to use cgo", host: "linux", native: true, cgo: "0", wantMode: "0", wantChain: "native", wantPurego: true},
+		{name: "on Linux with no C compiler, told not to use cgo", host: "linux", native: true, noC: true, cgo: "0", wantMode: "0", wantChain: "native", wantPurego: true},
+		{name: "from a Mac, the project says no cgo", host: "darwin", native: true, declared: "0", wantMode: "0", wantChain: "native", wantPurego: true},
+		{name: "a webview project from a Mac", host: "darwin", native: false, wantFail: true},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			config := testConfig(t)
+			config.Frontend.Disabled = true
+			config.Project.Native = test.native
+			if test.declared != "" {
+				config.Build.Environment = map[string]string{"CGO_ENABLED": test.declared}
+			}
+			tools := []string{"go", "gcc"}
+			if test.noC {
+				tools = []string{"go"}
+			}
+			host := NewHostCapabilities(test.host, "amd64", tools, nil)
+			plan, err := PlanBuildForHost(config, Request{Verb: "build", CGOEnabled: test.cgo, SkipBindings: true, TargetOS: "linux", TargetArch: "amd64"}, host)
+			if test.wantFail {
+				if err == nil {
+					t.Fatal("a cgo build was planned without what it needs")
+				}
+				return
+			}
+			if err != nil {
+				t.Fatal(err)
+			}
+			spec := plan.Nodes[NodeKey("target:linux/amd64:compile")].Spec.(CompileSpec)
+			if spec.CGOEnabled != test.wantMode || spec.Toolchain != test.wantChain || slices.Contains(spec.Tags, "purego") != test.wantPurego {
+				t.Fatalf("compiler: CGO_ENABLED=%s toolchain=%s tags=%v", spec.CGOEnabled, spec.Toolchain, spec.Tags)
+			}
+		})
+	}
+}
+
+// A native project builds with cgo by default, as a webview project does, so a Mac build
+// from Linux or Windows needs a container. CGO_ENABLED=0, from the command or the project,
+// chooses the Go-only backend.
+func TestNativeProjectsBuildWithCGoByDefault(t *testing.T) {
+	for _, test := range []struct {
+		name               string
+		host               string
+		native             bool
+		cgo, declared      string
+		wantMode           string
+		wantPurego, noPlan bool
+	}{
+		{name: "on a Mac", host: "darwin", native: true, wantMode: "1"},
+		{name: "from Linux", host: "linux", native: true, noPlan: true},
+		{name: "a webview project on a Mac", host: "darwin", native: false, wantMode: "1"},
+		{name: "on a Mac told not to use cgo", host: "darwin", native: true, cgo: "0", wantMode: "0", wantPurego: true},
+		{name: "on a Mac, the project says no cgo", host: "darwin", native: true, declared: "0", wantMode: "0", wantPurego: true},
+		{name: "from Linux told not to use cgo", host: "linux", native: true, cgo: "0", wantMode: "0", wantPurego: true},
+		{name: "a webview project from Linux", host: "linux", native: false, noPlan: true},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			config := testConfig(t)
+			config.Frontend.Disabled = true
+			config.Project.Native = test.native
+			if test.declared != "" {
+				config.Build.Environment = map[string]string{"CGO_ENABLED": test.declared}
+			}
+			host := NewHostCapabilities(test.host, "arm64", []string{"go", "gcc", "clang", "xcrun"}, nil)
+			plan, err := PlanBuildForHost(config, Request{Verb: "build", CGOEnabled: test.cgo, SkipBindings: true, TargetOS: "darwin", TargetArch: "arm64"}, host)
+			if test.noPlan {
+				if err == nil {
+					t.Fatal("a cgo build for macOS from Linux was planned with no container")
+				}
+				return
+			}
+			if err != nil {
+				t.Fatal(err)
+			}
+			spec := plan.Nodes[NodeKey("target:darwin/arm64:compile")].Spec.(CompileSpec)
+			if spec.CGOEnabled != test.wantMode || slices.Contains(spec.Tags, "purego") != test.wantPurego {
+				t.Fatalf("compiler: CGO_ENABLED=%s toolchain=%s tags=%v", spec.CGOEnabled, spec.Toolchain, spec.Tags)
+			}
+			if test.wantMode == "0" && spec.Toolchain != "native" {
+				t.Fatalf("a Go-only build took the %s toolchain", spec.Toolchain)
+			}
+		})
+	}
+}

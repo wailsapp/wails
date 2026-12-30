@@ -1,0 +1,11 @@
+gtk4: gtk
+gtk3 (legacy): gtk
+libgtk-3: gtk
+webkitgtk-6.0: gtk
+webkit2gtk (legacy): gtk
+libwebkit: webkit
+gcc: build-tools
+pkg-config: build-tools
+npm: frontend
+docker: optional
+upx: other

@@ -1,0 +1,31 @@
+{
+  "afterFlush": [
+    "Shift+A"
+  ],
+  "beforeStart": [],
+  "calls": [
+    "shortcut.register(0, \"Shift+A\")",
+    "shortcut.register(1, \"Shift+B\")",
+    "shortcut.register(3, \"Shift+D\")",
+    "shortcut.register(4, \"Shift+D\")",
+    "shortcut.unregister(4)",
+    "shortcut.unregisterAll()"
+  ],
+  "errors": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "failed to register global shortcut \"Shift+D\": taken",
+    "",
+    "os",
+    "os"
+  ],
+  "fired": "a",
+  "registeredAfterFailedUnregister": false,
+  "remaining": [],
+  "reports": [
+    "error: failed to register global shortcut \"Shift+B\": taken"
+  ]
+}

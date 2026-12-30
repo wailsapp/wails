@@ -36,6 +36,39 @@ MSIX memerlukan `makeappx.exe` (Windows SDK) atau alat MSIX mandiri. Taskfile Wi
 
 @end
 
+## Opsi Penginstal
+
+Proyek Wake mengatur opsi penginstal di `wails.yaml`, atau pada tahap Deploy di Constructor:
+
+```yaml
+packages:
+  nsis:
+    install_scope: user        # machine or user
+    language: Welsh            # one of NSIS's language files
+    license: build/eula.txt    # a .txt or .rtf that has to be accepted
+    install_directory: Acme\Notes # under Program Files, or the user's Programs folder
+    shortcuts: start_menu      # both, start_menu, desktop or none
+    compression: lzma          # zlib, bzip2 or lzma
+    webview2: skip             # install or skip
+```
+
+## Nilai Default untuk Setiap Proyek
+
+Nilai yang tidak ditentukan oleh proyek berasal dari `~/.config/wails/defaults.yaml`, sedangkan nilai yang ditetapkan oleh proyek akan digunakan, termasuk nilai kosong. Bagian `targets` dalam file tersebut memiliki satu blok untuk setiap format, serta `linux` untuk pengaturan yang digunakan bersama oleh semua paket Linux:
+
+```yaml
+targets:
+  nsis:
+    install_scope: user
+    language: Welsh
+  dmg:
+    window_width: 640
+  linux:
+    maintainer: Ada <ada@example.com>
+```
+
+`wails3 build --plan --json` menunjukkan asal setiap nilai: `origins` milik suatu operasi mencantumkan file default untuk nilai yang diambil darinya. Jalur dalam file default harus berupa jalur lengkap. Rahasia tidak disimpan di sini. Kata sandi penandatanganan tetap disimpan di keychain atau variabel lingkungan.
+
 ## Menyesuaikan Penginstal
 
 Konfigurasi NSIS berada di `build/windows/nsis/project.nsi`. Edit file ini untuk menyesuaikan:

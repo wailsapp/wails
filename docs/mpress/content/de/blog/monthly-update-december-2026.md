@@ -37,7 +37,7 @@ Damit erstellen Sie eine native Desktop-Anwendung vollständig in Go, ohne Web-F
 
 Hier sehen Sie `wails3 setup`, neu umgesetzt mit dem Toolkit. Er hat dieselben Schritte, Texte und dasselbe Verhalten wie der Web-Assistent, nur nativ gezeichnet:
 
-@image{light="/assets/screenshots/gpu-ui/setup-welcome-light.png" dark="/assets/screenshots/gpu-ui/setup-welcome-dark.png" alt="Der Willkommensschritt des wails3-Einrichtungsassistenten, gezeichnet vom GPU-UI-Toolkit, mit dem Wails-Logo, einer Schaltfläche „Let's Start“ und einer Seitenleiste mit den sieben Einrichtungsphasen." expand}
+@image{light="/assets/screenshots/fluidui/setup-welcome-light.png" dark="/assets/screenshots/fluidui/setup-welcome-dark.png" alt="Der Willkommensschritt des wails3-Einrichtungsassistenten, gezeichnet vom FluidUI-Toolkit, mit dem Wails-Logo, einer Schaltfläche „Let's Start“ und einer Seitenleiste mit den sieben Einrichtungsphasen." expand}
 
 *Die API ist so flexibel, dass Ihre GPU-Apps genau wie Ihre Web-Apps aussehen können.*
 

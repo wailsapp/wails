@@ -567,6 +567,15 @@ Disables the webview's drag and drop functionality.
 
 It can be used to prevent accidental opening of dragged in files in the webview, when there is no need for drag and drop.
 
+If you need file drops, set `EnableFileDrop` to `true` and leave `DisableWebViewDrop` as `false`. Setting both to `true`
+behaves differently on each platform:
+
+| Platform | File drops              | HTML drag and drop in the page                                    |
+| -------- | ----------------------- | ----------------------------------------------------------------- |
+| Linux    | File paths are returned | Works, but dropped files do not trigger the page's `drop` event   |
+| macOS    | File paths are returned | Disabled                                                          |
+| Windows  | May not be returned     | May not work                                                      |
+
 Name: DisableWebViewDrop<br/>
 Type: `bool`<br/>
 Default: `false`

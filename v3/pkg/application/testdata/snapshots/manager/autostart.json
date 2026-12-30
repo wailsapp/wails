@@ -1,0 +1,8 @@
+[
+  "autostart.enable({\"Identifier\":\"\",\"Arguments\":null})",
+  "autostart.enable({\"Identifier\":\"id\",\"Arguments\":[\"-x\"]})",
+  "autostart.disable()",
+  "autostart.status()",
+  "autostart.status()",
+  "autostart.status()"
+]

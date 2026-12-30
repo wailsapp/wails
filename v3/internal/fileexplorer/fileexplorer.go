@@ -47,15 +47,30 @@ func OpenFileManager(path string, selectFile bool) error {
 		return fmt.Errorf("failed to determine the file explorer binary: %w", err)
 	}
 
-	cmd := exec.CommandContext(ctx, explorerBin, explorerArgs...)
+	// Not tied to ctx: a file manager such as Dolphin may be the window itself and keep
+	// running, and it must not be killed when the lookup's time is up.
+	cmd := exec.Command(explorerBin, explorerArgs...)
 	cmd.SysProcAttr = sysProcAttr(path, selectFile)
 	cmd.Stdout = nil
 	cmd.Stderr = nil
 
-	if err := cmd.Run(); err != nil {
-		if !ignoreExitCode {
+	if err := cmd.Start(); err != nil {
+		return fmt.Errorf("failed to open the file explorer: %w", err)
+	}
+	exited := make(chan error, 1)
+	go func() { exited <- cmd.Wait() }()
+	select {
+	case err := <-exited:
+		if err != nil && !ignoreExitCode {
 			return fmt.Errorf("failed to open the file explorer: %w", err)
 		}
+	case <-time.After(launchGrace):
+		// Still running: the file manager's own window. It is left open, and the
+		// goroutine above reaps it when it closes.
 	}
 	return nil
 }
+
+// launchGrace is how long a launcher has to fail before a still-running file manager is
+// taken to be its open window.
+const launchGrace = 3 * time.Second

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "welcome",
+    "title": "Welcome",
+    "body": "Everything you can see here is two files.\n\nviews/notes.view.json is the layout, and views/notes.go is the state and the actions. Open the project in Constructor and turn on Connections to see the lines between them.\n\nChange a note and press Save. It lands in notes.json in your configuration folder, so it is still here tomorrow.",
+    "edited": "2026-11-07T09:30:00Z"
+  },
+  {
+    "id": "market",
+    "title": "Saturday market",
+    "body": "Sourdough, two lemons, the good butter.\nAsk about the plum jam from last month.\nBring the big bag this time.",
+    "edited": "2026-11-06T17:12:00Z"
+  },
+  {
+    "id": "ideas",
+    "title": "Ideas for the shed",
+    "body": "A fold-down bench along the north wall.\nHooks for the long tools, a shelf for paint.\nMeasure the door before buying anything wider than 80 cm.",
+    "edited": "2026-11-04T08:05:00Z"
+  },
+  {
+    "id": "reading",
+    "title": "Reading list",
+    "body": "The one about lighthouses.\nThe Hebridean travel journal that Sam recommended.\nSomething short for the train on Thursday.",
+    "edited": "2026-10-29T20:41:00Z"
+  },
+  {
+    "id": "recipe",
+    "title": "Leek and potato soup",
+    "body": "Three leeks, two potatoes, a stick of celery.\nSoften slowly in butter, twenty minutes, then stock.\nBlend half and keep the rest chunky.",
+    "edited": "2026-10-18T12:15:00Z"
+  },
+  {
+    "id": "trip",
+    "title": "Packing for Skye",
+    "body": "Waterproofs, whatever the forecast says.\nHead torch, flask, the paper map.\nBook the ferry back before the weekend.",
+    "edited": "2026-10-02T19:03:00Z"
+  }
+]

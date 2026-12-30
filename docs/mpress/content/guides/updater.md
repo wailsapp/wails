@@ -61,7 +61,7 @@ That opens the framework's update window, checks GitHub, downloads the platform 
 | `ready` | Update staged; call `Restart` to apply |
 | `error` | Any prior step failed |
 
-You can read the current state with `app.Updater.State()` at any time. Every transition also emits a Wails event (see [Events](#events)).
+You can read the current state with `app.Updater.State()` at any time. Every transition also emits a Wails event (see [Events](#events)). A `Check` that runs beside a download, or while an update is `ready`, does not change the state: its result is what it returns, and the event it emits.
 
 `Restart` waits for the helper to reach `application.New` before asking the running app to quit. The default startup timeout is 30 seconds. If your app performs lengthy initialization before `application.New`, set `Config.HelperReadyTimeout` to a longer duration, such as `time.Minute`. Zero selects the default; negative durations are rejected. If startup times out, `Restart` returns `updater.ErrHelperNotReady` and keeps the running app open.
 
@@ -281,7 +281,7 @@ Archives carrying more than one top-level entry are rejected: the framework swap
 
 ## The default window
 
-`app.Updater.CheckAndInstall(ctx)` opens a 520×540 framework-owned window with:
+`app.Updater.CheckAndInstall(ctx)` opens a framework-owned window. It is small while it checks and grows to 520×540 when there is an update to show, with:
 
 - A state-driven hero icon (blue ↓ for available/downloading, green ✓ for ready/up-to-date, red ! for error)
 - A version pill: `v1.0.0 → v2.0.1 · 8.8 MB`
@@ -567,7 +567,7 @@ Page-side (page → host) — your code subscribes if you write a custom templat
 | `CurrentVersion() string` | The version passed to `Init` |
 | `Check(ctx) (*Release, error)` | Walk the provider chain. `(rel, nil)` = found, `(nil, nil)` = up-to-date, `(nil, err)` = all failed |
 | `DownloadAndInstall(ctx) error` | Stream, verify, extract (if archive), stage. Requires prior `Check` |
-| `CheckAndInstall(ctx) error` | Convenience: open window, `Check`, then `DownloadAndInstall` if found |
+| `CheckAndInstall(ctx) error` | Convenience: open window, `Check`, then `DownloadAndInstall` if found. During a download it shows the window that has the download instead, and returns `ErrDownloadInProgress` |
 | `Restart(ctx) error` | Spawn the helper, call `Host.Quit`, leave; helper swaps + relaunches |
 | `DownloadedPath() string` | Where the staged update lives on disk, or `""` if none |
 | `SkipVersion(v string)` | Record `v` as skipped; subsequent `Check`s treat it as up-to-date |
@@ -581,7 +581,7 @@ Page-side (page → host) — your code subscribes if you write a custom templat
 | `ErrAlreadyConfigured` | `Init` after first success |
 | `ErrNotConfigured` | Any operation before `Init` |
 | `ErrNoPendingRelease` | `DownloadAndInstall` without prior `Check` |
-| `ErrDownloadInProgress` | `DownloadAndInstall` called while another is running |
+| `ErrDownloadInProgress` | `DownloadAndInstall` or `CheckAndInstall` called while a download is running |
 | `ErrNotReady` | `Restart` with no staged update |
 
 ## How the swap works

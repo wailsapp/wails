@@ -5,11 +5,6 @@ slug: "guides/mcp-service"
 sourcePath: "guides/mcp-service.md"
 ---
 
-@note{type="caution" title="Recurso experimental"}
-O servidor MCP integrado é experimental, e a API pode mudar em versões futuras.
-
-@end
-
 O Wails v3 tem um servidor integrado do [Model Context Protocol](https://modelcontextprotocol.io) (MCP) que permite que agentes de LLM — Claude Code, assistentes de IDE ou qualquer cliente MCP — inspecionem, testem e controlem um aplicativo Wails **em execução**.
 
 Para automatizar o ciclo de vida do projeto, use o servidor separado da CLI `wails3 mcp`. Ele permite que os agentes inspecionem e inicializem projetos, executem diagnósticos, iniciem compilações e tarefas de desenvolvimento, gerem bindings, executem tarefas nomeadas do Taskfile e obtenham uma quantidade limitada de saída das tarefas. Por padrão, o servidor da CLI fica restrito ao diretório atual e não permite a execução arbitrária de comandos do shell. Consulte a [documentação do MCP da CLI](/guides/cli/#mcp) para obter detalhes sobre transporte, autenticação e ferramentas.
@@ -265,4 +260,4 @@ Em seguida, conecte o Claude Code ou qualquer cliente MCP a `http://127.0.0.1:90
 
 ## Feedback
 
-O servidor MCP integrado é um experimento, e seu feedback definirá os próximos passos. Se você testá-lo, gostaríamos de saber qual cliente e quais ferramentas usou, o que esperava e o que realmente aconteceu, além de saber se permitir que um agente controlasse sua aplicação foi útil — os relatos mais úteis informam exatamente o que foi executado. Conte-nos na [discussão de feedback sobre o servidor MCP](https://github.com/wailsapp/wails/discussions/5692).
+Gostaríamos muito de receber seu feedback sobre o servidor MCP integrado. Se você experimentá-lo, conte-nos qual cliente e quais ferramentas usou, o que esperava e o que realmente aconteceu, e se permitir que um agente controlasse seu aplicativo foi útil — os relatos mais úteis dizem exatamente o que foi executado. Conte-nos na [discussão sobre feedback do servidor MCP](https://github.com/wailsapp/wails/discussions/5692).

@@ -1,0 +1,89 @@
+// Package views holds the application's views and the state behind them.
+//
+// preferences.view.json pairs with type Preferences. Exported fluidui.Property fields
+// can be bound, and exported func() error methods can be used as actions. Edit
+// the layout with wails3 edit; wails3 edit sync keeps views_gen.go up to date.
+package views
+
+import (
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io/fs"
+	"os"
+	"path/filepath"
+
+	"github.com/wailsapp/wails/v3/pkg/fluidui"
+)
+
+// Preferences is the state behind preferences.view.json.
+type Preferences struct {
+	Name    fluidui.Property[string]
+	Updates fluidui.Property[bool]
+	// Appearance is "system", "light" or "dark".
+	Appearance fluidui.Property[string]
+	Status     fluidui.Property[string]
+}
+
+type savedPreferences struct {
+	Name       string `json:"name"`
+	Updates    bool   `json:"updates"`
+	Appearance string `json:"appearance"`
+}
+
+func preferencesPath() (string, error) {
+	directory, err := os.UserConfigDir()
+	if err != nil {
+		return "", err
+	}
+	return filepath.Join(directory, "{{.BinaryName}}", "preferences.json"), nil
+}
+
+// Open restores saved preferences. A first run has nothing to restore.
+func (p *Preferences) Open() error {
+	p.Status.Set("Not saved yet")
+	p.Appearance.Set("system") // until the person chooses, the window follows the desktop
+	path, err := preferencesPath()
+	if err != nil {
+		return err
+	}
+	data, err := os.ReadFile(path)
+	if errors.Is(err, fs.ErrNotExist) {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	var saved savedPreferences
+	if err := json.Unmarshal(data, &saved); err != nil {
+		return fmt.Errorf("read %s: %w", path, err)
+	}
+	p.Name.Set(saved.Name)
+	p.Updates.Set(saved.Updates)
+	if saved.Appearance != "" {
+		p.Appearance.Set(saved.Appearance)
+	}
+	p.Status.Set("Loaded your saved preferences")
+	return nil
+}
+
+// Save writes the preferences to the user's configuration directory.
+func (p *Preferences) Save() error {
+	path, err := preferencesPath()
+	if err != nil {
+		return err
+	}
+	data, err := json.MarshalIndent(savedPreferences{p.Name.Get(), p.Updates.Get(), p.Appearance.Get()}, "", "  ")
+	if err != nil {
+		return err
+	}
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		return err
+	}
+	if err := os.WriteFile(path, data, 0o644); err != nil {
+		p.Status.Set("Save failed: " + err.Error())
+		return err
+	}
+	p.Status.Set("Saved")
+	return nil
+}

@@ -1,0 +1,10 @@
+ok=false
+  *Android SDK = "Not found. Set ANDROID_HOME (install via Android Studio or the command-line tools)."
+  docker = "*Not installed (optional - for cross-compilation)"
+  gcc = "12.9"
+  gtk3 (legacy) = "[Optional] not installed. Install with: sudo apt install libgtk-3-dev"
+  gtk4 = "not installed. Install with: sudo apt install libgtk-4-dev"
+  npm = ""
+  pkg-config = "1.8"
+  webkit2gtk (legacy) = "[Optional] not installed. Install with: sudo apt install libwebkit2gtk-4.1-dev"
+  webkitgtk-6.0 = "not installed. Install with: sudo apt install libwebkitgtk-6.0-dev"

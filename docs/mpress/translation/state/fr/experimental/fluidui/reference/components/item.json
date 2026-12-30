@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "9a4b610c5800b12592ff",
+  "sourceFile": "experimental/fluidui/reference/components/item.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "fr",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "732831dee7586347aa8c7b2861b27f0f369783ee8cda63c1cfe215be8cd31b2d",
+      "machineHash": "732831dee7586347aa8c7b2861b27f0f369783ee8cda63c1cfe215be8cd31b2d",
+      "machineText": "Exemple",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:11:54Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "eba508374ca41fdc146a8f30fa3b6ec785e7fc2a8155cb7ae10111e9118747b6",
+      "machineHash": "eba508374ca41fdc146a8f30fa3b6ec785e7fc2a8155cb7ae10111e9118747b6",
+      "machineText": "Voici le code qui a généré l’image ci-dessus. Il renvoie un `Element`, que vous pouvez placer partout où l’arborescence d’une fenêtre accepte ce type d’élément.",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:11:54Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:11:54Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "bc52faefd3d5c064a8551ae5c55fb9395cd2933c9e8774c582d00f4a0644cdfd",
+      "targetHash": "bc52faefd3d5c064a8551ae5c55fb9395cd2933c9e8774c582d00f4a0644cdfd",
+      "machineHash": "bc52faefd3d5c064a8551ae5c55fb9395cd2933c9e8774c582d00f4a0644cdfd",
+      "machineText": "NewItem",
+      "status": "machine-translated",
+      "sourcePreview": "NewItem",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:11:54Z"
+    },
+    "b0005-heading-01": {
+      "sourceHash": "1429ac6416b1ae7df25dda299d0ae0c5ca89a57330fec0d58c9851a3f316b87d",
+      "targetHash": "1429ac6416b1ae7df25dda299d0ae0c5ca89a57330fec0d58c9851a3f316b87d",
+      "machineHash": "1429ac6416b1ae7df25dda299d0ae0c5ca89a57330fec0d58c9851a3f316b87d",
+      "machineText": "ItemProps",
+      "status": "machine-translated",
+      "sourcePreview": "ItemProps",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:11:54Z"
+    },
+    "b0006-text-01": {
+      "sourceHash": "8be8cc15c161137edebae1d6eb29dc31a12ea19111a38049f8d94ff0591db86e",
+      "targetHash": "282aea95ae2d264aa53880424389091084b517b0759058c3121dc8a582b69759",
+      "machineHash": "282aea95ae2d264aa53880424389091084b517b0759058c3121dc8a582b69759",
+      "machineText": "Pour consulter cette API dans un terminal, exécutez `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewItem` avec l’un des noms ci-dessus.",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewItem`, with …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:11:54Z"
+    },
+    "fm-description": {
+      "sourceHash": "eea7906f60b2e6efc1fb0051d787ce659e116a2e25c611628831cd022af6c5b1",
+      "targetHash": "048e649e19a84837544399f2e2e8efcaad21885ae1757cca26a719b218c43d35",
+      "machineHash": "048e649e19a84837544399f2e2e8efcaad21885ae1757cca26a719b218c43d35",
+      "machineText": "Un élément correspond à une ligne d’une liste : une icône, un titre et une description. Utilisez-le pour les paramètres, les résultats de recherche et toute liste dans laquelle chaque entrée nomme quelque chose.",
+      "status": "machine-translated",
+      "sourcePreview": "An item is one row of a list: an icon, a title and a description. Use it for settings, search result…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:11:54Z"
+    },
+    "fm-title": {
+      "sourceHash": "652bcc3a478428893cc505ae19f847b49be52f861bedc64bb192ceed409fa733",
+      "targetHash": "494ab22e997c37776ba2898505c60d90401d71d325dd0cf00610177dce61637f",
+      "machineHash": "494ab22e997c37776ba2898505c60d90401d71d325dd0cf00610177dce61637f",
+      "machineText": "Élément",
+      "status": "machine-translated",
+      "sourcePreview": "Item",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:11:54Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "66605bf65de2298580b24dc4eb6d6e327447ab92b4a3b9b01f2fc7091e753810",
+      "targetHash": "5def6690c7c2e251e0db58a17fc89784f357d42a34d4971508afd1d8b3682846",
+      "machineHash": "5def6690c7c2e251e0db58a17fc89784f357d42a34d4971508afd1d8b3682846",
+      "machineText": "Deux lignes de liste : Documentation avec une icône et un contour, et Notes de version sans icône ni contour",
+      "status": "machine-translated",
+      "sourcePreview": "Two list rows: Documentation with an icon and an outline, and Release notes with no icon and no outl…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:11:54Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "66605bf65de2298580b24dc4eb6d6e327447ab92b4a3b9b01f2fc7091e753810",
+      "targetHash": "5def6690c7c2e251e0db58a17fc89784f357d42a34d4971508afd1d8b3682846",
+      "machineHash": "5def6690c7c2e251e0db58a17fc89784f357d42a34d4971508afd1d8b3682846",
+      "machineText": "Deux lignes de liste : Documentation avec une icône et un contour, et Notes de version sans icône ni contour",
+      "status": "machine-translated",
+      "sourcePreview": "Two list rows: Documentation with an icon and an outline, and Release notes with no icon and no outl…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:11:54Z"
+    }
+  }
+}
