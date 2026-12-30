@@ -366,7 +366,6 @@ func (ui *UI) commitTreeEdit(staged *UI, removed map[string]bool, definitions, p
 		ui.focused, ui.focusVisible = staged.focused, staged.focusVisible
 	}
 	ui.resumeEditing(typing)
-	ui.resumePress(press)
 	// Recompute only topology-derived state on retained components. Their
 	// configuration pointers and callback closures keep their original identity.
 	for _, w := range ui.widgets {
@@ -381,6 +380,7 @@ func (ui *UI) commitTreeEdit(staged *UI, removed map[string]bool, definitions, p
 	if ui.Viewport.W > 0 && ui.Viewport.H > 0 {
 		_ = ui.Layout(ui.Viewport) // Configuration and constraints were validated above.
 	}
+	ui.resumePress(press) // Needs the final bounds.
 	notifyRemoved(observers)
 }
 
@@ -553,6 +553,7 @@ type pressedControl struct {
 	kind    Kind
 	hovered bool
 	touch   *scrollTouch
+	drag    *dragSession // not started yet: a drag that has started holds no capture
 }
 
 // controlBeingPressed notes the pressed control an edit is about to remove. New data
@@ -563,7 +564,10 @@ func (ui *UI) controlBeingPressed(removed map[string]bool) *pressedControl {
 	if w == nil || !removed[w.ID] || !ui.pointerPressed || ui.resizing || !pressSurvivesReplace(w) {
 		return nil
 	}
-	return &pressedControl{id: w.ID, kind: w.Kind, hovered: ui.hover == w.ID, touch: ui.scrollTouch}
+	if ui.carouselDrag != nil && ui.carouselDrag.childCapture == w {
+		return nil // The press may be the start of a swipe, which follows the old widget.
+	}
+	return &pressedControl{id: w.ID, kind: w.Kind, hovered: ui.hover == w.ID, touch: ui.scrollTouch, drag: ui.drag}
 }
 
 // pressSurvivesReplace reports whether the capture is all there is to a press on w.
@@ -582,15 +586,18 @@ func pressSurvivesReplace(w *Widget) bool {
 // resumePress gives the press back, if the control returned as the same kind and can
 // still be used.
 func (ui *UI) resumePress(press *pressedControl) {
-	if press == nil {
+	if press == nil || ui.captured != "" {
 		return
 	}
 	w := ui.byID[press.id]
-	if w == nil || w.Kind != press.kind || !pressSurvivesReplace(w) || !ui.enabled(w) {
+	if w == nil || w.Kind != press.kind || !pressSurvivesReplace(w) || !ui.enabled(w) || press.drag != nil && !w.Draggable {
 		return
 	}
 	ui.captured, ui.pointerPressed, ui.scrollTouch = w.ID, true, press.touch
-	if press.hovered {
+	if press.drag != nil {
+		ui.prepareDrag(w, press.drag.startX, press.drag.startY)
+	}
+	if press.hovered && ui.hit(ui.pointerX, ui.pointerY) == w {
 		ui.hover = w.ID
 	}
 }

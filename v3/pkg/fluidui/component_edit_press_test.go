@@ -96,6 +96,34 @@ func TestReplaceKeepsThePressedControl(t *testing.T) {
 			t.Fatalf("value %v, want 100", value)
 		}
 	})
+	t.Run("a drag can still start", func(t *testing.T) {
+		draggable := func() []*Widget {
+			widgets := row(ButtonKind, 10, false)
+			widgets[1].Draggable = true
+			return widgets
+		}
+		app := fixture(t, ButtonKind)
+		replace(t, app, draggable())
+		app.PointerDown(x, y)
+		replace(t, app, draggable())
+		app.PointerMove(x+10, y)
+		if drag, ok := app.DragState(); !ok || drag.Source != "open" || drag.StartX != x {
+			t.Fatalf("drag %+v, %v", drag, ok)
+		}
+		app.PointerUp(x+10, y)
+		if clicks != 0 {
+			t.Fatalf("%d clicks, want 0", clicks)
+		}
+	})
+	t.Run("a control that moved away is not hovered", func(t *testing.T) {
+		app := fixture(t, ButtonKind)
+		app.PointerMove(x, y)
+		app.PointerDown(x, y)
+		replace(t, app, row(ButtonKind, 180, false))
+		if app.hover != "" {
+			t.Fatalf("hovered %q", app.hover)
+		}
+	})
 	for name, test := range map[string]struct {
 		widgets  []*Widget
 		releaseX float64
@@ -116,6 +144,26 @@ func TestReplaceKeepsThePressedControl(t *testing.T) {
 			}
 		})
 	}
+	t.Run("no click from a swipe in a carousel", func(t *testing.T) {
+		app, button := carouselDragButtonFixture(t)
+		clicks = 0
+		app.PointerDown(200, 140)
+		if app.captured != button.ID {
+			t.Fatalf("captured %q", app.captured)
+		}
+		if err := app.Replace(button.ID, &Widget{Kind: ButtonKind, Bounds: button.Bounds, Flex: button.Flex, OnEvent: func(e Event) {
+			if e.Type == Click {
+				clicks++
+			}
+		}}); err != nil {
+			t.Fatal(err)
+		}
+		app.PointerMove(150, 140)
+		app.PointerUp(150, 140)
+		if clicks != 0 {
+			t.Fatalf("%d clicks, want 0", clicks)
+		}
+	})
 	t.Run("no date from a new calendar", func(t *testing.T) {
 		app := NewUI()
 		calendar := func() *Widget {
