@@ -186,6 +186,8 @@ func TestLinuxPackageDesktopEntryStartsInstalledProgram(t *testing.T) {
 		"quoted":              {"[Desktop Entry]\nExec=\"/usr/local/bin/example\" %u\n", "Exec=\"/usr/bin/example\" %u", 0o644},
 		"quoted with a space": {"[Desktop Entry]\nExec=\"/usr/local/bin/example helper\" %u\n", "Exec=\"/usr/local/bin/example helper\" %u", 0o644},
 		"another program":     {"[Desktop Entry]\nExec=/usr/local/bin/example-launcher %u\n", "Exec=/usr/local/bin/example-launcher %u", 0o644},
+		"TryExec":             {"[Desktop Entry]\nTryExec=/usr/local/bin/example\nExec=example\n", "TryExec=/usr/bin/example", 0o644},
+		"TryExec with spaces": {"[Desktop Entry]\nTryExec=/usr/local/bin/example helper\nExec=example\n", "TryExec=/usr/local/bin/example helper", 0o644},
 	} {
 		t.Run(name, func(t *testing.T) {
 			handler, spec := linuxPackageFixture(t)

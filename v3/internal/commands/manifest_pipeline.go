@@ -2521,8 +2521,11 @@ func updateDesktopProgramPath(path, binaryName string) error {
 	}
 	// In quotes, a space is part of the path, so the name must end at the quote.
 	name := regexp.QuoteMeta(binaryName)
-	pattern := regexp.MustCompile(`(?m)^((?:Try)?Exec[ \t]*=[ \t]*)(?:(")/usr/local/bin/(` + name + `")|/usr/local/bin/(` + name + `))(\s|$)`)
-	updated := pattern.ReplaceAll(data, []byte("${1}${2}/usr/bin/${3}${4}${5}"))
+	exec := regexp.MustCompile(`(?m)^(Exec[ \t]*=[ \t]*)(?:(")/usr/local/bin/(` + name + `")|/usr/local/bin/(` + name + `))(\s|$)`)
+	updated := exec.ReplaceAll(data, []byte("${1}${2}/usr/bin/${3}${4}${5}"))
+	// TryExec has no quotes or arguments: the whole value is the path.
+	tryExec := regexp.MustCompile(`(?m)^(TryExec[ \t]*=[ \t]*)/usr/local/bin/(` + name + `[ \t\r]*)$`)
+	updated = tryExec.ReplaceAll(updated, []byte("${1}/usr/bin/${2}"))
 	if bytes.Equal(data, updated) {
 		return nil
 	}
