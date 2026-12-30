@@ -28,6 +28,14 @@ _/
 
 ## [Unreleased]
 
+## v3.3.0-nightly.20261230 - 2026-12-30
+
+## Fixed
+- FluidUI: less repeated work when measuring mixed-script text, and no needless reallocation after a busy frame. in [PR](https://github.com/wailsapp/wails/pull/6915) by @taliesin-ai
+- keep virtual file names inside the given path, and don't truncate feature numbers in [PR](https://github.com/wailsapp/wails/pull/6917) by @taliesin-ai
+- FluidUI PDF viewer: fixed replacement characters in place of punctuation, and wrong spacing between words and letters. in [PR](https://github.com/wailsapp/wails/pull/6924) by @taliesin-ai
+- FluidUI component gallery: fixed a crash when editing the Inline record example. in [PR](https://github.com/wailsapp/wails/pull/6925) by @taliesin-ai
+
 ## v3.3.0-nightly.20261228 - 2026-12-28
 
 ## Breaking Changes
