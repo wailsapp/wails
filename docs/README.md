@@ -19,11 +19,11 @@ links to this guide through **Contributing → Documentation** in its sidebar.
 
 ## Preview and validate
 
-Install the [pinned M-Press v1.0.38 release](https://github.com/leaanthony/mpress/releases/tag/v1.0.38)
+Install the [pinned M-Press v1.0.40 release](https://github.com/leaanthony/mpress/releases/tag/v1.0.40)
 from a release archive, or use Go:
 
 ```sh
-go install github.com/leaanthony/mpress/cmd/mpress@v1.0.38
+go install github.com/leaanthony/mpress/cmd/mpress@v1.0.40
 ```
 
 From the repository root:
