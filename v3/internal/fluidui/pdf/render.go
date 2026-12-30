@@ -718,8 +718,13 @@ func (r *renderer) advanceText(width float64, space bool) {
 	if space {
 		advance += r.state.wordSpacing * r.state.hScale
 	}
-	r.text.matrix.e += advance * r.text.matrix.a
-	r.text.matrix.f += advance * r.text.matrix.b
+	r.moveAlongText(advance)
+}
+
+// moveAlongText moves the text position along the baseline, in text space units.
+func (r *renderer) moveAlongText(x float64) {
+	r.text.matrix.e += x * r.text.matrix.a
+	r.text.matrix.f += x * r.text.matrix.b
 }
 
 func (r *renderer) showArray(items []*Object) {
@@ -731,7 +736,7 @@ func (r *renderer) showArray(items []*Object) {
 		case objString:
 			r.drawText(item.data)
 		case objNumber:
-			r.advanceText(-item.num/1000*r.state.fontSize, false)
+			r.moveAlongText(-item.num / 1000 * r.state.fontSize * r.state.hScale)
 		}
 	}
 }
