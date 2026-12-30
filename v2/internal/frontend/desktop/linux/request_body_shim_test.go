@@ -34,7 +34,11 @@ class ProgressEvent extends Event {}
 function setup(foreign) {
  const env = {sent: [], fetched: null};
  env.XHR = class extends EventTarget {
-  open(method) { this.method = method; this.headers = {}; }
+  open(method) {
+   if (method === 'TRACE') throw new DOMException('forbidden method', 'SecurityError');
+   this.method = method; this.headers = {};
+   if (this.onreadystatechange) this.onreadystatechange();
+  }
   setRequestHeader(name, value) { this.headers[name] = value; }
   send(body) { env.sent.push({body, headers: this.headers}); }
   abort() {}
@@ -157,6 +161,52 @@ const cases = {
   assert.equal(env.sent.length, 0);
   assert.deepEqual(events, ['abort', 'loadend']);
  },
+ async 'aborted fetch does not read the body'(env) {
+  const body = blob();
+  await env.window.fetch('/upload', {method: 'POST', body, signal: AbortSignal.abort()});
+  assert.ok(env.fetched.input.signal.aborted);
+  assert.equal(Object.prototype.toString.call(env.body()), '[object Blob]');
+ },
+ async 'fetch keeps the referrer and its policy'(env) {
+  await env.window.fetch('/upload', {method: 'POST', body: blob(), referrer: '', referrerPolicy: 'no-referrer'});
+  const outgoing = env.outgoing();
+  assert.equal(outgoing.referrer, '');
+  assert.equal(outgoing.referrerPolicy, 'no-referrer');
+ },
+ async 'XHR send from inside open'(env) {
+  const xhr = new env.XHR();
+  xhr.onreadystatechange = () => xhr.send(blob());
+  xhr.open('POST', '/upload');
+  await tick();
+  assert.equal(env.sent.length, 1);
+  buffered(env.sent[0].body);
+ },
+ async 'XHR failed open keeps the pending send'(env) {
+  const xhr = new env.XHR();
+  xhr.open('POST', '/upload');
+  xhr.send(blob());
+  assert.throws(() => xhr.open('TRACE', '/upload'), {name: 'SecurityError'});
+  await tick();
+  assert.equal(env.sent.length, 1);
+ },
+ async 'XHR headers are closed while reading'(env) {
+  const xhr = new env.XHR();
+  xhr.open('POST', '/upload');
+  xhr.send(blob());
+  assert.throws(() => xhr.setRequestHeader('x-late', '1'), {name: 'InvalidStateError'});
+  await tick();
+  assert.ok(!('x-late' in env.sent[0].headers));
+ },
+ async 'XHR send after abort sends only the new body'(env) {
+  const xhr = new env.XHR();
+  xhr.open('POST', '/upload');
+  xhr.send(new Blob(['old']));
+  xhr.abort();
+  xhr.send(new Blob(['new']));
+  await tick();
+  assert.equal(env.sent.length, 1);
+  assert.equal(text(env.sent[0].body), 'new');
+ },
  async 'synchronous XHR with a Blob throws'(env) {
   const xhr = new env.XHR();
   xhr.open('POST', '/upload', false);
@@ -172,6 +222,8 @@ const cases = {
 
 (async () => {
  let failed = false;
+ // A case that never settles lets node exit without reaching process.exit.
+ process.exitCode = 1;
  for (const foreign of [false, true]) {
   for (const [name, run] of Object.entries(cases)) {
    try {
