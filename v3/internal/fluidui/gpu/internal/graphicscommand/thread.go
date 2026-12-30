@@ -48,7 +48,8 @@ func runOnRenderThread(f func(), sync bool) {
 
 // Terminate must run after command production has stopped and before destroying
 // the native graphics context. It waits for queued callbacks, optionally drains
-// failed-frame storage, and preserves the first rendering error.
+// failed-frame storage, and preserves the first rendering error. Without an error the
+// queue can go on afterwards.
 func Terminate(graphicsDriver graphicsdriver.Graphics) error {
 	return theCommandQueueManager.terminate(graphicsDriver)
 }

@@ -70,6 +70,9 @@ func (g *GoTextFaceSource) GlyphSupport(gid uint32) (renderable, colored bool) {
 		if _, ok := data.Paint.(tables.PaintColrLayersResolved); ok {
 			return true, true
 		}
+		if g.colrV1Tree(font.GID(gid), data.Paint) != nil {
+			return true, true
+		}
 		if svg, ok := g.f.GlyphDataSVG(font.GID(gid)); ok && len(svg.Source) > 0 {
 			return true, true
 		}
@@ -199,8 +202,9 @@ func (f *FallbackFace) shape(value string) *fallbackLine {
 	for _, i := range appendL2VisualOrder(nil, fallbackLevels(runes, inputs, f.primary.Direction)) {
 		run := inputs[i]
 		out := run.shape()
-		line.runs = append(line.runs, fallbackRun{face: run.face, value: goTextOutputCacheValue{outputs: []shaping.Output{out}}})
+		line.runs = append(line.runs, fallbackRun{face: run.face, value: goTextOutputCacheValue{outputs: []shaping.Output{out}, width: out.Advance}})
 		line.value.outputs = append(line.value.outputs, out)
+		line.value.width += out.Advance
 	}
 	return line
 }

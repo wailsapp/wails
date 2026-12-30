@@ -22,6 +22,15 @@ const (
 	StateError        State = "error"
 )
 
+// inDownload tells whether an update is on its way, or here and waiting for the restart.
+func (s State) inDownload() bool {
+	switch s {
+	case StateDownloading, StateVerifying, StateInstalling, StateReady:
+		return true
+	}
+	return false
+}
+
 // Stage describes which phase of the update flow produced an error.
 type Stage string
 

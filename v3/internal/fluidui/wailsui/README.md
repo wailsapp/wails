@@ -78,12 +78,13 @@ read may dispatch GTK events while waiting for a native response; the host block
 renderer reentry across all windows and defers teardown until the current update
 returns. Linux windows reuse one display-owned GL context and one Ebitengine
 device/atlas. Each window owns its game context, input queue, render targets and
-session. Closing one window drains its work without terminating the shared
-renderer; the last renderer performs final termination. Windows and macOS use the
-same shared-device rule with separate swapchains or Metal layers. Native dialogs
-can pump events, so all platforms defer cross-window rendering and teardown while
-a frame is active. Ebitengine cannot restart after final termination,
-so applications that keep running must retain a GPU window until GPU work ends.
+session. Closing a window drains its work without terminating the shared
+renderer. That stays when the last window closes, so an application that keeps
+running can open another later. Windows and macOS use the same shared-device rule
+with separate swapchains or Metal layers. Native dialogs can pump events, so all
+platforms defer cross-window rendering and teardown while a frame is active. After
+a rendering error the renderer ends with the last window, and Ebitengine cannot
+restart in that process.
 
 On Windows and macOS, `Session.DragDrop` uses captured native pointer events and
 window-server hit testing. Cross-window destinations receive logical coordinates;
@@ -157,7 +158,7 @@ workflow and [host capabilities](../docs/host-capabilities.md) for evidence limi
 
 - Linux GTK4, macOS and Windows native attachment and multiple GPU windows are
   implemented and tested on their respective hosts. GTK3 legacy is unsupported.
-  GPU work cannot restart after the shared engine's final termination.
+  After a rendering error, GPU work cannot restart once every window has closed.
 - Linux framebuffer scale follows GTK's widget scale. Fractional desktop scaling
   and mixed-display transitions still need dedicated acceptance. AT-SPI publishes
   content-relative geometry when no reliable global origin is available; it does

@@ -84,9 +84,9 @@ func (g *HostedMetalGame) Close() error {
 	}
 	g.activate()
 	graphics := hostedMetal
-	last := g.close(graphics)
+	ended := g.close(graphics)
 	graphics.ReleaseWindow(g.backend.host.NativeWindow())
-	if last {
+	if ended {
 		hostedMetal = nil
 	}
 	return g.closeErr

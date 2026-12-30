@@ -91,6 +91,26 @@ func (d *runtimeDeployment) resolve(name string) (string, error) {
 	return filepath.Join(append([]string{d.root}, resolved...)...), nil
 }
 
+// realDirectories are those of the directories that exist, each by its place in the tree
+// and once: /lib is a link to /usr/lib on most systems, and libraries know only the latter.
+func (d *runtimeDeployment) realDirectories(names ...string) []string {
+	var found []string
+	for _, name := range names {
+		source, err := d.resolve(name)
+		if err != nil {
+			continue
+		}
+		relative, err := filepath.Rel(d.root, source)
+		if err != nil {
+			continue
+		}
+		if name = "/" + filepath.ToSlash(relative); !slices.Contains(found, name) {
+			found = append(found, name)
+		}
+	}
+	return found
+}
+
 func (d *runtimeDeployment) library(name string) (string, error) {
 	return d.libraryIn(name, d.dirs)
 }
@@ -298,7 +318,7 @@ func (d *runtimeDeployment) webKitHelpers(ctx context.Context) error {
 		bundle = "libwebkit2gtkinjectedbundle.so"
 	}
 	var helperDir string
-	for _, dir := range append([]string{"/usr/libexec", "/usr/lib"}, d.dirs...) {
+	for _, dir := range d.realDirectories(append([]string{"/usr/libexec", "/usr/lib"}, d.dirs...)...) {
 		candidate := path.Join(dir, version)
 		if _, err := d.resolve(path.Join(candidate, "WebKitWebProcess")); err == nil {
 			helperDir = candidate
@@ -324,7 +344,7 @@ func (d *runtimeDeployment) webKitHelpers(ctx context.Context) error {
 		roots = append(roots, source)
 	}
 	foundBundle := false
-	for _, dir := range d.dirs {
+	for _, dir := range d.realDirectories(d.dirs...) {
 		logical := path.Join(dir, version, "injected-bundle", bundle)
 		source, err := d.resolve(logical)
 		if err != nil {

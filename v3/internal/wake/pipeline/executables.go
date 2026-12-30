@@ -138,6 +138,21 @@ func planCompanions(plan *Plan, config manifest.Config, request Request, targets
 	return roots, binaries, nil
 }
 
+// windowSources is how each program of a Linux package that can open a window is compiled,
+// the application itself first.
+func windowSources(plan Plan, request Request, compiled []NodeKey) (sources []CompileSpec) {
+	if request.TargetOS != "linux" {
+		return nil
+	}
+	for _, key := range compiled {
+		if source, ok := plan.Nodes[key].Spec.(CompileSpec); ok && !source.Console {
+			source, _ = resolveCompileMode(source, request) // the build itself reports a mode that cannot be
+			sources = append(sources, source)
+		}
+	}
+	return sources
+}
+
 func publishCompanions(plan *Plan, config manifest.Config, request Request, multiTarget bool) error {
 	if len(config.Binaries) == 0 || request.Development {
 		return nil

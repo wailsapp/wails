@@ -29,6 +29,7 @@ Lihat bagian [Cara menambahkan proyek saya ke etalase](#cara-menambahkan-proyek-
 <a class="mpress-showcase-card" href="/community/showcase/mollywallet/"><img src="/assets/showcase-images/mollywallet.webp" alt="Tangkapan layar Molly Wallet" loading="lazy"><span>Molly Wallet</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/october/"><img src="/assets/showcase-images/october.webp" alt="Tangkapan layar October" loading="lazy"><span>October</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/optimus/"><img src="/assets/showcase-images/optimus.webp" alt="Tangkapan layar Optimus" loading="lazy"><span>Optimus</span></a>
+<a class="mpress-showcase-card" href="/community/showcase/clipsync/"><img src="/assets/showcase-images/clipsync-poster.png" alt="Demo ClipSync" loading="lazy"><span>ClipSync</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/portfall/"><img src="/assets/showcase-images/portfall.webp" alt="Tangkapan layar Portfall" loading="lazy"><span>Portfall</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/redisviewer/"><img src="/assets/showcase-images/redisviewer-overview1.webp" alt="Tangkapan layar Redis Viewer" loading="lazy"><span>Redis Viewer</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/resizem/"><img src="/assets/showcase-images/resizem.webp" alt="Tangkapan layar Resizem" loading="lazy"><span>Resizem</span></a>
@@ -41,6 +42,7 @@ Lihat bagian [Cara menambahkan proyek saya ke etalase](#cara-menambahkan-proyek-
 <a class="mpress-showcase-card" href="/community/showcase/wailsterm/"><img src="/assets/showcase-images/wailsterm.webp" alt="Tangkapan layar WailsTerm" loading="lazy"><span>WailsTerm</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/wally/"><img src="/assets/showcase-images/wally.webp" alt="Tangkapan layar Wally" loading="lazy"><span>Wally</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/warmine/"><img src="/assets/showcase-images/warmine1.png" alt="Tangkapan layar WarMine" loading="lazy"><span>WarMine</span></a>
+<a class="mpress-showcase-card" href="/community/showcase/whatsup/"><img src="/assets/showcase-images/whatsup-bubbly-midnight.png" alt="Percakapan di WhatsUp dengan tema Bubbly Midnight" loading="lazy"><span>WhatsUp</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/wombat/"><img src="/assets/showcase-images/wombat.webp" alt="Tangkapan layar Wombat" loading="lazy"><span>Wombat</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/xensql/"><img src="/assets/showcase-images/xensql-1.png" alt="Tangkapan layar XenSQL" loading="lazy"><span>XenSQL</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/ytd/"><img src="/assets/showcase-images/ytd.webp" alt="Tangkapan layar Ytd" loading="lazy"><span>Ytd</span></a>
@@ -49,6 +51,7 @@ Lihat bagian [Cara menambahkan proyek saya ke etalase](#cara-menambahkan-proyek-
 <a class="mpress-showcase-card" href="/community/showcase/condui/"><img src="/assets/showcase-images/condui.png" alt="Tangkapan layar Condui" loading="lazy"><span>Condui</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/mqstudio/"><img src="/assets/showcase-images/mqstudio.webp" alt="Tangkapan layar MQ Studio" loading="lazy"><span>MQ Studio</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/larvyn/"><img src="/assets/showcase-images/larvyn-agents.webp" alt="Tangkapan layar Larvyn" loading="lazy"><span>Larvyn</span></a>
+<a class="mpress-showcase-card" href="/community/showcase/wscreensavers/"><img src="/assets/showcase-images/wscreensavers.png" alt="Tangkapan layar WScreenSavers" loading="lazy"><span>WScreenSavers</span></a>
 </div>
 
 ## Cara menambahkan proyek saya ke etalase

@@ -570,3 +570,62 @@ func TestHeadlessWindowSizeSettersBeforeRunUseTheMinimum(t *testing.T) {
 		t.Errorf("unconstrained: %dx%d", unconstrained.options.Width, unconstrained.options.Height)
 	}
 }
+
+// closingApp has a window close while a call for it waits for the main thread.
+type closingApp struct {
+	*mockPlatformApp
+	window *WebviewWindow
+}
+
+func (a *closingApp) dispatchOnMainThread(id uint) {
+	a.window.destroyedLock.Lock()
+	a.window.destroyed = true
+	a.window.destroyedLock.Unlock()
+	a.mockPlatformApp.dispatchOnMainThread(id)
+}
+
+// A call that arrives after its window has closed must not touch the native window: that is gone.
+func TestHeadlessWindowClosesWhileACallWaits(t *testing.T) {
+	h := newWinHarness(t)
+	for name, call := range map[string]func(*WebviewWindow){
+		"SetSize":    func(w *WebviewWindow) { w.SetSize(300, 200) },
+		"SetMinSize": func(w *WebviewWindow) { w.SetMinSize(300, 200) },
+		"SetMaxSize": func(w *WebviewWindow) { w.SetMaxSize(300, 200) },
+		"IsFullscreen": func(w *WebviewWindow) {
+			if w.IsFullscreen() { // the native window would say so
+				t.Error("a closed window is fullscreen")
+			}
+		},
+	} {
+		w := h.window(WebviewWindowOptions{Name: name})
+		if name == "IsFullscreen" {
+			w.Fullscreen()
+		}
+		h.rec.Take()
+		h.app.impl = &closingApp{h.plat, w}
+		call(w)
+		h.app.impl = h.plat
+		assertCalls(t, h.rec.Take())
+	}
+}
+
+// The updater brings its window to the front, and hears if the user has closed it, also
+// when that happens while the call waits.
+func TestHeadlessUpdaterWindowComesToTheFront(t *testing.T) {
+	h := newWinHarness(t)
+	w := h.window(WebviewWindowOptions{Name: "w"})
+	w.Minimise()
+	h.rec.Take()
+	handle := w.AsUpdaterWindow().(*updaterWindowHandle)
+	if !handle.BringToFront() {
+		t.Error("an open window counts as closed")
+	}
+	assertCalls(t, h.rec.Take(), "window:w.unminimise()", "window:w.show()", "window:w.focus()")
+
+	h.app.impl = &closingApp{h.plat, w}
+	if handle.BringToFront() {
+		t.Error("a closed window counts as open")
+	}
+	h.app.impl = h.plat
+	assertCalls(t, h.rec.Take())
+}

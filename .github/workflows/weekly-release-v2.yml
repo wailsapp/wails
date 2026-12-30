@@ -95,16 +95,6 @@ jobs:
         echo "**Reason:** ${{ steps.should_release.outputs.reason }}" >> $GITHUB_STEP_SUMMARY
         echo "**Last release:** ${{ steps.commit_check.outputs.latest_tag }}" >> $GITHUB_STEP_SUMMARY
 
-    - name: Extract unreleased changelog
-      if: steps.should_release.outputs.proceed == 'true'
-      run: |
-        CHANGELOG="website/src/pages/changelog.mdx"
-        UNRELEASED=$(sed -n '/^## \[Unreleased\]/,/^## v/{/^## \[Unreleased\]/d;/^## v/d;p}' "$CHANGELOG")
-        UNRELEASED=$(echo "$UNRELEASED" | sed '/./,$!d' | sed -e :a -e '/^\s*$/{ $d; N; ba; }')
-        echo "$UNRELEASED" > /tmp/unreleased_changelog.md
-        echo "Extracted unreleased changelog:"
-        cat /tmp/unreleased_changelog.md
-
     - name: Install Linux test dependencies
       if: steps.should_release.outputs.proceed == 'true'
       run: |
@@ -142,7 +132,7 @@ jobs:
         EXPECTED_SOURCE=$(git rev-parse HEAD)
         REMOTE_SOURCE=$(git ls-remote origin refs/heads/master | cut -f1)
         test "$EXPECTED_SOURCE" = "$REMOTE_SOURCE"
-        git add v2/cmd/wails/internal/version.txt website/src/pages/changelog.mdx
+        git add v2/cmd/wails/internal/version.txt
         git commit -m "release: ${NEW_VERSION}
 
         Automated daily v2 patch release."
@@ -170,7 +160,6 @@ jobs:
           echo
           echo "## Changes"
           echo
-          cat /tmp/unreleased_changelog.md
           git log --format='* %s (%h)' "${PREVIOUS_TAG}..HEAD^" -- v2/
         } > /tmp/release_notes.md
 
@@ -179,7 +168,6 @@ jobs:
           --title "Wails ${NEW_VERSION}" \
           --notes-file /tmp/release_notes.md \
           --verify-tag \
-          --fail-on-no-commits \
           --latest=false
 
     # Merged as a merge commit, so the tagged commit becomes reachable from master.
@@ -202,9 +190,6 @@ jobs:
         echo "**Current version:** ${CURRENT}" >> $GITHUB_STEP_SUMMARY
         echo "**Commits since last release:** ${{ steps.commit_check.outputs.commit_count }}" >> $GITHUB_STEP_SUMMARY
         echo "**Next version:** ${{ steps.commit_check.outputs.next_version }}" >> $GITHUB_STEP_SUMMARY
-        echo "" >> $GITHUB_STEP_SUMMARY
-        echo "### Unreleased Changelog" >> $GITHUB_STEP_SUMMARY
-        cat /tmp/unreleased_changelog.md >> $GITHUB_STEP_SUMMARY
 
     - name: Summary
       if: always() && steps.should_release.outputs.proceed == 'true' && github.event.inputs.dry_run != 'true'

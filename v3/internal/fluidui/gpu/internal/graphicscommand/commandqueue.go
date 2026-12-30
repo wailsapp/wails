@@ -687,6 +687,8 @@ func (c *commandQueueManager) flush(graphicsDriver graphicsdriver.Graphics, mode
 type uint32sBuffer struct {
 	buf         []uint32
 	lightFrames int
+	// grew is set when the storage has been replaced since the last reset.
+	grew bool
 }
 
 func roundUpPower2(x int) int {
@@ -701,6 +703,7 @@ func (b *uint32sBuffer) alloc(n int) []uint32 {
 	buf := b.buf
 	if len(buf)+n > cap(buf) {
 		buf = make([]uint32, 0, max(roundUpPower2(len(buf)+n), 16))
+		b.grew = true
 	}
 	s := buf[len(buf) : len(buf)+n]
 	b.buf = buf[:len(buf)+n]
@@ -710,7 +713,9 @@ func (b *uint32sBuffer) alloc(n int) []uint32 {
 func (b *uint32sBuffer) reset() {
 	// Commands can keep earlier blocks until the frame completes. Only the
 	// last one is reused, and this runs once its uniforms can be released.
-	if cap(b.buf) >= (128<<10)/4 && len(b.buf) < cap(b.buf)/8 {
+	// After growing, len counts only what was allocated in the new storage, so
+	// it does not say how much the frame used.
+	if !b.grew && cap(b.buf) >= (128<<10)/4 && len(b.buf) < cap(b.buf)/8 {
 		b.lightFrames++
 		if b.lightFrames >= lightFrameLimit {
 			*b = uint32sBuffer{}
@@ -719,5 +724,6 @@ func (b *uint32sBuffer) reset() {
 	} else {
 		b.lightFrames = 0
 	}
+	b.grew = false
 	b.buf = b.buf[:0]
 }

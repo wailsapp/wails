@@ -157,8 +157,7 @@ func (w *Window) verifyDevice(policy *gpudevice.Policy) error {
 }
 
 // starting is what the windows of a process share about getting going. After a
-// failure no window may touch the GPU: the renderer ends with its last window, so
-// creating images then panics, and the process is on its way out anyway.
+// failure no window may touch the GPU: the process is on its way out.
 var starting startState
 
 type startState struct {

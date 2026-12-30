@@ -18,6 +18,7 @@ import (
 // calls on its window thread and flushes commands before selecting another window.
 type HostedGraphics struct {
 	*graphics11
+	origin   *graphicsInfra // made with the device; what each window's is made from
 	surfaces map[uintptr]*hostedSurface
 	active   uintptr
 	page     [4]float32 // the colour of what no frame covers
@@ -40,7 +41,7 @@ func NewHostedGraphics() (*HostedGraphics, error) {
 	}
 	// A hosted window has no redirection surface only because it asked to be see-through.
 	g.graphicsInfra.compositionAlpha = true
-	return &HostedGraphics{graphics11: g, surfaces: make(map[uintptr]*hostedSurface)}, nil
+	return &HostedGraphics{graphics11: g, origin: g.graphicsInfra, surfaces: make(map[uintptr]*hostedSurface)}, nil
 }
 
 func (g *HostedGraphics) SelectWindow(hwnd uintptr) error {
@@ -55,19 +56,16 @@ func (g *HostedGraphics) SelectWindow(hwnd uintptr) error {
 	}
 	s := g.surfaces[hwnd]
 	if s == nil {
-		infra := g.graphicsInfra
-		if len(g.surfaces) != 0 {
-			factory, err := infra.factory.QueryInterface(&_IID_IDXGIFactory)
-			if err != nil {
-				return err
-			}
-			infra, err = newGraphicsInfra((*_IDXGIFactory)(factory))
-			if err != nil {
-				(*_IDXGIFactory)(factory).Release()
-				return err
-			}
-			infra.compositionAlpha = true
+		factory, err := g.origin.factory.QueryInterface(&_IID_IDXGIFactory)
+		if err != nil {
+			return err
 		}
+		infra, err := newGraphicsInfra((*_IDXGIFactory)(factory))
+		if err != nil {
+			(*_IDXGIFactory)(factory).Release()
+			return err
+		}
+		infra.compositionAlpha = true
 		s = &hostedSurface{infra: infra}
 		g.surfaces[hwnd] = s
 	}
@@ -95,7 +93,7 @@ func (g *HostedGraphics) ReleaseWindow(hwnd uintptr) {
 	delete(g.surfaces, hwnd)
 	if g.active == hwnd {
 		g.active = 0
-		g.screenImage = nil
+		g.graphicsInfra, g.screenImage = g.origin, nil
 		for next, remaining := range g.surfaces {
 			g.graphicsInfra, g.screenImage = remaining.infra, remaining.image
 			g.SetWindow(next)

@@ -183,6 +183,12 @@ type Handler interface {
 	Run(context.Context, Node) (RunResult, error)
 }
 
+// Remarker is a Handler with something to say about what a step made, now or in an earlier
+// build. A hook hears it before the step ends.
+type Remarker interface {
+	Remark(context.Context, Node) string
+}
+
 type ExecuteOptions struct {
 	Root          string
 	Workers       int
@@ -286,9 +292,12 @@ type AssetsSpec struct {
 	Protocols                       []manifest.Protocol
 }
 type PackageSpec struct {
-	GTKVersion                                           int
-	BundleSigning                                        *manifest.SigningPlatform
-	Companions                                           []NamedBinary
+	GTKVersion    int
+	BundleSigning *manifest.SigningPlatform
+	Companions    []NamedBinary
+	// Sources is how the programs of a Linux package that can open a window are
+	// compiled. Whether one opens a web window shows in its source.
+	Sources                                              []CompileSpec
 	Development                                          bool
 	TargetOS, TargetArch, Format, Binary, Assets, Output string
 	Binaries                                             []ComponentBinary
