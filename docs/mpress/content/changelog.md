@@ -28,6 +28,60 @@ _/
 
 ## [Unreleased]
 
+## v3.3.0-nightly.20261228 - 2026-12-28
+
+## Breaking Changes
+- Linux packages and AppImages of native apps no longer bring WebKitGTK unless the app has a web view. in [PR](https://github.com/wailsapp/wails/pull/6860) by @taliesin-ai. For native Linux apps that are not linked with WebKitGTK: An app that opens web windows beside native ones must name WebKitGTK in its package `dependencies` (`libwebkitgtk-6.0-4` in the deb, `webkitgtk6.0` in the rpm, `webkitgtk-6.0` in the Arch package). An app that plays video with `pkg/fluidui/media` got the GStreamer libraries only through WebKitGTK. It must name them in its package `dependencies`.
+
+## Added
+- zoom maps, flows and canvases with two fingers in [PR](https://github.com/wailsapp/wails/pull/6873) by @oktalz
+
+## Fixed
+- stop leaking saved GPU textures when an Android app resumes in [PR](https://github.com/wailsapp/wails/pull/6865) by @oktalz
+- don't load every font for an emoji without a coloured glyph in [PR](https://github.com/wailsapp/wails/pull/6867) by @oktalz
+- draw colour emoji of COLR version 1 fonts in [PR](https://github.com/wailsapp/wails/pull/6868) by @oktalz
+- scroll a list by touch without choosing a row in [PR](https://github.com/wailsapp/wails/pull/6870) by @oktalz
+- Linux packages of native apps that open a web window ask for WebKitGTK again, and `wails3 package` warns when your own `dependencies` or package `template` leave it out. in [PR](https://github.com/wailsapp/wails/pull/6875) by @taliesin-ai
+- AppImages built from `wails.yaml` on Debian and Ubuntu no longer crash when they open a web view. in [PR](https://github.com/wailsapp/wails/pull/6878) by @taliesin-ai
+- A FluidUI app can open a window again after its last one has closed. It used to crash. in [PR](https://github.com/wailsapp/wails/pull/6879) by @taliesin-ai
+- The updater's window: closing it during a check no longer crashes the app on macOS, Try Again and a second check work, and a long error message is readable. in [PR](https://github.com/wailsapp/wails/pull/6880) by @taliesin-ai
+- On Ubuntu 24.04, web windows work in apps installed from a `.deb`: the package brings the AppArmor profile they need. in [PR](https://github.com/wailsapp/wails/pull/6892) by @taliesin-ai
+- clear a menu item's key equivalent without crashing in [PR](https://github.com/wailsapp/wails/pull/6893) by @julianstorer
+- use the system fonts on Android in [PR](https://github.com/wailsapp/wails/pull/6897) by @oktalz
+
+## v3.3.0-nightly.20261227 - 2026-12-27
+
+## Fixed
+- emit WindowFileDragging events when EnableFileDrop is enabled in [PR](https://github.com/wailsapp/wails/pull/6827) by @yuga-hashimoto
+- FluidUI StepScroll no longer panics when a List row changes shape in [PR](https://github.com/wailsapp/wails/pull/6843) by @chiliec
+- stop laying out unchanged Markdown again when MaxWidth is set in [PR](https://github.com/wailsapp/wails/pull/6847) by @xenogamer0
+- mount number, tag and color controls in a List row, and keep text as it is in [PR](https://github.com/wailsapp/wails/pull/6848) by @voida6
+- match Windows dialog tests to the non-server build constraint in [PR](https://github.com/wailsapp/wails/pull/6852) by @ws-cczj
+- do not shut services down twice when one quits during startup in [PR](https://github.com/wailsapp/wails/pull/6854) by @Xelus22
+- Native Linux apps no longer load WebKitGTK, or warn about its sandbox, unless they show a web view. in [PR](https://github.com/wailsapp/wails/pull/6859) by @taliesin-ai
+
+## v3.3.0-nightly.20261226 - 2026-12-26
+
+## Added
+- add Element.Opacity fluent modifier in [PR](https://github.com/wailsapp/wails/pull/6809) by @zxh126
+
+## Changed
+- reduce FluidUI memory use, speed up macOS startup and smooth scrolling in [PR](https://github.com/wailsapp/wails/pull/6810) by @taliesin-ai
+
+## Fixed
+- apply the window title to frameless windows in [PR](https://github.com/wailsapp/wails/pull/5960) by @julianstorer
+- apply frameless window decorations at creation in [PR](https://github.com/wailsapp/wails/pull/6347) by @julianstorer
+- honour DisableEscapeExitsFullscreen when Escape comes from a focused text field in [PR](https://github.com/wailsapp/wails/pull/6359) by @julianstorer
+- `wails3 edit shot` now works on a machine with no GPU, as `wails3 shot` does, without `WAILS_FLUIDUI_SOFTWARE=1`. in [PR](https://github.com/wailsapp/wails/pull/6783) by @leaanthony
+- `wails3 package` now makes the Windows installer of a FluidUI project whose file associations have icons. Before, it stopped with "no icon … in …". in [PR](https://github.com/wailsapp/wails/pull/6807) by @taliesin-ai
+- call FluidUI OnKey once for -, = and 0 in [PR](https://github.com/wailsapp/wails/pull/6808) by @chiliec
+- FluidUI studio demo no longer panics drawing its sidebar icons in [PR](https://github.com/wailsapp/wails/pull/6812) by @JayChauhan2
+- wrap negative dash offsets into one cycle in StrokeDashed in [PR](https://github.com/wailsapp/wails/pull/6815) by @yuga-hashimoto
+- don't name a licence or homepage the project didn't give in [PR](https://github.com/wailsapp/wails/pull/6820) by @pizzaeaterman10
+- preserve CanChooseFiles and CanChooseDirectories when open dialog has filters in [PR](https://github.com/wailsapp/wails/pull/6824) by @yuga-hashimoto
+- require GTK &gt;= 4.12 for FluidUI Linux packages in [PR](https://github.com/wailsapp/wails/pull/6828) by @yuga-hashimoto
+- release keys when keyUp occurs while Command is held in [PR](https://github.com/wailsapp/wails/pull/6829) by @yuga-hashimoto
+
 ## v3.2.0 - 2026-12-23
 
 ## Added

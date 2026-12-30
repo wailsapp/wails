@@ -35,7 +35,7 @@ func TestLinuxPackageRuntimeDependencies(t *testing.T) {
 				spec.Companions[0].Kind = test.companion
 			}
 			spec.Config.Dependencies = test.dependencies
-			if _, err := handler.packageLinux(spec); err != nil {
+			if _, err := handler.packageLinux(t.Context(), spec); err != nil {
 				t.Fatal(err)
 			}
 			data, err := os.ReadFile(filepath.Join(handler.root, spec.Output))
@@ -94,7 +94,7 @@ func TestLinuxPackageDependencyOverridesAreFormatScoped(t *testing.T) {
 				other := map[string]any{"depends": []string{"other-format"}}
 				config := map[string]any{"depends": []string{"base-GTK"}, "overrides": map[string]any{format: selected, "other": other}}
 				spec := pipeline.PackageSpec{Format: format, Project: manifest.Project{Kind: test.kind}, Config: manifest.PackageFormat{Dependencies: test.dependencies}}
-				setLinuxPackageDependencies(config, spec)
+				setLinuxPackageDependencies(config, spec, true)
 				if test.defaults {
 					if !reflect.DeepEqual(selected["depends"], []string{"stock-GTK"}) {
 						t.Fatal("changed GUI defaults")
@@ -122,7 +122,7 @@ func TestLinuxPackageCustomTemplateRemainsOpaque(t *testing.T) {
 		t.Fatal(err)
 	}
 	spec.Config.Template = "custom.yaml"
-	path, err := handler.prepareLinuxPackageConfig(spec)
+	path, err := handler.prepareLinuxPackageConfig(t.Context(), spec)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -153,7 +153,10 @@ func TestFluidUILinuxPackageGTKFloor(t *testing.T) {
 		handler, spec := linuxPackageFixture(t)
 		spec.Project.Kind = "gui"
 		spec.Project.Native = true
-		if _, err := handler.packageLinux(spec); err != nil {
+		if err := os.WriteFile(filepath.Join(handler.root, spec.Binary), fakeLinuxProgram("github.com/wailsapp/wails/v3/pkg/fluidui.(*UI).Frame"), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := handler.packageLinux(t.Context(), spec); err != nil {
 			t.Fatal(err)
 		}
 		data, err := os.ReadFile(filepath.Join(handler.root, spec.Output))
@@ -185,7 +188,7 @@ func TestFluidUILinuxPackageGTKFloor(t *testing.T) {
 				got = strings.Split(value, ", ")
 			}
 		}
-		want := []string{"libgtk-4-1 (>= 4.12)", "libwebkitgtk-6.0-4"}
+		want := []string{"libgtk-4-1 (>= 4.12)"}
 		if !reflect.DeepEqual(got, want) {
 			t.Fatalf("dependencies=%v want=%v\n%s", got, want, control)
 		}
@@ -199,7 +202,7 @@ func TestFluidUILinuxPackageGTKFloor(t *testing.T) {
 			"overrides": map[string]any{"rpm": rpm, "archlinux": arch},
 		}
 		spec := pipeline.PackageSpec{Format: "rpm", Project: manifest.Project{Kind: "gui", Native: true}}
-		setLinuxPackageDependencies(config, spec)
+		setLinuxPackageDependencies(config, spec, true)
 		if !reflect.DeepEqual(config["depends"], []any{"libgtk-4-1 (>= 4.12)", "libwebkitgtk-6.0-4"}) {
 			t.Fatalf("deb depends=%v", config["depends"])
 		}

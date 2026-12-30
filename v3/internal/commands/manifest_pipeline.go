@@ -169,7 +169,8 @@ func runManifestPipelineResult(options manifestRunOptions) (manifestPipelineRun,
 		ctx, cancel = cancelOnStdinEnd(ctx)
 		defer cancel()
 	}
-	results, err := (pipeline.Executor{Handler: &manifestHandler{root: root, config: loaded.Config, environment: options.Environment}}).Execute(ctx, plan, pipeline.ExecuteOptions{Root: root, Workers: options.Jobs, Force: options.Force, Reporter: reporter, Hook: hook})
+	handler := &manifestHandler{root: root, config: loaded.Config, environment: options.Environment}
+	results, err := (pipeline.Executor{Handler: handler}).Execute(ctx, plan, pipeline.ExecuteOptions{Root: root, Workers: options.Jobs, Force: options.Force, Reporter: reporter, Hook: hook})
 	if err != nil {
 		if errors.Is(err, context.Canceled) {
 			reporter.BuildCanceled(time.Since(started))
@@ -183,15 +184,30 @@ func runManifestPipelineResult(options manifestRunOptions) (manifestPipelineRun,
 		resultKeys = append(resultKeys, string(key))
 	}
 	sort.Strings(resultKeys)
+	var linuxPackages []pipeline.PackageSpec
 	for _, rawKey := range resultKeys {
 		key := pipeline.NodeKey(rawKey)
 		node := plan.Nodes[key]
 		result := results[key]
+		if spec, ok := node.Spec.(pipeline.PackageSpec); ok && spec.TargetOS == "linux" {
+			linuxPackages = append(linuxPackages, spec)
+		}
 		if result.Output != "" && !node.Artifact.Empty() {
 			reporter.Artifact(report.Artifact{Path: filepath.Join(root, filepath.FromSlash(result.Output)), Kind: node.Artifact.DisplayKind()})
 		}
 	}
 	reporter.BuildEnd(time.Since(started), true)
+	if hook == nil {
+		// The terminal shows what a step says only while it runs, and nothing of a step
+		// that did not have to.
+		have, lack := handler.webKitNotices(ctx, linuxPackages...)
+		for _, notice := range have {
+			term.Info(notice)
+		}
+		for _, notice := range lack {
+			term.Warning(notice)
+		}
+	}
 	return manifestPipelineRun{Plan: plan, Results: results}, nil
 }
 
@@ -465,6 +481,7 @@ type manifestHandler struct {
 	root        string
 	config      manifest.Config
 	environment []string
+	sources     sync.Map // what webWindows found in the source of each program
 }
 
 var manifestHostOS = runtime.GOOS
@@ -573,7 +590,7 @@ func (h *manifestHandler) Identity(ctx context.Context, node pipeline.Node) (str
 			return "", err
 		}
 		if spec.Format == "appimage" {
-			options, err := h.appImageOptions(spec)
+			options, err := h.appImageOptions(ctx, spec)
 			if err != nil {
 				return "", err
 			}
@@ -585,6 +602,13 @@ func (h *manifestHandler) Identity(ctx context.Context, node pipeline.Node) (str
 				}
 				return "", fmt.Errorf("AppImage runtime identity: %w", err)
 			}
+		} else if spec.TargetOS == "linux" && spec.Project.Native {
+			// The same program can have had a source that could not be read.
+			windows, _ := h.webWindows(ctx, spec)
+			if err := ctx.Err(); err != nil {
+				return "", err
+			}
+			externalIdentity = "web-windows:" + strconv.FormatBool(len(windows) > 0)
 		}
 		paths, err := h.packageToolPaths(ctx, spec)
 		if err != nil {
@@ -1751,6 +1775,10 @@ func rebaseGeneratedOverlay(overlayPath, stagedRoot, publishedRoot string) error
 	return os.WriteFile(overlayPath, data, 0o644)
 }
 
+// associationIconStem names the staged icon of the association at index, without its
+// extension. Installers take the icon in by this name, not by the project's own.
+func associationIconStem(index int) string { return fmt.Sprintf("association-%03d", index) }
+
 func (h *manifestHandler) stageAssociationIcons(generatedRoot, targetOS string, associations []manifest.Association) ([]manifest.Association, error) {
 	result := append([]manifest.Association(nil), associations...)
 	for index := range result {
@@ -1761,7 +1789,7 @@ func (h *manifestHandler) stageAssociationIcons(generatedRoot, targetOS string, 
 		if err != nil {
 			return nil, fmt.Errorf("file_associations[%q].icon: %w", result[index].Name, err)
 		}
-		stem := fmt.Sprintf("association-%03d", index)
+		stem := associationIconStem(index)
 		switch targetOS {
 		case "windows":
 			destination := filepath.Join(generatedRoot, "windows", stem+".ico")
@@ -2221,7 +2249,7 @@ func (h *manifestHandler) packageArtifact(ctx context.Context, s pipeline.Packag
 	case "void":
 		return h.packageVoid(ctx, s)
 	case "deb", "rpm", "archlinux":
-		return h.packageLinux(s)
+		return h.packageLinux(ctx, s)
 	case "nsis":
 		return h.packageNSIS(ctx, s)
 	case "msix":
@@ -2438,7 +2466,7 @@ func (h *manifestHandler) packageAppImage(ctx context.Context, s pipeline.Packag
 	if err != nil {
 		return pipeline.RunResult{}, err
 	}
-	options, err := h.appImageOptions(s)
+	options, err := h.appImageOptions(ctx, s)
 	if err != nil {
 		return pipeline.RunResult{}, err
 	}
@@ -2491,8 +2519,8 @@ func (h *manifestHandler) prepareAppImageInputs(s pipeline.PackageSpec) (desktop
 	return desktop, icon, buildDir, err
 }
 
-func (h *manifestHandler) packageLinux(s pipeline.PackageSpec) (pipeline.RunResult, error) {
-	config, err := h.prepareLinuxPackageConfig(s)
+func (h *manifestHandler) packageLinux(ctx context.Context, s pipeline.PackageSpec) (pipeline.RunResult, error) {
+	config, err := h.prepareLinuxPackageConfig(ctx, s)
 	if err != nil {
 		return pipeline.RunResult{}, err
 	}
@@ -2555,10 +2583,15 @@ func setLinuxExecutableMode(entry map[string]any) {
 	info["mode"] = 0o755
 }
 
-func setLinuxPackageDependencies(config map[string]any, spec pipeline.PackageSpec) {
+// setLinuxPackageDependencies keeps the stock dependencies of a package with a GUI, less
+// WebKitGTK when webKit is false, and replaces them with what the project declares.
+func setLinuxPackageDependencies(config map[string]any, spec pipeline.PackageSpec, webKit bool) {
 	if spec.Config.Dependencies == nil && packageUsesWebView(spec) {
 		if spec.Project.Native {
 			applyFluidUILinuxGTKFloor(config)
+		}
+		if !webKit {
+			removeLinuxWebKit(config)
 		}
 		return
 	}
@@ -2587,6 +2620,24 @@ func applyFluidUILinuxGTKFloor(config map[string]any) {
 	}
 }
 
+// removeLinuxWebKit takes WebKitGTK out of the stock dependencies.
+func removeLinuxWebKit(config map[string]any) {
+	removeLinuxDependency(config, "libwebkitgtk-6.0-4")
+	overrides, _ := config["overrides"].(map[string]any)
+	if rpm, ok := overrides["rpm"].(map[string]any); ok {
+		removeLinuxDependency(rpm, "webkitgtk6.0")
+	}
+	if arch, ok := overrides["archlinux"].(map[string]any); ok {
+		removeLinuxDependency(arch, "webkitgtk-6.0")
+	}
+}
+
+func removeLinuxDependency(section map[string]any, name string) {
+	if deps, ok := section["depends"].([]any); ok {
+		section["depends"] = slices.DeleteFunc(slices.Clone(deps), func(dep any) bool { return dep == name })
+	}
+}
+
 func replaceLinuxDependency(section map[string]any, oldDep, newDep string) {
 	switch deps := section["depends"].(type) {
 	case []string:
@@ -2610,7 +2661,7 @@ func replaceLinuxDependency(section map[string]any, oldDep, newDep string) {
 	}
 }
 
-func (h *manifestHandler) prepareLinuxPackageConfig(s pipeline.PackageSpec) (string, error) {
+func (h *manifestHandler) prepareLinuxPackageConfig(ctx context.Context, s pipeline.PackageSpec) (string, error) {
 	workspace := h.packageWorkspace(s)
 	configPath := filepath.Join(workspace, "nfpm.yaml")
 	if s.Config.Template != "" {
@@ -2647,7 +2698,7 @@ func (h *manifestHandler) prepareLinuxPackageConfig(s pipeline.PackageSpec) (str
 	if s.Config.Section != "" {
 		config["section"] = s.Config.Section
 	}
-	setLinuxPackageDependencies(config, s)
+	setLinuxPackageDependencies(config, s, h.packageBringsWebKit(ctx, s))
 	// The template lists the hicolor icons by their path in the project
 	// (./build/linux/icons/NxN.png). The project's own files are packaged when
 	// it has them all; otherwise all of them are generated from appicon.png

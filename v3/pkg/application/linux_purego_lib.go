@@ -30,6 +30,7 @@ package application
 
 import (
 	"fmt"
+	"os"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -134,6 +135,8 @@ func webKitMissing(missing []string) error {
 // it with, saying what to install, instead of crashing in an unbound call.
 func requireWebKit() {
 	if err := ensureWebKit(); err != nil {
+		// The logger of a release build discards what Fatal reports.
+		fmt.Fprintln(os.Stderr, err)
 		Fatal("%v", err)
 	}
 }

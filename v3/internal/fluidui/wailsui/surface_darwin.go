@@ -45,6 +45,7 @@ type surface struct {
 	accessibility      *macos.Adapter // AppKit main-thread access only
 	native, view       objc.ID
 	displayLink        objc.ID // nil before macOS 14
+	keyUpMonitor       objc.ID
 	linkWanted         bool
 	linkPaused         bool
 	mu                 sync.Mutex
@@ -82,6 +83,7 @@ func newSurface(window *application.WebviewWindow, result *Window, options Optio
 	}
 	objc.Send[struct{}](native, sel("makeFirstResponder:"), view)
 	objc.Send[struct{}](view, sel("release"))
+	host.installCommandKeyUpMonitor()
 
 	defer func() {
 		if err != nil {
@@ -349,6 +351,10 @@ func (s *surface) stop() error {
 	if s.renderer != nil {
 		s.closeErr = errors.Join(s.closeErr, s.renderer.Close())
 		s.renderer = nil
+	}
+	if s.keyUpMonitor != 0 {
+		objc.Send[struct{}](objc.ID(objc.GetClass("NSEvent")), sel("removeMonitor:"), s.keyUpMonitor)
+		s.keyUpMonitor = 0
 	}
 	views.Delete(s.view)
 	return s.closeErr

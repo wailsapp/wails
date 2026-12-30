@@ -5,6 +5,7 @@ import (
 	"math"
 
 	"github.com/wailsapp/wails/v3/pkg/fluidui/flow"
+	geomap "github.com/wailsapp/wails/v3/pkg/fluidui/maps"
 )
 
 // PanZoomOptions configures a PanZoom. A zero Viewport starts at zoom 1.
@@ -37,7 +38,7 @@ type PanZoom struct {
 	maxZoom        float64
 	background     FlowBackground
 	gap            float64
-	content        string
+	contentID      string
 	originX        float64
 	originY        float64
 	paint          func(*Renderer, Rect)
@@ -109,7 +110,7 @@ func (p *PanZoom) SetViewport(view flow.Viewport) {
 
 // SetContent names the child that the viewport moves.
 func (p *PanZoom) SetContent(id string) {
-	p.content = id
+	p.contentID = id
 	p.apply()
 }
 
@@ -127,8 +128,13 @@ func (p *PanZoom) SetContentOrigin(x, y float64) {
 }
 
 // SetGestures turns the wheel and dragging on or off. With them off the content has its
-// own wheel, and the canvas stays where it is.
-func (p *PanZoom) SetGestures(on bool) { p.gestures = on }
+// own wheel, and the canvas stays where it is. It ends a pinch under way if set off.
+func (p *PanZoom) SetGestures(on bool) {
+	p.gestures = on
+	if !on && p.ui != nil && p.ui.pinched == p.root {
+		p.ui.pinched = nil
+	}
+}
 
 // SetGrab makes a press anywhere on the canvas pan, over its content too: the usual
 // meaning of holding Space. It ends a drag under way if set off.
@@ -164,7 +170,7 @@ func (p *PanZoom) Fit(bounds flow.Rect, maxZoom, padding float64) {
 // the gesture, and what is drawn over it at the viewport's zoom would be the wrong size
 // until it caught up.
 func (p *PanZoom) apply() {
-	if w := p.ui.byID[p.content]; w != nil {
+	if w := p.ui.byID[p.contentID]; w != nil {
 		w.Transform = p.ContentTransform()
 		w.TransformTransition = &Transition{}
 	}
@@ -208,31 +214,87 @@ func (p *PanZoom) wheel(ui *UI, _ *Widget, x, y, dx, dy float64) bool {
 	return true
 }
 
-// pinch zooms about the point by a factor.
-func (p *PanZoom) pinch(x, y, factor float64) {
-	lx, ly := p.local(x, y)
-	p.ZoomAt(lx, ly, clamp(p.view.Zoom*factor, p.minZoom, p.maxZoom))
+// pinch zooms by a factor about a point, and moves that point with the fingers.
+func (p *PanZoom) pinch(from, to flow.XYPosition, factor float64) {
+	fromX, fromY := p.local(from.X, from.Y)
+	toX, toY := p.local(to.X, to.Y)
+	view := pinchedViewport(p.view, fromX, fromY, toX, toY, clamp(p.view.Zoom*factor, p.minZoom, p.maxZoom))
+	if view.Normalize(p.minZoom, p.maxZoom) != p.view {
+		p.SetViewport(view)
+	}
+}
+
+// pinchedViewport is view at zoom, with what was at from now at to.
+func pinchedViewport(view flow.Viewport, fromX, fromY, toX, toY, zoom float64) flow.Viewport {
+	if zoom != view.Zoom { // else rounding could move it
+		view = view.ZoomAt(fromX, fromY, zoom)
+	}
+	view.X += toX - fromX
+	view.Y += toY - fromY
+	return view
 }
 
 // Pinch is a trackpad's pinch at a point: factor is the size to multiply by. A host calls
-// it for the gesture its platform reports. It goes to a PanZoom or Flow under the point,
-// and reports whether one took it.
+// it for the gesture its platform reports. It goes to a PanZoom, Flow or Map under the
+// point, and reports whether one took it.
 func (ui *UI) Pinch(x, y, factor float64) bool {
 	if !finite(x) || !finite(y) || !finite(factor) || factor <= 0 {
 		return false
 	}
+	w := ui.pinchTarget(x, y)
+	if w == nil {
+		return false
+	}
+	ui.pinch(w, flow.XYPosition{X: x, Y: y}, flow.XYPosition{X: x, Y: y}, factor)
+	return true
+}
+
+// pinchTarget is the widget at a point that a pinch zooms.
+func (ui *UI) pinchTarget(x, y float64) *Widget {
 	top := ui.hit(x, y)
 	if w := ui.wheelSurface(top, x, y); w != nil && w.component.pinch != nil {
-		w.component.pinch(x, y, factor)
-		return true
+		return w
 	}
-	if top != nil && top.Kind == FlowKind && top.Flow != nil && top.Flow.Interaction.ZoomOnScroll {
-		b := ui.worldBounds(top)
-		lx, ly := ui.inputPoint(top, x, y)
-		top.Flow.owner.zoomBy(factor, lx-b.X, ly-b.Y)
-		return true
+	if top == nil {
+		return nil
+	}
+	if (top.Kind == FlowKind || top.Kind == MapKind) && pinches(top) {
+		return top
+	}
+	return nil
+}
+
+// pinches reports whether w zooms by a pinch as it is now.
+func pinches(w *Widget) bool {
+	if c := w.component; c != nil && c.pinch != nil {
+		return c.capturesWheel != nil && c.capturesWheel()
+	}
+	switch w.Kind {
+	case FlowKind:
+		return w.Flow != nil && w.Flow.Interaction.ZoomOnScroll
+	case MapKind:
+		m := mapController(w)
+		return m != nil && !m.closed && w.Map != nil && w.Map.Interaction.ZoomOnScroll
 	}
 	return false
+}
+
+// pinch zooms w by a factor about a point on the screen, and moves that point to another.
+func (ui *UI) pinch(w *Widget, from, to flow.XYPosition, factor float64) {
+	if w.component != nil && w.component.pinch != nil {
+		w.component.pinch(from, to, factor)
+		return
+	}
+	b := ui.worldBounds(w)
+	fromX, fromY := ui.inputPoint(w, from.X, from.Y)
+	toX, toY := ui.inputPoint(w, to.X, to.Y)
+	fromX, fromY, toX, toY = fromX-b.X, fromY-b.Y, toX-b.X, toY-b.Y
+	switch w.Kind {
+	case FlowKind:
+		w.Flow.owner.pinch(fromX, fromY, toX, toY, factor)
+	case MapKind:
+		mapController(w).pinch(geomap.Point{X: fromX, Y: fromY}, geomap.Point{X: toX, Y: toY}, factor)
+	}
 }
 
 // press takes a grabbing press before anything over the surface can have it.

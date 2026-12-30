@@ -30,6 +30,8 @@ import (
 	"unsafe"
 
 	"github.com/ebitengine/purego"
+
+	"github.com/wailsapp/wails/v3/internal/usernssandbox"
 )
 
 // Test-only bindings. The production bindings in linux_purego_generated.go
@@ -333,6 +335,27 @@ func TestGTKWindowGeometryHints(t *testing.T) {
 	tGtkWidgetGetSizeRequest(uintptr(w.window), uintptr(unsafe.Pointer(&minW)), uintptr(unsafe.Pointer(&minH)))
 	if minW != 120 || minH != 90 {
 		t.Fatalf("zero minimum overwrote request: %dx%d", minW, minH)
+	}
+}
+
+// Looking at WebKit's sandbox runs a program and can print a page of advice, so it is for
+// an application that shows a web view, and once is enough.
+func TestGTKOnlyAWebViewChecksTheSandbox(t *testing.T) {
+	if !runGTKTestInChild(t) {
+		return
+	}
+	checks := 0
+	checkWebKitSandbox = func() usernssandbox.Result { checks++; return usernssandbox.Result{} }
+	app := newTestLinuxApp(t)
+	gpu, _, _, _ := windowNewContent(app.application, nilPointer, LinuxMenuStyleMenuBar, 1010, WebviewGpuPolicyNever, true)
+	t.Cleanup(func() { gtk_window_destroy(uintptr(gpu)) })
+	if checks != 0 {
+		t.Fatal("a GPU window looked at WebKit's sandbox")
+	}
+	newTestWindow(t, app, 1011, nilPointer, LinuxMenuStyleMenuBar)
+	newTestWindow(t, app, 1012, nilPointer, LinuxMenuStyleMenuBar)
+	if checks != 1 {
+		t.Fatalf("two web windows looked at the sandbox %d times, want once", checks)
 	}
 }
 

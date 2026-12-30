@@ -405,8 +405,6 @@ func (m *macosOpenFileDialog) show() (chan string, error) {
 		panel.send("setPrompt:", nsString(m.dialog.buttonText))
 	}
 
-	panel.send("setCanChooseFiles:", m.dialog.canChooseFiles)
-	panel.send("setCanChooseDirectories:", m.dialog.canChooseDirectories)
 	panel.send("setCanCreateDirectories:", m.dialog.canCreateDirectories)
 	panel.send("setShowsHiddenFiles:", m.dialog.showHiddenFiles)
 	panel.send("setAllowsMultipleSelection:", m.dialog.allowsMultipleSelection)
@@ -414,6 +412,10 @@ func (m *macosOpenFileDialog) show() (chan string, error) {
 	panel.send("setExtensionHidden:", m.dialog.hideExtension)
 	panel.send("setTreatsFilePackagesAsDirectories:", m.dialog.treatsFilePackagesAsDirectories)
 	panel.send("setAllowsOtherFileTypes:", m.dialog.allowsOtherFileTypes)
+	// On macOS 27+, setting allowedContentTypes or treatsFilePackagesAsDirectories
+	// resets canChooseFiles and canChooseDirectories to match the filter, so set them last.
+	panel.send("setCanChooseFiles:", m.dialog.canChooseFiles)
+	panel.send("setCanChooseDirectories:", m.dialog.canChooseDirectories)
 
 	// The completion handler always runs on the main thread AFTER show() has
 	// returned (both presentations below are non-blocking), so the response

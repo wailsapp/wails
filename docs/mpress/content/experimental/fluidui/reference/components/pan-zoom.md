@@ -118,7 +118,7 @@ SetContentOrigin names the point of the content, in its own pixels, that sits at
 func (p *PanZoom) SetGestures(on bool)
 ```
 
-SetGestures turns the wheel and dragging on or off. With them off the content has its own wheel, and the canvas stays where it is.
+SetGestures turns the wheel and dragging on or off. With them off the content has its own wheel, and the canvas stays where it is. It ends a pinch under way if set off.
 
 ```go
 func (p *PanZoom) SetGrab(on bool)

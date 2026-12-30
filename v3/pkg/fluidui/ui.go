@@ -582,9 +582,11 @@ type UI struct {
 	wheelModifiers        Modifiers
 	wheelPrecise          bool // the scroll input being routed comes from a device that reports exact distances (a touchpad)
 	scrollTouch           *scrollTouch
+	fingerPressing        bool // the pointer press being routed is a finger's
 	fingerLifting         bool // the pointer release being routed is a finger's
 	outsidePointer        bool
 	dismissedTooltip      string
+	pinched               *Widget // what two fingers on a touchscreen move and zoom
 	tooltipHoverAt        float64
 	tooltipBlockedUntil   float64
 	shownTooltip          string
@@ -1294,6 +1296,7 @@ func (ui *UI) CancelPointer() {
 	ui.closeTooltip()
 	ui.cancelPointerHandlers()
 	ui.scrollTouch = nil
+	ui.pinched = nil
 	ui.CancelScroll()
 	ui.pointerPressed = false
 	ui.pointerActive = false
