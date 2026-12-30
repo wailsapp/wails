@@ -26,6 +26,7 @@ type settings struct {
 	onError        func(error)
 	frameLimit     int
 	screenshotPath string
+	fallbackFonts  [][]byte
 }
 
 // OnError receives action and rendering errors, off the UI thread. An action's error
@@ -34,6 +35,14 @@ type settings struct {
 // the exit status is 1.
 func OnError(f func(error)) Option {
 	return func(s *settings) { s.onError = f }
+}
+
+// FallbackFonts are the font files to look in, in this order, for a character that the
+// text font lacks, before the system's fonts. A page in a browser cannot read those, so
+// there an application brings the ones its text needs beyond Inter. A view opened by
+// open: or OpenView has them too.
+func FallbackFonts(files ...[]byte) Option {
+	return func(s *settings) { s.fallbackFonts = append(s.fallbackFonts, files...) }
 }
 
 // Capture closes the window after frameLimit frames and saves the last as a PNG at
@@ -77,6 +86,7 @@ func (h hosted) NewWindow(app *application.App, options application.WebviewWindo
 		view.SetAppearance(AppearanceDark)
 	}
 	view.onError = h.settings.onError
+	view.fallbackFonts = h.settings.fallbackFonts
 	view.publish = func(event ComponentEvent) { app.Event.Emit(ComponentEventName, event) }
 	view.mu.Lock()
 	view.openWindow = func(name string) error { return view.openIn(app, name) }
@@ -126,7 +136,7 @@ func (v *View) openIn(app *application.App, name string) error {
 	if err != nil {
 		return err
 	}
-	_, err = Content(view, OnError(v.onError)).NewWindow(app, application.WebviewWindowOptions{})
+	_, err = Content(view, OnError(v.onError), FallbackFonts(v.fallbackFonts...)).NewWindow(app, application.WebviewWindowOptions{})
 	return err
 }
 

@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=https://v3.wails.io/schemas/wails.v3.json
+version: 3
+project:
+  name: fluidui-browser
+  product_name: fluidui-browser
+  identifier: com.wails.examples.fluiduibrowser
+  version: 0.1.0
+frontend:
+  disabled: true

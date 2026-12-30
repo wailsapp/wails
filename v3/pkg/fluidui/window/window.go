@@ -30,6 +30,10 @@ type View struct {
 	// MonoFontData and MonoBoldFontData optionally replace the monospace faces code
 	// is drawn in. Empty uses the bundled Ioskeley Mono.
 	MonoFontData, MonoBoldFontData []byte
+	// FallbackFontData are the faces to look in, in this order, for a character the primary
+	// one lacks, before the system's fonts. A page in a browser cannot read those, so there
+	// an application brings the ones its text needs beyond Inter.
+	FallbackFontData [][]byte
 	// FontSmoothing chooses how heavily text is drawn: fluidui.FontSmoothingAntialiased,
 	// the default, or fluidui.FontSmoothingMacOS for the heavier strokes of macOS's own
 	// font smoothing. It is read once, as the window opens.
