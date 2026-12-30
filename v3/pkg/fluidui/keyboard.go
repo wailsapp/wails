@@ -138,115 +138,120 @@ func (ui *UI) KeyUpWithModifiers(key Key, modifiers Modifiers) bool {
 // KeyDownWithModifiers dispatches a key and reports clipboard shortcut failures.
 // Clipboard errors also emit ClipboardError with the error as Event.Value.
 func (ui *UI) KeyDownWithModifiers(key Key, modifiers Modifiers) error {
+	_, err := ui.keyDownWithModifiers(key, modifiers)
+	return err
+}
+
+func (ui *UI) keyDownWithModifiers(key Key, modifiers Modifiers) (bool, error) {
 	if ui.elementPick != nil && key == KeyEscape {
 		ui.CancelElementPick()
-		return nil
+		return false, nil
 	}
 	shift := modifiers.Shift
 	if ui.componentKey(key, modifiers) {
-		return nil
+		return false, nil
 	}
 	if ui.contextMenuKey(key, modifiers) {
-		return nil
+		return false, nil
 	}
 	if ui.selectMenu != nil {
 		ui.selectKey(key)
-		return nil
+		return false, nil
 	}
 	if ui.dragKey(key, shift) {
-		return nil
+		return false, nil
 	}
 	if ui.resizableKey(key, shift) {
-		return nil
+		return false, nil
 	}
 	if ui.numberDrag != nil && key == KeyEscape {
 		ui.numberDrag.cancelDrag()
-		return nil
+		return false, nil
 	}
 	if handled, err := ui.hoverCardKey(key, modifiers); handled {
-		return err
+		return false, err
 	}
 	if ui.comboboxKey(ui.byID[ui.focused], key, modifiers) {
-		return nil
+		return false, nil
 	}
 	if ui.overlayKey(key) {
-		return nil
+		return false, nil
 	}
 	if ui.widgetKey(key, modifiers) {
 		ui.focusVisible = true
-		return nil
+		return true, nil
 	}
 	if ui.OnKey != nil && ui.drag == nil && ui.resizableDrag == nil && ui.carouselDrag == nil && ui.OnKey(key, modifiers) {
-		return nil
+		return true, nil
 	}
 	if ui.hostKeys != nil && ui.drag == nil && ui.resizableDrag == nil && ui.carouselDrag == nil && !ui.typing(key, modifiers) && !ui.editKeyForFocus(key, modifiers) && ui.hostKeys(key, modifiers) {
-		return nil
+		return true, nil
 	}
 	if key == KeyTab {
 		ui.tab(shift)
-		return nil
+		return false, nil
 	}
 	w := ui.byID[ui.focused]
 	if w == nil || !ui.available(w) {
-		return nil
+		return false, nil
 	}
 	ui.focusVisible = true
 	if w.Kind == ChartKind && ui.chartKey(w, key) {
-		return nil
+		return false, nil
 	}
 	if w.Kind == honeycombKind && ui.honeycombKey(w, key) {
-		return nil
+		return false, nil
 	}
 	if w.Kind == ForceGraphKind && ui.graphKey(w, key, modifiers) {
-		return nil
+		return false, nil
 	}
 	if w.Kind == ScrollAreaKind {
 		ui.scrollKey(w, key, shift)
-		return nil
+		return false, nil
 	}
 	if w.Kind == SelectKind || w.Kind == DropdownKind {
 		ui.closedSelectKey(w, key)
-		return nil
+		return false, nil
 	}
 	if ui.commandKey(w, key, modifiers) {
-		return nil
+		return false, nil
 	}
 	if handled, err := ui.inputOTPKey(w, key, modifiers); handled {
 		if err != nil {
 			ui.emit(w, ClipboardError, err)
 		}
-		return err
+		return false, err
 	}
 	if isTextEditor(w) {
 		err := ui.editKey(w, key, modifiers)
 		if err != nil {
 			ui.emit(w, ClipboardError, err)
 		}
-		return err
+		return false, err
 	}
 	if w.Kind == CalendarKind {
 		ui.calendarKey(w, key, modifiers.Shift)
-		return nil
+		return false, nil
 	}
 	if w.Kind == SliderKind {
 		ui.sliderKey(w, key)
-		return nil
+		return false, nil
 	}
 	if (w.Kind == RadioKind || w.Kind == TabKind || w.Kind == AccordionKind || w.Kind == ToggleGroupKind) && ui.groupKey(w, key) {
-		return nil
+		return false, nil
 	}
 	if w.Kind == RadioKind && key == KeyEnter {
-		return nil
+		return false, nil
 	}
 	if ui.carouselKey(key) {
-		return nil
+		return false, nil
 	}
 	if key == KeyEnter || key == KeySpace {
 		ui.dismissTooltip(w)
 		ui.activate(w)
 	}
 
-	return nil
+	return false, nil
 }
 
 func (ui *UI) tab(reverse bool) {

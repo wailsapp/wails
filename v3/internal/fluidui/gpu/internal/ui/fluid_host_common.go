@@ -244,31 +244,53 @@ func (b *hostBackend) updateInputStateForFrame(scale float64) error {
 	return nil
 }
 
-// A snapshot cannot describe a shortcut followed by text at a new selection.
-// Keep those actions on separate ticks, while allowing ordinary typing to batch.
+// A snapshot records which keys went down or up and what text was typed, but not
+// the order. End an update before a second non-modifier key press, before a key
+// that has already changed state in this update, or before a key press or
+// modifier that follows text, so keys stay in order and earlier text reaches
+// the control that had focus when it was typed.
 func (b *hostBackend) consumeInput() {
 	if b.inputUnread {
 		return
 	}
-	textSeen, consumed := false, 0
+	var keysTouched [KeyMax + 1]bool
+	textSeen, keyPressed, consumed := false, false, 0
 	for _, e := range b.queuedInput {
 		action := e.Kind == "button"
 		modifier := false
-		if e.Kind == "key" && e.Down && e.Key >= 0 && e.Key <= int(KeyMax) && !b.keys[e.Key] {
-			key := Key(e.Key)
-			modifier = isModifierKey(key) && key != KeyShiftLeft && key != KeyShiftRight
-			if !isModifierKey(key) {
-				action = b.keys[KeyControlLeft] || b.keys[KeyControlRight] || b.keys[KeyAltLeft] || b.keys[KeyAltRight] || b.keys[KeyMetaLeft] || b.keys[KeyMetaRight]
-				switch key {
-				case KeyArrowDown, KeyArrowLeft, KeyArrowRight, KeyArrowUp, KeyBackspace, KeyDelete, KeyHome, KeyEnd, KeyPageDown, KeyPageUp, KeyEnter, KeyNumpadEnter, KeyTab, KeyEscape, KeyInsert:
-					action = true
+		plainKeyPress := false
+		keyEdge := false
+		if e.Kind == "key" && e.Key >= 0 && e.Key <= int(KeyMax) && b.keys[e.Key] != e.Down {
+			keyEdge = true
+			if keysTouched[e.Key] {
+				break
+			}
+			if e.Down {
+				key := Key(e.Key)
+				modifier = isModifierKey(key)
+				if !modifier {
+					plainKeyPress = true
+					action = b.keys[KeyControlLeft] || b.keys[KeyControlRight] || b.keys[KeyAltLeft] || b.keys[KeyAltRight] || b.keys[KeyMetaLeft] || b.keys[KeyMetaRight]
+					switch key {
+					case KeyArrowDown, KeyArrowLeft, KeyArrowRight, KeyArrowUp, KeyBackspace, KeyDelete, KeyHome, KeyEnd, KeyPageDown, KeyPageUp, KeyEnter, KeyNumpadEnter, KeyTab, KeyEscape, KeyInsert:
+						action = true
+					}
 				}
 			}
 		}
-		if textSeen && (action || modifier) {
+		if keyPressed && plainKeyPress {
+			break
+		}
+		if textSeen && (action || modifier || plainKeyPress) {
 			break
 		}
 		b.applyInput(e)
+		if keyEdge {
+			keysTouched[e.Key] = true
+			if plainKeyPress {
+				keyPressed = true
+			}
+		}
 		consumed++
 		textSeen = textSeen || e.Kind == "text" || e.Kind == "composition"
 		if action {

@@ -116,6 +116,12 @@ func SettleKeeps(_ uihost.Key, limit time.Duration) bool { return settleKeeps(li
 // window's host reaches what the application bound outside the toolkit.
 func (ui *UI) SetHostKeys(_ uihost.Key, keys func(Key, Modifiers) bool) { ui.hostKeys = keys }
 
+// HostKeyDown dispatches a key press like KeyDownWithModifiers and reports
+// whether an OnKey or host key handler consumed it.
+func (ui *UI) HostKeyDown(_ uihost.Key, key Key, modifiers Modifiers) (bool, error) {
+	return ui.keyDownWithModifiers(key, modifiers)
+}
+
 // WhenReady runs ready once e and the tree around it are registered, which is when
 // something that adds widgets of its own can do so.
 func WhenReady(_ uihost.Key, e Element, ready func(*UI) error) Element {

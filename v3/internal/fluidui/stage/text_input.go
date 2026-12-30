@@ -213,30 +213,38 @@ func (g *Stage) updateKeyboard(mods fluidui.Modifiers, handled, ownsText bool) (
 	if handled {
 		clear(g.keyRepeats)
 	}
+	dropText := false
 	if !handled {
+		focusedBefore := g.UI.Focused()
 		for _, key := range keys {
+			repeat := g.repeatKeyAt(key.logical, inpututil.KeyPressDuration(key.native))
+			if inpututil.IsKeyJustPressed(key.native) || repeat {
+				if g.NativeInputObserver != nil {
+					g.NativeInputObserver(NativeInputEvent{Type: "key", Key: key.logical, Modifiers: mods})
+				}
+				hits := g.UI.SurfaceHits()
+				consumed, err := g.UI.HostKeyDown(uihost.Key{}, key.logical, mods)
+				if err != nil {
+					log.Printf("clipboard: %v", err)
+				}
+				if consumed {
+					dropText = true
+				}
+				if g.UI.SurfaceHits() != hits {
+					surface = true
+				} else {
+					changed = true
+				}
+			}
 			if inpututil.IsKeyJustReleased(key.native) && g.UI.KeyUpWithModifiers(key.logical, mods) {
 				changed = true
 			}
-			repeat := g.repeatKeyAt(key.logical, inpututil.KeyPressDuration(key.native))
-			if !inpututil.IsKeyJustPressed(key.native) && !repeat {
-				continue
-			}
-			if g.NativeInputObserver != nil {
-				g.NativeInputObserver(NativeInputEvent{Type: "key", Key: key.logical, Modifiers: mods})
-			}
-			hits := g.UI.SurfaceHits()
-			if err := g.UI.KeyDownWithModifiers(key.logical, mods); err != nil {
-				log.Printf("clipboard: %v", err)
-			}
-			if g.UI.SurfaceHits() != hits {
-				surface = true
-			} else {
-				changed = true
-			}
+		}
+		if g.UI.Focused() != focusedBefore {
+			dropText = true
 		}
 	}
-	if !ownsText {
+	if !ownsText && !dropText {
 		text := gpu.AppendInputChars(nil)
 		if len(text) > 0 && g.NativeInputObserver != nil {
 			g.NativeInputObserver(NativeInputEvent{Type: "text", Text: string(text), Modifiers: mods})
