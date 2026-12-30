@@ -7,7 +7,6 @@ This repository contains multiple generations of Wails and the supporting projec
 - [`v2/`](v2/AGENTS.md) is the maintained Wails v2 codebase and release line.
 - [`v3/`](v3/AGENTS.md) is the Wails v3 codebase, CLI, runtime, platform integrations, examples, and tests.
 - [`docs/`](docs/AGENTS.md) is the current M-Press documentation source for Wails v3.
-- [`website/`](website/AGENTS.md) is the Docusaurus website, including the v2 documentation and versioned historical documentation.
 - [`scripts/`](scripts/AGENTS.md) and [`tools/`](tools/AGENTS.md) contain repository automation and supporting utilities.
 - [`assets/`](assets/AGENTS.md) contains shared artwork and other repository-wide static assets.
 
@@ -40,7 +39,7 @@ For Wails release planning and issue/PR triage:
 - `v3/scripts/generate-release-changelog.py` writes ignored release-local notes and a provenance receipt. It reads GitHub metadata only; it does not use external reviewers or models. Nightlies start at the nearest reachable v3 release tag; stable releases start at the nearest reachable stable v3 tag. Bootstrap requires an explicit `--since` ancestor.
 - Release tooling consumes those notes for the GitHub release and the versioned section of `docs/mpress/content/changelog.md`. Keep the published release history intact. Fortnightly synchronization inserts only the tagged release section and preserves newer entries.
 - Changelog automation maintenance and explicitly requested release-note corrections are exceptions to generated-file ownership: change the owning generator/workflow and coupled output together and run the release/changelog tests.
-- v2 release notes on GitHub Releases are generated from the titles of commits that change `v2/`. `website/src/pages/changelog.mdx` is the history up to v2.17.7 and is no longer updated.
+- v2 release notes on GitHub Releases are generated from the titles of commits that change `v2/`. `v2/CHANGELOG.md` is the history up to v2.17.7 and is no longer updated.
 
 ## Wails MCP tools for agents
 

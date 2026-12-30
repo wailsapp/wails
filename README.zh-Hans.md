@@ -106,7 +106,7 @@ go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0
 
 这个项目由以下这些人或者公司支持：
 
-<img src="website/static/img/sponsors.svg" style="width:100%;max-width:800px;"/>
+<img src="docs/mpress/static/img/sponsors.svg" style="width:100%;max-width:800px;"/>
 
 ## 常见问题
 
@@ -126,7 +126,7 @@ go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0
 ## 星星增长趋势
 
 <a href="https://github.com/wailsapp/wails/stargazers">
-  <img alt="星星增长趋势" src="website/static/img/star-history.svg" width="800" />
+  <img alt="星星增长趋势" src="docs/mpress/static/img/star-history.svg" width="800" />
 </a>
 
 ## 贡献者

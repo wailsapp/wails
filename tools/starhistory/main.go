@@ -17,8 +17,8 @@ import (
 func main() {
 	repo := flag.String("repo", "wailsapp/wails", "GitHub repository in owner/name form")
 	background := flag.String("background", "digital_wales_master.webp", "background image to embed in the SVG")
-	logo := flag.String("logo", "../../website/static/img/wails-logo-horizontal-dark.svg", "horizontal Wails logo to embed in the SVG")
-	out := flag.String("out", "../../website/static/img/star-history.svg", "output SVG path")
+	logo := flag.String("logo", "wails-logo-horizontal-dark.svg", "horizontal Wails logo to embed in the SVG")
+	out := flag.String("out", "../../docs/mpress/static/img/star-history.svg", "output SVG path")
 	flag.Parse()
 
 	token := os.Getenv("GITHUB_TOKEN")

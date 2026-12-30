@@ -1,6 +1,6 @@
 # Wails star history
 
-This is the dependency-free Go generator for `website/static/img/star-history.svg`.
+This is the dependency-free Go generator for `docs/mpress/static/img/star-history.svg`.
 It calls GitHub's timestamped stargazers endpoint, groups the visible stars into
 weekly points, and renders a self-contained SVG using the Digital Wales artwork
 as a faded background with the horizontal Wails logo embedded in the header.

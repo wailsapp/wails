@@ -22,5 +22,5 @@ Read the [repository-wide agent instructions](../AGENTS.md) first. This file sco
 ## Out of scope
 
 - Wails v3 implementation or release policy; use `v3/` for those changes.
-- The current M-Press v3 documentation source in `docs/` or the Docusaurus source in `website/`, unless the request explicitly asks for v2 website/documentation work.
+- The current M-Press v3 documentation source in `docs/`.
 - Repository-wide CI, policy, or shared assets unless the task specifically requires changing them.

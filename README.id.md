@@ -103,7 +103,7 @@ Petunjuk instalasi lengkap tersedia untuk [v2](https://v2.wails.io/docs/gettings
 ## Sponsor
 
 Proyek ini didukung oleh orang-orang / perusahaan baik hati ini:
-<img src="website/static/img/sponsors.svg" style="width:100%;max-width:800px;"/>
+<img src="docs/mpress/static/img/sponsors.svg" style="width:100%;max-width:800px;"/>
 
 ## Didukung Oleh
 
@@ -131,7 +131,7 @@ Proyek ini didukung oleh orang-orang / perusahaan baik hati ini:
 ## Stargazers dari Waktu ke Waktu
 
 <a href="https://github.com/wailsapp/wails/stargazers">
-  <img alt="Star History Chart" src="website/static/img/star-history.svg" width="800" />
+  <img alt="Star History Chart" src="docs/mpress/static/img/star-history.svg" width="800" />
 </a>
 
 ## Kontributor

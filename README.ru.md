@@ -106,7 +106,7 @@ Roadmap проекта вы можете найти [здесь](https://github.
 ## Спонсоры
 
 Проект поддерживается этими добрыми людьми / компаниями:
-<img src="website/static/img/sponsors.svg" style="width:100%;max-width:800px;"/>
+<img src="docs/mpress/static/img/sponsors.svg" style="width:100%;max-width:800px;"/>
 
 <p align="center">
 <img src="https://v2.wails.io/img/sponsor/jetbrains-grayscale.webp" style="width: 100px"/>
@@ -134,7 +134,7 @@ Roadmap проекта вы можете найти [здесь](https://github.
 ## График звёздочек репозитория по времени
 
 <a href="https://github.com/wailsapp/wails/stargazers">
-  <img alt="График звёзд" src="website/static/img/star-history.svg" width="800" />
+  <img alt="График звёзд" src="docs/mpress/static/img/star-history.svg" width="800" />
 </a>
 
 ## Контрибьюторы

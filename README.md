@@ -102,7 +102,7 @@ Full installation instructions are available for [v2](https://v2.wails.io/docs/g
 ## Sponsors
 
 This project is supported by these kind people / companies:
-<img src="website/static/img/sponsors.svg" style="width:100%;max-width:800px;"/>
+<img src="docs/mpress/static/img/sponsors.svg" style="width:100%;max-width:800px;"/>
 
 ## Powered By
 
@@ -132,7 +132,7 @@ Thanks to [CodeRabbit](https://www.coderabbit.ai/oss) for supporting Wails with 
 ## Stargazers over time
 
 <a href="https://github.com/wailsapp/wails/stargazers">
-  <img alt="Wails star history chart" src="website/static/img/star-history.svg" width="800" />
+  <img alt="Wails star history chart" src="docs/mpress/static/img/star-history.svg" width="800" />
 </a>
 
 ## Contributors

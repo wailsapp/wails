@@ -91,7 +91,7 @@ this before open up an enhancement request.
 This project is supported by these kind people / companies:
 
 <a href="https://github.com/sponsors/leaanthony" style="width:100px;">
-  <img src="../website/static/img/silver%20sponsor.webp" width="100"/>
+  <img src="../docs/mpress/static/img/sponsor/silver-sponsor.webp" width="100"/>
 </a>
 <a href="https://github.com/selvindev" style="width:100px;">
   <img src="https://github.com/selvindev.png?size=100" width="100"/>
@@ -99,14 +99,14 @@ This project is supported by these kind people / companies:
 <br/>
 <br/>
 <a href="https://github.com/sponsors/leaanthony" style="width:100px;">
-  <img src="../website/static/img/bronze%20sponsor.webp" width="100"/>
+  <img src="../docs/mpress/static/img/sponsor/bronze-sponsor.webp" width="100"/>
 </a>
 
 <a href="https://github.com/codydbentley" style="width:100px">
   <img src="https://github.com/codydbentley.png?size=100" width="100"/>
 </a>
 <a href="https://www.easywebadv.it/" style="width:100px">
-  <img src="../website/static/img/easyweb.png" width="100"/>
+  <img src="../docs/mpress/static/img/sponsor/easyweb.webp" width="100"/>
 </a>
 <br/>
 <br/>
@@ -209,7 +209,7 @@ The installation instructions are on the [official website](https://wails.io/doc
 ## Stargazers over time
 
 <a href="https://github.com/wailsapp/wails/stargazers">
-  <img alt="Wails star history chart" src="../website/static/img/star-history.svg" width="800" />
+  <img alt="Wails star history chart" src="../docs/mpress/static/img/star-history.svg" width="800" />
 </a>
 
 ## Contributors

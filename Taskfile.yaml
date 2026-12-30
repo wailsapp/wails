@@ -3,10 +3,6 @@
 version: "3"
 
 includes:
-  website:
-    taskfile: website
-    dir: website
-
   v2:
     taskfile: v2
     dir: v2
@@ -45,7 +41,6 @@ tasks:
   format-all-md:
     cmds:
       - task: format:md
-      - task: website:format:md
       - task: v2:format:md
       # - task: v2:website:format
       - task: v3:format:md

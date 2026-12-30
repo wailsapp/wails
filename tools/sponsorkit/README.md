@@ -3,9 +3,9 @@
 A dependency-free Go replacement for the Node [sponsorkit](https://github.com/antfu-collective/sponsorkit)
 package. It fetches live GitHub data and renders two self-contained SVGs:
 
-- `website/static/img/sponsors.svg` — the sponsors image embedded in the project
+- `docs/mpress/static/img/sponsors.svg` — the sponsors image embedded in the project
   READMEs and both docs sites.
-- `website/static/img/contributors.svg` — the contributors mosaic embedded on the
+- `docs/mpress/static/img/contributors.svg` — the contributors mosaic embedded on the
   credits pages of both docs sites.
 
 ## Sponsors mode (default)
@@ -55,10 +55,10 @@ package. It fetches live GitHub data and renders two self-contained SVGs:
 
 ```sh
 cd tools/sponsorkit
-SPONSORKIT_GITHUB_TOKEN=<token> GOWORK=off go run . -out ../../website/static/img/sponsors.svg
+SPONSORKIT_GITHUB_TOKEN=<token> GOWORK=off go run . -out ../../docs/mpress/static/img/sponsors.svg
 SPONSORKIT_GITHUB_TOKEN=<token> GOWORK=off go run . -mode contributors -metric prs \
-  -changelogs ../../docs/mpress/content/changelog.md,../../website/src/pages/changelog.mdx \
-  -out ../../website/static/img/contributors.svg
+  -changelogs ../../docs/mpress/content/changelog.md,../../v2/CHANGELOG.md \
+  -out ../../docs/mpress/static/img/contributors.svg
 ```
 
 Flags:
@@ -89,15 +89,12 @@ change.
 
 ## Where the images are used
 
-The single source of truth is `website/static/img/` (deployed to
+The single source of truth is `docs/mpress/static/img/` (deployed to
 `https://wails.io/img/`). The images are referenced from:
 
 - `README.md` and all `README.*.md` translations — `img` with the repo-relative
   path to `sponsors.svg` (GitHub sanitises README HTML, so `object` embeds and
   therefore hover and in-image links are not possible there).
-- v2 docs (`website/src/pages/credits.mdx` and the 11
-  `website/i18n/*/docusaurus-plugin-content-pages/credits.mdx` copies) — `object`
-  embeds of `/img/sponsors.svg` and `/img/contributors.svg`.
 - v3 docs (`docs/mpress/content/credits.md` and the 9 locale copies) — `object`
   embeds of `https://wails.io/img/sponsors.svg` and
   `https://wails.io/img/contributors.svg`, so they always show the latest

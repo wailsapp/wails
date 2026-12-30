@@ -110,7 +110,7 @@ Wails는 다르게 접근합니다: Go 코드와 웹 프론트엔드를 단일 �
 ## 스폰서
 
 이 프로젝트는 친절한 사람들 / 회사들이 지원합니다.
-<img src="website/static/img/sponsors.svg" style="width:100%;max-width:800px;"/>
+<img src="docs/mpress/static/img/sponsors.svg" style="width:100%;max-width:800px;"/>
 
 ## FAQ
 
@@ -136,7 +136,7 @@ Wails는 다르게 접근합니다: Go 코드와 웹 프론트엔드를 단일 �
 ## Stargazers 성장 추세
 
 <a href="https://github.com/wailsapp/wails/stargazers">
-  <img alt="Star History Chart" src="website/static/img/star-history.svg" width="800" />
+  <img alt="Star History Chart" src="docs/mpress/static/img/star-history.svg" width="800" />
 </a>
 
 ## 기여자
