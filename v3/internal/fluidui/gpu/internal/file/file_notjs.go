@@ -149,6 +149,9 @@ func (v *VirtualFS) find(name string) (*virtualFSNode, []string) {
 	es := strings.Split(name, "/")
 	for i, e := range es {
 		if n.given {
+			if !isLocal(es[i:]) {
+				return nil, nil
+			}
 			return n, es[i:]
 		}
 		idx := slices.IndexFunc(n.children, func(c *virtualFSNode) bool {
@@ -214,6 +217,14 @@ func (n *virtualFSNode) sortRecursively() {
 	for _, c := range n.children {
 		c.sortRecursively()
 	}
+}
+
+// isLocal reports whether the elements of a valid fs path stay single names in a
+// path of the operating system. fs.ValidPath splits at slashes only, so on Windows
+// an element such as `..\x` would otherwise leave the given directory.
+func isLocal(es []string) bool {
+	_, err := filepath.Localize(strings.Join(es, "/"))
+	return err == nil
 }
 
 // join returns the absolute path for the given path elements under the node.
