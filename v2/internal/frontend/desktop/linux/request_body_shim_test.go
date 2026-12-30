@@ -198,6 +198,17 @@ const cases = {
   await assert.rejects(bounded(done, 'the abort'), {name: 'AbortError'});
   assert.equal(env.fetched, null);
  },
+ async 'fetch keeps a falsy abort reason'(env) {
+  for (const reason of [0, false, '', null]) {
+   const controller = new AbortController();
+   // Never closed, so reading it never finishes.
+   const body = new ReadableStream();
+   const done = env.window.fetch(new Req('/upload', {method: 'POST', body, duplex: 'half', signal: controller.signal}));
+   controller.abort(reason);
+   await bounded(done.then(() => assert.fail('resolved'), (error) => assert.strictEqual(error, reason)), 'the abort');
+  }
+  assert.equal(env.fetched, null);
+ },
  async 'XHR second send throws once the native send has started'(env) {
   for (const first of ['text', blob()]) {
    const xhr = new env.XHR();
@@ -252,9 +263,12 @@ const cases = {
   const read = held('old');
   xhr.send(read.body);
   xhr.abort();
-  xhr.send(new Blob(['new']));
-  await env.whenSent();
+  const replacement = held('new');
+  xhr.send(replacement.body);
+  // The cancelled read finishes while the new body is still being read.
   await read.release();
+  assert.equal(env.sent.length, 0);
+  await replacement.release();
   assert.equal(env.sent.length, 1);
   assert.equal(text(env.sent[0].body), 'new');
  },

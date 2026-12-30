@@ -70,7 +70,7 @@
         var onAbort;
         var aborted = new Promise(function (_, reject) {
             onAbort = function () {
-                reject(signal.reason || new DOMException("The operation was aborted.", "AbortError"));
+                reject(signal.reason !== undefined ? signal.reason : new DOMException("The operation was aborted.", "AbortError"));
             };
             signal.addEventListener("abort", onAbort);
         });
