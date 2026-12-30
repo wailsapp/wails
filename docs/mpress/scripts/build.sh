@@ -43,9 +43,8 @@ cd "$project_root"
 python3 docs/mpress/scripts/check_translations.py --mpress "$mpress_bin"
 # The imported home-page animation adds CSS classes at runtime.
 "$mpress_bin" build --strict --no-purge-css
-"$mpress_bin" check
 python3 -m unittest discover -s docs/mpress/scripts -p 'test_*.py'
-python3 docs/mpress/scripts/check_site.py docs/mpress/site
+python3 docs/mpress/scripts/check_site.py --mpress "$mpress_bin" docs/mpress/site
 
 # Opt-in and independent of publication: report URLs that break after release
 # branches disappear. Routine builds do not opt into these HTTP probes.
