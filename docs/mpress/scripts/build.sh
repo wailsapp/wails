@@ -1,6 +1,27 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Temporary probe: how much git history does Cloudflare Pages give a build?
+(
+  set +e
+  cd "$(dirname "$0")/../../.."
+  git --version
+  echo "shallow=$(git rev-parse --is-shallow-repository) commits=$(git rev-list --count HEAD)"
+  echo "remotes=$(git remote | tr '\n' ' ') filter=$(git config --get remote.origin.partialclonefilter)"
+  du -sh .git
+  nproc
+  TIMEFORMAT='fetch %Rs'
+  if [ "$(git rev-parse --is-shallow-repository)" = true ]; then
+    time git fetch --quiet --unshallow --filter=blob:none origin "$(git rev-parse HEAD)"
+    echo "rc=$? shallow=$(git rev-parse --is-shallow-repository) commits=$(git rev-list --count HEAD)"
+    du -sh .git
+  fi
+  TIMEFORMAT='log %Rs'
+  time git -c core.quotePath=false log --no-renames --format=%x00%ct --name-only HEAD -- docs/mpress/content | wc -l
+  git log -1 --format='%h %cI' -- docs/mpress/content/community/links.md
+)
+exit 1
+
 audit_report=""
 if [[ $# -ne 0 ]]; then
   if [[ $# -ne 2 || $1 != --external-audit ]]; then
