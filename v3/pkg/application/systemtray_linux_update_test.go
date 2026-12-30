@@ -3,6 +3,7 @@
 package application
 
 import (
+	"bytes"
 	"errors"
 	"io"
 	"net"
@@ -152,4 +153,34 @@ func TestLinuxSystemTrayItemIsMenuFollowsMenuAndHandler(t *testing.T) {
 	conn.Close()
 	impl.setMenu(NewMenu())
 	tray.OnClick(func() {})
+}
+
+// A tray whose item never reached the session bus (run() returned early
+// because there is no D-Bus session bus, so props stayed nil) still has to
+// accept icon and label updates instead of panicking on a nil props.
+func TestLinuxSystemTrayUpdatesWithoutBus(t *testing.T) {
+	prev := globalApplication
+	globalApplication = &App{
+		impl:        &systrayUpdateTestApp{},
+		running:     true,
+		systemTrays: map[uint]*SystemTray{},
+	}
+	t.Cleanup(func() { globalApplication = prev })
+
+	tray := &SystemTray{id: 1}
+	impl := &linuxSystemTray{parent: tray}
+	impl.menuVersion.Store(1)
+	tray.impl = impl
+
+	icon := []byte{0x89, 'P', 'N', 'G'}
+	impl.setIcon(icon)
+	impl.setLabel("Renamed")
+	impl.setTooltip("Tip")
+
+	if !bytes.Equal(impl.icon, icon) {
+		t.Errorf("icon = %v, want %v", impl.icon, icon)
+	}
+	if impl.label != "Renamed" {
+		t.Errorf("label = %q, want %q", impl.label, "Renamed")
+	}
 }

@@ -512,6 +512,12 @@ func (s *linuxSystemTray) setIcon(icon []byte) {
 
 	s.icon = icon
 
+	// The tray may have no item on the session bus (for example there is no
+	// D-Bus session bus, so run() returned and props stayed nil).
+	if s.props == nil {
+		return
+	}
+
 	iconPx, err := iconToPX(icon)
 	if err != nil {
 		globalApplication.error("systray error: failed to convert icon to PX: %w", err)
@@ -570,6 +576,10 @@ func (s *linuxSystemTray) openMenu() {
 
 func (s *linuxSystemTray) setLabel(label string) {
 	s.label = label
+
+	if s.props == nil {
+		return
+	}
 
 	if err := s.props.Set("org.kde.StatusNotifierItem", "Title", dbus.MakeVariant(label)); err != nil {
 		globalApplication.error("systray error: failed to set Title prop: %w", err)
