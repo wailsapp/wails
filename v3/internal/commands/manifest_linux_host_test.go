@@ -197,7 +197,7 @@ func TestLinuxPackageDesktopEntryStartsInstalledProgram(t *testing.T) {
 					t.Fatal(err)
 				}
 			}
-			if _, err := handler.packageLinux(spec); err != nil {
+			if _, err := handler.packageLinux(t.Context(), spec); err != nil {
 				t.Fatal(err)
 			}
 			data, err := os.ReadFile(filepath.Join(handler.root, spec.Output))
