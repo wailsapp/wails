@@ -40,7 +40,7 @@ For Wails release planning and issue/PR triage:
 - `v3/scripts/generate-release-changelog.py` writes ignored release-local notes and a provenance receipt. It reads GitHub metadata only; it does not use external reviewers or models. Nightlies start at the nearest reachable v3 release tag; stable releases start at the nearest reachable stable v3 tag. Bootstrap requires an explicit `--since` ancestor.
 - Release tooling consumes those notes for the GitHub release and the versioned section of `docs/mpress/content/changelog.md`. Keep the published release history intact. Fortnightly synchronization inserts only the tagged release section and preserves newer entries.
 - Changelog automation maintenance and explicitly requested release-note corrections are exceptions to generated-file ownership: change the owning generator/workflow and coupled output together and run the release/changelog tests.
-- v2 retains its separate contributor workflow in `website/src/pages/changelog.mdx`.
+- v2 has no changelog file: its release notes on GitHub Releases are generated from commit titles.
 
 ## Wails MCP tools for agents
 

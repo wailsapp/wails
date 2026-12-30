@@ -7,7 +7,7 @@ Thanks for your interest in contributing! Wails has two active tracks. Pick the 
 - Source: the `v2/` directory on the `master` branch.
 - Docs: [v2.wails.io](https://v2.wails.io/).
 - Detailed contributor guide: [v2.wails.io/community-guide](https://v2.wails.io/community-guide).
-- Changelog: update `website/src/pages/changelog.mdx` under the `[Unreleased]` heading.
+- Changelog: none to edit. Release notes are published on [GitHub Releases](https://github.com/wailsapp/wails/releases) from commit titles.
 
 ## v3
 
