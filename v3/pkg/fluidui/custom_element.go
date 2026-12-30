@@ -194,6 +194,7 @@ type customElementBinding struct {
 	element                 CustomElement
 	options                 CustomElementOptions
 	dirty, pressed, hovered bool
+	hover                   PointerEvent // the hover motion it was last told of
 }
 
 // pending reports work the next Update has for this element without any input.
@@ -261,6 +262,7 @@ func (ui *UI) customPointer(w *Widget, phase PointerPhase, x, y float64) Pointer
 }
 func (ui *UI) customPointerEvent(w *Widget, event PointerEvent) {
 	w.custom.pressed = event.Phase == PointerPress || event.Phase == PointerMove && w.custom.pressed
+	w.custom.hover = PointerEvent{} // it has heard of the pointer elsewhere since
 	ui.customEvent(w, CustomElementEvent{Kind: CustomPointer, Pointer: event, Modifiers: event.Modifiers})
 }
 func (ui *UI) cancelCustomInteraction(w *Widget) {
@@ -333,7 +335,14 @@ func (ui *UI) customHoverMove(x, y float64) {
 	if w == nil || w.custom == nil {
 		return
 	}
-	ui.customEvent(w, CustomElementEvent{Kind: CustomPointer, Pointer: ui.customPointer(w, PointerMove, x, y)})
+	// The host asks again where a resting pointer is after each repaint. Telling the
+	// element of that as motion would have it repaint, and the host ask again, for ever.
+	event := ui.customPointer(w, PointerMove, x, y)
+	if w.custom.hovered && event == w.custom.hover {
+		return
+	}
+	w.custom.hover = event
+	ui.customEvent(w, CustomElementEvent{Kind: CustomPointer, Pointer: event})
 }
 
 // Keep custom-only scheduling and allocation separate from built-in behaviour.

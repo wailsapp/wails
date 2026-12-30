@@ -1,6 +1,7 @@
 package fluidui
 
 import (
+	"slices"
 	"testing"
 	"time"
 )
@@ -58,4 +59,78 @@ func TestACustomElementMovedUnderThePointerIsEntered(t *testing.T) {
 	if moved.entered != 1 {
 		t.Fatalf("entered %d times after being moved under the pointer", moved.entered)
 	}
+}
+
+// motionProbe keeps the horizontal position of each pointer event it is given.
+type motionProbe struct {
+	quietElement
+	at []float64
+}
+
+func (p *motionProbe) Measure(ElementConstraints) ElementSize {
+	return ElementSize{Width: 50, Height: 50}
+}
+func (p *motionProbe) HandleEvent(_ CustomElementContext, e CustomElementEvent) bool {
+	if e.Kind == CustomPointer {
+		p.at = append(p.at, e.Pointer.X)
+	}
+	return true
+}
+
+// A host repeats the pointer's position after each repaint, for what moved under it. A
+// custom element that heard of that as motion was repainted, so a pointer resting on one
+// kept the window drawing for as long as it was there.
+func TestAPointerRestingOnACustomElementLetsTheHostRest(t *testing.T) {
+	ui, probe := NewUI(), &motionProbe{}
+	if err := ui.AddTree(idNewCustomElement("probe", probe, CustomElementOptions{})); err != nil {
+		t.Fatal(err)
+	}
+	if err := ui.Layout(Rect{W: 400, H: 400}); err != nil {
+		t.Fatal(err)
+	}
+	bounds := &ui.byID["probe"].Bounds
+	*bounds = Rect{W: 50, H: 50}
+	frame := 0
+	update := func() bool {
+		frame++
+		return ui.Update(time.Duration(frame) * time.Second / 60)
+	}
+	heard := func(want ...float64) {
+		t.Helper()
+		if !slices.Equal(probe.at, want) {
+			t.Fatalf("heard of the pointer at %v, not %v", probe.at, want)
+		}
+		probe.at = nil
+	}
+
+	ui.PointerMove(10, 10)
+	update()
+	heard(10)
+	for range 3 {
+		ui.PointerMove(10, 10)
+		if update() {
+			t.Fatal("a resting pointer asks for a repaint")
+		}
+	}
+	heard()
+
+	ui.PointerMove(20, 10)
+	update()
+	heard(20)
+
+	// The element moving under the pointer is motion to it.
+	bounds.X = 5
+	ui.PointerMove(20, 10)
+	update()
+	heard(15)
+
+	// So is coming back to where it last hovered, after a press took it elsewhere.
+	ui.PointerDown(20, 10)
+	ui.PointerMove(30, 10)
+	ui.PointerUp(30, 10)
+	update()
+	probe.at = nil
+	ui.PointerMove(20, 10)
+	update()
+	heard(15)
 }
