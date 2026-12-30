@@ -257,6 +257,11 @@ learn about `js`, and four shared files change by a few lines:
 
 ### Implementation steps
 
+The work has two phases. Phase 1 is the platform with web frontends (steps 1 to 3). Phase 2 is the FluidUI window (step 4),
+which builds on the same platform. Phase 1 can be merged and released without phase 2.
+
+The prototype covers phase 1. The FluidUI design has not been tried in a prototype yet, so its details may change.
+
 Each step is a PR of its own, and useful without the ones after it:
 
 1. Cancelling a call without a window.
