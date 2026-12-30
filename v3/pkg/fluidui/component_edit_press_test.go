@@ -164,6 +164,16 @@ func TestReplaceKeepsThePressedControl(t *testing.T) {
 			t.Fatalf("%d clicks, want 0", clicks)
 		}
 	})
+	t.Run("no click after a removal hook cancels the pointer", func(t *testing.T) {
+		app := fixture(t, ButtonKind)
+		app.byID["open"].component = &componentHooks{removed: func(ui *UI, _ *Widget) { ui.CancelPointer() }}
+		app.PointerDown(x, y)
+		replace(t, app, row(ButtonKind, 10, false))
+		app.PointerUp(x, y)
+		if clicks != 0 {
+			t.Fatalf("%d clicks, want 0", clicks)
+		}
+	})
 	t.Run("no date from a new calendar", func(t *testing.T) {
 		app := NewUI()
 		calendar := func() *Widget {

@@ -350,6 +350,7 @@ func (ui *UI) commitTreeEdit(staged *UI, removed map[string]bool, definitions, p
 		// Under wails3 dev, a widget added to a window kept across a rebuild.
 		widgetAdded(ui, w)
 	}
+	ui.resumePress(press) // Before the removal hooks, which may cancel the pointer.
 	for _, w := range oldWidgets {
 		if removed[w.ID] && w.component != nil && w.component.removed != nil {
 			w.component.removed(ui, w)
@@ -380,7 +381,9 @@ func (ui *UI) commitTreeEdit(staged *UI, removed map[string]bool, definitions, p
 	if ui.Viewport.W > 0 && ui.Viewport.H > 0 {
 		_ = ui.Layout(ui.Viewport) // Configuration and constraints were validated above.
 	}
-	ui.resumePress(press) // Needs the final bounds.
+	if press != nil && press.hovered && ui.captured == press.id && ui.hit(ui.pointerX, ui.pointerY) == ui.byID[press.id] {
+		ui.hover = press.id // Needs the final bounds.
+	}
 	notifyRemoved(observers)
 }
 
@@ -586,7 +589,7 @@ func pressSurvivesReplace(w *Widget) bool {
 // resumePress gives the press back, if the control returned as the same kind and can
 // still be used.
 func (ui *UI) resumePress(press *pressedControl) {
-	if press == nil || ui.captured != "" {
+	if press == nil {
 		return
 	}
 	w := ui.byID[press.id]
@@ -596,9 +599,6 @@ func (ui *UI) resumePress(press *pressedControl) {
 	ui.captured, ui.pointerPressed, ui.scrollTouch = w.ID, true, press.touch
 	if press.drag != nil {
 		ui.prepareDrag(w, press.drag.startX, press.drag.startY)
-	}
-	if press.hovered && ui.hit(ui.pointerX, ui.pointerY) == w {
-		ui.hover = w.ID
 	}
 }
 
