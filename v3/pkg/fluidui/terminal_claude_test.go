@@ -112,7 +112,7 @@ func TestTerminalModifyOtherKeysModesAndQuery(t *testing.T) {
 	if _, err := term.Write([]byte("\x1b[?4m")); err != nil {
 		t.Fatal(err)
 	}
-	if want := []string{"\x1bP1$r\x1b[>4;3m\x1b\\"}; !reflect.DeepEqual(responses, want) {
+	if want := []string{"\x1b[>4;3m"}; !reflect.DeepEqual(responses, want) {
 		t.Fatalf("XTQMODKEYS response = %#v, want %#v", responses, want)
 	}
 
@@ -126,7 +126,7 @@ func TestTerminalModifyOtherKeysModesAndQuery(t *testing.T) {
 	if _, err := term.Write([]byte("\x1b[?4m")); err != nil {
 		t.Fatal(err)
 	}
-	if want := "\x1bP1$r\x1b[>4n\x1b\\"; responses[len(responses)-1] != want {
+	if want := "\x1b[>4n"; responses[len(responses)-1] != want {
 		t.Fatalf("disabled XTQMODKEYS response = %q, want %q", responses[len(responses)-1], want)
 	}
 }

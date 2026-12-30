@@ -3052,6 +3052,8 @@ func (t *Terminal) csi(cmd ansi.Cmd, params ansi.Params) {
 				}
 			}
 		case '?': // XTQMODKEYS: report keyboard modifier options.
+			// The reply is the bare control that restores the state. Wrapped in the
+			// DCS of a DECRQSS reply, Vim takes it for typed keys.
 			if intermediate == 0 && t.onResponse != nil {
 				for i := range params {
 					resource, _, _ := params.Param(i, 0)
@@ -3066,7 +3068,7 @@ func (t *Terminal) csi(cmd ansi.Cmd, params ansi.Params) {
 					} else {
 						control = fmt.Sprintf("%s>4;%dm", t.csiIntroducer(), t.modifyOtherKeys)
 					}
-					t.onResponse(t.dcsIntroducer() + "1$r" + control + t.stringTerminator())
+					t.onResponse(control)
 				}
 			}
 		}
