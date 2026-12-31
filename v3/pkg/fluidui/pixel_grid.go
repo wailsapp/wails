@@ -658,6 +658,7 @@ func (g *PixelGrid) hoverPointer(ui *UI, _ *Widget, phase pointerPhase, x, y flo
 		if g.hoveredValid {
 			g.hoveredValid = false
 			if g.onInspect != nil {
+				ui.scrollHeard = true
 				g.onInspect(PixelGridPoint{}, PixelGridCell{}, false)
 			}
 		}
@@ -669,6 +670,7 @@ func (g *PixelGrid) hoverPointer(ui *UI, _ *Widget, phase pointerPhase, x, y flo
 	g.hovered, g.hoveredValid = p, true
 	if g.onInspect != nil {
 		cell, _ := g.Cell(p.Row, p.Col)
+		ui.scrollHeard = true
 		g.onInspect(p, cell, true)
 	}
 	return false

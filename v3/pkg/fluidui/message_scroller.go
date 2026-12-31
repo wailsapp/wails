@@ -94,7 +94,7 @@ func idNewMessageScroller(id string, options MessageScrollerOptions) Element {
 	s.root = &Widget{ID: id, Parent: options.Parent, Kind: FlexKind, Bounds: options.Bounds, Flex: &style}
 	s.root.component = &componentHooks{beforeLayout: func(*UI, *Widget) { s.beforeLayout() }, afterLayout: func(*UI, *Widget) { s.afterLayout() }}
 	s.viewport = &Widget{ID: id + "::viewport", Parent: id, Kind: ScrollAreaKind, Bounds: Rect{W: 320, H: 320},
-		Flex: &FlexStyle{Width: Percent(100), Grow: 1, Basis: Px(0), MinHeight: Px(40)}, OnEvent: func(e Event) {
+		Flex: &FlexStyle{Width: Percent(100), Grow: 1, Basis: Px(0), MinHeight: Px(40)}, component: &componentHooks{ownEvents: true}, OnEvent: func(e Event) {
 			if e.Type == Scroll {
 				s.scrolled()
 			}
@@ -375,6 +375,7 @@ func (s *MessageScroller) notify() {
 	s.lastState.MessageIDs = slices.Clone(state.MessageIDs)
 	if s.onChange != nil {
 		state.MessageIDs = slices.Clone(state.MessageIDs)
+		s.ui.scrollHeard = true
 		s.onChange(state)
 	}
 }

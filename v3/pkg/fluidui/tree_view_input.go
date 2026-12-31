@@ -132,6 +132,7 @@ func (t *TreeView) hover(_ *UI, _ *Widget, x, y float64) {
 	t.hovered = id
 	t.root.Tooltip = ""
 	if id != "" {
+		t.ui.scrollHeard = true
 		t.root.Tooltip = t.rowTooltip(id)
 	}
 	if t.ui.tooltip.owner == t.root.ID {

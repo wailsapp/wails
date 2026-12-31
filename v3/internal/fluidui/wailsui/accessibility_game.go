@@ -119,9 +119,9 @@ func (g *accessibleGame) publishAccessibility() error {
 	return err
 }
 
-// Windows UIA includes offscreen controls. During continuous scrolling
-// publish at a bounded rate, keeping the version dirty until the first
-// stationary update. Focus changes, native actions (Invalidate above)
+// Windows UIA and Linux AT-SPI include offscreen controls. During continuous
+// scrolling publish at a bounded rate, keeping the version dirty until the
+// first stationary update. Focus changes, native actions (Invalidate above)
 // and provider changes still publish immediately.
 func (g *accessibleGame) scrollSnapshot(sourceID uint64, reusable bool) (time.Time, string, bool) {
 	ui, ok := g.provider.(*fluidui.UI)

@@ -529,6 +529,7 @@ type UI struct {
 	focusVisible                    bool
 	pressFocused                    string // what a pointer press last left focused
 	OnEvent                         func(Event)
+	ownEvents                       bool // OnEvent is a view file's, which does nothing about a scroll or a hover
 	// OnActionError hears an action that failed, panicked, stalled or was refused.
 	// Set it before the window shows. It runs off the UI thread, and more than one
 	// call can run at once, so guard what it shares and use UI.Post to change the
@@ -585,6 +586,7 @@ type UI struct {
 	scrollDrag            *scrollDrag
 	scrollGesture         *scrollGesture
 	scrollChanged         bool
+	scrollHeard           bool // the application heard of the last wheel or touchpad input, or of what it brought under the pointer, so any control may have changed
 	scrollCancelled       bool // suppress explicit tails after cancellation, while allowing initial updates
 	wheelModifiers        Modifiers
 	wheelPrecise          bool // the scroll input being routed comes from a device that reports exact distances (a touchpad)

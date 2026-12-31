@@ -419,6 +419,7 @@ func (g *VirtualGrid) setHover(id string) {
 	}
 	g.hovered = id
 	if g.onHover != nil {
+		g.ui.scrollHeard = true
 		g.onHover(id)
 	}
 }

@@ -2,6 +2,7 @@ package fluidui
 
 import (
 	"fmt"
+	"strings"
 	"testing"
 )
 
@@ -116,6 +117,33 @@ func BenchmarkRichTextTypingViewport(b *testing.B) {
 				e.Undo()
 			}
 		})
+	}
+}
+
+// Painting measures the paragraphs a scroll brings into view, which moves the end of the text.
+func TestRichTextScrollToNewParagraphsTakesALayout(t *testing.T) {
+	document := richLargeDocument(100)
+	for i := range document.Blocks {
+		document.Blocks[i].Spans[0].Text = strings.Repeat("A paragraph of several lines. ", 10)
+	}
+	ui, e := richTextTestEditor(t, document)
+	r := testRenderer(t, 600, 400)
+	for _, test := range []struct {
+		y     float64
+		grows bool
+	}{{1000, true}, {1010, false}} {
+		if err := ui.ScrollTo("rich", 0, test.y); err != nil {
+			t.Fatal(err)
+		}
+		if ui.DrawPrepared(r); e.stepLayout(ui, nil) != test.grows {
+			t.Errorf("at %g, asking for a layout is %t", test.y, !test.grows)
+		}
+		if len(e.AccessibilityText().Boxes) == 0 {
+			t.Errorf("at %g, painting left the text without positions", test.y)
+		}
+		if err := ui.Layout(Rect{W: 600, H: 400}); err != nil {
+			t.Fatal(err)
+		}
 	}
 }
 

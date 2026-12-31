@@ -18,24 +18,39 @@ func (ui *UI) HostAccessibilityTree(_ uihost.Key, storage []AccessibilityNode) [
 	return ui.accessibilityTree(storage[:0])
 }
 
-// HostScrolled reports movement since the start of this UI update.
-func (ui *UI) HostScrolled(_ uihost.Key) bool { return ui.scrollChanged }
+// HostScrolled reports movement since the start of this UI update, or a wheel or
+// touchpad scroll still under way: a fast display updates between its events. A gesture
+// with phases is kept after its end, and only counts while it moves.
+func (ui *UI) HostScrolled(_ uihost.Key) bool {
+	return ui.scrollChanged || ui.scrollGesture != nil && ui.scrollGesture.unphased
+}
 
-// HostWheel routes one wheel message. Only an existing smooth gesture that
-// merely changed its destination can keep the current layout. A new target,
-// a control, direct movement and edge pulls all take the ordinary input path.
+// HostWheel routes one wheel or touchpad message. Only an existing gesture that
+// merely changed the destination of its smooth scroll, or moved a touchpad's exact
+// distance, can keep the current layout. A new target, a control, a wheel's direct
+// movement, edge pulls and a touchpad scroll the application hears all take the
+// ordinary input path.
 func (ui *UI) HostWheel(_ uihost.Key, in ScrollInput) (targetOnly bool) {
 	g := ui.scrollGesture
 	if g == nil || !g.unphased || g.blocked || g.control != nil || g.target == nil ||
-		in.Phase != ScrollDelta || in.Precise || in.Momentum || ui.tooltip.owner != "" {
+		in.Phase != ScrollDelta || in.Momentum || ui.tooltip.owner != "" {
 		ui.HandleScroll(in)
 		return false
 	}
 	w := g.target
 	before, pull := scrollVisualOffset(w), scrollPull(w)
-	return ui.HandleScroll(in) && ui.scrollGesture == g && !g.blocked && g.target == w &&
-		!ui.instantScroll(w) && before == scrollVisualOffset(w) && pull == scrollPull(w)
+	ui.scrollHeard = false
+	return ui.HandleScroll(in) && ui.scrollGesture == g && !g.blocked && g.target == w && !ui.scrollHeard &&
+		(in.Precise || !ui.instantScroll(w) && before == scrollVisualOffset(w)) && pull == scrollPull(w)
 }
+
+// HostScrollHeard reports whether the application heard of the last scroll HostWheel
+// routed, or of what that brought under the pointer.
+func (ui *UI) HostScrollHeard(_ uihost.Key) bool { return ui.scrollHeard }
+
+// HostOwnEvents marks OnEvent as a view file's, which does nothing about a scroll or a
+// hover.
+func (ui *UI) HostOwnEvents(_ uihost.Key) { ui.ownEvents = true }
 
 // HostPinchStart begins a pinch of two fingers on a touchscreen, with the middle between
 // them at a point, and reports whether something there zooms. What the first finger was

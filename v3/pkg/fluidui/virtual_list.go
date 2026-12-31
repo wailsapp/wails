@@ -257,6 +257,7 @@ func (l *VirtualList) setHover(index int) {
 	}
 	l.hovered = index
 	if l.onHover != nil {
+		l.ui.scrollHeard = true
 		l.onHover(index)
 	}
 }

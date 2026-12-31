@@ -592,6 +592,11 @@ func (g *Stage) updatePointer(x, y int) {
 		g.frameValid, g.fullPending = false, true
 	}
 	g.pointerLayoutReady = true
+	// What a scroll brings under the pointer can be news to the application too.
+	if g.scrollKept && g.UI.HostScrollHeard(uihost.Key{}) {
+		g.Invalidate()
+	}
+	g.scrollKept = false
 }
 
 func (g *Stage) noteInput(x, y int, down, changed bool) {
@@ -662,6 +667,8 @@ func (g *Stage) stepAnimations() {
 // pointerState is where the host's pointer is, and whether a drag holds it.
 type pointerState struct {
 	pointerLayoutReady bool
+	scrollKept         bool // this update's scroll kept the layout, or ended; the application may yet hear of it
+	layoutOwed         bool // a scroll that is not over yet has kept the layout
 	pointerX           int
 	pointerY           int
 	pointerKnown       bool

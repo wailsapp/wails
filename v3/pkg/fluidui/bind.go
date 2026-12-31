@@ -281,6 +281,7 @@ func (b *binding[T]) handle(event Event) {
 		return
 	}
 	if value, ok := b.target.Read(b.view, control, event); ok {
+		b.view.scrollHeard = true
 		b.writing.Store(true)
 		defer b.writing.Store(false)
 		setFrom(b.ref, value, b.view.trace.current())
@@ -411,6 +412,9 @@ func (ui *UI) boundTo(id string) (owner string, entries []boundEntry) {
 // if the control's callback has made the event stale. While a binding writes to a
 // control, its events are not the user's, and only the control's callback hears.
 func (ui *UI) deliver(w *Widget, event Event, current func() bool) {
+	if ui.OnEvent != nil && !ui.ownEvents || w != nil && w.OnEvent != nil && (w.component == nil || !w.component.ownEvents) {
+		ui.scrollHeard = true
+	}
 	if ui.quiet > 0 || ui.staging {
 		if w != nil && w.OnEvent != nil {
 			w.OnEvent(event)

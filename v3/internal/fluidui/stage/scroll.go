@@ -49,6 +49,11 @@ func (g *Stage) stepScroll(now time.Time) {
 	if g.UI.StepScroll(elapsed) {
 		g.frameValid, g.fullPending = false, true
 	}
+	if g.layoutOwed && !g.UI.HostScrolled(uihost.Key{}) {
+		// The scroll is over: make up for the layouts it did without.
+		g.Invalidate()
+		g.layoutOwed, g.scrollKept = false, true
+	}
 }
 
 func (g *Stage) pollScroll(x, y int, shift, focused bool) bool {
@@ -74,9 +79,10 @@ func (g *Stage) dispatchScroll(events []gpu.ScrollEvent, dx, dy float64, x, y in
 			}
 		}
 		if targetOnly {
-			// The next physics step moves the pixels. Refresh hover at the
-			// stationary pointer just as a layout would, without reflowing.
-			g.pointerLayoutReady = false
+			// A touchpad has moved the pixels, and a wheel's next physics step will.
+			// Refresh hover at the stationary pointer just as a layout would, without
+			// reflowing.
+			g.pointerLayoutReady, g.scrollKept, g.layoutOwed = false, true, true
 			g.frameValid, g.fullPending = false, true
 			return false
 		}
@@ -94,8 +100,8 @@ func (g *Stage) dispatchScroll(events []gpu.ScrollEvent, dx, dy float64, x, y in
 	return true
 }
 
-// retargetWheel delivers one native event and reports whether it changed
-// only the destination of an existing smooth scroll.
+// retargetWheel delivers one native event and reports whether it only went on with
+// an existing scroll, so that the layout still holds.
 func (g *Stage) retargetWheel(event gpu.ScrollEvent, x, y int, shift bool) bool {
 	if event.Magnify != 0 {
 		g.UI.Pinch(float64(x), float64(y), 1+event.Magnify)

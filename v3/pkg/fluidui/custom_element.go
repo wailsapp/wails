@@ -250,6 +250,7 @@ func (ui *UI) customEvent(w *Widget, event CustomElementEvent) bool {
 	}
 	if input, ok := w.custom.element.(CustomElementInput); ok {
 		w.custom.dirty = true
+		ui.scrollHeard = true
 		return input.HandleEvent(ui.customContext(w), event)
 	}
 	return false
