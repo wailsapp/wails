@@ -2,6 +2,7 @@ package fluidui
 
 import (
 	"fmt"
+	"math"
 	"testing"
 )
 
@@ -59,5 +60,75 @@ func TestMessageScrollerKeepsAWheelGoingWhenHistoryIsAdded(t *testing.T) {
 		if next := step(); next < moving/2 {
 			t.Errorf("the scroll went on by %v, and by %v before", next, moving)
 		}
+	}
+}
+
+// TestMessageScrollerScrollsPastAnEdgeThatMovedAway adds messages at an edge that a fast wheel
+// already pulls at. The wheel goes on into the new ones.
+func TestMessageScrollerScrollsPastAnEdgeThatMovedAway(t *testing.T) {
+	for _, test := range []struct {
+		name  string
+		start float64
+		turn  float64
+		add   func(*MessageScroller, ...Element) error
+	}{
+		{"older messages", 600, -200, (*MessageScroller).Prepend},
+		{"newer messages", 2900, 200, (*MessageScroller).Append},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			ui := NewUI()
+			messages := func(prefix string) []Element {
+				var all []Element
+				for i := range 40 {
+					all = append(all, FlexColumn().ID(fmt.Sprintf("%s%d", prefix, i)).Height(Px(100)))
+				}
+				return all
+			}
+			s, err := ui.AddMessageScroller(MessageScrollerOptions{ID: "list", Flex: &FlexStyle{Width: Percent(100), Height: Percent(100)}, Messages: messages("m")})
+			if err != nil {
+				t.Fatal(err)
+			}
+			layout := func() {
+				t.Helper()
+				if err := ui.Layout(Rect{W: 400, H: 500}); err != nil {
+					t.Fatal(err)
+				}
+			}
+			layout()
+			if err := ui.ScrollTo("list::viewport", 0, test.start); err != nil {
+				t.Fatal(err)
+			}
+			layout()
+			place := func() float64 {
+				b, _ := ui.PartBounds("m20", Rect{})
+				return b.Y
+			}
+			step := func() float64 {
+				before := place()
+				ui.Wheel(200, 200, 0, test.turn)
+				ui.StepScroll(1. / 60)
+				layout()
+				return math.Abs(place() - before)
+			}
+			for range 6 {
+				step()
+			}
+			if at, _ := ui.ScrollState("list::viewport"); at.Overscroll.Y == 0 {
+				t.Fatalf("the wheel does not pull at the edge yet: %+v", at)
+			}
+			before := place()
+			if err := test.add(s, messages("new")...); err != nil {
+				t.Fatal(err)
+			}
+			layout()
+			if at := place(); math.Abs(at-before) > 0.01 {
+				t.Errorf("the reader went from %v to %v", before, at)
+			}
+			for i := range 12 {
+				if moved := step(); moved < 40 {
+					t.Fatalf("turn %d after the new messages moved the list by %v", i, moved)
+				}
+			}
+		})
 	}
 }

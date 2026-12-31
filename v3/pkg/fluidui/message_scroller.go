@@ -241,7 +241,7 @@ func (s *MessageScroller) afterLayout() {
 		y = s.maximum()
 	case s.anchor != "":
 		if w := s.ui.byID[s.anchor]; w != nil && s.ui.visible(w) {
-			s.shiftTo(s.contentY(w) - s.anchorY)
+			s.keepPlace(s.contentY(w) - s.anchorY)
 			x, y = s.viewport.ScrollX, s.viewport.ScrollY
 		}
 	}
@@ -284,19 +284,24 @@ func (s *MessageScroller) scrollTo(x, y float64) {
 	_ = s.ui.ScrollTo(s.viewport.ID, x, y)
 }
 
-// shiftTo moves the viewport along with content that changed above the reader. The
+// keepPlace moves the viewport along with content that changed above the reader, to y. The
 // destination of a scroll in progress moves by the same amount, so that its gesture and
-// velocity go on, as in restoreResizeScrollAnchors.
-func (s *MessageScroller) shiftTo(y float64) {
-	w := s.viewport
+// velocity go on, as in restoreResizeScrollAnchors. A pull past an edge that new content
+// moved away becomes a part of the scroll, or the pull would take all that follows.
+func (s *MessageScroller) keepPlace(y float64) {
+	w, limits := s.viewport, s.ui.scrollLimits(s.viewport)
 	previous := ScrollOffset{w.ScrollX, w.ScrollY}
-	y = clamp(y, 0, s.ui.scrollLimits(w).Y)
-	if math.Abs(y-previous.Y) < 0.5 {
-		return
+	if y = clamp(y, 0, limits.Y); math.Abs(y-previous.Y) >= 0.5 {
+		w.ScrollY = y
 	}
-	w.ScrollY = y
 	if m := w.scrollMotion; m != nil {
-		m.y.target += y - previous.Y
+		a := &m.y
+		a.target += w.ScrollY - previous.Y
+		if a.over < 0 && a.target >= 0.5 || a.over > 0 && a.target <= limits.Y-0.5 {
+			w.ScrollY = clamp(w.ScrollY+a.over, 0, limits.Y)
+			*a = scrollAxis{target: a.target + a.over, velocity: a.velocity}
+			m.refreshing = false
+		}
 	}
 	s.ui.clampScroll(w)
 	s.ui.publishScroll(w, previous)
