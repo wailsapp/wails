@@ -241,7 +241,8 @@ func (s *MessageScroller) afterLayout() {
 		y = s.maximum()
 	case s.anchor != "":
 		if w := s.ui.byID[s.anchor]; w != nil && s.ui.visible(w) {
-			y = s.contentY(w) - s.anchorY
+			s.shiftTo(s.contentY(w) - s.anchorY)
+			x, y = s.viewport.ScrollX, s.viewport.ScrollY
 		}
 	}
 	s.scrollTo(x, y)
@@ -281,6 +282,24 @@ func (s *MessageScroller) scrollTo(x, y float64) {
 	s.programmatic = true
 	defer func() { s.programmatic = false }()
 	_ = s.ui.ScrollTo(s.viewport.ID, x, y)
+}
+
+// shiftTo moves the viewport along with content that changed above the reader. The
+// destination of a scroll in progress moves by the same amount, so that its gesture and
+// velocity go on, as in restoreResizeScrollAnchors.
+func (s *MessageScroller) shiftTo(y float64) {
+	w := s.viewport
+	previous := ScrollOffset{w.ScrollX, w.ScrollY}
+	y = clamp(y, 0, s.ui.scrollLimits(w).Y)
+	if math.Abs(y-previous.Y) < 0.5 {
+		return
+	}
+	w.ScrollY = y
+	if m := w.scrollMotion; m != nil {
+		m.y.target += y - previous.Y
+	}
+	s.ui.clampScroll(w)
+	s.ui.publishScroll(w, previous)
 }
 
 func (s *MessageScroller) scrolled() {
