@@ -1,0 +1,11 @@
+name: Ship it
+shortname: tutorial-ship
+title: Ship it
+author: Wails
+description: A small finished app with a heading, a line of text bound to Go and a button that runs a Go action.
+helpurl: https://v3.wails.io/experimental/constructor/
+version: v0.0.1
+wailsVersion: 3
+native: true
+preview: views/home.view.json
+tutorial: true

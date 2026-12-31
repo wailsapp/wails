@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "description": "One note in a list: its title, when it changed, and how it begins",
+  "category": "project",
+  "props": [
+    {
+      "name": "title",
+      "default": "A note"
+    },
+    {
+      "name": "when",
+      "default": "7 Nov"
+    },
+    {
+      "name": "preview",
+      "default": "How the note begins"
+    }
+  ],
+  "root": {
+    "id": "note",
+    "type": "column",
+    "props": {
+      "gap": "2px",
+      "padding": "6px 2px"
+    },
+    "children": [
+      {
+        "id": "top",
+        "type": "row",
+        "props": {
+          "gap": "8px",
+          "justify": "between"
+        },
+        "children": [
+          {
+            "id": "name",
+            "type": "text",
+            "props": {
+              "text": "{title}",
+              "weight": "semibold"
+            }
+          },
+          {
+            "id": "date",
+            "type": "text",
+            "props": {
+              "muted": true,
+              "size": "xs",
+              "text": "{when}"
+            }
+          }
+        ]
+      },
+      {
+        "id": "start",
+        "type": "text",
+        "props": {
+          "muted": true,
+          "size": "sm",
+          "text": "{preview}"
+        }
+      }
+    ]
+  }
+}

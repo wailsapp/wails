@@ -1,0 +1,19 @@
+{
+  "author": {
+    "name": "",
+    "company": ""
+  },
+  "project": {
+    "productIdentifierPrefix": "com.example",
+    "defaultTemplate": "vanilla",
+    "copyrightTemplate": "© {year}, {company}",
+    "descriptionTemplate": "A {name} application",
+    "defaultVersion": "0.1.0",
+    "useInterfaces": true
+  },
+  "signing": {
+    "darwin": {},
+    "windows": {},
+    "linux": {}
+  }
+}

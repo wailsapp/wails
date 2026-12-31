@@ -1,8 +1,11 @@
 package commands
 
 import (
+	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
+	"io/fs"
 	"net/url"
 	"os"
 	"path/filepath"
@@ -11,14 +14,21 @@ import (
 
 	"github.com/pterm/pterm"
 	"github.com/wailsapp/wails/v3/internal/defaults"
+	"github.com/wailsapp/wails/v3/internal/features"
 	"github.com/wailsapp/wails/v3/internal/flags"
 	"github.com/wailsapp/wails/v3/internal/git"
+	"github.com/wailsapp/wails/v3/internal/modulename"
 	"github.com/wailsapp/wails/v3/internal/setupwizard"
 	"github.com/wailsapp/wails/v3/internal/templates"
 	"github.com/wailsapp/wails/v3/internal/term"
+	"github.com/wailsapp/wails/v3/internal/wake/manifest"
 )
 
 var DisableFooter bool
+
+// FooterNotice is a warning for main to print as the last line of output, after the
+// footer, so that it is the thing a person reads last.
+var FooterNotice string
 
 // See https://github.com/git/git/blob/master/Documentation/urls.adoc
 var (
@@ -60,9 +70,7 @@ func gitURLToModulePath(gitURL string) string {
 		path = gitURL
 	}
 
-	if strings.HasSuffix(path, ".git") {
-		path = path[:len(path)-4]
-	}
+	path = strings.TrimSuffix(path, ".git")
 
 	// Remove leading forward slash for file system paths
 	return strings.TrimPrefix(path, "/")
@@ -121,7 +129,7 @@ func applyGlobalDefaults(options *flags.Init, globalDefaults defaults.GlobalDefa
 // global defaults + the available templates, and writes the user's choices back
 // into options. options.ProjectName is left empty if the user closes the wizard
 // without creating.
-func runInitWizard(options *flags.Init) error {
+func runInitWizard(options *flags.Init) (*setupwizard.WakeSetupConfig, error) {
 	globalDefaults, err := defaults.Load()
 	if err != nil {
 		// Don't apply on a load failure — that could reset fields (e.g. flip
@@ -140,7 +148,7 @@ func runInitWizard(options *flags.Init) error {
 
 	var initTemplates []setupwizard.InitTemplate
 	for _, t := range templates.GetDefaultTemplates() {
-		initTemplates = append(initTemplates, setupwizard.InitTemplate{Name: t.Name, Description: t.Description})
+		initTemplates = append(initTemplates, setupwizard.InitTemplate{Name: t.Name, Description: t.Description, TypeScript: templates.IsTypescript(t.Name)})
 	}
 
 	defaultTemplate := globalDefaults.GetTemplateName()
@@ -176,12 +184,12 @@ func runInitWizard(options *flags.Init) error {
 
 	result, err := setupwizard.NewInitWizard(data).RunInit()
 	if err != nil {
-		return err
+		return nil, err
 	}
 	if result == nil {
 		// User closed the wizard without creating; signal via empty name.
 		options.ProjectName = ""
-		return nil
+		return nil, nil
 	}
 
 	options.ProjectName = result.ProjectName
@@ -194,11 +202,21 @@ func runInitWizard(options *flags.Init) error {
 	options.ProductCopyright = result.ProductCopyright
 	options.ProductComments = result.ProductComments
 	options.UseInterfaces = result.UseInterfaces
-	return nil
+	return result.Wake, nil
 }
 
 func Init(options *flags.Init) error {
+	return initWithWizard(options, runInitWizard)
+}
+
+func initWithWizard(options *flags.Init, runWizard func(*flags.Init) (*setupwizard.WakeSetupConfig, error)) error {
+	options.TemplateName = templates.CanonicalName(options.TemplateName)
 	if options.List {
+		if options.JSON {
+			// Tools read this, so nothing may surround it.
+			DisableFooter = true
+			return printTemplatesJSON(os.Stdout)
+		}
 		term.Header("Available templates")
 		return printTemplates()
 	}
@@ -211,8 +229,11 @@ func Init(options *flags.Init) error {
 	// Interactive UI: collect the project name, template and config values in the
 	// browser wizard, then fall through to the normal scaffolding below. Runs
 	// before the project-name check because the wizard is where the name is set.
+	var wakeConfig *setupwizard.WakeSetupConfig
 	if options.UI {
-		if err := runInitWizard(options); err != nil {
+		var err error
+		wakeConfig, err = runWizard(options)
+		if err != nil {
 			return err
 		}
 		if options.ProjectName == "" {
@@ -240,23 +261,50 @@ func Init(options *flags.Init) error {
 		}
 	}
 
-	// Determine the binding language AFTER global defaults are applied: when no
-	// -t is given, applyGlobalDefaults may have just set options.TemplateName
-	// from the wizard's configured default template, and that must drive the
-	// TypeScript-vs-JavaScript bindings choice.
-	isTypescript := templates.IsTypescript(options.TemplateName)
-
 	if options.ModulePath == "" {
 		if options.Git == "" {
 			options.ModulePath = "changeme"
+			if templates.IsNative(options.TemplateName) {
+				options.ModulePath = modulename.FromName(options.ProjectName)
+			}
 		} else {
 			options.ModulePath = gitURLToModulePath(options.Git)
 		}
 	}
 
-	err := templates.Install(options)
+	// Native projects only: web projects keep the values they were given.
+	nativeTemplate := templates.IsNative(options.TemplateName)
+	var placeholdersLeft []string
+	if nativeTemplate && !options.UI {
+		placeholdersLeft = fillInitPlaceholders(options)
+	}
+
+	// Refused here, because go mod tidy would say so after the copy, leaving a
+	// half-made project behind.
+	if nativeTemplate {
+		if err := modulename.Check(options.ModulePath); err != nil {
+			return err
+		}
+	}
+
+	// Install reads the project folder and panics if it cannot, so a native
+	// project looks first and says what is wrong.
+	if nativeTemplate {
+		if err := checkProjectFolder(options); err != nil {
+			return plainInstallError(err)
+		}
+	}
+
+	template, err := templates.Install(options)
 	if err != nil {
+		if nativeTemplate {
+			err = plainInstallError(err)
+		}
 		return err
+	}
+
+	if template == nil {
+		return nil // Remote template confirmation was declined.
 	}
 
 	// Rename gitignore to .gitignore
@@ -272,33 +320,21 @@ func Init(options *flags.Init) error {
 		_ = os.Rename(npmrcSrc, filepath.Join(options.ProjectDir, "frontend", ".npmrc"))
 	}
 
-	// Generate build assets
-	buildAssetsOptions := &BuildAssetsOptions{
-		Name:               options.ProjectName,
-		Dir:                filepath.Join(options.ProjectDir, "build"),
-		Silent:             true,
-		ProductCompany:     options.ProductCompany,
-		ProductName:        options.ProductName,
-		ProductDescription: options.ProductDescription,
-		ProductVersion:     options.ProductVersion,
-		ProductIdentifier:  options.ProductIdentifier,
-		ProductCopyright:   options.ProductCopyright,
-		ProductComments:    options.ProductComments,
-		Typescript:         isTypescript,
-		UseInterfaces:      options.UseInterfaces,
-	}
-	err = GenerateBuildAssets(buildAssetsOptions)
-	if err != nil {
+	// With the experiment disabled, retain legacy Taskfiles and build assets.
+	// Experimental built-in templates omit build configuration so the manifest
+	// schema writer remains the single source of the generated YAML shape. An
+	// older community template may still ship a customised Taskfile: analyse it
+	// and retain legacy execution until migration is complete instead of
+	// silently switching the project to the built-in pipeline. Templates with
+	// neither file receive the new minimal manifest.
+	if err := initialiseTemplateBuildManifest(options, template.Native); err != nil {
 		return err
 	}
-
-	// In UI mode the wizard is explicitly about the project config, so write the
-	// chosen values into build/config.yml itself (the generated assets already
-	// carry them; the source config.yml is otherwise a static copy).
-	if options.UI {
-		if err := writeProjectConfigYML(options); err != nil {
-			term.Warningf("Could not update build/config.yml: %v\n", err)
+	if wakeConfig != nil {
+		if err := setupwizard.ApplyWakeInit(options.ProjectDir, *wakeConfig); err != nil {
+			return err
 		}
+		fmt.Println("Build profile saved. Run: wails3 build setup")
 	}
 
 	// Initialize git repository if URL is provided
@@ -311,50 +347,205 @@ func Init(options *flags.Init) error {
 			term.Infof("Initialized git repository with remote: %s\n", options.Git)
 		}
 	}
+	if template.Native && !options.NoGit {
+		commitNewProject(options)
+	}
+	reportPlaceholders(options, placeholdersLeft)
+	if line := gpuTemplateHint(options); line != "" {
+		term.Info(line)
+	}
 	return nil
 }
 
-// writeProjectConfigYML rewrites the `info:` values in the freshly scaffolded
-// build/config.yml from the chosen options, preserving the file's comments. The
-// info keys map 1:1 onto the Product* fields.
-func writeProjectConfigYML(options *flags.Init) error {
-	path := filepath.Join(options.ProjectDir, "build", "config.yml")
-	data, err := os.ReadFile(path)
+// gpuTemplateHint is the line a plain wails3 init ends with, as nothing else there says
+// the GPU template exists. A template someone chose needs no such advice.
+func gpuTemplateHint(options *flags.Init) string {
+	if options.Quiet || options.UI || options.TemplateName != "vanilla" || !features.FluidUIEnabled() {
+		return ""
+	}
+	return "For a FluidUI application with no web frontend, drawn by the GPU, use: wails3 init -n " + options.ProjectName + " -t fluid-starter"
+}
+
+// commitNewProject gives a native project a repository and a first commit. The
+// project is complete without them, so a problem here is reported, never fatal.
+func commitNewProject(options *flags.Init) {
+	dir := options.ProjectDir
+	term.Info(templates.StageGit)
+	if options.Git == "" {
+		if git.InsideWorkTree(dir) {
+			term.Info("This folder is already in a Git repository, so the project joins it.")
+			return
+		}
+		if err := git.Init(dir); err != nil {
+			term.Warningf("The project has no Git repository: %v\n", err)
+			return
+		}
+	}
+	err := git.AddAll(dir)
+	if err == nil {
+		err = git.Commit(dir, "Create "+options.ProjectName+" from the "+options.TemplateName+" template")
+	}
+	if err != nil {
+		term.Warningf("The project was created without a first commit: %v\n", err)
+	}
+}
+
+// checkProjectFolder reports a project folder that cannot be listed, which
+// templates.Install does not handle. A folder that does not exist yet is fine.
+func checkProjectFolder(options *flags.Init) error {
+	base := options.ProjectDir
+	if base == "" || base == "." {
+		wd, err := os.Getwd()
+		if err != nil {
+			return err
+		}
+		base = wd
+	}
+	dir, err := filepath.Abs(filepath.Join(base, options.ProjectName))
 	if err != nil {
 		return err
 	}
-	content := string(data)
-
-	values := map[string]string{
-		"companyName":       options.ProductCompany,
-		"productName":       options.ProductName,
-		"productIdentifier": options.ProductIdentifier,
-		"description":       options.ProductDescription,
-		"copyright":         options.ProductCopyright,
-		"comments":          options.ProductComments,
-		"version":           options.ProductVersion,
-	}
-	for key, val := range values {
-		if val == "" {
-			continue
+	if _, err := os.Stat(dir); err != nil {
+		if os.IsNotExist(err) {
+			return nil
 		}
-		// Replace only the quoted value on the `  key: "..."` line, keeping any
-		// trailing comment. Anchored to start-of-line so it won't touch the
-		// commented ios: overrides.
-		re := regexp.MustCompile(`(?m)^(\s*` + regexp.QuoteMeta(key) + `:\s*")[^"]*(")`)
-		// Escape for a YAML double-quoted scalar — backslash first (so the escapes
-		// added next aren't doubled), then quotes; collapse newlines to keep it a
-		// single-line value; finally escape `$` for the regexp replacement template.
-		repl := val
-		repl = strings.ReplaceAll(repl, `\`, `\\`)
-		repl = strings.ReplaceAll(repl, `"`, `\"`)
-		repl = strings.ReplaceAll(repl, "\r", "")
-		repl = strings.ReplaceAll(repl, "\n", " ")
-		repl = strings.ReplaceAll(repl, `$`, `$$`)
-		content = re.ReplaceAllString(content, `${1}`+repl+`${2}`)
+		return err
+	}
+	_, err = os.ReadDir(dir)
+	return err
+}
+
+// plainInstallError says what a person can do about a folder they cannot use. A
+// Constructor dialog shows this, so it should read as a sentence.
+func plainInstallError(err error) error {
+	if !errors.Is(err, fs.ErrPermission) {
+		return err
+	}
+	var failed *fs.PathError
+	if errors.As(err, &failed) {
+		return fmt.Errorf("you do not have permission to use %s; choose another folder or change its permissions", filepath.Dir(failed.Path))
+	}
+	return errors.New("you do not have permission to use that folder; choose another folder or change its permissions")
+}
+
+func initialiseTemplateBuildManifest(options *flags.Init, native bool) error {
+	if native {
+		return initialiseNativeManifest(options)
+	}
+	if !features.WakeEnabled() {
+		return GenerateBuildAssets(&BuildAssetsOptions{
+			Name: options.ProjectName, Dir: filepath.Join(options.ProjectDir, "build"), Silent: true,
+			ProductCompany: options.ProductCompany, ProductName: options.ProductName,
+			ProductDescription: options.ProductDescription, ProductVersion: options.ProductVersion,
+			ProductIdentifier: options.ProductIdentifier, ProductCopyright: options.ProductCopyright,
+			ProductComments: options.ProductComments, Typescript: templates.IsTypescript(options.TemplateName),
+			UseInterfaces: options.UseInterfaces,
+		})
 	}
 
-	return os.WriteFile(path, []byte(content), 0o644)
+	state, err := initManifestState(options, manifest.Project{})
+	if err != nil {
+		return err
+	}
+	if manifest.Exists(options.ProjectDir) {
+		return manifest.UpdateInitialState(options.ProjectDir, state)
+	}
+	if _, taskfileErr := findTaskfile(options.ProjectDir); taskfileErr == nil {
+		report, doc, err := analyseMigration(options.ProjectDir)
+		if err != nil {
+			return fmt.Errorf("analyse community template Taskfile: %w", err)
+		}
+		state, err := initManifestState(options, doc.Project)
+		if err != nil {
+			return err
+		}
+		doc.Project = state.Project
+		if report.Complete {
+			return manifest.WriteDocument(options.ProjectDir, doc)
+		}
+		if err := manifest.WriteMigrationDraftAt(options.ProjectDir, manifest.MigratedFilename, doc, migrationBlockerComments(report)); err != nil {
+			return err
+		}
+		if !options.Quiet {
+			term.Warningf("The template contains Taskfile customisations, so legacy builds remain active. Review %s and rerun `wails3 migrate` for current diagnostics.\n", manifest.MigratedFilename)
+		}
+		return nil
+	}
+	return manifest.WriteInitial(options.ProjectDir, state)
+}
+
+// initialiseNativeManifest makes a native project a Wake project: its wails.yaml, and
+// the two pictures that file names, which are the person's to replace.
+func initialiseNativeManifest(options *flags.Init) error {
+	named := *options
+	if named.ProductIdentifier == "" {
+		named.ProductIdentifier = "com.wails." + normaliseName(named.ProjectName)
+	}
+	if named.ProductVersion == "" {
+		named.ProductVersion = "0.1.0"
+	}
+	state, err := initManifestState(&named, manifest.Project{Native: true})
+	if err != nil {
+		return err
+	}
+	state.Project.Native = true
+	// Packaging a native app shows this name, so never ship the flag's placeholder.
+	if state.Project.ProductName == defaultProductName {
+		state.Project.ProductName = options.ProjectName
+	}
+	state.Maintainer = defaultMaintainer(options.ProjectDir, options.ProductCompany)
+	if err := manifest.WriteInitial(options.ProjectDir, state); err != nil {
+		return err
+	}
+	if err := writeNativeEditorSettings(options.ProjectDir); err != nil {
+		return err
+	}
+	for source, destination := range map[string]string{
+		"build_assets/appicon.png":               manifest.NativeIcon,
+		"build_assets/darwin/dmg-background.png": manifest.NativeBackground,
+	} {
+		data, err := buildAssets.ReadFile(source)
+		if err != nil {
+			return err
+		}
+		path := filepath.Join(options.ProjectDir, filepath.FromSlash(destination))
+		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+			return err
+		}
+		if err := os.WriteFile(path, data, 0o644); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// defaultMaintainer is who a Linux package names. A package needs a name and an
+// address, so it is the person making the project when Git knows them, and
+// otherwise the company with a placeholder to change before publishing.
+func defaultMaintainer(directory, company string) string {
+	name, address := git.ConfigValue(directory, "user.name"), git.ConfigValue(directory, "user.email")
+	if name != "" && address != "" {
+		return name + " <" + address + ">"
+	}
+	return company + " <noreply@example.com>"
+}
+
+func initManifestState(options *flags.Init, project manifest.Project) (manifest.InitialState, error) {
+	typescript := templates.IsTypescript(options.TemplateName)
+	state := setupwizard.ProjectConfigState{
+		Info: setupwizard.ProjectMetadataState{
+			ProjectName:       options.ProjectName,
+			CompanyName:       options.ProductCompany,
+			ProductName:       options.ProductName,
+			ProductIdentifier: options.ProductIdentifier,
+			Description:       options.ProductDescription,
+			Copyright:         options.ProductCopyright,
+			Comments:          options.ProductComments,
+			Version:           options.ProductVersion,
+		},
+		Bindings: &setupwizard.BindingState{TypeScript: typescript, Interfaces: options.UseInterfaces},
+	}
+	return state.ManifestState(project)
 }
 
 func printTemplates() error {
@@ -368,6 +559,29 @@ func printTemplates() error {
 	err := pterm.DefaultTable.WithHasHeader(true).WithBoxed(true).WithData(table).Render()
 	pterm.Println()
 	return err
+}
+
+// templateListing is one line of wails3 init -l --json.
+type templateListing struct {
+	Name        string `json:"name"`
+	Title       string `json:"title,omitempty"`
+	Description string `json:"description"`
+	Preview     string `json:"preview,omitempty"`
+	Native      bool   `json:"native,omitempty"`
+	Example     bool   `json:"example,omitempty"`
+	Layout      bool   `json:"layout,omitempty"`
+	Tutorial    bool   `json:"tutorial,omitempty"`
+}
+
+func printTemplatesJSON(out io.Writer) error {
+	available := templates.GetDefaultTemplates()
+	listing := make([]templateListing, 0, len(available))
+	for _, template := range available {
+		listing = append(listing, templateListing{Name: template.Name, Title: template.Title, Description: template.Description, Preview: template.Preview, Native: template.Native, Example: template.Example, Layout: template.Layout, Tutorial: template.Tutorial})
+	}
+	encoder := json.NewEncoder(out)
+	encoder.SetIndent("", "  ")
+	return encoder.Encode(listing)
 }
 
 func sanitizeFileName(fileName string) string {

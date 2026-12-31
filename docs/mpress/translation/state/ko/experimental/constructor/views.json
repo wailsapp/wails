@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "c9f6632b6ac02c805aa7",
+  "sourceFile": "experimental/constructor/views.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "ko",
+  "segments": {
+    "a0001-alt-01": {
+      "sourceHash": "3a9efa62c2a1f9c91974f8676855835c2b4128433dd48e8e0d162520fcf751e2",
+      "targetHash": "1df881c038b4665f022d2c8be71173d5b3a56fe926620989e3dda3b6f8025918",
+      "machineHash": "1df881c038b4665f022d2c8be71173d5b3a56fe926620989e3dda3b6f8025918",
+      "machineText": "Constructor의 Code 단계에서 연 preferences.view.json: 프로젝트 파일 옆에 표시된 뷰의 JSON",
+      "status": "machine-translated",
+      "sourcePreview": "preferences.view.json open in Constructor's Code stage: the view's JSON, with the project's files be…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:38:33Z"
+    },
+    "b0001-text-01": {
+      "sourceHash": "91145d93b1d2b98b1751c2a4901483b324c14dc9f4a689b39da7f09303d83d50",
+      "targetHash": "fe328c37605a69352aa64bf221c2d6b95064e645b00e466d545c5197419e149f",
+      "machineHash": "fe328c37605a69352aa64bf221c2d6b95064e645b00e466d545c5197419e149f",
+      "machineText": "뷰는 화면을 기술하는 일반 파일입니다. Go 코드와 동일한 위젯으로 컴파일되며, 실행 중인 애플리케이션은 컴파일 없이 파일을 저장하는 즉시 뷰를 다시 그립니다. 이 섹션에서는 Constructor로 만든 프로젝트를 사용합니다.",
+      "status": "machine-translated",
+      "sourcePreview": "A view is a plain file that describes a screen. It compiles to the same widgets as your Go, and the …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:38:33Z"
+    },
+    "b0002-heading-01": {
+      "sourceHash": "4ba0797e80a7cf918bd2b51d3fb4f27f60fb52781933b0dd1e2683c0dc853a53",
+      "targetHash": "8fe19d9bd9bc0da3e327dddeba90f898ee4f1d2773fb1bb8559bc2e8dbbb64b0",
+      "machineHash": "8fe19d9bd9bc0da3e327dddeba90f898ee4f1d2773fb1bb8559bc2e8dbbb64b0",
+      "machineText": "프로젝트의 파일",
+      "status": "machine-translated",
+      "sourcePreview": "The files in a project",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:38:33Z"
+    },
+    "b0003-text-01": {
+      "sourceHash": "96bac971c87402619ab6aa55ccb82bd97e49f42a043930b648c4eef4a0c2b931",
+      "targetHash": "1e0602789b0d930ffd751b83de12d32c5d2befc489a74c4f78249895ce4aa817",
+      "machineHash": "1e0602789b0d930ffd751b83de12d32c5d2befc489a74c4f78249895ce4aa817",
+      "machineText": "프로젝트를 둘러보세요. 다음은 작업하게 될 파일입니다.",
+      "status": "machine-translated",
+      "sourcePreview": "Have a look around the project. These are the files you will work with:",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:38:33Z"
+    },
+    "b0004-cell-01": {
+      "sourceHash": "50009ce1da4d15e1c4a04024df691eed5f0d598e2c4c67092f205366d0adf99e",
+      "targetHash": "0c8354d0e51a08b2736d7f2f10f61d6badc76252de2609d2c7df9b8d85670187",
+      "machineHash": "0c8354d0e51a08b2736d7f2f10f61d6badc76252de2609d2c7df9b8d85670187",
+      "machineText": "파일",
+      "status": "machine-translated",
+      "sourcePreview": "File",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:38:33Z"
+    },
+    "b0005-cell-01": {
+      "sourceHash": "1f36becc3aa7c8a8893bc0688d52b8bef91dae5528528706003bc4f45e409f96",
+      "targetHash": "dfa401cd0e8a723cfd38ff4ae39af0ea0efcd86d0767a5a435a57a3fdaf70882",
+      "machineHash": "dfa401cd0e8a723cfd38ff4ae39af0ea0efcd86d0767a5a435a57a3fdaf70882",
+      "machineText": "용도",
+      "status": "machine-translated",
+      "sourcePreview": "What it is",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:38:33Z"
+    },
+    "b0006-cell-01": {
+      "sourceHash": "c63c94799cb13e3ff1c988ab479a712f663cd8b8ea6d071b0d67978fe0983223",
+      "targetHash": "c63c94799cb13e3ff1c988ab479a712f663cd8b8ea6d071b0d67978fe0983223",
+      "status": "protected",
+      "sourcePreview": "`views/preferences.view.json`"
+    },
+    "b0007-cell-01": {
+      "sourceHash": "8a92b2601fb0c3adbcfff3279211f9004a0b62010b822d589da71d3eaf4b89ac",
+      "targetHash": "77cdac84dccf6c2811bb145cc630342d576111bf89e2d043da73c5eebfe754d2",
+      "machineHash": "77cdac84dccf6c2811bb145cc630342d576111bf89e2d043da73c5eebfe754d2",
+      "machineText": "인터페이스",
+      "status": "machine-translated",
+      "sourcePreview": "The interface",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:38:33Z"
+    },
+    "b0008-cell-01": {
+      "sourceHash": "a8a66fcfdd98371adf409d2f325c1e9dfd42d2730399168acd6b3a704e9f55eb",
+      "targetHash": "a8a66fcfdd98371adf409d2f325c1e9dfd42d2730399168acd6b3a704e9f55eb",
+      "status": "protected",
+      "sourcePreview": "`views/preferences.go`"
+    },
+    "b0009-cell-01": {
+      "sourceHash": "288d8f2f42e65862dbf45bb1b15a03b096f2b3a82ab047df696b8991e99627be",
+      "targetHash": "1ff66542dbb0c3f64a08b941ae8f2e46973259d7209cb16cf75312388a3dc1ab",
+      "machineHash": "1ff66542dbb0c3f64a08b941ae8f2e46973259d7209cb16cf75312388a3dc1ab",
+      "machineText": "인터페이스의 기반이 되는 상태와 액션",
+      "status": "machine-translated",
+      "sourcePreview": "The state and actions behind it",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:38:33Z"
+    },
+    "b0010-cell-01": {
+      "sourceHash": "9c1a2970d7b3b3fb26d9ea3bf0c73fd1bf4276d03be42aa8a4c785904b268e62",
+      "targetHash": "9c1a2970d7b3b3fb26d9ea3bf0c73fd1bf4276d03be42aa8a4c785904b268e62",
+      "status": "protected",
+      "sourcePreview": "`main.go`"
+    },
+    "b0011-cell-01": {
+      "sourceHash": "276d63bf4a7b7a727c03e4f321f6d3a9ac84b884399d594f65af106d78f9f66b",
+      "targetHash": "a8a4f449ad9fe9cdfdf6e8e42a1c0c154620592bf186034ef88fa34e6afcf66b",
+      "machineHash": "a8a4f449ad9fe9cdfdf6e8e42a1c0c154620592bf186034ef88fa34e6afcf66b",
+      "machineText": "애플리케이션을 시작하고 창을 엽니다",
+      "status": "machine-translated",
+      "sourcePreview": "Starts the application and opens the window",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:38:33Z"
+    },
+    "b0012-cell-01": {
+      "sourceHash": "72a31fcc6e032214471df410a401eae8d81ced65bb1689ba636d76706026d0e6",
+      "targetHash": "72a31fcc6e032214471df410a401eae8d81ced65bb1689ba636d76706026d0e6",
+      "status": "protected",
+      "sourcePreview": "`AGENTS.md`"
+    },
+    "b0013-cell-01": {
+      "sourceHash": "8fbc4a04607c7b40ee5f593604cae8685c4cccfd59e6782b867162529203ba2f",
+      "targetHash": "40be3ad87a694dc78fb03ef0157c5bc235b0c2b78a238a93d2ee017b34f8cf7e",
+      "machineHash": "40be3ad87a694dc78fb03ef0157c5bc235b0c2b78a238a93d2ee017b34f8cf7e",
+      "machineText": "프로젝트에서 작업하는 AI 에이전트를 위한 지침",
+      "status": "machine-translated",
+      "sourcePreview": "Instructions for AI agents working on the project",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:38:33Z"
+    },
+    "b0014-text-01": {
+      "sourceHash": "eb6afdba4deea9b52fd4466e03611ec86bc338787537c2a3f4a361b821c98285",
+      "targetHash": "023d4e0de2df76be33d5559e13823ac6afecc523c0eec194e9b3b5171b6ace6f",
+      "machineHash": "023d4e0de2df76be33d5559e13823ac6afecc523c0eec194e9b3b5171b6ace6f",
+      "machineText": "`views/`의 나머지 항목은 모두 생성된 파일입니다.",
+      "status": "machine-translated",
+      "sourcePreview": "Everything else in `views/` is generated.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:38:33Z"
+    },
+    "b0015-heading-01": {
+      "sourceHash": "f79d106a72f264b48ead21a58f38071528436212a5ad241f17aa3b943c9486d6",
+      "targetHash": "7b2ffb74965a8016d481b631cec8c518b044be9d4dc283f368460e494f4f551f",
+      "machineHash": "7b2ffb74965a8016d481b631cec8c518b044be9d4dc283f368460e494f4f551f",
+      "machineText": "실행 중에 변경하기",
+      "status": "machine-translated",
+      "sourcePreview": "Change it while it runs",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:38:33Z"
+    },
+    "b0016-text-01": {
+      "sourceHash": "31a5a0c2af46380530db67e01cdb5978e810d714ee954bf628a87fcd9694ec7e",
+      "targetHash": "5f1975a920fe7826ae128800507e5e1e7cda0cefef773fe49398cd95e87a848c",
+      "machineHash": "5f1975a920fe7826ae128800507e5e1e7cda0cefef773fe49398cd95e87a848c",
+      "machineText": "애플리케이션을 계속 실행해 두세요. 편집기에서 `views/preferences.view.json`을 열고 제목을 찾아 텍스트를 변경하세요.",
+      "status": "machine-translated",
+      "sourcePreview": "Leave the application running. Open `views/preferences.view.json` in your editor, find the heading a…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:38:33Z"
+    },
+    "b0017-text-01": {
+      "sourceHash": "a072a3342e8d46784ec100500cb16529d30a4f447e706d0aab093ddf07a893e0",
+      "targetHash": "4ccbb395d74ef268b476f6c8e3814609fcc71cd0e8a46b8585d056568a42d3f7",
+      "machineHash": "4ccbb395d74ef268b476f6c8e3814609fcc71cd0e8a46b8585d056568a42d3f7",
+      "machineText": "저장하세요. 컴파일 없이 창이 즉시 업데이트되며, 폼에 입력한 내용도 그대로 유지됩니다. 상태는 Go에 있고 뷰만 다시 그렸기 때문입니다. Go 코드를 변경하면 애플리케이션이 다시 시작되지만, 애플리케이션이 유지하던 내용은 대부분 복원됩니다. 자세한 내용은 [다시 빌드해도 상태 유지하기](/experimental/fluidui/rebuild-state/)에서 설명합니다.",
+      "status": "machine-translated",
+      "sourcePreview": "Save. The window updates straight away, with no compile, and what you typed into the form stays ther…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:38:33Z"
+    },
+    "b0018-heading-01": {
+      "sourceHash": "104ee10b8c620dd1ffab3b2af7bc99c370fa86543c91fd769a99ddc1a10bc1d5",
+      "targetHash": "30c7404ea333dddfaac0e041c069a12ce5bfe069e41b0374505796fda3b83232",
+      "machineHash": "30c7404ea333dddfaac0e041c069a12ce5bfe069e41b0374505796fda3b83232",
+      "machineText": "실수해 보기",
+      "status": "machine-translated",
+      "sourcePreview": "Make a mistake",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:38:33Z"
+    },
+    "b0019-text-01": {
+      "sourceHash": "f77adeb83b6657a772ae8f4f5f5016621da614bbc96ab9ed0fd21809f2cec17a",
+      "targetHash": "3a66f2bafdb522ab3cdab7ace18fc4596c364a16a08436ddf16579324631291f",
+      "machineHash": "3a66f2bafdb522ab3cdab7ace18fc4596c364a16a08436ddf16579324631291f",
+      "machineText": "이제 일부러 실수해 보세요. `\"heading\"`을 `\"headng\"`으로 변경하고 저장하세요. 창에는 마지막으로 정상 작동한 버전이 유지되고 무엇이 잘못되었는지 표시됩니다. 오류를 수정한 뒤 다시 저장하세요.",
+      "status": "machine-translated",
+      "sourcePreview": "Now make a mistake: change `\"heading\"` to `\"headng\"` and save. The window keeps the last good versio…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:38:33Z"
+    },
+    "b0020-text-01": {
+      "sourceHash": "a0d7468fb585f61ea12e6ff37d04248c4744c02c8180c2b2c256f25ded48e745",
+      "targetHash": "3ab7cd082f03b5535eedf188677193e528b0fb8f50a0a536dae3df1e66894c78",
+      "machineHash": "3ab7cd082f03b5535eedf188677193e528b0fb8f50a0a536dae3df1e66894c78",
+      "machineText": "다음: [뷰를 Go에 연결하기](/experimental/constructor/go/).",
+      "status": "machine-translated",
+      "sourcePreview": "Next: [Connect views to Go](/experimental/constructor/go/).",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:38:33Z"
+    },
+    "fm-description": {
+      "sourceHash": "94e7e27fa9a42145cbb9cdb4ed0ea2f500e68e987f292d033190aa470a5c26d0",
+      "targetHash": "1030ddbdd7b15c9e768afe50f76a90a6e5db42a020ee40d187f88d5e8a0745c1",
+      "machineHash": "1030ddbdd7b15c9e768afe50f76a90a6e5db42a020ee40d187f88d5e8a0745c1",
+      "machineText": "뷰는 일반 JSON 파일로 화면을 기술하며, Go의 FluidUI와 동일한 위젯으로 구성되고 애플리케이션 실행 중에도 변경됩니다.",
+      "status": "machine-translated",
+      "sourcePreview": "Views are screens described in plain JSON files, made of the same widgets as FluidUI in Go, and chan…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:38:33Z"
+    },
+    "fm-title": {
+      "sourceHash": "d0984c675df9b32305f7832c830f3a9b3de0abdb32c2af05835d20103faf3605",
+      "targetHash": "f21c831dffee710846b33570bd69a42e7e90e46bd0fb2867db5b921b3ab450ff",
+      "machineHash": "f21c831dffee710846b33570bd69a42e7e90e46bd0fb2867db5b921b3ab450ff",
+      "machineText": "뷰 파일",
+      "status": "machine-translated",
+      "sourcePreview": "View files",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:38:33Z"
+    }
+  }
+}

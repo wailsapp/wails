@@ -5,11 +5,6 @@ slug: "guides/mobile/mobile-api"
 sourcePath: "guides/mobile/mobile-api.md"
 ---
 
-@note{type="caution" title="實驗性功能"}
-行動裝置支援仍屬實驗性功能，未來版本可能有所變更。
-
-@end
-
 原生行動裝置功能透過兩種方式公開：
 
 - **各平台專用管理器**——`application.IOS`（位於`//go:build ios`檔案中）和`application.Android`（位於`//go:build android`檔案中）。凡是平台特有的功能，請使用這些管理器。各平台完整的 API 介面請參閱[iOS](/guides/mobile/ios/)和[Android](/guides/mobile/android/)參考資料。
@@ -49,22 +44,22 @@ db, _ := sql.Open("sqlite", filepath.Join(dbDir, "app.db"))
 | 手電筒／閃光燈 | `Mobile.SetTorch(bool)` | → `common:torch` |
 | 安全區域內距 | `Mobile.SafeAreaJSON()` | `{top,bottom,left,right}` |
 | 應用程式資訊 | `Mobile.AppInfoJSON()` | `{name,version,build,bundleId}` |
-| 畫面方向鎖定 | `Mobile.SetOrientation(mode)` | `portrait`／`landscape`／`auto` |
+| 畫面方向鎖定 | `Mobile.SetOrientation(mode)` | `portrait` / `landscape` / `auto` |
 | 狀態列 | `Mobile.SetStatusBar(json)` | 樣式與顯示狀態 |
 | 儲存空間資訊 | `Mobile.StorageJSON()` | `{free,total}` 位元組 |
 | 儲存路徑 | `Mobile.StoragePath()` | 應用程式私有檔案目錄 |
 | 電源／電池 | `Mobile.PowerJSON()` | `{level,charging,lowPower}` |
 | 網路狀態 | `Mobile.NetworkJSON()` | `{connected,type}` |
 | 生物辨識 | `Mobile.BiometricAuthenticate(reason)` | → `common:biometric` |
-| 安全儲存空間 | `Mobile.SecureGet(key)`／`Mobile.SecureDelete(key)` | Keychain／`EncryptedSharedPreferences` |
+| 安全儲存空間 | `Mobile.SecureGet(key)` / `Mobile.SecureDelete(key)` | Keychain／`EncryptedSharedPreferences` |
 | 地理位置 | `Mobile.GetLocation()` | 單次定位 → `common:location` |
 | 觸覺回饋 | `Mobile.Haptic(type)` | 衝擊／通知／選取 |
 | 加速度計 | `Mobile.SetMotion(bool)` | → `common:motion` |
 | 接近感測 | `Mobile.SetProximity(bool)` | → `common:proximity` |
-| 文字轉語音 | `Mobile.Speak(text)`／`Mobile.StopSpeak()` |  |
+| 文字轉語音 | `Mobile.Speak(text)` / `Mobile.StopSpeak()` |  |
 | 鍵盤內距 | `Mobile.SetKeyboardWatch(bool)` | → `common:keyboard` |
 | 螢幕擷取 | `Mobile.SetScreenProtect(bool)` | → `common:screenCapture` |
-| 相機 | `Mobile.CapturePhoto()`／`Mobile.CaptureVideo()` | → `common:capture` |
+| 相機 | `Mobile.CapturePhoto()` / `Mobile.CaptureVideo()` | → `common:capture` |
 
 非同步結果會以`common:*`事件的形式傳入，與各平台管理器完全相同；酬載請參閱[事件](/guides/mobile/ios/#events)。
 
@@ -75,10 +70,10 @@ iOS 與 Android 之間形式不同的功能<strong>不</strong>位於`Mobile`上
 | 項目 | iOS | Android |
 | --- | --- | --- |
 | 亮度（設定） | `IOS.SetBrightness(0.0-1.0)` | `Android.SetBrightness(0-100)` |
-| 亮度／螢幕方向（取得） | `IOS.GetBrightness()`／`IOS.GetOrientation()` | `Android.BrightnessJSON()`／`Android.OrientationJSON()` |
+| 亮度／螢幕方向（取得） | `IOS.GetBrightness()` / `IOS.GetOrientation()` | `Android.BrightnessJSON()` / `Android.OrientationJSON()` |
 | 本機通知 | `IOS.PostNotification(json)` | `Android.Notify(json)` |
 | 安全儲存區（寫入） | `IOS.SecureSet(key, value)` | `Android.SecureSet(json)` |
-| 背景執行 | `IOS.BeginBackgroundTask`／`EndBackgroundTask` | `Android.StartForegroundService`／`StopForegroundService` |
+| 背景執行 | `IOS.BeginBackgroundTask` / `EndBackgroundTask` | `Android.StartForegroundService` / `StopForegroundService` |
 
 @note{type="tip"}
 `MobileManager`介面是`application.Mobile`背後的契約。由於兩個平台管理器都必須實作此介面，因此可確保上述任何方法在 iOS 與 Android 上都維持完全相同的簽章；如果兩者出現差異，平台建置將無法編譯。

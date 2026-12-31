@@ -1,0 +1,1298 @@
+[
+  {
+    "font": "Inter",
+    "size": 10,
+    "height": 12.5,
+    "top": 0
+  },
+  {
+    "font": "Inter",
+    "size": 10,
+    "height": 12.5,
+    "top": 7.25
+  },
+  {
+    "font": "Inter",
+    "size": 10,
+    "height": 12.5,
+    "top": 7.5
+  },
+  {
+    "font": "Inter",
+    "size": 10,
+    "height": 20,
+    "top": 0
+  },
+  {
+    "font": "Inter",
+    "size": 10,
+    "height": 20,
+    "top": 7.25
+  },
+  {
+    "font": "Inter",
+    "size": 10,
+    "height": 20,
+    "top": 7.5
+  },
+  {
+    "font": "Inter",
+    "size": 10,
+    "height": 24,
+    "top": 0
+  },
+  {
+    "font": "Inter",
+    "size": 10,
+    "height": 24,
+    "top": 7.25
+  },
+  {
+    "font": "Inter",
+    "size": 10,
+    "height": 24,
+    "top": 7.5
+  },
+  {
+    "font": "Inter",
+    "size": 10,
+    "height": 36,
+    "top": 0
+  },
+  {
+    "font": "Inter",
+    "size": 10,
+    "height": 36,
+    "top": 7.25
+  },
+  {
+    "font": "Inter",
+    "size": 10,
+    "height": 36,
+    "top": 7.5
+  },
+  {
+    "font": "Inter",
+    "size": 11,
+    "height": 13.75,
+    "top": 0
+  },
+  {
+    "font": "Inter",
+    "size": 11,
+    "height": 13.75,
+    "top": 7.25
+  },
+  {
+    "font": "Inter",
+    "size": 11,
+    "height": 13.75,
+    "top": 7.5
+  },
+  {
+    "font": "Inter",
+    "size": 11,
+    "height": 20,
+    "top": 0
+  },
+  {
+    "font": "Inter",
+    "size": 11,
+    "height": 20,
+    "top": 7.25
+  },
+  {
+    "font": "Inter",
+    "size": 11,
+    "height": 20,
+    "top": 7.5
+  },
+  {
+    "font": "Inter",
+    "size": 11,
+    "height": 24,
+    "top": 0
+  },
+  {
+    "font": "Inter",
+    "size": 11,
+    "height": 24,
+    "top": 7.25
+  },
+  {
+    "font": "Inter",
+    "size": 11,
+    "height": 24,
+    "top": 7.5
+  },
+  {
+    "font": "Inter",
+    "size": 11,
+    "height": 36,
+    "top": 0
+  },
+  {
+    "font": "Inter",
+    "size": 11,
+    "height": 36,
+    "top": 7.25
+  },
+  {
+    "font": "Inter",
+    "size": 11,
+    "height": 36,
+    "top": 7.5
+  },
+  {
+    "font": "Inter",
+    "size": 12,
+    "height": 15.0,
+    "top": 0
+  },
+  {
+    "font": "Inter",
+    "size": 12,
+    "height": 15.0,
+    "top": 7.25
+  },
+  {
+    "font": "Inter",
+    "size": 12,
+    "height": 15.0,
+    "top": 7.5
+  },
+  {
+    "font": "Inter",
+    "size": 12,
+    "height": 20,
+    "top": 0
+  },
+  {
+    "font": "Inter",
+    "size": 12,
+    "height": 20,
+    "top": 7.25
+  },
+  {
+    "font": "Inter",
+    "size": 12,
+    "height": 20,
+    "top": 7.5
+  },
+  {
+    "font": "Inter",
+    "size": 12,
+    "height": 24,
+    "top": 0
+  },
+  {
+    "font": "Inter",
+    "size": 12,
+    "height": 24,
+    "top": 7.25
+  },
+  {
+    "font": "Inter",
+    "size": 12,
+    "height": 24,
+    "top": 7.5
+  },
+  {
+    "font": "Inter",
+    "size": 12,
+    "height": 36,
+    "top": 0
+  },
+  {
+    "font": "Inter",
+    "size": 12,
+    "height": 36,
+    "top": 7.25
+  },
+  {
+    "font": "Inter",
+    "size": 12,
+    "height": 36,
+    "top": 7.5
+  },
+  {
+    "font": "Inter",
+    "size": 14,
+    "height": 17.5,
+    "top": 0
+  },
+  {
+    "font": "Inter",
+    "size": 14,
+    "height": 17.5,
+    "top": 7.25
+  },
+  {
+    "font": "Inter",
+    "size": 14,
+    "height": 17.5,
+    "top": 7.5
+  },
+  {
+    "font": "Inter",
+    "size": 14,
+    "height": 20,
+    "top": 0
+  },
+  {
+    "font": "Inter",
+    "size": 14,
+    "height": 20,
+    "top": 7.25
+  },
+  {
+    "font": "Inter",
+    "size": 14,
+    "height": 20,
+    "top": 7.5
+  },
+  {
+    "font": "Inter",
+    "size": 14,
+    "height": 24,
+    "top": 0
+  },
+  {
+    "font": "Inter",
+    "size": 14,
+    "height": 24,
+    "top": 7.25
+  },
+  {
+    "font": "Inter",
+    "size": 14,
+    "height": 24,
+    "top": 7.5
+  },
+  {
+    "font": "Inter",
+    "size": 14,
+    "height": 36,
+    "top": 0
+  },
+  {
+    "font": "Inter",
+    "size": 14,
+    "height": 36,
+    "top": 7.25
+  },
+  {
+    "font": "Inter",
+    "size": 14,
+    "height": 36,
+    "top": 7.5
+  },
+  {
+    "font": "Inter",
+    "size": 14.5,
+    "height": 18.125,
+    "top": 0
+  },
+  {
+    "font": "Inter",
+    "size": 14.5,
+    "height": 18.125,
+    "top": 7.25
+  },
+  {
+    "font": "Inter",
+    "size": 14.5,
+    "height": 18.125,
+    "top": 7.5
+  },
+  {
+    "font": "Inter",
+    "size": 14.5,
+    "height": 20,
+    "top": 0
+  },
+  {
+    "font": "Inter",
+    "size": 14.5,
+    "height": 20,
+    "top": 7.25
+  },
+  {
+    "font": "Inter",
+    "size": 14.5,
+    "height": 20,
+    "top": 7.5
+  },
+  {
+    "font": "Inter",
+    "size": 14.5,
+    "height": 24,
+    "top": 0
+  },
+  {
+    "font": "Inter",
+    "size": 14.5,
+    "height": 24,
+    "top": 7.25
+  },
+  {
+    "font": "Inter",
+    "size": 14.5,
+    "height": 24,
+    "top": 7.5
+  },
+  {
+    "font": "Inter",
+    "size": 14.5,
+    "height": 36,
+    "top": 0
+  },
+  {
+    "font": "Inter",
+    "size": 14.5,
+    "height": 36,
+    "top": 7.25
+  },
+  {
+    "font": "Inter",
+    "size": 14.5,
+    "height": 36,
+    "top": 7.5
+  },
+  {
+    "font": "Inter",
+    "size": 18,
+    "height": 20,
+    "top": 0
+  },
+  {
+    "font": "Inter",
+    "size": 18,
+    "height": 20,
+    "top": 7.25
+  },
+  {
+    "font": "Inter",
+    "size": 18,
+    "height": 20,
+    "top": 7.5
+  },
+  {
+    "font": "Inter",
+    "size": 18,
+    "height": 22.5,
+    "top": 0
+  },
+  {
+    "font": "Inter",
+    "size": 18,
+    "height": 22.5,
+    "top": 7.25
+  },
+  {
+    "font": "Inter",
+    "size": 18,
+    "height": 22.5,
+    "top": 7.5
+  },
+  {
+    "font": "Inter",
+    "size": 18,
+    "height": 24,
+    "top": 0
+  },
+  {
+    "font": "Inter",
+    "size": 18,
+    "height": 24,
+    "top": 7.25
+  },
+  {
+    "font": "Inter",
+    "size": 18,
+    "height": 24,
+    "top": 7.5
+  },
+  {
+    "font": "Inter",
+    "size": 18,
+    "height": 36,
+    "top": 0
+  },
+  {
+    "font": "Inter",
+    "size": 18,
+    "height": 36,
+    "top": 7.25
+  },
+  {
+    "font": "Inter",
+    "size": 18,
+    "height": 36,
+    "top": 7.5
+  },
+  {
+    "font": "Inter",
+    "size": 20,
+    "height": 20,
+    "top": 0
+  },
+  {
+    "font": "Inter",
+    "size": 20,
+    "height": 20,
+    "top": 7.25
+  },
+  {
+    "font": "Inter",
+    "size": 20,
+    "height": 20,
+    "top": 7.5
+  },
+  {
+    "font": "Inter",
+    "size": 20,
+    "height": 24,
+    "top": 0
+  },
+  {
+    "font": "Inter",
+    "size": 20,
+    "height": 24,
+    "top": 7.25
+  },
+  {
+    "font": "Inter",
+    "size": 20,
+    "height": 24,
+    "top": 7.5
+  },
+  {
+    "font": "Inter",
+    "size": 20,
+    "height": 25.0,
+    "top": 0
+  },
+  {
+    "font": "Inter",
+    "size": 20,
+    "height": 25.0,
+    "top": 7.25
+  },
+  {
+    "font": "Inter",
+    "size": 20,
+    "height": 25.0,
+    "top": 7.5
+  },
+  {
+    "font": "Inter",
+    "size": 20,
+    "height": 36,
+    "top": 0
+  },
+  {
+    "font": "Inter",
+    "size": 20,
+    "height": 36,
+    "top": 7.25
+  },
+  {
+    "font": "Inter",
+    "size": 20,
+    "height": 36,
+    "top": 7.5
+  },
+  {
+    "font": "Inter",
+    "size": 24,
+    "height": 20,
+    "top": 0
+  },
+  {
+    "font": "Inter",
+    "size": 24,
+    "height": 20,
+    "top": 7.25
+  },
+  {
+    "font": "Inter",
+    "size": 24,
+    "height": 20,
+    "top": 7.5
+  },
+  {
+    "font": "Inter",
+    "size": 24,
+    "height": 24,
+    "top": 0
+  },
+  {
+    "font": "Inter",
+    "size": 24,
+    "height": 24,
+    "top": 7.25
+  },
+  {
+    "font": "Inter",
+    "size": 24,
+    "height": 24,
+    "top": 7.5
+  },
+  {
+    "font": "Inter",
+    "size": 24,
+    "height": 30.0,
+    "top": 0
+  },
+  {
+    "font": "Inter",
+    "size": 24,
+    "height": 30.0,
+    "top": 7.25
+  },
+  {
+    "font": "Inter",
+    "size": 24,
+    "height": 30.0,
+    "top": 7.5
+  },
+  {
+    "font": "Inter",
+    "size": 24,
+    "height": 36,
+    "top": 0
+  },
+  {
+    "font": "Inter",
+    "size": 24,
+    "height": 36,
+    "top": 7.25
+  },
+  {
+    "font": "Inter",
+    "size": 24,
+    "height": 36,
+    "top": 7.5
+  },
+  {
+    "font": "Inter",
+    "size": 30,
+    "height": 20,
+    "top": 0
+  },
+  {
+    "font": "Inter",
+    "size": 30,
+    "height": 20,
+    "top": 7.25
+  },
+  {
+    "font": "Inter",
+    "size": 30,
+    "height": 20,
+    "top": 7.5
+  },
+  {
+    "font": "Inter",
+    "size": 30,
+    "height": 24,
+    "top": 0
+  },
+  {
+    "font": "Inter",
+    "size": 30,
+    "height": 24,
+    "top": 7.25
+  },
+  {
+    "font": "Inter",
+    "size": 30,
+    "height": 24,
+    "top": 7.5
+  },
+  {
+    "font": "Inter",
+    "size": 30,
+    "height": 36,
+    "top": 0
+  },
+  {
+    "font": "Inter",
+    "size": 30,
+    "height": 36,
+    "top": 7.25
+  },
+  {
+    "font": "Inter",
+    "size": 30,
+    "height": 36,
+    "top": 7.5
+  },
+  {
+    "font": "Inter",
+    "size": 30,
+    "height": 37.5,
+    "top": 0
+  },
+  {
+    "font": "Inter",
+    "size": 30,
+    "height": 37.5,
+    "top": 7.25
+  },
+  {
+    "font": "Inter",
+    "size": 30,
+    "height": 37.5,
+    "top": 7.5
+  },
+  {
+    "font": "Inter",
+    "size": 32,
+    "height": 20,
+    "top": 0
+  },
+  {
+    "font": "Inter",
+    "size": 32,
+    "height": 20,
+    "top": 7.25
+  },
+  {
+    "font": "Inter",
+    "size": 32,
+    "height": 20,
+    "top": 7.5
+  },
+  {
+    "font": "Inter",
+    "size": 32,
+    "height": 24,
+    "top": 0
+  },
+  {
+    "font": "Inter",
+    "size": 32,
+    "height": 24,
+    "top": 7.25
+  },
+  {
+    "font": "Inter",
+    "size": 32,
+    "height": 24,
+    "top": 7.5
+  },
+  {
+    "font": "Inter",
+    "size": 32,
+    "height": 36,
+    "top": 0
+  },
+  {
+    "font": "Inter",
+    "size": 32,
+    "height": 36,
+    "top": 7.25
+  },
+  {
+    "font": "Inter",
+    "size": 32,
+    "height": 36,
+    "top": 7.5
+  },
+  {
+    "font": "Inter",
+    "size": 32,
+    "height": 40.0,
+    "top": 0
+  },
+  {
+    "font": "Inter",
+    "size": 32,
+    "height": 40.0,
+    "top": 7.25
+  },
+  {
+    "font": "Inter",
+    "size": 32,
+    "height": 40.0,
+    "top": 7.5
+  },
+  {
+    "font": "Inter",
+    "size": 36,
+    "height": 20,
+    "top": 0
+  },
+  {
+    "font": "Inter",
+    "size": 36,
+    "height": 20,
+    "top": 7.25
+  },
+  {
+    "font": "Inter",
+    "size": 36,
+    "height": 20,
+    "top": 7.5
+  },
+  {
+    "font": "Inter",
+    "size": 36,
+    "height": 24,
+    "top": 0
+  },
+  {
+    "font": "Inter",
+    "size": 36,
+    "height": 24,
+    "top": 7.25
+  },
+  {
+    "font": "Inter",
+    "size": 36,
+    "height": 24,
+    "top": 7.5
+  },
+  {
+    "font": "Inter",
+    "size": 36,
+    "height": 36,
+    "top": 0
+  },
+  {
+    "font": "Inter",
+    "size": 36,
+    "height": 36,
+    "top": 7.25
+  },
+  {
+    "font": "Inter",
+    "size": 36,
+    "height": 36,
+    "top": 7.5
+  },
+  {
+    "font": "Inter",
+    "size": 36,
+    "height": 45.0,
+    "top": 0
+  },
+  {
+    "font": "Inter",
+    "size": 36,
+    "height": 45.0,
+    "top": 7.25
+  },
+  {
+    "font": "Inter",
+    "size": 36,
+    "height": 45.0,
+    "top": 7.5
+  },
+  {
+    "font": "Inter",
+    "size": 40,
+    "height": 20,
+    "top": 0
+  },
+  {
+    "font": "Inter",
+    "size": 40,
+    "height": 20,
+    "top": 7.25
+  },
+  {
+    "font": "Inter",
+    "size": 40,
+    "height": 20,
+    "top": 7.5
+  },
+  {
+    "font": "Inter",
+    "size": 40,
+    "height": 24,
+    "top": 0
+  },
+  {
+    "font": "Inter",
+    "size": 40,
+    "height": 24,
+    "top": 7.25
+  },
+  {
+    "font": "Inter",
+    "size": 40,
+    "height": 24,
+    "top": 7.5
+  },
+  {
+    "font": "Inter",
+    "size": 40,
+    "height": 36,
+    "top": 0
+  },
+  {
+    "font": "Inter",
+    "size": 40,
+    "height": 36,
+    "top": 7.25
+  },
+  {
+    "font": "Inter",
+    "size": 40,
+    "height": 36,
+    "top": 7.5
+  },
+  {
+    "font": "Inter",
+    "size": 40,
+    "height": 50.0,
+    "top": 0
+  },
+  {
+    "font": "Inter",
+    "size": 40,
+    "height": 50.0,
+    "top": 7.25
+  },
+  {
+    "font": "Inter",
+    "size": 40,
+    "height": 50.0,
+    "top": 7.5
+  },
+  {
+    "font": "Arabic",
+    "size": 12,
+    "height": 15.0,
+    "top": 0
+  },
+  {
+    "font": "Arabic",
+    "size": 12,
+    "height": 15.0,
+    "top": 7.25
+  },
+  {
+    "font": "Arabic",
+    "size": 12,
+    "height": 15.0,
+    "top": 7.5
+  },
+  {
+    "font": "Arabic",
+    "size": 12,
+    "height": 20,
+    "top": 0
+  },
+  {
+    "font": "Arabic",
+    "size": 12,
+    "height": 20,
+    "top": 7.25
+  },
+  {
+    "font": "Arabic",
+    "size": 12,
+    "height": 20,
+    "top": 7.5
+  },
+  {
+    "font": "Arabic",
+    "size": 12,
+    "height": 24,
+    "top": 0
+  },
+  {
+    "font": "Arabic",
+    "size": 12,
+    "height": 24,
+    "top": 7.25
+  },
+  {
+    "font": "Arabic",
+    "size": 12,
+    "height": 24,
+    "top": 7.5
+  },
+  {
+    "font": "Arabic",
+    "size": 12,
+    "height": 36,
+    "top": 0
+  },
+  {
+    "font": "Arabic",
+    "size": 12,
+    "height": 36,
+    "top": 7.25
+  },
+  {
+    "font": "Arabic",
+    "size": 12,
+    "height": 36,
+    "top": 7.5
+  },
+  {
+    "font": "Arabic",
+    "size": 18,
+    "height": 20,
+    "top": 0
+  },
+  {
+    "font": "Arabic",
+    "size": 18,
+    "height": 20,
+    "top": 7.25
+  },
+  {
+    "font": "Arabic",
+    "size": 18,
+    "height": 20,
+    "top": 7.5
+  },
+  {
+    "font": "Arabic",
+    "size": 18,
+    "height": 22.5,
+    "top": 0
+  },
+  {
+    "font": "Arabic",
+    "size": 18,
+    "height": 22.5,
+    "top": 7.25
+  },
+  {
+    "font": "Arabic",
+    "size": 18,
+    "height": 22.5,
+    "top": 7.5
+  },
+  {
+    "font": "Arabic",
+    "size": 18,
+    "height": 24,
+    "top": 0
+  },
+  {
+    "font": "Arabic",
+    "size": 18,
+    "height": 24,
+    "top": 7.25
+  },
+  {
+    "font": "Arabic",
+    "size": 18,
+    "height": 24,
+    "top": 7.5
+  },
+  {
+    "font": "Arabic",
+    "size": 18,
+    "height": 36,
+    "top": 0
+  },
+  {
+    "font": "Arabic",
+    "size": 18,
+    "height": 36,
+    "top": 7.25
+  },
+  {
+    "font": "Arabic",
+    "size": 18,
+    "height": 36,
+    "top": 7.5
+  },
+  {
+    "font": "Arabic",
+    "size": 24,
+    "height": 20,
+    "top": 0
+  },
+  {
+    "font": "Arabic",
+    "size": 24,
+    "height": 20,
+    "top": 7.25
+  },
+  {
+    "font": "Arabic",
+    "size": 24,
+    "height": 20,
+    "top": 7.5
+  },
+  {
+    "font": "Arabic",
+    "size": 24,
+    "height": 24,
+    "top": 0
+  },
+  {
+    "font": "Arabic",
+    "size": 24,
+    "height": 24,
+    "top": 7.25
+  },
+  {
+    "font": "Arabic",
+    "size": 24,
+    "height": 24,
+    "top": 7.5
+  },
+  {
+    "font": "Arabic",
+    "size": 24,
+    "height": 30.0,
+    "top": 0
+  },
+  {
+    "font": "Arabic",
+    "size": 24,
+    "height": 30.0,
+    "top": 7.25
+  },
+  {
+    "font": "Arabic",
+    "size": 24,
+    "height": 30.0,
+    "top": 7.5
+  },
+  {
+    "font": "Arabic",
+    "size": 24,
+    "height": 36,
+    "top": 0
+  },
+  {
+    "font": "Arabic",
+    "size": 24,
+    "height": 36,
+    "top": 7.25
+  },
+  {
+    "font": "Arabic",
+    "size": 24,
+    "height": 36,
+    "top": 7.5
+  },
+  {
+    "font": "Japanese",
+    "size": 12,
+    "height": 15.0,
+    "top": 0
+  },
+  {
+    "font": "Japanese",
+    "size": 12,
+    "height": 15.0,
+    "top": 7.25
+  },
+  {
+    "font": "Japanese",
+    "size": 12,
+    "height": 15.0,
+    "top": 7.5
+  },
+  {
+    "font": "Japanese",
+    "size": 12,
+    "height": 20,
+    "top": 0
+  },
+  {
+    "font": "Japanese",
+    "size": 12,
+    "height": 20,
+    "top": 7.25
+  },
+  {
+    "font": "Japanese",
+    "size": 12,
+    "height": 20,
+    "top": 7.5
+  },
+  {
+    "font": "Japanese",
+    "size": 12,
+    "height": 24,
+    "top": 0
+  },
+  {
+    "font": "Japanese",
+    "size": 12,
+    "height": 24,
+    "top": 7.25
+  },
+  {
+    "font": "Japanese",
+    "size": 12,
+    "height": 24,
+    "top": 7.5
+  },
+  {
+    "font": "Japanese",
+    "size": 12,
+    "height": 36,
+    "top": 0
+  },
+  {
+    "font": "Japanese",
+    "size": 12,
+    "height": 36,
+    "top": 7.25
+  },
+  {
+    "font": "Japanese",
+    "size": 12,
+    "height": 36,
+    "top": 7.5
+  },
+  {
+    "font": "Japanese",
+    "size": 18,
+    "height": 20,
+    "top": 0
+  },
+  {
+    "font": "Japanese",
+    "size": 18,
+    "height": 20,
+    "top": 7.25
+  },
+  {
+    "font": "Japanese",
+    "size": 18,
+    "height": 20,
+    "top": 7.5
+  },
+  {
+    "font": "Japanese",
+    "size": 18,
+    "height": 22.5,
+    "top": 0
+  },
+  {
+    "font": "Japanese",
+    "size": 18,
+    "height": 22.5,
+    "top": 7.25
+  },
+  {
+    "font": "Japanese",
+    "size": 18,
+    "height": 22.5,
+    "top": 7.5
+  },
+  {
+    "font": "Japanese",
+    "size": 18,
+    "height": 24,
+    "top": 0
+  },
+  {
+    "font": "Japanese",
+    "size": 18,
+    "height": 24,
+    "top": 7.25
+  },
+  {
+    "font": "Japanese",
+    "size": 18,
+    "height": 24,
+    "top": 7.5
+  },
+  {
+    "font": "Japanese",
+    "size": 18,
+    "height": 36,
+    "top": 0
+  },
+  {
+    "font": "Japanese",
+    "size": 18,
+    "height": 36,
+    "top": 7.25
+  },
+  {
+    "font": "Japanese",
+    "size": 18,
+    "height": 36,
+    "top": 7.5
+  },
+  {
+    "font": "Japanese",
+    "size": 24,
+    "height": 20,
+    "top": 0
+  },
+  {
+    "font": "Japanese",
+    "size": 24,
+    "height": 20,
+    "top": 7.25
+  },
+  {
+    "font": "Japanese",
+    "size": 24,
+    "height": 20,
+    "top": 7.5
+  },
+  {
+    "font": "Japanese",
+    "size": 24,
+    "height": 24,
+    "top": 0
+  },
+  {
+    "font": "Japanese",
+    "size": 24,
+    "height": 24,
+    "top": 7.25
+  },
+  {
+    "font": "Japanese",
+    "size": 24,
+    "height": 24,
+    "top": 7.5
+  },
+  {
+    "font": "Japanese",
+    "size": 24,
+    "height": 30.0,
+    "top": 0
+  },
+  {
+    "font": "Japanese",
+    "size": 24,
+    "height": 30.0,
+    "top": 7.25
+  },
+  {
+    "font": "Japanese",
+    "size": 24,
+    "height": 30.0,
+    "top": 7.5
+  },
+  {
+    "font": "Japanese",
+    "size": 24,
+    "height": 36,
+    "top": 0
+  },
+  {
+    "font": "Japanese",
+    "size": 24,
+    "height": 36,
+    "top": 7.25
+  },
+  {
+    "font": "Japanese",
+    "size": 24,
+    "height": 36,
+    "top": 7.5
+  }
+]

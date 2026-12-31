@@ -1,0 +1,25 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`non-client regions > reports outermost visible regions in physical pixels 1`] = `
+[
+  {
+    "regions": [
+      {
+        "bottom": 47,
+        "kind": "caption",
+        "left": 0,
+        "right": 152,
+        "top": 0,
+      },
+      {
+        "bottom": 47,
+        "kind": "close",
+        "left": 135,
+        "right": 152,
+        "top": 0,
+      },
+    ],
+    "version": 1,
+  },
+]
+`;

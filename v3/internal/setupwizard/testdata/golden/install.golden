@@ -1,0 +1,70 @@
+> {"command":"sudo apt install libgtk-4-dev"}
+200 application/json
+{
+  "success": true,
+  "output": "ran\n"
+}
+> {"command":"pkexec apt install gcc"}
+200 application/json
+{
+  "success": true,
+  "output": "ran\n"
+}
+> {"command":"doas apt install gcc"}
+200 application/json
+{
+  "success": true,
+  "output": "ran\n"
+}
+> {"command":"brew install --cask x"}
+200 application/json
+{
+  "success": true,
+  "output": "ran\n"
+}
+> {"command":"dnf install -y gtk4-devel"}
+200 application/json
+{
+  "success": false,
+  "output": "broke\n",
+  "error": "exit status 4"
+}
+> {"command":"zypper in gcc"}
+200 application/json
+{
+  "success": false,
+  "output": "",
+  "error": "exec: \"zypper\": executable file not found in $PATH"
+}
+> {"command":"apt remove gcc"}
+200 application/json
+{
+  "success": false,
+  "output": "",
+  "error": "command is not an approved dependency installer command"
+}
+> {"command":""}
+200 application/json
+{
+  "success": false,
+  "output": "",
+  "error": "command is not an approved dependency installer command"
+}
+> {"command":"apt install x","extra":1}
+400 text/plain
+json: unknown field "extra"
+> {
+400 text/plain
+unexpected EOF
+> {"command":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+400 text/plain
+http: request body too large
+> GET
+405 text/plain
+Method not allowed
+executed:
+sudo apt install libgtk-4-dev
+pkexec apt install gcc
+doas apt install gcc
+brew install --cask x
+dnf install -y gtk4-devel

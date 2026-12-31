@@ -63,6 +63,23 @@ type windowsWebviewWindow struct {
 	// the scale during a mixed-DPI monitor cross is exactly the transient
 	// the re-enable exists to avoid. Main-thread only.
 	monitorScaleDetectionOn bool
+	// contentFailed is that NativeContent could not attach.
+	contentFailed bool
+
+	// lastNavigatedURL is the most recent URL passed to setURL. It is what
+	// setupChromium restores after a WebView2 process failure: the live
+	// webview cannot be queried at that point (its COM objects are dead),
+	// so the last host-requested navigation is the only reliable record.
+	// Main-thread only, like the rest of the webview state.
+	lastNavigatedURL string
+	// webviewRecoveryAttempts counts consecutive process-failure recoveries
+	// that have not yet produced a completed navigation. navigationCompleted
+	// resets it, so a recovery that works costs nothing; a controller that
+	// dies again on every rebuild gives up after maxWebviewRecoveryAttempts
+	// rather than respawning WebView2 processes forever.
+	// Main-thread only, like the rest of the webview state.
+	webviewRecoveryAttempts int
+	webviewRecoveryPending  bool
 
 	// Window visibility management - robust fallback for issue #2861
 	showRequested     bool        // Track if show() was called before navigation completed
@@ -72,7 +89,10 @@ type windowsWebviewWindow struct {
 	contentProtectionApplied bool
 
 	focusingChromium bool
-	onceDo           sync.Once
+	// focusHandoff records that focus was deliberately moved from the WebView
+	// to the host window by tabbing out of the page (#3783).
+	focusHandoff focusHandoff
+	onceDo       sync.Once
 
 	// Window move debouncer
 	moveDebouncer func(func())
@@ -117,10 +137,8 @@ func (w *windowsWebviewWindow) setMenu(menu *Menu) {
 	if w.parent.options.Windows.DisableMenu {
 		return
 	}
-	// A nil menu means "no menu", which is what macOS makes of it. Update
-	// dereferences its receiver once the application is running, so without
-	// this the call panicked rather than doing nothing (#6104).
 	if menu == nil {
+		w.removeMenu()
 		return
 	}
 	// The menu being replaced owns an HMENU, the HBITMAPs SetMenuIcons
@@ -151,8 +169,10 @@ func (w *windowsWebviewWindow) setMenu(menu *Menu) {
 	w.menu = replacement
 
 	// Only once the window has been given the new menu: destroying one that is
-	// still assigned to a window leaves it pointing at a freed handle.
+	// still assigned to a window leaves it pointing at a freed handle. Its
+	// accelerators go too, except those the replacement still holds.
 	if previous != nil {
+		w.parent.removeMenuBindingsOf(itemsOnlyIn(previous, replacement))
 		previous.Destroy()
 	}
 
@@ -180,6 +200,47 @@ func (w *windowsWebviewWindow) setMenu(menu *Menu) {
 		// Log warning about menubar visibility issue
 		globalApplication.debug("Warning: Menubars may be invisible when using translucent backgrounds with Mica/Acrylic/Tabbed effects", "window", w.parent.id)
 	}
+}
+
+// removeMenu takes the menu bar off the window (SetMenu(nil)): the window
+// shows no bar, and the removed menu's accelerators stop working in it.
+func (w *windowsWebviewWindow) removeMenu() {
+	previous := w.menu
+	if previous == nil {
+		return
+	}
+	// The window must let go of the menu before it is destroyed: one still
+	// assigned to a window leaves it pointing at a freed handle.
+	if !w32.SetMenu(w.hwnd, 0) {
+		return
+	}
+	previous.takeRuntimeBitmaps()
+	w.menu = nil
+	w.parent.removeMenuBindingsOf(itemsOnlyIn(previous, nil))
+	previous.Destroy()
+	w32.DrawMenuBar(w.hwnd)
+	// The client area grows by the bar's height: resize the webview into it.
+	if w.chromium != nil {
+		w.chromium.Resize()
+	}
+}
+
+// itemsOnlyIn returns the items of menu that replacement (which may be nil)
+// does not also hold.
+func itemsOnlyIn(menu, replacement *Win32Menu) []*MenuItem {
+	kept := make(map[*MenuItem]bool)
+	if replacement != nil {
+		for _, item := range replacement.menuMapping {
+			kept[item] = true
+		}
+	}
+	var items []*MenuItem
+	for _, item := range menu.menuMapping {
+		if !kept[item] {
+			items = append(items, item)
+		}
+	}
+	return items
 }
 
 func (w *windowsWebviewWindow) cut() {
@@ -366,6 +427,7 @@ func (w *windowsWebviewWindow) setAlwaysOnTop(alwaysOnTop bool) {
 func (w *windowsWebviewWindow) setURL(url string) {
 	// Navigate to the given URL in the webview
 	w.webviewNavigationCompleted = false
+	w.lastNavigatedURL = url
 	w.chromium.Navigate(url)
 }
 
@@ -385,7 +447,7 @@ func (w *windowsWebviewWindow) setMaxSize(width, height int) {
 }
 
 func (w *windowsWebviewWindow) execJS(js string) {
-	if w.chromium == nil {
+	if w.chromium == nil || w.parent.options.NativeContent != nil {
 		return
 	}
 	globalApplication.dispatchOnMainThread(func() {
@@ -394,6 +456,10 @@ func (w *windowsWebviewWindow) execJS(js string) {
 }
 
 func (w *windowsWebviewWindow) setBackgroundColour(color RGBA) {
+	if w.parent.options.NativeContent != nil {
+		w32.SetBackgroundColour(w.hwnd, color.Red, color.Green, color.Blue)
+		return
+	}
 	switch w.parent.options.BackgroundType {
 	case BackgroundTypeSolid:
 		w32.SetBackgroundColour(w.hwnd, color.Red, color.Green, color.Blue)
@@ -404,7 +470,12 @@ func (w *windowsWebviewWindow) setBackgroundColour(color RGBA) {
 }
 
 func (w *windowsWebviewWindow) framelessWithDecorations() bool {
-	return w.parent.options.Frameless && !w.parent.options.Windows.DisableFramelessWindowDecorations
+	options := w.parent.options
+	// Over nothing, the frame the decorations extend is a line around the window.
+	if options.NativeContent != nil && options.BackgroundType == BackgroundTypeTransparent {
+		return false
+	}
+	return options.Frameless && !options.Windows.DisableFramelessWindowDecorations
 }
 
 func (w *windowsWebviewWindow) extendFrameIntoClientArea(extend bool) error {
@@ -422,7 +493,31 @@ func (w *windowsWebviewWindow) extendFrameIntoClientArea(extend bool) error {
 	})
 }
 
+// newChromium creates a Chromium instance configured from this window's
+// options. Everything set here has to be set *before* Embed, so it cannot live
+// in setupChromium. Both start-up and the post-process-failure rebuild go
+// through this one function: when the rebuild carried its own copy of this
+// construction the two drifted, and a rebuilt window silently lost non-client
+// region support, composition hosting and cursor handling.
+func (w *windowsWebviewWindow) newChromium() *edge.Chromium {
+	options := w.parent.options
+
+	chromium := edge.NewChromium()
+	chromium.NonClientRegionSupportEnabled = options.Windows.NonClientRegionSupport
+	chromium.CompositionControllerEnabled = options.Windows.WebView2CompositionHosting
+	chromium.SetCursorChangedCallback(w.applyCompositionCursor)
+	if globalApplication.options.ErrorHandler != nil {
+		chromium.SetErrorCallback(globalApplication.options.ErrorHandler)
+	}
+	return chromium
+}
+
 func (w *windowsWebviewWindow) run() {
+	// Creating one window handles messages, so the application can quit while
+	// others are still waiting to be created.
+	if getNativeApplication().quitting {
+		return
+	}
 
 	options := w.parent.options
 
@@ -430,13 +525,7 @@ func (w *windowsWebviewWindow) run() {
 	// Non-hidden windows should be shown by default
 	w.showRequested = !options.Hidden
 
-	w.chromium = edge.NewChromium()
-	w.chromium.NonClientRegionSupportEnabled = options.Windows.NonClientRegionSupport
-	w.chromium.CompositionControllerEnabled = options.Windows.WebView2CompositionHosting
-	w.chromium.SetCursorChangedCallback(w.applyCompositionCursor)
-	if globalApplication.options.ErrorHandler != nil {
-		w.chromium.SetErrorCallback(globalApplication.options.ErrorHandler)
-	}
+	w.chromium = w.newChromium()
 
 	exStyle := w32.WS_EX_CONTROLPARENT
 	if options.BackgroundType != BackgroundTypeSolid {
@@ -495,7 +584,7 @@ func (w *windowsWebviewWindow) run() {
 			w.menu = NewApplicationMenu(w, userMenu)
 			w.menu.parentWindow = w
 			appMenu = w.menu.menu
-		} else if options.UseApplicationMenu && globalApplication.applicationMenu != nil {
+		} else if options.UseApplicationMenu && !w.parent.menuRemoved && globalApplication.applicationMenu != nil {
 			// Use the global application menu if opted in
 			globalApplication.applicationMenu.Update()
 			w.menu = NewApplicationMenu(w, globalApplication.applicationMenu)
@@ -544,8 +633,23 @@ func (w *windowsWebviewWindow) run() {
 	if currentScreen.ScaleFactor != initialScreen.ScaleFactor {
 		w.setSize(options.Width, options.Height)
 	}
+	if options.NativeContent != nil && !options.Frameless {
+		w.fitContent(currentScreen, options.Width, options.Height)
+	}
 
-	w.setupChromium()
+	if options.NativeContent == nil && !w.setupChromium(false) {
+		if w.closedWhileStarting() {
+			// The window was closed, or the application quit, while WebView2 was
+			// starting. The window was not registered yet, so finish closing it.
+			w.destroy()
+			w.chromium.Close()
+			globalApplication.Window.Remove(w.parent.id)
+			getNativeApplication().unregisterWindow(w)
+			return
+		}
+		globalApplication.fatal("unable to initialise WebView2 for window %q", options.Title)
+		return
+	}
 
 	if options.Windows.WindowDidMoveDebounceMS == 0 {
 		options.Windows.WindowDidMoveDebounceMS = 50
@@ -580,6 +684,18 @@ func (w *windowsWebviewWindow) run() {
 			int(rcClient.Right-rcClient.Left),
 			int(rcClient.Bottom-rcClient.Top),
 			w32.SWP_FRAMECHANGED)
+
+		// The decorations are otherwise only applied on WM_ACTIVATE. setupChromium
+		// pumps messages, so a Show() dispatched while WebView2 initialises
+		// activates the window before registerWindow lets WndProc route to it.
+		// That activation is lost, and the window has no border, shadow or rounded
+		// corners until the next one. A Fullscreen() dispatched there has already
+		// removed the decorations, and they stay off until it is undone.
+		if w.framelessWithDecorations() && !w.isFullscreen() {
+			if err := w.extendFrameIntoClientArea(true); err != nil {
+				globalApplication.handleFatalError(err)
+			}
+		}
 	}
 
 	// Icon
@@ -597,6 +713,12 @@ func (w *windowsWebviewWindow) run() {
 		}
 	} else {
 		w.disableIcon()
+	}
+
+	// Apply last used custom icon to new windows, if any
+	windowsApp := globalApplication.impl.(*windowsApp)
+	if windowsApp.currentIcon != 0 {
+		windowsApp.applyIcon(w, windowsApp.currentIcon)
 	}
 
 	// Process the theme
@@ -635,7 +757,10 @@ func (w *windowsWebviewWindow) run() {
 			w.maximise()
 		}
 	case WindowStateMinimised:
-		w.minimise()
+		// Native content needs a size to attach to, so it minimises after that.
+		if options.NativeContent == nil {
+			w.minimise()
+		}
 	case WindowStateFullscreen:
 		w.fullscreen()
 	case WindowStateNormal:
@@ -646,17 +771,24 @@ func (w *windowsWebviewWindow) run() {
 		w.setWindowMask(options.Windows.WindowMask)
 	}
 
-	if options.Screen != nil {
+	// A window with native content that fills its screen has nowhere to be placed.
+	switch {
+	case options.NativeContent != nil && (w.isMaximised() || w.isFullscreen()):
+	case options.Screen != nil:
 		if options.InitialPosition == WindowCentered {
 			w.centerOnScreen(options.Screen)
 		} else {
 			workArea := options.Screen.WorkArea
 			w.setPosition(workArea.X+options.X, workArea.Y+options.Y)
 		}
-	} else if options.InitialPosition == WindowCentered {
+	case options.InitialPosition == WindowCentered:
 		w.center()
-	} else {
+	default:
 		w.setPosition(options.X, options.Y)
+	}
+
+	if options.NativeContent != nil {
+		w.attachNativeContent()
 	}
 
 	if options.Frameless {
@@ -670,11 +802,14 @@ func (w *windowsWebviewWindow) center() {
 }
 
 func (w *windowsWebviewWindow) disableSizeConstraints() {
+	// Startup fullscreen bypasses the public Fullscreen method, so save here too.
+	w.parent.saveSizeConstraintOptions()
 	w.setMaxSize(0, 0)
 	w.setMinSize(0, 0)
 }
 
 func (w *windowsWebviewWindow) enableSizeConstraints() {
+	w.parent.restoreSavedSizeConstraintOptions()
 	options := w.parent.options
 	if options.MinWidth > 0 || options.MinHeight > 0 {
 		w.setMinSize(options.MinWidth, options.MinHeight)
@@ -844,6 +979,29 @@ func (w *windowsWebviewWindow) height() int {
 	return w.bounds().Height
 }
 
+// fitContent makes a FluidUI window's content width by height, as it is on macOS and
+// Linux and as Constructor draws it. A Windows window's size has always been its outer
+// size, frame and title bar included, so a view would open with its content short by
+// them, and scroll what reached the bottom. The frame is measured rather than worked
+// out, so the screen's scale and a menu are counted as they are.
+func (w *windowsWebviewWindow) fitContent(screen *Screen, width, height int) {
+	if screen == nil || width <= 0 || height <= 0 {
+		return
+	}
+	outer, client := w32.GetWindowRect(w.hwnd), w32.GetClientRect(w.hwnd)
+	if outer == nil || client == nil {
+		return
+	}
+	frameWidth := int(outer.Right-outer.Left) - int(client.Right-client.Left)
+	frameHeight := int(outer.Bottom-outer.Top) - int(client.Bottom-client.Top)
+	if frameWidth <= 0 && frameHeight <= 0 {
+		return
+	}
+	content := screen.dipToPhysicalRect(Rect{X: screen.Bounds.X, Y: screen.Bounds.Y, Width: width, Height: height})
+	w32.SetWindowPos(w.hwnd, 0, 0, 0, content.Width+frameWidth, content.Height+frameHeight,
+		w32.SWP_NOMOVE|w32.SWP_NOZORDER|w32.SWP_NOACTIVATE)
+}
+
 func (w *windowsWebviewWindow) setSize(width, height int) {
 	bounds := w.bounds()
 	bounds.Width = width
@@ -891,6 +1049,13 @@ func (w *windowsWebviewWindow) setRelativePosition(x int, y int) {
 	pos.X += (screen.WorkArea.X - screen.X)
 	pos.Y += (screen.WorkArea.Y - screen.Y)
 	w.setPosition(pos.X, pos.Y)
+}
+
+// closedWhileStarting reports whether the window was closed before it was
+// registered. Until then Windows handles a click on the close button itself and
+// destroys the window without telling us.
+func (w *windowsWebviewWindow) closedWhileStarting() bool {
+	return w.parent.isDestroyed() || !w32.IsWindow(w.hwnd)
 }
 
 func (w *windowsWebviewWindow) destroy() {
@@ -944,6 +1109,9 @@ func (w *windowsWebviewWindow) zoomOut() {
 
 func (w *windowsWebviewWindow) getZoom() float64 {
 	controller := w.chromium.GetController()
+	if controller == nil {
+		return -1
+	}
 	factor, err := controller.GetZoomFactor()
 	if err != nil {
 		return -1
@@ -952,8 +1120,9 @@ func (w *windowsWebviewWindow) getZoom() float64 {
 }
 
 func (w *windowsWebviewWindow) setZoom(zoom float64) {
-	if zoom < 1.0 {
-		zoom = 1.0
+	zoom, ok := zoomFactor(zoom, w.parent.options.Frameless)
+	if !ok {
+		return
 	}
 	w.chromium.PutZoomFactor(zoom)
 }
@@ -1157,6 +1326,35 @@ func (w *windowsWebviewWindow) focus() {
 	w.focusingChromium = false
 }
 
+// restoreWebviewFocus moves focus back into the WebView when the window is
+// activated (Alt+Tab, taskbar, title bar click). Windows restores focus to the
+// WebView's child HWND on activation without the host receiving WM_SETFOCUS,
+// so the WebView controller is never told and the page stays unfocused.
+func (w *windowsWebviewWindow) restoreWebviewFocus() {
+	if !w.focusHandoff.shouldRestoreWebview() || w.isDisabled() || w.isMinimised() {
+		return
+	}
+	if w.chromium == nil || w.chromium.GetController() == nil {
+		return
+	}
+	w.focusingChromium = true
+	w.chromium.Focus()
+	w.focusingChromium = false
+}
+
+// moveFocusRequested handles the user tabbing out of the WebView. WebView2
+// would otherwise wrap focus inside the page, trapping the keyboard there
+// (#3783). Focus is handed to the native window; the next Tab re-enters.
+func (w *windowsWebviewWindow) moveFocusRequested(reason edge.COREWEBVIEW2_MOVE_FOCUS_REASON) bool {
+	next := reason == edge.COREWEBVIEW2_MOVE_FOCUS_REASON_NEXT
+	previous := reason == edge.COREWEBVIEW2_MOVE_FOCUS_REASON_PREVIOUS
+	if !w.focusHandoff.tabOut(next, previous) {
+		return false
+	}
+	w32.SetFocus(w.hwnd)
+	return true
+}
+
 // printStyle takes a windows style and prints it in a human-readable format
 // This is for debugging window style issues
 func (w *windowsWebviewWindow) printStyle() {
@@ -1315,10 +1513,24 @@ func (w *windowsWebviewWindow) printStyle() {
 func (w *windowsWebviewWindow) show() {
 	// Always show the window container immediately (decouple from WebView state)
 	// This fixes issue #2861 where efficiency mode prevents window visibility
-	w32.ShowWindow(w.hwnd, w32.SW_SHOW)
+	command := w32.SW_SHOW
+	if w.parent.options.ShowInactive {
+		command = w32.SW_SHOWNOACTIVATE
+	}
+	w32.ShowWindow(w.hwnd, command)
+	if w.parent.options.ShowInactive {
+		w32.SetWindowPos(w.hwnd, w32.HWND_BOTTOM, 0, 0, 0, 0, w32.SWP_NOMOVE|w32.SWP_NOSIZE|w32.SWP_NOACTIVATE)
+	} else if w.parent.options.NativeContent != nil && !w.windowShown {
+		// Showing does not take the foreground from what started a slow first frame. This
+		// succeeds where the process has the right to it, and does nothing where it has not.
+		w32.SetForegroundWindow(w.hwnd)
+	}
 	w.windowShown = true
 	w.showRequested = true
 	w.updateContentProtection()
+	if w.parent.options.NativeContent != nil {
+		return
+	}
 
 	// Show WebView if navigation has completed
 	if w.webviewNavigationCompleted {
@@ -1658,14 +1870,18 @@ func (w *windowsWebviewWindow) WndProc(msg uint32, wparam, lparam uintptr) uintp
 	switch msg {
 	case w32.WM_ACTIVATE:
 		if int(wparam&0xffff) == w32.WA_INACTIVE {
+			// Re-activating the window should return focus to the WebView.
+			w.focusHandoff.reset()
 			w.parent.emit(events.Windows.WindowInactive)
 		}
-		if wparam == w32.WA_ACTIVE {
+		if int(wparam&0xffff) == w32.WA_ACTIVE {
 			getNativeApplication().currentWindowID = w.parent.id
+			w.restoreWebviewFocus()
 			w.parent.emit(events.Windows.WindowActive)
 		}
-		if wparam == w32.WA_CLICKACTIVE {
+		if int(wparam&0xffff) == w32.WA_CLICKACTIVE {
 			getNativeApplication().currentWindowID = w.parent.id
+			w.restoreWebviewFocus()
 			w.parent.emit(events.Windows.WindowClickActive)
 		}
 		// If we want to have a frameless window but with the default frame decorations, extend the DWM client area.
@@ -1708,6 +1924,8 @@ func (w *windowsWebviewWindow) WndProc(msg uint32, wparam, lparam uintptr) uintp
 			return 1
 		}
 	case w32.WM_KILLFOCUS:
+		// The host no longer owns focus, including when the user clicks the page.
+		w.focusHandoff.reset()
 		if w.focusingChromium {
 			return 0
 		}
@@ -1729,7 +1947,9 @@ func (w *windowsWebviewWindow) WndProc(msg uint32, wparam, lparam uintptr) uintp
 			w.parent.emit(events.Windows.WindowEndResize)
 		}
 	case w32.WM_SETFOCUS:
-		w.focus()
+		if w.focusHandoff.shouldRestoreWebview() {
+			w.focus()
+		}
 		w.parent.emit(events.Windows.WindowSetFocus)
 	case w32.WM_MOVE, w32.WM_MOVING:
 		_ = w.chromium.NotifyParentWindowPositionChanged()
@@ -1799,6 +2019,24 @@ func (w *windowsWebviewWindow) WndProc(msg uint32, wparam, lparam uintptr) uintp
 	case w32.WM_SYSKEYUP:
 		w.parent.emit(events.Windows.WindowKeyUp)
 	case w32.WM_KEYDOWN:
+		if wparam == w32.VK_TAB && w.chromium != nil && w.chromium.IsReady() {
+			// Focus is on the host window after tabbing out of the WebView;
+			// Tab / Shift+Tab re-enters it at the first / last element.
+			// Plain Tab re-entry takes precedence over user-defined Tab bindings;
+			// Ctrl+Tab remains available to shortcuts.
+			shift := int(w32.GetKeyState(w32.VK_SHIFT))&0x8000 != 0
+			ctrl := int(w32.GetKeyState(w32.VK_CONTROL))&0x8000 != 0
+			if previous, ok := w.focusHandoff.tabIn(shift, ctrl); ok {
+				var reason edge.COREWEBVIEW2_MOVE_FOCUS_REASON = edge.COREWEBVIEW2_MOVE_FOCUS_REASON_NEXT
+				if previous {
+					reason = edge.COREWEBVIEW2_MOVE_FOCUS_REASON_PREVIOUS
+				}
+				w.focusingChromium = true
+				w.chromium.MoveFocus(reason)
+				w.focusingChromium = false
+				return 0
+			}
+		}
 		w.parent.emit(events.Windows.WindowKeyDown)
 		w.processKeyBinding(uint(wparam))
 	case w32.WM_KEYUP:
@@ -2273,6 +2511,10 @@ func ScaleWithDPI(pixels int, dpi uint) int {
 }
 
 func (w *windowsWebviewWindow) setWindowMask(imageData []byte) {
+	if w.parent.options.NativeContent != nil {
+		w.setContentMask(imageData)
+		return
+	}
 
 	// Set the window to a WS_EX_LAYERED window
 	newStyle := w32.GetWindowLong(w.hwnd, w32.GWL_EXSTYLE) | w32.WS_EX_LAYERED
@@ -2363,10 +2605,7 @@ func (w *windowsWebviewWindow) processRequest(
 		if err != nil {
 			globalApplication.fatal("error setting WindowId header: %w", err)
 		}
-		err = reqHeaders.Release()
-		if err != nil {
-			globalApplication.fatal("error releasing headers: %w", err)
-		}
+		reqHeaders.Release()
 	}
 
 	if globalApplication.assets == nil {
@@ -2411,8 +2650,29 @@ func (w *windowsWebviewWindow) processRequest(
 	}
 }
 
-func (w *windowsWebviewWindow) setupChromium() {
+// setupChromiumConfigError reports a WebView2 configuration failure from
+// inside setupChromium. Initial startup keeps the existing fatal behaviour —
+// a controller that cannot be configured cannot serve the window at all.
+// During post-recovery reconfiguration (recovering) it instead returns to
+// rebuildWebView so the partially configured replacement controller can be
+// discarded and retried within the existing attempt budget, rather than a
+// single failed settings COM call taking down the whole host (#6167).
+func (w *windowsWebviewWindow) setupChromiumConfigError(recovering bool, err error) bool {
+	if !recovering {
+		globalApplication.handleFatalError(err)
+		return false
+	}
+	globalApplication.error("webview2: controller recovery configuration failed: %v", err)
+	return false
+}
+
+func (w *windowsWebviewWindow) setupChromium(recovering bool) (ready bool) {
 	chromium := w.chromium
+	defer func() {
+		if recovering && !ready {
+			chromium.Close()
+		}
+	}()
 	debugMode := globalApplication.isDebugMode
 
 	opts := w.parent.options.Windows
@@ -2422,7 +2682,7 @@ func (w *windowsWebviewWindow) setupChromium() {
 	)
 	if err != nil {
 		globalApplication.error("error getting WebView2 version: %w", err)
-		return
+		return false
 	}
 	globalApplication.capabilities = capabilities.NewCapabilities(webview2version)
 
@@ -2451,6 +2711,7 @@ func (w *windowsWebviewWindow) setupChromium() {
 
 	chromium.DataPath = globalApplication.options.Windows.WebviewUserDataPath
 	chromium.BrowserPath = globalApplication.options.Windows.WebviewBrowserPath
+	chromium.AllowSingleSignOnUsingOSPrimaryAccount = appOpts.AllowSingleSignOnUsingOSPrimaryAccount
 
 	// Apply the cross-platform Permissions map first; the WebView2-specific
 	// Windows.Permissions map below can override individual kinds.
@@ -2474,8 +2735,23 @@ func (w *windowsWebviewWindow) setupChromium() {
 	chromium.NavigationStartingCallback = w.navigationStarting
 	chromium.NavigationCompletedCallback = w.navigationCompleted
 	chromium.AcceleratorKeyCallback = w.processKeyBinding
+	chromium.MoveFocusRequestedCallback = w.moveFocusRequested
+	chromium.ProcessFailedCallback = w.processFailed
 
-	chromium.Embed(w.hwnd)
+	err = chromium.EmbedWithError(w.hwnd)
+	// Embedding handles messages, so the window may have been closed meanwhile.
+	// That aborts it, which is not a WebView2 failure.
+	if !recovering && w.closedWhileStarting() {
+		return false
+	}
+	if err != nil {
+		if recovering {
+			globalApplication.error("webview2: controller recovery failed: %v", err)
+		} else {
+			chromium.Fatal(err)
+		}
+		return false
+	}
 
 	// Configure who owns the WebView2 rasterization scale on a monitor-DPI
 	// change. Two hosting modes need opposite answers:
@@ -2547,7 +2823,7 @@ func (w *windowsWebviewWindow) setupChromium() {
 	if chromium.HasCapability(edge.SwipeNavigation) {
 		err := chromium.PutIsSwipeNavigationEnabled(opts.EnableSwipeGestures)
 		if err != nil {
-			globalApplication.handleFatalError(err)
+			return w.setupChromiumConfigError(recovering, err)
 		}
 	}
 
@@ -2571,7 +2847,7 @@ func (w *windowsWebviewWindow) setupChromium() {
 		if errors.Is(err, edge.UnsupportedCapabilityError) {
 			globalApplication.warning("unsupported capability: GeneralAutofillEnabled")
 		} else {
-			globalApplication.handleFatalError(err)
+			return w.setupChromiumConfigError(recovering, err)
 		}
 	}
 
@@ -2580,60 +2856,66 @@ func (w *windowsWebviewWindow) setupChromium() {
 		if errors.Is(err, edge.UnsupportedCapabilityError) {
 			globalApplication.warning("unsupported capability: PasswordAutosaveEnabled")
 		} else {
-			globalApplication.handleFatalError(err)
+			return w.setupChromiumConfigError(recovering, err)
 		}
 	}
 
 	chromium.Resize()
 	settings, err := chromium.GetSettings()
 	if err != nil {
-		globalApplication.handleFatalError(err)
+		return w.setupChromiumConfigError(recovering, err)
 	}
 	if settings == nil {
-		globalApplication.fatal("error getting settings")
+		return w.setupChromiumConfigError(recovering, errors.New("error getting settings"))
 	}
+	defer settings.Release()
 	err = settings.PutAreDefaultContextMenusEnabled(
 		debugMode || !w.parent.options.DefaultContextMenuDisabled,
 	)
 	if err != nil {
-		globalApplication.handleFatalError(err)
+		return w.setupChromiumConfigError(recovering, err)
 	}
 
-	w.enableDevTools(settings)
+	if err := w.enableDevTools(settings); err != nil {
+		return w.setupChromiumConfigError(recovering, err)
+	}
 
 	if w.parent.options.Zoom > 0.0 {
 		chromium.PutZoomFactor(w.parent.options.Zoom)
 	}
 	err = settings.PutIsZoomControlEnabled(w.parent.options.ZoomControlEnabled)
 	if err != nil {
-		globalApplication.handleFatalError(err)
+		return w.setupChromiumConfigError(recovering, err)
 	}
 
 	err = settings.PutIsStatusBarEnabled(false)
 	if err != nil {
-		globalApplication.handleFatalError(err)
+		return w.setupChromiumConfigError(recovering, err)
 	}
 	err = settings.PutAreBrowserAcceleratorKeysEnabled(false)
 	if err != nil {
-		globalApplication.handleFatalError(err)
+		return w.setupChromiumConfigError(recovering, err)
 	}
 	err = settings.PutIsSwipeNavigationEnabled(false)
 	if err != nil {
-		globalApplication.handleFatalError(err)
+		return w.setupChromiumConfigError(recovering, err)
 	}
 
 	if debugMode && w.parent.options.OpenInspectorOnStartup {
 		chromium.OpenDevToolsWindow()
 	}
 
-	// Set background colour
-	w.setBackgroundColour(w.parent.options.BackgroundColour)
-	chromium.SetBackgroundColour(
-		w.parent.options.BackgroundColour.Red,
-		w.parent.options.BackgroundColour.Green,
-		w.parent.options.BackgroundColour.Blue,
-		w.parent.options.BackgroundColour.Alpha,
-	)
+	// Keep the native window and WebView backgrounds consistent on recovery.
+	colour := w.parent.options.BackgroundColour
+	switch w.parent.options.BackgroundType {
+	case BackgroundTypeSolid:
+		w32.SetBackgroundColour(w.hwnd, colour.Red, colour.Green, colour.Blue)
+	case BackgroundTypeTransparent, BackgroundTypeTranslucent:
+		colour = RGBA{}
+	}
+	if err := chromium.SetBackgroundColourWithError(colour.Red, colour.Green, colour.Blue, colour.Alpha); err != nil {
+		return w.setupChromiumConfigError(recovering, err)
+	}
 
 	// WebView2's PermissionRequested handler checks the global permission
 	// before the per-kind map, so the blanket "allow all" must only be set
@@ -2644,15 +2926,23 @@ func (w *windowsWebviewWindow) setupChromium() {
 	if !hasPermissionPolicy {
 		chromium.SetGlobalPermission(edge.CoreWebView2PermissionStateAllow)
 	}
-	chromium.AddWebResourceRequestedFilter("*", edge.COREWEBVIEW2_WEB_RESOURCE_CONTEXT_ALL)
+	if err := chromium.AddWebResourceRequestedFilterWithError("*", edge.COREWEBVIEW2_WEB_RESOURCE_CONTEXT_ALL); err != nil {
+		return w.setupChromiumConfigError(recovering, err)
+	}
 
 	w.startRequestCancellation(w.navigateInitialPage)
+	return true
 }
 
 func (w *windowsWebviewWindow) navigateInitialPage() {
 	chromium := w.chromium
 
-	if w.parent.options.HTML != "" {
+	// Restore the last URL directly after a rebuild. Reset navigation state in
+	// every branch so the replacement receives the visibility workaround.
+	switch {
+	case w.lastNavigatedURL != "":
+		w.setURL(w.lastNavigatedURL)
+	case w.parent.options.HTML != "":
 		var script string
 		if w.parent.options.JS != "" {
 			script = w.parent.options.JS
@@ -2666,14 +2956,14 @@ func (w *windowsWebviewWindow) navigateInitialPage() {
 		if script != "" {
 			chromium.Init(script)
 		}
+		w.webviewNavigationCompleted = false
 		chromium.NavigateToString(w.parent.options.HTML)
-	} else {
+	default:
 		startURL, err := assetserver.GetStartURL(w.parent.options.URL)
 		if err != nil {
 			globalApplication.handleFatalError(err)
 		}
-		w.webviewNavigationCompleted = false
-		chromium.Navigate(startURL)
+		w.setURL(startURL)
 	}
 
 }
@@ -2705,6 +2995,19 @@ func (w *windowsWebviewWindow) navigationCompleted(
 	sender *edge.ICoreWebView2,
 	args *edge.ICoreWebView2NavigationCompletedEventArgs,
 ) {
+	// Only a *successful* load means recovery worked. A dead render process
+	// leaves WebView2 on an error page, and that error page fires this callback
+	// too — resetting on it would hand a crash-looping renderer a fresh budget
+	// on every cycle and the attempt bound would never trip, which is the
+	// runaway it exists to stop. Treat an unreadable IsSuccess as unsuccessful
+	// for the same reason.
+	isSuccess, navigationErr := args.GetIsSuccess()
+	if navigationErr != nil {
+		globalApplication.error("webview2: reading navigation success: %v", navigationErr)
+	}
+	if shouldResetWebviewRecoveryBudget(isSuccess, navigationErr) {
+		w.resetWebviewRecoveryBudget()
+	}
 
 	// Inject runtime core and window-specific flags together so side-effect
 	// runtime modules see a consistent _wails configuration at startup.
@@ -2838,12 +3141,7 @@ func (w *windowsWebviewWindow) processMessageWithAdditionalObjects(
 			return
 		}
 
-		defer func() {
-			err = objs.Release()
-			if err != nil {
-				globalApplication.error("error releasing objects: %w", err)
-			}
-		}()
+		defer objs.Release()
 
 		count, err := objs.GetCount()
 		if err != nil {
@@ -3080,4 +3378,191 @@ func (w *windowsWebviewWindow) applyDisplayAffinity(affinity uint32) bool {
 		return false
 	}
 	return true
+}
+
+// webviewRecoveryAction is what a WebView2 process failure calls for.
+type webviewRecoveryAction int
+
+const (
+	// webviewRecoveryNone leaves the failure to the browser process.
+	webviewRecoveryNone webviewRecoveryAction = iota
+	// webviewRecoveryRenavigate re-navigates the existing controller.
+	webviewRecoveryRenavigate
+	// webviewRecoveryRebuild replaces the controller entirely.
+	webviewRecoveryRebuild
+)
+
+// maxWebviewRecoveryAttempts bounds consecutive recovery attempts that never
+// reach a completed navigation. Without a bound, a controller that dies again
+// as soon as it is rebuilt turns recovery into a hot loop spawning WebView2
+// processes; with one, a permanently broken runtime costs a few attempts and
+// then leaves the window as it would have been without any recovery at all.
+const maxWebviewRecoveryAttempts = 3
+
+// webviewRecoveryActionFor maps a WebView2 process-failure kind to the recovery
+// it needs.
+//
+// A browser-process exit invalidates the whole controller — every subsequent
+// COM call returns ERROR_INVALID_STATE (0x8007139F) — so nothing short of a new
+// controller recovers it. Renderer failures leave the controller usable and a
+// re-navigation is enough.
+//
+// Everything else is deliberately left alone. GPU, utility and sandbox-helper
+// processes are restarted by Chromium itself, and if it gives up on them it
+// exits the browser process, which arrives back here as
+// BROWSER_PROCESS_EXITED. An out-of-process iframe (FRAME_RENDER_PROCESS_EXITED)
+// is likewise the browser's to re-create, and reloading the whole window over
+// one dead subframe would be far more destructive than the failure.
+func webviewRecoveryActionFor(kind edge.COREWEBVIEW2_PROCESS_FAILED_KIND) webviewRecoveryAction {
+	switch kind {
+	case edge.COREWEBVIEW2_PROCESS_FAILED_KIND_BROWSER_PROCESS_EXITED:
+		return webviewRecoveryRebuild
+	case edge.COREWEBVIEW2_PROCESS_FAILED_KIND_RENDER_PROCESS_EXITED,
+		edge.COREWEBVIEW2_PROCESS_FAILED_KIND_RENDER_PROCESS_UNRESPONSIVE:
+		return webviewRecoveryRenavigate
+	default:
+		return webviewRecoveryNone
+	}
+}
+
+// beginWebviewRecovery reports whether another recovery attempt is allowed,
+// counting it when it is. The counter is cleared by navigationCompleted, so it
+// only ever accumulates across failures that never managed to load anything —
+// which is exactly the runaway case maxWebviewRecoveryAttempts exists to stop.
+// RENDER_PROCESS_UNRESPONSIVE in particular re-fires for as long as the
+// renderer stays hung, so the bound applies to re-navigation as well as to
+// rebuilds.
+func (w *windowsWebviewWindow) beginWebviewRecovery() bool {
+	if w.webviewRecoveryAttempts >= maxWebviewRecoveryAttempts {
+		return false
+	}
+	w.webviewRecoveryAttempts++
+	return true
+}
+
+// resetWebviewRecoveryBudget restores the full attempt budget. Called from
+// navigationCompleted: the webview loaded something, so whatever recovery led
+// there worked, and a later unrelated failure should get a full set of attempts
+// of its own rather than inheriting a spent counter.
+func (w *windowsWebviewWindow) resetWebviewRecoveryBudget() {
+	w.webviewRecoveryAttempts = 0
+}
+
+// shouldResetWebviewRecoveryBudget reports whether a navigation completion
+// represents a successful recovery and can replenish the retry budget.
+func shouldResetWebviewRecoveryBudget(isSuccess bool, err error) bool {
+	return err == nil && isSuccess
+}
+
+// processFailed handles WebView2 process-failure notifications. Without a
+// handler, a dead browser process leaves the controller in a permanent
+// invalid state: every subsequent COM call fails with ERROR_INVALID_STATE
+// (0x8007139F), the window renders blank, and only an app restart recovers.
+// Work is deferred out of the callback via InvokeAsync, per WebView2 guidance
+// about not calling controller methods reentrantly from an event handler.
+func (w *windowsWebviewWindow) processFailed(_ *edge.ICoreWebView2, args *edge.ICoreWebView2ProcessFailedEventArgs) {
+	if w.webviewRecoveryPending || w.parent.isDestroyed() || w.hwnd == 0 {
+		return
+	}
+	kind, err := args.GetProcessFailedKind()
+	if err != nil {
+		globalApplication.error("webview2: process failed and failure kind unavailable: %v", err)
+		return
+	}
+
+	action := webviewRecoveryActionFor(kind)
+	if action == webviewRecoveryNone {
+		globalApplication.info("webview2: process failed (kind=%d); leaving recovery to the browser process", kind)
+		return
+	}
+
+	// Work out what recovery would actually do before spending an attempt from
+	// the budget, so a no-op does not eat into it.
+	var restore func()
+	switch action {
+	case webviewRecoveryRebuild:
+		restore = w.rebuildWebView
+	case webviewRecoveryRenavigate:
+		if w.lastNavigatedURL == "" && w.parent.options.HTML == "" {
+			globalApplication.error("webview2: no navigation available for renderer recovery")
+			return
+		}
+		restore = func() {
+			if w.parent.isDestroyed() || w.hwnd == 0 {
+				return
+			}
+			if w.lastNavigatedURL != "" {
+				w.setURL(w.lastNavigatedURL)
+			} else {
+				w.webviewNavigationCompleted = false
+				w.chromium.NavigateToString(w.parent.options.HTML)
+			}
+		}
+	}
+
+	if !w.beginWebviewRecovery() {
+		globalApplication.error(
+			"webview2: process failed (kind=%d) and %d consecutive recovery attempts have not restored the webview; giving up, the window will stay blank until the application restarts",
+			kind, maxWebviewRecoveryAttempts,
+		)
+		return
+	}
+	globalApplication.error("webview2: process failed (kind=%d); recovery attempt %d of %d",
+		kind, w.webviewRecoveryAttempts, maxWebviewRecoveryAttempts)
+
+	// InvokeAsync runs inline on the UI thread; the goroutine forces a post
+	// so controller creation happens after the WebView2 event handler returns.
+	w.webviewRecoveryPending = true
+	go InvokeAsync(func() {
+		defer func() { w.webviewRecoveryPending = false }()
+		restore()
+	})
+}
+
+// rebuildWebView replaces a dead WebView2 controller with a fresh one.
+// setupChromium re-applies every setting and restores lastNavigatedURL, so
+// this only has to supply the controller.
+//
+// The old Chromium instance is abandoned rather than re-embedded: after a
+// browser-process exit every COM reference it holds is dangling, and
+// edge.Chromium.Embed's init-wait loop keys on a per-instance flag that a used
+// instance has already set, so re-embedding the same instance would return
+// before the new controller exists.
+//
+// A replacement that fails setupChromium is abandoned the same way, never
+// restored: it is already shut down, and edge.Chromium.ProcessFailed no-ops
+// once ShuttingDown has run, so putting it back in place of w.chromium would
+// silently swallow every future process failure and leave the window blank
+// until the application restarts. Instead, while the recovery attempt budget
+// allows, a fresh instance is tried in its place (#6167).
+func (w *windowsWebviewWindow) rebuildWebView() {
+	for {
+		// A window destroyed between the failure and this callback has no HWND to
+		// embed into — shutting the app down kills the WebView2 processes, so a
+		// process failure racing teardown is expected rather than exceptional.
+		if w.parent.isDestroyed() || w.hwnd == 0 {
+			return
+		}
+		globalApplication.info("webview2: rebuilding controller after browser process exit")
+		// The abandoned instance's DComp target stays bound to the HWND, and an
+		// HWND can only carry one: without this release the replacement fails
+		// composition setup with DCOMPOSITION_ERROR_WINDOW_ALREADY_COMPOSED and
+		// silently falls back to windowed hosting, so a WebView2CompositionHosting
+		// window would come back with the wrong hosting mode.
+		w.requestCancellation.close()
+		w.chromium.Close()
+		w.chromium = w.newChromium()
+		if w.setupChromium(true) {
+			return
+		}
+		if !w.beginWebviewRecovery() {
+			globalApplication.error(
+				"webview2: %d consecutive recovery attempts have not restored the webview; giving up, the window will stay blank until the application restarts",
+				maxWebviewRecoveryAttempts,
+			)
+			return
+		}
+		globalApplication.error("webview2: controller rebuild failed; recovery attempt %d of %d",
+			w.webviewRecoveryAttempts, maxWebviewRecoveryAttempts)
+	}
 }

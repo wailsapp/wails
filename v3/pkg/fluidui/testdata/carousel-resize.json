@@ -1,0 +1,8 @@
+[
+  {"name":"horizontal-contained","vertical":false,"loop":false,"index":0,"before":{"width":300,"height":180},"after":{"width":400,"height":180},"drag":-110},
+  {"name":"horizontal-loop","vertical":false,"loop":true,"index":0,"before":{"width":300,"height":180},"after":{"width":400,"height":180},"drag":-110},
+  {"name":"vertical-contained","vertical":true,"loop":false,"index":0,"before":{"width":240,"height":300},"after":{"width":240,"height":400},"drag":-110},
+  {"name":"vertical-loop","vertical":true,"loop":true,"index":0,"before":{"width":240,"height":300},"after":{"width":240,"height":400},"drag":-110},
+  {"name":"below-threshold","vertical":false,"loop":false,"index":0,"before":{"width":300,"height":180},"after":{"width":400,"height":180},"drag":-4},
+  {"name":"selected-middle","vertical":false,"loop":false,"index":1,"before":{"width":300,"height":180},"after":{"width":400,"height":180},"drag":-110}
+]

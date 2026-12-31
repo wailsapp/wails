@@ -26,12 +26,31 @@ type Updater struct {
 	state      State
 	current    string // CurrentVersion, snapshot for State()
 	pending    *Release
-	resolved   string // resolved download path (after install)
-	stagingDir string // os.MkdirTemp parent of resolved, removed on Restart / re-Check
-	lastDigest []byte // digest computed streaming during the last successful download
-	skipped    string // version recorded by SkipVersion / the default window Skip button
+	underway   *Release // what is downloaded or staged; pending may be a newer one by now
+	resolved   string   // resolved download path (after install)
+	stagingDir string   // staging dir beside the target holding resolved; "" once a helper owns it
+	lastDigest []byte   // digest computed streaming during the last successful download
+	skipped    string   // version recorded by SkipVersion / the default window Skip button
+
+	// restarting records that Restart has handed the staged payload to a swap
+	// helper, which waits for this process to exit before it renames the
+	// payload into place. From that moment the staging directory belongs to the helper
+	// and nothing here may touch it: a concurrent DownloadAndInstall calling
+	// discardStaging would delete the payload mid-wait, and because a staged
+	// .app bundle is a DIRECTORY the helper's rename would still succeed —
+	// installing an empty husk over a working application and reporting success.
+	//
+	// It is set in the same critical section that reads resolved and takes
+	// stagingDir, and cleared only when the helper is known not to be standing
+	// by. If Host.Quit does not end the process (an application ShouldQuit hook
+	// can veto it), it stays set until the process exits: the helper is still
+	// waiting on this PID and will swap the payload if the exit comes within its
+	// timeout, and nothing here can observe it giving up, so neither the
+	// directory nor a second Restart can be released to this process safely.
+	restarting bool
 
 	dlMu    sync.Mutex     // serialises concurrent DownloadAndInstall calls
+	tryMu   sync.Mutex     // held while Install Update or Try Again is at work
 	sessMu  sync.Mutex     // protects session pointer separately from u.mu
 	session *windowSession // current window session, if any
 
@@ -81,6 +100,7 @@ type WindowHandle interface {
 // implements it transparently. BYO windows can opt in by adding the
 // SetSize method themselves; if they don't, the Updater silently skips
 // the resize and the window stays whatever size the host opened it at.
+// A size that is on its way when the window closes can still arrive after Close.
 type WindowSizer interface {
 	SetSize(width, height int)
 }
@@ -147,7 +167,9 @@ func (u *Updater) periodicCheckLoop(d time.Duration) {
 			return
 		case <-t.C:
 			s := u.State()
-			if s == StateChecking || s == StateDownloading || s == StateVerifying || s == StateInstalling {
+			// StateReady: an update is already staged and waits for Restart;
+			// checking again would download the same release on every tick.
+			if s == StateChecking || s.inDownload() {
 				continue
 			}
 			_ = u.CheckAndInstall(u.periodicCtx)
@@ -174,7 +196,8 @@ func (u *Updater) StopPeriodicCheck() {
 	}
 }
 
-// State returns the Updater's current high-level lifecycle phase.
+// State returns the Updater's current high-level lifecycle phase. A Check beside
+// a download, or while an update waits for Restart, does not change it.
 func (u *Updater) State() State {
 	u.mu.RLock()
 	defer u.mu.RUnlock()
@@ -206,7 +229,7 @@ func (u *Updater) Check(ctx context.Context) (*Release, error) {
 		return nil, ErrNotConfigured
 	}
 
-	u.transition(StateChecking)
+	u.checkTransition(StateChecking)
 	u.host.Emit(EventCheckStarted)
 
 	req := CheckRequest{
@@ -223,13 +246,13 @@ func (u *Updater) Check(ctx context.Context) (*Release, error) {
 			continue
 		}
 		if rel == nil {
-			u.transition(StateUpToDate)
+			u.checkTransition(StateUpToDate)
 			u.host.Emit(EventNoUpdate)
 			return nil, nil
 		}
 		if u.shouldSkip(rel.Version) {
 			// User has explicitly skipped this version — surface as up-to-date.
-			u.transition(StateUpToDate)
+			u.checkTransition(StateUpToDate)
 			u.host.Emit(EventNoUpdate)
 			return nil, nil
 		}
@@ -237,15 +260,15 @@ func (u *Updater) Check(ctx context.Context) (*Release, error) {
 
 		u.mu.Lock()
 		u.pending = rel
-		u.state = StateAvailable
 		u.mu.Unlock()
+		u.checkTransition(StateAvailable)
 
 		u.host.Emit(EventUpdateAvailable, rel)
 		return rel, nil
 	}
 
 	err := joinErrors("all providers failed", failures)
-	u.transition(StateError)
+	u.checkTransition(StateError)
 	u.host.Emit(EventError, ErrorInfo{Stage: StageCheck, Message: err.Error()})
 	return nil, err
 }
@@ -279,8 +302,17 @@ func (u *Updater) DownloadAndInstall(ctx context.Context) error {
 	}
 
 	// Drop any stale staging dir from a previous DownloadAndInstall the
-	// caller didn't follow up with Restart.
-	u.discardStaging()
+	// caller didn't follow up with Restart. If a helper is already waiting to
+	// swap the staged payload in, this refuses instead: re-downloading would
+	// discard the very directory it is about to rename. Like the refusals
+	// above, that is returned without an EventError — no flow has started, so
+	// there is no state to move out of.
+	if err := u.discardStaging(); err != nil {
+		return err
+	}
+	u.mu.Lock()
+	u.underway = pending
+	u.mu.Unlock()
 
 	tmpPath, tmpDir, err := u.download(ctx, provider, pending)
 	if err != nil {
@@ -344,6 +376,10 @@ func (u *Updater) DownloadAndInstall(ctx context.Context) error {
 // the "You're up to date" panel actually renders matches what users expect
 // from system-style updaters.
 //
+// During a download it does not check again: it brings the window that shows
+// the download to the front, or opens it if it was closed, and returns
+// ErrDownloadInProgress.
+//
 // Apps that want silent background polling should use Config.Window =
 // updater.WindowNone (no window ever opens) or invoke Check() directly and
 // subscribe to EventNoUpdate / EventUpdateAvailable themselves.
@@ -355,13 +391,19 @@ func (u *Updater) CheckAndInstall(ctx context.Context) error {
 	// listeners (caller A opens, caller B closes A then opens its own, and
 	// A's assignment lands on top, leaking B's listeners).
 	u.sessMu.Lock()
-	if u.session != nil {
+	downloading := u.startOver()
+	raised := downloading && u.session.raise()
+	if !raised {
 		u.session.close()
-		u.session = nil
+		u.session = u.openSession(ctx)
 	}
-	sess := u.openSession(ctx)
-	u.session = sess
 	u.sessMu.Unlock()
+	if downloading {
+		if !raised {
+			u.fitWindow(u.State()) // for a window of the application's own
+		}
+		return ErrDownloadInProgress
+	}
 
 	rel, err := u.Check(ctx)
 	if err != nil {
@@ -386,28 +428,48 @@ func (u *Updater) CheckAndInstall(ctx context.Context) error {
 // relaunches the (now-replaced) application.
 //
 // Returns ErrNotReady if DownloadAndInstall has not produced an installed
-// artifact yet. If the helper spawn fails the error is surfaced and Quit is
-// not called — the caller's process stays alive on the old binary.
+// artifact yet, and ErrRestartPending if an earlier Restart has already
+// started a helper. If the helper spawn fails the error is surfaced and Quit
+// is not called — the caller's process stays alive on the old binary.
 //
 // On success Restart returns once the helper has started and Quit has been
 // dispatched. The caller's process will exit asynchronously as the host's
 // normal shutdown unwinds.
 func (u *Updater) Restart(_ context.Context) error {
-	u.mu.RLock()
-	staged := u.resolved
-	timeout := helperReadyTimeout
-	if u.cfg != nil && u.cfg.HelperReadyTimeout > 0 {
-		timeout = u.cfg.HelperReadyTimeout
-	}
-	u.mu.RUnlock()
-	if staged == "" {
-		return ErrNotReady
-	}
-
 	self, err := selfExecutable()
 	if err != nil {
 		return fmt.Errorf("updater: resolve self: %w", err)
 	}
+
+	// Hand the staging directory to the helper before spawning it. Once
+	// restarting is set discardStaging refuses to touch this payload, so a
+	// DownloadAndInstall racing the shutdown cannot delete what the helper is
+	// waiting to install; the helper removes the directory itself after the
+	// swap. The staged path, the directory and the restarting flag are taken
+	// in one critical section: a discardStaging between reading resolved and
+	// taking stagingDir would leave the helper a path that no longer exists,
+	// and deciding "already restarting" anywhere else would let two calls both
+	// start a helper. The two paths below that end with no helper standing by
+	// — a spawn that failed, and one killed for never signalling readiness —
+	// hand it back.
+	u.mu.Lock()
+	if u.restarting {
+		u.mu.Unlock()
+		return ErrRestartPending
+	}
+	staged := u.resolved
+	if staged == "" {
+		u.mu.Unlock()
+		return ErrNotReady
+	}
+	timeout := helperReadyTimeout
+	if u.cfg != nil && u.cfg.HelperReadyTimeout > 0 {
+		timeout = u.cfg.HelperReadyTimeout
+	}
+	ownedDir := u.stagingDir
+	u.stagingDir = ""
+	u.restarting = true
+	u.mu.Unlock()
 
 	target := bundleTarget(self)
 	// Include PID so concurrent helpers (e.g. test runs, multiple installed
@@ -428,17 +490,20 @@ func (u *Updater) Restart(_ context.Context) error {
 	cmd := newDetachedCommand(self)
 	cmd.Env = env
 	if err := startHelper(cmd); err != nil {
+		u.reclaimStaging(ownedDir)
 		return wrapHelperSpawnError(err)
 	}
 	if err := waitForHelperReady(readyPath, timeout); err != nil {
 		_ = cmd.Process.Kill()
 		_ = cmd.Wait()
+		u.reclaimStaging(ownedDir)
 		return err
 	}
 	_ = cmd.Process.Release()
 	// The helper has acknowledged helper mode and is now blocking on
 	// waitForPID(os.Getpid()). Hand off to the host's shutdown sequence so the
-	// wait completes and the swap proceeds.
+	// wait completes and the swap proceeds. The helper keeps its claim on the
+	// staging directory whether or not the host actually exits; see restarting.
 	u.host.Quit()
 	return nil
 }
@@ -455,10 +520,13 @@ func (u *Updater) DownloadedPath() string {
 
 // Window-sizing constants for the built-in template:
 //
-//   - upToDateWidth/Height — the small "compact" card used for Checking,
-//     Up-to-Date, and Error states. The default window opens at this size,
+//   - upToDateWidth/Height — the small "compact" card used for the Checking
+//     and Up-to-Date states. The default window opens at this size,
 //     so the most common flow (Check → Up-to-Date) involves zero visible
 //     resize: the window is already its target size the moment it appears.
+//
+//   - errorWidth/Height — room for a few lines of what went wrong, above the
+//     buttons.
 //
 //   - availableWidth/Height — the larger "full-flow" card with room for
 //     Markdown-rendered release notes, the progress bar, and the Restart
@@ -469,6 +537,8 @@ func (u *Updater) DownloadedPath() string {
 const (
 	upToDateWidth   = 348
 	upToDateHeight  = 161
+	errorWidth      = 420
+	errorHeight     = 290
 	availableWidth  = 520
 	availableHeight = 540
 )
@@ -484,30 +554,63 @@ func stateWantsFullSize(s State) bool {
 	return false
 }
 
+// startOver lets the state follow a new check, also when an update waits for the
+// restart. During a download it does nothing but say so.
+func (u *Updater) startOver() (downloading bool) {
+	u.mu.Lock()
+	defer u.mu.Unlock()
+	if u.state == StateReady {
+		u.state = StateChecking
+	}
+	return u.state.inDownload()
+}
+
 func (u *Updater) transition(s State) {
 	u.mu.Lock()
 	u.state = s
 	u.mu.Unlock()
-	// Resize the default window for states that need more (or less) room.
-	// The window opens at the compact size and grows when it has to; if a
-	// later transition takes us back to a compact-sized state the window
-	// shrinks again. Handles that don't implement WindowSizer (e.g. BYO
-	// windows whose owners didn't add SetSize) are silently skipped.
+	u.fitWindow(s)
+}
+
+// checkTransition is transition for what a check does. One beside a download, or
+// while the restart is due, leaves the state and the window as they are.
+func (u *Updater) checkTransition(s State) {
+	u.mu.Lock()
+	beside := u.state.inDownload()
+	if !beside {
+		u.state = s
+	}
+	u.mu.Unlock()
+	if !beside {
+		u.fitWindow(s)
+	}
+}
+
+// fitWindow resizes the default window for states that need more (or less) room.
+// The window opens at the compact size and grows when it has to; if a
+// later transition takes us back to a compact-sized state the window
+// shrinks again. Handles that don't implement WindowSizer (e.g. BYO
+// windows whose owners didn't add SetSize) are silently skipped.
+func (u *Updater) fitWindow(s State) {
+	var sizer WindowSizer
 	u.sessMu.Lock()
-	sess := u.session
+	if u.session != nil {
+		sizer, _ = u.session.handle.(WindowSizer)
+	}
 	u.sessMu.Unlock()
-	if sess == nil {
-		return
+	if sizer != nil {
+		sizer.SetSize(windowSize(s))
 	}
-	sizer, ok := sess.handle.(WindowSizer)
-	if !ok {
-		return
+}
+
+func windowSize(s State) (width, height int) {
+	switch {
+	case stateWantsFullSize(s):
+		return availableWidth, availableHeight
+	case s == StateError:
+		return errorWidth, errorHeight
 	}
-	if stateWantsFullSize(s) {
-		sizer.SetSize(availableWidth, availableHeight)
-	} else {
-		sizer.SetSize(upToDateWidth, upToDateHeight)
-	}
+	return upToDateWidth, upToDateHeight
 }
 
 // discardStaging removes any temp directory the previous DownloadAndInstall
@@ -515,8 +618,19 @@ func (u *Updater) transition(s State) {
 // pending release becomes stale. The helper process is responsible for
 // cleaning up its own staging dir post-swap; this is for the cases the
 // helper never starts.
-func (u *Updater) discardStaging() {
+//
+// Once Restart has handed a directory to a helper this returns
+// ErrRestartPending and deletes nothing — deleting a payload a waiting helper
+// is about to install would replace a working application with whatever
+// survived the unlink pass. The check and the discard share one critical
+// section with Restart's handoff, so either Restart finds nothing staged or
+// this finds the helper's claim; neither can act on the other's half-done work.
+func (u *Updater) discardStaging() error {
 	u.mu.Lock()
+	if u.restarting {
+		u.mu.Unlock()
+		return ErrRestartPending
+	}
 	dir := u.stagingDir
 	u.stagingDir = ""
 	u.resolved = ""
@@ -524,6 +638,19 @@ func (u *Updater) discardStaging() {
 	if dir != "" {
 		_ = os.RemoveAll(dir)
 	}
+	return nil
+}
+
+// reclaimStaging takes a staging directory back when the helper it was handed
+// to is not going to perform the swap. Ownership has to return to this process
+// for the payload to remain reachable at all: nothing else would ever delete
+// the directory, and DownloadAndInstall would keep reporting ErrRestartPending
+// on behalf of a helper that is not there.
+func (u *Updater) reclaimStaging(dir string) {
+	u.mu.Lock()
+	u.stagingDir = dir
+	u.restarting = false
+	u.mu.Unlock()
 }
 
 func findProvider(providers []Provider, name string) (Provider, error) {
@@ -569,4 +696,10 @@ var (
 	ErrNotConfigured      = errors.New("updater: Init has not been called")
 	ErrNoPendingRelease   = errors.New("updater: no pending release (call Check first)")
 	ErrDownloadInProgress = errors.New("updater: download already in progress")
+
+	// ErrRestartPending is returned by DownloadAndInstall and Restart once
+	// Restart has handed the staged payload to a swap helper. The payload
+	// belongs to that helper until the process exits, so there is nothing safe
+	// left to do here.
+	ErrRestartPending = errors.New("updater: a restart is already in progress")
 )

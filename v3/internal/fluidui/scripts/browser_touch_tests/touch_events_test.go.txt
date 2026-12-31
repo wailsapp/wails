@@ -1,0 +1,85 @@
+package stage
+
+import (
+	"github.com/wailsapp/wails/v3/internal/fluidui/gpu"
+	"github.com/wailsapp/wails/v3/pkg/fluidui"
+	"syscall/js"
+	"testing"
+)
+
+func TestTrustedBrowserEdgesAndRevocation(t *testing.T) {
+	for _, scenario := range []string{"trusted", "untrusted", "revoked", "blur", "pagehide", "cancel"} {
+		t.Run(scenario, func(t *testing.T) {
+			app, touch, clicks := touchFixture(t)
+			grant := gpu.TouchAuditBegin()
+			start, end := touchEvent(gpu.TouchStart, 1, 30, 30), touchEvent(gpu.TouchEnd, 0, 30, 30)
+			start.Gesture, end.Gesture = grant, grant
+			switch scenario {
+			case "untrusted":
+				start.Gesture, end.Gesture = 0, 0
+			case "revoked":
+				gpu.TouchAuditRevoke()
+			case "blur", "pagehide":
+				js.Global().Call("dispatchEvent", js.Global().Get("Event").New(scenario))
+			case "cancel":
+				touch.dispatchEvents(app, []gpu.TouchEvent{start}, false)
+				touch.dispatchEvents(app, []gpu.TouchEvent{{Phase: gpu.TouchCancel}}, false)
+				touch.dispatchEvents(app, []gpu.TouchEvent{end}, false)
+				if *clicks != 0 || touch.active {
+					t.Fatal("cancel clicked")
+				}
+				return
+			}
+			touch.dispatchEvents(app, []gpu.TouchEvent{start, end}, false)
+			want := 0
+			if scenario == "trusted" {
+				want = 1
+			}
+			if *clicks != want || touch.active {
+				t.Fatalf("clicks %d want%d active%v", *clicks, want, touch.active)
+			}
+		})
+	}
+}
+func TestTrustedBrowserTouchDoesNotTransferToReplacementUI(t *testing.T) {
+	app, touch, _ := touchFixture(t)
+	next, _, nextClicks := touchFixture(t)
+	start, end := touchEvent(gpu.TouchStart, 1, 30, 30), touchEvent(gpu.TouchEnd, 0, 30, 30)
+	grant := gpu.TouchAuditBegin()
+	start.Gesture, end.Gesture = grant, grant
+	touch.dispatchEvents(app, []gpu.TouchEvent{start}, false)
+	touch.dispatchEvents(next, []gpu.TouchEvent{end}, false)
+	if *nextClicks != 0 || touch.active || touch.deliveredGesture != 0 {
+		t.Fatal("old gesture transferred to replacement UI")
+	}
+}
+func TestTrustedBrowserEditorExactOwner(t *testing.T) {
+	for _, scenario := range []string{"remove-readd", "different-ui", "focus-transfer"} {
+		t.Run(scenario, func(t *testing.T) {
+			g, w, n, _ := imeGame(t)
+			if n.begin() == nil {
+				t.Fatal("no session")
+			}
+			n.touchGesture = gpu.TouchAuditBegin()
+			switch scenario {
+			case "remove-readd":
+				g.UI.Remove(w.ID)
+				if err := g.UI.Add(&fluidui.Widget{ID: w.ID, Kind: fluidui.InputKind, Text: "replacement"}); err != nil {
+					t.Fatal(err)
+				}
+				g.UI.Focus(w.ID)
+			case "different-ui":
+				next := fluidui.NewUI()
+				next.Add(&fluidui.Widget{ID: w.ID, Kind: fluidui.InputKind})
+				next.Focus(w.ID)
+				g.UI = next
+			case "focus-transfer":
+				g.UI.Add(&fluidui.Widget{ID: "other", Kind: fluidui.InputKind})
+				g.UI.Focus("other")
+			}
+			if n.currentOwner() || n.begin() != nil {
+				t.Fatal("old editing permission reached new owner")
+			}
+		})
+	}
+}

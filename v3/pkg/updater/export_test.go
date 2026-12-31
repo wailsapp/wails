@@ -1,6 +1,7 @@
 package updater
 
 import (
+	"context"
 	"os/exec"
 	"time"
 )
@@ -31,3 +32,6 @@ func SetWaitForHelperReadyForTest(f func(path string, timeout time.Duration) err
 	waitForHelperReady = f
 	return func() { waitForHelperReady = prev }
 }
+
+// InstallForTest is what a click on Install Update or Try Again does.
+func (u *Updater) InstallForTest(ctx context.Context) error { return u.install(ctx) }

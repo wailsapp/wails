@@ -18,7 +18,7 @@ Wails is a framework for building desktop applications with Go and web technolog
 | Windows | AMD64 and ARM64. Uses the [WebView2 runtime](https://developer.microsoft.com/microsoft-edge/webview2/). |
 | macOS | 10.15+ on Intel (applications can target 10.13+), 11.0+ on Apple Silicon. Universal binaries are supported. |
 | Linux | AMD64 and ARM64. The default stack is GTK4 with WebKitGTK 6.0 (Ubuntu 24.04+, Debian 13+, Fedora 40+ and similar). Distributions that only ship WebKit2GTK 4.1, such as Ubuntu 22.04, Debian 12 and RHEL 9, are supported via the legacy `-tags gtk3` build (available until v3.1). Distributions with only WebKit2GTK 4.0 are not supported. See the [Linux build guide](/guides/build/linux/). |
-| iOS and Android | Experimental. See the [mobile guides](/guides/mobile/). |
+| iOS and Android | Supported from v3.2.0. See the [mobile guides](/guides/mobile/). |
 
 You can also serve your application as a regular web app using the [server build](/guides/server-build/).
 
@@ -26,7 +26,7 @@ Run `wails3 doctor` at any time to check your system and get platform-specific i
 
 ### What do I need to get started?
 
-- Go 1.25 or newer
+- Go 1.26 or newer
 - Node.js and npm (for the frontend build)
 - Platform toolchain: WebView2 on Windows (preinstalled on 10/11), Xcode Command Line Tools on macOS, `gcc` plus GTK/WebKit development packages on Linux
 
@@ -34,7 +34,7 @@ Run `wails3 doctor` at any time to check your system and get platform-specific i
 
 ### Is Wails v3 production-ready?
 
-Wails v3 is beta software with a stable desktop API. Applications are running in production with it, but you should test thoroughly before deployment while we complete the final polish for 3.0. See the [project status page](/status/) for the current picture. Wails v2 is the current stable release and continues to receive fixes.
+Wails v3.0.0 is the stable release for desktop applications on Windows, macOS and Linux. Android and iOS are supported from v3.2.0. See [project status page](/status/).
 
 ## Development
 
@@ -214,7 +214,7 @@ v3 brings multi-window support, a cleaner services-based API, a built-in updater
 
 ### Will v2 be maintained?
 
-Yes. v2 continues to receive fixes while v3 moves towards its stable release.
+Yes. Wails v2 continues to receive critical updates. New projects should use Wails v3.0.0.
 
 ### Can I run v2 and v3 side by side?
 
@@ -230,11 +230,11 @@ Yes. The CLIs are separate binaries (`wails` and `wails3`) and the modules have 
 
 ### How do I contribute?
 
-See the [Contributing Guide](/contributing/). Bug fixes are welcome any time; new functionality and public behaviour changes use a [WEP (Wails Enhancement Proposal)](https://github.com/wailsapp/wails/blob/master/v3/wep/README.md) draft PR. Informal discussion on Discord or GitHub Discussions is optional.
+See the [Contributing Guide](/contributing/). Bug fixes are welcome any time; new functionality and public behaviour changes use a [WEP (Wails Enhancement Proposal)](https://github.com/wailsapp/wails/blob/v3.0.0/v3/wep/README.md) draft PR. Informal discussion on Discord or GitHub Discussions is optional.
 
 ### Where can I find examples?
 
-The repository ships over 60 runnable examples covering windows, dialogs, events, the system tray, services and more: [v3/examples](https://github.com/wailsapp/wails/tree/master/v3/examples).
+The repository ships over 60 runnable examples covering windows, dialogs, events, the system tray, services and more: [v3/examples](https://github.com/wailsapp/wails/tree/v3.0.0/v3/examples).
 
 ## Still Have Questions?
 

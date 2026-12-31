@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"errors"
+	"fmt"
 	"io"
 	"log/slog"
 	"net/http"
@@ -168,6 +169,10 @@ func (t *HTTPTransport) Handler() func(next http.Handler) http.Handler {
 }
 
 func (t *HTTPTransport) handleRuntimeRequest(rw http.ResponseWriter, r *http.Request) {
+	if !checkRuntimeRequest(rw, r) {
+		return
+	}
+
 	// Chunked upload: JS splits large bodies into smaller pieces to work
 	// around WebView2's ~2MB request body delivery limit in WebResourceRequested.
 	if chunkID := r.Header.Get(chunkIDHeader); chunkID != "" {
@@ -319,9 +324,9 @@ func (t *HTTPTransport) processBody(rw http.ResponseWriter, r *http.Request, bod
 	}
 
 	windowIdStr := r.Header.Get(webViewRequestHeaderWindowId)
-	windowId := 0
+	var windowId uint64
 	if windowIdStr != "" {
-		windowId, err = strconv.Atoi(windowIdStr)
+		windowId, err = strconv.ParseUint(windowIdStr, 10, 32)
 		if err != nil {
 			t.httpError(rw, errs.WrapInvalidRuntimeCallErrorf(err, "error decoding windowId value"))
 			return
@@ -364,18 +369,21 @@ func (t *HTTPTransport) text(rw http.ResponseWriter, data string) {
 }
 
 func (t *HTTPTransport) json(rw http.ResponseWriter, data any) {
-	rw.Header().Set("Content-Type", "application/json")
-	rw.WriteHeader(http.StatusOK)
-	// convert data to json
+	// Encode before writing the status, so that a failure can still be sent as
+	// an error and reject the call.
 	var jsonPayload = []byte("{}")
 	var err error
 	if data != nil {
-		jsonPayload, err = json.Marshal(data)
+		jsonPayload, err = marshalJSON(data)
 		if err != nil {
-			t.error("Unable to convert data to JSON. Please report this to the Wails team!", "error", err)
+			// %v, not %w: the method itself succeeded, so a CallError returned
+			// by its result's MarshalJSON must not be reported as its error.
+			t.httpError(rw, fmt.Errorf("unable to encode the response as JSON: %v", err))
 			return
 		}
 	}
+	rw.Header().Set("Content-Type", "application/json")
+	rw.WriteHeader(http.StatusOK)
 	_, err = rw.Write(jsonPayload)
 	if err != nil {
 		t.error("Unable to write json payload. Please report this to the Wails team!", "error", err)
@@ -388,7 +396,7 @@ func (t *HTTPTransport) httpError(rw http.ResponseWriter, err error) {
 	// return JSON error if it's a CallError
 	var bytes []byte
 	if cerr := (*CallError)(nil); errors.As(err, &cerr) {
-		if data, jsonErr := json.Marshal(cerr); jsonErr == nil {
+		if data, jsonErr := marshalJSON(cerr); jsonErr == nil {
 			rw.Header().Set("Content-Type", "application/json")
 			bytes = data
 		} else {

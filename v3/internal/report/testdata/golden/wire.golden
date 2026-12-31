@@ -1,0 +1,6 @@
+"\x1fwake\x1f{\"k\":\"info\",\"m\":\"plain\"}" ok=true "plain"
+"\x1fwake\x1f{\"k\":\"status\"}" ok=true ""
+"\x1fwake\x1f{\"k\":\"warn\",\"m\":\"a\\nb \\\"q\\\" \\u003c\\u0026\\u003e\"}" ok=true "a\nb \"q\" <&>"
+"\x1fwake\x1f{\"k\":\"error\",\"m\":\"bad\"}" ok=true "bad"
+"\x1fwake\x1f{\"k\":\"other\",\"m\":\"ignored by Route\"}" ok=true "ignored by Route"
+routed=["7:plain" "7:" "7:a\nb \"q\" <&>" "7:bad"]

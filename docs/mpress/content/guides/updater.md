@@ -61,9 +61,13 @@ That opens the framework's update window, checks GitHub, downloads the platform 
 | `ready` | Update staged; call `Restart` to apply |
 | `error` | Any prior step failed |
 
-You can read the current state with `app.Updater.State()` at any time. Every transition also emits a Wails event (see [Events](#events)).
+You can read the current state with `app.Updater.State()` at any time. Every transition also emits a Wails event (see [Events](#events)). A `Check` that runs beside a download, or while an update is `ready`, does not change the state: its result is what it returns, and the event it emits.
 
 `Restart` waits for the helper to reach `application.New` before asking the running app to quit. The default startup timeout is 30 seconds. If your app performs lengthy initialization before `application.New`, set `Config.HelperReadyTimeout` to a longer duration, such as `time.Minute`. Zero selects the default; negative durations are rejected. If startup times out, `Restart` returns `updater.ErrHelperNotReady` and keeps the running app open.
+
+The update is staged in a `wails-update-*` directory beside the installed binary (on macOS, beside the `.app` bundle), so that directory must be writable.
+
+Inside an AppImage the updater replaces and relaunches the `.AppImage` file named by `$APPIMAGE` rather than the read-only mount.
 
 The default window reflects the current state automatically — for example, when `Check` returns no upgrade the user sees this and dismisses with **Close**:
 
@@ -277,7 +281,7 @@ Archives carrying more than one top-level entry are rejected: the framework swap
 
 ## The default window
 
-`app.Updater.CheckAndInstall(ctx)` opens a 520×540 framework-owned window with:
+`app.Updater.CheckAndInstall(ctx)` opens a framework-owned window. It is small while it checks and grows to 520×540 when there is an update to show, with:
 
 - A state-driven hero icon (blue ↓ for available/downloading, green ✓ for ready/up-to-date, red ! for error)
 - A version pill: `v1.0.0 → v2.0.1 · 8.8 MB`
@@ -334,7 +338,7 @@ app.Updater.Init(updater.Config{
 InitialHTML windows are loaded with no asset-server origin, so they can't dynamically fetch `/wails/runtime.js`. You have two ways to talk to the host from one:
 
 1. **Just write HTML.** The framework auto-injects a minimal `window.wails.Events` shim into any window opened with `WebviewWindowOptions.AllowSimpleEventEmit = true` and `HTML` set — which is exactly what the updater's builtin and BYO paths do. No build step required. This is the path the example below uses.
-2. **Bundle `@wailsio/runtime` with your preferred bundler** (Vite, esbuild, Rollup) and import it into your custom HTML at build time. `Events.On` works out of the box because it's purely client-side; `Events.Emit` goes through the runtime's fetch transport, which the null origin breaks — so install a tiny postMessage transport via the runtime's [`setTransport`](https://wails.io/wails/runtime.js) hook that routes through `window._wails.invoke("wails:event:emit:<name>")`. The framework injection no-ops if `window.wails.Events` is already in scope, so the two approaches don't fight.
+2. **Bundle `@wailsio/runtime` with your preferred bundler** (Vite, esbuild, Rollup) and import it into your custom HTML at build time. `Events.On` works out of the box because it's purely client-side; `Events.Emit` goes through the runtime's fetch transport, which the null origin breaks — so install a tiny postMessage transport via the runtime's [`setTransport`](/guides/custom-transport/) hook that routes through `window._wails.invoke("wails:event:emit:<name>")`. The framework injection no-ops if `window.wails.Events` is already in scope, so the two approaches don't fight.
 
 Either way, the JS you write in your custom HTML calls the same `Events.On` / `Events.Emit` API:
 
@@ -563,7 +567,7 @@ Page-side (page → host) — your code subscribes if you write a custom templat
 | `CurrentVersion() string` | The version passed to `Init` |
 | `Check(ctx) (*Release, error)` | Walk the provider chain. `(rel, nil)` = found, `(nil, nil)` = up-to-date, `(nil, err)` = all failed |
 | `DownloadAndInstall(ctx) error` | Stream, verify, extract (if archive), stage. Requires prior `Check` |
-| `CheckAndInstall(ctx) error` | Convenience: open window, `Check`, then `DownloadAndInstall` if found |
+| `CheckAndInstall(ctx) error` | Convenience: open window, `Check`, then `DownloadAndInstall` if found. During a download it shows the window that has the download instead, and returns `ErrDownloadInProgress` |
 | `Restart(ctx) error` | Spawn the helper, call `Host.Quit`, leave; helper swaps + relaunches |
 | `DownloadedPath() string` | Where the staged update lives on disk, or `""` if none |
 | `SkipVersion(v string)` | Record `v` as skipped; subsequent `Check`s treat it as up-to-date |
@@ -577,7 +581,7 @@ Page-side (page → host) — your code subscribes if you write a custom templat
 | `ErrAlreadyConfigured` | `Init` after first success |
 | `ErrNotConfigured` | Any operation before `Init` |
 | `ErrNoPendingRelease` | `DownloadAndInstall` without prior `Check` |
-| `ErrDownloadInProgress` | `DownloadAndInstall` called while another is running |
+| `ErrDownloadInProgress` | `DownloadAndInstall` or `CheckAndInstall` called while a download is running |
 | `ErrNotReady` | `Restart` with no staged update |
 
 ## How the swap works
@@ -648,6 +652,6 @@ Before you publish a release that the updater will install:
 
 ## See also
 
-- Runnable example: [`v3/examples/updater`](https://github.com/wailsapp/wails/tree/master/v3/examples/updater)
+- Runnable example: [`v3/examples/updater`](https://github.com/wailsapp/wails/tree/v3.0.0/v3/examples/updater)
 - Test demo repo: [`wailsapp/updater-demo`](https://github.com/wailsapp/updater-demo)
 - Tutorial: [Adding self-updates to a Wails app](/tutorials/04-self-update-a-wails-app/)

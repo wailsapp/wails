@@ -1,0 +1,28 @@
+{
+  "dipToPhysicalPoint": {
+    "X": 2000,
+    "Y": 200
+  },
+  "dipToPhysicalRect": {
+    "X": 800,
+    "Y": 20,
+    "Width": 600,
+    "Height": 200
+  },
+  "farDipPoint": "p",
+  "farPhysicalPoint": "p",
+  "nearestDipPoint": "s",
+  "nearestDipRect": "s",
+  "nearestPhysicalPoint": "s",
+  "nearestPhysicalRect": "s",
+  "physicalToDipPoint": {
+    "X": 1500,
+    "Y": 100
+  },
+  "physicalToDipRect": {
+    "X": 950,
+    "Y": 5,
+    "Width": 150,
+    "Height": 50
+  }
+}

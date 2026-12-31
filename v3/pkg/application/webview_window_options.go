@@ -78,6 +78,15 @@ const (
 )
 
 type WebviewWindowOptions struct {
+	// NativeContent, when set, gives the window content drawn by a native toolkit
+	// instead of a web page. NewFluidUIWindow fills it in.
+	//
+	// Experimental: part of FluidUI (WAILS_EXP_FLUIDUI); it may change.
+	NativeContent *NativeContentOptions
+
+	// sizeToContent is set by NewFluidUIWindow. Read it with SizesToContent.
+	sizeToContent contentAxes
+
 	// Name is a unique identifier that can be given to a window.
 	Name string
 
@@ -176,6 +185,16 @@ type WebviewWindowOptions struct {
 
 	// Hidden will hide the window when it is first created.
 	Hidden bool
+
+	// ShowInactive shows the window behind what is in front, without taking focus
+	// from whatever has it, for a window that comes back rather than one the person
+	// asked for. On macOS the window goes behind the active application's. On
+	// Windows it uses SW_SHOWNOACTIVATE and then HWND_BOTTOM. On Linux it applies to
+	// native content windows: under X11 it asks the window manager not to focus the
+	// window and lowers it, and under Wayland the compositor decides.
+	//
+	// Experimental: part of FluidUI (WAILS_EXP_FLUIDUI); it may change.
+	ShowInactive bool
 
 	// Zoom is the zoom level of the window.
 	Zoom float64
@@ -573,6 +592,26 @@ const (
 	NSVisualEffectMaterialAuto                  NSVisualEffectMaterial = -1 // Use auto-selection based on Style
 )
 
+// effectViewMaterial is the material to give a translucent backdrop's effect
+// view: m if it is one of the named materials, else 0, which leaves AppKit's
+// default. known is false for a value that is neither a named material nor
+// zero or NSVisualEffectMaterialAuto, which callers report.
+func effectViewMaterial(m NSVisualEffectMaterial) (material int, known bool) {
+	switch m {
+	case NSVisualEffectMaterialAppearanceBased, NSVisualEffectMaterialAuto:
+		return 0, true
+	case NSVisualEffectMaterialLight, NSVisualEffectMaterialDark, NSVisualEffectMaterialTitlebar,
+		NSVisualEffectMaterialSelection, NSVisualEffectMaterialMenu, NSVisualEffectMaterialPopover,
+		NSVisualEffectMaterialSidebar, NSVisualEffectMaterialHeaderView, NSVisualEffectMaterialSheet,
+		NSVisualEffectMaterialWindowBackground, NSVisualEffectMaterialHUDWindow,
+		NSVisualEffectMaterialFullScreenUI, NSVisualEffectMaterialToolTip,
+		NSVisualEffectMaterialContentBackground, NSVisualEffectMaterialUnderWindowBackground,
+		NSVisualEffectMaterialUnderPageBackground:
+		return int(m), true
+	}
+	return 0, false
+}
+
 // MacLiquidGlass contains configuration for the Liquid Glass effect
 type MacLiquidGlass struct {
 	// Style of the glass effect
@@ -615,6 +654,18 @@ const (
 type MacWindow struct {
 	// Backdrop is the backdrop type for the window
 	Backdrop MacBackdrop
+	// TranslucentMaterial is the material of the frosted backdrop that
+	// MacBackdropTranslucent puts behind the window, such as
+	// NSVisualEffectMaterialSidebar for a sidebar that matches native apps. The
+	// zero value, NSVisualEffectMaterialAppearanceBased, is the material AppKit
+	// gives a new effect view, so leaving it unset keeps the existing look.
+	// NSVisualEffectMaterialAuto means nothing here, as there is no glass style
+	// to choose from: it keeps the default, as does any value that is not one of
+	// the NSVisualEffectMaterial constants, with a warning in the log.
+	// NSVisualEffectMaterialLight and NSVisualEffectMaterialDark are deprecated
+	// by Apple; prefer a semantic material. Ignored for other backdrops: Liquid
+	// Glass has its own Material in LiquidGlass.
+	TranslucentMaterial NSVisualEffectMaterial
 	// DisableShadow will disable the window shadow
 	DisableShadow bool
 	// CornerType controls the corner shape of a frameless window.
@@ -653,8 +704,11 @@ type MacWindow struct {
 	LiquidGlass MacLiquidGlass
 
 	// DisableEscapeExitsFullscreen prevents the Escape key from exiting fullscreen mode.
-	// When true, Esc keypresses are swallowed while the window is fullscreen, allowing
-	// web content (e.g. modals with Esc-to-close behaviour) to handle Esc directly.
+	// When true, Esc never takes the window out of fullscreen — neither as
+	// cancelOperation: on the responder chain nor as the command WebKit sends for
+	// a keydown the page leaves unhandled — allowing web content (e.g. modals with
+	// Esc-to-close behaviour) to handle Esc directly. Fullscreen can still be left
+	// through UnFullscreen, ToggleFullscreen, the green button and the View menu.
 	// Default false preserves standard macOS behaviour where Esc exits fullscreen.
 	DisableEscapeExitsFullscreen bool
 

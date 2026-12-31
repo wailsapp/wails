@@ -1,0 +1,262 @@
+{
+  "version": 1,
+  "name": "Navbar and sidebar",
+  "requires": [
+    "wails.native-views/1"
+  ],
+  "theme": {
+    "family": "borealis",
+    "mode": "system"
+  },
+  "windows": [
+    {
+      "id": "main",
+      "name": "Navbar and sidebar",
+      "title": "Navbar and sidebar",
+      "width": 1000,
+      "height": 640,
+      "root": {
+        "id": "root",
+        "type": "page",
+        "props": {
+          "gap": "0px",
+          "padding": "0px",
+          "scroll": false
+        },
+        "children": [
+          {
+            "id": "navbar",
+            "type": "row",
+            "props": {
+              "align": "center",
+              "gap": "12px",
+              "padding": "10px 16px"
+            },
+            "children": [
+              {
+                "id": "brand",
+                "type": "text",
+                "props": {
+                  "text": "Navbar",
+                  "weight": "semibold"
+                }
+              },
+              {
+                "id": "gap",
+                "type": "spacer",
+                "props": {
+                  "grow": true
+                }
+              },
+              {
+                "id": "search",
+                "type": "search",
+                "props": {
+                  "placeholder": "Search"
+                }
+              },
+              {
+                "id": "help",
+                "type": "button",
+                "props": {
+                  "label": "Help",
+                  "variant": "ghost"
+                }
+              },
+              {
+                "id": "me",
+                "type": "avatar",
+                "props": {
+                  "name": "Me",
+                  "size": 32
+                }
+              }
+            ]
+          },
+          {
+            "id": "navbar-rule",
+            "type": "divider"
+          },
+          {
+            "id": "body",
+            "type": "row",
+            "props": {
+              "align": "stretch",
+              "gap": "0px"
+            },
+            "style": {
+              "flex-grow": "1",
+              "min-height": "0px"
+            },
+            "children": [
+              {
+                "id": "sidebar",
+                "type": "sidebar",
+                "props": {
+                  "gap": "6px",
+                  "padding": "12px",
+                  "width": "220px"
+                },
+                "children": [
+                  {
+                    "id": "sidebar-overview",
+                    "type": "button",
+                    "props": {
+                      "label": "Overview",
+                      "variant": "secondary"
+                    }
+                  },
+                  {
+                    "id": "sidebar-reports",
+                    "type": "button",
+                    "props": {
+                      "label": "Reports",
+                      "variant": "ghost"
+                    }
+                  },
+                  {
+                    "id": "sidebar-team",
+                    "type": "button",
+                    "props": {
+                      "label": "Team",
+                      "variant": "ghost"
+                    }
+                  },
+                  {
+                    "id": "sidebar-settings",
+                    "type": "button",
+                    "props": {
+                      "label": "Settings",
+                      "variant": "ghost"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "overview",
+                "type": "column",
+                "props": {
+                  "gap": "8px",
+                  "padding": "24px"
+                },
+                "style": {
+                  "flex-basis": "0px",
+                  "flex-grow": "1",
+                  "min-width": "0px"
+                },
+                "children": [
+                  {
+                    "id": "overview-title",
+                    "type": "heading",
+                    "props": {
+                      "level": 3,
+                      "text": "Overview"
+                    }
+                  },
+                  {
+                    "id": "overview-body",
+                    "type": "text",
+                    "props": {
+                      "muted": true,
+                      "text": "What matters most, at a glance."
+                    }
+                  },
+                  {
+                    "id": "tiles",
+                    "type": "row",
+                    "props": {
+                      "gap": "12px"
+                    },
+                    "children": [
+                      {
+                        "id": "visitors",
+                        "type": "card",
+                        "props": {
+                          "gap": "6px",
+                          "padding": "16px"
+                        },
+                        "children": [
+                          {
+                            "id": "visitors-label",
+                            "type": "text",
+                            "props": {
+                              "muted": true,
+                              "size": "sm",
+                              "text": "Visitors"
+                            }
+                          },
+                          {
+                            "id": "visitors-value",
+                            "type": "heading",
+                            "props": {
+                              "level": 3,
+                              "text": "1,204"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "orders",
+                        "type": "card",
+                        "props": {
+                          "gap": "6px",
+                          "padding": "16px"
+                        },
+                        "children": [
+                          {
+                            "id": "orders-label",
+                            "type": "text",
+                            "props": {
+                              "muted": true,
+                              "size": "sm",
+                              "text": "Orders"
+                            }
+                          },
+                          {
+                            "id": "orders-value",
+                            "type": "heading",
+                            "props": {
+                              "level": 3,
+                              "text": "86"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "revenue",
+                        "type": "card",
+                        "props": {
+                          "gap": "6px",
+                          "padding": "16px"
+                        },
+                        "children": [
+                          {
+                            "id": "revenue-label",
+                            "type": "text",
+                            "props": {
+                              "muted": true,
+                              "size": "sm",
+                              "text": "Revenue"
+                            }
+                          },
+                          {
+                            "id": "revenue-value",
+                            "type": "heading",
+                            "props": {
+                              "level": 3,
+                              "text": "$4,310"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

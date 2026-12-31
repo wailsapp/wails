@@ -1,0 +1,122 @@
+[
+  {
+    "name": "ltr",
+    "direction": "ltr",
+    "month": "2026-10-01",
+    "selected": "2026-10-15",
+    "keys": [
+      "Tab",
+      "Enter",
+      "Tab",
+      "Space",
+      "Tab",
+      "Tab",
+      "Shift+Tab",
+      "Shift+Tab",
+      "Shift+Tab",
+      "Shift+Tab"
+    ]
+  },
+  {
+    "name": "rtl",
+    "direction": "rtl",
+    "month": "2026-10-01",
+    "selected": "2026-10-15",
+    "keys": [
+      "Tab",
+      "Enter",
+      "Tab",
+      "Space",
+      "Tab",
+      "Tab",
+      "Shift+Tab",
+      "Shift+Tab",
+      "Shift+Tab",
+      "Shift+Tab"
+    ]
+  },
+  {
+    "name": "limits",
+    "direction": "ltr",
+    "month": "2026-10-01",
+    "selected": "2026-10-15",
+    "min": "2026-10-01",
+    "max": "2026-11-30",
+    "keys": [
+      "Tab",
+      "Enter",
+      "Tab",
+      "Shift+Tab",
+      "Shift+Tab",
+      "Space",
+      "Tab",
+      "Tab",
+      "Tab"
+    ]
+  },
+  {
+    "name": "one-month",
+    "direction": "ltr",
+    "month": "2026-10-01",
+    "selected": "2026-10-15",
+    "min": "2026-10-01",
+    "max": "2026-10-31",
+    "keys": [
+      "Tab",
+      "Tab",
+      "Shift+Tab",
+      "Shift+Tab"
+    ]
+  },
+  {
+    "name": "disabled-days",
+    "direction": "ltr",
+    "month": "2026-10-01",
+    "allDisabled": true,
+    "keys": [
+      "Tab",
+      "Tab",
+      "Tab",
+      "Shift+Tab",
+      "Shift+Tab",
+      "Shift+Tab"
+    ]
+  },
+  {
+    "name": "year-boundary",
+    "direction": "rtl",
+    "month": "2026-12-01",
+    "selected": "2026-12-31",
+    "keys": [
+      "Tab",
+      "Tab",
+      "Enter",
+      "Tab",
+      "Shift+Tab",
+      "Shift+Tab",
+      "Space",
+      "Tab",
+      "Tab"
+    ]
+  },
+  {
+    "name": "remember-day",
+    "direction": "ltr",
+    "month": "2026-10-01",
+    "selected": "2026-10-15",
+    "keys": [
+      "Tab",
+      "Tab",
+      "Tab",
+      "ArrowRight",
+      "Shift+Tab",
+      "Enter",
+      "Shift+Tab",
+      "Space",
+      "Tab",
+      "Tab",
+      "Tab",
+      "Shift+Tab"
+    ]
+  }
+]

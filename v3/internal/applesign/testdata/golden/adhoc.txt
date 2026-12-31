@@ -1,0 +1,14 @@
+amd64.macho hardened=false size=4576 sha256=77366d1faced8315d65fdd1927f4376111cb5281d3e0d04660c4cf73448efb73
+  cpu=0x1000007 id=org.wails.snapshot hashType=2 cdhash=cf5971b1f3197cf6c89ff798b90ab07901fdf2be
+amd64.macho hardened=true size=5280 sha256=23c026defa2ac199b8f497dcdc1208becfdd2ca59536475215db890f11eb9fb8
+  cpu=0x1000007 id=org.wails.snapshot hashType=2 cdhash=800e4d16c96ca96c34e544871bcc24a1644375e6
+arm64.macho hardened=false size=16960 sha256=8370e0a9508971a1bc3dc91a550ae10192e80c7407deb3b2c391525dd38c07c7
+  cpu=0x100000c id=org.wails.snapshot hashType=2 cdhash=14cd1f5726cccd5a47b4d153b642be6545fdae6c
+arm64.macho hardened=true size=17664 sha256=146de1e7aea1c247243207a61fa64e6c4f8fdf96c0c56a851cbd3bed67e25baa
+  cpu=0x100000c id=org.wails.snapshot hashType=2 cdhash=5e7a82fbda263ea225b93b2469800ed41041062f
+framework.macho hardened=false size=16912 sha256=0fb564d64b9fe5bd31cc78bb8dd8e87ce756d9203f9b40932f1bee054be28296
+  cpu=0x100000c id=org.wails.snapshot hashType=2 cdhash=5f4250ff431acf43c28f0cc0eef26e46d5da4ba7
+framework.macho hardened=true size=17616 sha256=8f7ae692406657021368b415715108f33f526e8230563aeb78806581c7949f2d
+  cpu=0x100000c id=org.wails.snapshot hashType=2 cdhash=ce07d53a2904f0cfa85c3c883aebd6b1c9d41a9c
+unsigned.dmg size=17256 sha256=d9bb0c9f21ee91cb44b2708cb8c0a9714977afc953844c462f7df20f7310cf1e
+  cpu=0x0 id=org.wails.snapshot hashType=2 cdhash=ae023f20a6ff1b054b4efdf3c3962a99c6fdd36b

@@ -1,0 +1,110 @@
+# {{.ProjectName}}
+
+A navbar across the top with the application's name, a search field, Help and the
+user, over a sidebar of pages and the page you chose. The navbar moves the window when
+dragged, like a title bar.
+
+- `ui.NewNav` holds the page you are on, and the sidebar and `ui.Pages` both follow it.
+  Add a page by adding a `SidebarItem` and a `Page` with the same name.
+- `search` holds what is typed in the search field: `Watch` it, or bind something to a
+  `ui.Computed` of it, to filter what a page shows.
+- On a narrow window the sidebar moves into a sheet, which its button opens.
+
+The whole interface is `main.go`, and Wails draws it with the GPU, with no web frontend.
+
+## Run
+
+```sh
+wails3 dev
+```
+
+Save a `.go` file and the application rebuilds and restarts.
+
+## See it without a window
+
+```sh
+wails3 shot
+```
+
+This draws the first window to `shot.png`. Add `--dark`, `--width`, `--height` or `--out`.
+
+## Let an agent use it
+
+```sh
+WAILS_FLUIDUI_MCP=127.0.0.1:8765 wails3 dev
+```
+
+In PowerShell on Windows:
+
+```powershell
+$env:WAILS_FLUIDUI_MCP = "127.0.0.1:8765"; wails3 dev
+```
+
+An AI agent can then connect to the MCP server at `http://127.0.0.1:8765/mcp` to inspect
+the running application, click, type, take a screenshot and read what happened.
+`AGENTS.md` explains how. It is off unless you set the address, because anything on your
+computer could reach it, and a production build does not contain it.
+
+## Find a widget
+
+```sh
+go doc github.com/wailsapp/wails/v3/pkg/fluidui
+go doc github.com/wailsapp/wails/v3/pkg/fluidui Element
+```
+
+`Background` paints any element with a colour, gradient or image, and takes one line:
+
+```go
+ui.Card("note", title).Background(ui.LinearFill(135, ui.ColorPrimary, ui.ColorAccent)).Radius(12)
+```
+
+`AGENTS.md` explains the project to AI agents, and is a short guide for people too.
+
+## Build
+
+```sh
+wails3 build
+```
+
+The application is in `bin/`.
+
+## Package
+
+```sh
+wails3 package
+```
+
+This makes a production build you can hand to someone, in `bin/`:
+
+- macOS: `{{.BinaryName}}.app`, signed ad hoc. Try it with `open bin/{{.BinaryName}}.app`.
+  Someone you send it to sees "Not Opened", with only Move to Trash and Done. System
+  Settings > Privacy & Security then lists it with an Open Anyway button, which has not
+  been tested. The real answer is a Developer ID certificate and notarization: put them
+  under `signing` and `notarization` in the `darwin` block of `wails.yaml`, then run
+  `wails3 sign`.
+- Windows: `{{.BinaryName}}.exe`, and an installer made in Go. Both carry the icon and
+  version. NSIS is needed only for what only NSIS does, such as your own installer script.
+- Linux: `.deb`, `.rpm` and Arch packages, which install GTK 4 and WebKitGTK as
+  dependencies, and an AppImage that bundles them. The AppImage can only be made on Linux,
+  and needs an internet connection the first time; if it cannot be made you are told why,
+  and the packages are still there.
+
+The name, version and identifier come from `project` in `wails.yaml`. Everything a build
+generates goes in `.wails/`, which is yours to delete and is not in Git. The icons come
+from `build/appicon.png`, and the disk image's window shows
+`build/darwin/dmg-background.png`.
+
+## Requirements
+
+This project builds against the FluidUI folder you installed from, through the
+`replace` lines in `go.mod`, so keep that folder where it is. If you move this project,
+or that folder, run `wails3 edit toolkit` here to rewrite those lines.
+
+## Editors and plain go commands
+
+`wails3 build` and `wails3 dev` build this project with cgo on macOS and Linux, as a plain
+`go build` does: on Linux that needs a C compiler and the GTK 4 and WebKitGTK 6.0
+development packages, which `wails3 doctor` lists. To build without cgo, set
+`CGO_ENABLED: "0"` on each macOS and Linux target under `targets:` in `wails.yaml`, since phones build with cgo. The settings in `.vscode/`
+and `.zed/` give gopls the experimental `fluidui` tag, so the editor works without those
+packages too. For another editor, give gopls `buildFlags` of `-tags=fluidui`.

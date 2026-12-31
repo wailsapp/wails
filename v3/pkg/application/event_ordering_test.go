@@ -2,6 +2,8 @@ package application
 
 import (
 	"fmt"
+	"runtime"
+	"slices"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -347,5 +349,81 @@ func TestOrphanedPayloadIsReclaimedWhenQueueRefuses(t *testing.T) {
 
 	if parked != 0 || bytes != 0 {
 		t.Errorf("payload left stranded in the store: %d entries, %d bytes", parked, bytes)
+	}
+}
+
+// goroutineID identifies the calling goroutine, so that a test can treat one
+// goroutine as the UI thread. A shared flag would apply to every goroutine that
+// happens to look while it is set.
+func goroutineID() string {
+	buf := make([]byte, 64)
+	return strings.Fields(string(buf[:runtime.Stack(buf, false)]))[1]
+}
+
+type oneThreadApp struct {
+	threadProbeApp
+	mainID string
+}
+
+func (a *oneThreadApp) isOnMainThread() bool { return goroutineID() == a.mainID }
+
+// readyWindowImpl adds what the runtime:ready handler needs to stubWindowImpl.
+type readyWindowImpl struct {
+	*stubWindowImpl
+	onExec func(js string)
+}
+
+func (readyWindowImpl) setResizable(bool) {}
+
+func (r readyWindowImpl) execJS(js string) {
+	r.stubWindowImpl.execJS(js)
+	r.onExec(js)
+}
+
+// Scripts that waited for the page to load must all run before an event emitted
+// while they are being flushed. eventPayloadStore.take discards payloads older
+// than the one fetched, so an overtaken event would be lost, not just late.
+func TestEventDoesNotOvertakeScriptsWaitingForTheRuntime(t *testing.T) {
+	drainWindowEvents() // the handler sends one, and earlier tests may have filled the channel
+	defer drainWindowEvents()
+
+	app := &oneThreadApp{mainID: goroutineID()}
+	previous := globalApplication
+	defer func() { globalApplication = previous }()
+	globalApplication = &App{impl: app}
+
+	impl := &stubWindowImpl{}
+	win := &WebviewWindow{id: 1, pendingJS: []string{"first", "second"}}
+	win.impl = readyWindowImpl{impl, func(js string) {
+		if js != "first" {
+			return
+		}
+		// Emit from another goroutine while the first script is still running,
+		// so the event is always queued before the second script can be.
+		emitted := make(chan struct{})
+		go func() {
+			defer close(emitted)
+			win.enqueueEventJS("newer")
+		}()
+		<-emitted
+	}}
+
+	done := make(chan struct{})
+	go func() {
+		defer close(done)
+		win.HandleMessage("wails:runtime:ready")
+	}()
+
+	deadline := time.Now().Add(10 * time.Second)
+	for len(impl.delivered()) < 3 {
+		if time.Now().After(deadline) {
+			t.Fatalf("delivered %v", impl.delivered())
+		}
+		app.runPending()
+		time.Sleep(time.Millisecond)
+	}
+	<-done
+	if got := impl.delivered(); !slices.Equal(got, []string{"first", "second", "newer"}) {
+		t.Errorf("delivered %v, want the waiting scripts first", got)
 	}
 }

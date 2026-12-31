@@ -1,0 +1,6 @@
+[
+  "clipboard.setText(\"hello\")",
+  "clipboard.text()",
+  "clipboard.setText(\"other\")",
+  "clipboard.text()"
+]
