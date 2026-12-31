@@ -11,6 +11,7 @@ import (
 	"os/signal"
 	"path"
 	"path/filepath"
+	"regexp"
 	"runtime"
 	"slices"
 	"strconv"
@@ -536,19 +537,31 @@ func frontendDevServerArgs(root string, config manifest.Config, host string, por
 // starts the Angular dev server. Package managers append flags to the end of a
 // script, so in any other position they would reach a different program.
 func endsWithAngularServer(script string) bool {
+	// Separators and spaces in quotes are part of an argument.
+	script = quotedText.ReplaceAllStringFunc(script, func(quoted string) string {
+		return strings.NewReplacer("&", "_", "|", "_", ";", "_", " ", "_").Replace(quoted)
+	})
 	fields := strings.Fields(script[strings.LastIndexAny(script, "&|;")+1:])
 	for i, field := range fields {
 		name := scriptCommandName(field)
 		if name == "ng" || name == "ng.cmd" {
 			return i+1 < len(fields) && containsString([]string{"serve", "dev", "s"}, strings.Trim(fields[i+1], `"'`))
 		}
-		// Only launchers and environment settings can come before it.
-		if !strings.Contains(field, "=") && !containsString([]string{"cross-env", "npx", "node"}, name) {
+		// Only launchers, their options and environment settings can come before it.
+		if name == "npm" && !containsString(fields[i:], "--") {
+			return false // npm exec takes the flags itself without a --
+		}
+		if !strings.Contains(field, "=") && !strings.HasPrefix(field, "-") && !containsString(angularLaunchers, name) {
 			return false
 		}
 	}
 	return false
 }
+
+var (
+	quotedText       = regexp.MustCompile(`"[^"]*"|'[^']*'`)
+	angularLaunchers = []string{"cross-env", "node", "npm", "npx", "pnpm", "yarn", "bun", "bunx", "exec", "dlx", "x"}
+)
 
 func scriptCommandName(field string) string {
 	return path.Base(strings.Trim(strings.ReplaceAll(field, `\`, "/"), `"'`))
