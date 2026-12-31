@@ -325,9 +325,6 @@ void systemTrayPositionWindow(void* nsStatusItem, void* nsWindow, int offset) {
     windowFrame.origin.y = windowY;
     [(NSWindow*)nsWindow setFrame:windowFrame display:YES animate:NO];
 
-    // Set window level to popup menu level so it appears above other windows
-    [(NSWindow*)nsWindow setLevel:NSPopUpMenuWindowLevel];
-
     // Bring window to front
     [(NSWindow*)nsWindow orderFrontRegardless];
 }

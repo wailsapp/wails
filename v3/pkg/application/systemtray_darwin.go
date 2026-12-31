@@ -76,6 +76,8 @@ func (s *macosSystemTray) positionWindow(window Window, offset int) error {
 		return errors.New("window native implementation unavailable")
 	}
 
+	setTrayWindowLevel(window, nativeWindow)
+
 	// Position the window relative to the systray
 	C.systemTrayPositionWindow(s.nsStatusItem, nativeWindow, C.int(offset))
 

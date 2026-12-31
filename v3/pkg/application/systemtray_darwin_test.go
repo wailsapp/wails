@@ -2,7 +2,13 @@
 
 package application
 
-import "testing"
+import (
+	"testing"
+	"time"
+	"unsafe"
+
+	"github.com/ebitengine/purego/objc"
+)
 
 // NSEventType and pressedMouseButtons bit values from AppKit, duplicated
 // here so the test does not need to import AppKit.
@@ -116,5 +122,90 @@ func TestSystrayMenuDisplayedCallback(t *testing.T) {
 	systrayMenuDisplayedCallback(4719, 0)
 	if first.displayed.Load() || second.displayed.Load() {
 		t.Fatal("close left a menu marked displayed")
+	}
+}
+
+// TestSystrayPositionWindow_WindowLevel checks the native level of a window
+// after the tray has shown it: it is the level the app chose, and a window
+// without one is raised to the pop-up menu level (#6749).
+func TestSystrayPositionWindow_WindowLevel(t *testing.T) {
+	if !appKitReady {
+		t.Skip("AppKit is not available")
+	}
+
+	// NSWindowLevel values from AppKit.
+	const (
+		normal    = 0
+		floating  = 3
+		status    = 25
+		popUpMenu = 101
+	)
+
+	tests := []struct {
+		name    string
+		options WebviewWindowOptions
+		initial int
+		want    int
+	}{
+		{name: "no level is raised to the pop-up menu level", initial: normal, want: popUpMenu},
+		{
+			name:    "always on top is raised to the pop-up menu level",
+			options: WebviewWindowOptions{AlwaysOnTop: true},
+			initial: floating,
+			want:    popUpMenu,
+		},
+		{
+			name:    "status level is kept",
+			options: WebviewWindowOptions{Mac: MacWindow{WindowLevel: MacWindowLevelStatus}},
+			initial: status,
+			want:    status,
+		},
+		{
+			name:    "status level is restored after a runtime change",
+			options: WebviewWindowOptions{Mac: MacWindow{WindowLevel: MacWindowLevelStatus}},
+			initial: normal,
+			want:    status,
+		},
+		{
+			name:    "normal level is kept",
+			options: WebviewWindowOptions{Mac: MacWindow{WindowLevel: MacWindowLevelNormal}},
+			initial: normal,
+			want:    normal,
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			type result struct {
+				level int
+				err   error
+			}
+			done := make(chan result, 1)
+			scheduleOnMainForTest(func() {
+				nsWindow := objc.ID(objc.GetClass("NSWindow")).Send(objc.RegisterName("new"))
+				defer nsWindow.Send(objc.RegisterName("release"))
+				nsWindow.Send(objc.RegisterName("setLevel:"), tt.initial)
+
+				window := &WebviewWindow{options: tt.options}
+				window.impl = &macosWebviewWindow{nsWindow: *(*unsafe.Pointer)(unsafe.Pointer(&nsWindow)), parent: window}
+
+				err := (&macosSystemTray{}).positionWindow(window, 0)
+				level := objc.Send[int](nsWindow, objc.RegisterName("level"))
+				nsWindow.Send(objc.RegisterName("orderOut:"), objc.ID(0))
+				done <- result{level, err}
+			})
+
+			select {
+			case got := <-done:
+				if got.err != nil {
+					t.Fatal(got.err)
+				}
+				if got.level != tt.want {
+					t.Fatalf("window level = %d, want %d", got.level, tt.want)
+				}
+			case <-time.After(5 * time.Second):
+				t.Fatal("the main thread callback never ran")
+			}
+		})
 	}
 }
