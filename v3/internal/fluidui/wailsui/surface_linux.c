@@ -13,7 +13,9 @@ extern void fluiduiRender(uintptr_t handle);
 extern void fluiduiUnrealize(uintptr_t handle);
 extern void fluiduiPointer(uintptr_t handle, double x, double y);
 extern void fluiduiButton(uintptr_t handle, unsigned int button, int down, double x, double y);
-extern void fluiduiKey(uintptr_t handle, unsigned int key, unsigned int state, int down);
+extern void fluiduiKey(uintptr_t handle, unsigned int key, unsigned int base, unsigned int state, int down);
+extern void fluiduiKeyFiltering(uintptr_t handle);
+extern void fluiduiKeyFiltered(uintptr_t handle, unsigned int key, unsigned int base, unsigned int state, int taken);
 extern void fluiduiText(uintptr_t handle, char *text);
 extern void fluiduiPreedit(uintptr_t handle, char *text, int cursor);
 extern void fluiduiFocus(uintptr_t handle, int focused);
@@ -29,7 +31,7 @@ extern int fluiduiWindowFrameless(uintptr_t handle);
 extern void fluiduiFilesDropped(uintptr_t handle, char **paths, int count, double x, double y);
 extern int fluiduiWindowDrag(uintptr_t handle, double x, double y);
 extern void fluiduiWindowGesture(uintptr_t handle);
-extern char *fluiduiDragLabel(uintptr_t handle, char *token);
+extern char *fluiduiDragBegin(uintptr_t handle, char *token);
 
 struct FluidUISurface {
     GtkWidget *area;
@@ -48,9 +50,9 @@ struct FluidUISurface {
 
 // Ebitengine owns one atlas/device per process. All areas reuse this exact
 // context so textures, framebuffer objects and vertex arrays remain valid when
-// switching windows. A display context outlives any individual native window.
+// switching windows. A display context outlives any individual native window, and this
+// one stays when there is none, for the next to open.
 static GdkGLContext *renderer_context;
-static unsigned int renderer_surfaces;
 static GtkDragSource *active_drag_source;
 
 // A private boxed value has no MIME serializer. GTK can transfer it between
@@ -206,6 +208,13 @@ static void press(GtkGestureClick *gesture, int count, double x, double y, gpoin
 static void release(GtkGestureClick *gesture, int count, double x, double y, gpointer data) {
     fluiduiButton(((FluidUISurface *)data)->handle, gtk_gesture_single_get_current_button(GTK_GESTURE_SINGLE(gesture)), 0, x, y);
 }
+// The keyval the key types with no modifiers held, in the layout in use, or 0.
+static guint unshifted_keyval(FluidUISurface *surface, GtkEventControllerKey *controller, guint code) {
+    guint keyval = 0;
+    gdk_display_translate_key(gtk_widget_get_display(surface->area), code, 0,
+        gtk_event_controller_key_get_group(controller), &keyval, NULL, NULL, NULL);
+    return keyval;
+}
 static gboolean key_press(GtkEventControllerKey *controller, guint key, guint code, GdkModifierType state, gpointer data) {
     if (active_drag_source) {
         if (key == GDK_KEY_Escape) {
@@ -213,12 +222,20 @@ static gboolean key_press(GtkEventControllerKey *controller, guint key, guint co
         }
         return TRUE;
     }
-    fluiduiKey(((FluidUISurface *)data)->handle, key, state, 1);
+    FluidUISurface *surface = data;
+    GdkEvent *event = gtk_event_controller_get_current_event(GTK_EVENT_CONTROLLER(controller));
+    fluiduiKeyFiltering(surface->handle);
+    gboolean taken = gtk_im_context_filter_keypress(surface->ime, event);
+    fluiduiKeyFiltered(surface->handle, key, unshifted_keyval(surface, controller, code), state, taken);
     return TRUE;
 }
 static void key_release(GtkEventControllerKey *controller, guint key, guint code, GdkModifierType state, gpointer data) {
     if (active_drag_source) return;
-    fluiduiKey(((FluidUISurface *)data)->handle, key, state, 0);
+    FluidUISurface *surface = data;
+    // The input method may need the release. The UI hears it either way, and
+    // ignores one for a key it never saw go down.
+    gtk_im_context_filter_keypress(surface->ime, gtk_event_controller_get_current_event(GTK_EVENT_CONTROLLER(controller)));
+    fluiduiKey(surface->handle, key, unshifted_keyval(surface, controller, code), state, 0);
 }
 static void commit(GtkIMContext *context, char *text, gpointer data) {
     if (active_drag_source) return;
@@ -280,7 +297,7 @@ static void drag_begin(GtkDragSource *source, GdkDrag *drag, gpointer data) {
     FluidUISurface *surface = data;
     active_drag_source = source;
     gtk_im_context_reset(surface->ime);
-    char *title = fluiduiDragLabel(surface->handle, surface->drag_token);
+    char *title = fluiduiDragBegin(surface->handle, surface->drag_token);
     GtkWidget *label = gtk_label_new(title);
     g_free(title);
     gtk_widget_set_margin_start(label, 14);
@@ -352,7 +369,6 @@ FluidUISurface *fluidui_surface_new(GtkWindow *window, uintptr_t handle) {
     g_signal_connect(window, "notify::is-active", G_CALLBACK(window_active_changed), surface);
     g_signal_connect(window, "notify::visible", G_CALLBACK(window_active_changed), surface);
     surface->area = gtk_gl_area_new();
-    renderer_surfaces++;
     g_signal_connect(surface->area, "create-context", G_CALLBACK(create_context), surface);
     gtk_gl_area_set_required_version(GTK_GL_AREA(surface->area), 3, 0);
     gtk_gl_area_set_allowed_apis(GTK_GL_AREA(surface->area), GDK_GL_API_GL | GDK_GL_API_GLES);
@@ -369,7 +385,6 @@ FluidUISurface *fluidui_surface_new(GtkWindow *window, uintptr_t handle) {
     g_signal_connect(surface->ime, "commit", G_CALLBACK(commit), surface);
     g_signal_connect(surface->ime, "preedit-changed", G_CALLBACK(preedit), surface);
     GtkEventController *keys = gtk_event_controller_key_new();
-    gtk_event_controller_key_set_im_context(GTK_EVENT_CONTROLLER_KEY(keys), surface->ime);
     g_signal_connect(keys, "key-pressed", G_CALLBACK(key_press), surface);
     g_signal_connect(keys, "key-released", G_CALLBACK(key_release), surface);
     gtk_widget_add_controller(surface->area, keys);
@@ -480,7 +495,6 @@ void fluidui_surface_close(FluidUISurface *surface) {
         GObject *controller = g_list_model_get_item(controllers, i);
         if ((GObject *)active_drag_source == controller) active_drag_source = NULL;
         g_signal_handlers_disconnect_by_data(controller, surface);
-        if (GTK_IS_EVENT_CONTROLLER_KEY(controller)) gtk_event_controller_key_set_im_context(GTK_EVENT_CONTROLLER_KEY(controller), NULL);
         g_object_unref(controller);
     }
     g_object_unref(controllers);
@@ -488,7 +502,6 @@ void fluidui_surface_close(FluidUISurface *surface) {
     gtk_im_context_set_client_widget(surface->ime, NULL);
     g_object_unref(surface->ime);
     g_free(surface->drag_token);
-    if (--renderer_surfaces == 0) g_clear_object(&renderer_context);
     g_free(surface);
 }
 

@@ -177,12 +177,17 @@ func TestInputOTPRoundTrip(t *testing.T) {
 		t.Fatalf("typed %q", code.Get())
 	}
 	h.expectFired("t.fire")
-	var reported error
-	h.view.onError = func(err error) { reported = err }
+	reported := make(chan error, 4)
+	h.view.onError = func(err error) { reported <- err }
 	code.Set("too long")
 	h.settle()
-	if reported == nil || h.widget(id).Text != "123" {
-		t.Fatalf("a bad value: %q, %v", h.widget(id).Text, reported)
+	select {
+	case <-reported:
+	case <-time.After(5 * time.Second):
+		t.Fatal("a bad value was not reported")
+	}
+	if got := h.widget(id).Text; got != "123" {
+		t.Fatalf("a bad value shows %q", got)
 	}
 }
 

@@ -1,0 +1,7 @@
+usr/lib/gio/modules/libgiognutls.so
+usr/lib/libX11.so.6
+usr/lib/libgio-2.0.so.0
+usr/lib/libglib-2.0.so.0
+usr/lib/libgobject-2.0.so.0
+usr/lib/libgtk-4.so.1
+usr/share/glib-2.0/schemas/gschemas.compiled

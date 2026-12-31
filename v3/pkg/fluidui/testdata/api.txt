@@ -2668,6 +2668,7 @@ pkg/fluidui const AccessibilityFalse AccessibilityBoolean
 pkg/fluidui const AccessibilityFocus AccessibilityAction
 pkg/fluidui const AccessibilityGrid AccessibilityRole
 pkg/fluidui const AccessibilityGroup AccessibilityRole
+pkg/fluidui const AccessibilityHeading AccessibilityRole
 pkg/fluidui const AccessibilityImage AccessibilityRole
 pkg/fluidui const AccessibilityIncrement
 pkg/fluidui const AccessibilityLink AccessibilityRole
@@ -4067,6 +4068,8 @@ pkg/fluidui func (*UI) HostCommitComposition(_ uihost.Key, id uint64) bool
 pkg/fluidui func (*UI) HostComposeText(_ uihost.Key, id uint64, text string, start, end int) bool
 pkg/fluidui func (*UI) HostEditsText(_ uihost.Key) bool
 pkg/fluidui func (*UI) HostMarkText(_ uihost.Key, id uint64, start, end int) bool
+pkg/fluidui func (*UI) HostPinchMove(_ uihost.Key, fromX, fromY, toX, toY, factor float64)
+pkg/fluidui func (*UI) HostPinchStart(_ uihost.Key, x, y float64) bool
 pkg/fluidui func (*UI) HostReplaceText(_ uihost.Key, id uint64, start, end int, text string) bool
 pkg/fluidui func (*UI) HostScrolled(_ uihost.Key) bool
 pkg/fluidui func (*UI) HostSelectText(_ uihost.Key, id uint64, anchor, caret int) bool
@@ -4389,6 +4392,7 @@ pkg/fluidui func (Element) OnFileDrop(drop func(paths []string) error) Element
 pkg/fluidui func (Element) OnFrame(step func(seconds float64) bool) Element
 pkg/fluidui func (Element) OnOpenChange(fn func(bool)) Element
 pkg/fluidui func (Element) OnScroll(fn func(ScrollOffset)) Element
+pkg/fluidui func (Element) Opacity(opacity float64) Element
 pkg/fluidui func (Element) Open(v ...bool) Element
 pkg/fluidui func (Element) Options(options []SelectOption) Element
 pkg/fluidui func (Element) Order(order int) Element

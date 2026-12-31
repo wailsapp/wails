@@ -76,7 +76,7 @@ func TestPlanCardShortPlan(t *testing.T) {
 		t.Fatal("a short plan has nothing to collapse")
 	}
 	view, _ := ui.Lookup("plan::markdown::content")
-	if view == nil || strings.Contains(*view.Accessibility.Label, "Rename the flag") || !strings.Contains(*view.Accessibility.Label, "Keep `--cfg`") {
+	if view == nil || strings.Contains(*view.Accessibility.Label, "Rename the flag") || !strings.Contains(*view.Accessibility.Label, "Keep --cfg") {
 		t.Fatalf("the body should hold the plan without its title heading: %v", view)
 	}
 	root, _ := ui.Bounds("plan")

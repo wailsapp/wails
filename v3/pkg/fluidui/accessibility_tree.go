@@ -4,6 +4,7 @@ import (
 	"context"
 	"math"
 	"runtime/trace"
+	"strings"
 )
 
 // AccessibilityTree returns a detached snapshot in depth-first logical order,
@@ -34,7 +35,9 @@ func (ui *UI) accessibilityTree(nodes []AccessibilityNode) []AccessibilityNode {
 	if nodes == nil || cap(nodes) < capacity {
 		nodes = make([]AccessibilityNode, 0, capacity)
 	}
-	ui.appendAccessibilityNodes(children, "", 0, &nodes)
+	// Every clickable container asks for its children, for its name and role: index
+	// them once for the snapshot, or a list of clickable rows is scanned once a row.
+	ui.withChildIndex(func() { ui.appendAccessibilityNodes(children, "", 0, &nodes) })
 	a := ui.accessibility
 	a.children, a.building = a.building, a.children
 	if len(a.building) > max(64, 2*len(a.children)) {
@@ -95,6 +98,14 @@ func (ui *UI) accessibilityNode(w *Widget) (AccessibilityNode, bool) {
 		return AccessibilityNode{}, false
 	}
 	role := accessibilityRole(w)
+	// A button's contents are presentation to many screen readers, so a pressable
+	// container with controls of its own stays a group that can be activated,
+	// unless the application chose its role.
+	if role == AccessibilityButton && w.pressableContainer() && (w.Accessibility == nil || w.Accessibility.Role == "") {
+		if _, controls := ui.containerContent(w); controls {
+			role = AccessibilityGroup
+		}
+	}
 	if role == "" || role == AccessibilityPresentation {
 		return AccessibilityNode{}, false
 	}
@@ -109,11 +120,14 @@ func (ui *UI) accessibilityNode(w *Widget) (AccessibilityNode, bool) {
 	}
 	n.Offscreen = n.VisibleBounds.W <= 0 || n.VisibleBounds.H <= 0
 	n.Name, n.Description = ui.accessibilityText(w)
+	if role == AccessibilityHeading {
+		n.Level = typographyHeading(w)
+	}
 	if role == AccessibilityTextField || role == AccessibilityTextArea || role == AccessibilityComboBox {
 		n.Placeholder = w.Placeholder
 	}
 
-	if w.Loading != nil && w.Loading.Active || w.Accessibility != nil && w.Accessibility.Busy {
+	if w.Kind == SpinnerKind || w.Loading != nil && w.Loading.Active || w.Accessibility != nil && w.Accessibility.Busy {
 		n.Busy = true
 	}
 	if w.Kind == CheckboxKind || w.Kind == SwitchKind || w.Kind == RadioKind {
@@ -185,6 +199,14 @@ func (ui *UI) accessibilityEditingState(w *Widget, n *AccessibilityNode) {
 		if !n.Text.ReadOnly {
 			n.Actions |= AccessibilitySetText | AccessibilityReplaceText | AccessibilityCutText | AccessibilityPasteText
 		}
+		if w.Accessibility != nil {
+			// A text view is a preview and a terminal's screen is output: there
+			// is no selection for a screen reader to set or copy.
+			switch w.Accessibility.TextSource.(type) {
+			case textViewReading, terminalReading:
+				n.Actions &^= AccessibilitySetSelection | AccessibilityCopyText
+			}
+		}
 		if n.Text.Protected {
 			n.Actions &^= AccessibilitySetSelection | AccessibilityReplaceText | AccessibilityCopyText | AccessibilityCutText | AccessibilityPasteText
 		}
@@ -225,6 +247,14 @@ func accessibilityRole(w *Widget) AccessibilityRole {
 	if w.Accessibility != nil && w.Accessibility.TextSource != nil {
 		return AccessibilityTextField
 	}
+	// Typography is painted as a custom widget but is prose to a reader. A custom
+	// element speaks for itself, and blank text has nothing to say.
+	if w.Kind == CustomKind && w.custom == nil && isTypography(w) && strings.TrimSpace(w.Text) != "" {
+		if typographyHeading(w) > 0 {
+			return AccessibilityHeading
+		}
+		return AccessibilityText
+	}
 	switch w.Kind {
 	case InputKind, InputOTPKind, TimePickerKind:
 		return AccessibilityTextField
@@ -246,7 +276,8 @@ func accessibilityRole(w *Widget) AccessibilityRole {
 		return AccessibilityButton
 	case CalendarKind:
 		return AccessibilityGrid
-	case ImageKind, AvatarKind:
+	// A chart is a picture of its data, which its description reads out.
+	case ImageKind, AvatarKind, ChartKind:
 		return AccessibilityImage
 	case SeparatorKind, resizableHandleKind:
 		return AccessibilitySeparator
@@ -260,13 +291,24 @@ func accessibilityRole(w *Widget) AccessibilityRole {
 		return AccessibilityRadio
 	case SliderKind:
 		return AccessibilitySlider
-	case ProgressKind:
+	// A spinner is progress of an unknown amount.
+	case ProgressKind, SpinnerKind:
 		return AccessibilityProgress
 	case SwitchKind:
 		return AccessibilitySwitch
-	case TextKind, LabelKind:
+	case ItemKind:
+		if w.pressableItem() {
+			return AccessibilityButton
+		}
 		return AccessibilityText
-	case FlexKind, CardKind, ScrollAreaKind, CollapsibleKind, CollapsibleContentKind, ButtonGroupKind, ForceGraphKind, honeycombKind, ResizableKind, CommandKind:
+	case FlexKind:
+		if w.pressableContainer() {
+			return AccessibilityButton
+		}
+		return AccessibilityGroup
+	case TextKind, LabelKind, BadgeKind, KbdKind, EmptyKind, ButtonGroupTextKind, InputGroupTextKind:
+		return AccessibilityText
+	case CardKind, ScrollAreaKind, CollapsibleKind, CollapsibleContentKind, ButtonGroupKind, ForceGraphKind, honeycombKind, ResizableKind, CommandKind:
 		return AccessibilityGroup
 	}
 	return ""

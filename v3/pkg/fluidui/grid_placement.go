@@ -19,7 +19,7 @@ func (ui *UI) gridItems(w *Widget) ([]gridItem, int, int) {
 	nc, nr := max(1, len(g.Columns)), len(g.Rows)
 	items := make([]gridItem, 0, len(ui.paintChildren(w.ID)))
 	for _, child := range ui.paintChildren(w.ID) {
-		if ui.skipLayout(child) || flexStyle(child).Position == Absolute || isOverlay(child) {
+		if ui.skipLayout(child) || absolutelyPositioned(child) || isOverlay(child) {
 			continue
 		}
 		c := child.GridCell

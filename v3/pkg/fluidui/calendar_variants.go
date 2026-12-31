@@ -44,7 +44,7 @@ func calendarMeasure(ui *UI, w *Widget, width, _ float64) (float64, float64) {
 	stretch := false
 	if parent := ui.byID[w.Parent]; parent != nil && isFlexKind(parent.Kind) {
 		parentStyle := flexStyle(parent)
-		stretch = !horizontal(parentStyle.Direction) && alignment(style, parentStyle) == AlignStretch
+		stretch = !horizontal(parentStyle.Direction) && alignment(&style, &parentStyle) == AlignStretch
 	}
 	if w.preferred.W > 0 {
 		measuredWidth = w.preferred.W

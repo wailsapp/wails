@@ -125,7 +125,7 @@ func TestGraphemeWordMovementDoesNotSplitClusters(t *testing.T) {
 		ui, w := textEditFixture(t, InputKind, "✈️ ")
 		start, want := 3, 0
 		if key == KeyRight || key == KeyDelete {
-			start, want = 0, 2
+			start, want = 0, 3 // past the space, as after any other word
 		}
 		_ = ui.SetSelection(w.ID, start, start)
 		if err := ui.KeyDownWithModifiers(key, Modifiers{Control: true}); err != nil {

@@ -22,20 +22,20 @@ import (
 )
 
 const (
-	failureChild = "WAILSUI_START_FAILURE_CHILD"
-	refusal      = "hardware GPU required, but OpenGL initialised software device \"llvmpipe\""
+	childApp = "WAILSUI_TEST_CHILD" // which application a test process is to be
+	refusal  = "hardware GPU required, but OpenGL initialised software device \"llvmpipe\""
 	// failureStop is how long a stopped process may take. A dialog must not hold it.
 	failureStop = 10 * time.Second
 )
 
 func init() {
-	if os.Getenv(failureChild) != "" {
+	if os.Getenv(childApp) != "" {
 		runtime.LockOSThread() // the application's main thread
 	}
 }
 
 func TestMain(m *testing.M) {
-	switch os.Getenv(failureChild) {
+	switch os.Getenv(childApp) {
 	case "":
 		os.Exit(m.Run())
 	case "refused":
@@ -43,6 +43,8 @@ func TestMain(m *testing.M) {
 		failureChildApp(sessionWithImage)
 	case "no session":
 		failureChildApp(func(Metrics) (Session, error) { return Session{}, errors.New(refusal) })
+	case "reopen":
+		reopenChildApp()
 	}
 	fmt.Println("the application returned from Run")
 	os.Exit(0)
@@ -97,7 +99,7 @@ func TestFailureEndsTheProcessWithTheReason(t *testing.T) {
 				t.Fatal(err)
 			}
 			cmd := exec.Command(executable)
-			cmd.Env = append(os.Environ(), failureChild+"="+failure)
+			cmd.Env = append(os.Environ(), childApp+"="+failure)
 			var stdout, stderr bytes.Buffer
 			cmd.Stdout, cmd.Stderr = &stdout, &stderr
 			err = cmd.Run()
@@ -137,7 +139,7 @@ func startFailure(t *testing.T, stderr *os.File) *exec.Cmd {
 	cmd := exec.Command(executable)
 	cmd.Env = append(slices.DeleteFunc(os.Environ(), func(entry string) bool {
 		return strings.HasPrefix(entry, "CI=") || strings.HasPrefix(entry, "SSH_CONNECTION=")
-	}), failureChild+"=refused")
+	}), childApp+"=refused")
 	cmd.Stderr = stderr
 	if err := cmd.Start(); err != nil {
 		t.Fatal(err)

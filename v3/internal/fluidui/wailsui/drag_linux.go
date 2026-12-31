@@ -34,7 +34,14 @@ func (s *surface) dragOver(token string, x, y float64) bool {
 	return !s.closing && d != nil && d.Over != nil && d.Over(token, x, y)
 }
 
-func (s *surface) dragLabel(token string) string {
+// dragBegin returns the label of a drag that is starting. The input method has just
+// been reset, but its signals are ignored while a drag lasts, so what it had not
+// committed is dropped here. Left as it was, Space and character keys would not
+// reach the UI until another composition ended.
+func (s *surface) dragBegin(token string) string {
+	if s.composing {
+		s.preedit("", 0)
+	}
 	label := "Move tab"
 	if d := s.session.DragDrop; !s.closing && d != nil && d.Label != nil {
 		label = d.Label(token)

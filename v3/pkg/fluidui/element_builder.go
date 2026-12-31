@@ -161,7 +161,15 @@ func (e Element) Options(options []SelectOption) Element {
 	return e.mutate(func(w *Widget) { w.Options = cloneSelectOptions(options) })
 }
 
-func (e Element) OnClick(fn func()) Element { return e.handle(elementAction(Click, fn)) }
+// A Card, Row, Column or other flex container given OnClick is pressed as a button
+// is: by pointer, Space or Enter, and by a screen reader. Controls inside it keep
+// their own clicks.
+func (e Element) OnClick(fn func()) Element {
+	if fn == nil {
+		return e
+	}
+	return e.handle(elementAction(Click, fn)).mutate(func(w *Widget) { w.hasClick = true })
+}
 
 // OnChange accepts func(bool), func(string) or func(float64), whichever the
 // control produces; Tabs take func(string) and an Accordion func([]string). Other
@@ -303,6 +311,16 @@ func (e Element) Border(width float64, p Paint) Element {
 // widget that paints a panel it replaces the skin's shadow.
 func (e Element) Shadow(shadows ...BoxShadow) Element {
 	return e.restyle(SurfaceShadow, func(style *SurfaceStyle) { style.Shadows = shadows })
+}
+
+// Opacity sets the opacity of the element and its rendered descendants as a
+// group. Content drawn in a separate overlay pass, such as an open popover, is
+// not part of that group. It is 1 when unset; 0 is invisible but keeps its
+// layout, focus and pointer interaction, except for native system web views:
+// they publish no visible region unless fully opaque, so their native browser
+// is not shown.
+func (e Element) Opacity(opacity float64) Element {
+	return e.mutate(func(w *Widget) { w.Opacity = &opacity })
 }
 
 // ClipContent clips the element's children to the inside of its rounded box, so that an

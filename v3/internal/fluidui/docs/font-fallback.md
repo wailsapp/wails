@@ -124,7 +124,7 @@ Installed Apple emoji tests cover six sequences (skin-tone ZWJ, flag, keycap, he
 
 The 24 LTR rows in `testdata/font-fallback.json` were imported from the integration branch's Chromium measurements. Twenty mixed-script/CJK/Arabic rows are checked with a 1/64px-per-glyph shaping tolerance; four Latin rows are explicitly skipped because current primary Inter metrics already differ. Primary compatibility has separate exact tests. These stored records are not a fresh browser run or a claim of browser pixel parity.
 
-macOS Metal and installed-font smoke checks exercise the native path. Cross-builds alone do not establish Linux or Windows runtime coverage. Emoji selection and shaping tests do not establish complete emoji raster fidelity; unsupported COLRv1-only glyphs, native font hinting and platform/browser parity remain separate work.
+macOS Metal and installed-font smoke checks exercise the native path. Cross-builds alone do not establish Linux or Windows runtime coverage. Emoji selection and shaping tests do not establish complete emoji raster fidelity; variation deltas of COLRv1 glyphs, native font hinting and platform/browser parity remain separate work.
 
 ## Startup measurements
 

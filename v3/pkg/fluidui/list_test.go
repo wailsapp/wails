@@ -150,6 +150,36 @@ func TestAScrollShowsItsRowsBeforeAnyLayout(t *testing.T) {
 	}
 }
 
+// A row of another shape removes widgets while StepScroll is going through them.
+func TestASmoothScrollThroughRowsOfDifferentShapes(t *testing.T) {
+	rows := make([]int, 60)
+	for i := range rows {
+		rows[i] = i
+	}
+	list := List(NewProperty(rows), func(i int) Element {
+		cells := []Element{Text("row").ID("text")}
+		if i%3 == 0 {
+			cells = append(cells, Text("extra").ID("extra"))
+		}
+		return FlexRow(cells...)
+	}).ID("l").Grow(1)
+	view := NewUI()
+	view.MeasureWidget = func(*Widget) (float64, float64) { return 16, 16 }
+	if err := view.AddTree(FlexColumn(list).Height(Px(200))); err != nil {
+		t.Fatal(err)
+	}
+	if err := view.Layout(Rect{W: 400, H: 200}); err != nil {
+		t.Fatal(err)
+	}
+	for range 200 {
+		view.HandleScroll(ScrollInput{X: 20, Y: 100, DeltaY: 90})
+		view.StepScroll(1.0 / 60)
+	}
+	if widget(t, view, "l").ScrollY == 0 {
+		t.Fatal("the list did not scroll")
+	}
+}
+
 func TestARowIsRealAndInteractive(t *testing.T) {
 	notes := NewProperty(someNotes(100))
 	var opened []string
@@ -471,17 +501,17 @@ func TestBindingsInARowFollowTheRow(t *testing.T) {
 
 func TestDuplicateKeysAreReported(t *testing.T) {
 	notes := NewProperty([]listNote{{ID: "a", Title: "1"}, {ID: "a", Title: "2"}})
-	var failed *ActionError
 	list := idList("l", notes, noteRow).Key(noteKey).Element
 	view := NewUI()
-	view.OnActionError = func(failure *ActionError) bool { failed = failure; return true }
+	failed := hearFailures(view)
 	view.Viewport = Rect{W: 800, H: 600}
 	if err := view.AddTree(idFlexColumn("page", list).Size(800, 600)); err != nil {
 		t.Fatal(err)
 	}
 	layoutTwice(t, view)
-	if failed == nil || !strings.Contains(failed.Error(), "two rows have the key") {
-		t.Fatalf("%v", failed)
+	drain(t, view, func() bool { return len(failed) > 0 })
+	if failure := <-failed; !strings.Contains(failure.Error(), "two rows have the key") {
+		t.Fatal(failure)
 	}
 	if len(shownTitles(view, "l")) != 2 {
 		t.Fatalf("%v", shownTitles(view, "l"))
@@ -603,7 +633,7 @@ func TestRowPatchKeepsWhatIsLive(t *testing.T) {
 		"parent": true, "parentLookup": true, "componentVisual": true, "componentMorph": true, "inputGroup": true, "buttonGroup": true,
 		"scrollMotion": true, "scrollbar": true, "scrollTail": true, "carouselMotion": true, "textPresentation": true, "textBoundaries": true, "syntaxPaint": true, "textWrap": true,
 		"selectSearch": true, "returnFocus": true, "preferredColumn": true, "clipShape": true, "panelSkin": true, "dragResizes": true, "effects": true, "editHistory": true, "cursor": true, "selectionAnchor": true, "noCaret": true, "parked": true, "shimmerPhase": true, "svgPlay": true, "scene": true}
-	row := map[string]bool{"fileDrop": true, "pendingBinds": true, "labelFor": true, "component": true, "mount": true, "custom": true, "honeycomb": true, "number": true, "shimmer": true, "onFrame": true}
+	row := map[string]bool{"fileDrop": true, "pendingBinds": true, "labelFor": true, "hasAction": true, "hasClick": true, "component": true, "mount": true, "custom": true, "honeycomb": true, "number": true, "shimmer": true, "onFrame": true, "pages": true}
 	fields := reflect.TypeFor[Widget]()
 	for i := range fields.NumField() {
 		field := fields.Field(i)
@@ -719,5 +749,66 @@ func TestAListGivenAHeightKeepsIt(t *testing.T) {
 	layoutTwice(t, view)
 	if bounds, _ := view.Bounds("notes"); bounds.H != 77 {
 		t.Fatalf("height %v", bounds.H)
+	}
+}
+
+func TestAFingerChoosesARowAsItLifts(t *testing.T) {
+	draft := NewProperty(listNote{})
+	view := listView(t, idList("l", NewProperty(someNotes(100)), noteRow).Key(noteKey).Select(draft).Element)
+	at := func(title string) (float64, float64) {
+		b := view.worldBounds(slotOf(t, view, "l", title))
+		return b.X + 20, b.Y + b.H/2
+	}
+
+	x, y := at("Note 3")
+	view.TouchDown(x, y)
+	if got := draft.Get().ID; got != "" {
+		t.Fatalf("a touch chose %q before it lifted", got)
+	}
+	view.TouchUp(x, y+2)
+	if got := draft.Get().ID; got != "n3" {
+		t.Fatalf("a tap chose %q", got)
+	}
+
+	x, y = at("Note 6")
+	view.TouchDown(x, y)
+	view.TouchMove(x, y-60)
+	view.TouchUp(x, y-120)
+	layoutTwice(t, view)
+	if root := view.byID["l"]; root.ScrollY <= 0 {
+		t.Fatalf("the drag did not scroll: %v", root.ScrollY)
+	}
+	if got := draft.Get().ID; got != "n3" {
+		t.Fatalf("scrolling chose %q", got)
+	}
+
+	x, y = at("Note 8")
+	view.TouchDown(x, y)
+	view.CancelPointer()
+	view.TouchUp(x, y)
+	if got := draft.Get().ID; got != "n3" {
+		t.Fatalf("a cancelled touch chose %q", got)
+	}
+}
+
+// A list with room for all its rows does not scroll, so the finger stays a press.
+func TestAFingerThatLeavesARowDoesNotChooseIt(t *testing.T) {
+	draft := NewProperty(listNote{})
+	view := listView(t, idList("l", NewProperty(someNotes(3)), noteRow).Key(noteKey).Select(draft).Element)
+	b := view.worldBounds(slotOf(t, view, "l", "Note 0"))
+	view.TouchDown(b.X+20, b.Y+b.H/2)
+	view.TouchUp(b.X+20, b.Y+b.H*2.5)
+	if got := draft.Get().ID; got != "" {
+		t.Fatalf("a finger lifted elsewhere chose %q", got)
+	}
+}
+
+func TestAMouseChoosesARowAsItPresses(t *testing.T) {
+	draft := NewProperty(listNote{})
+	view := listView(t, idList("l", NewProperty(someNotes(3)), noteRow).Key(noteKey).Select(draft).Element)
+	b := view.worldBounds(slotOf(t, view, "l", "Note 1"))
+	view.PointerDown(b.X+20, b.Y+b.H/2)
+	if got := draft.Get().ID; got != "n1" {
+		t.Fatalf("a press chose %q", got)
 	}
 }

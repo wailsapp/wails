@@ -102,8 +102,18 @@ func fluiduiButton(handle C.uintptr_t, button C.uint, down C.int, x, y C.double)
 }
 
 //export fluiduiKey
-func fluiduiKey(handle C.uintptr_t, keyval, state C.uint, down C.int) {
-	getSurface(uintptr(handle)).key(uint32(keyval), uint32(state), down != 0)
+func fluiduiKey(handle C.uintptr_t, keyval, base, state C.uint, down C.int) {
+	getSurface(uintptr(handle)).key(uint32(keyval), uint32(base), uint32(state), down != 0)
+}
+
+//export fluiduiKeyFiltering
+func fluiduiKeyFiltering(handle C.uintptr_t) {
+	getSurface(uintptr(handle)).beginKeyFilter()
+}
+
+//export fluiduiKeyFiltered
+func fluiduiKeyFiltered(handle C.uintptr_t, keyval, base, state C.uint, taken C.int) {
+	getSurface(uintptr(handle)).endKeyFilter(uint32(keyval), uint32(base), uint32(state), taken != 0)
 }
 
 //export fluiduiText
@@ -152,9 +162,9 @@ func fluiduiDragOver(handle C.uintptr_t, token *C.char, x, y C.double) C.int {
 	return cBool(getSurface(uintptr(handle)).dragOver(C.GoString(token), float64(x), float64(y)))
 }
 
-//export fluiduiDragLabel
-func fluiduiDragLabel(handle C.uintptr_t, token *C.char) *C.char {
-	return C.CString(getSurface(uintptr(handle)).dragLabel(C.GoString(token)))
+//export fluiduiDragBegin
+func fluiduiDragBegin(handle C.uintptr_t, token *C.char) *C.char {
+	return C.CString(getSurface(uintptr(handle)).dragBegin(C.GoString(token)))
 }
 
 //export fluiduiDragLeave

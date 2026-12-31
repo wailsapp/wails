@@ -59,7 +59,7 @@ func (ui *UI) inContentSize(root *Widget) bool {
 	if ui.skipLayout(root) || isOverlay(root) || isModalPanel(root) || anchoredPopover(root) {
 		return false
 	}
-	return root.Kind != HoverCardKind && root.Kind != tooltipContentKind && flexStyle(root).Position != Absolute
+	return root.Kind != HoverCardKind && root.Kind != tooltipContentKind && !absolutelyPositioned(root)
 }
 
 // naturalScroll is what a scroll area asks for while sizing a window.
@@ -74,7 +74,7 @@ func (ui *UI) naturalScroll(w *Widget, width, height float64) (float64, float64)
 			inner = max(0, width-inset)
 		}
 		for _, child := range ui.paintChildren(w.ID) {
-			if ui.skipLayout(child) || flexStyle(child).Position == Absolute || isOverlay(child) {
+			if ui.skipLayout(child) || absolutelyPositioned(child) || isOverlay(child) {
 				continue
 			}
 			x, y := ui.intrinsic(child, inner, math.Inf(1))

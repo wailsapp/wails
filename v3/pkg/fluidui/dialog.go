@@ -94,7 +94,7 @@ func (ui *UI) dialogBodyHeight(body *Widget, width, availableHeight float64) flo
 func (ui *UI) dialogScrollContentHeight(body *Widget, width float64) float64 {
 	height := body.ContentHeight
 	for _, child := range ui.children(body.ID) {
-		if ui.skipLayout(child) || isOverlay(child) || flexStyle(child).Position == Absolute {
+		if ui.skipLayout(child) || isOverlay(child) || absolutelyPositioned(child) {
 			continue
 		}
 		_, childHeight := ui.intrinsic(child, width, math.Inf(1))
@@ -132,7 +132,7 @@ func (ui *UI) layoutDialogScroll(body *Widget) {
 		if ui.skipLayout(child) || isOverlay(child) {
 			continue
 		}
-		if flexStyle(child).Position == Absolute {
+		if absolutelyPositioned(child) {
 			ui.layoutRoot(child, Rect{W: body.Bounds.W, H: body.Bounds.H}, false)
 			continue
 		}

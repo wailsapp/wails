@@ -36,9 +36,9 @@ func NewHostedGraphics() (*HostedGraphics, error) {
 func (g *HostedGraphics) SelectWindow(window uintptr, dispatch func(func())) error {
 	v := g.views[window]
 	if v == nil {
-		if len(g.views) == 0 {
-			v = g.view
-		} else {
+		// The view made with the device is the first window's. After that g.view is
+		// another window's, or was the last one's and is released.
+		if v = g.view; v.window != 0 || v.ml.Layer() == nil {
 			v = &view{hosted: true}
 			v.vsyncDisabled.Store(true)
 			if err := v.initialize(systemDefaultDevice, g.colorSpace); err != nil {
@@ -110,8 +110,10 @@ func (g *HostedGraphics) ReadScreenPixels(args []graphicsdriver.PixelsArgs) erro
 	return nil
 }
 
+// releaseHostedView leaves a view that may stay selected until the next window has one.
 func releaseHostedView(v *view) {
 	v.release()
+	v.window = 0
 	// NewMetalLayer owns a +1 retain independently of NSView's layer property.
 	if layer := v.ml.Layer(); layer != nil {
 		objc.Send[struct{}](objc.ID(uintptr(layer)), objc.RegisterName("release"))

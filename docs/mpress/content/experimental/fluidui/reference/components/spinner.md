@@ -31,4 +31,6 @@ func spinnerExample() fluidui.Element {
 func NewSpinner() Element
 ```
 
+NewSpinner is a turning arc for work whose length is not known. Screen readers are told of it as busy progress named "Loading", in the window's language. Set Accessibility.Label to say what is loading, or give it the AccessibilityPresentation role where something else already says so.
+
 To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewSpinner`, with any name above.

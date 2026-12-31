@@ -430,6 +430,13 @@ func (e Executor) runNode(ctx context.Context, root string, store executorCache,
 		reporter.StepInfo(id, message)
 		stream.Emit(events.Event{Kind: events.StepProgress, Step: step, Message: message})
 	}
+	remark := func() {
+		if remarker, ok := e.Handler.(Remarker); ok && stream != nil {
+			if message := remarker.Remark(ctx, node); message != "" {
+				stream.Emit(events.Event{Kind: events.StepProgress, Step: step, Message: message})
+			}
+		}
+	}
 	fail := func(err error, output string) (Result, error) {
 		if ctxErr := ctx.Err(); ctxErr != nil {
 			stream.Emit(events.Event{Kind: events.StepCanceled, Step: step, Duration: time.Since(started)})
@@ -486,6 +493,7 @@ func (e Executor) runNode(ctx context.Context, root string, store executorCache,
 			goto execute
 		}
 		reporter.StepEnd(id, report.StatusCached, time.Since(started))
+		remark()
 		stream.Emit(events.Event{Kind: events.StepCached, Step: step, Output: node.Output, Duration: time.Since(started)})
 		return Result{Key: node.Key, Status: cache.LookupHit}, nil
 	}
@@ -499,6 +507,7 @@ func (e Executor) runNode(ctx context.Context, root string, store executorCache,
 		if status == cache.LookupHit || status == cache.LookupRestored {
 			reporter.StepInfo(id, string(status))
 			reporter.StepEnd(id, report.StatusCached, time.Since(started))
+			remark()
 			stream.Emit(events.Event{Kind: events.StepCached, Step: step, Output: node.Output, Duration: time.Since(started)})
 			return Result{Key: node.Key, Status: status, Artifact: artifact, Output: node.Output}, nil
 		}
@@ -564,6 +573,7 @@ execute:
 		result.Artifact = artifact
 	}
 	reporter.StepEnd(id, report.StatusOK, time.Since(started))
+	remark()
 	stream.Emit(events.Event{Kind: events.StepFinished, Step: step, Output: node.Output, Duration: time.Since(started)})
 	return result, nil
 }

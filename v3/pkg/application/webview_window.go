@@ -534,7 +534,9 @@ func (w *WebviewWindow) SetSize(width, height int) Window {
 
 	if w.impl != nil {
 		InvokeSync(func() {
-			w.impl.setSize(width, height)
+			if !w.isDestroyed() { // asked here, on the thread that closes windows
+				w.impl.setSize(width, height)
+			}
 		})
 	}
 	return w
@@ -686,6 +688,9 @@ func (w *WebviewWindow) stateOwnsSize() bool {
 // SetMinSize sets the minimum size of the window.
 func (w *WebviewWindow) SetMinSize(minWidth, minHeight int) Window {
 	InvokeSync(func() {
+		if w.isDestroyed() {
+			return
+		}
 		currentWidth, currentHeight := w.Size()
 		newWidth, newHeight := currentWidth, currentHeight
 
@@ -723,6 +728,9 @@ func (w *WebviewWindow) SetMinSize(minWidth, minHeight int) Window {
 // SetMaxSize sets the maximum size of the window.
 func (w *WebviewWindow) SetMaxSize(maxWidth, maxHeight int) Window {
 	InvokeSync(func() {
+		if w.isDestroyed() {
+			return
+		}
 		currentWidth, currentHeight := w.Size()
 		newWidth, newHeight := currentWidth, currentHeight
 
@@ -891,7 +899,9 @@ func (w *WebviewWindow) IsFullscreen() bool {
 	if w.impl == nil || w.isDestroyed() {
 		return false
 	}
-	return InvokeSyncWithResult(w.impl.isFullscreen)
+	return InvokeSyncWithResult(func() bool {
+		return !w.isDestroyed() && w.impl.isFullscreen() // asked here, on the thread that closes windows
+	})
 }
 
 // SetBackgroundColour sets the background colour of the window

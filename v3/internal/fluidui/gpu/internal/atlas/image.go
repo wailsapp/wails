@@ -898,6 +898,17 @@ func EndFrame(graphicsDriver graphicsdriver.Graphics) error {
 	return nil
 }
 
+// FlushDeferred does now what calls made between frames have left for the next one. After the
+// last window of a hosted renderer has closed, that may be long in coming.
+func FlushDeferred() {
+	if !inited.Load() {
+		return // nothing is on the GPU, and nothing can be put there yet
+	}
+	backendsM.Lock()
+	defer backendsM.Unlock()
+	flushDeferred()
+}
+
 func FlushCommands(graphicsDriver graphicsdriver.Graphics, present bool) error {
 	backendsM.Lock()
 	defer backendsM.Unlock()
@@ -974,7 +985,8 @@ func BeginFrame(graphicsDriver graphicsdriver.Graphics) error {
 		return err
 	}
 
-	if theGPUResourcesState.startRestoringGPUResourcesIfNeeded() {
+	restoring := theGPUResourcesState.startRestoringGPUResourcesIfNeeded()
+	if restoring {
 		if err := graphicscommand.ResetGraphicsDriverState(graphicsDriver); err != nil {
 			return err
 		}
@@ -1007,7 +1019,11 @@ func BeginFrame(graphicsDriver graphicsdriver.Graphics) error {
 
 	// Discard restore info whichever restoration is done or not.
 	for _, b := range theBackends {
-		// Do not release pixels here, as the command buffer might not be flushed yet.
+		// Do not release pixels being restored, as the command buffer might not be flushed yet.
+		// Pixels that are not restored have no other user, so return them to the pool.
+		if !restoring && b.restoreInfo.pixels != nil {
+			b.restoreInfo.pixels.Release()
+		}
 		b.restoreInfo = restoreInfo{}
 	}
 

@@ -136,7 +136,7 @@ func TestRuntimeTreeResolutionAndConflicts(t *testing.T) {
 	for name, want := range map[string]bool{"libc.so.6": true, "ld-linux-aarch64.so.1": true, "libgcc_s.so.1": false, "libgtk-4.so.1": false} {
 		assert.Equal(t, want, systemRuntimeLibrary(name), name)
 	}
-	assert.EqualError(t, d.profile(context.Background()), "WebKit runtime requires GTK version 3 or 4")
+	assert.EqualError(t, d.profile(context.Background(), false), "GUI runtime requires GTK version 3 or 4")
 }
 
 func TestStageModesAndLoaderCacheRewrite(t *testing.T) {
@@ -340,4 +340,32 @@ func TestWebKitProfileSnapshot(t *testing.T) {
 		fmt.Fprintf(&failures, "without %s: %s\n", missing, message)
 	}
 	assertGolden(t, "webkit-missing.txt", failures.String())
+}
+
+// A program that draws its own windows opens GTK and nothing of WebKit: its image takes
+// GTK's part of the same tree, and needs no WebKit to be there.
+func TestGTKProfileSnapshot(t *testing.T) {
+	inputs := func(root string, webKit bool) []string {
+		t.Helper()
+		options := appImageFixture(t)
+		options.GTK, options.WebKit, options.RuntimeRoot = true, webKit, root
+		options.Binaries = []Binary{{"app", "app"}}
+		files, err := options.RuntimeInputs(context.Background())
+		require.NoError(t, err)
+		for i, file := range files {
+			relative, err := filepath.Rel(root, file)
+			require.NoError(t, err)
+			files[i] = filepath.ToSlash(relative)
+		}
+		return files
+	}
+	root := webKitTree(t)
+	withoutWebKit := inputs(root, false)
+	assertGolden(t, "gtk-inputs.txt", strings.Join(withoutWebKit, "\n")+"\n")
+	assert.Subset(t, inputs(root, true), withoutWebKit)
+
+	for _, name := range []string{"usr/lib/libsoup-3.0.so.0", "usr/lib/libwebkitgtk-6.0.so.4", "usr/lib/libjavascriptcoregtk-6.0.so.1", "usr/lib/webkitgtk-6.0"} {
+		require.NoError(t, os.RemoveAll(filepath.Join(root, name)))
+	}
+	assert.Equal(t, withoutWebKit, inputs(root, false))
 }

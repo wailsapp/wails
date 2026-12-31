@@ -115,7 +115,6 @@ func (g *HostedOpenGLGame) Close() error {
 		return g.closeErr
 	}
 	if g.close(g.graphics) {
-		// Termination is final for Ebitengine's process-wide command queue.
 		hostedOpenGL.graphics = nil
 	}
 	return g.closeErr

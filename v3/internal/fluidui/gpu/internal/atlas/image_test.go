@@ -15,9 +15,11 @@
 package atlas_test
 
 import (
+	"bytes"
 	"image"
 	"image/color"
 	"runtime"
+	"runtime/debug"
 	"testing"
 	"time"
 	"unsafe"
@@ -967,5 +969,63 @@ func TestImageSizeSameAsBackendSize(t *testing.T) {
 				t.Errorf("at (%d, %d): got: %v, want: %v", x, y, got, want)
 			}
 		}
+	}
+}
+
+// An Android activity saves the GPU resources each time it pauses. Resuming with its context
+// kept discards them, and the next pause must reuse their memory.
+func TestResumeReusesSavedPixels(t *testing.T) {
+	const (
+		size   = 1024
+		pauses = 8
+	)
+	gd := ui.Get().GraphicsDriverForTesting()
+
+	img := atlas.NewImage(size, size, atlas.ImageTypeUnmanaged)
+	defer img.Deallocate()
+	pix := make([]byte, 4*size*size)
+	for i := range pix {
+		pix[i] = byte(i % 251)
+	}
+	img.WritePixels(pix, image.Rect(0, 0, size, size))
+
+	pauseAndResume := func() {
+		t.Helper()
+		atlas.SaveGPUResources()
+		if err := atlas.EndFrame(gd); err != nil {
+			t.Fatal(err)
+		}
+		if err := atlas.FlushCommands(gd, false); err != nil {
+			t.Fatal(err)
+		}
+		if !atlas.AreGPUResourcesSaved() {
+			t.Fatal("the GPU resources were not saved")
+		}
+		atlas.ResumeApp()
+		if err := atlas.BeginFrame(gd); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	// Without collections, only an explicit release returns the pixels to their pool.
+	defer debug.SetGCPercent(debug.SetGCPercent(-1))
+	pauseAndResume()
+
+	var before, after runtime.MemStats
+	runtime.ReadMemStats(&before)
+	for range pauses {
+		pauseAndResume()
+	}
+	runtime.ReadMemStats(&after)
+	if got, limit := after.TotalAlloc-before.TotalAlloc, uint64(len(pix)); got >= limit {
+		t.Errorf("%d pauses allocated %d bytes, want less than one saved copy (%d bytes)", pauses, got, limit)
+	}
+
+	got := make([]byte, len(pix))
+	if _, err := img.ReadPixels(gd, got, image.Rect(0, 0, size, size)); err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(got, pix) {
+		t.Error("the image changed across pauses")
 	}
 }

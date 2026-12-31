@@ -108,6 +108,7 @@ The app loads the system libraries when it starts, so the target machine needs t
 |---|---|---|
 | macOS | AppKit, WebKit (part of the OS) | Same as the cgo backend |
 | Linux (default) | GTK 4, WebKitGTK 6.0 | GTK 4.8, WebKitGTK 2.40 (Debian 12) |
+| Linux (FluidUI) | GTK 4 | GTK 4.12 (Debian 13 / Ubuntu 24.04) |
 | Linux (`gtk3`) | GTK 3, WebKit2GTK 4.1 | GTK 3.24, WebKit2GTK 2.36 (Ubuntu 22.04) |
 
 Functions newer than these floors are looked up when the app starts and used only when the installed library has them, so one binary runs on old and new systems alike.

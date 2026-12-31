@@ -7,6 +7,8 @@ import (
 	"math"
 	"strconv"
 	"strings"
+
+	"github.com/wailsapp/wails/v3/internal/fluidui/typesetting/segmenter"
 )
 
 // HTMLTheme is the appearance of the standalone HTML renderer. It intentionally
@@ -688,9 +690,12 @@ func safeHTMLID(id string) string {
 	return b.String()
 }
 
+// initial is the first character of value, all the runes of it, upper-cased.
 func initial(value string) string {
-	for _, r := range value {
-		return strings.ToUpper(string(r))
+	var s segmenter.Segmenter
+	s.Init([]rune(value))
+	if it := s.GraphemeIterator(); it.Next() {
+		return strings.ToUpper(string(it.Grapheme().Text))
 	}
 	return "?"
 }

@@ -383,7 +383,8 @@ func (r *Renderer) Input(b Rect, value, placeholder string, s State) {
 
 func (r *Renderer) Progress(b Rect, fraction float64) {
 	r.Fill(b, b.H/2, alpha(r.Theme.Primary, .2))
-	r.clip(b, b.H/2, func() { r.Fill(Rect{b.X, b.Y, b.W * clamp(fraction, 0, 1), b.H}, 0, r.Theme.Primary) })
+	fraction = unitFraction(fraction)
+	r.clip(b, b.H/2, func() { r.Fill(Rect{b.X, b.Y, b.W * fraction, b.H}, 0, r.Theme.Primary) })
 }
 
 // IndeterminateProgress shows work of unknown length: a band that crosses the
@@ -399,7 +400,7 @@ func (r *Renderer) Slider(b Rect, fraction float64, s State) {
 	r.control(b, 8, State{Disabled: s.Disabled}, func() {
 		track := Rect{b.X, b.Y + (b.H-6)/2, b.W, 6}
 		r.Fill(track, 3, r.Theme.Muted)
-		x := b.X + 8 + (b.W-16)*clamp(fraction, 0, 1)
+		x := b.X + 8 + (b.W-16)*unitFraction(fraction)
 		r.clip(track, 3, func() { r.Fill(Rect{track.X, track.Y, x - track.X, 6}, 0, r.Theme.Primary) })
 		thumb := Rect{math.Round(x - 8), math.Round(b.Y + (b.H-16)/2), 16, 16}
 		r.smallShadow(thumb, 8, true)
@@ -484,6 +485,15 @@ func (r *Renderer) smallShadow(b Rect, radius float64, opaque bool) {
 }
 
 func clamp(v, low, high float64) float64 { return math.Max(low, math.Min(v, high)) }
+
+// unitFraction is v held to 0..1, with NaN as 0: clamp would pass NaN on to the
+// geometry.
+func unitFraction(v float64) float64 {
+	if math.IsNaN(v) {
+		return 0
+	}
+	return clamp(v, 0, 1)
+}
 
 // labelStartInset keeps a start-aligned label clear of its button's edge.
 const labelStartInset = 12

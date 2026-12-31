@@ -104,8 +104,8 @@ type LayerList struct {
 
 // Resolve returns an error for invalid (out of bounds) indices
 func (ll LayerList) Resolve(paint PaintColrLayers) ([]PaintTable, error) {
-	last := paint.FirstLayerIndex + uint32(paint.NumLayers)
-	if L := len(ll.paintTables); int(last) > L {
+	last := uint64(paint.FirstLayerIndex) + uint64(paint.NumLayers)
+	if L := len(ll.paintTables); last > uint64(L) {
 		return nil, fmt.Errorf("out of bounds PaintColrLayers: expected %d, got %d", last, L)
 	}
 	return ll.paintTables[paint.FirstLayerIndex:last], nil

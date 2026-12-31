@@ -86,7 +86,7 @@ func NewApplication(dark bool) (*Demo, error) {
 	}
 	icons := []lucide.Icon{lucide.Folder, lucide.Check, lucide.Layers, lucide.Layers2, lucide.SquareMousePointer}
 	for i, child := range sidebar.Children {
-		icon := fluidui.NewIcon(icons[i], fluidui.IconOptions{}).ID("studio-nav-icon").Widget.Paint
+		icon := icons[i]
 		child.Widget.Flex = &fluidui.FlexStyle{Height: fluidui.TextPx(32), NoShrink: true}
 		child.Widget.PaintControl = func(r *fluidui.Renderer, w *fluidui.Widget, cs fluidui.ControlState) bool {
 			b, t := w.Bounds, r.Theme
@@ -98,7 +98,7 @@ func NewApplication(dark bool) (*Demo, error) {
 			if cs.Focused {
 				r.Border(b.Inset(1), 6, 1, t.Ring)
 			}
-			icon(r, fluidui.Rect{X: b.X + 12, Y: b.Y + 8, W: 16, H: 16})
+			_ = r.DrawIcon(fluidui.Rect{X: b.X + 12, Y: b.Y + 8, W: 16, H: 16}, icon, fluidui.IconOptions{})
 			ink := t.MutedForeground
 			if cs.Checked {
 				ink = t.Foreground
@@ -223,7 +223,6 @@ func (s *studioApp) projectCard(p *studioProject) fluidui.Element {
 		}
 	}).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(54), NoShrink: true})
 	p.card = e.Widget
-	glyph := fluidui.NewIcon(lucide.Folder, fluidui.IconOptions{}).ID("project-glyph").Widget.Paint
 	e.Widget.PaintControl = func(r *fluidui.Renderer, w *fluidui.Widget, cs fluidui.ControlState) bool {
 		b, t := w.Bounds, r.Theme
 		if s.selected == p {
@@ -235,7 +234,7 @@ func (s *studioApp) projectCard(p *studioProject) fluidui.Element {
 		if cs.Focused {
 			r.Border(b.Inset(1), 3, 1, t.Ring)
 		}
-		glyph(r, fluidui.Rect{X: b.X + 14, Y: b.Y + 18, W: 18, H: 18})
+		_ = r.DrawIcon(fluidui.Rect{X: b.X + 14, Y: b.Y + 18, W: 18, H: 18}, lucide.Folder, fluidui.IconOptions{})
 		nameWidth := max(0, b.W-180)
 		r.Text(fluidui.Rect{X: b.X + 44, Y: b.Y + 7, W: nameWidth, H: 21}, skinkit.FitText(r, p.name, nameWidth, 13, 500), 13, 500, t.Foreground, false)
 		state := p.category
@@ -308,7 +307,6 @@ func (s *studioApp) filesView() fluidui.Element {
 			_ = s.demo.UI.OpenOverlay("studio-file-detail")
 		}).WithFlex(fluidui.FlexStyle{Height: fluidui.Px(64), NoShrink: true})
 		button.Widget.Content = file.kind + "  ·  " + file.project
-		glyph := fluidui.NewIcon(lucide.Layers, fluidui.IconOptions{}).ID("file-glyph").Widget.Paint
 		button.Widget.PaintControl = func(r *fluidui.Renderer, w *fluidui.Widget, cs fluidui.ControlState) bool {
 			b, t := w.Bounds, r.Theme
 			studioSurface(r, b)
@@ -318,7 +316,7 @@ func (s *studioApp) filesView() fluidui.Element {
 			if cs.Focused {
 				r.Border(b.Inset(1), max(0, t.Radius-1), 1, t.Ring)
 			}
-			glyph(r, fluidui.Rect{X: b.X + 18, Y: b.Y + 21, W: 20, H: 20})
+			_ = r.DrawIcon(fluidui.Rect{X: b.X + 18, Y: b.Y + 21, W: 20, H: 20}, lucide.Layers, fluidui.IconOptions{})
 			r.Text(fluidui.Rect{X: b.X + 54, Y: b.Y + 12, W: b.W - 72, H: 20}, file.name, 13, 500, t.Foreground, false)
 			r.Text(fluidui.Rect{X: b.X + 54, Y: b.Y + 35, W: b.W - 72, H: 17}, file.kind+"  ·  "+file.project, 11, 400, t.MutedForeground, false)
 			return true

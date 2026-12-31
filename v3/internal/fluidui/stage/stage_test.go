@@ -22,6 +22,16 @@ func TestNativeApplicationShortcutsAreMapped(t *testing.T) {
 	}
 }
 
+func TestKeysAreListedOnce(t *testing.T) {
+	seen := map[gpu.Key]bool{}
+	for _, key := range keys {
+		if seen[key.native] {
+			t.Errorf("native key %v is listed more than once", key.native)
+		}
+		seen[key.native] = true
+	}
+}
+
 func TestRepeatKeyWaits400Milliseconds(t *testing.T) {
 	for _, tc := range []struct {
 		elapsed, previous time.Duration

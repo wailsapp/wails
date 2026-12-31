@@ -404,9 +404,9 @@ func (r *Renderer) StrokeDashed(points [][2]float64, width float64, c color.Colo
 		return
 	}
 	// The offset moves the pattern backwards along the polyline.
-	position := -offset
+	position := math.Mod(-offset, cycle)
 	if position < 0 {
-		position += math.Ceil(-position/cycle) * cycle
+		position += cycle
 	}
 	drawing := position < dashOn
 	remaining := dashOn - position

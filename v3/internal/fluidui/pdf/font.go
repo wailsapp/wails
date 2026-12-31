@@ -627,22 +627,19 @@ func parseToUnicode(data []byte, out map[int]string) {
 		}
 		block := text[:j]
 		text = text[j+len("endbfchar"):]
-		for len(block) > 0 {
-			code, val, ok := readHex(block)
+		// Entries are pairs: <source code> <Unicode in UTF-16BE>.
+		for {
+			code, _, ok := readHex(block)
 			if !ok {
 				break
 			}
+			block = block[strings.IndexByte(block, '>')+1:]
+			_, val, ok := readHex(block)
+			if !ok {
+				break
+			}
+			block = block[strings.IndexByte(block, '>')+1:]
 			out[code] = val
-			k := strings.IndexByte(block, '>')
-			if k < 0 {
-				break
-			}
-			rest := block[k+1:]
-			next := strings.IndexByte(rest, '<')
-			if next < 0 {
-				break
-			}
-			block = rest[next:]
 		}
 	}
 	for {

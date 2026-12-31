@@ -168,6 +168,7 @@ func (ui *UI) drawFlexContent(r *Renderer, w *Widget) {
 		if w.Variant == Outline && ui.skinsPanel(w) {
 			ui.drawPanel(r, w, b, func() { ui.paintCard(r, b) })
 		}
+		ui.drawPressable(r, w, b)
 		ui.drawTree(r, w.ID)
 	}
 	if w.Kind == CollapsibleContentKind {

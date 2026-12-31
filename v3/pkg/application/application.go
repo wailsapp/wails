@@ -717,12 +717,13 @@ func (a *App) Run() error {
 		// No need to hold the lock here because a.options.Services may only change when a.running is false.
 		services := a.options.Services
 		a.options.Services = nil
-		for i, service := range services {
+		for _, service := range services {
 			if err := a.startupService(service); err != nil {
 				return fmt.Errorf("error starting service '%s': %w", getServiceName(service), err)
 			}
-			// Schedule started services for shutdown.
-			a.options.Services = services[:i+1]
+			// Schedule started services for shutdown. A service can quit the application while
+			// it starts, which shuts down and removes those before it, so do not add them again.
+			a.options.Services = append(a.options.Services, service)
 		}
 
 		// Start the MCP server when the application is built with -tags mcp.

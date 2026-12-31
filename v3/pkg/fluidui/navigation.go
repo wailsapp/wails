@@ -270,7 +270,7 @@ type NavigationMenu struct {
 	root             *Widget
 	triggers, popups []*Widget
 	id               string
-	items            []string
+	itemIDs          []string
 	active           int
 	width            float64
 }
@@ -329,7 +329,7 @@ func (n *NavigationMenu) attach(ui *UI) {
 	if root := ui.byID[n.id]; root != nil {
 		n.root = root
 		n.triggers, n.popups = n.triggers[:0], n.popups[:0]
-		for _, id := range n.items {
+		for _, id := range n.itemIDs {
 			n.triggers = append(n.triggers, ui.byID[id])
 			n.popups = append(n.popups, ui.byID[id+"::popup"])
 		}
@@ -359,7 +359,7 @@ func buildNavigationMenu(root *Widget, options NavigationMenuOptions) (*Navigati
 			n.active = i
 		}
 		id := options.ID + "::" + item.ID
-		n.items = append(n.items, id)
+		n.itemIDs = append(n.itemIDs, id)
 		button := &Widget{ID: id, Kind: ButtonKind, Text: item.Label, Choice: item.Choice, Disabled: item.Disabled, Variant: Ghost, Flex: &FlexStyle{Height: Px(36), NoShrink: true}}
 		button.component = &componentHooks{tabStop: func(ui *UI, _ *Widget) bool {
 			n.attach(ui)

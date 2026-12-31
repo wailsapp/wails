@@ -91,6 +91,26 @@ func (d *runtimeDeployment) resolve(name string) (string, error) {
 	return filepath.Join(append([]string{d.root}, resolved...)...), nil
 }
 
+// realDirectories are those of the directories that exist, each by its place in the tree
+// and once: /lib is a link to /usr/lib on most systems, and libraries know only the latter.
+func (d *runtimeDeployment) realDirectories(names ...string) []string {
+	var found []string
+	for _, name := range names {
+		source, err := d.resolve(name)
+		if err != nil {
+			continue
+		}
+		relative, err := filepath.Rel(d.root, source)
+		if err != nil {
+			continue
+		}
+		if name = "/" + filepath.ToSlash(relative); !slices.Contains(found, name) {
+			found = append(found, name)
+		}
+	}
+	return found
+}
+
 func (d *runtimeDeployment) library(name string) (string, error) {
 	return d.libraryIn(name, d.dirs)
 }
@@ -218,15 +238,26 @@ func (d *runtimeDeployment) dependencies(ctx context.Context, roots []string) er
 	return nil
 }
 
-func (d *runtimeDeployment) profile(ctx context.Context) error {
-	names := []string{"libglib-2.0.so.0", "libgobject-2.0.so.0", "libgio-2.0.so.0", "libsoup-3.0.so.0"}
+// profile adds what a GUI program opens while it runs, which its ELF imports do not
+// name: GTK with its data and modules and, for a web view, WebKitGTK with its helpers.
+func (d *runtimeDeployment) profile(ctx context.Context, webKit bool) error {
+	names := []string{"libglib-2.0.so.0", "libgobject-2.0.so.0", "libgio-2.0.so.0"}
+	web := []string{"libsoup-3.0.so.0"}
 	switch d.gtk {
 	case 3:
-		names = append(names, "libgtk-3.so.0", "libwebkit2gtk-4.1.so.0", "libjavascriptcoregtk-4.1.so.0")
+		names = append(names, "libgtk-3.so.0")
+		web = append(web, "libwebkit2gtk-4.1.so.0", "libjavascriptcoregtk-4.1.so.0")
 	case 4:
-		names = append(names, "libgtk-4.so.1", "libwebkitgtk-6.0.so.4", "libjavascriptcoregtk-6.0.so.1")
+		names = append(names, "libgtk-4.so.1")
+		web = append(web, "libwebkitgtk-6.0.so.4", "libjavascriptcoregtk-6.0.so.1")
 	default:
-		return fmt.Errorf("WebKit runtime requires GTK version 3 or 4")
+		return fmt.Errorf("GUI runtime requires GTK version 3 or 4")
+	}
+	data := []string{"gio/modules", "gdk-pixbuf-2.0", fmt.Sprintf("gtk-%d.0", d.gtk)}
+	if webKit {
+		names = append(names, web...)
+		// Only language bindings read these, and WebKitGTK's are among them.
+		data = append([]string{"girepository-1.0"}, data...)
 	}
 	var roots []string
 	var dataDirectory string
@@ -257,6 +288,29 @@ func (d *runtimeDeployment) profile(ctx context.Context) error {
 	if err := d.dependencies(ctx, roots); err != nil {
 		return err
 	}
+	if webKit {
+		if err := d.webKitHelpers(ctx); err != nil {
+			return err
+		}
+	}
+	if _, err := d.resolve("/usr/share/glib-2.0/schemas/gschemas.compiled"); err != nil {
+		return fmt.Errorf("runtime tree must contain compiled GLib schemas: %w", err)
+	}
+	for _, directory := range []string{"/usr/share/glib-2.0/schemas"} {
+		if err := d.tree(ctx, directory, strings.TrimPrefix(directory, "/"), false); err != nil {
+			return err
+		}
+	}
+	for _, name := range data {
+		if err := d.tree(ctx, path.Join(dataDirectory, name), path.Join("usr/lib", name), true); err != nil {
+			return err
+		}
+	}
+	return d.checkLoaderCaches()
+}
+
+// webKitHelpers adds the processes WebKitGTK starts and the bundle it loads into them.
+func (d *runtimeDeployment) webKitHelpers(ctx context.Context) error {
 	version := "webkitgtk-6.0"
 	bundle := "libwebkitgtkinjectedbundle.so"
 	if d.gtk == 3 {
@@ -264,7 +318,7 @@ func (d *runtimeDeployment) profile(ctx context.Context) error {
 		bundle = "libwebkit2gtkinjectedbundle.so"
 	}
 	var helperDir string
-	for _, dir := range append([]string{"/usr/libexec", "/usr/lib"}, d.dirs...) {
+	for _, dir := range d.realDirectories(append([]string{"/usr/libexec", "/usr/lib"}, d.dirs...)...) {
 		candidate := path.Join(dir, version)
 		if _, err := d.resolve(path.Join(candidate, "WebKitWebProcess")); err == nil {
 			helperDir = candidate
@@ -275,7 +329,7 @@ func (d *runtimeDeployment) profile(ctx context.Context) error {
 		return fmt.Errorf("no %s helpers in runtime tree", version)
 	}
 	d.helpers = []string{helperDir}
-	roots = nil
+	var roots []string
 	for _, name := range []string{"WebKitWebProcess", "WebKitNetworkProcess", "WebKitGPUProcess"} {
 		source, err := d.resolve(path.Join(helperDir, name))
 		if name == "WebKitGPUProcess" && os.IsNotExist(err) {
@@ -290,7 +344,7 @@ func (d *runtimeDeployment) profile(ctx context.Context) error {
 		roots = append(roots, source)
 	}
 	foundBundle := false
-	for _, dir := range d.dirs {
+	for _, dir := range d.realDirectories(d.dirs...) {
 		logical := path.Join(dir, version, "injected-bundle", bundle)
 		source, err := d.resolve(logical)
 		if err != nil {
@@ -306,23 +360,7 @@ func (d *runtimeDeployment) profile(ctx context.Context) error {
 	if !foundBundle {
 		return fmt.Errorf("no %s injected bundle in runtime tree", version)
 	}
-	if err := d.dependencies(ctx, roots); err != nil {
-		return err
-	}
-	if _, err := d.resolve("/usr/share/glib-2.0/schemas/gschemas.compiled"); err != nil {
-		return fmt.Errorf("runtime tree must contain compiled GLib schemas: %w", err)
-	}
-	for _, directory := range []string{"/usr/share/glib-2.0/schemas"} {
-		if err := d.tree(ctx, directory, strings.TrimPrefix(directory, "/"), false); err != nil {
-			return err
-		}
-	}
-	for _, name := range []string{"girepository-1.0", "gio/modules", "gdk-pixbuf-2.0", fmt.Sprintf("gtk-%d.0", d.gtk)} {
-		if err := d.tree(ctx, path.Join(dataDirectory, name), path.Join("usr/lib", name), true); err != nil {
-			return err
-		}
-	}
-	return d.checkLoaderCaches()
+	return d.dependencies(ctx, roots)
 }
 
 func (d *runtimeDeployment) tree(ctx context.Context, logical, destination string, libraries bool) error {

@@ -70,22 +70,18 @@ func (h *manifestHandler) setupOptions(s pipeline.PackageSpec) (setupbuild.Optio
 	for _, binary := range s.Companions {
 		options.Files = append(options.Files, setupbuild.File{Name: binary.Name, Path: filepath.Join(h.root, binary.Path)})
 	}
-	icons := map[string]bool{}
-	for _, association := range s.Associations {
+	for index, association := range s.Associations {
 		if len(association.Platforms) > 0 && !slices.Contains(association.Platforms, "windows") {
 			continue
 		}
 		icon := ""
 		if association.Icon != "" {
-			icon = association.Icon + ".ico"
+			icon = associationIconStem(index) + ".ico"
 			path := filepath.Join(windowsAssets, icon)
 			if !fileExists(path) {
 				return options, cleanup, fmt.Errorf("file association %s: no icon %s in %s", association.Name, icon, windowsAssets)
 			}
-			if !icons[icon] {
-				icons[icon] = true
-				options.Files = append(options.Files, setupbuild.File{Name: icon, Path: path})
-			}
+			options.Files = append(options.Files, setupbuild.File{Name: icon, Path: path})
 		}
 		for _, extension := range association.Extensions {
 			config.Associations = append(config.Associations, winsetup.Association{Ext: strings.TrimPrefix(extension, "."), Name: association.Name, Description: association.Description, Icon: icon})

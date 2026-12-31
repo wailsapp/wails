@@ -313,6 +313,9 @@ type rowSlot struct {
 	built    []rowProps
 	next     int // where the slot goes in the pass under way
 	selected bool
+	// touched says that a finger is down on the row whose key is touchedKey.
+	touched    bool
+	touchedKey string
 }
 
 // rowProps is what a row's function said of a widget's own state, for telling a new
@@ -601,8 +604,19 @@ func (p *rowPool) newSlot(n int) *rowSlot {
 		Accessibility: &AccessibilityOptions{Role: p.options.rowRole},
 		OnKey:         func(key Key, mods Modifiers) bool { return p.rowKeyDown(slot, key, mods) },
 		OnPointer: func(event PointerEvent) bool {
-			if event.Phase == PointerPress && event.Target == id {
+			// A mouse chooses as it presses. A finger may be about to scroll, so it
+			// chooses as it lifts, if it is still on the row that it touched.
+			switch {
+			case event.Phase == PointerPress && event.Target == id && p.view.fingerPressing:
+				slot.touched = true
+				slot.touchedKey = slot.key
+			case event.Phase == PointerPress && event.Target == id:
 				p.pick(slot.index)
+			case event.Phase == PointerRelease || event.Phase == PointerCancel:
+				if slot.touched && event.Phase == PointerRelease && slot.key == slot.touchedKey && event.Bounds.Contains(event.X, event.Y) {
+					p.pick(slot.index)
+				}
+				slot.touched, slot.touchedKey = false, ""
 			}
 			return false
 		},
@@ -691,9 +705,14 @@ func (p *rowPool) build(slot *rowSlot, i int, sameRow bool) {
 		return
 	}
 	if patchableRow(slot, fresh, parentOf) {
+		var gone []*removalObserver
+		if !sameRow {
+			gone = p.leaveRow(slot)
+		}
 		for n, next := range fresh {
 			p.patch(slot, slot.live[n], next, &slot.built[n], sameRow)
 		}
+		notifyRemoved(gone)
 		return
 	}
 	focus := ""
@@ -717,6 +736,39 @@ func (p *rowPool) build(slot *rowSlot, i int, sameRow bool) {
 	}
 }
 
+// leaveRow lets go of the row a slot shows before its widgets are patched to show
+// another, as removing the row would. A press, hover or tooltip on the row ends, and
+// its widgets take new accessibility IDs, so neither a press let up nor a screen
+// reader's request for the row that went reaches the row that came. A drag from the
+// row is cancelled, and a drag over it leaves it, while the row's own handlers are
+// there to hear it. Removing the row would cancel a drag over it too, but this one
+// goes on: a slot takes another row whenever a row scrolls out of view, and a drag
+// held over the list must outlast that. A row being dragged keeps its slot, as the
+// focused row does. It returns the OnRemove observers of the row that went, for
+// after the patch.
+func (p *rowPool) leaveRow(slot *rowSlot) []*removalObserver {
+	view := p.view
+	removed := make(map[string]*Widget, len(slot.live))
+	for _, w := range slot.live {
+		removed[w.ID] = w
+	}
+	if d := view.drag; d != nil && removed[d.event.Source] != nil {
+		view.CancelDrag()
+	} else if d != nil && d.active && removed[d.event.Target] != nil {
+		view.setDragTarget(d, nil)
+	}
+	drag := view.drag
+	view.drag = nil
+	view.removingPointerState(removed, func(*Widget, EventType, any) {})
+	view.drag = drag
+	var observers []*removalObserver
+	for _, w := range slot.live {
+		observers = append(observers, view.takeRemovalObservers(w)...)
+		w.accessibilityID = AccessibilityID(accessibilitySequence.Add(1))
+	}
+	return observers
+}
+
 func (s *rowSlot) mounted() bool { return len(s.live) > 0 }
 
 // flushMounts registers what build could not patch, in one tree edit.
@@ -738,6 +790,8 @@ func (p *rowPool) flushMounts() {
 // scopeRowIDs is scopeRow for a whole row. An element of the row without an ID is
 // named by its place in the row, so a row's widgets have the same IDs each time it
 // is built, and IDs in the row that name others of its widgets are scoped with them.
+// What a controller holds is scoped only if it names a widget of the row: it may be the
+// application's, such as the ID of a card.
 func scopeRowIDs(e Element, prefix string, widgets *[]*Widget, parents *[]int) (Element, error) {
 	r := newIDResolver(nil)
 	start := len(*widgets)
@@ -745,11 +799,28 @@ func scopeRowIDs(e Element, prefix string, widgets *[]*Widget, parents *[]int) (
 	if err != nil {
 		return e, err
 	}
-	for _, w := range (*widgets)[start:] {
-		// The row's widgets have their IDs already, and their parents and where focus
-		// returns to are not scoped.
+	row := (*widgets)[start:]
+	local := make(map[string]bool, len(row))
+	for _, w := range row {
+		local[strings.TrimPrefix(w.ID, prefix)] = true
+	}
+	scope := func(reference string) string { return prefix + r.apply(reference) }
+	scopeHeld := func(held string) string {
+		id := r.apply(held)
+		if owner, _, _ := strings.Cut(id, "::"); local[id] || local[owner] {
+			return prefix + id
+		}
+		return held
+	}
+	for _, w := range row {
+		// The row's widgets have their IDs already, and where focus returns to is not
+		// scoped. Neither is the parent of the row's root, which goes in the slot.
 		id, parent, returnFocus := w.ID, w.Parent, w.returnFocus
-		renameReferences(w, func(reference string) string { return prefix + r.apply(reference) })
+		if w != e.Widget && parent != "" {
+			parent = scope(parent)
+		}
+		renameLinks(w, scope)
+		renameController(w, scopeHeld)
 		w.ID, w.Parent, w.returnFocus = id, parent, returnFocus
 	}
 	return e, nil
@@ -821,7 +892,8 @@ func propsOf(w *Widget) rowProps {
 //
 // A row that stays keeps what the user did to it: a value the row's function has
 // not changed stays as it is, and a focused field keeps its text. A slot taking
-// another row keeps only its identity.
+// another row keeps only its widgets' IDs: leaveRow has already given them new
+// accessibility IDs.
 func (p *rowPool) patch(slot *rowSlot, live, next *Widget, built *rowProps, sameRow bool) {
 	view := p.view
 	keep := *live
@@ -874,6 +946,15 @@ func (p *rowPool) patch(slot *rowSlot, live, next *Widget, built *rowProps, same
 	}
 	live.pendingBinds = binds
 	view.startBindsOf(live)
+	// A control that is now only read, such as an Item that lost its Do, hands
+	// the keyboard back to its row.
+	if id := live.ID; view.focused == id && keep.acceptsInput() && !live.acceptsInput() {
+		view.Post(func() {
+			if w := view.byID[id]; w != nil && view.focused == id && !w.acceptsInput() {
+				view.setFocus(slot.root, view.focusVisible)
+			}
+		})
+	}
 }
 
 // limitTabStops keeps Tab to the controls of one row.

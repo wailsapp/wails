@@ -75,9 +75,9 @@ func (g *HostedDirectXGame) Close() error {
 	}
 	g.activate()
 	graphics := hostedDirectX
-	last := g.close(graphics)
+	ended := g.close(graphics)
 	graphics.ReleaseWindow(g.backend.host.NativeWindow())
-	if last {
+	if ended {
 		hostedDirectX = nil
 	}
 	return g.closeErr

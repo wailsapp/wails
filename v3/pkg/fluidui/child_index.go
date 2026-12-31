@@ -12,6 +12,8 @@ type childIndex struct {
 	gen   uint64
 	n     int
 	of    map[string][]*Widget
+	// builds counts the scans, for tests of how often a walk makes one.
+	builds int
 }
 
 func (ui *UI) withChildIndex(walk func()) {
@@ -34,6 +36,16 @@ func (ui *UI) childIndexOff() { ui.kids.on-- }
 // indexedChildrenOf is children(parent) from the index: in the order of the widgets, the
 // dialog close buttons last. The slice is the caller's.
 func (ui *UI) indexedChildrenOf(parent string) []*Widget {
+	list := ui.childIndexFor(parent)
+	if len(list) == 0 {
+		return nil
+	}
+	return append([]*Widget(nil), list...)
+}
+
+// childIndexFor is the index's own list of parent's children, rebuilt when the
+// widgets have changed. Callers copy it: a rebuild reuses its storage.
+func (ui *UI) childIndexFor(parent string) []*Widget {
 	k := &ui.kids
 	if !k.valid || k.gen != ui.widgetsGen || k.n != len(ui.widgets) {
 		if k.of == nil {
@@ -53,10 +65,7 @@ func (ui *UI) indexedChildrenOf(parent string) []*Widget {
 			}
 		}
 		k.valid, k.gen, k.n = true, ui.widgetsGen, len(ui.widgets)
+		k.builds++
 	}
-	list := k.of[parent]
-	if len(list) == 0 {
-		return nil
-	}
-	return append([]*Widget(nil), list...)
+	return k.of[parent]
 }

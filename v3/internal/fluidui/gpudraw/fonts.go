@@ -15,6 +15,7 @@ import (
 
 	"github.com/wailsapp/wails/v3/internal/fluidui/gpu/text"
 	"github.com/wailsapp/wails/v3/internal/fluidui/typesetting/font"
+	ot "github.com/wailsapp/wails/v3/internal/fluidui/typesetting/font/opentype"
 	"github.com/wailsapp/wails/v3/internal/fluidui/typesetting/fontscan"
 	"github.com/wailsapp/wails/v3/internal/fluidui/typesetting/harfbuzz"
 	"github.com/wailsapp/wails/v3/internal/fluidui/typesetting/language"
@@ -79,6 +80,7 @@ type fontFallback struct {
 	footprints []fontscan.Footprint
 	discover   func() // sets system and footprints, until it has run
 	files      map[FontFile]*text.GoTextFaceSource
+	color      map[FontFile]bool // see mayHaveColor
 	chosen     map[clusterFontKey]*text.GoTextFaceSource
 	err        error
 	cache      *FontCache
@@ -266,6 +268,36 @@ func (f *fontFallback) systemSource(location fontscan.Location) *text.GoTextFace
 	return source
 }
 
+// mayHaveColor reports whether a font has tables for coloured glyphs. It reads only the
+// table directory, so asking is far cheaper than loading the font. A font that cannot be
+// read may have colour: loading it then reports the error.
+func (f *fontFallback) mayHaveColor(location fontscan.Location) bool {
+	file := FontFile{Path: location.File, Index: int(location.Index)}
+	if color, ok := f.color[file]; ok {
+		return color
+	}
+	if f.color == nil {
+		f.color = make(map[FontFile]bool)
+	}
+	color := true
+	if resource, err := openFontFile(file.Path); err == nil {
+		loaders, err := ot.NewLoaders(resource)
+		if err == nil && file.Index < len(loaders) {
+			color = slices.ContainsFunc(colorTables, loaders[file.Index].HasTable)
+		}
+		_ = resource.Close()
+	}
+	f.color[file] = color
+	return color
+}
+
+// The renderer also draws PNG glyphs from EBDT and bdat in colour. These tables can hold
+// only black and white bitmaps too; such fonts are loaded and then turned down.
+var colorTables = []ot.Tag{
+	ot.MustNewTag("COLR"), ot.MustNewTag("CBDT"), ot.MustNewTag("EBDT"), ot.MustNewTag("bdat"),
+	ot.MustNewTag("sbix"), ot.MustNewTag("SVG "),
+}
+
 func (f *fontFallback) sourceForSystemFace(face *font.Face) *text.GoTextFaceSource {
 	if face == nil || face.Font == nil {
 		return nil
@@ -416,6 +448,9 @@ func (f *fontFallback) chooseSystem(cluster []rune, family fluidui.FontFamily, w
 		return monochrome
 	}
 	for _, fp := range f.matchingSystemFonts(cluster, weight) {
+		if monochrome != nil && !f.mayHaveColor(fp.Location) {
+			continue // Hundreds of fonts can have "™"; loaded ones are kept.
+		}
 		source := f.systemSource(fp.Location)
 		if source == nil {
 			continue

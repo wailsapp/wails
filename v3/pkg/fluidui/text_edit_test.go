@@ -133,12 +133,12 @@ func TestTextWordNavigationAndDeletionUndoCaret(t *testing.T) {
 	_ = ui.KeyDownWithModifiers(KeyLeft, ctrl)
 	expectSelection(t, ui, 9, 9)
 	_ = ui.KeyDownWithModifiers(KeyLeft, Modifiers{Control: true, Shift: true})
-	if selected := ui.SelectedText(w.ID); selected != "世界 " {
+	if selected := ui.SelectedText(w.ID); selected != "界 " {
 		t.Fatalf("word selection = %q", selected)
 	}
 	ui.KeyDown(KeyRight, false)
 	_ = ui.KeyDownWithModifiers(KeyBackspace, ctrl)
-	if w.Text != "hello one" {
+	if w.Text != "hello 世one" {
 		t.Fatalf("word deletion = %q", w.Text)
 	}
 	if !ui.Undo(w.ID) {

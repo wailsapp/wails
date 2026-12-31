@@ -594,7 +594,9 @@ func markdownStartsBlock(lines []string, i int) bool {
 	if _, _, ok := markdownATXHeading(line); ok {
 		return true
 	}
-	if _, ok := markdownListMarker(line); ok {
+	// As in CommonMark, only a list numbered from 1 may interrupt a paragraph:
+	// hard-wrapped prose can begin a line with "1986. A great year".
+	if marker, ok := markdownListMarker(line); ok && (!marker.ordered || marker.number == 1) {
 		return true
 	}
 	if markdownTableStart(lines, i) {
@@ -797,7 +799,10 @@ func parseMarkdownInline(text string) []markdownInline {
 	return out
 }
 
+// scanMarkdownInline reads the text left to right into pieces and runs of
+// emphasis delimiters, then pairs the runs, as CommonMark does.
 func scanMarkdownInline(text string, style markdownInline, out *[]markdownInline) {
+	var nodes []markdownNode
 	appendText := func(value string, current markdownInline) {
 		if value == "" {
 			return
@@ -805,15 +810,9 @@ func scanMarkdownInline(text string, style markdownInline, out *[]markdownInline
 		if !current.code {
 			value = html.UnescapeString(value)
 		}
-		if n := len(*out); n > 0 && sameMarkdownStyle((*out)[n-1], current) && !strings.HasSuffix((*out)[n-1].text, "\n") {
-			(*out)[n-1].text += value
-			return
-		}
 		current.text = value
-		*out = append(*out, current)
+		nodes = append(nodes, markdownNode{span: current})
 	}
-	flushBuffer := func() {}
-	_ = flushBuffer
 	var buffer strings.Builder
 	flush := func() {
 		if buffer.Len() > 0 {
@@ -878,7 +877,7 @@ func scanMarkdownInline(text string, style markdownInline, out *[]markdownInline
 					marker := style
 					marker.image, marker.imageSource = true, destination
 					marker.text, marker.link = label, ""
-					*out = append(*out, marker)
+					nodes = append(nodes, markdownNode{span: marker})
 					i = end
 					continue
 				}
@@ -887,9 +886,12 @@ func scanMarkdownInline(text string, style markdownInline, out *[]markdownInline
 				if safe {
 					inner.link = url
 				}
-				before := len(*out)
-				scanMarkdownInline(label, inner, out)
-				if len(*out) == before && label == "" {
+				var linked []markdownInline
+				scanMarkdownInline(label, inner, &linked)
+				for _, span := range linked {
+					nodes = append(nodes, markdownNode{span: span})
+				}
+				if label == "" {
 					appendText(destination, inner)
 				}
 				i = end
@@ -918,48 +920,181 @@ func scanMarkdownInline(text string, style markdownInline, out *[]markdownInline
 				continue
 			}
 		}
-		if strings.HasPrefix(text[i:], "**") || strings.HasPrefix(text[i:], "__") {
-			delimiter := text[i : i+2]
-			if end := findMarkdownDelimiter(text, i+2, delimiter); end > i+2 {
+		if char := text[i]; char == '*' || char == '_' || char == '~' {
+			count := 1
+			for i+count < len(text) && text[i+count] == char {
+				count++
+			}
+			// Only a pair of tildes strikes through.
+			canOpen, canClose := markdownFlanking(text, i, i+count)
+			if (canOpen || canClose) && (char != '~' || count == 2) {
 				flush()
-				strong := style
-				strong.bold = true
-				scanMarkdownInline(text[i+2:end], strong, out)
-				i = end + 2
-				continue
+				nodes = append(nodes, markdownNode{delimiter: char, count: count, length: count, canOpen: canOpen, canClose: canClose})
+			} else {
+				buffer.WriteString(text[i : i+count])
 			}
-		}
-		if strings.HasPrefix(text[i:], "~~") {
-			if end := findMarkdownDelimiter(text, i+2, "~~"); end > i+2 {
-				flush()
-				strike := style
-				strike.strike = true
-				scanMarkdownInline(text[i+2:end], strike, out)
-				i = end + 2
-				continue
-			}
-		}
-		if text[i] == '*' || text[i] == '_' {
-			char := text[i]
-			if char == '_' && intrawordUnderscore(text, i) {
-				buffer.WriteByte(char)
-				i++
-				continue
-			}
-			if end := findMarkdownSingleDelimiter(text, i+1, char); end > i+1 {
-				flush()
-				em := style
-				em.italic = true
-				scanMarkdownInline(text[i+1:end], em, out)
-				i = end + 1
-				continue
-			}
+			i += count
+			continue
 		}
 		r, size := utf8.DecodeRuneInString(text[i:])
 		buffer.WriteRune(r)
 		i += size
 	}
 	flush()
+	matchMarkdownEmphasis(nodes)
+	writeMarkdownNodes(nodes, style, out)
+}
+
+// markdownNode is one piece of a line of inline Markdown: a styled span, or a
+// run of delimiter characters that may open or close emphasis.
+type markdownNode struct {
+	span      markdownInline
+	delimiter byte // zero for a span
+	// count is how many of the run's characters are still unpaired, and length
+	// how many it began with.
+	count, length     int
+	canOpen, canClose bool
+	index             int // of an opener in the list of nodes
+	opens, closes     markdownEmphasis
+}
+
+// markdownEmphasis counts the styles that start or end at a delimiter run.
+type markdownEmphasis struct{ bold, italic, strike int }
+
+// markdownFlanking applies CommonMark's left- and right-flanking rules to the
+// delimiter run text[start:end]. So that a space beside a delimiter keeps it
+// literal, as in "2 * 3", a run can only open before a word and close after
+// one. Chinese, Japanese and Korean are written without spaces, so next to
+// their letters punctuation does not stop a run from opening or closing.
+func markdownFlanking(text string, start, end int) (canOpen, canClose bool) {
+	before, after := ' ', ' '
+	if start > 0 {
+		before, _ = utf8.DecodeLastRuneInString(text[:start])
+	}
+	if end < len(text) {
+		after, _ = utf8.DecodeRuneInString(text[end:])
+	}
+	punctuation := func(r rune) bool { return unicode.IsPunct(r) || unicode.IsSymbol(r) }
+	cjk := func(r rune) bool {
+		return unicode.In(r, unicode.Han, unicode.Hiragana, unicode.Katakana, unicode.Hangul)
+	}
+	left := !unicode.IsSpace(after) &&
+		(!punctuation(after) || unicode.IsSpace(before) || punctuation(before) || cjk(before))
+	right := !unicode.IsSpace(before) &&
+		(!punctuation(before) || unicode.IsSpace(after) || punctuation(after) || cjk(after))
+	if text[start] != '_' {
+		return left, right
+	}
+	// An underscore inside a word, as in snake_case, is part of the word.
+	return left && (!right || punctuation(before)), right && (!left || punctuation(after))
+}
+
+// matchMarkdownEmphasis pairs each closing run with the nearest run that opens
+// the same character, recording the style on both.
+func matchMarkdownEmphasis(nodes []markdownNode) {
+	var openers []int // unpaired runs that can open, as indexes into nodes
+	// floor is where the search for an opener stops: nothing below it matched an
+	// earlier closer of the same sort, which keeps unpaired runs cheap.
+	var floor [3][2][3]int
+	for i := range nodes {
+		closer := &nodes[i]
+		if closer.delimiter == 0 {
+			continue
+		}
+		if closer.canClose {
+			kind, both := strings.IndexByte("*_~", closer.delimiter), 0
+			if closer.canOpen {
+				both = 1
+			}
+			lowest := &floor[kind][both][closer.length%3]
+			for k := len(openers) - 1; closer.count > 0 && k >= 0 && openers[k] >= *lowest; k-- {
+				opener := &nodes[openers[k]]
+				if opener.delimiter != closer.delimiter {
+					continue
+				}
+				// CommonMark's "multiple of three" rule, which reads
+				// "*a**b*" as one emphasis around two asterisks.
+				if (opener.canClose || closer.canOpen) && (opener.length+closer.length)%3 == 0 &&
+					(opener.length%3 != 0 || closer.length%3 != 0) {
+					continue
+				}
+				use := 1
+				if opener.count >= 2 && closer.count >= 2 {
+					use = 2
+				}
+				for _, style := range []*markdownEmphasis{&opener.opens, &closer.closes} {
+					switch {
+					case closer.delimiter == '~':
+						style.strike++
+					case use == 2:
+						style.bold++
+					default:
+						style.italic++
+					}
+				}
+				opener.count -= use
+				closer.count -= use
+				// Runs between the pair can no longer match anything.
+				openers = openers[:k]
+				if opener.count > 0 {
+					openers = append(openers, opener.index)
+					k = len(openers)
+				}
+			}
+			if closer.count > 0 {
+				*lowest = i
+			}
+		}
+		if closer.canOpen && closer.count > 0 {
+			closer.index = i
+			openers = append(openers, i)
+		}
+	}
+}
+
+// writeMarkdownNodes appends the spans of nodes in the styles their paired
+// delimiters give them. Unpaired delimiter characters stay as text.
+func writeMarkdownNodes(nodes []markdownNode, style markdownInline, out *[]markdownInline) {
+	var open markdownEmphasis
+	// The text of the last span is gathered here: a line with many unpaired
+	// delimiters has many pieces, and adding each to a string would copy it.
+	var text strings.Builder
+	var last string // the piece most recently added to it
+	finish := func() {
+		if text.Len() > 0 {
+			(*out)[len(*out)-1].text = text.String()
+			text.Reset()
+		}
+	}
+	for _, node := range nodes {
+		span := node.span
+		if node.delimiter != 0 {
+			open.bold -= node.closes.bold
+			open.italic -= node.closes.italic
+			open.strike -= node.closes.strike
+			span = style
+			span.text = strings.Repeat(string(node.delimiter), node.count)
+		}
+		if span.text != "" || span.image {
+			span.bold = span.bold || open.bold > 0
+			span.italic = span.italic || open.italic > 0
+			span.strike = span.strike || open.strike > 0
+			if n := len(*out); !span.image && text.Len() > 0 && sameMarkdownStyle((*out)[n-1], span) && !strings.HasSuffix(last, "\n") {
+				text.WriteString(span.text)
+			} else {
+				finish()
+				*out = append(*out, span)
+				if !span.image {
+					text.WriteString(span.text)
+				}
+			}
+			last = span.text
+		}
+		open.bold += node.opens.bold
+		open.italic += node.opens.italic
+		open.strike += node.opens.strike
+	}
+	finish()
 }
 
 func sameMarkdownStyle(a, b markdownInline) bool {
@@ -983,52 +1118,6 @@ func findMarkdownCodeClose(text string, start, run int) int {
 		i += count
 	}
 	return -1
-}
-
-func findMarkdownDelimiter(text string, start int, delimiter string) int {
-	for i := start; i+len(delimiter) <= len(text); i++ {
-		if text[i] == '\\' {
-			i++
-			continue
-		}
-		if strings.HasPrefix(text[i:], delimiter) {
-			return i
-		}
-	}
-	return -1
-}
-
-func findMarkdownSingleDelimiter(text string, start int, char byte) int {
-	for i := start; i < len(text); i++ {
-		if text[i] == '\\' {
-			i++
-			continue
-		}
-		if text[i] != char {
-			continue
-		}
-		if i+1 < len(text) && text[i+1] == char {
-			i++
-			continue
-		}
-		if i > start {
-			return i
-		}
-	}
-	return -1
-}
-
-func intrawordUnderscore(text string, i int) bool {
-	before, after := rune(0), rune(0)
-	if i > 0 {
-		before, _ = utf8.DecodeLastRuneInString(text[:i])
-	}
-	if i+1 < len(text) {
-		after, _ = utf8.DecodeRuneInString(text[i+1:])
-	}
-	beforeWord := unicode.IsLetter(before) || unicode.IsDigit(before)
-	afterWord := unicode.IsLetter(after) || unicode.IsDigit(after)
-	return beforeWord && afterWord
 }
 
 // parseMarkdownLink reads "[label](destination "title")" beginning at the

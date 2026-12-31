@@ -83,6 +83,46 @@ func TestMarkdownAutoHeightMeasuresAgainOnWidthAndText(t *testing.T) {
 	}
 }
 
+func TestMarkdownMaxWidthKeepsTheLayoutOfAnUnchangedView(t *testing.T) {
+	ui := NewUI()
+	var view *MarkdownView
+	message := idNewMarkdownView("md", MarkdownViewOptions{Text: strings.Repeat("Some **Markdown** text. ", 40), AutoHeight: true}).Into(&view)
+	if err := ui.AddTree(idNewMessageScroller("chat", MessageScrollerOptions{MaxWidth: 300, Messages: []Element{message}}).Size(640, 300)); err != nil {
+		t.Fatal(err)
+	}
+	layout := func() *markdownLayout {
+		t.Helper()
+		if err := ui.Layout(Rect{W: 640, H: 300}); err != nil {
+			t.Fatal(err)
+		}
+		if bounds, _ := ui.Bounds("md"); bounds.W != view.layout.width || bounds.H != view.layout.height {
+			t.Fatalf("bounds %v, layout %v x %v", bounds, view.layout.width, view.layout.height)
+		}
+		return view.layout
+	}
+	first := layout()
+	if layout() != first {
+		t.Fatal("an unchanged view was laid out again")
+	}
+	if err := ui.SetTextScale(1.5); err != nil {
+		t.Fatal(err)
+	}
+	scaled := layout()
+	if scaled == first {
+		t.Fatal("the layout of the old text scale was kept")
+	}
+	ui.MeasureWidget = func(w *Widget) (float64, float64) { return float64(len(w.Text)) * 20, 20 }
+	if measured := layout(); measured == scaled || layout() != measured {
+		t.Fatal("the layout of the old measurer was kept, or the new one was not")
+	}
+	if err := view.SetText("One line."); err != nil {
+		t.Fatal(err)
+	}
+	if changed := layout(); changed == first || changed.height >= first.height {
+		t.Fatalf("after SetText the height is %v, was %v", changed.height, first.height)
+	}
+}
+
 func TestMarkdownAutoHeightKeepsLinksTablesSelectionAndAccessibility(t *testing.T) {
 	backend := &markdownPaintRecorder{recordingGPU: &recordingGPU{width: 480, height: 600, scale: 1, opacity: 1}}
 	r, err := newGPURenderer(480, 600, 1, NeutralLight(), backend)
@@ -123,7 +163,7 @@ func TestMarkdownAutoHeightKeepsLinksTablesSelectionAndAccessibility(t *testing.
 	for _, node := range ui.AccessibilityTree() {
 		switch node.WidgetID {
 		case view.content.ID:
-			text = node.Name == markdownReply
+			text = node.Name == "Here is the plan.\n1. Read main.go\n2. Fix the handler\nFile, Change\nmain.go, +4 -1\nfunc main() {}"
 		case view.linkWidgets[0].ID:
 			link = node.Role == AccessibilityLink
 		case view.tableWidgets[0].ID:

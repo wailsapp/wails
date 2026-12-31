@@ -179,6 +179,7 @@ var nativeRoles = map[fluidui.AccessibilityRole]string{
 	fluidui.AccessibilityProgress:         "AXProgressIndicator",
 	fluidui.AccessibilityText:             "AXStaticText",
 	fluidui.AccessibilityGroup:            "AXGroup",
+	fluidui.AccessibilityHeading:          "AXHeading",
 }
 
 func nativeRole(n fluidui.AccessibilityNode) string {

@@ -314,7 +314,7 @@ func TestCharAppImage(t *testing.T) {
 		// Present already, so nothing is downloaded.
 		charStub(t, "build", "linuxdeploy-"+arch+".AppImage", `case "$*" in
   *"--plugin gtk"*) [ -z "$CHAR_PLUGIN_FAIL" ] || { echo plugin broke; exit 1; }
-    mkdir -p "$3/usr/lib"; printf '%s\0' "$CHAR_HELPER_DIR" > "$3/usr/lib/libwebkitgtk-6.0.so";;
+    mkdir -p "$3/usr/lib"; printf '\0%s\0' "$CHAR_HELPER_DIR" > "$3/usr/lib/libwebkitgtk-6.0.so";;
   *) [ -z "$CHAR_PACK_FAIL" ] || { echo pack broke; exit 1; }; : > "$OUTPUT";;
 esac`)
 		options := GenerateAppImageOptions{Binary: "My App", Icon: "icon.png", DesktopFile: "app.desktop", OutputDir: "out", BuildDir: "build"}
