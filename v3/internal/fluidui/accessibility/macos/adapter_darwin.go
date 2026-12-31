@@ -231,7 +231,8 @@ func (n *nativeAdapter) updateElement(e *element, node fluidui.AccessibilityNode
 func sameNativeValue(a, b fluidui.AccessibilityNode) bool {
 	return a.Role == b.Role && a.Expanded == b.Expanded && a.Popup == b.Popup &&
 		a.Checked == b.Checked && a.Pressed == b.Pressed && a.ValueText == b.ValueText &&
-		(a.Role != fluidui.AccessibilityText || a.Name == b.Name) && sameRange(a.Range, b.Range) &&
+		(a.Role != fluidui.AccessibilityText || a.Name == b.Name) &&
+		(a.Role != fluidui.AccessibilityHeading || a.Level == b.Level) && sameRange(a.Range, b.Range) &&
 		(a.Text == nil && b.Text == nil || a.Text != nil && b.Text != nil && a.Text.Value == b.Text.Value)
 }
 
@@ -255,6 +256,8 @@ func setNativeValue(object objc.ID, node fluidui.AccessibilityNode) {
 		value = number(boolNumber(node.Pressed == fluidui.AccessibilityTrue))
 	case node.Role == fluidui.AccessibilityText:
 		value = nsString(node.Name)
+	case node.Role == fluidui.AccessibilityHeading: // a heading's value is its level
+		value = number(float64(node.Level))
 	}
 	objc.SendSuper[struct{}](object, sel("setAccessibilityExpanded:"), node.Expanded == fluidui.AccessibilityTrue)
 	objc.Send[struct{}](object, sel("setAccessibilityValueDescription:"), description)

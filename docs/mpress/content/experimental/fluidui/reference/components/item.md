@@ -40,4 +40,6 @@ type ItemProps struct {
 }
 ```
 
+ItemProps configures an Item. An Item given OnClick, Do or an event handler is pressable: it takes focus, answers Space and Enter, and reads as a button.
+
 To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewItem`, with any name above.

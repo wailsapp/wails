@@ -45,6 +45,9 @@ const (
 	AccessibilityGrid             AccessibilityRole = "grid"
 	AccessibilityImage            AccessibilityRole = "image"
 	AccessibilitySeparator        AccessibilityRole = "separator"
+	// AccessibilityHeading is a title that screen readers can move between.
+	// AccessibilityNode.Level gives its depth, from 1.
+	AccessibilityHeading AccessibilityRole = "heading"
 )
 
 // AccessibilityOptions overrides a widget's inferred semantics. A nil Label

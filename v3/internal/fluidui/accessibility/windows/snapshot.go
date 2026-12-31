@@ -157,6 +157,17 @@ var controlTypes = map[fluidui.AccessibilityRole]int32{
 	fluidui.AccessibilitySpinButton:       50016,
 	fluidui.AccessibilityText:             50020,
 	fluidui.AccessibilityGroup:            50026,
+	fluidui.AccessibilityHeading:          50020, // text, told apart by HeadingLevel
+}
+
+// headingLevel is the node's UIA HeadingLevel: HeadingLevel_None, or
+// HeadingLevel1 to HeadingLevel9, which follow it.
+func headingLevel(n fluidui.AccessibilityNode) int32 {
+	const none = 80050
+	if n.Role != fluidui.AccessibilityHeading {
+		return none
+	}
+	return none + int32(min(max(n.Level, 0), 9))
 }
 
 func controlType(role fluidui.AccessibilityRole) int32 {

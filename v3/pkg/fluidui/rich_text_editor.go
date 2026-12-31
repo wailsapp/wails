@@ -66,6 +66,7 @@ type RichTextEditor struct {
 
 	pressed, dragging bool
 	pressX, pressY    float64
+	unit              textUnitDrag // a double- or triple-click, while it is held
 
 	history           richTextHistory
 	onChange          func(RichTextDocument)
@@ -579,7 +580,7 @@ func (e *RichTextEditor) deleteBackward(word bool) {
 	}
 	target := e.graphemeMove(e.caret, false)
 	if word {
-		target = wordBoundary([]rune(e.document.PlainText()), e.caret, false)
+		target = wordBoundary(segmentText(e.document.PlainText()), e.caret, false)
 	}
 	e.recordSnapshot()
 	e.replaceRange(target, e.caret, "", 0)
@@ -605,10 +606,33 @@ func (e *RichTextEditor) deleteForward(word bool) {
 	}
 	target := e.graphemeMove(e.caret, true)
 	if word {
-		target = wordBoundary([]rune(e.document.PlainText()), e.caret, true)
+		target = wordBoundary(segmentText(e.document.PlainText()), e.caret, true)
 	}
 	e.recordSnapshot()
 	e.replaceRange(e.caret, target, "", 0)
+	e.typingMarks = e.marksAt(e.caret)
+	e.typingAttributes = e.attributesAtCaret(e.caret)
+}
+
+// deleteToLineEdge deletes from the caret to the start or end of its row, or the
+// selection if there is one.
+func (e *RichTextEditor) deleteToLineEdge(end bool) {
+	if e.readOnly {
+		return
+	}
+	if start, stop := e.selectionBounds(); start != stop {
+		e.deleteBackward(false)
+		return
+	}
+	from := e.caret
+	e.moveLineEdge(end, false, false)
+	to := e.caret
+	e.setCaret(from, false)
+	if from == to {
+		return
+	}
+	e.recordSnapshot()
+	e.replaceRange(min(from, to), max(from, to), "", 0)
 	e.typingMarks = e.marksAt(e.caret)
 	e.typingAttributes = e.attributesAtCaret(e.caret)
 }
@@ -642,7 +666,7 @@ func (e *RichTextEditor) moveHorizontal(delta int, extend, word bool) {
 	}
 	offset := e.graphemeMove(e.caret, delta > 0)
 	if word {
-		offset = wordBoundary([]rune(e.document.PlainText()), e.caret, delta > 0)
+		offset = wordBoundary(segmentText(e.document.PlainText()), e.caret, delta > 0)
 	}
 	e.setCaret(offset, extend)
 }
@@ -989,8 +1013,14 @@ func richTextAdvances(text string, width float64, marks RichTextMark, measure fu
 }
 
 func (e *RichTextEditor) selectionAt(x, y float64) int {
+	_, offset := e.lineOffsetAt(x, y)
+	return offset
+}
+
+// lineOffsetAt returns the laid out line at y and the caret offset nearest x on it.
+func (e *RichTextEditor) lineOffsetAt(x, y float64) (richTextLine, int) {
 	if e.layout == nil || len(e.layout.lines) == 0 {
-		return 0
+		return richTextLine{}, 0
 	}
 	lines := e.layout.lines
 	index := len(lines) - 1
@@ -1000,7 +1030,7 @@ func (e *RichTextEditor) selectionAt(x, y float64) int {
 			break
 		}
 	}
-	return e.snapOffset(richTextLineOffsetAtX(lines[index], x), false)
+	return lines[index], e.snapOffset(richTextLineOffsetAtX(lines[index], x), false)
 }
 
 func richTextNearestBoundary(advances []float64, x float64) int {
@@ -1112,6 +1142,7 @@ func (e *RichTextEditor) componentPointer(ui *UI, w *Widget, phase pointerPhase,
 		}
 		e.pressed, e.dragging = true, false
 		e.pressX, e.pressY = lx, ly
+		e.unit = textUnitDrag{}
 		return false
 	case pointerMove:
 		if !e.pressed {
@@ -1124,14 +1155,14 @@ func (e *RichTextEditor) componentPointer(ui *UI, w *Widget, phase pointerPhase,
 			}
 			e.dragging = true
 		}
-		e.caret = e.selectionAt(lx, ly)
+		e.dragTo(lx, ly)
 		e.typingMarks = e.marksAt(e.caret)
 		e.typingAttributes = e.attributesAtCaret(e.caret)
 		e.hasGoal = false
 		return true
 	case pointerUp:
 		if e.dragging {
-			e.caret = e.selectionAt(lx, ly)
+			e.dragTo(lx, ly)
 			e.typingMarks = e.marksAt(e.caret)
 			e.typingAttributes = e.attributesAtCaret(e.caret)
 			e.pressed, e.dragging = false, false
@@ -1141,6 +1172,16 @@ func (e *RichTextEditor) componentPointer(ui *UI, w *Widget, phase pointerPhase,
 		e.pressed, e.dragging = false, false
 	}
 	return false
+}
+
+// dragTo extends the selection to (x, y), by the unit the press selected.
+func (e *RichTextEditor) dragTo(x, y float64) {
+	if e.unit.id == "" {
+		e.caret = e.selectionAt(x, y)
+		return
+	}
+	e.anchor, e.caret = e.unit.selection(e.unitAt(x, y, e.unit.paragraph))
+	e.clampSelection() // the document may have been replaced since the press
 }
 
 func (e *RichTextEditor) pointer(event PointerEvent) bool {
@@ -1164,9 +1205,16 @@ func (e *RichTextEditor) pointer(event PointerEvent) bool {
 				return e.ToggleTask(line.block)
 			}
 		}
-		if event.Modifiers.Shift {
+		// The click count is read even for a shift-click, so one breaks a run.
+		clicks := e.ui.textClickCount(e.content, event.X, event.Y)
+		switch {
+		case event.Modifiers.Shift:
 			e.caret = offset
-		} else {
+		case clicks >= 2:
+			e.unit = textUnitDrag{id: e.content.ID, paragraph: clicks > 2}
+			e.unit.start, e.unit.end = e.unitAt(event.X, event.Y, e.unit.paragraph)
+			e.anchor, e.caret = e.unit.start, e.unit.end
+		default:
 			e.anchor, e.caret = offset, offset
 		}
 		e.typingMarks = e.marksAt(e.caret)
@@ -1237,6 +1285,18 @@ func (e *RichTextEditor) key(ui *UI, w *Widget, key Key, mods Modifiers) bool {
 			return true
 		case KeyHome, KeyEnd:
 			e.moveLineEdge(key == KeyEnd, true, mods.Shift)
+			return true
+		case KeyBackspace, KeyDelete:
+			// Ctrl deletes a word; Meta alone deletes to the line's edge, as in
+			// a plain text field.
+			switch {
+			case !mods.Control:
+				e.deleteToLineEdge(key == KeyDelete)
+			case key == KeyDelete:
+				e.deleteForward(true)
+			default:
+				e.deleteBackward(true)
+			}
 			return true
 		case KeyB:
 			e.ToggleBold()

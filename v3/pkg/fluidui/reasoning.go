@@ -357,10 +357,7 @@ func reasoningPreview(source string) string {
 	}
 	blocks(parseMarkdown(source).blocks)
 	preview := strings.Join(strings.Fields(b.String()), " ")
-	if utf8.RuneCountInString(preview) > reasoningPreviewRunes {
-		preview = string([]rune(preview)[:reasoningPreviewRunes])
-	}
-	return preview
+	return graphemePrefix(preview, reasoningPreviewRunes)
 }
 
 // paintAgentRowHeader shows a timeline row's hover and keyboard focus, as a

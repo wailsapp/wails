@@ -241,7 +241,9 @@ func (ui *UI) KeyDownWithModifiers(key Key, modifiers Modifiers) error {
 	if ui.carouselKey(key) {
 		return nil
 	}
-	if key == KeyEnter || key == KeySpace {
+	// Focus can outlast what made a widget a control, as when an Item loses its
+	// callback. What takes no input is not clicked.
+	if (key == KeyEnter || key == KeySpace) && w.acceptsInput() {
 		ui.dismissTooltip(w)
 		ui.activate(w)
 	}
@@ -326,6 +328,9 @@ func (ui *UI) setSlider(w *Widget, value float64) {
 
 func (ui *UI) sliderKey(w *Widget, key Key) {
 	value := w.Value
+	if math.IsNaN(value) {
+		value = w.Min
+	}
 	switch key {
 	case KeyLeft, KeyDown:
 		value -= w.Step

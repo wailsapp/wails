@@ -15,7 +15,7 @@ func notificationNames(before, after fluidui.AccessibilityNode) []string {
 	if before.Name != after.Name || before.Description != after.Description {
 		names = append(names, "AXTitleChanged")
 	}
-	if before.Expanded != after.Expanded || before.Busy != after.Busy || before.ValueText != after.ValueText || before.Checked != after.Checked || before.Pressed != after.Pressed || !sameRange(before.Range, after.Range) || (after.Role == fluidui.AccessibilityText && before.Name != after.Name) {
+	if before.Expanded != after.Expanded || before.Busy != after.Busy || before.ValueText != after.ValueText || before.Checked != after.Checked || before.Pressed != after.Pressed || !sameRange(before.Range, after.Range) || (after.Role == fluidui.AccessibilityText && before.Name != after.Name) || (after.Role == fluidui.AccessibilityHeading && before.Level != after.Level) {
 		names = append(names, "AXValueChanged")
 	}
 	if before.Text != nil && after.Text != nil {

@@ -28,7 +28,7 @@ func paintDial(r *Renderer, w *Widget, s ControlState) {
 	ring := Rect{X: cx - size/2 + 2, Y: cy - size/2 + 2, W: size - 4, H: size - 4}
 	f := 0.
 	if w.Max > w.Min {
-		f = max(0, min(1, (w.Value-w.Min)/(w.Max-w.Min)))
+		f = unitFraction((w.Value - w.Min) / (w.Max - w.Min))
 	}
 	if s.Focused {
 		r.Border(ring.Inset(-2), size/2, 2, r.Theme.Ring)

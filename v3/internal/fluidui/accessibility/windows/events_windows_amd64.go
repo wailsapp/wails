@@ -55,6 +55,7 @@ func (n *nativeAdapter) changes(before, after *snapshot) []notification {
 			{30152, old.PositionInSet != now.PositionInSet},
 			{30153, old.SetSize != now.SetSize},
 			{30154, old.Level != now.Level},
+			{30173, headingLevel(old) != headingLevel(now)},
 		}
 		for _, p := range properties {
 			if p.changed {

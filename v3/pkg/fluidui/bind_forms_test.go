@@ -144,12 +144,8 @@ func TestATimePickerHoldsATime(t *testing.T) {
 		t.Fatalf("a step wrote %q", at.Get())
 	}
 	at.Set("not a time")
-	var refused *ActionError
-	view.OnActionError = func(failure *ActionError) bool { refused = failure; return true }
-	view.Flush()
-	if refused == nil {
-		t.Fatal("a value that is not a time passed silently")
-	}
+	refused := hearFailures(view)
+	drain(t, view, func() bool { return len(refused) > 0 }) // a value that is not a time is reported
 }
 
 func TestAMenuWritesWhatIsPicked(t *testing.T) {
@@ -198,13 +194,9 @@ func TestAColorPickerBinds(t *testing.T) {
 	if tint.Get() != "#445566" {
 		t.Fatalf("a change wrote %q", tint.Get())
 	}
-	var refused *ActionError
-	view.OnActionError = func(failure *ActionError) bool { refused = failure; return true }
+	refused := hearFailures(view)
 	tint.Set("blue-ish")
-	view.Flush()
-	if refused == nil {
-		t.Fatal("a value that is not a colour passed silently")
-	}
+	drain(t, view, func() bool { return len(refused) > 0 }) // a value that is not a colour is reported
 	unbind()
 	if len(tint.watchers) != 0 {
 		t.Fatalf("%d watchers", len(tint.watchers))

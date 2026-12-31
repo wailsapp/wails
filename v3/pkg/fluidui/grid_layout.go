@@ -204,7 +204,7 @@ func (ui *UI) gridBaselineContributions(w *Widget, items []gridItem, xs, ys []fl
 	ascent, descent := make([]float64, len(ys)), make([]float64, len(ys))
 	for _, it := range items {
 		is := flexStyle(it.w)
-		if it.rows != 1 || alignment(is, s) != AlignBaseline || is.AutoMargin&(AutoTop|AutoBottom) != 0 {
+		if it.rows != 1 || alignment(&is, &s) != AlignBaseline || is.AutoMargin&(AutoTop|AutoBottom) != 0 {
 			continue
 		}
 		before := it.w.Bounds
@@ -282,7 +282,7 @@ func (ui *UI) placeGridItem(it gridItem, cell Rect, parent FlexStyle, grid *Grid
 	if xAlign == AlignAuto {
 		xAlign = AlignStretch
 	}
-	yAlign := alignment(s, parent)
+	yAlign := alignment(&s, &parent)
 	width, height := ui.intrinsic(w, cell.W, cell.H)
 	if s.Width.Unit == AutoLength && xAlign == AlignStretch && s.AutoMargin&(AutoLeft|AutoRight) == 0 {
 		width = dimensionLimit(cell.W-m.Left-m.Right, s.MinWidth, s.MaxWidth, cell.W)
@@ -332,7 +332,7 @@ func (ui *UI) layoutGrid(w *Widget) {
 		if ui.skipLayout(child) {
 			continue
 		}
-		if flexStyle(child).Position == Absolute || isOverlay(child) {
+		if absolutelyPositioned(child) || isOverlay(child) {
 			ui.placeAbsolute(child, w)
 		}
 		if isFlexContainer(child) {
@@ -348,7 +348,7 @@ func (ui *UI) alignGridBaselines(items []gridItem, rows []float64, style FlexSty
 	values := make([]float64, len(items))
 	for i, it := range items {
 		s := flexStyle(it.w)
-		if alignment(s, style) != AlignBaseline || s.AutoMargin&(AutoTop|AutoBottom) != 0 {
+		if alignment(&s, &style) != AlignBaseline || s.AutoMargin&(AutoTop|AutoBottom) != 0 {
 			continue
 		}
 		values[i] = ui.widgetBaseline(it.w, it.w.Bounds.W, it.w.Bounds.H)
@@ -356,7 +356,7 @@ func (ui *UI) alignGridBaselines(items []gridItem, rows []float64, style FlexSty
 	}
 	for i, it := range items {
 		s := flexStyle(it.w)
-		if alignment(s, style) == AlignBaseline && s.AutoMargin&(AutoTop|AutoBottom) == 0 {
+		if alignment(&s, &style) == AlignBaseline && s.AutoMargin&(AutoTop|AutoBottom) == 0 {
 			it.w.Bounds.Y = rows[it.row] + baselines[it.row] - values[i]
 		}
 	}

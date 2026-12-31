@@ -2,6 +2,7 @@ package borealis
 
 import (
 	"image/color"
+	"math"
 
 	"github.com/wailsapp/wails/v3/internal/fluidui/skinkit"
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
@@ -244,6 +245,10 @@ func paintSlider(r *fluidui.Renderer, w *fluidui.Widget, s fluidui.ControlState)
 	fraction := 0.
 	if w.Max > w.Min {
 		fraction = max(0, min(1, (w.Value-w.Min)/(w.Max-w.Min)))
+	}
+	// The value may have become NaN since the slider was added.
+	if math.IsNaN(fraction) {
+		fraction = 0
 	}
 	well := Mix(t.Input, t.Background, .45)
 	r.Fill(track, 2, well)

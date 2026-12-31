@@ -3,6 +3,7 @@ package fluidui
 import (
 	"errors"
 	"fmt"
+	"sort"
 	"strings"
 	"unicode"
 )
@@ -505,7 +506,7 @@ func (ui *UI) moveTextCaret(w *Widget, key Key, modifiers Modifiers) int {
 			return ui.textEditHomeEnd(w, key == KeyRight)
 		}
 		if modifiers.Control || modifiers.Alt {
-			next := wordBoundary(text, w.cursor, key == KeyRight)
+			next := wordBoundary(textBoundariesFor(w), w.cursor, key == KeyRight)
 			return textCaretStop(w, next, key == KeyRight)
 		}
 		if key == KeyLeft {
@@ -546,7 +547,7 @@ func (ui *UI) deleteText(w *Widget, key Key, modifiers Modifiers) {
 		if modifiers.Meta && !modifiers.Control {
 			target = ui.textEditHomeEnd(w, key == KeyDelete)
 		} else if modifiers.Control || modifiers.Alt {
-			target = wordBoundary(text, w.cursor, key == KeyDelete)
+			target = wordBoundary(textBoundariesFor(w), w.cursor, key == KeyDelete)
 		} else if key == KeyBackspace {
 			target, end = textBackspaceRange(w)
 		} else {
@@ -561,38 +562,113 @@ func (ui *UI) deleteText(w *Widget, key Key, modifiers Modifiers) {
 }
 
 // wordBoundary groups letters/numbers/marks (including Unicode words), spaces,
-// and punctuation separately. Offsets remain runes, not UTF-8 bytes.
-func wordBoundary(text []rune, at int, forward bool) int {
+// and punctuation separately. Chinese and Japanese have no spaces between
+// words, so each Han ideograph is a word, as Unicode's default word boundaries
+// have it, and runs of hiragana and of katakana are words. It steps over whole
+// graphemes, each of the class of its first rune, so the variation selector of
+// an emoji does not count as a letter. Offsets remain runes, not UTF-8 bytes;
+// one inside a grapheme counts the whole grapheme.
+func wordBoundary(b *textBoundaries, at int, forward bool) int {
+	stops := b.stops
+	at = max(0, min(len(b.runes), at))
+	i := sort.SearchInts(stops, at)
+	space := func(i int) bool { return unicode.IsSpace(b.runes[stops[i]]) }
+	last := len(stops) - 1
 	if forward {
-		if at < len(text) && !unicode.IsSpace(text[at]) {
-			class := wordClass(text[at])
-			for at < len(text) && wordClass(text[at]) == class {
-				at++
+		if stops[i] != at {
+			i--
+		}
+		if i < last && !space(i) {
+			for i++; i < last && wordJoins(b, i); {
+				i++
 			}
 		}
-		for at < len(text) && unicode.IsSpace(text[at]) {
-			at++
+		for i < last && space(i) {
+			i++
 		}
-		return at
+		return stops[i]
 	}
-	for at > 0 && unicode.IsSpace(text[at-1]) {
-		at--
+	for i > 0 && space(i-1) {
+		i--
 	}
-	if at > 0 {
-		class := wordClass(text[at-1])
-		for at > 0 && wordClass(text[at-1]) == class {
-			at--
+	if i > 0 {
+		for i--; i > 0 && wordJoins(b, i); {
+			i--
 		}
 	}
-	return at
+	return stops[i]
 }
+
+// wordRange returns the word, run of spaces or run of punctuation that holds
+// the grapheme starting at rune at, which is inside the text. It does not cross
+// lines.
+func wordRange(b *textBoundaries, at int) (start, end int) {
+	newline := func(i int) bool { r := b.runes[b.stops[i]]; return r == '\n' || r == '\r' }
+	joins := func(i int) bool { return wordJoins(b, i) && !newline(i) && !newline(i-1) }
+	i := sort.SearchInts(b.stops, at)
+	first, last := i, i+1
+	for first > 0 && joins(first) {
+		first--
+	}
+	for last < len(b.stops)-1 && joins(last) {
+		last++
+	}
+	return b.stops[first], b.stops[last]
+}
+
+// graphemeClass is the class of grapheme i. A mark that lengthens or repeats a
+// kana or an ideograph takes the class of what it follows.
+func graphemeClass(b *textBoundaries, i int) int {
+	first := func(i int) rune { return b.runes[b.stops[i]] }
+	for j := i; j >= 0 && wordExtender(first(j)); j-- {
+		if j > 0 && !wordExtender(first(j-1)) {
+			if c := wordClass(first(j - 1)); c >= wordHan {
+				return c
+			}
+		}
+	}
+	return wordClass(first(i))
+}
+
+// wordJoins reports whether grapheme i is part of the same word as the one
+// before.
+func wordJoins(b *textBoundaries, i int) bool {
+	c := graphemeClass(b, i)
+	return c == graphemeClass(b, i-1) && (c != wordHan || wordExtender(b.runes[b.stops[i]]))
+}
+
+// The classes of wordClass. Those from wordHan up are of scripts written
+// without spaces between words.
+const (
+	wordSpace = iota
+	wordLetters
+	wordPunctuation
+	wordHan
+	wordHiragana
+	wordKatakana
+)
 
 func wordClass(r rune) int {
 	if unicode.IsSpace(r) {
-		return 0
+		return wordSpace
 	}
 	if unicode.IsLetter(r) || unicode.IsNumber(r) || unicode.IsMark(r) || r == '_' {
-		return 1
+		switch {
+		case unicode.Is(unicode.Han, r):
+			return wordHan
+		case unicode.Is(unicode.Hiragana, r):
+			return wordHiragana
+		case unicode.Is(unicode.Katakana, r):
+			return wordKatakana
+		}
+		return wordLetters
 	}
-	return 2
+	return wordPunctuation
+}
+
+// wordExtender reports whether r continues the kana or ideograph before it: the
+// long vowel marks, which Unicode gives no script, and the ideographic
+// iteration mark, as in 人々.
+func wordExtender(r rune) bool {
+	return r == 'ー' || r == 'ｰ' || r == '々'
 }

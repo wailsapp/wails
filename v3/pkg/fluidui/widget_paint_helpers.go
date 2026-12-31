@@ -33,17 +33,10 @@ func fitText(r *Renderer, text string, width, size float64, weight int) string {
 	if measured, _ := r.Measure("…", size, weight); measured > width {
 		return ""
 	}
-	runes := []rune(text)
-	lo, hi := 0, len(runes)
-	for lo < hi {
-		mid := (lo + hi + 1) / 2
-		if measured, _ := r.Measure(string(runes[:mid])+"…", size, weight); measured <= width {
-			lo = mid
-		} else {
-			hi = mid - 1
-		}
-	}
-	return string(runes[:lo]) + "…"
+	return longestPrefix(text, func(prefix string) bool {
+		measured, _ := r.Measure(prefix+"…", size, weight)
+		return measured <= width
+	}) + "…"
 }
 
 // paintControlBody draws a PartControlBody: the skin's material when it has one, a flat

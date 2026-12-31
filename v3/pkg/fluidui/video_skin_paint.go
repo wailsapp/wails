@@ -37,7 +37,7 @@ func (v *Video) paintSkinSlider(r *Renderer, w *Widget, s ControlState) bool {
 	r.controlFocus(b, 8, s.State, videoWhite, func() {
 		track := Rect{X: b.X + 8, Y: b.Y + (b.H-4)/2, W: max(0, b.W-16), H: 4}
 		r.Fill(track, 2, color.NRGBA{R: 255, G: 255, B: 255, A: 60})
-		progress := min(1, max(0, (w.Value-w.Min)/(w.Max-w.Min)))
+		progress := unitFraction((w.Value - w.Min) / (w.Max - w.Min))
 		filled := track
 		filled.W *= progress
 		r.Fill(filled, 2, videoWhite)
@@ -73,13 +73,19 @@ func (v *Video) paintSkinOverlay(r *Renderer, b Rect) {
 		r.Text(Rect{X: b.X + b.W/2 - 66, Y: b.Y + b.H/2 - 20, W: 132, H: 40}, "Buffering…", 14, 500, videoWhite, true)
 	}
 	if v.captionText != "" {
-		lines := videoCaptionLines(r, v.captionText, max(40, b.W-64), max(14, min(22, b.W/32)))
 		size := max(14, min(22, b.W/32))
+		// A caption is painted every frame it shows, so it is wrapped only when
+		// something that changes its lines does.
+		key := typographyWrapKey{text: v.captionText, width: max(40, b.W-64), size: size, scale: r.scale * r.TextScale(), renderer: r, font: r.Font + "\x00" + r.fontFile}
+		lines := v.captionWrap.lines(key, func() []string {
+			return videoCaptionLines(r, key.text, key.width, size)
+		})
 		lineHeight := size * 1.45
 		bottom := b.Y + b.H - 24
 		if v.skinVisible {
 			bottom -= 76
 		}
+		lines = videoCaptionFit(lines, bottom-b.Y, lineHeight)
 		for i, line := range lines {
 			width, _ := r.Measure(line, size, 500)
 			box := Rect{X: b.X + (b.W-min(width+20, b.W-24))/2, Y: bottom - float64(len(lines)-i)*lineHeight, W: min(width+20, b.W-24), H: lineHeight}
@@ -115,26 +121,18 @@ func (v *Video) paintSkinOverlay(r *Renderer, b Rect) {
 func videoCaptionLines(r *Renderer, text string, width, size float64) []string {
 	var lines []string
 	for _, paragraph := range strings.Split(text, "\n") {
-		line := ""
-		for _, word := range strings.Fields(paragraph) {
-			candidate := word
-			if line != "" {
-				candidate = line + " " + word
-			}
-			w, _ := r.Measure(candidate, size, 500)
-			if w > width && line != "" {
-				lines = append(lines, line)
-				line = word
-			} else {
-				line = candidate
-			}
+		measure := func(line string) float64 { w, _ := r.Measure(line, size, 500); return w }
+		for _, line := range overlayTextLines(paragraph, width, measure) {
+			lines = append(lines, strings.TrimRight(line, " "))
 		}
-		if line != "" {
-			lines = append(lines, line)
-		}
-	}
-	if len(lines) > 3 {
-		lines = lines[len(lines)-3:]
 	}
 	return lines
+}
+
+// videoCaptionFit returns the lines that fit in room above the caption's bottom
+// edge. A picture too short for three lines still shows three, and any lines
+// that do not fit are taken from the start, so the newest cue stays readable.
+func videoCaptionFit(lines []string, room, lineHeight float64) []string {
+	most := max(3, int(room/lineHeight))
+	return lines[max(0, len(lines)-most):]
 }
