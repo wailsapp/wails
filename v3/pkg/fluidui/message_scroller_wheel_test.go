@@ -132,3 +132,44 @@ func TestMessageScrollerScrollsPastAnEdgeThatMovedAway(t *testing.T) {
 		})
 	}
 }
+
+// TestMessageScrollerKeepsTheRestOfAScrollWhenHistoryIsRemoved removes an old message while the
+// wheel scrolls down close to the end, where the shorter list no longer reaches as far.
+func TestMessageScrollerKeepsTheRestOfAScrollWhenHistoryIsRemoved(t *testing.T) {
+	for _, test := range []struct{ offset, turn float64 }{{3700, 100}, {3700, 200}, {3900, 50}} {
+		ui := NewUI()
+		var messages []Element
+		for i := range 40 {
+			messages = append(messages, FlexColumn().ID(fmt.Sprintf("m%d", i)).Height(Px(100)))
+		}
+		s, err := ui.AddMessageScroller(MessageScrollerOptions{ID: "list", Flex: &FlexStyle{Width: Percent(100), Height: Percent(100)}, Messages: messages})
+		if err != nil {
+			t.Fatal(err)
+		}
+		layout := func() {
+			t.Helper()
+			if err := ui.Layout(Rect{W: 400, H: 500}); err != nil {
+				t.Fatal(err)
+			}
+		}
+		layout()
+		if err := ui.ScrollTo("list::viewport", 0, test.offset); err != nil {
+			t.Fatal(err)
+		}
+		layout()
+		ui.Wheel(200, 200, 0, test.turn)
+		ui.StepScroll(1. / 60)
+		left := func() float64 { return s.viewport.scrollMotion.y.target - s.viewport.ScrollY }
+		rest, speed := left(), s.viewport.scrollMotion.y.velocity
+		if rest <= 0 || speed <= 0 {
+			t.Fatalf("from %v, the wheel does not scroll: %v pixels left at %v", test.offset, rest, speed)
+		}
+		if err := ui.Remove("m0"); err != nil {
+			t.Fatal(err)
+		}
+		layout()
+		if now := s.viewport.scrollMotion.y.velocity; math.Abs(left()-rest) > 0.01 || now != speed {
+			t.Errorf("from %v by %v: %v pixels left at %v, and %v at %v before", test.offset, test.turn, left(), now, rest, speed)
+		}
+	}
+}

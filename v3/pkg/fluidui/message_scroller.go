@@ -53,10 +53,14 @@ type MessageScroller struct {
 	target, anchor string
 	anchorY        float64
 	savedOffset    ScrollOffset
-	threshold      float64
-	unseen         int
-	onChange       func(MessageScrollerState)
-	lastState      MessageScrollerState
+	// before and beforeAxis are the vertical offset and motion ahead of the layout, which
+	// clamps them.
+	before     float64
+	beforeAxis scrollAxis
+	threshold  float64
+	unseen     int
+	onChange   func(MessageScrollerState)
+	lastState  MessageScrollerState
 }
 
 func (ui *UI) AddMessageScroller(options MessageScrollerOptions) (*MessageScroller, error) {
@@ -225,6 +229,10 @@ func (s *MessageScroller) beforeLayout() {
 	// Ignore clamping Scroll events from the enclosing layout pass. A viewport
 	// resize must not be mistaken for the reader explicitly returning to tail.
 	s.inLayout = true
+	s.before, s.beforeAxis = s.viewport.ScrollY, scrollAxis{}
+	if m := s.viewport.scrollMotion; m != nil {
+		s.beforeAxis = m.y
+	}
 	if !s.pending {
 		s.captureAnchor()
 	}
@@ -291,17 +299,28 @@ func (s *MessageScroller) scrollTo(x, y float64) {
 func (s *MessageScroller) keepPlace(y float64) {
 	w, limits := s.viewport, s.ui.scrollLimits(s.viewport)
 	previous := ScrollOffset{w.ScrollX, w.ScrollY}
-	if y = clamp(y, 0, limits.Y); math.Abs(y-previous.Y) >= 0.5 {
-		w.ScrollY = y
+	from, axis := s.before, s.beforeAxis
+	m := w.scrollMotion
+	// Layout has clamped both to the new content already. If that does not explain where
+	// they are, a layout callback scrolled.
+	if w.ScrollY != clamp(from, 0, limits.Y) || m != nil && m.y.target != clamp(axis.target, 0, limits.Y) {
+		from = w.ScrollY
+		if m != nil {
+			axis = m.y
+		}
 	}
-	if m := w.scrollMotion; m != nil {
-		a := &m.y
-		a.target += w.ScrollY - previous.Y
-		if a.over < 0 && a.target >= 0.5 || a.over > 0 && a.target <= limits.Y-0.5 {
-			w.ScrollY = clamp(w.ScrollY+a.over, 0, limits.Y)
-			*a = scrollAxis{target: a.target + a.over, velocity: a.velocity}
+	if y = clamp(y, 0, limits.Y); math.Abs(y-from) < 0.5 {
+		y = clamp(from, 0, limits.Y)
+	}
+	w.ScrollY = y
+	if m != nil {
+		axis.target += y - from
+		if axis.over < 0 && axis.target >= 0.5 || axis.over > 0 && axis.target <= limits.Y-0.5 {
+			w.ScrollY = clamp(y+axis.over, 0, limits.Y)
+			axis = scrollAxis{target: axis.target + axis.over, velocity: axis.velocity}
 			m.refreshing = false
 		}
+		m.y = axis
 	}
 	s.ui.clampScroll(w)
 	s.ui.publishScroll(w, previous)
