@@ -32,8 +32,8 @@ A URL passed to the operating system's handler can start a program, whichever on
 - Nil or empty means `http`, `https` and `mailto`.
 - A non-empty list **replaces** the default. To add a scheme, list the defaults too. An application can also narrow the list, for example to `https` only.
 - Entries are compared without regard to case. A trailing `:` or `://` is ignored, so `tel`, `tel:` and `TEL` are the same.
-- `javascript`, `data`, `file`, `ftp` and an empty scheme are refused even if listed. They are refused today, and this option does not widen that.
-- The other checks are unchanged and apply to every scheme: control characters, dangerous Unicode, shell metacharacters, and a host for `http` and `https`.
+- No scheme is permanently blocked. `javascript`, `data`, `file` and `ftp`, which are refused today, are not in the default list but are allowed if the application lists them. A URL with no scheme is always refused.
+- The other checks are unchanged and apply to every scheme, listed or not: control characters, dangerous Unicode, shell metacharacters, and a host for `http` and `https`.
 - `ValidateAndSanitizeURL(rawURL)` keeps its signature and applies the default list. The runtime message processor applies the application's list.
 - `app.Browser.OpenURL` in Go is not restricted. Go code is part of the application and already decides what to run.
 - The English documentation for `Browser.OpenURL` describes the default and the option.
@@ -77,11 +77,13 @@ The option itself is additive. The change in behaviour comes from the default: f
 
 The default reduces what script in the webview can start. Each scheme an application adds gives that script access to whatever program handles it on the user's machine, so applications should add only the schemes they use. The option is set in Go and cannot be changed from the frontend.
 
-The shell metacharacter check also applies to added schemes, so some valid URLs are refused, for example a `tel:` URL containing `;`.
+Listing `javascript`, `data`, `file` or `ftp` goes further than what is possible today. In particular, `file` lets script in the webview open any local file with its registered program, which can run an executable on some systems. The documentation will say so.
+
+The shell metacharacter check also applies to added schemes, so some valid URLs are refused even when the scheme is listed: a `tel:` URL containing `;`, a `file:` URL with a space written literally rather than as `%20`, or a `data:` URL with a `;base64` marker or literal `<` and `>`. Relaxing that check is not part of this proposal.
 
 ## Test Plan
 
-- Table tests for the default list, a replaced list, case and trailing-colon handling, and the always-refused schemes.
+- Table tests for the default list, a replaced list, case and trailing-colon handling, opting in to `javascript`, `data`, `file` and `ftp`, and a URL with no scheme.
 - Runtime call tests showing that a configured scheme is accepted and an unlisted one is refused.
 - The existing URL validator snapshots, updated for the new default.
 
