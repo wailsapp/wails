@@ -23,10 +23,18 @@ func startsOldProgramPath(entry []byte, binaryName string) bool {
 	if !bytes.Equal(entry, withCurrentProgramPath(entry, binaryName)) {
 		return true
 	}
-	// A quoted program that is still here is another one, whose name has a space.
-	quoted := regexp.MustCompile(`(?m)^(Exec[ \t]*=[ \t]*)"[^"\n]*"`)
-	entry = quoted.ReplaceAll(entry, []byte("${1}"))
-	argument := regexp.MustCompile(`(?m)^Exec[ \t]*=(?:.*[\s"'=;])?/usr/local/bin/` + regexp.QuoteMeta(binaryName) + `(?:[\s"';]|$)`)
+	// In quotes, a space is part of the argument, except in the command of a shell.
+	path := "/usr/local/bin/" + regexp.QuoteMeta(binaryName)
+	quoted := regexp.MustCompile(`([ \t]-[a-z]*c[ \t]+)?"((?:[^"\\\n]|\\+[^\\\n])*)"`)
+	same := regexp.MustCompile(`^(?:.*=)?` + path + `$`)
+	entry = quoted.ReplaceAllFunc(entry, func(match []byte) []byte {
+		parts := quoted.FindSubmatch(match)
+		if len(parts[1]) > 0 || same.Match(parts[2]) {
+			return append([]byte(" "), bytes.ReplaceAll(parts[2], []byte(`"`), []byte(" "))...)
+		}
+		return []byte(" ")
+	})
+	argument := regexp.MustCompile(`(?m)^Exec[ \t]*=(?:.*[\s"'=;])?` + path + `(?:[\s"';\\]|$)`)
 	return argument.Match(entry)
 }
 

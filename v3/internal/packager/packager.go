@@ -12,8 +12,9 @@ import (
 	_ "github.com/goreleaser/nfpm/v2/apk"  // Register APK packager
 	_ "github.com/goreleaser/nfpm/v2/arch" // Register Arch Linux packager
 	_ "github.com/goreleaser/nfpm/v2/deb"  // Register DEB packager
-	_ "github.com/goreleaser/nfpm/v2/ipk"  // Register IPK packager
-	_ "github.com/goreleaser/nfpm/v2/rpm"  // Register RPM packager
+	"github.com/goreleaser/nfpm/v2/files"
+	_ "github.com/goreleaser/nfpm/v2/ipk" // Register IPK packager
+	_ "github.com/goreleaser/nfpm/v2/rpm" // Register RPM packager
 )
 
 // PackageType represents supported package formats
@@ -123,11 +124,14 @@ func Contents(pkgType PackageType, configPath string) (map[string]string, error)
 	if err != nil {
 		return nil, fmt.Errorf("error getting packager info: %w", err)
 	}
-	contents := make(map[string]string, len(info.Contents))
-	for _, entry := range info.Contents {
-		if entry.Packager == "" || entry.Packager == string(pkgType) {
-			contents[entry.Destination] = entry.Source
-		}
+	// This resolves globs, trees and destinations that are a directory.
+	prepared, err := files.PrepareForPackager(info.Contents, info.Umask, string(pkgType), info.DisableGlobbing, info.MTime)
+	if err != nil {
+		return nil, fmt.Errorf("error preparing package contents: %w", err)
+	}
+	contents := make(map[string]string, len(prepared))
+	for _, entry := range prepared {
+		contents[entry.Destination] = entry.Source
 	}
 	return contents, nil
 }

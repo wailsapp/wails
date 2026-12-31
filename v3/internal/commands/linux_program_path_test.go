@@ -18,16 +18,20 @@ func TestOldProgramPathNotices(t *testing.T) {
 		command string
 		warn    bool
 	}{
-		"env":                  {"Exec=/usr/bin/env MODE=desktop /usr/local/bin/example %u", true},
-		"shell":                {`Exec=sh -c "/usr/local/bin/example --quiet"`, true},
-		"quoted shell":         {`Exec="/bin/sh" -c "/usr/local/bin/example"`, true},
-		"updated by packaging": {"Exec=/usr/local/bin/example %u", false},
-		"new path":             {"Exec=env MODE=desktop /usr/bin/example %u", false},
-		"another program":      {"Exec=env /usr/local/bin/example-launcher", false},
-		"a name with a space":  {`Exec="/usr/local/bin/example helper" %u`, false},
-		"another directory":    {"Exec=env /opt/usr/local/bin/example", false},
-		"comment":              {"# Exec=env /usr/local/bin/example\nExec=example", false},
-		"TryExec with a space": {"TryExec=/usr/local/bin/example helper\nExec=example", false},
+		"env":                   {"Exec=/usr/bin/env MODE=desktop /usr/local/bin/example %u", true},
+		"shell":                 {`Exec=sh -c "/usr/local/bin/example --quiet"`, true},
+		"quoted shell":          {`Exec="/bin/sh" -c "/usr/local/bin/example"`, true},
+		"updated by packaging":  {"Exec=/usr/local/bin/example %u", false},
+		"new path":              {"Exec=env MODE=desktop /usr/bin/example %u", false},
+		"another program":       {"Exec=env /usr/local/bin/example-launcher", false},
+		"a name with a space":   {`Exec="/usr/local/bin/example helper" %u`, false},
+		"env and a space":       {`Exec=env "/usr/local/bin/example helper" %u`, false},
+		"env and quotes":        {`Exec=env "/usr/local/bin/example" %u`, true},
+		"quotes in a shell":     {`Exec=sh -c "exec \\"/usr/local/bin/example\\" --quiet"`, true},
+		"one escape in a shell": {`Exec=sh -c "exec \"/usr/local/bin/example\" --quiet"`, true},
+		"another directory":     {"Exec=env /opt/usr/local/bin/example", false},
+		"comment":               {"# Exec=env /usr/local/bin/example\nExec=example", false},
+		"TryExec with a space":  {"TryExec=/usr/local/bin/example helper\nExec=example", false},
 	} {
 		t.Run(name, func(t *testing.T) {
 			handler, spec := linuxPackageFixture(t)
@@ -60,12 +64,14 @@ func TestOldProgramPathNotices(t *testing.T) {
 
 func TestToolPackageWarnsAboutOldProgramPath(t *testing.T) {
 	for name, test := range map[string]struct {
-		directory, command string
-		warn               bool
+		destination, command string
+		warn                 bool
 	}{
-		"custom EXEC":   {"/usr/bin", "/usr/local/bin/example --flag", true},
-		"default EXEC":  {"/usr/bin", "example", false},
-		"old nfpm.yaml": {"/usr/local/bin", "/usr/local/bin/example", false},
+		"custom EXEC":      {"/usr/bin/example", "/usr/local/bin/example --flag", true},
+		"default EXEC":     {"/usr/bin/example", "example", false},
+		"old nfpm.yaml":    {"/usr/local/bin/example", "/usr/local/bin/example", false},
+		"into a directory": {"/usr/bin/", "/usr/local/bin/example", true},
+		"old directory":    {"/usr/local/bin/", "/usr/local/bin/example", false},
 	} {
 		t.Run(name, func(t *testing.T) {
 			dir := t.TempDir()
@@ -74,7 +80,7 @@ func TestToolPackageWarnsAboutOldProgramPath(t *testing.T) {
 				"example":         "program",
 				"example.desktop": "[Desktop Entry]\nExec=" + test.command + "\n",
 				"nfpm.yaml": "name: example\narch: amd64\nversion: 1.0.0\nmaintainer: Me <me@example.com>\ncontents:\n" +
-					"  - {src: ./example, dst: " + test.directory + "/example}\n" +
+					"  - {src: ./example, dst: " + test.destination + "}\n" +
 					"  - {src: ./example.desktop, dst: /usr/share/applications/example.desktop}\n",
 			} {
 				if err := os.WriteFile(file, []byte(data), 0o644); err != nil {
