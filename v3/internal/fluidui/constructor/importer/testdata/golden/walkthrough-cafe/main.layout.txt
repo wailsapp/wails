@@ -1,0 +1,41 @@
+page flex "" (laid out)
+  data-booking flex "" (hidden)
+  data-order-line flex "" (hidden)
+  data-order flex "" (hidden)
+  heading custom "Café" (laid out)
+  table_1-group flex "" (laid out)
+    table_1-heading custom "Today's bookings" (laid out)
+    table_1 flex "" (laid out) shows "guest | phone | party_size | table | starts_at | status | No data"
+  table_2-group flex "" (laid out)
+    table_2-heading custom "No-show bookings" (laid out)
+    table_2 flex "" (laid out) shows "guest | phone | party_size | table | starts_at | status | Alan Turing | 07700 900003 | 2 | Table 1 | 16 Mar 2026, 11:00…"
+  table_3-group flex "" (laid out)
+    table_3-heading custom "Open orders" (laid out)
+    table_3 flex "" (laid out) shows "table | booking | ordered_at | status | total_qty_times_unit_price | Table 2 | Grace Hopper | 18 Mar 2026, 10:25 | Open…"
+  table_4-group flex "" (laid out)
+    table_4-heading custom "Order lines for the chosen order" (laid out)
+    table_4 flex "" (laid out) shows "order | item | qty | unit_price | qty_times_unit_price | Paid | Avocado toast | 1 | 8.5 | 8.5 | Open | English breakfas…"
+  grid_1 flex "" (laid out)
+    stat_1 flex "" (laid out) shows "Today's takings | 0"
+    stat_2 flex "" (laid out) shows "Bookings today | 0"
+    stat_3 flex "" (laid out) shows "Covers today | 0"
+    stat_4 flex "" (laid out) shows "No-show bookings this week | 0"
+  database-form_1 flex "" (laid out)
+    database-form_1-heading custom "Make a booking" (laid out)
+    database-form_1-guest flex "" (laid out) shows "Guest *"
+    database-form_1-phone flex "" (laid out) shows "Phone"
+    database-form_1-party-size flex "" (laid out) shows "Party size * | 0"
+    database-form_1-table flex "" (laid out) shows "Table"
+    database-form_1-starts-at flex "" (laid out) shows "Starts at *"
+    database-form_1-submit button "Book" (laid out)
+  database-form_2 flex "" (laid out)
+    database-form_2-heading custom "New order" (laid out)
+    database-form_2-table flex "" (laid out) shows "Table"
+    database-form_2-booking flex "" (laid out) shows "Booking"
+    database-form_2-submit button "Add order" (laid out)
+  database-form_3 flex "" (laid out)
+    database-form_3-heading custom "New order line" (laid out)
+    database-form_3-item flex "" (laid out) shows "Item"
+    database-form_3-qty flex "" (laid out) shows "Qty | 1"
+    database-form_3-unit-price flex "" (laid out) shows "Unit price | 0"
+    database-form_3-submit button "Add order line" (laid out)

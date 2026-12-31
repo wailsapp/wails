@@ -1,0 +1,47 @@
+# {{.ProjectName}}
+
+An expenses log. Add what you spend in the form, search the table, and press **Paid back**
+on anything you paid for yourself once it is reimbursed. Amounts are in pounds and
+include VAT at 20%, which the table works out for each one. Wails draws it with the GPU,
+with no web frontend, and the first run starts with six sample expenses.
+
+![The application](docs/preview.png)
+
+## What to look at
+
+- `views/data/expense.data.json` is the data object: the categories and ways of paying
+  as choices, a date that defaults to today, an amount that must be above zero, the VAT
+  as a computed value (`round(amount / 6, 2)`), and two rules. One confirms a new
+  expense; the other, when an expense is marked reimbursed, sets the day it was and says
+  so. `wails3 constructor` edits them on the **Data** and **Rules** tabs.
+- `views/expenses.view.json` holds the page. The table's `columnFormats` show money and
+  dates, its `highlight` marks what is owed to you and what is settled, and its row
+  button writes `reimbursed` through the data object, so the rule runs. Its
+  `data-source` sorts by `-date`, newest first. **Export CSV** runs
+  `expenses.exportCSV`, which saves what the table shows, as searched, to a CSV file
+  you choose; `expenses.importCSV` adds rows from one through the same checks and rules
+  as the form.
+- `views/expense_gen.go` and `views/views_gen.go` are written by `wails3 edit sync`. A
+  hook such as `BeforeSave` goes on `Expense` in a file of your own beside them.
+- Expenses are stored in a database in your configuration folder. The samples are only
+  copied in when the table is first made.
+
+## Commands
+
+```sh
+wails3 dev          # run, with a change to views/ shown straight away
+wails3 constructor  # edit the interface
+wails3 build        # the application, in bin/
+wails3 package      # what you hand to someone, in bin/
+```
+
+`AGENTS.md` explains the project to AI agents.
+
+## Editors and plain go commands
+
+`wails3 build` and `wails3 dev` build this project with cgo on macOS and Linux, as a plain
+`go build` does: on Linux that needs a C compiler and the GTK 4 and WebKitGTK 6.0
+development packages, which `wails3 doctor` lists. To build without cgo, set
+`CGO_ENABLED: "0"` on each macOS and Linux target under `targets:` in `wails.yaml`, since phones build with cgo. The settings in `.vscode/`
+and `.zed/` give gopls the experimental `fluidui` tag, so the editor works without those
+packages too. For another editor, give gopls `buildFlags` of `-tags=fluidui`.

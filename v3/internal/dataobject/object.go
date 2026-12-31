@@ -47,12 +47,39 @@ type Field struct {
 	Name string `json:"name"`
 	// Type is one of Types.
 	Type string `json:"type"`
+	// References names the object whose records this field points at, by its file's
+	// name: a line's order. The field holds that record's key, so its type is the type
+	// of that key. Display names the field of that object that shows for the record,
+	// by ID; with none, it is the first string field after the key. See Shown.
+	References string `json:"references,omitempty"`
+	Display    string `json:"display,omitempty"`
 	// Key marks the field that identifies a record.
 	Key bool `json:"key,omitempty"`
 	// Label is the heading it has in a table, if not its name.
 	Label string `json:"label,omitempty"`
 	// Required means a form cannot be submitted without it.
 	Required bool `json:"required,omitempty"`
+	// Currency is a money field's ISO 4217 code, such as GBP or EUR: GBP when it
+	// gives none. See money.go.
+	Currency string `json:"currency,omitempty"`
+	// What a value of the field may be, beyond its type, and what it starts as. They
+	// are read as the application runs, as Computed is, and every write is checked
+	// against them, so they change no Go. See values.go.
+	//
+	// Choices are a string or text field's only values, in order. Default fills a
+	// new record: now, today, or a constant such as 0 or Open. OnUpdate now sets a
+	// time to the moment of every update. Unique refuses a value another record
+	// has. Min and Max bound a number, ExclusiveMin and ExclusiveMax bound it from
+	// beyond, and MaxLength is a string's most characters.
+	Choices      []string `json:"choices,omitempty"`
+	Default      string   `json:"default,omitempty"`
+	OnUpdate     string   `json:"onUpdate,omitempty"`
+	Unique       bool     `json:"unique,omitempty"`
+	Min          *float64 `json:"min,omitempty"`
+	Max          *float64 `json:"max,omitempty"`
+	ExclusiveMin *float64 `json:"exclusiveMin,omitempty"`
+	ExclusiveMax *float64 `json:"exclusiveMax,omitempty"`
+	MaxLength    *int     `json:"maxLength,omitempty"`
 	// Was lists the names it had before this one, oldest first.
 	Was []string `json:"was,omitempty"`
 }
@@ -66,11 +93,54 @@ type Object struct {
 	// Name is the Go struct.
 	Name string `json:"name"`
 	// Table is set when the object is made, and stays when Name changes.
-	Table  string  `json:"table"`
+	Table string `json:"table"`
+	// Locale writes the object's numbers and money in a locale's separators, a BCP 47
+	// tag such as de-DE: 1.234,50 €. Without one they are written as in English.
+	Locale string  `json:"locale,omitempty"`
 	Fields []Field `json:"fields"`
 	// Retired holds the fields that were removed, whose values are kept.
 	Retired []Field `json:"retired,omitempty"`
+	// Computed lists the values worked out from a record's fields, which a view shows
+	// beside them and nothing stores. They are read as an application runs, from the
+	// file it embeds, so they change no Go and need no wails3 edit sync.
+	Computed []Computed `json:"computed,omitempty"`
+	// Rules say what happens when a record is written. They are read as the
+	// application runs, as Computed is.
+	Rules []Rule `json:"rules,omitempty"`
+	// Schedules say what happens at a time of day while the application is open. They
+	// are read as the application runs, as Rules are. See schedules.go.
+	Schedules []Schedule `json:"schedules,omitempty"`
+	// Samples are records to show before there are any: Constructor's canvas shows
+	// them, and Seed puts them in the table when the application makes it.
+	Samples []map[string]any `json:"samples,omitempty"`
+	Seed    bool             `json:"seed,omitempty"`
 }
+
+// Computed is a value worked out from a record. Expr reads the record's fields by
+// ID, as round(qty * price, 2), so a field that is renamed does not break it. A view
+// shows it by the view spelling of Name, as it does a field.
+type Computed struct {
+	ID    string `json:"id"`
+	Name  string `json:"name"`
+	Label string `json:"label,omitempty"`
+	Expr  string `json:"expr"`
+}
+
+// Rule is something that happens when a record is written: On names the writes,
+// any of RuleEvents, and Conditions and Actions are Constructor's, as a project's
+// logic has them. ${event.<field id>} reads the record, ${event.action} the write
+// and ${event.object} the object. This package keeps them as they are written:
+// internal/datalogic reads and runs them.
+type Rule struct {
+	ID         string            `json:"id"`
+	Name       string            `json:"name,omitempty"`
+	On         []string          `json:"on"`
+	Conditions []json.RawMessage `json:"conditions,omitempty"`
+	Actions    []json.RawMessage `json:"actions"`
+}
+
+// RuleEvents are the writes a rule can follow.
+var RuleEvents = []string{"create", "update", "delete"}
 
 // Type is what a data file calls a field's type.
 type Type struct {
@@ -80,7 +150,16 @@ type Type struct {
 	reflected  reflect.Type
 }
 
+// The types a field can be that are not Go's own: money, a float64 in a currency,
+// and a time of day, a string written HH:MM. See money.go and time_of_day.go.
+const (
+	TypeMoney     = "money"
+	TypeTimeOfDay = "timeOfDay"
+)
+
 // Types lists what a field can be. Text is a string that a form gives a text area.
+// Money is a float64 and a time of day a string, so making a number money, or a
+// string a time of day, changes no Go.
 var Types = []Type{
 	{Name: "string", Go: "string", reflected: reflect.TypeFor[string]()},
 	{Name: "text", Go: "string", reflected: reflect.TypeFor[string]()},
@@ -89,6 +168,8 @@ var Types = []Type{
 	{Name: "float64", Go: "float64", reflected: reflect.TypeFor[float64]()},
 	{Name: "time", Go: "time.Time", Import: "time", reflected: reflect.TypeFor[time.Time]()},
 	{Name: "[]string", Go: "[]string", reflected: reflect.TypeFor[[]string]()},
+	{Name: TypeMoney, Go: "float64", reflected: reflect.TypeFor[float64]()},
+	{Name: TypeTimeOfDay, Go: "string", reflected: reflect.TypeFor[string]()},
 }
 
 // TypeNamed finds a type by the name a data file gives it.
@@ -166,6 +247,14 @@ func (o *Object) Validate() error {
 	if !validID.MatchString(o.Table) || strings.HasPrefix(lower, "sqlite_") || strings.HasPrefix(lower, "_wails") {
 		return fail("%q cannot name a table", o.Table)
 	}
+	if o.Locale != "" {
+		if tag, known := CanonicalLocale(o.Locale); !known || tag != o.Locale {
+			if known {
+				return fail("locale %q is written %q", o.Locale, tag)
+			}
+			return fail("locale %q is not a locale this wails3 knows: give a BCP 47 tag such as en-GB or de-DE", o.Locale)
+		}
+	}
 	if len(o.Fields) == 0 {
 		return fail("an object needs at least a key field")
 	}
@@ -198,7 +287,22 @@ func (o *Object) Validate() error {
 		if !known {
 			return fail("field %s: %q is not a type. Use %s", field.Name, field.Type, strings.Join(TypeNames(), ", "))
 		}
+		if problem := field.currencyProblem(); problem != "" {
+			return fail("field %s: %s", field.Name, problem)
+		}
+		if problem := field.valuesProblem(); problem != "" {
+			return fail("field %s: %s", field.Name, problem)
+		}
+		if problem := o.followProblem(field); problem != "" {
+			return fail("field %s: %s", field.Name, problem)
+		}
+		if field.Display != "" && field.References == "" {
+			return fail("field %s has a display, %q, and references nothing: display names the field of the object it references that shows for a record", field.Name, field.Display)
+		}
 		if field.Key {
+			if field.References != "" {
+				return fail("field %s is the key, which cannot reference another object: give the object a key of its own and a field that references %s", field.Name, field.References)
+			}
 			keys++
 			if kind.Go != "string" && kind.Go != "int" {
 				return fail("field %s cannot be the key: a key is a string or an int", field.Name)
@@ -207,6 +311,58 @@ func (o *Object) Validate() error {
 	}
 	if keys != 1 {
 		return fail("an object has one key field, and this has %d", keys)
+	}
+	for _, computed := range o.Computed {
+		id := strings.ToLower(computed.ID)
+		if other, taken := ids[id]; taken {
+			return fail("computed %s has the ID of %s, %q. Each needs its own", computed.Name, other, computed.ID)
+		}
+		ids[id] = computed.Name
+		if !validID.MatchString(computed.ID) {
+			return fail("%q is not a usable computed ID", computed.ID)
+		}
+		if !IsGoName(computed.Name) {
+			return fail("%q cannot name a computed value: it must be one word starting with a capital", computed.Name)
+		}
+		view := ViewName(computed.Name)
+		if other, taken := spelled[view]; taken {
+			return fail("computed %s and %s would both be %q in a view", computed.Name, other, view)
+		}
+		spelled[view] = computed.Name
+		if strings.TrimSpace(computed.Expr) == "" {
+			return fail("computed %s has no expression", computed.Name)
+		}
+	}
+	rules := map[string]bool{}
+	for _, rule := range o.Rules {
+		if rule.ID == "" || rules[rule.ID] {
+			return fail("each rule needs an ID of its own, and %q is not one", rule.ID)
+		}
+		rules[rule.ID] = true
+		if len(rule.On) == 0 {
+			return fail("rule %s says no write to follow: give on one of %s", rule.ID, strings.Join(RuleEvents, ", "))
+		}
+		for _, event := range rule.On {
+			if !slices.Contains(RuleEvents, event) {
+				return fail("rule %s: %q is not a write. Use %s", rule.ID, event, strings.Join(RuleEvents, ", "))
+			}
+		}
+		if len(rule.Actions) == 0 {
+			return fail("rule %s does nothing: give it an action", rule.ID)
+		}
+	}
+	if problem := o.validateSchedules(); problem != "" {
+		return fail("%s", problem)
+	}
+	for index, sample := range o.Samples {
+		for name := range sample {
+			if _, known := o.Field(name); !known {
+				return fail("sample %d names %q, which is not a field", index+1, name)
+			}
+		}
+	}
+	if o.Seed && len(o.Samples) == 0 {
+		return fail("seed puts the samples in the table, and there are none")
 	}
 	return nil
 }
@@ -228,7 +384,7 @@ func Check(objects []*Object) error {
 		}
 		tables[table] = object.File
 	}
-	return nil
+	return checkReferences(objects)
 }
 
 // IsGoName reports a name a struct or field can have.
@@ -446,6 +602,16 @@ func (o *Object) RetireField(name string) (Field, error) {
 		return Field{}, errors.New("that field is the key, and a table's key cannot change")
 	}
 	retired := *field
+	// A sample names its fields as Field finds them, so its value for this one goes
+	// with it: a sample that names a field the object lacks is not valid. A name Field
+	// finds another field by, as Sku may be another's ID, is that field's and stays.
+	for _, sample := range o.Samples {
+		for name := range sample {
+			if named, _ := o.Field(name); named != nil && named.ID == retired.ID {
+				delete(sample, name)
+			}
+		}
+	}
 	o.Fields = slices.DeleteFunc(o.Fields, func(other Field) bool { return other.ID == retired.ID })
 	o.Retired = append(o.Retired, retired)
 	return retired, nil

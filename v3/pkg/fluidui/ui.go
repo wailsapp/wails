@@ -256,14 +256,32 @@ type Widget struct {
 	// ReadOnly lets a text field be focused, scrolled, selected and copied, but
 	// not edited. The application still sets Text.
 	ReadOnly bool
-	number   *NumberInput // the control this field is the number of
-	noCaret  bool
+	// Aside is muted words a Badge draws after its pill, in the same row (before
+	// it in right-to-left text): the pill keeps the size its text gives it, and
+	// the Badge is wider by the words and a gap. A bound total that waits for a
+	// row says why beside its "—".
+	Aside string
+	// PillWidth, when above 0, is a Badge's pill width: a Badge set to a width
+	// keeps that pill whether or not it has an Aside beside it.
+	PillWidth float64
+	// SelectOnFocus selects all of a single-line field's text when it takes
+	// focus, by keyboard or by a press, so that what is typed replaces it, as a
+	// NumberInput does. A later press in the focused field places the caret.
+	SelectOnFocus bool
+
+	number  *NumberInput // the control this field is the number of
+	noCaret bool
 	// Indeterminate displays and announces a mixed CheckboxKind selection.
 	// Activation sets Checked and clears Indeterminate. Other kinds ignore it.
 	Indeterminate bool
 	// Inert excludes this subtree from input and focus without changing its
 	// appearance. Editors can render real controls behind a selection overlay.
 	Inert bool
+	// SkipTab leaves the widget out of Tab and Shift+Tab, like HTML's
+	// tabindex="-1": a pointer, FocusWidget and a widget's own arrow-key
+	// handling can still focus it. Use it for a roving tab stop, where only
+	// the current item of a strip is in the Tab order.
+	SkipTab bool
 	// Guide keeps a root widget and what is inside it above every dialog and
 	// popover, and in reach while a modal one is open: it paints over them, takes
 	// the pointer first, comes last in Tab order and stays in the accessibility
@@ -275,6 +293,15 @@ type Widget struct {
 	ShowAs                *ShownState
 	Value, Min, Max, Step float64
 	Options               []SelectOption
+	// MenuOptions, when set, builds Options as the menu opens (by pointer,
+	// keyboard or OpenContextMenu), for a menu whose items are costly to keep
+	// current; while it is closed, Options keeps the last set built.
+	MenuOptions func() []SelectOption
+	// FilterMenu makes typing in a Select's or Dropdown's open menu filter
+	// each level by the typed text instead of jumping to the first row that
+	// starts with it (menu_filter.go); a closed Select with the keyboard opens
+	// on the first typed character to search.
+	FilterMenu bool
 	// OptionsAt gives a ContextMenuKind region its Options as the menu opens at a point,
 	// for a region whose rows are not widgets of their own.
 	OptionsAt                                     func(x, y float64) []SelectOption
@@ -291,6 +318,10 @@ type Widget struct {
 	Weight    int
 	// textWrap holds a Text's wrapped lines.
 	textWrap *textWrapState
+	// columnRole is its part in a table's Columns, and commaBreaks a Text in a column
+	// that wraps only after its commas (table_columns.go).
+	columnRole  *columnRole
+	commaBreaks bool
 	// LabelStart puts a button's label at its start edge rather than its centre,
 	// for a button that is a row of a list. Every skin honours it.
 	LabelStart bool
@@ -467,6 +498,7 @@ type UI struct {
 	locale           *Locale
 
 	accessibility                                *accessibilityState
+	typeaheadNow                                 func() time.Time // SetTypeaheadClock; nil reads the wall clock
 	renderTheme                                  Theme
 	elementPick                                  *elementPick
 	removalObservers                             map[AccessibilityID][]*removalObserver
@@ -534,8 +566,26 @@ type UI struct {
 	// retain normal focus navigation and text editing.
 	OnKey func(Key, Modifiers) bool
 	// OnKeyUp hears every key release, focus or no focus, and consumes nothing.
-	OnKeyUp   func(Key, Modifiers)
-	Clipboard Clipboard
+	OnKeyUp func(Key, Modifiers)
+	// ArrangeFocusOrder optionally rearranges the order Tab and Shift+Tab visit
+	// controls in. It receives every widget ID in tree order and returns them in
+	// the order Tab should follow; IDs it leaves out keep their tree order after
+	// the ones it returns, and unknown IDs are ignored. Tab still skips widgets
+	// that are not tab stops, and popovers keep focus inside themselves. Called
+	// on the UI goroutine for each Tab press; it must not change the UI.
+	ArrangeFocusOrder func(ids []string) []string
+	// QuietProgrammaticFocus stops focus that code moves from opening the
+	// focused control's tooltip: FocusWidget, an overlay focusing its first
+	// control as it opens, and focus returning when it closes. The focus ring
+	// still shows. Tab, arrow-key navigation and NavigateFocus still open it.
+	QuietProgrammaticFocus bool
+	// quietFocusTooltip is set while code, not the keyboard, moves focus: the
+	// focus ring still shows, but the control's tooltip does not open.
+	quietFocusTooltip bool
+	// keyboardTooltipFocus is the control whose tooltip keyboard focus opened.
+	// Code focusing it again (after rebuilding it, say) keeps the tooltip.
+	keyboardTooltipFocus string
+	Clipboard            Clipboard
 	// TransitionShaderValidator is installed by a GPU host, with SetTransitionShaderValidator,
 	// to compile custom transition shaders.
 	TransitionShaderValidator func(*TransitionShader) error
@@ -547,6 +597,7 @@ type UI struct {
 	hostTextEditing            bool     // the host edits text fields with the platform's own controls
 	hostMarked                 hostMark // the composition of a host that keeps it as text
 	textSelectAll              string   // a double-click selected this field's text: a drag held after it keeps the selection
+	pressGaveFocus             string   // the field the press now under way gave focus to
 	textClick                  textClickState
 	selectMenu                 *selectMenu
 	menuPointer                bool
@@ -557,6 +608,10 @@ type UI struct {
 	pointerPressed             bool
 	pointerActive              bool
 	Viewport                   Rect
+	// ModalArea, when it is set and reports true, is where a modal panel lays itself
+	// out and dims what is behind it, in place of the whole Viewport. An editor showing
+	// a window of a design keeps the window's dialogs and sheets over that window.
+	ModalArea func(w *Widget) (area Rect, ok bool)
 	// AnimationTime is elapsed seconds. Headless renderers leave it at zero;
 	// native adapters advance it without modifying widget or interaction state.
 	textInput     *TextInputSession
@@ -568,6 +623,8 @@ type UI struct {
 	sizingContent    bool // measuring for a window that takes its size from its content
 	flexMeasureCache map[flexMeasureKey]ElementSize
 	flexScratch      *flexItemScratch
+	heightFree       map[*Widget]heightFreeState // the walk's height-free answers (layout_height_free.go)
+	columnPass       uint64                      // counts layouts, for tables' Columns (table_columns.go)
 	// MeasureWidget optionally supplies natural border-box dimensions for leaves.
 	MeasureWidget    func(*Widget) (float64, float64)
 	rendererMeasurer weak.Pointer[rendererMeasurerBinding]
@@ -575,6 +632,7 @@ type UI struct {
 	// GPU hosts install Renderer.MeasureTextBaseline alongside MeasureWidget.
 	MeasureTextBaseline   func(FontFamily, float64, int, float64) float64
 	overlays              []string
+	raised                map[string]bool // raised layers in overlays (raised_layers.go)
 	scrollDrag            *scrollDrag
 	scrollGesture         *scrollGesture
 	scrollChanged         bool
@@ -953,6 +1011,9 @@ func (ui *UI) setFocusWithTabs(w *Widget, keyboard, activateTabs bool) {
 		ui.closeTooltip()
 	}
 	ui.focused = id
+	if id != ui.keyboardTooltipFocus {
+		ui.keyboardTooltipFocus = ""
+	}
 	if root := ui.managedTabs(w); root != nil {
 		root.Tabs.roving = id
 	}
@@ -968,6 +1029,9 @@ func (ui *UI) setFocusWithTabs(w *Widget, keyboard, activateTabs bool) {
 			if !p.restoredScroll {
 				p.reveal = true
 			}
+		}
+		if w.SelectOnFocus && isSingleLineEditor(w) {
+			w.selectionAnchor, w.cursor = 0, len([]rune(w.Text))
 		}
 	}
 	if old != nil {
@@ -988,9 +1052,7 @@ func (ui *UI) setFocusWithTabs(w *Widget, keyboard, activateTabs bool) {
 	ui.hoverCardFocusChanged()
 	ui.comboboxFocusChanged()
 	ui.popoverFocusChanged()
-	if ui.focusVisible {
-		ui.requestTooltip(ui.byID[ui.focused], true)
-	}
+	ui.tooltipFocusChanged()
 }
 
 func (ui *UI) PointerMove(x, y float64) {
@@ -1086,6 +1148,7 @@ func (ui *UI) PointerDown(x, y float64) { ui.PointerDownWithModifiers(x, y, Modi
 // PointerDownWithModifiers supports Shift-click selection in text controls.
 func (ui *UI) PointerDownWithModifiers(x, y float64, mods Modifiers) {
 	defer func() { ui.pressFocused = ui.focused }()
+	ui.keyboardTooltipFocus = ""
 	ui.interruptWheelBurst()
 	if ui.tooltipPointerDown(x, y) {
 		return
@@ -1143,8 +1206,13 @@ func (ui *UI) PointerDownWithModifiers(x, y float64, mods Modifiers) {
 	if ui.tabsPointerDown(w, x, y, mods) {
 		return
 	}
+	ui.pressGaveFocus = ""
 	if w == nil || !isOverlay(w) {
+		before := ui.focused
 		ui.setFocus(w, false)
+		if w != nil && before != w.ID && ui.focused == w.ID {
+			ui.pressGaveFocus = w.ID
+		}
 	}
 	ui.captured = ""
 	ui.resizing = false
@@ -1454,6 +1522,10 @@ func (ui *UI) drawPrepared(r *Renderer) {
 	ui.drawExits(r)
 	for _, id := range ui.overlays {
 		if w := ui.byID[id]; ui.visible(w) {
+			if ui.raised[id] {
+				ui.drawRaisedLayer(r, w)
+				continue
+			}
 			ui.drawNode(r, w)
 			ui.drawSharedMorphs(r, id)
 		}

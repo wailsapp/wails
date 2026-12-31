@@ -175,3 +175,34 @@ func TestNavigationMenuReportsLinks(t *testing.T) {
 	}
 	h.expectFired("t.fire")
 }
+
+// TestAChartWithItsTableReportsSelection: a chart that lists its values in a table
+// below it is drawn by a part of its own, and still follows its items and reports the
+// bar picked.
+func TestAChartWithItsTableReportsSelection(t *testing.T) {
+	picked, items := fluidui.NewProperty(""), fluidui.NewProperty([]string{"Jan: 1", "Feb: 2"})
+	b := NewBindings()
+	Bind(b, "t.picked", picked)
+	BindReadOnly(b, "t.items", items)
+	h := mountNodes(t, b, `{"id": "c", "type": "chart", "props": {"showTable": true},
+	  "bindings": {"value": {"source": "t.picked", "mode": "twoWay"}, "items": {"source": "t.items", "mode": "oneWay"}},
+	  "events": {"change": "t.fire"}}`)
+	drawn := viewdoc.WidgetID("c") + "::chart"
+	if labels := h.widget(drawn).Chart.Labels; len(labels) != 2 {
+		t.Fatalf("labels = %v", labels)
+	}
+	items.Set([]string{"Jan: 1", "Feb: 2", "Mar: 3"})
+	h.settle()
+	chart := h.widget(drawn).Chart
+	if len(chart.Labels) != 3 || chart.Series[0].Values[2] != 3 {
+		t.Fatalf("the binding did not reach the chart: %+v", chart)
+	}
+	bounds := h.bounds(drawn)
+	h.native.UI.PointerDown(bounds.X+bounds.W*.8, bounds.Y+bounds.H*.7)
+	h.native.UI.PointerUp(bounds.X+bounds.W*.8, bounds.Y+bounds.H*.7)
+	h.settle()
+	if picked.Get() != "Mar" {
+		t.Fatalf("picked %q", picked.Get())
+	}
+	h.expectFired("t.fire")
+}

@@ -359,8 +359,13 @@ func TestContextMenuValidation(t *testing.T) {
 			t.Fatalf("accepted invalid menu tree: %#v", options)
 		}
 	}
-	if err := NewUI().Add(&Widget{ID: "select", Kind: SelectKind, Options: []SelectOption{{Value: "sub", Children: []SelectOption{{Value: "child"}}}}}); err == nil {
-		t.Fatal("Select accepted menu-only children")
+	// A Select's options can nest (select_nested.go); its checkable rows
+	// still can't.
+	if err := NewUI().Add(&Widget{ID: "select", Kind: SelectKind, Options: []SelectOption{{Value: "sub", Children: []SelectOption{{Value: "child"}}}}}); err != nil {
+		t.Fatalf("Select refused a submenu: %v", err)
+	}
+	if err := NewUI().Add(&Widget{ID: "select", Kind: SelectKind, Options: []SelectOption{{Value: "sub", Kind: MenuRadio, Children: []SelectOption{{Value: "child"}}}}}); err == nil {
+		t.Fatal("Select accepted a radio row's children")
 	}
 	ui, w := contextFixture(t)
 	if err := ui.OpenContextMenu(w.ID, math.Inf(1), 0); err == nil {

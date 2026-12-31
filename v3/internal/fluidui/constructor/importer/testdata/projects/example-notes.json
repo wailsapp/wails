@@ -1,0 +1,362 @@
+{
+  "config": {
+    "productName": "Notes",
+    "version": "1.0.0",
+    "description": "Short notes kept in a local database."
+  },
+  "database": {
+    "tables": [
+      {
+        "id": "notes",
+        "name": "Notes",
+        "columns": [
+          {
+            "name": "Title",
+            "type": "text",
+            "required": true
+          },
+          {
+            "name": "Body",
+            "type": "text"
+          }
+        ],
+        "sampleRows": [
+          {
+            "Title": "Shopping list",
+            "Body": "Eggs, spinach, oat milk, coffee beans."
+          },
+          {
+            "Title": "Book ideas",
+            "Body": "A lighthouse keeper who collects lost letters."
+          },
+          {
+            "Title": "Monday stand-up",
+            "Body": "Ship the export fix; review the onboarding copy."
+          }
+        ]
+      }
+    ]
+  },
+  "name": "Notes",
+  "version": 1,
+  "windows": [
+    {
+      "height": 640,
+      "id": "main",
+      "main": true,
+      "name": "Notes",
+      "root": {
+        "children": [
+          {
+            "id": "heading_1",
+            "name": "Heading",
+            "props": {
+              "align": "left",
+              "level": 1,
+              "text": "Notes"
+            },
+            "type": "heading"
+          },
+          {
+            "children": [
+              {
+                "id": "button_2",
+                "name": "Button 2",
+                "props": {
+                  "buttonType": "button",
+                  "disabled": false,
+                  "fullWidth": false,
+                  "icon": "plus",
+                  "label": "New note",
+                  "size": "md",
+                  "variant": "primary"
+                },
+                "type": "button"
+              }
+            ],
+            "id": "toolbar_1",
+            "name": "Toolbar",
+            "props": {
+              "bordered": true,
+              "gap": "8px",
+              "justify": "start",
+              "padding": "8px 12px",
+              "sticky": false
+            },
+            "type": "toolbar"
+          },
+          {
+            "id": "table_1",
+            "name": "Table",
+            "props": {
+              "columns": [
+                "Title",
+                "Body"
+              ],
+              "compact": false,
+              "emptyText": "No notes yet. Choose New note to write one.",
+              "filterOp": "equals",
+              "rowDelete": true,
+              "rowEdit": true,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "",
+              "sortDesc": true,
+              "source": "notes",
+              "striped": false
+            },
+            "type": "table"
+          }
+        ],
+        "id": "page",
+        "props": {
+          "gap": "16px",
+          "padding": "24px"
+        },
+        "type": "page"
+      },
+      "title": "Notes",
+      "width": 900
+    },
+    {
+      "height": 560,
+      "id": "editor",
+      "name": "Editor",
+      "root": {
+        "children": [
+          {
+            "id": "heading_2",
+            "name": "Heading 2",
+            "props": {
+              "align": "left",
+              "level": 1,
+              "text": "Edit note"
+            },
+            "type": "heading"
+          },
+          {
+            "id": "database-form_1",
+            "name": "Database form",
+            "props": {
+              "gap": "12px",
+              "source": "notes",
+              "submitLabel": "Save note",
+              "title": "",
+              "fields": [
+                {
+                  "column": "Title",
+                  "placeholder": "What is this note about?"
+                },
+                {
+                  "column": "Body",
+                  "placeholder": "Write your note"
+                }
+              ]
+            },
+            "type": "database-form"
+          },
+          {
+            "id": "button_1",
+            "name": "Button",
+            "props": {
+              "buttonType": "button",
+              "disabled": false,
+              "fullWidth": false,
+              "label": "Close",
+              "size": "md",
+              "variant": "outline"
+            },
+            "type": "button"
+          }
+        ],
+        "id": "editor-page",
+        "props": {
+          "gap": "16px",
+          "padding": "24px"
+        },
+        "type": "page"
+      },
+      "title": "Edit note",
+      "width": 520
+    }
+  ],
+  "theme": {
+    "accent": "#7c3aed",
+    "radius": 8
+  },
+  "events": [
+    {
+      "name": "note:new",
+      "description": "Open the editor for a new note.",
+      "source": "declared"
+    }
+  ],
+  "menus": [
+    {
+      "id": "m_file",
+      "name": "File",
+      "items": [
+        {
+          "id": "m_new",
+          "type": "item",
+          "label": "New note",
+          "accelerator": "CmdOrCtrl+N"
+        },
+        {
+          "id": "m_save",
+          "type": "item",
+          "label": "Save",
+          "accelerator": "CmdOrCtrl+S"
+        },
+        {
+          "id": "m_sep",
+          "type": "separator"
+        },
+        {
+          "id": "m_quit",
+          "type": "role",
+          "role": "quit"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "new-from-menu",
+      "name": "Menu: New note",
+      "enabled": true,
+      "trigger": {
+        "type": "menu",
+        "params": {
+          "item": "m_new"
+        }
+      },
+      "actions": [
+        {
+          "id": "a1",
+          "type": "event.emit",
+          "params": {
+            "name": "note:new"
+          }
+        }
+      ]
+    },
+    {
+      "id": "new-from-button",
+      "name": "Button: New note",
+      "enabled": true,
+      "trigger": {
+        "type": "element",
+        "params": {
+          "dom": "click",
+          "node": "button_2"
+        }
+      },
+      "actions": [
+        {
+          "id": "a2",
+          "type": "event.emit",
+          "params": {
+            "name": "note:new"
+          }
+        }
+      ]
+    },
+    {
+      "id": "open-editor",
+      "name": "Open the editor",
+      "enabled": true,
+      "trigger": {
+        "type": "event",
+        "params": {
+          "name": "note:new"
+        }
+      },
+      "actions": [
+        {
+          "id": "a3",
+          "type": "window.show",
+          "params": {
+            "window": "editor"
+          }
+        },
+        {
+          "id": "a4",
+          "type": "window.focus",
+          "params": {
+            "window": "editor"
+          }
+        }
+      ]
+    },
+    {
+      "id": "save-from-menu",
+      "name": "Menu: Save",
+      "enabled": true,
+      "trigger": {
+        "type": "menu",
+        "params": {
+          "item": "m_save"
+        }
+      },
+      "actions": [
+        {
+          "id": "a5",
+          "type": "form.submit",
+          "params": {
+            "node": "database-form_1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "saved",
+      "name": "Notify after save",
+      "enabled": true,
+      "trigger": {
+        "type": "event",
+        "params": {
+          "name": "db:notes:changed"
+        }
+      },
+      "actions": [
+        {
+          "id": "a6",
+          "type": "notification.send",
+          "params": {
+            "title": "Note saved",
+            "body": "Your note was saved."
+          }
+        }
+      ],
+      "conditions": [
+        {
+          "type": "notEquals",
+          "left": "${event.action}",
+          "right": "delete"
+        }
+      ]
+    },
+    {
+      "id": "close-editor",
+      "name": "Close the editor",
+      "enabled": true,
+      "trigger": {
+        "type": "element",
+        "params": {
+          "dom": "click",
+          "node": "button_1"
+        }
+      },
+      "actions": [
+        {
+          "id": "a7",
+          "type": "window.hide",
+          "params": {
+            "window": "editor"
+          }
+        }
+      ]
+    }
+  ]
+}

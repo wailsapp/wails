@@ -54,6 +54,8 @@ func TestDemandGalleryStopsSubmittingWhenReducedAndSettled(t *testing.T) {
 	g := &Stage{UI: app, Renderer: r, Width: 772, Height: 636, Paint: paint, PaintOnDemand: true, GPUFrame: func() *gpu.Image { return b.Image() }}
 	g.Draw(nil)
 	if g.layoutError != nil {
+		// A failed frame returns before the frame observer, so a settled-frame
+		// count of zero would otherwise pass without drawing anything.
 		t.Fatal(g.layoutError)
 	}
 	// Static gallery photos upload once on the first frame. Only subsequent
@@ -103,6 +105,9 @@ func BenchmarkSettledGallerySubmission(b *testing.B) {
 			app.ReducedMotion = true
 			g := &Stage{UI: app, Renderer: r, Width: 772, Height: 636, Paint: paint, PaintOnUpdate: true, PaintOnDemand: demand, GPUFrame: func() *gpu.Image { return backend.Image() }}
 			g.Draw(nil)
+			if g.layoutError != nil {
+				b.Fatal(g.layoutError) // (a failed frame would time the error path)
+			}
 			backend.ResetStats()
 			b.ReportAllocs()
 			b.ResetTimer()

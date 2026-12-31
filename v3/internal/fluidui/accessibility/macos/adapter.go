@@ -179,6 +179,16 @@ var nativeRoles = map[fluidui.AccessibilityRole]string{
 	fluidui.AccessibilityProgress:         "AXProgressIndicator",
 	fluidui.AccessibilityText:             "AXStaticText",
 	fluidui.AccessibilityGroup:            "AXGroup",
+	// AppKit has no public heading role; WebKit publishes this one, with the
+	// level as the value, and VoiceOver's heading rotor uses it.
+	fluidui.AccessibilityHeading:     "AXHeading",
+	fluidui.AccessibilityMenuBar:     "AXMenuBar",
+	fluidui.AccessibilityMenuBarItem: "AXMenuBarItem",
+	// A select is a pop-up button, whose list AppKit publishes as a menu.
+	fluidui.AccessibilityListBox: "AXMenu",
+	fluidui.AccessibilityOption:  "AXMenuItem",
+	// A live region is a group with WebKit's live-region subrole.
+	fluidui.AccessibilityStatus: "AXGroup",
 }
 
 func nativeRole(n fluidui.AccessibilityNode) string {
@@ -238,5 +248,36 @@ func nativeSubrole(node fluidui.AccessibilityNode) string {
 	if node.Role == fluidui.AccessibilityTreeItem {
 		return "AXOutlineRow"
 	}
+	// Live regions, as WebKit publishes role="status" and role="alert".
+	switch node.Role {
+	case fluidui.AccessibilityStatus:
+		return "AXApplicationStatus"
+	case fluidui.AccessibilityAlert:
+		return "AXApplicationAlert"
+	}
 	return ""
+}
+
+// nativeRoleDescription names the roles AppKit cannot describe by itself,
+// because their AppKit role is a plain group or one AppKit does not define.
+// Empty leaves AppKit's own description.
+func nativeRoleDescription(node fluidui.AccessibilityNode) string {
+	switch node.Role {
+	case fluidui.AccessibilityHeading:
+		return "heading"
+	case fluidui.AccessibilityStatus:
+		return "status"
+	case fluidui.AccessibilityAlert:
+		return "alert"
+	}
+	return ""
+}
+
+// headingValue is a heading's AXValue: its level, as WebKit publishes it, or
+// zero when it has none.
+func headingValue(node fluidui.AccessibilityNode) int {
+	if node.Role == fluidui.AccessibilityHeading {
+		return node.Level
+	}
+	return 0
 }

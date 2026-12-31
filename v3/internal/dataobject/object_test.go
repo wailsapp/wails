@@ -1,6 +1,7 @@
 package dataobject
 
 import (
+	"encoding/json"
 	"reflect"
 	"strings"
 	"testing"
@@ -245,5 +246,59 @@ func TestNames(t *testing.T) {
 	}
 	if New("order-line").Name != "OrderLine" || New("order-line").Table != "order_line" {
 		t.Fatal(New("order-line"))
+	}
+}
+
+// The keys beyond the fields are optional: a file without them is what it was, and one
+// with them says what is wrong with them.
+func TestComputedRulesAndSamplesAreOptionalAndChecked(t *testing.T) {
+	plain := New("note")
+	written, err := Marshal(plain)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, key := range []string{"computed", "rules", "samples", "seed"} {
+		if strings.Contains(string(written), `"`+key+`"`) {
+			t.Fatalf("a file with no %s writes the key:\n%s", key, written)
+		}
+	}
+	good := func() *Object {
+		object := New("product")
+		if _, _, err := object.AddField("Qty", "float64"); err != nil {
+			t.Fatal(err)
+		}
+		object.Computed = []Computed{{ID: "double", Name: "Double", Expr: "qty * 2"}}
+		object.Rules = []Rule{{ID: "added", On: []string{"create"}, Actions: []json.RawMessage{json.RawMessage(`{"type":"notification.send"}`)}}}
+		object.Samples = []map[string]any{{"qty": 2.0}}
+		object.Seed = true
+		return object
+	}
+	if err := good().Validate(); err != nil {
+		t.Fatal(err)
+	}
+	round, err := Marshal(good())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if parsed, err := Parse("product", round); err != nil || !reflect.DeepEqual(parsed.Computed, good().Computed) || len(parsed.Rules) != 1 || !parsed.Seed {
+		t.Fatalf("the keys do not survive a round trip: %v\n%s", err, round)
+	}
+	for said, change := range map[string]func(*Object){
+		"has the ID of Qty":         func(o *Object) { o.Computed[0].ID = "qty" },
+		"both be \"qty\" in a view": func(o *Object) { o.Computed[0].Name = "Qty" },
+		"has no expression":         func(o *Object) { o.Computed[0].Expr = " " },
+		"cannot name a computed":    func(o *Object) { o.Computed[0].Name = "double" },
+		"says no write to follow":   func(o *Object) { o.Rules[0].On = nil },
+		`"save" is not a write`:     func(o *Object) { o.Rules[0].On = []string{"save"} },
+		"does nothing":              func(o *Object) { o.Rules[0].Actions = nil },
+		"an ID of its own":          func(o *Object) { o.Rules = append(o.Rules, o.Rules[0]) },
+		`names "weight"`:            func(o *Object) { o.Samples[0]["weight"] = 1 },
+		"seed puts the samples":     func(o *Object) { o.Samples = nil },
+	} {
+		object := good()
+		change(object)
+		if err := object.Validate(); err == nil || !strings.Contains(err.Error(), said) {
+			t.Errorf("want an error saying %q, got %v", said, err)
+		}
 	}
 }

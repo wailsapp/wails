@@ -39,33 +39,30 @@ const (
 // edit list leave them out of view files, and validation refuses a value other
 // than the default. Plain constructor.json projects keep them.
 var runtimeIgnored = map[string]map[string]string{
-	"page":      {"maxWidth": "put the content in a column with a max-width style"},
-	"grid":      {"minColumnWidth": "auto-fit is not supported; set columns"},
-	"card":      {"elevated": "a card's surface comes from the theme", "bordered": useStyle},
-	"tabs":      {"align": "tabs always fill their row"},
-	"scroll":    {"direction": "a scroll area scrolls whichever way its content overflows"},
-	"toolbar":   {"bordered": useStyle, "sticky": "place the toolbar outside the scroll area instead"},
-	"titlebar":  {"bordered": useStyle, "macInset": "it is platform-specific; a view file describes every platform"},
-	"statusbar": {"bordered": useStyle},
-	"sidebar": {"side": "a sidebar sits where it is placed in its row", "bordered": useStyle,
-		"collapsible": "bind visible and hide it from Go"},
+	"grid":            {"minColumnWidth": "auto-fit is not supported; set columns"},
+	"card":            {"elevated": "a card's surface comes from the theme", "bordered": useStyle},
+	"tabs":            {"align": "tabs always fill their row"},
+	"scroll":          {"direction": "a scroll area scrolls whichever way its content overflows"},
+	"toolbar":         {"bordered": useStyle, "sticky": "place the toolbar outside the scroll area instead"},
+	"titlebar":        {"bordered": useStyle, "macInset": "it is platform-specific; a view file describes every platform"},
+	"statusbar":       {"bordered": useStyle},
+	"sidebar":         {"bordered": useStyle, "collapsible": "bind visible and hide it from Go"},
 	"form":            {"preventDefault": "a native form has no page to leave"},
 	"label":           {"for": "use the label property of the control itself"},
 	"link":            {"external": "a link always opens in the system browser"},
 	"search":          {"clearable": "the search field has no clear button", "autofocus": "focus is not set from a view file"},
 	"avatar":          {"shape": "an avatar is always round"},
 	"spinner":         {"label": "add a text beside the spinner"},
-	"stat":            {"trend": "put the direction in delta", "icon": "add an icon beside the stat"},
 	"skeleton":        {"animated": "a skeleton does not animate"},
 	"pagination":      {"labels": "pagination shows only page numbers"},
 	"dropdown":        {"align": "the menu opens where the skin places it"},
 	"window-controls": {"style": "it is platform-specific; a view file describes every platform"},
 	"theme-toggle":    {"remember": "keep the choice in Go and call SetAppearance"},
 	"output":          {"wrap": "output always wraps"},
-	"list": {"source": databaseOnly, "itemColumn": databaseOnly, "filterBy": databaseOnly, "filterOp": databaseOnly, "filterValue": databaseOnly,
-		"searchBox": databaseOnly, "sortBy": databaseOnly, "sortDesc": databaseOnly, "rowLimit": databaseOnly},
-	"table": {"source": databaseOnly, "filterBy": databaseOnly, "filterOp": databaseOnly, "filterValue": databaseOnly, "searchBox": databaseOnly,
-		"sortBy": databaseOnly, "sortDesc": databaseOnly, "rowLimit": databaseOnly, "rowDelete": databaseOnly, "rowEdit": databaseOnly, "rowToggle": databaseOnly},
+	// A list bound to rows, with no row of its own, shows a field of each (list.go).
+	"list": {"source": databaseOnly},
+	// A table bound to rows sorts, filters and has row buttons of its own (table_view.go).
+	"table": {"source": databaseOnly},
 }
 
 // runtimeIgnoredOptions names the options of a property that draw nothing of
@@ -149,6 +146,9 @@ func SetChoice(view *fluidui.UI, n *Node, value string) {
 			option.Checked = option.Choice == value
 		}
 	case "toggle-group":
+		if group, ok := view.Lookup(id); ok && ChoicesFromItems(n) {
+			group.Choice = value // kept for options its items have yet to give
+		}
 		for i := 0; ; i++ {
 			option, ok := view.Lookup(fmt.Sprintf("%s::option%d", id, i))
 			if !ok {
@@ -206,6 +206,9 @@ func SetItems(view *fluidui.UI, n *Node, items []string, options RenderOptions) 
 	}
 	if n.Type == "list" || recompiledOnItems(n.Type) {
 		return replaceList(view, n, items, options)
+	}
+	if n.Type == "toggle-group" {
+		return replaceChoices(view, n, items, options)
 	}
 	control, ok := view.Lookup(id + "::control")
 	if !ok {
@@ -285,9 +288,92 @@ func (p Props) Slot() (string, bool) {
 }
 
 // NoChoices reports a radio or toggle group with no options: there is nothing to
-// bind, and no group for the toolkit to find.
+// bind, and no group for the toolkit to find. A toggle-group whose items are bound
+// has the options they give.
 func NoChoices(n *Node) bool {
-	return (n.Type == "radio-group" || n.Type == "toggle-group") && len(NodeProps(n).list("options")) == 0
+	return (n.Type == "radio-group" || n.Type == "toggle-group") && len(NodeProps(n).list("options")) == 0 && !ChoicesFromItems(n)
+}
+
+// ChoicesFromItems reports a toggle-group whose options are bound items, such as
+// the records a form can pick many of (notes.picks.tags.options). Its options come
+// and go as the items change, so its value is set and read here rather than by the
+// toolkit's group: see SetChoice and ChosenOf.
+func ChoicesFromItems(n *Node) bool {
+	if n == nil || n.Type != "toggle-group" {
+		return false
+	}
+	bindings, err := n.Bindings()
+	_, bound := bindings["items"]
+	return err == nil && bound
+}
+
+// ChosenOf is the value a toggle-group whose items are bound holds: its options that
+// are on, by value, comma-separated, and the values set on it that no option of it
+// shows yet. It keeps it, so that a value given before its option arrives shows once
+// the option does.
+func ChosenOf(view *fluidui.UI, n *Node) string {
+	id := WidgetID(n.ID)
+	multiple := Props(NodeProps(n)).flag("multiple")
+	group, ok := view.Lookup(id)
+	if !ok {
+		return heldChoices(view, id, "", multiple)
+	}
+	group.Choice = heldChoices(view, id, group.Choice, multiple)
+	return group.Choice
+}
+
+// heldChoices are the options of the toggle-group id that are on, and of kept, what
+// was set on it, the values none of its options shows. A group that holds one choice
+// holds an option that is on in place of what was kept.
+func heldChoices(view *fluidui.UI, id, kept string, multiple bool) string {
+	var chosen []string
+	shown := map[string]bool{}
+	for i := 0; ; i++ {
+		option, ok := view.Lookup(fmt.Sprintf("%s::option%d", id, i))
+		if !ok {
+			break
+		}
+		shown[option.Choice] = true
+		if option.Checked {
+			chosen = append(chosen, option.Choice)
+		}
+	}
+	if !multiple && len(chosen) > 0 {
+		return strings.Join(chosen, ",")
+	}
+	for _, value := range strings.Split(kept, ",") {
+		if value != "" && !shown[value] && !slices.Contains(chosen, value) {
+			chosen = append(chosen, value)
+		}
+	}
+	return strings.Join(chosen, ",")
+}
+
+// replaceChoices compiles a toggle-group again with items as its options, keeping
+// what it shows chosen.
+func replaceChoices(view *fluidui.UI, n *Node, items []string, options RenderOptions) error {
+	live, ok := view.Lookup(WidgetID(n.ID))
+	if !ok {
+		return fmt.Errorf("node %q has no widget", n.ID)
+	}
+	// What the user turned on since anything read it, with what SetChoice and ChosenOf
+	// keep for options yet to come.
+	chosen := heldChoices(view, live.ID, live.Choice, Props(NodeProps(n)).flag("multiple"))
+	next := *n
+	next.Props = maps.Clone(n.Props)
+	if next.Props == nil {
+		next.Props = map[string]any{}
+	}
+	next.Props["options"], next.Props["value"] = items, chosen
+	options.Design = false
+	b := widgetCompiler{options: options, seen: make(map[string]bool), databaseForms: NewDatabaseForms()}
+	root, err := b.node(&next, live.Parent)
+	if err != nil {
+		return err
+	}
+	root.Flex, root.Hidden, root.Disabled, root.Choice = live.Flex, live.Hidden, live.Disabled, chosen
+	b.orderParents()
+	return view.Replace(root.ID, b.widgets...)
 }
 
 // ProgressFraction converts a progress node's value to the widget's 0 to 1.

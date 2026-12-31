@@ -1,0 +1,242 @@
+{
+  "config": {},
+  "database": {
+    "tables": [
+      {
+        "id": "tasks",
+        "name": "Tasks",
+        "columns": [
+          {
+            "name": "Title",
+            "type": "text",
+            "required": true
+          },
+          {
+            "name": "Notes",
+            "type": "text"
+          },
+          {
+            "name": "Due",
+            "type": "date"
+          },
+          {
+            "name": "Done",
+            "type": "boolean"
+          }
+        ]
+      }
+    ]
+  },
+  "events": [],
+  "menus": [],
+  "name": "Starter",
+  "rules": [],
+  "services": [],
+  "theme": {
+    "accent": "#ea580c",
+    "radius": 8
+  },
+  "version": 1,
+  "windows": [
+    {
+      "centered": true,
+      "height": 768,
+      "id": "main",
+      "kind": "main",
+      "main": true,
+      "name": "Main",
+      "resizable": true,
+      "root": {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "id": "title",
+                    "name": "Title",
+                    "props": {
+                      "level": 1,
+                      "size": "2",
+                      "text": "Tasks"
+                    },
+                    "templateWords": {
+                      "prop": "text",
+                      "text": "Tasks",
+                      "words": [
+                        "tasks"
+                      ]
+                    },
+                    "type": "heading"
+                  },
+                  {
+                    "id": "subtitle",
+                    "name": "Subtitle",
+                    "props": {
+                      "muted": true,
+                      "text": "Stored in a local SQLite database. Add, edit and delete rows."
+                    },
+                    "type": "text"
+                  }
+                ],
+                "id": "header-text",
+                "name": "Header text",
+                "props": {
+                  "gap": "4px"
+                },
+                "type": "column"
+              },
+              {
+                "id": "count",
+                "name": "Badge",
+                "props": {
+                  "text": "Local database",
+                  "variant": "accent"
+                },
+                "type": "badge"
+              }
+            ],
+            "id": "header",
+            "name": "Header",
+            "props": {
+              "align": "center",
+              "justify": "between"
+            },
+            "type": "row"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "id": "task-list",
+                    "name": "Task list items",
+                    "props": {
+                      "emptyText": "No tasks yet",
+                      "itemColumn": "Title",
+                      "selectable": true,
+                      "source": "tasks"
+                    },
+                    "templateWords": {
+                      "shows": "tasks",
+                      "texts": {
+                        "$name": "Task list items",
+                        "emptyText": "No tasks yet"
+                      }
+                    },
+                    "type": "list"
+                  }
+                ],
+                "id": "list-card",
+                "name": "Task list",
+                "props": {
+                  "gap": "10px",
+                  "padding": "16px",
+                  "title": "All tasks"
+                },
+                "style": {
+                  "width": "280px"
+                },
+                "templateWords": {
+                  "prop": "title",
+                  "text": "All tasks",
+                  "words": [
+                    "tasks"
+                  ]
+                },
+                "type": "card"
+              },
+              {
+                "children": [
+                  {
+                    "id": "task-form",
+                    "name": "Task form",
+                    "props": {
+                      "source": "tasks",
+                      "submitLabel": "Add task",
+                      "title": "New task"
+                    },
+                    "templateWords": {
+                      "shows": "tasks",
+                      "texts": {
+                        "$name": "Task form",
+                        "submitLabel": "Add task",
+                        "title": "New task"
+                      }
+                    },
+                    "type": "database-form"
+                  },
+                  {
+                    "children": [
+                      {
+                        "id": "task-table",
+                        "name": "Tasks table",
+                        "props": {
+                          "columns": [
+                            "Title",
+                            "Due",
+                            "Done"
+                          ],
+                          "emptyText": "Add a task to see it here",
+                          "rowDelete": true,
+                          "rowEdit": true,
+                          "source": "tasks",
+                          "striped": true
+                        },
+                        "templateName": true,
+                        "templateWords": {
+                          "shows": "tasks",
+                          "texts": {
+                            "emptyText": "Add a task to see it here"
+                          }
+                        },
+                        "type": "table"
+                      }
+                    ],
+                    "id": "table-card",
+                    "name": "Task table",
+                    "props": {
+                      "gap": "10px",
+                      "padding": "16px",
+                      "title": "Details"
+                    },
+                    "type": "card"
+                  }
+                ],
+                "id": "detail",
+                "name": "Detail",
+                "props": {
+                  "gap": "18px"
+                },
+                "style": {
+                  "flex": "1"
+                },
+                "type": "column"
+              }
+            ],
+            "id": "body",
+            "name": "Body",
+            "props": {
+              "align": "start",
+              "gap": "18px"
+            },
+            "style": {
+              "align-items": "flex-start"
+            },
+            "type": "row"
+          }
+        ],
+        "id": "page",
+        "name": "Page",
+        "props": {
+          "gap": "18px",
+          "padding": "28px",
+          "scroll": true
+        },
+        "type": "page"
+      },
+      "title": "Starter",
+      "width": 1024
+    }
+  ]
+}

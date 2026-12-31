@@ -1,0 +1,762 @@
+{
+  "config": {
+    "currency": "GBP"
+  },
+  "database": {
+    "tables": [
+      {
+        "columns": [
+          {
+            "name": "name",
+            "type": "text"
+          },
+          {
+            "format": "money",
+            "min": 0,
+            "name": "monthly_price",
+            "type": "real"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "count(members)",
+            "name": "members_count"
+          }
+        ],
+        "id": "plans",
+        "sampleRows": [
+          {
+            "name": "Basic",
+            "monthly_price": 30
+          },
+          {
+            "name": "Standard",
+            "monthly_price": 45
+          },
+          {
+            "name": "Premium",
+            "monthly_price": 70
+          },
+          {
+            "name": "Family",
+            "monthly_price": 90
+          },
+          {
+            "name": "Student",
+            "monthly_price": 20
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "name",
+            "type": "text"
+          },
+          {
+            "name": "email",
+            "type": "text"
+          },
+          {
+            "name": "joined_on",
+            "type": "date"
+          },
+          {
+            "name": "plan",
+            "references": "plans",
+            "type": "reference"
+          }
+        ],
+        "id": "members",
+        "sampleRows": [
+          {
+            "name": "Olivia Brown",
+            "email": "olivia.brown@example.com",
+            "joined_on": "2025-01-18",
+            "plan": 2
+          },
+          {
+            "name": "Liam Taylor",
+            "email": "liam.taylor@example.com",
+            "joined_on": "2025-06-13",
+            "plan": 1
+          },
+          {
+            "name": "Emma Wilson",
+            "email": "emma.wilson@example.com",
+            "joined_on": "2024-01-08",
+            "plan": 1
+          },
+          {
+            "name": "James Martin",
+            "email": "james.martin@example.com",
+            "joined_on": "2025-08-03",
+            "plan": 3
+          },
+          {
+            "name": "Ava Clarke",
+            "email": "ava.clarke@example.com",
+            "joined_on": "2024-07-29",
+            "plan": 2
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "member",
+            "references": "members",
+            "type": "reference"
+          },
+          {
+            "name": "plan",
+            "references": "plans",
+            "type": "reference"
+          },
+          {
+            "name": "starts_on",
+            "required": true,
+            "type": "date"
+          },
+          {
+            "name": "ends_on",
+            "required": true,
+            "type": "date"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "plan.monthly_price * round((days(starts_on, ends_on) + 1) / 30) - sum(payments.amount)",
+            "name": "owed"
+          }
+        ],
+        "id": "renewals",
+        "sampleRows": [
+          {
+            "member": 1,
+            "plan": 2,
+            "starts_on": "2026-02-28",
+            "ends_on": "2026-03-27"
+          },
+          {
+            "member": 2,
+            "plan": 1,
+            "starts_on": "2026-02-22",
+            "ends_on": "2026-03-21"
+          },
+          {
+            "member": 4,
+            "plan": 3,
+            "starts_on": "2026-03-12",
+            "ends_on": "2026-04-11"
+          },
+          {
+            "member": 1,
+            "plan": 2,
+            "starts_on": "2026-01-28",
+            "ends_on": "2026-02-27"
+          },
+          {
+            "member": 3,
+            "plan": 1,
+            "starts_on": "2026-02-06",
+            "ends_on": "2026-03-05"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "member",
+            "references": "members",
+            "type": "reference"
+          },
+          {
+            "name": "renewal",
+            "references": "renewals",
+            "type": "reference"
+          },
+          {
+            "format": "money",
+            "min": 0,
+            "name": "amount",
+            "type": "real"
+          },
+          {
+            "default": "now",
+            "name": "paid_on",
+            "type": "date"
+          }
+        ],
+        "id": "payments",
+        "sampleRows": [
+          {
+            "member": 2,
+            "renewal": 2,
+            "amount": 30,
+            "paid_on": "2026-02-22"
+          },
+          {
+            "member": 4,
+            "renewal": 3,
+            "amount": 35,
+            "paid_on": "2026-03-13"
+          },
+          {
+            "member": 1,
+            "renewal": 4,
+            "amount": 22.5,
+            "paid_on": "2026-01-30"
+          },
+          {
+            "member": 3,
+            "renewal": 5,
+            "amount": 30,
+            "paid_on": "2026-02-06"
+          },
+          {
+            "member": 1,
+            "renewal": 4,
+            "amount": 22.5,
+            "paid_on": "2026-02-05"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "name",
+            "type": "text"
+          },
+          {
+            "name": "email",
+            "type": "text"
+          },
+          {
+            "name": "phone",
+            "type": "text"
+          }
+        ],
+        "id": "suppliers",
+        "sampleRows": [
+          {
+            "name": "Northgate Supplies Ltd",
+            "email": "orders@northgatesupplies.example.com",
+            "phone": "07700 900001"
+          },
+          {
+            "name": "Harbour Trading",
+            "email": "orders@harbourtrading.example.com",
+            "phone": "07700 900002"
+          },
+          {
+            "name": "Pennine Wholesale Ltd",
+            "email": "orders@penninewholesale.example.com",
+            "phone": "07700 900003"
+          },
+          {
+            "name": "Brightline Components",
+            "email": "orders@brightlinecomponents.example.com",
+            "phone": "07700 900004"
+          },
+          {
+            "name": "Oakridge Distribution Ltd",
+            "email": "orders@oakridgedistribution.example.com",
+            "phone": "07700 900005"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "sku",
+            "type": "text"
+          },
+          {
+            "name": "name",
+            "type": "text"
+          },
+          {
+            "name": "price",
+            "type": "real"
+          },
+          {
+            "name": "reorder_level",
+            "type": "integer"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "sum(movements.qty where direction = 'In') - sum(movements.qty where direction = 'Out')",
+            "name": "on_hand"
+          }
+        ],
+        "id": "products",
+        "sampleRows": [
+          {
+            "sku": "WM-1001",
+            "name": "Wireless mouse",
+            "price": 24.99,
+            "reorder_level": 3
+          },
+          {
+            "sku": "UCC-1002",
+            "name": "USB-C cable",
+            "price": 12.5,
+            "reorder_level": 5
+          },
+          {
+            "sku": "HC-1003",
+            "name": "HDMI cable",
+            "price": 39,
+            "reorder_level": 7
+          },
+          {
+            "sku": "MK-1004",
+            "name": "Mechanical keyboard",
+            "price": 89,
+            "reorder_level": 3
+          },
+          {
+            "sku": "MS-1005",
+            "name": "Monitor stand",
+            "price": 45,
+            "reorder_level": 5
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "supplier",
+            "references": "suppliers",
+            "type": "reference"
+          },
+          {
+            "name": "product",
+            "references": "products",
+            "type": "reference"
+          },
+          {
+            "min": 1,
+            "name": "qty",
+            "type": "integer"
+          },
+          {
+            "choices": [
+              "In",
+              "Out"
+            ],
+            "name": "direction",
+            "type": "text"
+          },
+          {
+            "name": "moved_on",
+            "type": "date"
+          }
+        ],
+        "id": "movements",
+        "sampleRows": [
+          {
+            "supplier": 1,
+            "product": 2,
+            "qty": 12,
+            "direction": "Out",
+            "moved_on": "2026-03-18"
+          },
+          {
+            "supplier": 1,
+            "product": 1,
+            "qty": 40,
+            "direction": "In",
+            "moved_on": "2026-03-13"
+          },
+          {
+            "supplier": 2,
+            "product": 1,
+            "qty": 23,
+            "direction": "Out",
+            "moved_on": "2026-02-25"
+          },
+          {
+            "supplier": 2,
+            "product": 3,
+            "qty": 25,
+            "direction": "In",
+            "moved_on": "2026-02-16"
+          },
+          {
+            "supplier": 3,
+            "product": 2,
+            "qty": 15,
+            "direction": "Out",
+            "moved_on": "2026-01-13"
+          },
+          {
+            "supplier": 3,
+            "product": 1,
+            "qty": 30,
+            "direction": "In",
+            "moved_on": "2026-01-07"
+          },
+          {
+            "supplier": 4,
+            "product": 1,
+            "qty": 5,
+            "direction": "Out",
+            "moved_on": "2025-12-22"
+          },
+          {
+            "supplier": 4,
+            "product": 2,
+            "qty": 50,
+            "direction": "In",
+            "moved_on": "2025-12-13"
+          },
+          {
+            "supplier": 5,
+            "product": 1,
+            "qty": 8,
+            "direction": "Out",
+            "moved_on": "2025-11-28"
+          },
+          {
+            "supplier": 5,
+            "product": 3,
+            "qty": 20,
+            "direction": "In",
+            "moved_on": "2025-11-20"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "supplier",
+            "references": "suppliers",
+            "type": "reference"
+          },
+          {
+            "name": "product",
+            "references": "products",
+            "type": "reference"
+          },
+          {
+            "min": 1,
+            "name": "quantity",
+            "type": "integer"
+          },
+          {
+            "choices": [
+              "Ordered",
+              "Received",
+              "Cancelled"
+            ],
+            "default": "Ordered",
+            "name": "status",
+            "type": "text"
+          },
+          {
+            "default": "now",
+            "name": "ordered_on",
+            "type": "date"
+          }
+        ],
+        "id": "purchase_orders",
+        "sampleRows": [
+          {
+            "supplier": 3,
+            "product": 4,
+            "quantity": 10,
+            "status": "Ordered",
+            "ordered_on": "2026-03-16"
+          },
+          {
+            "supplier": 1,
+            "product": 1,
+            "quantity": 40,
+            "status": "Received",
+            "ordered_on": "2026-03-08"
+          },
+          {
+            "supplier": 1,
+            "product": 3,
+            "quantity": 7,
+            "status": "Cancelled",
+            "ordered_on": "2026-02-11"
+          },
+          {
+            "supplier": 1,
+            "product": 5,
+            "quantity": 20,
+            "status": "Ordered",
+            "ordered_on": "2026-03-10"
+          },
+          {
+            "supplier": 2,
+            "product": 3,
+            "quantity": 25,
+            "status": "Received",
+            "ordered_on": "2026-02-08"
+          }
+        ]
+      }
+    ]
+  },
+  "events": [],
+  "menus": [],
+  "name": "Membership club",
+  "rules": [],
+  "services": [],
+  "theme": {
+    "accent": "#5268e8",
+    "radius": 8
+  },
+  "version": 1,
+  "windows": [
+    {
+      "centered": true,
+      "height": 600,
+      "id": "main",
+      "kind": "main",
+      "main": true,
+      "name": "Main",
+      "resizable": true,
+      "root": {
+        "children": [
+          {
+            "id": "heading",
+            "name": "Heading",
+            "props": {
+              "level": 1,
+              "size": "2",
+              "text": "Membership club"
+            },
+            "type": "heading"
+          },
+          {
+            "id": "table_1",
+            "name": "Plans table",
+            "props": {
+              "columns": [],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "Members per plan",
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortDesc": false,
+              "source": "plans",
+              "striped": false
+            },
+            "type": "table"
+          },
+          {
+            "id": "table_2",
+            "name": "Members table",
+            "props": {
+              "columns": [],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "Lapsed members",
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortDesc": false,
+              "source": "members",
+              "striped": false,
+              "where": "count(renewals) \u003e 0 and count(renewals where ends_on \u003e= now.date) = 0"
+            },
+            "type": "table"
+          },
+          {
+            "id": "table_3",
+            "name": "Renewals table",
+            "props": {
+              "columns": [],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "Renewals due this month and not yet renewed",
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortDesc": false,
+              "source": "renewals",
+              "striped": false,
+              "where": "ends_on \u003e= now.date and days(ends_on, now.monthEnd) \u003e= 0 and count(renewals where member = this.member and starts_on \u003e this.ends_on) = 0"
+            },
+            "type": "table"
+          },
+          {
+            "id": "table_4",
+            "name": "Renewals table 2",
+            "props": {
+              "columns": [],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "Current renewals with money owed",
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortDesc": false,
+              "source": "renewals",
+              "striped": false,
+              "where": "owed \u003e 0 and starts_on \u003c= now.date and (not ends_on or ends_on \u003e= now.date)"
+            },
+            "type": "table"
+          },
+          {
+            "id": "database-form_1",
+            "name": "Payments form",
+            "props": {
+              "gap": "12px",
+              "hideSelfFilling": true,
+              "prefill": true,
+              "source": "payments",
+              "submitLabel": "Record",
+              "title": "Record a payment"
+            },
+            "type": "database-form"
+          },
+          {
+            "id": "stat_1",
+            "name": "Revenue this month stat",
+            "props": {
+              "binding": {
+                "aggregate": "sum",
+                "column": "amount",
+                "source": "payments",
+                "where": "paid_on \u003e= now.monthStart and days(paid_on, now.monthEnd) \u003e= 0"
+              },
+              "label": "Revenue this month",
+              "trend": "none",
+              "value": "1,284"
+            },
+            "type": "stat"
+          },
+          {
+            "id": "stat_2",
+            "name": "Revenue this quarter stat",
+            "props": {
+              "binding": {
+                "aggregate": "sum",
+                "column": "amount",
+                "source": "payments",
+                "where": "paid_on \u003e= now.quarterStart and days(paid_on, now.quarterEnd) \u003e= 0"
+              },
+              "label": "Revenue this quarter",
+              "trend": "none",
+              "value": "1,284"
+            },
+            "type": "stat"
+          },
+          {
+            "id": "stock-table_1",
+            "name": "stock-Products table",
+            "props": {
+              "columns": [],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "Stock on hand",
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortDesc": false,
+              "source": "products",
+              "striped": false
+            },
+            "type": "table"
+          },
+          {
+            "id": "stock-table_2",
+            "name": "stock-Products table 2",
+            "props": {
+              "columns": [],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "Low stock products",
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortDesc": false,
+              "source": "products",
+              "striped": false,
+              "where": "on_hand \u003c= reorder_level"
+            },
+            "type": "table"
+          },
+          {
+            "id": "stock-table_3",
+            "name": "stock-Purchase orders table",
+            "props": {
+              "columns": [],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "Ordered purchase orders",
+              "rowActions": [
+                "received = Receive",
+                "cancelled = Cancel"
+              ],
+              "rowActionsAdd": {
+                "received": {
+                  "set": {
+                    "direction": "'In'",
+                    "moved_on": "now.date",
+                    "product": "product",
+                    "qty": "quantity",
+                    "supplier": "supplier"
+                  },
+                  "table": "movements"
+                }
+              },
+              "rowActionsSet": {
+                "cancelled": {
+                  "status": "'Cancelled'"
+                },
+                "received": {
+                  "status": "'Received'"
+                }
+              },
+              "rowActionsShowWhen": {
+                "cancelled": "status = 'Ordered'",
+                "received": "status = 'Ordered'"
+              },
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "supplier",
+              "sortDesc": false,
+              "source": "purchase_orders",
+              "striped": false,
+              "where": "status = 'Ordered'"
+            },
+            "type": "table"
+          }
+        ],
+        "id": "page",
+        "name": "Page",
+        "props": {
+          "gap": "16px",
+          "padding": "32px"
+        },
+        "type": "page"
+      },
+      "title": "Membership club",
+      "width": 800
+    }
+  ]
+}

@@ -1,0 +1,1022 @@
+{
+  "version": 1,
+  "name": "Main",
+  "requires": [
+    "wails.native-views/1"
+  ],
+  "theme": {
+    "family": "australis",
+    "primary": "#5268e8",
+    "radius": 8
+  },
+  "windows": [
+    {
+      "id": "main",
+      "name": "Main",
+      "title": "Café",
+      "width": 800,
+      "height": 600,
+      "root": {
+        "id": "page",
+        "type": "page",
+        "name": "Page",
+        "props": {
+          "gap": "16px",
+          "padding": "32px"
+        },
+        "children": [
+          {
+            "id": "data-booking",
+            "type": "data-source",
+            "props": {
+              "name": "bookings",
+              "object": "booking"
+            }
+          },
+          {
+            "id": "data-menu-item",
+            "type": "data-source",
+            "props": {
+              "name": "menuItems",
+              "object": "menu-item"
+            }
+          },
+          {
+            "id": "data-order-line",
+            "type": "data-source",
+            "props": {
+              "name": "orderLines",
+              "object": "order-line"
+            }
+          },
+          {
+            "id": "data-order",
+            "type": "data-source",
+            "props": {
+              "name": "orders",
+              "object": "order"
+            }
+          },
+          {
+            "id": "data-table",
+            "type": "data-source",
+            "props": {
+              "name": "tables",
+              "object": "table"
+            }
+          },
+          {
+            "id": "heading",
+            "type": "heading",
+            "name": "Heading",
+            "props": {
+              "level": 1,
+              "text": "Café"
+            },
+            "style": {
+              "font-size": "28px"
+            }
+          },
+          {
+            "id": "grid_1",
+            "type": "grid",
+            "name": "Grid",
+            "props": {
+              "align": "stretch",
+              "columns": 4,
+              "gap": "12px",
+              "padding": "0"
+            },
+            "children": [
+              {
+                "id": "stat_1",
+                "type": "stat",
+                "name": "Today's takings stat",
+                "props": {
+                  "aggregate": "sum",
+                  "column": "total",
+                  "label": "Today's takings",
+                  "trend": "none",
+                  "where": "status = 'Paid' and days(now.date, ordered_at) = 0"
+                },
+                "bindings": {
+                  "rows": {
+                    "mode": "oneWay",
+                    "source": "orders.rows"
+                  }
+                }
+              },
+              {
+                "id": "stat_2",
+                "type": "stat",
+                "name": "Bookings today stat",
+                "props": {
+                  "aggregate": "count",
+                  "label": "Bookings today",
+                  "trend": "none",
+                  "where": "days(now.date, starts_at) = 0 and status != 'Cancelled'"
+                },
+                "bindings": {
+                  "rows": {
+                    "mode": "oneWay",
+                    "source": "bookings.rows"
+                  }
+                }
+              },
+              {
+                "id": "stat_3",
+                "type": "stat",
+                "name": "Covers today stat",
+                "props": {
+                  "aggregate": "sum",
+                  "column": "party_size",
+                  "label": "Covers today",
+                  "trend": "none",
+                  "where": "days(now.date, starts_at) = 0 and status != 'Cancelled' and status != 'No-show'"
+                },
+                "bindings": {
+                  "rows": {
+                    "mode": "oneWay",
+                    "source": "bookings.rows"
+                  }
+                }
+              },
+              {
+                "id": "stat_4",
+                "type": "stat",
+                "name": "No-shows this week stat",
+                "props": {
+                  "aggregate": "count",
+                  "label": "No-shows this week",
+                  "trend": "none",
+                  "where": "status = 'No-show' and starts_at \u003e= now.weekStart"
+                },
+                "bindings": {
+                  "rows": {
+                    "mode": "oneWay",
+                    "source": "bookings.rows"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "table_1-group",
+            "type": "column",
+            "props": {
+              "gap": "8px"
+            },
+            "children": [
+              {
+                "id": "table_1-heading",
+                "type": "heading",
+                "props": {
+                  "level": 2,
+                  "text": "Today's bookings"
+                },
+                "style": {
+                  "font-size": "24px"
+                }
+              },
+              {
+                "id": "table_1",
+                "type": "table",
+                "name": "Bookings table",
+                "props": {
+                  "columnFormats": {
+                    "starts_at": "short"
+                  },
+                  "columns": [
+                    "Starts at",
+                    "Guest",
+                    "Party size",
+                    "Table",
+                    "Status"
+                  ],
+                  "compact": false,
+                  "emptyText": "No data",
+                  "filterOp": "equals",
+                  "highlight": [
+                    {
+                      "label": "No-show",
+                      "tone": "danger",
+                      "where": "status = 'No-show'"
+                    },
+                    {
+                      "label": "Cancelled",
+                      "tone": "muted",
+                      "where": "status = 'Cancelled'"
+                    },
+                    {
+                      "label": "Late",
+                      "tone": "warning",
+                      "where": "status = 'Booked' and starts_at \u003c now.datetime"
+                    }
+                  ],
+                  "rowActions": [
+                    "seated = Seat",
+                    "completed = Complete",
+                    "no-show = Mark no-show",
+                    "cancelled = Cancel"
+                  ],
+                  "rowActionsSet": {
+                    "cancelled": {
+                      "status": "'Cancelled'"
+                    },
+                    "completed": {
+                      "status": "'Completed'"
+                    },
+                    "no-show": {
+                      "status": "'No-show'"
+                    },
+                    "seated": {
+                      "status": "'Seated'"
+                    }
+                  },
+                  "rowActionsShowWhen": {
+                    "cancelled": "status = 'Booked'",
+                    "completed": "status = 'Seated'",
+                    "no-show": "status = 'Booked'",
+                    "seated": "status = 'Booked'"
+                  },
+                  "rowDelete": false,
+                  "rowEdit": false,
+                  "rowLimit": 0,
+                  "rowToggle": false,
+                  "sortBy": "starts_at",
+                  "sortDesc": false,
+                  "striped": false,
+                  "where": "days(now.date, starts_at) = 0"
+                },
+                "bindings": {
+                  "rows": {
+                    "mode": "oneWay",
+                    "source": "bookings.rows"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "table_2-group",
+            "type": "column",
+            "props": {
+              "gap": "8px"
+            },
+            "children": [
+              {
+                "id": "table_2-heading",
+                "type": "heading",
+                "props": {
+                  "level": 2,
+                  "text": "No-show bookings"
+                },
+                "style": {
+                  "font-size": "24px"
+                }
+              },
+              {
+                "id": "table_2",
+                "type": "table",
+                "name": "Bookings table 2",
+                "props": {
+                  "columnFormats": {
+                    "starts_at": "short"
+                  },
+                  "columns": [
+                    "Starts at",
+                    "Guest",
+                    "Phone",
+                    "Party size",
+                    "Table"
+                  ],
+                  "compact": false,
+                  "emptyText": "No data",
+                  "filterOp": "equals",
+                  "rowDelete": false,
+                  "rowEdit": false,
+                  "rowLimit": 0,
+                  "rowToggle": false,
+                  "sortBy": "starts_at",
+                  "sortDesc": true,
+                  "striped": false,
+                  "where": "status = 'No-show'"
+                },
+                "bindings": {
+                  "rows": {
+                    "mode": "oneWay",
+                    "source": "bookings.rows"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "table_3-group",
+            "type": "column",
+            "props": {
+              "gap": "8px"
+            },
+            "children": [
+              {
+                "id": "table_3-heading",
+                "type": "heading",
+                "props": {
+                  "level": 2,
+                  "text": "Open orders"
+                },
+                "style": {
+                  "font-size": "24px"
+                }
+              },
+              {
+                "id": "table_3",
+                "type": "table",
+                "name": "Orders table",
+                "props": {
+                  "columnFormats": {
+                    "ordered_at": "short"
+                  },
+                  "columns": [
+                    "Table",
+                    "Ordered at",
+                    "Total"
+                  ],
+                  "compact": false,
+                  "emptyText": "No data",
+                  "filterOp": "equals",
+                  "rowActions": [
+                    "paid = Mark paid"
+                  ],
+                  "rowActionsSet": {
+                    "paid": {
+                      "status": "'Paid'"
+                    }
+                  },
+                  "rowActionsShowWhen": {
+                    "paid": "status = 'Open'"
+                  },
+                  "rowDelete": false,
+                  "rowEdit": false,
+                  "rowLimit": 0,
+                  "rowToggle": false,
+                  "sortDesc": false,
+                  "striped": false,
+                  "where": "status = 'Open'"
+                },
+                "bindings": {
+                  "rows": {
+                    "mode": "oneWay",
+                    "source": "orders.rows"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "table_4-group",
+            "type": "column",
+            "props": {
+              "gap": "8px"
+            },
+            "children": [
+              {
+                "id": "table_4-heading",
+                "type": "heading",
+                "props": {
+                  "level": 2,
+                  "text": "Order lines for the chosen order"
+                },
+                "style": {
+                  "font-size": "24px"
+                }
+              },
+              {
+                "id": "table_4",
+                "type": "table",
+                "name": "Order lines table",
+                "props": {
+                  "columns": [
+                    "Item",
+                    "Qty",
+                    "Line total"
+                  ],
+                  "compact": false,
+                  "emptyText": "No data",
+                  "rowDelete": true,
+                  "rowEdit": false,
+                  "rowLimit": 0,
+                  "rowToggle": false,
+                  "sortDesc": false,
+                  "striped": false
+                },
+                "bindings": {
+                  "rows": {
+                    "mode": "oneWay",
+                    "source": "orderLines.rows"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "tabs_1",
+            "type": "tabs",
+            "name": "Tabs",
+            "props": {
+              "active": 0,
+              "variant": "underline"
+            },
+            "children": [
+              {
+                "id": "tab_1",
+                "type": "tab",
+                "name": "Tab General",
+                "props": {
+                  "gap": "10px",
+                  "label": "New booking",
+                  "padding": "12px 0"
+                },
+                "children": [
+                  {
+                    "id": "database-form_1",
+                    "type": "form",
+                    "name": "Bookings form",
+                    "props": {
+                      "gap": "12px",
+                      "reset": true,
+                      "summary": true
+                    },
+                    "events": {
+                      "submit": "bookings.save"
+                    },
+                    "children": [
+                      {
+                        "id": "database-form_1-heading",
+                        "type": "heading",
+                        "props": {
+                          "level": 2,
+                          "text": "Make a booking"
+                        },
+                        "style": {
+                          "font-size": "24px"
+                        }
+                      },
+                      {
+                        "id": "database-form_1-guest",
+                        "type": "input",
+                        "props": {
+                          "label": "Guest",
+                          "required": true
+                        },
+                        "bindings": {
+                          "value": {
+                            "mode": "twoWay",
+                            "source": "bookings.current.guest"
+                          }
+                        }
+                      },
+                      {
+                        "id": "database-form_1-phone",
+                        "type": "input",
+                        "props": {
+                          "label": "Phone"
+                        },
+                        "bindings": {
+                          "value": {
+                            "mode": "twoWay",
+                            "source": "bookings.current.phone"
+                          }
+                        }
+                      },
+                      {
+                        "id": "database-form_1-party-size",
+                        "type": "input",
+                        "props": {
+                          "inputType": "number",
+                          "label": "Party size",
+                          "min": "1",
+                          "required": true,
+                          "step": "1"
+                        },
+                        "bindings": {
+                          "value": {
+                            "mode": "twoWay",
+                            "source": "bookings.current.partySize"
+                          }
+                        }
+                      },
+                      {
+                        "id": "database-form_1-table",
+                        "type": "select",
+                        "props": {
+                          "label": "Table",
+                          "placeholder": "Choose table"
+                        },
+                        "bindings": {
+                          "items": {
+                            "source": "bookings.options.table",
+                            "mode": "oneWay"
+                          },
+                          "value": {
+                            "source": "bookings.current.table",
+                            "mode": "twoWay"
+                          }
+                        }
+                      },
+                      {
+                        "id": "database-form_1-starts-at",
+                        "type": "date",
+                        "props": {
+                          "label": "Starts at",
+                          "mode": "date",
+                          "required": true
+                        },
+                        "bindings": {
+                          "value": {
+                            "mode": "twoWay",
+                            "source": "bookings.current.startsAt"
+                          }
+                        }
+                      },
+                      {
+                        "id": "database-form_1-submit",
+                        "type": "button",
+                        "props": {
+                          "buttonType": "submit",
+                          "label": "Book"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "tab_2",
+                "type": "tab",
+                "name": "Tab Advanced",
+                "props": {
+                  "gap": "10px",
+                  "label": "New order",
+                  "padding": "12px 0"
+                },
+                "children": [
+                  {
+                    "id": "database-form_2",
+                    "type": "form",
+                    "name": "Orders form",
+                    "props": {
+                      "gap": "12px",
+                      "reset": true,
+                      "summary": true
+                    },
+                    "events": {
+                      "submit": "orders.save"
+                    },
+                    "children": [
+                      {
+                        "id": "database-form_2-heading",
+                        "type": "heading",
+                        "props": {
+                          "level": 2,
+                          "text": "New order"
+                        },
+                        "style": {
+                          "font-size": "24px"
+                        }
+                      },
+                      {
+                        "id": "database-form_2-table",
+                        "type": "select",
+                        "props": {
+                          "label": "Table",
+                          "placeholder": "Choose table"
+                        },
+                        "bindings": {
+                          "items": {
+                            "source": "orders.options.table",
+                            "mode": "oneWay"
+                          },
+                          "value": {
+                            "source": "orders.current.table",
+                            "mode": "twoWay"
+                          }
+                        }
+                      },
+                      {
+                        "id": "database-form_2-booking",
+                        "type": "select",
+                        "props": {
+                          "label": "Booking",
+                          "placeholder": "Choose booking"
+                        },
+                        "bindings": {
+                          "items": {
+                            "source": "orders.options.booking",
+                            "mode": "oneWay"
+                          },
+                          "value": {
+                            "source": "orders.current.booking",
+                            "mode": "twoWay"
+                          }
+                        }
+                      },
+                      {
+                        "id": "database-form_2-submit",
+                        "type": "button",
+                        "props": {
+                          "buttonType": "submit",
+                          "label": "Add order"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "tab_3",
+                "type": "tab",
+                "name": "Add to order tab",
+                "props": {
+                  "gap": "10px",
+                  "label": "Add to order",
+                  "padding": "12px 0"
+                },
+                "children": [
+                  {
+                    "id": "database-form_3",
+                    "type": "form",
+                    "name": "Order lines form",
+                    "props": {
+                      "gap": "12px",
+                      "reset": true,
+                      "summary": true
+                    },
+                    "events": {
+                      "submit": "orderLines.save"
+                    },
+                    "children": [
+                      {
+                        "id": "database-form_3-heading",
+                        "type": "heading",
+                        "props": {
+                          "level": 2,
+                          "text": "Add to the chosen order"
+                        },
+                        "style": {
+                          "font-size": "24px"
+                        }
+                      },
+                      {
+                        "id": "database-form_3-item",
+                        "type": "select",
+                        "props": {
+                          "label": "Item",
+                          "placeholder": "Choose item"
+                        },
+                        "bindings": {
+                          "items": {
+                            "source": "orderLines.options.item",
+                            "mode": "oneWay"
+                          },
+                          "value": {
+                            "source": "orderLines.current.item",
+                            "mode": "twoWay"
+                          }
+                        }
+                      },
+                      {
+                        "id": "database-form_3-qty",
+                        "type": "input",
+                        "props": {
+                          "inputType": "number",
+                          "label": "Qty",
+                          "min": "1",
+                          "step": "1"
+                        },
+                        "bindings": {
+                          "value": {
+                            "mode": "twoWay",
+                            "source": "orderLines.current.qty"
+                          }
+                        }
+                      },
+                      {
+                        "id": "database-form_3-submit",
+                        "type": "button",
+                        "props": {
+                          "buttonType": "submit",
+                          "label": "Add order line"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "tab_4",
+                "type": "tab",
+                "name": "Menu tab",
+                "props": {
+                  "gap": "10px",
+                  "label": "Menu",
+                  "padding": "12px 0"
+                },
+                "children": [
+                  {
+                    "id": "database-form_4",
+                    "type": "form",
+                    "name": "Menu items form",
+                    "props": {
+                      "gap": "12px",
+                      "reset": true,
+                      "summary": true
+                    },
+                    "events": {
+                      "submit": "menuItems.save"
+                    },
+                    "children": [
+                      {
+                        "id": "database-form_4-heading",
+                        "type": "heading",
+                        "props": {
+                          "level": 2,
+                          "text": "New menu item"
+                        },
+                        "style": {
+                          "font-size": "24px"
+                        }
+                      },
+                      {
+                        "id": "database-form_4-name",
+                        "type": "input",
+                        "props": {
+                          "label": "Name",
+                          "required": true
+                        },
+                        "bindings": {
+                          "value": {
+                            "mode": "twoWay",
+                            "source": "menuItems.current.name"
+                          }
+                        }
+                      },
+                      {
+                        "id": "database-form_4-category",
+                        "type": "select",
+                        "props": {
+                          "label": "Category",
+                          "options": [
+                            "Coffee",
+                            "Tea",
+                            "Food",
+                            "Cakes",
+                            "Soft drinks"
+                          ],
+                          "placeholder": "Choose category"
+                        },
+                        "bindings": {
+                          "value": {
+                            "mode": "twoWay",
+                            "source": "menuItems.current.category"
+                          }
+                        }
+                      },
+                      {
+                        "id": "database-form_4-price",
+                        "type": "input",
+                        "props": {
+                          "label": "Price",
+                          "placeholder": "£0.00",
+                          "required": true
+                        },
+                        "bindings": {
+                          "value": {
+                            "source": "menuItems.current.price",
+                            "mode": "twoWay"
+                          }
+                        }
+                      },
+                      {
+                        "id": "database-form_4-available",
+                        "type": "checkbox",
+                        "props": {
+                          "label": "Available"
+                        },
+                        "bindings": {
+                          "checked": {
+                            "mode": "twoWay",
+                            "source": "menuItems.current.available"
+                          }
+                        }
+                      },
+                      {
+                        "id": "database-form_4-submit",
+                        "type": "button",
+                        "props": {
+                          "buttonType": "submit",
+                          "label": "Add menu item"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "table_5-group",
+                    "type": "column",
+                    "props": {
+                      "gap": "8px"
+                    },
+                    "children": [
+                      {
+                        "id": "table_5-heading",
+                        "type": "heading",
+                        "props": {
+                          "level": 2,
+                          "text": "Menu items"
+                        },
+                        "style": {
+                          "font-size": "24px"
+                        }
+                      },
+                      {
+                        "id": "table_5",
+                        "type": "table",
+                        "name": "Menu items table",
+                        "props": {
+                          "columns": [
+                            "name",
+                            "category",
+                            "price",
+                            "available"
+                          ],
+                          "compact": false,
+                          "emptyText": "No data",
+                          "filterOp": "equals",
+                          "rowDelete": false,
+                          "rowEdit": false,
+                          "rowLimit": 0,
+                          "rowToggle": false,
+                          "sortDesc": false,
+                          "striped": false
+                        },
+                        "bindings": {
+                          "rows": {
+                            "mode": "oneWay",
+                            "source": "menuItems.rows"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "tab_5",
+                "type": "tab",
+                "name": "Tables tab",
+                "props": {
+                  "gap": "10px",
+                  "label": "Tables",
+                  "padding": "12px 0"
+                },
+                "children": [
+                  {
+                    "id": "database-form_5",
+                    "type": "form",
+                    "name": "Tables form",
+                    "props": {
+                      "gap": "12px",
+                      "reset": true,
+                      "summary": true
+                    },
+                    "events": {
+                      "submit": "tables.save"
+                    },
+                    "children": [
+                      {
+                        "id": "database-form_5-heading",
+                        "type": "heading",
+                        "props": {
+                          "level": 2,
+                          "text": "New table"
+                        },
+                        "style": {
+                          "font-size": "24px"
+                        }
+                      },
+                      {
+                        "id": "database-form_5-label",
+                        "type": "input",
+                        "props": {
+                          "label": "Label",
+                          "required": true
+                        },
+                        "bindings": {
+                          "value": {
+                            "mode": "twoWay",
+                            "source": "tables.current.label"
+                          }
+                        }
+                      },
+                      {
+                        "id": "database-form_5-seats",
+                        "type": "input",
+                        "props": {
+                          "inputType": "number",
+                          "label": "Seats",
+                          "min": "1",
+                          "step": "1"
+                        },
+                        "bindings": {
+                          "value": {
+                            "mode": "twoWay",
+                            "source": "tables.current.seats"
+                          }
+                        }
+                      },
+                      {
+                        "id": "database-form_5-area",
+                        "type": "select",
+                        "props": {
+                          "label": "Area",
+                          "options": [
+                            "Inside",
+                            "Window",
+                            "Terrace"
+                          ],
+                          "placeholder": "Choose area"
+                        },
+                        "bindings": {
+                          "value": {
+                            "mode": "twoWay",
+                            "source": "tables.current.area"
+                          }
+                        }
+                      },
+                      {
+                        "id": "database-form_5-submit",
+                        "type": "button",
+                        "props": {
+                          "buttonType": "submit",
+                          "label": "Add table"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "table_6-group",
+                    "type": "column",
+                    "props": {
+                      "gap": "8px"
+                    },
+                    "children": [
+                      {
+                        "id": "table_6-heading",
+                        "type": "heading",
+                        "props": {
+                          "level": 2,
+                          "text": "Tables"
+                        },
+                        "style": {
+                          "font-size": "24px"
+                        }
+                      },
+                      {
+                        "id": "table_6",
+                        "type": "table",
+                        "name": "Tables table",
+                        "props": {
+                          "columns": [
+                            "label",
+                            "seats",
+                            "area",
+                            "no_shows"
+                          ],
+                          "compact": false,
+                          "emptyText": "No data",
+                          "filterOp": "equals",
+                          "rowDelete": false,
+                          "rowEdit": false,
+                          "rowLimit": 0,
+                          "rowToggle": false,
+                          "sortDesc": false,
+                          "striped": false
+                        },
+                        "bindings": {
+                          "rows": {
+                            "mode": "oneWay",
+                            "source": "tables.rows"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

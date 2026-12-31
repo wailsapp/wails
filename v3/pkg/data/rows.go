@@ -1,6 +1,7 @@
 package data
 
 import (
+	"errors"
 	"reflect"
 	"slices"
 	"sync"
@@ -38,6 +39,9 @@ type Rows[T any] struct {
 // keeps a list only for as long as something else does, so one that is finished with
 // costs nothing.
 func (s *Store[T]) Rows(queries ...Query) (*Rows[T], error) {
+	if s.tx != nil {
+		return nil, errors.New("data: a list shows what has landed, so make it from the store, not the store in a transaction")
+	}
 	plan, err := s.table.plan(queries)
 	if err != nil {
 		return nil, err

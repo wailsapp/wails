@@ -1,0 +1,332 @@
+{
+  "version": 1,
+  "name": "Contacts",
+  "requires": [
+    "wails.native-views/1"
+  ],
+  "theme": {
+    "family": "australis",
+    "mode": "dark",
+    "primary": "#f97316",
+    "radius": 10
+  },
+  "windows": [
+    {
+      "id": "main",
+      "name": "Contacts",
+      "title": "Contacts",
+      "width": 1040,
+      "height": 780,
+      "root": {
+        "id": "page",
+        "type": "page",
+        "name": "Page",
+        "props": {
+          "gap": "0",
+          "padding": "0"
+        },
+        "children": [
+          {
+            "id": "data-contact",
+            "type": "data-source",
+            "props": {
+              "name": "contacts",
+              "object": "contact"
+            }
+          },
+          {
+            "id": "row_1",
+            "type": "row",
+            "name": "Layout",
+            "props": {
+              "align": "stretch",
+              "gap": "0",
+              "justify": "start",
+              "padding": "0",
+              "wrap": false
+            },
+            "style": {
+              "align-items": "stretch",
+              "height": "100%"
+            },
+            "children": [
+              {
+                "id": "sidebar_1",
+                "type": "sidebar",
+                "name": "Sidebar",
+                "props": {
+                  "gap": "12px",
+                  "padding": "20px",
+                  "side": "left",
+                  "width": "300px"
+                },
+                "children": [
+                  {
+                    "id": "heading_1",
+                    "type": "heading",
+                    "name": "Heading",
+                    "props": {
+                      "align": "left",
+                      "level": 1,
+                      "text": "Contacts"
+                    },
+                    "style": {
+                      "font-size": "24px"
+                    }
+                  },
+                  {
+                    "id": "label_1",
+                    "type": "label",
+                    "name": "Label",
+                    "props": {
+                      "text": "Search contacts"
+                    }
+                  },
+                  {
+                    "id": "search_1",
+                    "type": "search",
+                    "name": "Search",
+                    "props": {
+                      "disabled": false,
+                      "placeholder": "Search contacts"
+                    }
+                  },
+                  {
+                    "id": "list_1-group",
+                    "type": "column",
+                    "props": {
+                      "gap": "8px"
+                    },
+                    "children": [
+                      {
+                        "id": "list_1-heading",
+                        "type": "heading",
+                        "props": {
+                          "level": 2,
+                          "text": "Contacts"
+                        },
+                        "style": {
+                          "font-size": "24px"
+                        }
+                      },
+                      {
+                        "id": "list_1",
+                        "type": "list",
+                        "name": "Contacts list",
+                        "props": {
+                          "dividers": true,
+                          "emptyText": "No contacts yet. Add one on the right.",
+                          "ordered": false,
+                          "rowKey": "id",
+                          "selectable": true
+                        },
+                        "bindings": {
+                          "rows": {
+                            "mode": "oneWay",
+                            "source": "contacts.rows"
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "list_1-row",
+                            "type": "text",
+                            "props": {
+                              "text": "{row.name}"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "column_1",
+                "type": "column",
+                "name": "Details",
+                "props": {
+                  "align": "stretch",
+                  "gap": "16px",
+                  "justify": "start",
+                  "padding": "28px",
+                  "wrap": false
+                },
+                "style": {
+                  "flex-grow": "1"
+                },
+                "children": [
+                  {
+                    "id": "heading_2",
+                    "type": "heading",
+                    "name": "Heading 2",
+                    "props": {
+                      "align": "left",
+                      "level": 2,
+                      "text": "Details"
+                    }
+                  },
+                  {
+                    "id": "text_1",
+                    "type": "text",
+                    "name": "Hint",
+                    "props": {
+                      "align": "left",
+                      "muted": true,
+                      "size": "sm",
+                      "text": "Choose a contact on the left to open it in the form below, where Save contact updates it. Search narrows the list and the table to the contacts that match.",
+                      "weight": "normal"
+                    }
+                  },
+                  {
+                    "id": "table_1-group",
+                    "type": "column",
+                    "props": {
+                      "gap": "8px"
+                    },
+                    "children": [
+                      {
+                        "id": "table_1-heading",
+                        "type": "heading",
+                        "props": {
+                          "level": 3,
+                          "text": "Contacts"
+                        }
+                      },
+                      {
+                        "id": "table_1",
+                        "type": "table",
+                        "name": "Contacts table",
+                        "props": {
+                          "columns": [
+                            "Name",
+                            "Email",
+                            "Phone",
+                            "Company",
+                            "Notes"
+                          ],
+                          "compact": false,
+                          "emptyText": "No contact matches the search.",
+                          "filterOp": "equals",
+                          "rowDelete": true,
+                          "rowEdit": true,
+                          "rowLimit": 0,
+                          "rowToggle": false,
+                          "searchBox": "search_1",
+                          "sortDesc": false,
+                          "striped": false
+                        },
+                        "bindings": {
+                          "rows": {
+                            "mode": "oneWay",
+                            "source": "contacts.rows"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "database-form_1",
+                    "type": "form",
+                    "name": "Contacts form",
+                    "props": {
+                      "gap": "12px",
+                      "reset": true,
+                      "summary": true
+                    },
+                    "events": {
+                      "submit": "contacts.save"
+                    },
+                    "children": [
+                      {
+                        "id": "database-form_1-heading",
+                        "type": "heading",
+                        "props": {
+                          "level": 3,
+                          "text": "Contact details"
+                        }
+                      },
+                      {
+                        "id": "database-form_1-name",
+                        "type": "input",
+                        "props": {
+                          "label": "Name",
+                          "required": true
+                        },
+                        "bindings": {
+                          "value": {
+                            "mode": "twoWay",
+                            "source": "contacts.current.name"
+                          }
+                        }
+                      },
+                      {
+                        "id": "database-form_1-email",
+                        "type": "input",
+                        "props": {
+                          "label": "Email"
+                        },
+                        "bindings": {
+                          "value": {
+                            "mode": "twoWay",
+                            "source": "contacts.current.email"
+                          }
+                        }
+                      },
+                      {
+                        "id": "database-form_1-phone",
+                        "type": "input",
+                        "props": {
+                          "label": "Phone"
+                        },
+                        "bindings": {
+                          "value": {
+                            "mode": "twoWay",
+                            "source": "contacts.current.phone"
+                          }
+                        }
+                      },
+                      {
+                        "id": "database-form_1-company",
+                        "type": "input",
+                        "props": {
+                          "label": "Company"
+                        },
+                        "bindings": {
+                          "value": {
+                            "mode": "twoWay",
+                            "source": "contacts.current.company"
+                          }
+                        }
+                      },
+                      {
+                        "id": "database-form_1-notes",
+                        "type": "input",
+                        "props": {
+                          "label": "Notes"
+                        },
+                        "bindings": {
+                          "value": {
+                            "mode": "twoWay",
+                            "source": "contacts.current.notes"
+                          }
+                        }
+                      },
+                      {
+                        "id": "database-form_1-submit",
+                        "type": "button",
+                        "props": {
+                          "buttonType": "submit",
+                          "label": "Save contact"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

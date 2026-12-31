@@ -66,7 +66,7 @@ which edits that file a line at a time and keeps its comments. What a build gene
 | State or an action nothing uses | `wails3 edit remove property <model>.<Name>` or `wails3 edit remove action <model>.<Name>`. `wails3 edit code uses <name.view.json>` says what would be refused and why | Yes |
 
 With MCP, use `wails3 mcp`: `wails_view_catalog`, `wails_view_files`, `wails_view_read`,
-`wails_view_write`, `wails_view_check`, `wails_view_shot`, `wails_view_add_property`,
+`wails_view_write`, `wails_view_check`, `wails_view_apply_fix`, `wails_view_shot`, `wails_view_add_property`,
 `wails_view_add_action`, `wails_view_method_read`, `wails_view_method_write`,
 `wails_view_file_read`, `wails_view_file_write`, `wails_view_remove_property` and
 `wails_view_remove_action` do the same work, and each write lands in `views/`.
@@ -92,13 +92,118 @@ creates a working starting file.
 An object with no Go is a data file. `wails_data_new` or `wails3 edit data new note
 --fields 'title!,body:text'` makes `views/data/note.data.json` and the plain struct generated
 from it in `views/note_gen.go`, and `wails_data_scaffold` or `wails3 edit data scaffold note`
-writes a view with a list, a form, New, Save and Delete. A `data-source` node in a view
+writes a view with a list, a form, New, Save and Delete. The form edits each field with the
+control for its type: a select for choices or a reference, a text area for `text`, a slider
+for a number between two bounds, and a date picker for a `time`. A `data-source` node in a view
 connects an object with no code, and registers the names a hand-written model would have:
 `notes.rows`, `notes.current` and each of its fields, `notes.new`, `notes.save`,
-`notes.delete` and `notes.remove`. Change an object with the `wails_data_*` tools or
+`notes.delete` and `notes.remove`; `notes.new` also clears what the forms that save notes said
+of the last one. Change an object with the `wails_data_*` tools or
 `wails3 edit data`, not by hand: they keep field IDs and record old names. Every result says
 in `rebuild` and `why` whether a running application can show the change. Only `BeforeSave`
 and `BeforeDelete` need Go: they are methods on the generated struct, in a file beside it.
+
+A data file can also hold computed values, samples and rules, and none of them needs Go or
+a build. A computed value, such as `round(qty * price, 2)`, is worked out from a record's
+fields by ID. Samples are records that Constructor's canvas shows; with `seed` set, the
+application fills its table with them when it makes the table. A rule acts when a record is
+created, updated or deleted: it can send a notification, log, set a field, create a record
+or refuse the write. Write them with `wails_data_set_computed` (or `wails3 edit data
+computed`), `wails_data_set_samples` and `wails_data_set_rule`, and take them out with
+`wails_data_remove_computed` and `wails_data_remove_rule`. A computed value or rule is
+checked by the code the application runs, and nothing is written if the check fails. A
+field or computed value that a computed value reads or a rule uses cannot be removed, and
+neither can a reference that a rule reads through. A rule reads through a
+reference as a computed value does, `${event.customer.tier}`, and reads the records as the
+write leaves them, so a check over a total is a computed value such as `booked > places` and
+a rule that refuses when `${event.class.over}` is true. `wails_data_suggest_samples` (or `wails3
+edit data samples --suggest 5 <object>`) adds sample records made to fit the object, none of
+which the application would refuse. A schedule acts at a time each day, week or month while
+the application is open, such as a reminder of tomorrow's appointments: write it with
+`wails_data_set_schedule` (or `wails3 edit data schedule`) and take it out with
+`wails_data_remove_schedule`. A schedule takes `at` (`"08:00"`, or a list), `every` (`day`,
+`week` or `month`), `on` (a weekday such as `monday`, or a day of the month, 1 to 31 or
+`"last"`), `catchUp: "week"`, and a `where` with `order` and `show`; its actions are
+`notification.send`, `log` and `record.create`, and read `${event.date}`, `${event.at}`,
+`${event.count}`, `${event.counted}` ("2 appointments"), `${event.list}` and `${event.ids}`,
+or with `each: true` each record's fields. It runs in Preview, `wails3 dev` and the built
+application alike, and a run lands whole or not at all. `wails_data_set_object` (or `wails3 edit data set-object
+--locale de-DE <object>`) writes an object's numbers and money in a locale.
+`wails_data_export_csv` and `wails_data_import_csv` (or `wails3 edit data export-csv` and
+`import-csv`) export an object's records as CSV and import a file's rows, each saved as a new
+record through the defaults, rules and checks, on the development database or else the
+samples; the answer gives each skipped row and why.
+
+A field's `type` may also be `money`, a `float64` with a `currency` (an ISO code, GBP when
+none is given) that is kept to the currency's smallest unit and shown with its symbol, or
+`timeOfDay`, a `string` written `HH:MM`. An object's `locale`, such as `de-DE`, writes its
+numbers and money with that locale's separators.
+A rule's text, values and conditions read `${event.<field id>}`, `${event.before.<field
+id>}`, and `${now}`, `${now.date}`, `${now.time}`, `${now.monthStart}`, `${now.quarterStart}`,
+`${now.yearStart}` and `${now.year}`, one moment for the whole write. A reference that reads nothing is refused
+with what it most likely meant, and numbers in a notification or refusal are shown as a
+view shows them. A write and the records its rules create land together or not at all:
+when a created record is refused, nothing is saved. The rules before a write run inside its
+transaction, so two writes at the same moment take turns, and the second reads the first. `wails3 edit check` warns
+(`data.rule-create-leaves-out`) of a `record.create` that leaves out a field its object
+requires. Each data-source also has `<source>.exportCSV`, which writes what its table shows
+to a CSV file, and `<source>.importCSV`, which adds rows from one through the defaults,
+rules and checks a form's save runs; a unique clash refuses the whole file.
+
+A field can hold another object's record: `"references": "customer"` names the object by its
+file, the field's type is that object's key type, and `"display": "name"` names the field
+that shows for it: `wails_data_set_field` (`set-field --references customer --display
+name`) sets both. A computed value reads through a reference, `customer.tier`, and totals
+the records that refer to its object, named by their file or table: `count(lines)`,
+`sum(lines.amount)`, `avg`, `min`, `max`, `sum(lines.qty * lines.price where qty > 1)`, and
+`count(tasks via owner)` when two fields refer. A table shows a reference's `display`, and a
+form's select binds `items` to `<source>.options.<field>` and `value` to
+`<source>.current.<field>`. A field another object reads through a reference cannot be
+removed, and a reference cannot be taken away while a computed value or a rule reads through
+it. A required reference must name a record: a save that leaves it empty is refused, "Customer
+is required". A rule that reads through a field that is not a reference is a problem the check
+reports.
+Deleting a record others refer to is not refused: to refuse it, give its object a computed
+value such as `has_tasks`, `count(tasks) > 0`, and a rule on `delete` whose condition is
+`truthy` `${event.has_tasks}` and whose action is `record.refuse`. `wails_data_simulate` (or `simulate --now 2027-01-15`) tries a write at another
+time, and in Constructor `editor_preview_clock` stands Preview at one.
+
+A record that picks many of another object's records, such as a student taking many
+courses, does it through a link object: a data file with a reference to each, such as an
+enrolment with a student and a course. Make one with `wails_data_add_link` (or `wails3 edit
+data link --name enrolment student course`), and add what the link says of itself, such as
+a grade, as a field. A data-source of students then registers `students.picks.enrolment`,
+the courses the record being edited picks as keys joined by commas, and
+`students.picks.enrolment.options`, the courses there are. Bind a `toggle-group` with
+`"multiple": true` to them, `value` two-way and `items` one-way, inside the form that saves
+the student. `wails_data_scaffold` writes one for each link, and a select of the records a
+reference can point at. Saving the student keeps one enrolment for each course picked, in the same
+transaction: an enrolment its rules refuse keeps the student out too.
+
+`wails_data_rename_field` and `wails_data_rename_computed` keep the ID and change every
+place that names the old name: bindings, `{row.…}` text, a table's columns, sorting,
+filters, formats, highlights and row buttons, stats, charts, a data-source's `order` and
+`where`, and the rules. A removal that anything still names is refused, and the refusal
+lists every place, so take those out first.
+
+`wails_data_set_field` changes a field's label, type, key or required, and what its values
+may be: `choices`, a `default`, `unique`, and bounds such as `min` and `maxLength`. The
+application checks every save against them. Its `references` makes the field point at a
+record of another object, such as `customer`, and `display` names the field that shows for
+that record. `wails_data_preview` (or `wails3 edit data
+preview`) returns each sample with its computed values worked out, so you can check an
+expression without a build. Give it a `name` and an `expr` to try one without writing it.
+`wails_data_simulate` (or `wails3 edit data simulate --write update
+--values '{"id": 1, "done": true}' task`) tries a write on the samples and says what it would
+do: the stored record with its computed values, what the rules set, their notices and the
+records they create, or why it is refused. It writes nothing, so use it to check a rule
+before building.
+
+Before making an object, `wails_data_suggest` (or `wails3 edit data suggest <name>`) gives the
+fields an object of that name usually has, shaped by the objects already there: a booking
+beside members and classes holds a member and a class, with a status of Booked, Waitlisted
+or Cancelled. Pass its `line` to `wails_data_new`, then each field's `settings` to
+`wails_data_set_field`, and a field's `holds` to its `references`. It writes nothing.
 
 A new view needs no change to `main.go`. Register already holds its type, and a button
 shows it with the built-in action `open:<view>`:
@@ -271,6 +376,9 @@ A form needs one action. Put the fields and buttons in a `form` and connect its
 - Set the property bound to `error` from the action to show a message on that field.
   It counts as a failed submit, and an empty string clears it.
 - `reset` clears the form after a submit that succeeds.
+- A form whose `submit` is a data-source's `save`, in a `dialog` or `sheet`, closes it once
+  the save stores the record; a refused save keeps it open. `"closeDialogOnSubmit": false`
+  keeps it open for the next record. Constructor's Preview leaves it open for now.
 
 ## Lists
 
@@ -318,6 +426,56 @@ A list of records binds `rows` to a `fluidui.Property[[]Note]`, and its one chil
 `wails3 edit shot` shows three stand-in rows, such as `title 1`. `wails3 shot` shows what
 `Load` put there.
 
+## Tables, totals and charts on a data-source
+
+A `table`, `stat`, `chart`, or a `list` with no row of its own, binds `rows` to a
+data-source's rows, `"bindings": { "rows": { "source": "expenses.rows", "mode": "oneWay" } }`.
+The canvas and Preview show the samples, and the application its records.
+
+- A table's `columns` name fields or computed values, by name or label; one that names
+  neither is a Problem with a fix. `columnFormats`, `highlight`, `where`, `sortBy`,
+  `filterBy` and `searchBox` say how it shows and narrows its rows, and `rowEdit`,
+  `rowDelete`, `rowToggle` and `rowActions` with `rowActionsSet` and `rowActionsShowWhen`
+  give each row its buttons. A row button writes through the data-source, so the rules run.
+- `"rowActions": ["next = @next"], "rowActionsSet": { "next": { "status": "@next" } }` moves a
+  row to the next of the field's choices before its outcomes, names it on each row
+  ("Approved →"), and hides at the last stage. A `where` reads `now`, this moment, and
+  `now.weekStart` and `now.weekEnd`, `now.monthStart` and `now.monthEnd`, `now.quarterStart` and `now.quarterEnd`,
+  and `now.yearStart` and `now.yearEnd`, and so do a data file's computed values, checks and
+  rules; a week starts on a Monday in both. An unwritten yes or no is No.
+- A stat takes `aggregate` (`count`, `sum`, `avg`, `min`, `max`), `column` or `expression`,
+  `where`, the filter props and `format`; it must not also bind `value`. A chart takes `x`,
+  `bucket` (`day`, `week`, `month`, `quarter`), `series` of `{ "label", "aggregate",
+  "column", "expression", "where" }`, `sort`, `limit` and `showTable`. A bound list takes
+  `itemColumn`. `wails3 edit list --json` lists each component's props.
+- `groupBy` on a table or list shows its rows under a heading for each value of a field, with
+  how many it holds; `groupTotal` adds a number field's total, and a date field groups by
+  `groupByPeriod` (`day`, `week`, `month`, `quarter`). `rowActionIcons` gives a row button an
+  icon before its label, by its ID: `{ "next": "arrow-right" }`. A stat's `aggregate` may be
+  `streak`, the days in a row with a record, over a column of dates.
+- A data-source with `"follows": "orders"`, another data-source of its window, holds only
+  the records whose reference points at the record chosen there, the chosen order's lines;
+  `followsBy` names the field when two reference it. A table bound to rows, grouped or not,
+  chooses that record by binding `selected` to `orders.current`, two-way, with a `rowKey`. Until one is
+  chosen, `<source>.waiting` reads "Choose an order", and the following source's tables,
+  stats and charts say so in place of their empty text.
+- A grouped, sorted or filtered table, a stat and a chart follow what their rows read
+  through references: a total, a lookup, and the group a row falls in redraw when those
+  records change. A group's heading cannot be chosen, and the keyboard passes over it.
+- Money shows as money, in the field's currency and the object's locale, unless
+  `columnFormats` or `format` says otherwise.
+
+## Layout details
+
+- A `grid` takes `columnWidths`, `"2:3"`, `"2fr 3fr"` or a list of numbers, one share for
+  each column; widths that do not read leave equal columns, with an issue.
+- `"side": "right"` puts a `sidebar` at the end of its row, wherever it is placed.
+- A `page` with `maxWidth` holds its content in a centred column no wider than that.
+- A `search` takes `label` and `helpText`, as an `input` does, and the check asks for a
+  label when it has none.
+- An icon name Lucide retired, such as `plus-circle`, still draws as the icon it became, and
+  the check offers the `use-icon` fix to give the new name everywhere at once.
+
 ## A look that follows a row or Go
 
 A row chooses how it looks with the same `{row.name}`, in a property of choices such as
@@ -356,6 +514,31 @@ A row chooses how it looks with the same `{row.name}`, in a property of choices 
   and a button's as `.Variant(viewVariant(...))`, which it adds beside the view. A row's
   style value, and a bound look, is a TODO. Set it in Go with `.Background` or `.Width`. A row's widgets in `inspect` are `design:<list>::rows:row:<slot>:design:<id>`. The slot is
 a reused place on screen, not the row's position, so find a row by its `text`.
+
+## Showing, enabling and remembering without Go
+
+Any component but a window's root can show, or be usable, only while a condition holds,
+worked out again as rows and values change, with no Go:
+
+```json
+{ "id": "empty", "type": "text", "props": { "text": "Nothing to do",
+  "visibleWhen": { "source": "tasks", "count": "== 0" } } }
+{ "id": "send", "type": "button", "props": { "label": "Send",
+  "enabledWhen": { "node": "agree", "checked": true } } }
+```
+
+- `visibleWhen` and `enabledWhen` name one thing: `source`, a data-source, with `count` and
+  optionally `filterBy`, `filterOp`, `filterValue` or `where`; `node`, another component in
+  the window, with `value` (such as `"!= ''"`) or `checked`; or `window`, a view as `open:`
+  names it, with `open`. `wails3 edit list` gives each component both, with what they take.
+- `wails3 edit check` refuses one that does not read, and reports one that names a
+  component, data-source, field or view there is none of, with a fix to the name it most
+  likely meant that `wails_view_apply_fix` applies. Constructor's canvas dims what a
+  condition hides, and its Inspector picks both from what the window has.
+- `"remember": true` on a slider, switch, checkbox, input, textarea, select, radio-group or
+  toggle-group keeps its value between launches, beside the application's data. A password
+  field never does. Preview keeps it until Constructor closes, or until Forget remembered
+  values.
 
 ## Pictures and figures that change
 

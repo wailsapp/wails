@@ -60,7 +60,8 @@ func (p *ColorPicker) body(parent, hexSuffix string) []*Widget {
 
 func (p *ColorPicker) hexField(parent, suffix string) *Widget {
 	id := p.id + suffix
-	return &Widget{ID: id, Parent: parent, Kind: InputKind, Text: FormatHexColor(p.color, p.options.Alpha), Tooltip: "Hex colour", Placeholder: "#rrggbb", Flex: &FlexStyle{Height: Px(32), NoShrink: true}, OnEvent: func(e Event) {
+	label := "Hex colour" // a tooltip is never an accessible name
+	return &Widget{ID: id, Parent: parent, Kind: InputKind, Text: FormatHexColor(p.color, p.options.Alpha), Tooltip: label, Placeholder: "#rrggbb", Accessibility: &AccessibilityOptions{Label: &label}, Flex: &FlexStyle{Height: Px(32), NoShrink: true}, OnEvent: func(e Event) {
 		switch e.Type {
 		case Focus:
 			p.hexEditing = id

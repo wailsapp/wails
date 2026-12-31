@@ -1,0 +1,630 @@
+{
+  "config": {
+    "currency": "GBP",
+    "productName": "Equipment Hire"
+  },
+  "database": {
+    "tables": [
+      {
+        "columns": [
+          {
+            "name": "name",
+            "required": true,
+            "type": "text",
+            "unique": true
+          },
+          {
+            "choices": [
+              "Power tools",
+              "Garden",
+              "Ladders",
+              "Access",
+              "Cleaning",
+              "Party"
+            ],
+            "name": "category",
+            "type": "text"
+          },
+          {
+            "format": "money",
+            "min": 0,
+            "name": "daily_rate",
+            "required": true,
+            "type": "real"
+          },
+          {
+            "default": "0",
+            "format": "money",
+            "min": 0,
+            "name": "deposit",
+            "type": "real"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "count(hires where not returned_on)",
+            "label": "Out now",
+            "name": "out_now"
+          }
+        ],
+        "id": "items",
+        "sampleRows": [
+          {
+            "name": "Hedge trimmer",
+            "category": "Garden",
+            "daily_rate": 18,
+            "deposit": 50
+          },
+          {
+            "name": "Cement mixer",
+            "category": "Power tools",
+            "daily_rate": 25,
+            "deposit": 100
+          },
+          {
+            "name": "Carpet cleaner",
+            "category": "Cleaning",
+            "daily_rate": 22,
+            "deposit": 50
+          },
+          {
+            "name": "Triple ladder",
+            "category": "Ladders",
+            "daily_rate": 15,
+            "deposit": 40
+          },
+          {
+            "name": "Pressure washer",
+            "category": "Cleaning",
+            "daily_rate": 20,
+            "deposit": 60
+          },
+          {
+            "name": "Scaffold tower",
+            "category": "Access",
+            "daily_rate": 45,
+            "deposit": 150
+          },
+          {
+            "name": "Gazebo 3x6m",
+            "category": "Party",
+            "daily_rate": 35,
+            "deposit": 75
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "name",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "name": "phone",
+            "type": "text"
+          },
+          {
+            "name": "email",
+            "type": "text"
+          }
+        ],
+        "id": "customers",
+        "sampleRows": [
+          {
+            "name": "Ada Lovelace",
+            "phone": "07700 900001",
+            "email": "ada.lovelace@example.com"
+          },
+          {
+            "name": "Grace Hopper",
+            "phone": "07700 900002",
+            "email": "grace.hopper@example.com"
+          },
+          {
+            "name": "Alan Turing",
+            "phone": "07700 900003",
+            "email": "alan.turing@example.com"
+          },
+          {
+            "name": "Katherine Johnson",
+            "phone": "07700 900004",
+            "email": "katherine.johnson@example.com"
+          },
+          {
+            "name": "Linus Torvalds",
+            "phone": "07700 900005",
+            "email": "linus.torvalds@example.com"
+          },
+          {
+            "name": "Margaret Hamilton",
+            "phone": "07700 900006",
+            "email": "margaret.hamilton@example.com"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "item",
+            "references": "items",
+            "required": true,
+            "type": "reference"
+          },
+          {
+            "name": "customer",
+            "references": "customers",
+            "required": true,
+            "type": "reference"
+          },
+          {
+            "default": "now",
+            "name": "out_on",
+            "required": true,
+            "type": "date"
+          },
+          {
+            "default": "1",
+            "min": 1,
+            "name": "days",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "name": "returned_on",
+            "type": "date"
+          },
+          {
+            "default": "false",
+            "name": "deposit_returned",
+            "type": "boolean"
+          },
+          {
+            "name": "notes",
+            "type": "text"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "days * item.daily_rate",
+            "label": "Cost",
+            "name": "cost"
+          },
+          {
+            "computed": "add_days(out_on, days)",
+            "label": "Due back",
+            "name": "due_back"
+          },
+          {
+            "computed": "max(0, days(due_back, if(returned_on, returned_on, now.date)))",
+            "label": "Days late",
+            "name": "days_late"
+          },
+          {
+            "computed": "days_late * item.daily_rate",
+            "format": "money",
+            "label": "Late fee",
+            "name": "late_fee"
+          },
+          {
+            "computed": "if(deposit_returned, 0, item.deposit)",
+            "format": "money",
+            "label": "Deposit held",
+            "name": "deposit_held"
+          }
+        ],
+        "id": "hires",
+        "sampleRows": [
+          {
+            "item": 1,
+            "customer": 1,
+            "out_on": "2026-12-26",
+            "days": 2,
+            "deposit_returned": false
+          },
+          {
+            "item": 2,
+            "customer": 2,
+            "out_on": "2026-12-25",
+            "days": 2,
+            "deposit_returned": false
+          },
+          {
+            "item": 6,
+            "customer": 3,
+            "out_on": "2026-12-20",
+            "days": 3,
+            "deposit_returned": false,
+            "notes": "Called on the 24th, no answer"
+          },
+          {
+            "item": 3,
+            "customer": 4,
+            "out_on": "2026-12-22",
+            "days": 1,
+            "returned_on": "2026-12-23",
+            "deposit_returned": true
+          },
+          {
+            "item": 5,
+            "customer": 5,
+            "out_on": "2026-12-14",
+            "days": 2,
+            "returned_on": "2026-12-18",
+            "deposit_returned": true
+          },
+          {
+            "item": 4,
+            "customer": 6,
+            "out_on": "2026-12-19",
+            "days": 7,
+            "deposit_returned": false
+          },
+          {
+            "item": 7,
+            "customer": 2,
+            "out_on": "2026-12-12",
+            "days": 1,
+            "returned_on": "2026-12-13",
+            "deposit_returned": true
+          }
+        ]
+      }
+    ]
+  },
+  "events": [],
+  "menus": [],
+  "name": "Blank",
+  "rules": [
+    {
+      "actions": [
+        {
+          "params": {
+            "args": [
+              {
+                "where": "not returned_on and days(now.date, due_back) = 1",
+                "show": "item, customer"
+              }
+            ],
+            "method": "FindAll",
+            "service": "hires"
+          },
+          "type": "service.call"
+        },
+        {
+          "params": {
+            "body": "${result.count} due back tomorrow: ${result.list}",
+            "title": "Due back tomorrow"
+          },
+          "type": "notification.send"
+        }
+      ],
+      "enabled": true,
+      "id": "rule-1",
+      "name": "Remind the day before due back",
+      "trigger": {
+        "params": {
+          "at": "08:00"
+        },
+        "type": "schedule"
+      }
+    }
+  ],
+  "services": [],
+  "theme": {
+    "accent": "#5268e8",
+    "radius": 8
+  },
+  "version": 1,
+  "windows": [
+    {
+      "centered": true,
+      "height": 600,
+      "id": "main",
+      "kind": "main",
+      "main": true,
+      "name": "Main",
+      "resizable": true,
+      "root": {
+        "children": [
+          {
+            "id": "heading",
+            "name": "Heading",
+            "props": {
+              "level": 1,
+              "size": "2",
+              "text": "Equipment Hire"
+            },
+            "type": "heading"
+          },
+          {
+            "children": [
+              {
+                "id": "stat_1",
+                "name": "Items out now stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "count",
+                    "source": "hires",
+                    "where": "not returned_on"
+                  },
+                  "label": "Items out now",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_2",
+                "name": "Overdue stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "count",
+                    "source": "hires",
+                    "where": "not returned_on and due_back \u003c now.date"
+                  },
+                  "label": "Overdue",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_3",
+                "name": "Late fees owed stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "sum",
+                    "column": "late_fee",
+                    "source": "hires",
+                    "where": "not returned_on"
+                  },
+                  "label": "Late fees owed",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_4",
+                "name": "Deposits held stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "sum",
+                    "column": "deposit_held",
+                    "source": "hires"
+                  },
+                  "label": "Deposits held",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              }
+            ],
+            "id": "grid_1",
+            "name": "Grid",
+            "props": {
+              "align": "stretch",
+              "columns": 4,
+              "gap": "12",
+              "padding": "0"
+            },
+            "type": "grid"
+          },
+          {
+            "id": "table_1",
+            "name": "Hires table",
+            "props": {
+              "columns": [
+                "Item = item",
+                "Customer = customer",
+                "Out on = out_on",
+                "Due back = due_back",
+                "Days late = days_late",
+                "Late fee = late_fee",
+                "Deposit = deposit_held"
+              ],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "Out now",
+              "highlight": [
+                {
+                  "label": "Overdue",
+                  "tone": "danger",
+                  "where": "due_back \u003c now.date"
+                },
+                {
+                  "label": "Due tomorrow",
+                  "tone": "warning",
+                  "where": "days(now.date, due_back) = 1"
+                }
+              ],
+              "rowActions": [
+                "returned = Return",
+                "deposit = Return deposit"
+              ],
+              "rowActionsSet": {
+                "deposit": {
+                  "deposit_returned": true
+                },
+                "returned": {
+                  "returned_on": "now.date"
+                }
+              },
+              "rowActionsShowWhen": {
+                "deposit": "not deposit_returned"
+              },
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "due_back",
+              "sortDesc": false,
+              "source": "hires",
+              "striped": false,
+              "where": "not returned_on"
+            },
+            "type": "table"
+          },
+          {
+            "id": "table_2",
+            "name": "Items table",
+            "props": {
+              "columns": [],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "Items",
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortDesc": false,
+              "source": "items",
+              "striped": false
+            },
+            "type": "table"
+          },
+          {
+            "id": "table_3",
+            "name": "Hires table 2",
+            "props": {
+              "columns": [
+                "Item = item",
+                "Customer = customer",
+                "Out on = out_on",
+                "Due back = due_back",
+                "Returned on = returned_on",
+                "Cost = cost"
+              ],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "All hires",
+              "highlight": [
+                {
+                  "label": "Overdue",
+                  "tone": "danger",
+                  "where": "not returned_on and due_back \u003c now.date"
+                }
+              ],
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "out_on",
+              "sortDesc": true,
+              "source": "hires",
+              "striped": false
+            },
+            "type": "table"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "id": "database-form_1",
+                    "name": "Hires form",
+                    "props": {
+                      "checks": [
+                        {
+                          "label": "Item already out",
+                          "message": "That item is already out on hire.",
+                          "where": "item = form.item and not returned_on"
+                        }
+                      ],
+                      "gap": "12px",
+                      "hideSelfFilling": true,
+                      "prefill": true,
+                      "source": "hires",
+                      "submitLabel": "Add hire",
+                      "title": "New hire"
+                    },
+                    "type": "database-form"
+                  }
+                ],
+                "id": "tab_1",
+                "name": "Tab General",
+                "props": {
+                  "gap": "10px",
+                  "label": "New hire",
+                  "padding": "12px 0"
+                },
+                "type": "tab"
+              },
+              {
+                "children": [
+                  {
+                    "id": "database-form_2",
+                    "name": "Items form",
+                    "props": {
+                      "gap": "12px",
+                      "hideSelfFilling": true,
+                      "prefill": true,
+                      "source": "items",
+                      "submitLabel": "Add item",
+                      "title": "New item"
+                    },
+                    "type": "database-form"
+                  }
+                ],
+                "id": "tab_2",
+                "name": "Tab Advanced",
+                "props": {
+                  "gap": "10px",
+                  "label": "Add item",
+                  "padding": "12px 0"
+                },
+                "type": "tab"
+              },
+              {
+                "children": [
+                  {
+                    "id": "database-form_3",
+                    "name": "Customers form",
+                    "props": {
+                      "gap": "12px",
+                      "hideSelfFilling": true,
+                      "prefill": true,
+                      "source": "customers",
+                      "submitLabel": "Add customer",
+                      "title": "New customer"
+                    },
+                    "type": "database-form"
+                  }
+                ],
+                "id": "tab_3",
+                "name": "Add customer tab",
+                "props": {
+                  "gap": "10px",
+                  "label": "Add customer",
+                  "padding": "12px 0"
+                },
+                "type": "tab"
+              }
+            ],
+            "id": "tabs_1",
+            "name": "Tabs",
+            "props": {
+              "active": 0,
+              "align": "start",
+              "variant": "underline"
+            },
+            "type": "tabs"
+          }
+        ],
+        "id": "page",
+        "name": "Page",
+        "props": {
+          "gap": "16px",
+          "padding": "32px"
+        },
+        "type": "page"
+      },
+      "title": "Equipment Hire",
+      "width": 800
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+hub_n31 flex "" (laid out)
+  hub_n30 flex "" (laid out)
+    hub_n25 custom "Preferences" (laid out)
+    hub_n26 flex "" (laid out) shows "General | Behaviour"
+      hub_n23 collapsible "" (laid out)
+        hub_n17 flex "" (laid out) shows "Appearance | auto | auto | light | light | dark | dark"
+        hub_n18 flex "" (laid out) shows "Accent"
+      hub_n24 collapsible "" (laid out)
+        hub_n19 flex "" (hidden)
+        hub_n20 flex "" (hidden)
+    hub_n27 flex "" (laid out)
+    hub_n29 flex "" (laid out)
+      hub_n28 flex "" (laid out)
+      hub_n22 button "Close" (laid out)
+      hub_n21 button "Apply" (laid out)

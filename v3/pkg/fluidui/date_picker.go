@@ -12,9 +12,13 @@ import (
 // Format receives a copy of the selection. The empty value uses Widget.Placeholder
 // ("Pick a date" by default), regardless of Format.
 type DatePickerOptions struct {
-	Calendar                      CalendarOptions
-	Format                        func(CalendarSelection) string
-	KeepOpen                      bool
+	Calendar CalendarOptions
+	Format   func(CalendarSelection) string
+	KeepOpen bool
+	// Clearable shows a small Clear button at the trigger's end while a date
+	// is chosen and the calendar isn't Required, so a mouse can empty the
+	// field too (date_picker_clear.go).
+	Clearable                     bool
 	setting                       bool
 	revealedDate                  time.Time
 	revealedFocus                 string
@@ -28,7 +32,7 @@ func (ui *UI) validateDatePicker(w *Widget) error {
 			return err
 		}
 	}
-	for _, suffix := range []string{"::popover", "::viewport", "::calendar", "::calendar::previous", "::calendar::next"} {
+	for _, suffix := range []string{"::popover", "::viewport", "::calendar", "::calendar::previous", "::calendar::next", "::clear"} {
 		if ui.byID[w.ID+suffix] != nil {
 			return fmt.Errorf("date picker child ID %q already exists", w.ID+suffix)
 		}
@@ -53,6 +57,14 @@ func (ui *UI) initDatePicker(w *Widget) error {
 	viewport.component = &componentHooks{tabStop: func(*UI, *Widget) bool { return false }}
 	calendar := &Widget{ID: w.ID + "::calendar", Kind: CalendarKind, Parent: viewport.ID, Calendar: &w.DatePicker.Calendar}
 	calendar.OnEvent = func(e Event) {
+		if e.Type == Commit {
+			// The selected day picked again with KeepOnReselect: it stays,
+			// and the popup closes as a pick does.
+			if popup.Open && calendar.Calendar.selection().Mode == CalendarSingle && !w.DatePicker.KeepOpen && !w.DatePicker.setting {
+				_ = ui.CloseDatePicker(w.ID)
+			}
+			return
+		}
 		if e.Type != Change {
 			return
 		}
@@ -68,6 +80,9 @@ func (ui *UI) initDatePicker(w *Widget) error {
 		}
 	}
 	ui.positionDatePicker(w)
+	if err := ui.initDatePickerClear(w); err != nil { // date_picker_clear.go
+		return err
+	}
 	if initialOpen {
 		return ui.OpenDatePicker(w.ID)
 	}
@@ -181,6 +196,7 @@ func (ui *UI) layoutDatePickers() {
 		if w.Kind != DatePickerKind || ui.byID[w.ID] != w {
 			continue
 		}
+		ui.positionDatePickerClear(w) // date_picker_clear.go
 		popup := ui.byID[w.ID+"::popover"]
 		if popup == nil || !popup.Open {
 			continue
@@ -346,7 +362,7 @@ func (ui *UI) drawDatePickerContent(r *Renderer, w *Widget) {
 		r.svgLine(icon.X, icon.Y, 16, [][2]float64{{x, 2}, {x, 6}}, fg)
 	}
 	r.svgLine(icon.X, icon.Y, 16, [][2]float64{{3, 10}, {21, 10}}, fg)
-	label := Rect{b.X + 37, b.Y, max(0, b.W-50), b.H}
+	label := Rect{b.X + 37, b.Y, max(0, b.W-50-ui.datePickerClearRoom(w)), b.H}
 	r.clip(b.Inset(1), max(0, r.Theme.Corner(RadiusMD)-1), func() {
 		r.Text(label, datePickerLabel(w), ui.menuFontSize(w), 400, fg, false)
 	})

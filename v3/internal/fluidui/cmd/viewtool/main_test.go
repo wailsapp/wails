@@ -1,7 +1,10 @@
 package main
 
 import (
+	"fmt"
+	"os"
 	"slices"
+	"strconv"
 	"strings"
 	"testing"
 	"testing/fstest"
@@ -18,7 +21,7 @@ func viewFile(nodes string) *fstest.MapFile {
 func TestCheckFailsOnlyOnErrors(t *testing.T) {
 	warned := fstest.MapFS{"a.view.json": viewFile(`{"id": "send", "type": "button", "props": {"buttonType": "submit"}}`)}
 	if err := runCheck(warned, false); err != nil {
-		t.Fatalf("a warning failed the check: %v", err)
+		t.Fatalf("a warning failed the check: %q", err)
 	}
 	wrong := fstest.MapFS{"a.view.json": viewFile(`{"id": "send", "type": "button", "props": {"buttonType": "submit", "lable": "x"}}`)}
 	err := runCheck(wrong, false)
@@ -152,5 +155,108 @@ func TestListGivesEveryNameAToolNeeds(t *testing.T) {
 	tile := components[index]
 	if tile.Props[0].Type != "bool" || tile.Bindings[0].Kind != "bool" {
 		t.Fatalf("property %+v, binding %+v", tile.Props[0], tile.Bindings[0])
+	}
+}
+
+// A data file's computed values and rules run as the application runs, so check reads
+// them as it does, and the slice of a Constructor database app passes.
+func TestCheckReadsDataFilesAsTheApplicationDoes(t *testing.T) {
+	object := `{"version": 1, "name": "Product", "table": "product", "fields": [
+	  {"id": "id", "name": "ID", "type": "string", "key": true}, {"id": "qty", "name": "Qty", "type": "float64"}],
+	  "computed": [{"id": "double", "name": "Double", "expr": %s}],
+	  "rules": [{"id": "added", "on": ["create"], "actions": [%s]}]}`
+	file := func(expression, action string) fstest.MapFS {
+		return fstest.MapFS{"a.view.json": viewFile(``),
+			"data/product.data.json": {Data: []byte(fmt.Sprintf(object, strconv.Quote(expression), action))}}
+	}
+	if found := checkData(file("qty * 2", `{"type": "notification.send", "params": {"title": "Added"}}`)); len(found) != 0 {
+		t.Fatalf("a good data file failed: %v", found)
+	}
+	err := runCheck(file("quantity * 2", `{"type": "window.show"}`), false)
+	for _, want := range []string{`data/product.data.json: product.data.json: computed Double: unknown name "quantity"`, `"window.show" cannot run on a write`} {
+		if err == nil || !strings.Contains(err.Error(), want) {
+			t.Errorf("%v lacks %q", err, want)
+		}
+	}
+	// What a rule does is checked too, with the other data files: a set needs a
+	// field, and a create an object there is.
+	err = runCheck(file("qty * 2", `{"type": "record.set", "params": {"field": "colour", "value": 1}}`), false)
+	if err == nil || !strings.Contains(err.Error(), `"colour" is not a field of Product`) {
+		t.Errorf("a set of a missing field gave %v", err)
+	}
+	err = runCheck(file("qty * 2", `{"type": "record.create", "params": {"object": "audit", "values": {"note": "x"}}}`), false)
+	if err == nil || !strings.Contains(err.Error(), "there is no data file audit.data.json") {
+		t.Errorf("a create of a missing object gave %v", err)
+	}
+	// The tasks slice's rules set, create and refuse, across two data files.
+	for _, slice := range []string{"stock", "members", "tasks", "orders"} {
+		if err := runCheck(os.DirFS("../../../../pkg/fluidui/view/datasource/testdata/"+slice+"/views"), false); err != nil {
+			t.Fatalf("the %s slice fails the check: %v", slice, err)
+		}
+	}
+}
+
+// A rule that creates a record without a field its object requires is a warning, which
+// fails no check, that says what to give it.
+func TestCheckWarnsOfACreateLeavingOutWhatItsObjectRequires(t *testing.T) {
+	files := fstest.MapFS{"a.view.json": viewFile(``),
+		"data/task.data.json": {Data: []byte(`{"version": 1, "name": "Task", "table": "tasks", "fields": [
+		  {"id": "id", "name": "ID", "type": "int", "key": true}, {"id": "title", "name": "Title", "type": "string"}],
+		  "rules": [{"id": "added", "on": ["create"], "actions": [{"type": "record.create", "params": {"object": "history", "values": {}}}]}]}`)},
+		"data/history.data.json": {Data: []byte(`{"version": 1, "name": "History", "table": "history", "fields": [
+		  {"id": "id", "name": "ID", "type": "int", "key": true}, {"id": "title", "name": "Title", "type": "string", "required": true}]}`)}}
+	found := checkData(files)
+	if len(found) != 1 || found[0].Severity != severityWarning || found[0].Code != CodeRuleCreateLeavesOut || found[0].File != "data/task.data.json" ||
+		!strings.HasSuffix(found[0].Message, "Give it ${event.title}.") {
+		t.Fatalf("check found %+v", found)
+	}
+}
+
+// A field's choices, default and bounds are checked as the file is read, so one that
+// no record could meet is found by check rather than by every Save refusing.
+func TestCheckFindsValuesNoRecordCouldHave(t *testing.T) {
+	object := `{"version": 1, "name": "Member", "table": "member", "fields": [
+	  {"id": "id", "name": "ID", "type": "string", "key": true}, %s]}`
+	for field, want := range map[string]string{
+		`{"id": "level", "name": "Level", "type": "string", "choices": ["Adult", "adult"]}`:    `field Level: choices 1 and 2 are both "adult"`,
+		`{"id": "visits", "name": "Visits", "type": "int", "default": "often"}`:                `field Visits: its default "often" is not a whole number`,
+		`{"id": "joined", "name": "Joined", "type": "time", "default": "12"}`:                  `field Joined: its default "12" is not now, today or a date`,
+		`{"id": "name", "name": "Name", "type": "string", "min": 1}`:                           `field Name: min is for an int or float64 field, and this is string`,
+		`{"id": "level", "name": "Level", "type": "string", "choices": ["A"], "default": "B"}`: `field Level: its default "B" is refused: it must be one of A`,
+	} {
+		files := fstest.MapFS{"a.view.json": viewFile(``), "data/member.data.json": {Data: []byte(fmt.Sprintf(object, field))}}
+		if err := runCheck(files, false); err == nil || !strings.Contains(err.Error(), "data/member.data.json: ") || !strings.Contains(err.Error(), want) {
+			t.Errorf("%s: %v lacks %q", field, err, want)
+		}
+	}
+}
+
+// A reference names another data file, so the check reads them together, and puts
+// what is wrong on the file that says it.
+func TestCheckFollowsReferences(t *testing.T) {
+	order := `{"version": 1, "name": "Order", "table": "orders", "fields": [
+	  {"id": "id", "name": "ID", "type": "string", "key": true}, {"id": "number", "name": "Number", "type": "string"}],
+	  "computed": [{"id": "total", "name": "Total", "expr": %q}]}`
+	line := `{"version": 1, "name": "Line", "table": "line", "fields": [
+	  {"id": "id", "name": "ID", "type": "string", "key": true}, {"id": "price", "name": "Price", "type": "float64"},
+	  {"id": "order", "name": "Order", "type": "string", "references": %q, "display": %q}]}`
+	files := func(total, references, display string) fstest.MapFS {
+		return fstest.MapFS{"a.view.json": viewFile(``),
+			"data/order.data.json": {Data: []byte(fmt.Sprintf(order, total))},
+			"data/line.data.json":  {Data: []byte(fmt.Sprintf(line, references, display))}}
+	}
+	if found := checkData(files("sum(lines.price)", "order", "number")); len(found) != 0 {
+		t.Fatalf("good references failed: %v", found)
+	}
+	for _, c := range []struct{ total, references, display, want string }{
+		{"sum(lines.price)", "purchase", "number", `data/line.data.json: line.data.json: field Order references purchase, and there is no purchase.data.json. The objects are line, order`},
+		{"sum(lines.price)", "order", "title", `data/line.data.json: line.data.json: field Order shows "title", which is not a field of order`},
+		{"sum(number)", "order", "number", `data/order.data.json: order.data.json: computed Total: sum(number) totals one value: number is not the records of another object`},
+		{"sum(lines.cost)", "order", "number", `data/order.data.json: order.data.json: computed Total: unknown name "lines.cost": line has no field "cost"; its fields are id, price, order`},
+	} {
+		err := runCheck(files(c.total, c.references, c.display), false)
+		if err == nil || !strings.Contains(err.Error(), c.want) {
+			t.Errorf("%v lacks %q", err, c.want)
+		}
 	}
 }

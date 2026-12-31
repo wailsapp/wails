@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "name": "History",
+  "table": "history",
+  "fields": [
+    {"id": "id", "name": "ID", "type": "int", "key": true},
+    {"id": "note", "name": "Note", "type": "string"}
+  ]
+}

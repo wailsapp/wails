@@ -33,6 +33,13 @@ type Store[T any] struct {
 	version atomic.Uint64
 	mu      sync.Mutex
 	lists   []weak.Pointer[Rows[T]]
+	// unique are the fields Unique keeps unique, by their place in table.fields.
+	unique []int
+
+	// tx is the transaction a store from In takes part in, and root the store it is
+	// of, whose lists and count of writes it keeps.
+	tx   *Tx
+	root *Store[T]
 }
 
 // Open opens the store of T, named after the struct: a Note is in table note,
@@ -213,21 +220,23 @@ func (s *Store[T]) Count(queries ...Query) (int, error) {
 	if err != nil {
 		return 0, err
 	}
-	if err := s.db.begin(); err != nil {
+	through, done, err := s.reading()
+	if err != nil {
 		return 0, err
 	}
-	defer s.db.work.Done()
+	defer done()
 	var count int
-	err = s.db.sql.QueryRow("SELECT count(*) FROM "+quote(s.table.name)+plan.where, plan.args...).Scan(&count)
+	err = through.QueryRow("SELECT count(*) FROM "+quote(s.table.name)+plan.where, plan.args...).Scan(&count)
 	return count, err
 }
 
 func (s *Store[T]) read(clause string, args []any) ([]T, error) {
-	if err := s.db.begin(); err != nil {
+	through, done, err := s.reading()
+	if err != nil {
 		return nil, err
 	}
-	defer s.db.work.Done()
-	rows, err := s.db.sql.Query("SELECT "+s.table.columns+" FROM "+quote(s.table.name)+clause, args...)
+	defer done()
+	rows, err := through.Query("SELECT "+s.table.columns+" FROM "+quote(s.table.name)+clause, args...)
 	if err != nil {
 		return nil, err
 	}
@@ -337,6 +346,8 @@ func (s *Store[T]) putRows(given []reflect.Value) error {
 		}
 		rows[i] = written
 	}
+	unique := s.uniqueFields()
+	keyAt := slices.Index(s.table.fields, s.table.key)
 	return s.write(func(tx *sql.Tx) error {
 		statement, err := tx.Prepare(s.table.upsert)
 		if err != nil {
@@ -344,6 +355,10 @@ func (s *Store[T]) putRows(given []reflect.Value) error {
 		}
 		defer statement.Close()
 		for _, row := range rows {
+			// Each row is checked against what the rows before it wrote.
+			if err := s.taken(tx, unique, row, row[keyAt]); err != nil {
+				return err
+			}
 			if _, err := statement.Exec(row...); err != nil {
 				return err
 			}
@@ -372,12 +387,20 @@ func (s *Store[T]) Add(value T) (T, error) {
 	if err != nil {
 		return value, err
 	}
-	statement := s.table.insert
+	statement, inserted := s.table.insert, values
 	if numbered {
-		statement, values = s.table.insertWithoutKey(values)
+		statement, inserted = s.table.insertWithoutKey(values)
 	}
+	unique := s.uniqueFields()
 	err = s.write(func(tx *sql.Tx) error {
-		result, err := tx.Exec(statement, values...)
+		var written any
+		if !numbered {
+			written = values[slices.Index(s.table.fields, s.table.key)]
+		}
+		if err := s.taken(tx, unique, values, written); err != nil {
+			return err
+		}
+		result, err := tx.Exec(statement, inserted...)
 		if err != nil || !numbered {
 			return err
 		}
@@ -423,6 +446,9 @@ func (s *Store[T]) Delete(value T) error {
 // that a list that cannot be read fails the action that wrote. The error tells that
 // from a write that failed, and writing again does no harm.
 func (s *Store[T]) write(change func(*sql.Tx) error) error {
+	if s.tx != nil {
+		return s.inTx(change)
+	}
 	if err := s.db.update(change, func() { s.version.Add(1) }); err != nil {
 		if errors.Is(err, ErrClosed) {
 			return err
@@ -430,10 +456,17 @@ func (s *Store[T]) write(change func(*sql.Tx) error) error {
 		return fmt.Errorf("data: write to %s: %w", s.table.name, err)
 	}
 	if err := s.refreshLists(); err != nil {
-		return fmt.Errorf("data: the write to %s landed, but a list of it could not be read: %w", s.table.name, err)
+		return &landedError{fmt.Errorf("data: the write to %s landed, but a list of it could not be read: %w", s.table.name, err)}
 	}
 	return nil
 }
+
+// landedError is a write that landed although a list of it could not be read after,
+// so that a write that gives its records IDs can still return them.
+type landedError struct{ err error }
+
+func (e *landedError) Error() string { return e.err.Error() }
+func (e *landedError) Unwrap() error { return e.err }
 
 func (s *Store[T]) refreshLists() error {
 	s.mu.Lock()

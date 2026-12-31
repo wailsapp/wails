@@ -174,26 +174,13 @@ func (b *Backend) VerifyFrame() (x, y, n, steps int) {
 	}
 	b.Flush()
 	size := b.target.Bounds().Size()
-	before := make([]byte, 4*size.X*size.Y)
+	before, after := b.verifyBuffers(4 * size.X * size.Y)
 	b.target.ReadPixels(before)
 	b.Replay(rec)
 	b.Flush()
-	after := make([]byte, len(before))
 	b.target.ReadPixels(after)
 	b.frames.gen = b.gen
-	x, y = -1, -1
-	for i := 0; i < len(before); i++ {
-		switch d := int(before[i]) - int(after[i]); {
-		case d == 0:
-		case d == 1 || d == -1:
-			steps++
-		default:
-			if n == 0 {
-				x, y = (i/4)%size.X, (i/4)/size.X
-			}
-			n++
-		}
-	}
+	x, y, n, steps = comparePictures(before, after, size.X)
 	return x, y, n, steps
 }
 

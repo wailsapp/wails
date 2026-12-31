@@ -104,11 +104,12 @@ func main() {
 		edit.NewSubCommandFunction("sync", "Regenerate views_gen.go and the manifest from Go source", commands.EditSync)
 		edit.NewSubCommandFunction("toolkit", "Point go.mod's replace line at the toolkit this wails3 came from, after moving a project", commands.EditToolkit)
 		edit.NewSubCommandFunction("check", "Validate the views, components and themes", commands.EditCheck)
+		edit.NewSubCommandFunction("fix", "Apply a fix that wails3 edit check --json offers for a problem", commands.EditFix)
 		edit.NewSubCommandFunction("list", "List every component, property and theme token as JSON", commands.EditList)
 		edit.NewSubCommandFunction("shot", "Draw a view to a PNG file", commands.EditShot)
 		edit.NewSubCommandFunction("eject", "Write a view as Go Element code, one way, for leaving JSON", commands.EditEject)
 		app.NewSubCommandFunction("shot", "Draw the application's first window to a PNG file, with no window on screen and no GPU", commands.Shot)
-		convert := edit.NewSubCommand("import", "Bring a shadcn/ui frontend's theme and work list into the project")
+		convert := edit.NewSubCommand("import", "Bring a Constructor project, or a shadcn/ui frontend's theme and work list, into the project")
 		importTheme := convert.NewSubCommand("theme", "Convert a stylesheet: wails3 edit import theme <file.css> <name>")
 		importTheme.Action(func() error {
 			args := importTheme.OtherArgs()
@@ -124,6 +125,16 @@ func main() {
 				return fmt.Errorf("usage: wails3 edit import shadcn <directory>")
 			}
 			return commands.EditImportShadcn(args[0])
+		})
+		importConstructor := convert.NewSubCommand("constructor", "Convert a Constructor project (constructor.json) into view files: wails3 edit import constructor [--json] <directory>")
+		var importConstructorOptions commands.EditImportConstructorOptions
+		importConstructor.AddFlags(&importConstructorOptions)
+		importConstructor.Action(func() error {
+			args := importConstructor.OtherArgs()
+			if len(args) != 1 {
+				return fmt.Errorf("usage: wails3 edit import constructor [--json] <directory>")
+			}
+			return commands.EditImportConstructor(args[0], &importConstructorOptions)
 		})
 		addEditCodeCommands(edit)
 		addEditDataCommands(edit)

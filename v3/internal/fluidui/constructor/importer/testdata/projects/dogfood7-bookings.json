@@ -1,0 +1,374 @@
+{
+  "config": {},
+  "database": {
+    "tables": [
+      {
+        "columns": [
+          {
+            "maxLength": 60,
+            "name": "name",
+            "required": true,
+            "type": "text",
+            "unique": true
+          },
+          {
+            "min": 1,
+            "name": "capacity",
+            "type": "integer"
+          }
+        ],
+        "id": "rooms",
+        "sampleRows": [
+          {
+            "name": "Boardroom",
+            "capacity": 12
+          },
+          {
+            "name": "Studio",
+            "capacity": 4
+          },
+          {
+            "name": "Phone booth",
+            "capacity": 1
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "maxLength": 120,
+            "name": "title",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "name": "room",
+            "references": "rooms",
+            "required": true,
+            "type": "reference"
+          },
+          {
+            "label": "Starts",
+            "name": "starts_at",
+            "required": true,
+            "type": "datetime"
+          },
+          {
+            "label": "Ends",
+            "name": "ends_at",
+            "required": true,
+            "type": "datetime"
+          },
+          {
+            "label": "Booked by",
+            "name": "booked_by",
+            "type": "text"
+          }
+        ],
+        "id": "bookings",
+        "sampleRows": [
+          {
+            "title": "Quarterly review",
+            "room": 1,
+            "starts_at": "2027-01-05 09:00",
+            "ends_at": "2027-01-05 11:00",
+            "booked_by": "Ada"
+          },
+          {
+            "title": "Design crit",
+            "room": 2,
+            "starts_at": "2027-01-05 10:00",
+            "ends_at": "2027-01-05 11:30",
+            "booked_by": "Grace"
+          },
+          {
+            "title": "1:1",
+            "room": 3,
+            "starts_at": "2027-01-05 14:00",
+            "ends_at": "2027-01-05 14:30",
+            "booked_by": "Alan"
+          },
+          {
+            "title": "Board meeting",
+            "room": 1,
+            "starts_at": "2027-01-06 13:00",
+            "ends_at": "2027-01-06 16:00",
+            "booked_by": "Ada"
+          },
+          {
+            "title": "Podcast",
+            "room": 2,
+            "starts_at": "2027-01-06 09:00",
+            "ends_at": "2027-01-06 10:00",
+            "booked_by": "Grace"
+          }
+        ]
+      }
+    ]
+  },
+  "events": [],
+  "menus": [],
+  "name": "Blank",
+  "rules": [
+    {
+      "actions": [
+        {
+          "params": {
+            "node": "database-form_1"
+          },
+          "type": "form.new"
+        },
+        {
+          "params": {
+            "node": "dialog_1"
+          },
+          "type": "element.show"
+        }
+      ],
+      "enabled": true,
+      "id": "rule-1",
+      "name": "Book this room",
+      "trigger": {
+        "params": {
+          "dom": "click",
+          "node": "button_1"
+        },
+        "type": "element"
+      }
+    }
+  ],
+  "services": [],
+  "theme": {
+    "accent": "#5268e8",
+    "radius": 8
+  },
+  "version": 1,
+  "windows": [
+    {
+      "centered": true,
+      "height": 720,
+      "id": "main",
+      "kind": "main",
+      "main": true,
+      "name": "Main",
+      "resizable": true,
+      "root": {
+        "children": [
+          {
+            "id": "heading",
+            "name": "Heading",
+            "props": {
+              "level": 1,
+              "size": "2",
+              "text": "Room bookings"
+            },
+            "type": "heading"
+          },
+          {
+            "children": [
+              {
+                "id": "list_1",
+                "name": "Rooms list",
+                "props": {
+                  "dividers": true,
+                  "emptyText": "Nothing here yet",
+                  "filterOp": "equals",
+                  "heading": "Rooms",
+                  "ordered": false,
+                  "rowLimit": 0,
+                  "selectable": true,
+                  "sortDesc": false,
+                  "source": "rooms"
+                },
+                "style": {
+                  "width": "220px"
+                },
+                "type": "list"
+              },
+              {
+                "children": [
+                  {
+                    "id": "button_1",
+                    "name": "Book this room button",
+                    "props": {
+                      "buttonType": "button",
+                      "disabled": false,
+                      "fullWidth": false,
+                      "icon": "calendar-plus",
+                      "label": "Book this room",
+                      "size": "md",
+                      "variant": "primary"
+                    },
+                    "type": "button"
+                  },
+                  {
+                    "id": "table_1",
+                    "name": "Bookings table",
+                    "props": {
+                      "columns": [
+                        "Title",
+                        "Starts",
+                        "Ends",
+                        "Booked by"
+                      ],
+                      "compact": false,
+                      "emptyText": "No data",
+                      "filterBy": "room",
+                      "filterEmpty": "none",
+                      "filterOp": "equals",
+                      "filterValueFrom": "list_1",
+                      "heading": "Bookings for the chosen room",
+                      "rowDelete": true,
+                      "rowEdit": false,
+                      "rowLimit": 0,
+                      "rowToggle": false,
+                      "sortBy": "starts_at",
+                      "sortDesc": false,
+                      "source": "bookings",
+                      "striped": false
+                    },
+                    "type": "table"
+                  }
+                ],
+                "id": "column_1",
+                "name": "Column",
+                "props": {
+                  "align": "stretch",
+                  "gap": "12px",
+                  "justify": "start",
+                  "padding": "0",
+                  "wrap": false
+                },
+                "style": {
+                  "flex": "1"
+                },
+                "type": "column"
+              }
+            ],
+            "id": "row_1",
+            "name": "Row",
+            "props": {
+              "align": "start",
+              "gap": "12px",
+              "justify": "start",
+              "padding": "0",
+              "wrap": false
+            },
+            "type": "row"
+          },
+          {
+            "children": [
+              {
+                "id": "database-form_1",
+                "name": "Bookings form",
+                "props": {
+                  "checks": [
+                    {
+                      "message": "That room is already booked then.",
+                      "where": "room = form.room and starts_at \u003c form.ends_at and ends_at \u003e form.starts_at"
+                    }
+                  ],
+                  "fields": [
+                    {
+                      "column": "title"
+                    },
+                    {
+                      "column": "starts_at"
+                    },
+                    {
+                      "column": "ends_at"
+                    },
+                    {
+                      "column": "booked_by"
+                    },
+                    {
+                      "auto": "${node.list_1.selected}",
+                      "column": "room",
+                      "hidden": true
+                    }
+                  ],
+                  "gap": "12px",
+                  "hideSelfFilling": true,
+                  "prefill": true,
+                  "source": "bookings",
+                  "submitLabel": "Book",
+                  "title": ""
+                },
+                "type": "database-form"
+              }
+            ],
+            "id": "dialog_1",
+            "name": "Book a room dialog",
+            "props": {
+              "closeButton": true,
+              "description": "",
+              "gap": "12px",
+              "open": false,
+              "outsideClose": true,
+              "size": "md",
+              "title": "Book a room"
+            },
+            "type": "dialog"
+          },
+          {
+            "id": "heading_1",
+            "name": "Heading 2",
+            "props": {
+              "align": "left",
+              "level": 2,
+              "text": "Day"
+            },
+            "type": "heading"
+          },
+          {
+            "id": "date_1",
+            "name": "Day date picker",
+            "props": {
+              "disabled": false,
+              "label": "Day",
+              "mode": "date",
+              "required": false,
+              "value": "2027-01-05"
+            },
+            "type": "date"
+          },
+          {
+            "id": "table_2",
+            "name": "Bookings table 2",
+            "props": {
+              "columns": [
+                "Starts",
+                "Ends",
+                "Room",
+                "Title"
+              ],
+              "compact": false,
+              "emptyText": "No data",
+              "filterBy": "starts_at",
+              "filterOp": "contains",
+              "filterValueFrom": "date_1",
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "starts_at",
+              "sortDesc": false,
+              "source": "bookings",
+              "striped": false
+            },
+            "type": "table"
+          }
+        ],
+        "id": "page",
+        "name": "Page",
+        "props": {
+          "gap": "16px",
+          "padding": "32px"
+        },
+        "type": "page"
+      },
+      "title": "Blank",
+      "width": 1000
+    }
+  ]
+}

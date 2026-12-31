@@ -9,13 +9,16 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/require"
+	"github.com/wailsapp/wails/v3/internal/features"
 	"github.com/wailsapp/wails/v3/internal/viewgen"
 )
 
 // dataMCPProject is a project with a view, and a server confined to it. go.mod has no
-// toolkit to tidy against, so tidying is left out.
+// toolkit to tidy against, so tidying is left out. FluidUI is on, whatever the
+// environment says, so that a refusal a test expects is not the feature being off.
 func dataMCPProject(t *testing.T) (*mcpServer, string) {
 	t.Helper()
+	t.Setenv(features.FluidUIEnv, "1")
 	root, err := filepath.EvalSymlinks(t.TempDir())
 	require.NoError(t, err)
 	views := filepath.Join(root, "views")
@@ -76,8 +79,12 @@ func TestAnAgentCanMakeAndChangeAnObjectWithNoCompile(t *testing.T) {
 
 	_, _, err = server.dataRemoveField(ctx, nil, mcpDataRemoveFieldInput{mcpAuthInput: auth, Object: "note", Field: "heading"})
 	require.Error(t, err)
-	require.Contains(t, err.Error(), "notes.view.json uses Heading")
-	_, removed, err := server.dataRemoveField(ctx, nil, mcpDataRemoveFieldInput{mcpAuthInput: auth, Object: "note", Field: "made"})
+	require.Contains(t, err.Error(), "Heading is still used by notes.view.json (field-title, bindings.value), notes.view.json (row-title, text)")
+	// The scaffold's form picks the day a note was made, so taking the field away
+	// needs the person's say-so.
+	_, _, err = server.dataRemoveField(ctx, nil, mcpDataRemoveFieldInput{mcpAuthInput: auth, Object: "note", Field: "made"})
+	require.ErrorContains(t, err, "Made is still used by notes.view.json (field-made, bindings.value)")
+	_, removed, err := server.dataRemoveField(ctx, nil, mcpDataRemoveFieldInput{mcpAuthInput: auth, Object: "note", Field: "made", Force: true})
 	require.NoError(t, err)
 	require.Equal(t, true, removed["rebuild"], "the object has a hook now, which a type from the file cannot run")
 	require.Contains(t, removed["why"], "BeforeSave")

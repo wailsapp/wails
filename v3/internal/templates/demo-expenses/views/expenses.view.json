@@ -1,0 +1,288 @@
+{
+  "version": 1,
+  "name": "Expenses",
+  "requires": [
+    "wails.native-views/1"
+  ],
+  "theme": {
+    "family": "borealis",
+    "mode": "system"
+  },
+  "windows": [
+    {
+      "id": "main",
+      "name": "Expenses",
+      "title": "Expenses",
+      "width": 1120,
+      "height": 720,
+      "root": {
+        "id": "content",
+        "type": "page",
+        "props": {
+          "gap": "16px",
+          "padding": "24px",
+          "scroll": true
+        },
+        "children": [
+          {
+            "id": "expenses",
+            "type": "data-source",
+            "props": {
+              "name": "expenses",
+              "object": "expense",
+              "order": "-date"
+            }
+          },
+          {
+            "id": "title",
+            "type": "heading",
+            "props": {
+              "level": 1,
+              "text": "Expenses"
+            }
+          },
+          {
+            "id": "intro",
+            "type": "text",
+            "props": {
+              "text": "Record what you spend, and mark each one when it is paid back. Amounts include VAT at 20%."
+            }
+          },
+          {
+            "id": "body",
+            "type": "row",
+            "props": {
+              "align": "start",
+              "gap": "24px"
+            },
+            "children": [
+              {
+                "id": "list",
+                "type": "column",
+                "props": {
+                  "gap": "12px"
+                },
+                "style": {
+                  "flex": "1 1 0"
+                },
+                "children": [
+                  {
+                    "id": "find",
+                    "type": "input",
+                    "props": {
+                      "label": "Search",
+                      "placeholder": "Description, category or payment"
+                    }
+                  },
+                  {
+                    "id": "spending",
+                    "type": "table",
+                    "props": {
+                      "columnFormats": {
+                        "amount": "currency",
+                        "date": "short",
+                        "vat": "currency"
+                      },
+                      "columns": [
+                        "Date",
+                        "Description",
+                        "Category",
+                        "Amount",
+                        "VAT",
+                        "Paid with"
+                      ],
+                      "emptyText": "No expenses match your search.",
+                      "highlight": [
+                        {
+                          "label": "Reimbursed",
+                          "tone": "muted",
+                          "where": "reimbursed"
+                        },
+                        {
+                          "label": "To be paid back",
+                          "tone": "warning",
+                          "where": "paidWith != 'Company card' and not reimbursed"
+                        }
+                      ],
+                      "rowActions": [
+                        "reimburse = Paid back"
+                      ],
+                      "rowActionsSet": {
+                        "reimburse": {
+                          "reimbursed": "true"
+                        }
+                      },
+                      "rowActionsShowWhen": {
+                        "reimburse": "paidWith != 'Company card' and not reimbursed"
+                      },
+                      "rowEdit": true,
+                      "searchBox": "find"
+                    },
+                    "bindings": {
+                      "rows": {
+                        "source": "expenses.rows",
+                        "mode": "oneWay"
+                      }
+                    }
+                  },
+                  {
+                    "id": "export",
+                    "type": "button",
+                    "props": {
+                      "label": "Export CSV",
+                      "variant": "outline"
+                    },
+                    "events": {
+                      "click": "expenses.exportCSV"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "entry",
+                "type": "card",
+                "props": {
+                  "description": "Add an expense, or edit the one you chose.",
+                  "title": "Expense"
+                },
+                "style": {
+                  "width": "320px"
+                },
+                "children": [
+                  {
+                    "id": "expense_form",
+                    "type": "form",
+                    "events": {
+                      "submit": "expenses.save"
+                    },
+                    "children": [
+                      {
+                        "id": "description",
+                        "type": "input",
+                        "props": {
+                          "label": "Description",
+                          "required": true
+                        },
+                        "bindings": {
+                          "value": {
+                            "source": "expenses.current.description",
+                            "mode": "twoWay"
+                          }
+                        }
+                      },
+                      {
+                        "id": "amount",
+                        "type": "input",
+                        "props": {
+                          "inputType": "number",
+                          "label": "Amount (£)"
+                        },
+                        "bindings": {
+                          "value": {
+                            "source": "expenses.current.amount",
+                            "mode": "twoWay"
+                          }
+                        }
+                      },
+                      {
+                        "id": "date",
+                        "type": "input",
+                        "props": {
+                          "label": "Date",
+                          "placeholder": "2026-12-24"
+                        },
+                        "bindings": {
+                          "value": {
+                            "source": "expenses.current.date",
+                            "mode": "twoWay"
+                          }
+                        }
+                      },
+                      {
+                        "id": "category",
+                        "type": "select",
+                        "props": {
+                          "label": "Category"
+                        },
+                        "bindings": {
+                          "items": {
+                            "source": "expenses.choices.category",
+                            "mode": "oneWay"
+                          },
+                          "value": {
+                            "source": "expenses.current.category",
+                            "mode": "twoWay"
+                          }
+                        }
+                      },
+                      {
+                        "id": "paid_with",
+                        "type": "select",
+                        "props": {
+                          "label": "Paid with"
+                        },
+                        "bindings": {
+                          "items": {
+                            "source": "expenses.choices.paidWith",
+                            "mode": "oneWay"
+                          },
+                          "value": {
+                            "source": "expenses.current.paidWith",
+                            "mode": "twoWay"
+                          }
+                        }
+                      },
+                      {
+                        "id": "actions",
+                        "type": "row",
+                        "props": {
+                          "gap": "8px"
+                        },
+                        "children": [
+                          {
+                            "id": "save",
+                            "type": "button",
+                            "props": {
+                              "buttonType": "submit",
+                              "label": "Save"
+                            }
+                          },
+                          {
+                            "id": "new",
+                            "type": "button",
+                            "props": {
+                              "label": "New expense",
+                              "variant": "outline"
+                            },
+                            "events": {
+                              "click": "expenses.new"
+                            }
+                          },
+                          {
+                            "id": "delete",
+                            "type": "button",
+                            "props": {
+                              "label": "Delete",
+                              "variant": "ghost"
+                            },
+                            "events": {
+                              "click": "expenses.delete"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "toasts",
+            "type": "toaster"
+          }
+        ]
+      }
+    }
+  ]
+}

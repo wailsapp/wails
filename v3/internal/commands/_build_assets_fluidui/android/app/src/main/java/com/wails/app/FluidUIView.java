@@ -630,7 +630,7 @@ public class FluidUIView extends ViewGroup {
                 info.setMultiLine(node.optBoolean("multiline"));
                 info.setPassword(node.optBoolean("password"));
                 info.setTextSelection(node.optInt("textStart"), node.optInt("textEnd"));
-            } else if ("text".equals(role)) {
+            } else if ("text".equals(role) || "heading".equals(role) || "status".equals(role)) {
                 info.setText(name.isEmpty() ? value : name);
             } else {
                 info.setContentDescription(name);
@@ -648,6 +648,8 @@ public class FluidUIView extends ViewGroup {
             }
             info.setSelected(node.optBoolean("selected"));
             info.setEnabled(!node.optBoolean("disabled"));
+            // TalkBack says "heading", and its heading navigation stops here.
+            info.setHeading("heading".equals(role));
             info.setFocused(node.optBoolean("focused"));
             info.setScrollable(scrollable);
             if (node.has("range")) {
@@ -723,6 +725,8 @@ public class FluidUIView extends ViewGroup {
             switch (role) {
                 case "button":
                 case "menu-item":
+                case "menu-bar-item":
+                case "option":
                 case "tab":
                     return "android.widget.Button";
                 case "checkbox":
@@ -743,6 +747,8 @@ public class FluidUIView extends ViewGroup {
                 case "combo-box":
                     return "android.widget.Spinner";
                 case "text":
+                case "heading":
+                case "status":
                 case "link":
                     return "android.widget.TextView";
             }

@@ -1,0 +1,45 @@
+page flex "" (laid out)
+  data-customer flex "" (hidden)
+  data-hire flex "" (hidden)
+  data-item flex "" (hidden)
+  heading custom "Equipment Hire" (laid out)
+  grid_1 flex "" (laid out)
+    stat_1 flex "" (laid out) shows "Items out now | 4"
+    stat_2 flex "" (laid out) shows "Overdue | 1"
+    stat_3 flex "" (laid out) shows "Late fees owed | £135.00"
+    stat_4 flex "" (laid out) shows "Deposits held | £340.00"
+  table_1-group flex "" (laid out)
+    table_1-heading custom "Out now" (laid out)
+    table_1 flex "" (laid out) shows "Item | Customer | Out on | Due back | Days late | Late fee | Deposit held | Scaffold tower | Alan Turing | 20 Dec 2026 …"
+  table_2-group flex "" (laid out)
+    table_2-heading custom "Items" (laid out)
+    table_2 flex "" (laid out) shows "name | category | daily_rate | deposit | out_now | Hedge trimmer | Garden | £18.00 | £50.00 | 1 | Cement mixer | Power …"
+  table_3-group flex "" (laid out)
+    table_3-heading custom "All hires" (laid out)
+    table_3 flex "" (laid out) shows "Item | Customer | Out on | Due back | Returned on | Cost | Hedge trimmer | Ada Lovelace | 26 Dec 2026 | 2026-12-28 | £3…"
+  tabs_1 flex "" (laid out) shows "New hire | Add item | Add customer"
+    tab_1 collapsible "" (laid out)
+      database-form_1 flex "" (laid out)
+        database-form_1-heading custom "New hire" (laid out)
+        database-form_1-item flex "" (laid out) shows "Item"
+        database-form_1-customer flex "" (laid out) shows "Customer"
+        database-form_1-days flex "" (laid out) shows "Days * | 1"
+        database-form_1-returned-on flex "" (laid out) shows "Returned on"
+        database-form_1-deposit-returned flex "" (laid out) shows "Deposit returned"
+        database-form_1-notes flex "" (laid out) shows "Notes"
+        database-form_1-submit button "Add hire" (laid out)
+    tab_2 collapsible "" (laid out)
+      database-form_2 flex "" (hidden)
+        database-form_2-heading custom "New item" (hidden)
+        database-form_2-name flex "" (hidden)
+        database-form_2-category flex "" (hidden)
+        database-form_2-daily-rate flex "" (hidden)
+        database-form_2-deposit flex "" (hidden)
+        database-form_2-submit button "Add item" (hidden)
+    tab_3 collapsible "" (laid out)
+      database-form_3 flex "" (hidden)
+        database-form_3-heading custom "New customer" (hidden)
+        database-form_3-name flex "" (hidden)
+        database-form_3-phone flex "" (hidden)
+        database-form_3-email flex "" (hidden)
+        database-form_3-submit button "Add customer" (hidden)

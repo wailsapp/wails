@@ -248,6 +248,7 @@ func (ui *UI) Layout(viewport Rect) error {
 			ui.Viewport = outerViewport
 		}
 	}()
+	ui.beginColumns() // table_columns.go
 	ui.prepareInputGroups()
 	ui.prepareButtonGroups()
 	for _, v := range []float64{viewport.X, viewport.Y, viewport.W, viewport.H} {
@@ -291,6 +292,7 @@ func (ui *UI) Layout(viewport Rect) error {
 			releaseFlexMeasureCache(ui.flexMeasureCache)
 			ui.flexScratch, ui.flexMeasureCache = previousScratch, previousCache
 		}()
+		defer ui.beginHeightFree()() // layout_height_free.go
 		for _, w := range ui.children("") {
 			ui.layoutRoot(w, viewport, true)
 		}
@@ -333,7 +335,7 @@ func (ui *UI) layoutRoot(w *Widget, available Rect, fill bool) {
 		return
 	}
 	if isModalPanel(w) {
-		ui.layoutModalPanel(w, ui.Viewport)
+		ui.layoutModalPanel(w, ui.modalArea(w))
 		return
 	}
 	// A top-level leaf or non-flex container can opt into viewport sizing too.

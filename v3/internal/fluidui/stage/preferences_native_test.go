@@ -65,7 +65,7 @@ func TestSystemPreferencesNativeScaledControls(t *testing.T) {
 		snapshot := model.AccessibilityTree()
 		clicked := false
 		for _, node := range snapshot {
-			if node.Name == "Second option" && node.Role == fluidui.AccessibilityMenuItem {
+			if node.Name == "Second option" && node.Role == fluidui.AccessibilityOption {
 				box := node.VisibleBounds
 				model.PointerDown(box.X+box.W/2, box.Y+box.H/2)
 				model.PointerUp(box.X+box.W/2, box.Y+box.H/2)

@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "name": "Contact",
+  "table": "contact",
+  "fields": [
+    {"id": "id", "name": "ID", "type": "string", "key": true},
+    {"id": "name", "name": "Name", "type": "string", "required": true, "maxLength": 60},
+    {"id": "email", "name": "Email", "type": "string", "unique": true, "maxLength": 120},
+    {"id": "phone", "name": "Phone", "type": "string", "maxLength": 30},
+    {"id": "company", "name": "Company", "type": "string", "maxLength": 60},
+    {"id": "group", "name": "Group", "type": "string", "choices": ["Family", "Friends", "Work", "Suppliers"], "default": "Work"},
+    {"id": "favourite", "name": "Favourite", "type": "bool"},
+    {"id": "notes", "name": "Notes", "type": "string", "maxLength": 500},
+    {"id": "added", "name": "Added", "type": "time", "default": "today"}
+  ],
+  "rules": [
+    {
+      "id": "contact-added",
+      "name": "Confirm a new contact",
+      "on": ["create"],
+      "actions": [
+        {"type": "notification.send", "params": {"title": "Contact added", "body": "${event.name} is in your contacts."}}
+      ]
+    }
+  ],
+  "samples": [
+    {"name": "Amelia Hughes", "email": "amelia.hughes@example.com", "phone": "020 7946 0018", "company": "Northgate Design", "group": "Work", "favourite": true, "notes": "Prefers a call before ten.", "added": "2026-09-14"},
+    {"name": "Oliver Patel", "email": "oliver@example.org", "phone": "0161 496 0732", "company": "Patel & Sons Plumbing", "group": "Suppliers", "favourite": false, "notes": "Boiler service every October.", "added": "2026-10-02"},
+    {"name": "Isla Morgan", "email": "isla.morgan@example.net", "phone": "0131 496 0544", "company": "", "group": "Friends", "favourite": true, "notes": "", "added": "2026-11-21"},
+    {"name": "George Evans", "email": "g.evans@example.com", "phone": "029 2018 0961", "company": "Evans Accountancy", "group": "Work", "favourite": false, "notes": "Year-end accounts due in January.", "added": "2026-12-03"},
+    {"name": "Sophie Clarke", "email": "sophie.clarke@example.com", "phone": "0117 496 0285", "company": "", "group": "Family", "favourite": false, "notes": "Birthday in March.", "added": "2026-12-19"}
+  ],
+  "seed": true
+}

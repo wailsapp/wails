@@ -1,0 +1,750 @@
+{
+  "config": {},
+  "database": {
+    "seedSampleRows": true,
+    "tables": [
+      {
+        "columns": [
+          {
+            "name": "name",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "min": 0,
+            "name": "minutes",
+            "type": "integer"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "count(plan where date \u003e= now.weekStart and days(now.weekStart, date) \u003c 7)",
+            "label": "Planned this week",
+            "name": "planned_this_week"
+          }
+        ],
+        "id": "recipes",
+        "sampleRows": [
+          {
+            "name": "Porridge",
+            "minutes": 10
+          },
+          {
+            "name": "Chicken stir-fry",
+            "minutes": 25
+          },
+          {
+            "name": "Lentil soup",
+            "minutes": 40
+          },
+          {
+            "name": "Pancakes",
+            "minutes": 20
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "name",
+            "required": true,
+            "type": "text",
+            "unique": true
+          },
+          {
+            "name": "unit",
+            "type": "text"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "sum(recipe_ingredients.needed_this_week)",
+            "label": "This week",
+            "name": "this_week"
+          }
+        ],
+        "id": "ingredients",
+        "sampleRows": [
+          {
+            "name": "Oats",
+            "unit": "g"
+          },
+          {
+            "name": "Milk",
+            "unit": "ml"
+          },
+          {
+            "name": "Chicken breast",
+            "unit": "g"
+          },
+          {
+            "name": "Rice",
+            "unit": "g"
+          },
+          {
+            "name": "Red lentils",
+            "unit": "g"
+          },
+          {
+            "name": "Onion",
+            "unit": "each"
+          },
+          {
+            "name": "Eggs",
+            "unit": "each"
+          },
+          {
+            "name": "Flour",
+            "unit": "g"
+          },
+          {
+            "name": "Bell pepper",
+            "unit": "each"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "recipe",
+            "references": "recipes",
+            "required": true,
+            "type": "reference"
+          },
+          {
+            "name": "ingredient",
+            "references": "ingredients",
+            "required": true,
+            "type": "reference"
+          },
+          {
+            "default": "1",
+            "exclusiveMin": 0,
+            "name": "qty",
+            "required": true,
+            "type": "real"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "qty * recipe.planned_this_week",
+            "label": "Needed this week",
+            "name": "needed_this_week"
+          }
+        ],
+        "id": "recipe_ingredients",
+        "sampleRows": [
+          {
+            "recipe": 1,
+            "ingredient": 1,
+            "qty": 80
+          },
+          {
+            "recipe": 1,
+            "ingredient": 2,
+            "qty": 250
+          },
+          {
+            "recipe": 2,
+            "ingredient": 3,
+            "qty": 300
+          },
+          {
+            "recipe": 2,
+            "ingredient": 4,
+            "qty": 150
+          },
+          {
+            "recipe": 2,
+            "ingredient": 6,
+            "qty": 1
+          },
+          {
+            "recipe": 2,
+            "ingredient": 9,
+            "qty": 2
+          },
+          {
+            "recipe": 3,
+            "ingredient": 5,
+            "qty": 200
+          },
+          {
+            "recipe": 3,
+            "ingredient": 6,
+            "qty": 1
+          },
+          {
+            "recipe": 4,
+            "ingredient": 8,
+            "qty": 120
+          },
+          {
+            "recipe": 4,
+            "ingredient": 2,
+            "qty": 300
+          },
+          {
+            "recipe": 4,
+            "ingredient": 7,
+            "qty": 2
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "date",
+            "required": true,
+            "type": "date"
+          },
+          {
+            "choices": [
+              "Breakfast",
+              "Lunch",
+              "Dinner"
+            ],
+            "default": "Dinner",
+            "name": "meal",
+            "type": "text"
+          },
+          {
+            "name": "recipe",
+            "references": "recipes",
+            "required": true,
+            "type": "reference"
+          }
+        ],
+        "id": "plan",
+        "sampleRows": [
+          {
+            "date": "2027-03-05",
+            "meal": "Breakfast",
+            "recipe": 4
+          },
+          {
+            "date": "2027-03-08",
+            "meal": "Breakfast",
+            "recipe": 1
+          },
+          {
+            "date": "2027-03-08",
+            "meal": "Dinner",
+            "recipe": 2
+          },
+          {
+            "date": "2027-03-09",
+            "meal": "Breakfast",
+            "recipe": 1
+          },
+          {
+            "date": "2027-03-09",
+            "meal": "Lunch",
+            "recipe": 3
+          },
+          {
+            "date": "2027-03-10",
+            "meal": "Dinner",
+            "recipe": 3
+          },
+          {
+            "date": "2027-03-13",
+            "meal": "Breakfast",
+            "recipe": 4
+          },
+          {
+            "date": "2027-03-15",
+            "meal": "Dinner",
+            "recipe": 2
+          }
+        ]
+      }
+    ]
+  },
+  "events": [],
+  "menus": [],
+  "name": "Blank",
+  "rules": [
+    {
+      "actions": [
+        {
+          "params": {
+            "node": "database-form_1"
+          },
+          "type": "form.new"
+        },
+        {
+          "params": {
+            "node": "dialog_1"
+          },
+          "type": "element.show"
+        }
+      ],
+      "enabled": true,
+      "id": "rule-1",
+      "name": "Plan a meal",
+      "trigger": {
+        "params": {
+          "dom": "click",
+          "node": "button_1"
+        },
+        "type": "element"
+      }
+    },
+    {
+      "actions": [
+        {
+          "params": {
+            "node": "database-form_2"
+          },
+          "type": "form.new"
+        },
+        {
+          "params": {
+            "node": "dialog_2"
+          },
+          "type": "element.show"
+        }
+      ],
+      "enabled": true,
+      "id": "rule-2",
+      "name": "Add ingredient",
+      "trigger": {
+        "params": {
+          "dom": "click",
+          "node": "button_2"
+        },
+        "type": "element"
+      }
+    },
+    {
+      "actions": [
+        {
+          "params": {
+            "node": "database-form_3"
+          },
+          "type": "form.new"
+        },
+        {
+          "params": {
+            "node": "dialog_3"
+          },
+          "type": "element.show"
+        }
+      ],
+      "enabled": true,
+      "id": "rule-3",
+      "name": "New recipe",
+      "trigger": {
+        "params": {
+          "dom": "click",
+          "node": "button_3"
+        },
+        "type": "element"
+      }
+    }
+  ],
+  "services": [],
+  "theme": {
+    "accent": "#5268e8",
+    "radius": 8
+  },
+  "version": 1,
+  "windows": [
+    {
+      "centered": true,
+      "height": 900,
+      "id": "main",
+      "kind": "main",
+      "main": true,
+      "name": "Main",
+      "resizable": true,
+      "root": {
+        "children": [
+          {
+            "id": "heading",
+            "name": "Heading",
+            "props": {
+              "level": 1,
+              "size": "2",
+              "text": "Meal planner"
+            },
+            "type": "heading"
+          },
+          {
+            "children": [
+              {
+                "id": "table_1",
+                "name": "This week",
+                "nameSet": true,
+                "props": {
+                  "columnFormats": {
+                    "date": "long"
+                  },
+                  "columns": [
+                    "Meal=meal",
+                    "Recipe=recipe"
+                  ],
+                  "compact": false,
+                  "emptyText": "No data",
+                  "filterOp": "equals",
+                  "groupBy": "date",
+                  "groupByPeriod": "day",
+                  "heading": "This week's plan",
+                  "rowDelete": true,
+                  "rowEdit": false,
+                  "rowLimit": 0,
+                  "rowToggle": false,
+                  "sortBy": "date",
+                  "sortDesc": false,
+                  "source": "plan",
+                  "striped": false,
+                  "where": "date \u003e= now.weekStart and days(now.weekStart, date) \u003c 7"
+                },
+                "style": {
+                  "flex": "3"
+                },
+                "type": "table"
+              },
+              {
+                "children": [
+                  {
+                    "id": "button_1",
+                    "name": "Plan a meal button",
+                    "props": {
+                      "buttonType": "button",
+                      "disabled": false,
+                      "fullWidth": false,
+                      "icon": "calendar-plus",
+                      "label": "Plan a meal",
+                      "size": "md",
+                      "variant": "primary"
+                    },
+                    "type": "button"
+                  },
+                  {
+                    "id": "heading_1",
+                    "name": "Heading 2",
+                    "props": {
+                      "align": "left",
+                      "level": 2,
+                      "size": "3",
+                      "text": "Shopping list"
+                    },
+                    "type": "heading"
+                  },
+                  {
+                    "id": "table_2",
+                    "name": "Shopping list",
+                    "nameSet": true,
+                    "props": {
+                      "columns": [
+                        "Ingredient=name",
+                        "Qty=this_week",
+                        "Unit=unit"
+                      ],
+                      "compact": false,
+                      "emptyText": "No data",
+                      "filterOp": "equals",
+                      "heading": "Ingredients with this week over 0",
+                      "rowDelete": false,
+                      "rowEdit": false,
+                      "rowLimit": 0,
+                      "rowToggle": false,
+                      "sortBy": "name",
+                      "sortDesc": false,
+                      "source": "ingredients",
+                      "striped": false,
+                      "where": "this_week \u003e 0"
+                    },
+                    "type": "table"
+                  }
+                ],
+                "id": "column_1",
+                "name": "Shopping column",
+                "nameSet": true,
+                "props": {
+                  "align": "stretch",
+                  "gap": "12px",
+                  "justify": "start",
+                  "padding": "0",
+                  "wrap": false
+                },
+                "style": {
+                  "flex": "2",
+                  "gap": "8px"
+                },
+                "type": "column"
+              }
+            ],
+            "id": "row_1",
+            "name": "Week and shopping",
+            "nameSet": true,
+            "props": {
+              "align": "start",
+              "gap": "12px",
+              "justify": "start",
+              "padding": "0",
+              "wrap": false
+            },
+            "style": {
+              "gap": "16px"
+            },
+            "type": "row"
+          },
+          {
+            "children": [
+              {
+                "id": "table_3",
+                "name": "Recipes table",
+                "nameSet": true,
+                "props": {
+                  "columns": [
+                    "Recipe=name",
+                    "Minutes=minutes",
+                    "Ingredients = count(recipe_ingredients)",
+                    "Planned this week=planned_this_week"
+                  ],
+                  "compact": false,
+                  "emptyText": "No data",
+                  "filterOp": "equals",
+                  "heading": "Recipes",
+                  "rowDelete": false,
+                  "rowEdit": false,
+                  "rowLimit": 0,
+                  "rowToggle": false,
+                  "sortBy": "name",
+                  "sortDesc": false,
+                  "source": "recipes",
+                  "striped": false
+                },
+                "style": {
+                  "flex": "3"
+                },
+                "type": "table"
+              },
+              {
+                "children": [
+                  {
+                    "id": "button_2",
+                    "name": "Add ingredient button",
+                    "props": {
+                      "buttonType": "button",
+                      "disabled": false,
+                      "fullWidth": false,
+                      "icon": "plus",
+                      "label": "Add ingredient",
+                      "size": "md",
+                      "variant": "primary"
+                    },
+                    "type": "button"
+                  },
+                  {
+                    "id": "table_4",
+                    "name": "Recipe ingredients",
+                    "nameSet": true,
+                    "props": {
+                      "columns": [
+                        "Ingredient=ingredient",
+                        "Qty=qty",
+                        "Unit=ingredient.unit"
+                      ],
+                      "compact": false,
+                      "emptyText": "No data",
+                      "filterBy": "recipe",
+                      "filterEmpty": "none",
+                      "filterOp": "equals",
+                      "filterValueFrom": "table_3",
+                      "heading": "Recipe ingredients for the chosen recipe",
+                      "rowDelete": true,
+                      "rowEdit": false,
+                      "rowLimit": 0,
+                      "rowToggle": false,
+                      "sortDesc": false,
+                      "source": "recipe_ingredients",
+                      "striped": false
+                    },
+                    "style": {
+                      "flex": "2"
+                    },
+                    "type": "table"
+                  },
+                  {
+                    "id": "button_3",
+                    "name": "New recipe button",
+                    "props": {
+                      "buttonType": "button",
+                      "disabled": false,
+                      "fullWidth": false,
+                      "icon": "plus",
+                      "label": "New recipe",
+                      "size": "md",
+                      "variant": "primary"
+                    },
+                    "type": "button"
+                  }
+                ],
+                "id": "column_2",
+                "name": "Recipe detail",
+                "nameSet": true,
+                "props": {
+                  "align": "stretch",
+                  "gap": "12px",
+                  "justify": "start",
+                  "padding": "0",
+                  "wrap": false
+                },
+                "style": {
+                  "flex": "2",
+                  "gap": "8px"
+                },
+                "type": "column"
+              }
+            ],
+            "id": "row_2",
+            "name": "Recipes",
+            "nameSet": true,
+            "props": {
+              "align": "start",
+              "gap": "12px",
+              "justify": "start",
+              "padding": "0",
+              "wrap": false
+            },
+            "style": {
+              "gap": "16px"
+            },
+            "type": "row"
+          },
+          {
+            "children": [
+              {
+                "id": "database-form_1",
+                "name": "Plan form",
+                "props": {
+                  "gap": "12px",
+                  "hideSelfFilling": true,
+                  "prefill": true,
+                  "source": "plan",
+                  "submitLabel": "Plan",
+                  "title": ""
+                },
+                "type": "database-form"
+              }
+            ],
+            "id": "dialog_1",
+            "name": "Plan a meal dialog",
+            "props": {
+              "closeButton": true,
+              "description": "",
+              "gap": "12px",
+              "open": false,
+              "outsideClose": true,
+              "size": "md",
+              "title": "Plan a meal"
+            },
+            "type": "dialog"
+          },
+          {
+            "children": [
+              {
+                "id": "database-form_2",
+                "name": "Recipe ingredients form",
+                "props": {
+                  "checks": [
+                    {
+                      "message": "This recipe already has that ingredient.",
+                      "where": "count(recipe_ingredients where recipe = form.recipe and ingredient = form.ingredient) \u003e 1"
+                    }
+                  ],
+                  "fields": [
+                    {
+                      "auto": "${node.table_3.selected}",
+                      "column": "recipe",
+                      "hidden": true
+                    },
+                    {
+                      "column": "ingredient"
+                    },
+                    {
+                      "column": "qty"
+                    }
+                  ],
+                  "gap": "12px",
+                  "hideSelfFilling": true,
+                  "prefill": true,
+                  "source": "recipe_ingredients",
+                  "submitLabel": "Add",
+                  "title": ""
+                },
+                "type": "database-form"
+              }
+            ],
+            "id": "dialog_2",
+            "name": "Add ingredient dialog",
+            "props": {
+              "closeButton": true,
+              "description": "",
+              "gap": "12px",
+              "open": false,
+              "outsideClose": true,
+              "size": "md",
+              "title": "Add ingredient"
+            },
+            "type": "dialog"
+          },
+          {
+            "children": [
+              {
+                "id": "database-form_3",
+                "name": "Recipes form",
+                "props": {
+                  "fields": [
+                    {
+                      "column": "name"
+                    },
+                    {
+                      "column": "minutes"
+                    },
+                    {
+                      "link": "recipe_ingredients",
+                      "required": true
+                    }
+                  ],
+                  "gap": "12px",
+                  "hideSelfFilling": true,
+                  "prefill": true,
+                  "source": "recipes",
+                  "submitLabel": "Add recipe",
+                  "title": ""
+                },
+                "type": "database-form"
+              }
+            ],
+            "id": "dialog_3",
+            "name": "New recipe dialog",
+            "props": {
+              "closeButton": true,
+              "description": "",
+              "gap": "12px",
+              "open": false,
+              "outsideClose": true,
+              "size": "md",
+              "title": "New recipe"
+            },
+            "type": "dialog"
+          }
+        ],
+        "id": "page",
+        "name": "Page",
+        "props": {
+          "gap": "16px",
+          "padding": "32px"
+        },
+        "type": "page"
+      },
+      "title": "Meal planner",
+      "width": 1180
+    }
+  ]
+}

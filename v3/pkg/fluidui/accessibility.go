@@ -45,7 +45,44 @@ const (
 	AccessibilityGrid             AccessibilityRole = "grid"
 	AccessibilityImage            AccessibilityRole = "image"
 	AccessibilitySeparator        AccessibilityRole = "separator"
+	// AccessibilityHeading titles a section. Its node's Level is the outline
+	// level, 1 to 6, from AccessibilityOptions.Level or a typography heading.
+	AccessibilityHeading AccessibilityRole = "heading"
+	// AccessibilityMenuBar is an in-window menu bar (AddMenubar), and
+	// AccessibilityMenuBarItem one of its titles, which opens a menu: its
+	// Expanded says whether that menu is open.
+	AccessibilityMenuBar     AccessibilityRole = "menu-bar"
+	AccessibilityMenuBarItem AccessibilityRole = "menu-bar-item"
+	// AccessibilityListBox is a select's or combobox's open list, and
+	// AccessibilityOption one choice in it. A nested select's list is a menu
+	// instead, because its rows open submenus. Selected marks the committed
+	// choice and Focused the one the keyboard is on.
+	AccessibilityListBox AccessibilityRole = "list-box"
+	AccessibilityOption  AccessibilityRole = "option"
+	// AccessibilityStatus is a polite live region, as role="status" is on the
+	// web: its words are announced once the screen reader is idle. A Toast
+	// is one. AccessibilityAlert is the assertive kind.
+	AccessibilityStatus AccessibilityRole = "status"
 )
+
+// AccessibilityRoles lists every role a UI can publish, so that a native
+// adapter can check it maps each one. AccessibilityPresentation is not in it:
+// a node with that role is never published.
+func AccessibilityRoles() []AccessibilityRole {
+	return []AccessibilityRole{
+		AccessibilityButton, AccessibilityCheckbox, AccessibilityRadio, AccessibilitySwitch,
+		AccessibilitySlider, AccessibilitySpinButton, AccessibilityProgress, AccessibilityText,
+		AccessibilityLink, AccessibilityGroup, AccessibilityTextField, AccessibilityTextArea,
+		AccessibilityTab, AccessibilityTabList, AccessibilityRadioGroup, AccessibilityTabPanel,
+		AccessibilityDialog, AccessibilityAlert, AccessibilityStatus,
+		AccessibilityMenuBar, AccessibilityMenuBarItem, AccessibilityMenu, AccessibilityMenuItem,
+		AccessibilityMenuItemCheckbox, AccessibilityMenuItemRadio,
+		AccessibilityComboBox, AccessibilityListBox, AccessibilityOption,
+		AccessibilityList, AccessibilityListItem, AccessibilityTree, AccessibilityTreeItem,
+		AccessibilityTable, AccessibilityRow, AccessibilityCell, AccessibilityColumnHeader, AccessibilityGrid,
+		AccessibilityImage, AccessibilitySeparator, AccessibilityHeading,
+	}
+}
 
 // AccessibilityOptions overrides a widget's inferred semantics. A nil Label
 // uses visible Text; a pointer to "" deliberately clears the literal name.
@@ -53,6 +90,10 @@ const (
 // are never substituted for accessible labels. Hidden excludes the subtree;
 // Presentation omits only this node and retains its accessible descendants.
 type AccessibilityOptions struct {
+	// Live makes the widget a live region: its words are announced when it
+	// appears or they change, without moving focus, as aria-live does on the
+	// web. An alert is assertive without it.
+	Live AccessibilityLive
 	// TextSource supplies editing semantics for controller-owned editors.
 	TextSource  AccessibilityTextSource
 	Children    AccessibilityChildrenSource
@@ -71,6 +112,10 @@ type AccessibilityOptions struct {
 	// References read literal text/labels, never other references or editable values.
 	LabelledBy, DescribedBy []string
 	Hidden                  bool
+	// Level is a heading's outline level, 1 to 6, for Role
+	// AccessibilityHeading. Zero leaves it to the widget; other values are
+	// clamped.
+	Level int
 }
 
 // AccessibilityID identifies one retained widget incarnation. Zero is absent.
@@ -130,7 +175,10 @@ type AccessibilityRange struct {
 // VisibleBounds approximates transformed/rounded clipping with rectangles;
 // offscreen nodes remain in reading order so focus can reveal them.
 type AccessibilityNode struct {
-	ID, Parent        AccessibilityID
+	ID, Parent AccessibilityID
+	// Live is how the node's words are announced when they change; empty when
+	// it is not a live region.
+	Live              AccessibilityLive
 	WidgetID          string
 	Role              AccessibilityRole
 	Name, Description string

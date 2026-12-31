@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "name": "Members",
+  "requires": [
+    "wails.native-views/1"
+  ],
+  "theme": {
+    "family": "borealis",
+    "mode": "system"
+  },
+  "windows": [
+    {
+      "id": "main",
+      "name": "Members",
+      "title": "Members",
+      "width": 720,
+      "height": 720,
+      "root": {
+        "id": "content",
+        "type": "page",
+        "props": {
+          "gap": "12px",
+          "padding": "16px",
+          "scroll": true
+        },
+        "children": [
+          {
+            "id": "members",
+            "type": "data-source",
+            "props": {
+              "object": "member",
+              "name": "members",
+              "order": "name"
+            }
+          },
+          {
+            "id": "add_member",
+            "type": "form",
+            "events": {"submit": "members.save"},
+            "children": [
+              {
+                "id": "name",
+                "type": "input",
+                "props": {"label": "Name", "required": true},
+                "bindings": {"value": {"source": "members.current.name", "mode": "twoWay"}}
+              },
+              {
+                "id": "email",
+                "type": "input",
+                "props": {"label": "Email", "inputType": "email"},
+                "bindings": {"value": {"source": "members.current.email", "mode": "twoWay"}}
+              },
+              {
+                "id": "level",
+                "type": "select",
+                "props": {"label": "Level"},
+                "bindings": {
+                  "items": {"source": "members.choices.level", "mode": "oneWay"},
+                  "value": {"source": "members.current.level", "mode": "twoWay"}
+                }
+              },
+              {
+                "id": "visits",
+                "type": "input",
+                "props": {"label": "Visits", "inputType": "number"},
+                "bindings": {"value": {"source": "members.current.visits", "mode": "twoWay"}}
+              },
+              {
+                "id": "joined",
+                "type": "input",
+                "props": {"label": "Joined", "placeholder": "2026-12-24"},
+                "bindings": {"value": {"source": "members.current.joined", "mode": "twoWay"}}
+              },
+              {
+                "id": "add",
+                "type": "button",
+                "props": {"label": "Add", "buttonType": "submit"}
+              }
+            ]
+          },
+          {
+            "id": "new",
+            "type": "button",
+            "props": {"label": "New member"},
+            "events": {"click": "members.new"}
+          },
+          {
+            "id": "members_table",
+            "type": "table",
+            "props": {
+              "columns": ["Name", "Email", "Level", "Visits", "Joined"]
+            },
+            "bindings": {
+              "rows": {"source": "members.rows", "mode": "oneWay"}
+            }
+          },
+          {
+            "id": "toasts",
+            "type": "toaster"
+          }
+        ]
+      }
+    }
+  ]
+}

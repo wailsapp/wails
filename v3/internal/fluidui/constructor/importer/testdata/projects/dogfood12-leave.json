@@ -1,0 +1,612 @@
+{
+  "config": {},
+  "database": {
+    "tables": [
+      {
+        "columns": [
+          {
+            "name": "name",
+            "required": true,
+            "type": "text"
+          }
+        ],
+        "id": "teams",
+        "sampleRows": [
+          {
+            "name": "Design"
+          },
+          {
+            "name": "Engineering"
+          },
+          {
+            "name": "Support"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "name",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "name": "email",
+            "type": "text"
+          },
+          {
+            "name": "team",
+            "references": "teams",
+            "type": "reference"
+          },
+          {
+            "default": "25",
+            "min": 0,
+            "name": "allowance",
+            "type": "real"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "sum(leave_requests.days where status = 'Approved' and type = 'Annual' and starts_on \u003e= now.yearStart)",
+            "label": "Taken",
+            "name": "taken"
+          },
+          {
+            "computed": "allowance - taken",
+            "label": "Remaining",
+            "name": "remaining"
+          }
+        ],
+        "id": "people",
+        "sampleRows": [
+          {
+            "name": "Ada Lovelace",
+            "email": "ada@example.com",
+            "team": 2,
+            "allowance": 25
+          },
+          {
+            "name": "Grace Hopper",
+            "email": "grace@example.com",
+            "team": 2,
+            "allowance": 25
+          },
+          {
+            "name": "Alan Turing",
+            "email": "alan@example.com",
+            "team": 2,
+            "allowance": 22
+          },
+          {
+            "name": "Margaret Hamilton",
+            "email": "margaret@example.com",
+            "team": 1,
+            "allowance": 25
+          },
+          {
+            "name": "Katherine Johnson",
+            "email": "katherine@example.com",
+            "team": 1,
+            "allowance": 25
+          },
+          {
+            "name": "Edsger Dijkstra",
+            "email": "edsger@example.com",
+            "team": 3,
+            "allowance": 20
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "person",
+            "references": "people",
+            "required": true,
+            "type": "reference"
+          },
+          {
+            "name": "starts_on",
+            "required": true,
+            "type": "date"
+          },
+          {
+            "name": "ends_on",
+            "required": true,
+            "type": "date"
+          },
+          {
+            "choices": [
+              "Annual",
+              "Sick",
+              "Unpaid"
+            ],
+            "default": "Annual",
+            "name": "type",
+            "type": "text"
+          },
+          {
+            "choices": [
+              "Pending",
+              "Approved",
+              "Rejected"
+            ],
+            "default": "Pending",
+            "name": "status",
+            "type": "text"
+          },
+          {
+            "name": "note",
+            "type": "text"
+          },
+          {
+            "default": "now",
+            "name": "created_at",
+            "type": "datetime"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "days(starts_on, ends_on) + 1",
+            "label": "Days",
+            "name": "days"
+          }
+        ],
+        "id": "leave_requests",
+        "sampleRows": [
+          {
+            "person": 1,
+            "starts_on": "2027-05-17",
+            "ends_on": "2027-05-21",
+            "type": "Annual",
+            "status": "Approved",
+            "note": "Lisbon",
+            "created_at": "2027-04-20T09:00:00"
+          },
+          {
+            "person": 2,
+            "starts_on": "2027-05-19",
+            "ends_on": "2027-05-20",
+            "type": "Annual",
+            "status": "Pending",
+            "note": "Moving house",
+            "created_at": "2027-05-10T10:30:00"
+          },
+          {
+            "person": 3,
+            "starts_on": "2027-06-07",
+            "ends_on": "2027-06-11",
+            "type": "Annual",
+            "status": "Pending",
+            "created_at": "2027-05-11T14:00:00"
+          },
+          {
+            "person": 4,
+            "starts_on": "2027-05-10",
+            "ends_on": "2027-05-12",
+            "type": "Sick",
+            "status": "Approved",
+            "created_at": "2027-05-10T08:15:00"
+          },
+          {
+            "person": 5,
+            "starts_on": "2027-03-01",
+            "ends_on": "2027-03-12",
+            "type": "Annual",
+            "status": "Approved",
+            "note": "Ski trip",
+            "created_at": "2027-01-15T11:00:00"
+          },
+          {
+            "person": 6,
+            "starts_on": "2027-04-26",
+            "ends_on": "2027-05-07",
+            "type": "Annual",
+            "status": "Approved",
+            "created_at": "2027-03-30T16:20:00"
+          },
+          {
+            "person": 1,
+            "starts_on": "2027-02-15",
+            "ends_on": "2027-02-19",
+            "type": "Annual",
+            "status": "Approved",
+            "created_at": "2027-01-20T09:45:00"
+          },
+          {
+            "person": 5,
+            "starts_on": "2027-05-24",
+            "ends_on": "2027-06-11",
+            "type": "Annual",
+            "status": "Pending",
+            "note": "Japan",
+            "created_at": "2027-05-11T17:05:00"
+          },
+          {
+            "person": 2,
+            "starts_on": "2026-12-20",
+            "ends_on": "2026-12-31",
+            "type": "Annual",
+            "status": "Approved",
+            "created_at": "2026-11-02T12:00:00"
+          },
+          {
+            "person": 6,
+            "starts_on": "2027-05-31",
+            "ends_on": "2027-06-02",
+            "type": "Unpaid",
+            "status": "Rejected",
+            "created_at": "2027-05-03T09:00:00"
+          }
+        ]
+      }
+    ]
+  },
+  "events": [],
+  "menus": [],
+  "name": "Blank",
+  "rules": [
+    {
+      "actions": [
+        {
+          "params": {
+            "node": "database-form_1"
+          },
+          "type": "form.new"
+        },
+        {
+          "params": {
+            "node": "dialog_1"
+          },
+          "type": "element.show"
+        }
+      ],
+      "enabled": true,
+      "id": "rule-1",
+      "name": "Request leave",
+      "trigger": {
+        "params": {
+          "dom": "click",
+          "node": "button_1"
+        },
+        "type": "element"
+      }
+    },
+    {
+      "actions": [
+        {
+          "params": {
+            "args": [
+              "${event.id}",
+              {
+                "status": "${event.actionId}"
+              }
+            ],
+            "method": "Update",
+            "service": "leave_requests"
+          },
+          "type": "service.call"
+        }
+      ],
+      "enabled": true,
+      "id": "rule-2",
+      "name": "Approve or reject",
+      "trigger": {
+        "params": {
+          "dom": "rowAction",
+          "node": "table_1"
+        },
+        "type": "element"
+      }
+    }
+  ],
+  "services": [],
+  "theme": {
+    "accent": "#5268e8",
+    "radius": 8
+  },
+  "version": 1,
+  "windows": [
+    {
+      "centered": true,
+      "height": 900,
+      "id": "main",
+      "kind": "main",
+      "main": true,
+      "name": "Main",
+      "resizable": true,
+      "root": {
+        "children": [
+          {
+            "id": "heading",
+            "name": "Heading",
+            "props": {
+              "level": 1,
+              "size": "2",
+              "text": "Team leave"
+            },
+            "type": "heading"
+          },
+          {
+            "children": [
+              {
+                "id": "stat_1",
+                "name": "Waiting for approval stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "count",
+                    "source": "leave_requests",
+                    "where": "status = 'Pending'"
+                  },
+                  "label": "Waiting for approval",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_2",
+                "name": "Off today stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "count",
+                    "source": "leave_requests",
+                    "where": "status = 'Approved' and starts_on \u003c= now.date and ends_on \u003e= now.date"
+                  },
+                  "label": "Off today",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              }
+            ],
+            "id": "row_1",
+            "name": "Summary",
+            "nameSet": true,
+            "props": {
+              "align": "center",
+              "gap": "12px",
+              "justify": "start",
+              "padding": "0",
+              "wrap": false
+            },
+            "style": {
+              "gap": "16px"
+            },
+            "type": "row"
+          },
+          {
+            "id": "heading_1",
+            "name": "Heading 2",
+            "props": {
+              "align": "left",
+              "level": 2,
+              "text": "Waiting for approval"
+            },
+            "type": "heading"
+          },
+          {
+            "id": "table_1",
+            "name": "Approvals",
+            "nameSet": true,
+            "props": {
+              "columnFormats": {
+                "ends_on": "short",
+                "starts_on": "short"
+              },
+              "columns": [
+                "Person=person",
+                "From=starts_on",
+                "To=ends_on",
+                "Days=days",
+                "Type=type",
+                "Note=note"
+              ],
+              "compact": false,
+              "emptyText": "Nothing waiting",
+              "filterOp": "equals",
+              "heading": "Pending leave requests",
+              "rowActions": [
+                "Approved = Approve",
+                "Rejected = Reject"
+              ],
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "starts_on",
+              "sortDesc": false,
+              "source": "leave_requests",
+              "striped": false,
+              "where": "status = 'Pending'"
+            },
+            "type": "table"
+          },
+          {
+            "id": "heading_2",
+            "name": "Heading 3",
+            "props": {
+              "align": "left",
+              "level": 2,
+              "text": "Off this month"
+            },
+            "type": "heading"
+          },
+          {
+            "id": "table_2",
+            "name": "Absences this month",
+            "nameSet": true,
+            "props": {
+              "columnFormats": {
+                "ends_on": "short",
+                "starts_on": "short"
+              },
+              "columns": [
+                "Person=person",
+                "Team=person.team.name",
+                "From=starts_on",
+                "To=ends_on",
+                "Days=days",
+                "Type=type"
+              ],
+              "compact": false,
+              "emptyText": "Nobody is off this month",
+              "filterOp": "equals",
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "starts_on",
+              "sortDesc": false,
+              "source": "leave_requests",
+              "striped": false,
+              "where": "status = 'Approved' and starts_on \u003c= now.monthEnd and ends_on \u003e= now.monthStart"
+            },
+            "type": "table"
+          },
+          {
+            "id": "heading_3",
+            "name": "Heading 4",
+            "props": {
+              "align": "left",
+              "level": 2,
+              "text": "People"
+            },
+            "type": "heading"
+          },
+          {
+            "id": "table_3",
+            "name": "People",
+            "nameSet": true,
+            "props": {
+              "columns": [
+                "Name=name",
+                "Team=team",
+                "Allowance=allowance",
+                "Taken=taken",
+                "Remaining=remaining"
+              ],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "Taken per person",
+              "highlight": [
+                {
+                  "label": "Few days left",
+                  "tone": "warning",
+                  "where": "remaining \u003c 5"
+                }
+              ],
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "name",
+              "sortDesc": false,
+              "source": "people",
+              "striped": false
+            },
+            "type": "table"
+          },
+          {
+            "id": "button_1",
+            "name": "Request leave button",
+            "props": {
+              "buttonType": "button",
+              "disabled": false,
+              "fullWidth": false,
+              "icon": "plus",
+              "label": "Request leave",
+              "size": "md",
+              "variant": "primary"
+            },
+            "type": "button"
+          },
+          {
+            "children": [
+              {
+                "id": "database-form_1",
+                "name": "Leave requests form",
+                "props": {
+                  "checks": [
+                    {
+                      "message": "The leave ends before it starts.",
+                      "where": "form.ends_on \u003c form.starts_on"
+                    },
+                    {
+                      "message": "Someone in the same team is already off then.",
+                      "where": "form.status = 'Approved' and status = 'Approved' and person.team = form.person.team and starts_on \u003c= form.ends_on and ends_on \u003e= form.starts_on"
+                    },
+                    {
+                      "message": "That's more annual leave than they have left.",
+                      "where": "form.status = 'Approved' and form.type = 'Annual' and form.person.remaining \u003c 0"
+                    }
+                  ],
+                  "fields": [
+                    {
+                      "column": "person",
+                      "label": "Who"
+                    },
+                    {
+                      "column": "starts_on",
+                      "label": "From"
+                    },
+                    {
+                      "column": "ends_on",
+                      "label": "To"
+                    },
+                    {
+                      "column": "type"
+                    },
+                    {
+                      "column": "note",
+                      "placeholder": "Optional"
+                    },
+                    {
+                      "column": "status",
+                      "hidden": true
+                    },
+                    {
+                      "auto": "now",
+                      "column": "created_at",
+                      "hidden": true
+                    }
+                  ],
+                  "gap": "12px",
+                  "hideSelfFilling": true,
+                  "prefill": true,
+                  "source": "leave_requests",
+                  "submitLabel": "Send request",
+                  "title": ""
+                },
+                "type": "database-form"
+              }
+            ],
+            "id": "dialog_1",
+            "name": "Request leave dialog",
+            "props": {
+              "closeButton": true,
+              "description": "",
+              "gap": "12px",
+              "open": false,
+              "outsideClose": true,
+              "size": "md",
+              "title": "Request leave"
+            },
+            "type": "dialog"
+          }
+        ],
+        "id": "page",
+        "name": "Page",
+        "props": {
+          "gap": "16px",
+          "padding": "32px"
+        },
+        "type": "page"
+      },
+      "title": "Team leave",
+      "width": 1200
+    }
+  ]
+}

@@ -362,7 +362,7 @@ func (e *Editor) closeFile() {
 
 // fileKey gives the source field the keys of a text editor.
 func (e *Editor) fileKey(key fluidui.Key, mods fluidui.Modifiers) bool {
-	if e.data.panel == nil || e.focusedWidget().ID != fileSource {
+	if e.data.panel == nil || e.focusedID() != fileSource {
 		return false
 	}
 	switch {

@@ -8,7 +8,9 @@ package view
 import (
 	"encoding/json"
 	"fmt"
+	"maps"
 	"reflect"
+	"slices"
 	"strings"
 	"sync"
 
@@ -55,6 +57,16 @@ type boundProperty struct {
 	set        func(value any)
 	markSecret func()
 	secret     func() bool
+	// whole marks a number that only takes whole numbers, as an int field does, so
+	// that a field typed into does not give it 1.5.
+	whole bool
+	// typedOver marks a value a field shows as text, a number or a time, which a
+	// form starts with: the field selects it as it takes focus, so that what is
+	// typed replaces the 0 or today's date rather than following it.
+	typedOver bool
+	// money is the currency of a number that holds money, and locale the locale a
+	// number is written in, which a field shows it and reads it in. See money.go.
+	money, locale string
 }
 
 // Bindings names the properties and actions that views may reference. Names are
@@ -75,12 +87,18 @@ type Bindings struct {
 	loading sync.Mutex
 	// fromSources lists the names a source registered, which it may replace.
 	fromSources map[string]bool
+	// formats are the formats of each source's fields, by the name its rows are bound
+	// by, as products.rows. See money.go.
+	formats map[string]map[string]viewdoc.CellFormat
+	// exports are the sources' CSV exports, which a view gives what it shows: see csv.go.
+	exports sync.Map // action name → func(CSVExport) error
 
 	mu         sync.Mutex
 	components viewdoc.ProjectComponents
 	nextID     int
 	listeners  map[int]func()
-	shown      map[string]bool // the view files that have opened
+	toasts     map[int]func(Toast) // the open views, which show a toast; see Bindings.Toast
+	shown      map[string]bool     // the view files that have opened
 	windows    map[string]*application.WebviewWindow
 }
 
@@ -179,6 +197,38 @@ func (b *Bindings) tracked(name string) *application.WebviewWindow {
 	return b.windows[name]
 }
 
+// Toast shows a notification in each open view of these bindings that has a toaster
+// component, as View.Toast does in one. It is how something with no view of its own,
+// such as a data file's rule, tells the person using the application. It may be called
+// from any goroutine.
+func (b *Bindings) Toast(toast Toast) {
+	b.mu.Lock()
+	shows := make([]func(Toast), 0, len(b.toasts))
+	for _, id := range slices.Sorted(maps.Keys(b.toasts)) {
+		shows = append(shows, b.toasts[id])
+	}
+	b.mu.Unlock()
+	for _, show := range shows {
+		show(toast)
+	}
+}
+
+func (b *Bindings) subscribeToasts(show func(Toast)) (cancel func()) {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	if b.toasts == nil {
+		b.toasts = map[int]func(Toast){}
+	}
+	id := b.nextID
+	b.nextID++
+	b.toasts[id] = show
+	return func() {
+		b.mu.Lock()
+		defer b.mu.Unlock()
+		delete(b.toasts, id)
+	}
+}
+
 func (b *Bindings) subscribe(listener func()) (cancel func()) {
 	b.mu.Lock()
 	defer b.mu.Unlock()
@@ -258,6 +308,25 @@ func (b *Bindings) ActionWith(name string, action fluidui.Snapshot) {
 	b.actions[name] = fluidui.Action{Name: name, With: action}
 }
 
+// wholeFields are the names of a manifest's fields of a struct that hold an int, such
+// as notes.current.customer, a reference to a record by its whole-number key. The
+// manifest lists such a field by the kind a view binds, a float64, and its struct's
+// fields by their Go types, which say int.
+func wholeFields(listed manifest) map[string]bool {
+	whole := map[string]bool{}
+	for _, property := range listed.Properties {
+		if strings.HasPrefix(property.Type, "[]") {
+			continue
+		}
+		for _, field := range property.Fields {
+			if field.Type == "int" {
+				whole[property.Name+"."+field.Name] = true
+			}
+		}
+	}
+	return whole
+}
+
 // ManifestBindings returns stand-ins for the names in a views.manifest.json, so a
 // tool can validate or draw a view without the application's code. String
 // properties hold their own name, and actions do nothing.
@@ -269,6 +338,7 @@ func ManifestBindings(data []byte) (*Bindings, error) {
 	bindings := NewBindings()
 	bindings.standIns = true
 	bindings.trace = tracer{} // a tool reading a project is not the running application
+	whole := wholeFields(listed)
 	for _, property := range listed.Properties {
 		switch valueKind(property.Type) {
 		case stringValue:
@@ -276,7 +346,11 @@ func ManifestBindings(data []byte) (*Bindings, error) {
 		case boolValue:
 			Bind(bindings, property.Name, fluidui.NewProperty(false))
 		case numberValue:
-			Bind(bindings, property.Name, fluidui.NewProperty(0.0))
+			if whole[property.Name] {
+				bindWholeField(bindings, property.Name, fluidui.NewProperty(0))
+			} else {
+				Bind(bindings, property.Name, fluidui.NewProperty(0.0))
+			}
 		case listValue:
 			Bind(bindings, property.Name, fluidui.NewProperty([]string{property.Name}))
 		default:
@@ -285,7 +359,7 @@ func ManifestBindings(data []byte) (*Bindings, error) {
 			}
 			kind := valueKind(property.Type)
 			if strings.HasPrefix(property.Type, "[]") {
-				bindRows(bindings, property.Name, fluidui.Ref[[]map[string]string](fluidui.NewProperty(standInRows(property.Fields))), kind, reflect.TypeFor[map[string]string]())
+				bindRows(bindings, property.Name, fluidui.Ref[[]map[string]string](fluidui.NewProperty(standInRows(property.Fields))), kind, reflect.TypeFor[map[string]string](), nil)
 			} else {
 				bindStruct(bindings, property.Name, fluidui.NewProperty(map[string]string{}), kind, reflect.TypeFor[map[string]string]())
 			}

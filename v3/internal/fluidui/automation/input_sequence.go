@@ -73,6 +73,11 @@ func (s *Session) stepInput(app *fluidui.UI) bool {
 		}
 		e := sequence.events[sequence.next]
 		sequence.next++
+		e, err := resolveTarget(app, e)
+		if err != nil {
+			s.cancelInput(app, err)
+			return true
+		}
 		sequence.scrolled = sequence.scrolled || e.Type == "scroll"
 		if e.DurationMS > 0 && s.pointerKnown && !app.ReducedMotion {
 			sequence.move = &pointerMotion{event: e, x: s.pointerX, y: s.pointerY, started: app.AnimationTime}

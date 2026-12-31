@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "name": "Control Room",
+  "requires": [
+    "wails.native-views/1"
+  ],
+  "theme": {
+    "family": "australis",
+    "mode": "system",
+    "primary": "#3b82f6",
+    "radius": 10
+  },
+  "windows": [
+    {
+      "id": "main",
+      "name": "Control Room",
+      "title": "Control Room",
+      "width": 900,
+      "height": 620,
+      "root": {
+        "id": "hub_n16",
+        "type": "page",
+        "name": "Page",
+        "children": [
+          {
+            "id": "hub_n8",
+            "type": "titlebar",
+            "children": [
+              {
+                "id": "hub_n7",
+                "type": "heading",
+                "props": {
+                  "level": 4,
+                  "text": "Control Room"
+                }
+              },
+              {
+                "id": "hub_n5",
+                "type": "spacer"
+              },
+              {
+                "id": "hub_n6",
+                "type": "theme-toggle"
+              }
+            ]
+          },
+          {
+            "id": "hub_n15",
+            "type": "column",
+            "props": {
+              "gap": "12px"
+            },
+            "style": {
+              "padding": "24px"
+            },
+            "children": [
+              {
+                "id": "hub_n9",
+                "type": "heading",
+                "props": {
+                  "level": 1,
+                  "text": "Welcome back"
+                }
+              },
+              {
+                "id": "hub_n10",
+                "type": "text",
+                "props": {
+                  "text": "Everything here is configured through a separate Preferences window. Change a setting there and watch this window react."
+                }
+              },
+              {
+                "id": "hub_n12",
+                "type": "row",
+                "props": {
+                  "align": "center",
+                  "gap": "12px"
+                },
+                "children": [
+                  {
+                    "id": "hub_n2",
+                    "type": "button",
+                    "name": "OpenPrefsBtn",
+                    "props": {
+                      "label": "Open preferences",
+                      "variant": "primary"
+                    }
+                  },
+                  {
+                    "id": "hub_n3",
+                    "type": "button",
+                    "name": "OpenAboutBtn",
+                    "props": {
+                      "label": "About",
+                      "variant": "ghost"
+                    }
+                  },
+                  {
+                    "id": "hub_n11",
+                    "type": "spacer"
+                  },
+                  {
+                    "id": "hub_n1",
+                    "type": "text",
+                    "name": "ThemeLabel",
+                    "props": {
+                      "muted": true,
+                      "text": "Theme: system"
+                    },
+                    "style": {
+                      "opacity": "0.7"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "hub_n13",
+                "type": "alert",
+                "props": {
+                  "message": "Preferences publishes 'settings:changed'. A rule here listens for that event and applies the theme. Another rule shows the Preferences window whenever 'settings:open' is published - from the menu, a button or code.",
+                  "title": "How it works",
+                  "variant": "info"
+                }
+              },
+              {
+                "id": "hub_n14",
+                "type": "card",
+                "props": {
+                  "title": "Live event log"
+                },
+                "children": [
+                  {
+                    "id": "hub_n4",
+                    "type": "event-log",
+                    "name": "EventLog",
+                    "props": {
+                      "event": "settings:*",
+                      "timestamps": true
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

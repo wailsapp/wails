@@ -343,33 +343,29 @@ func (ui *UI) calendarAccessibilityParts(w *Widget) []semanticPart {
 }
 func (ui *UI) menuAccessibilityParts(w *Widget) []semanticPart {
 	menu := ui.selectMenu
+	listBox := selectListBox(w)
 	var parts []semanticPart
 	for depth := 0; depth <= len(menu.levels); depth++ {
 		options := menu.options(w, depth)
 		panel := menu.panel(depth)
 		bounds := ui.menuPanelBounds(depth)
 		parent := "menu:" + strconv.Itoa(depth)
-		parts = append(parts, semanticPart{AccessibilityChild: AccessibilityChild{Key: parent, Node: AccessibilityNode{Role: AccessibilityMenu, Bounds: bounds, Name: w.Text}}})
+		menuRole := AccessibilityMenu
+		if listBox {
+			menuRole = AccessibilityListBox
+		}
+		parts = append(parts, semanticPart{AccessibilityChild: AccessibilityChild{Key: parent, Node: AccessibilityNode{Role: menuRole, Bounds: bounds, Name: w.Text}}})
 		for index, option := range options {
-			role := AccessibilityMenuItem
-			if option.Kind == MenuCheckbox {
-				role = AccessibilityMenuItemCheckbox
-			}
-			if option.Kind == MenuRadio {
-				role = AccessibilityMenuItemRadio
-			}
-			if option.Kind == MenuSeparator {
-				role = AccessibilitySeparator
-			}
-			if option.Kind == MenuLabel {
-				role = AccessibilityText
-			}
+			role := menuRowRole(w, option, listBox) // accessibility_roles.go
 			n := AccessibilityNode{Role: role, Name: option.Label, Bounds: ui.menuOptionRow(bounds, options, index, panel.scroll), Disabled: option.Disabled, Focused: menu.focusDepth == depth && panel.active == index, Selected: accessibilityBoolean(w.Kind == SelectKind && option.Value == w.Choice)}
 			if optionSelectable(option) {
 				n.Actions = AccessibilityActivate | AccessibilityFocus
 			}
 			if option.Kind == MenuCheckbox || option.Kind == MenuRadio {
 				n.Checked = accessibilityBoolean(option.Checked)
+			}
+			if role == AccessibilityMenuItemRadio && option.Kind != MenuRadio {
+				n.Checked = accessibilityBoolean(option.Value == w.Choice) // a nested select's committed choice
 			}
 			if len(option.Children) > 0 {
 				n.Expanded = accessibilityBoolean(depth < len(menu.levels) && menu.levels[depth].trigger == index)

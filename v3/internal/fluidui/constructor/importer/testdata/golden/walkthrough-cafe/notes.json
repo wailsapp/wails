@@ -1,0 +1,184 @@
+[
+  {
+    "kind": "needs-data",
+    "property": "table order_lines column unit_price default",
+    "reason": "field UnitPrice: its default \"item.price\" is not a number. A default is a value: to keep one from the record a reference points at, as it is when this record is added, give the object a rule on create that sets it, {\"type\": \"record.set\", \"params\": {\"field\": \"unit_price\", \"expr\": \"item.price\"}}"
+  },
+  {
+    "kind": "needs-data",
+    "property": "table tables onDelete",
+    "reason": "deleting a table was refused while bookings or orders named it (onDelete \"restrict\", the default). Data files have no onDelete, so the delete goes through and leaves those bookings and orders naming a table that is gone. To refuse it instead, give table the computed value referred_to, \"count(bookings) + count(orders) \u003e 0\", and a rule on delete whose condition is truthy ${event.referred_to} and whose action is record.refuse, with a message such as \"Move its bookings and orders first\""
+  },
+  {
+    "kind": "needs-data",
+    "property": "table menu_items onDelete",
+    "reason": "deleting a menu item was refused while order lines named it (onDelete \"restrict\", the default). Data files have no onDelete, so the delete goes through and leaves those order lines naming a menu item that is gone. To refuse it instead, give menu-item the computed value has_order_lines, \"count(order_lines) \u003e 0\", and a rule on delete whose condition is truthy ${event.has_order_lines} and whose action is record.refuse, with a message such as \"Move its order lines first\""
+  },
+  {
+    "kind": "needs-data",
+    "property": "table bookings onDelete",
+    "reason": "deleting a booking was refused while orders named it (onDelete \"restrict\", the default). Data files have no onDelete, so the delete goes through and leaves those orders naming a booking that is gone. To refuse it instead, give booking the computed value has_orders, \"count(orders) \u003e 0\", and a rule on delete whose condition is truthy ${event.has_orders} and whose action is record.refuse, with a message such as \"Move its orders first\""
+  },
+  {
+    "kind": "needs-data",
+    "property": "table orders onDelete",
+    "reason": "deleting an order was refused while order lines named it (onDelete \"restrict\", the default). Data files have no onDelete, so the delete goes through and leaves those order lines naming an order that is gone. To refuse it instead, give order the computed value has_order_lines, \"count(order_lines) \u003e 0\", and a rule on delete whose condition is truthy ${event.has_order_lines} and whose action is record.refuse, with a message such as \"Move its order lines first\""
+  },
+  {
+    "kind": "in-go",
+    "property": "config.currency",
+    "reason": "an application setting, which a views project keeps in build/config.yml or main.go"
+  },
+  {
+    "kind": "converted",
+    "view": "main.view.json",
+    "node": "heading",
+    "component": "heading",
+    "property": "size",
+    "reason": "its size step 2 is a font-size of 28px; its level stays 1"
+  },
+  {
+    "kind": "converted",
+    "view": "main.view.json",
+    "node": "table_1",
+    "component": "table",
+    "property": "source",
+    "reason": "it shows the rows of the data-source bookings, of booking.data.json"
+  },
+  {
+    "kind": "converted",
+    "view": "main.view.json",
+    "node": "table_1",
+    "component": "table",
+    "property": "heading",
+    "reason": "it is the heading table_1-heading above it, in the column table_1-group"
+  },
+  {
+    "kind": "converted",
+    "view": "main.view.json",
+    "node": "table_2",
+    "component": "table",
+    "property": "source",
+    "reason": "it shows the rows of the data-source bookings, of booking.data.json"
+  },
+  {
+    "kind": "converted",
+    "view": "main.view.json",
+    "node": "table_2",
+    "component": "table",
+    "property": "heading",
+    "reason": "it is the heading table_2-heading above it, in the column table_2-group"
+  },
+  {
+    "kind": "converted",
+    "view": "main.view.json",
+    "node": "table_3",
+    "component": "table",
+    "property": "source",
+    "reason": "it shows the rows of the data-source orders, of order.data.json"
+  },
+  {
+    "kind": "converted",
+    "view": "main.view.json",
+    "node": "table_3",
+    "component": "table",
+    "property": "heading",
+    "reason": "it is the heading table_3-heading above it, in the column table_3-group"
+  },
+  {
+    "kind": "converted",
+    "view": "main.view.json",
+    "node": "table_4",
+    "component": "table",
+    "property": "source",
+    "reason": "it shows the rows of the data-source orderLines, of order-line.data.json"
+  },
+  {
+    "kind": "converted",
+    "view": "main.view.json",
+    "node": "table_4",
+    "component": "table",
+    "property": "heading",
+    "reason": "it is the heading table_4-heading above it, in the column table_4-group"
+  },
+  {
+    "kind": "converted",
+    "view": "main.view.json",
+    "node": "stat_1",
+    "component": "stat",
+    "property": "binding",
+    "reason": "it shows the sum of total_qty_times_unit_price of the rows of the data-source orders"
+  },
+  {
+    "kind": "converted",
+    "view": "main.view.json",
+    "node": "stat_2",
+    "component": "stat",
+    "property": "binding",
+    "reason": "it shows the count of the rows of the data-source bookings"
+  },
+  {
+    "kind": "converted",
+    "view": "main.view.json",
+    "node": "stat_3",
+    "component": "stat",
+    "property": "binding",
+    "reason": "it shows the sum of party_size of the rows of the data-source bookings"
+  },
+  {
+    "kind": "converted",
+    "view": "main.view.json",
+    "node": "stat_4",
+    "component": "stat",
+    "property": "binding",
+    "reason": "it shows the count of the rows of the data-source bookings"
+  },
+  {
+    "kind": "needs-data",
+    "view": "main.view.json",
+    "node": "database-form_1",
+    "component": "database-form",
+    "property": "fields starts_at",
+    "reason": "the field takes a date; a time of day with it needs a date and time field, which views do not have yet"
+  },
+  {
+    "kind": "needs-data",
+    "view": "main.view.json",
+    "node": "database-form_1",
+    "component": "database-form",
+    "property": "prefill",
+    "reason": "a field starting on today or its first choice needs its default in the data file, which data files cannot give yet"
+  },
+  {
+    "kind": "needs-data",
+    "view": "main.view.json",
+    "node": "database-form_1",
+    "component": "database-form",
+    "property": "checks",
+    "reason": "1 checks across fields or rows: a save refuses what these refuse once data files have checks"
+  },
+  {
+    "kind": "needs-data",
+    "view": "main.view.json",
+    "node": "database-form_3",
+    "component": "database-form",
+    "property": "fields order",
+    "reason": "a hidden field filled with \"${node.table_3.selected}\" needs its default in the data file, which data files cannot give yet"
+  },
+  {
+    "kind": "needs-data",
+    "view": "main.view.json",
+    "node": "database-form_3",
+    "component": "database-form",
+    "property": "prefill",
+    "reason": "a field starting on today or its first choice needs its default in the data file, which data files cannot give yet"
+  },
+  {
+    "kind": "needs-data",
+    "view": "main.view.json",
+    "node": "table_4",
+    "component": "table",
+    "property": "filterValueFrom",
+    "reason": "it shows the rows of the row chosen in table_3, and a view's filter follows a search, an input or a select: it shows every row until it does"
+  }
+]

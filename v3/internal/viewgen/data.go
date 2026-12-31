@@ -2,6 +2,7 @@ package viewgen
 
 import (
 	"bytes"
+	"cmp"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -53,7 +54,11 @@ type dataSource struct {
 	name, object string
 	order        []string
 	limit        int
-	file, node   string // where it is, for messages
+	where        string
+	// follows names the data-source whose chosen record this one shows the records
+	// of, and followsBy the field that references it, when there are two.
+	follows, followsBy string
+	file, node         string // where it is, for messages
 	// problem is what is wrong with the node, which matters unless Go took it over.
 	problem error
 }
@@ -72,6 +77,20 @@ func ObjectFile(object *dataobject.Object) string {
 
 // readObjects reads every data file, and reports what is wrong with them together.
 func readObjects(dir string) ([]*dataobject.Object, error) {
+	objects, err := readEachObject(dir)
+	if err != nil {
+		return nil, err
+	}
+	if err := dataobject.Check(objects); err != nil {
+		return nil, err
+	}
+	return objects, nil
+}
+
+// readEachObject reads the project's objects, each checked on its own and not against
+// the others, as a rename that has stored its object reads them to follow it into the
+// rest.
+func readEachObject(dir string) ([]*dataobject.Object, error) {
 	paths, err := filepath.Glob(filepath.Join(dir, dataobject.Folder, "*"+dataobject.Extension))
 	if err != nil {
 		return nil, err
@@ -84,9 +103,6 @@ func readObjects(dir string) ([]*dataobject.Object, error) {
 			return nil, err
 		}
 		objects = append(objects, object)
-	}
-	if err := dataobject.Check(objects); err != nil {
-		return nil, err
 	}
 	return objects, nil
 }
@@ -292,6 +308,7 @@ func readDataSources(dir string, objects []*dataobject.Object) ([]dataSource, er
 				continue
 			}
 			var failure error
+			var here []dataSource
 			window.Root.walk(func(node *viewFileNode) {
 				if node.Type != dataSourceType || failure != nil {
 					return
@@ -300,10 +317,15 @@ func readDataSources(dir string, objects []*dataobject.Object) ([]dataSource, er
 				if err != nil {
 					source.problem = err
 				}
-				sources, failure = addDataSource(sources, source)
+				here = append(here, source)
 			})
-			if failure != nil {
-				return nil, failure
+			for _, source := range here {
+				if source.problem == nil {
+					source.problem = followProblem(source, here, objects)
+				}
+				if sources, failure = addDataSource(sources, source); failure != nil {
+					return nil, failure
+				}
 			}
 		}
 	}
@@ -315,7 +337,8 @@ func parseDataSource(file string, node *viewFileNode, objects []*dataobject.Obje
 		value, _ := node.Props[key].(string)
 		return value
 	}
-	source := dataSource{name: text("name"), object: text("object"), file: file, node: node.ID}
+	source := dataSource{name: text("name"), object: text("object"), where: strings.TrimSpace(text("where")), file: file, node: node.ID,
+		follows: strings.TrimSpace(text("follows")), followsBy: strings.TrimSpace(text("followsBy"))}
 	if source.name == "" {
 		source.name = source.object + "s"
 	}
@@ -343,8 +366,13 @@ func parseDataSource(file string, node *viewFileNode, objects []*dataobject.Obje
 		}
 		field := strings.TrimPrefix(name, "-")
 		found, known := objects[at].Field(field)
+		if !known && computedNamed(objects[at], field) {
+			// A computed value is worked out in Go, which then orders the rows.
+			source.order = append(source.order, name)
+			continue
+		}
 		if !known {
-			return fail("order names %q, and %s has no such field", field, objects[at].Name)
+			return fail("order names %q, and %s has no such field or computed value", field, objects[at].Name)
 		}
 		if found.Type == "[]string" {
 			return fail("order names %q, and a list cannot be sorted", field)
@@ -357,17 +385,71 @@ func parseDataSource(file string, node *viewFileNode, objects []*dataobject.Obje
 	return source, nil
 }
 
+// followProblem says what is wrong with what a data-source follows: another of the
+// same window, whose object one of its fields references.
+func followProblem(source dataSource, window []dataSource, objects []*dataobject.Object) error {
+	if source.follows == "" {
+		if source.followsBy != "" {
+			return fmt.Errorf("%s node %s: followsBy says how it follows another data-source, and it has no follows", source.file, source.node)
+		}
+		return nil
+	}
+	object := func(file string) *dataobject.Object {
+		at := slices.IndexFunc(objects, func(object *dataobject.Object) bool { return object.File == file })
+		if at < 0 {
+			return nil
+		}
+		return objects[at]
+	}
+	at := slices.IndexFunc(window, func(other dataSource) bool { return other.name == source.follows })
+	if at < 0 || source.follows == source.name {
+		names := []string{}
+		for _, other := range window {
+			if other.name != source.name {
+				names = append(names, other.name)
+			}
+		}
+		return fmt.Errorf("%s node %s follows %s, which is no other data-source of its window. It has %s", source.file, source.node, source.follows, cmp.Or(strings.Join(names, ", "), "none"))
+	}
+	master := window[at]
+	if window[at].follows == source.name {
+		return fmt.Errorf("%s node %s follows %s, which follows it back", source.file, source.node, master.name)
+	}
+	details, chosen := object(source.object), object(master.object)
+	if details == nil || chosen == nil {
+		return nil // what is wrong with the objects is said for them
+	}
+	if _, err := dataobject.FollowField(details, chosen, source.followsBy); err != nil {
+		return fmt.Errorf("%s node %s follows %s: %w", source.file, source.node, master.name, err)
+	}
+	return nil
+}
+
+// computedNamed reports whether an object has a computed value of that name, ID or
+// view name.
+func computedNamed(object *dataobject.Object, name string) bool {
+	return slices.ContainsFunc(object.Computed, func(computed dataobject.Computed) bool {
+		return computed.ID == name || computed.Name == name || dataobject.ViewName(computed.Name) == name
+	})
+}
+
 // addDataSource adds a source. Two views can share one, by saying the same thing.
+// What is wrong with one of them in its own window, as a follow of a data-source the
+// window does not have, is kept on the one they share.
 func addDataSource(sources []dataSource, source dataSource) ([]dataSource, error) {
 	if errors.Is(source.problem, errNoObjectYet) {
 		return sources, nil
 	}
-	for _, other := range sources {
+	for i, other := range sources {
 		if other.name != source.name {
 			continue
 		}
-		if other.object != source.object || other.limit != source.limit || !slices.Equal(other.order, source.order) {
+		if other.object != source.object || other.limit != source.limit || other.where != source.where || !slices.Equal(other.order, source.order) ||
+			other.follows != source.follows || other.followsBy != source.followsBy {
 			return nil, fmt.Errorf("%s node %s and %s node %s both define data-source %s, differently. Two views can share one only by saying the same thing", other.file, other.node, source.file, source.node, source.name)
+		}
+		if other.problem == nil {
+			sources[i].problem = source.problem
 		}
 		return sources, nil
 	}
@@ -376,18 +458,42 @@ func addDataSource(sources []dataSource, source dataSource) ([]dataSource, error
 
 // sourceModel is the model a data-source stands for, which is why a view cannot tell
 // the two apart.
-func sourceModel(source dataSource, object *dataobject.Object, structs map[string][]Field) *model {
-	return &model{
+func sourceModel(source dataSource, object *dataobject.Object, objects []*dataobject.Object, structs map[string][]Field) *model {
+	made := &model{
 		name: upperFirst(source.name), structs: structs,
 		properties: []member{{"current", "Current"}, {"rows", "Rows"}},
 		kinds:      map[string]string{"Rows": "[]" + object.Name, "Current": object.Name},
 		actions: []action{
 			{member: member{"delete", "Delete"}, snapshot: true},
+			{member: member{"exportCSV", "ExportCSV"}},
+			{member: member{"importCSV", "ImportCSV"}},
 			{member: member{"new", "New"}},
 			{member: member{"remove", "Remove"}, argument: object.Name},
 			{member: member{"save", "Save"}, snapshot: true},
 		},
 	}
+	// A source following another's chosen record says what to choose while nothing is.
+	if source.follows != "" {
+		made.properties = append(made.properties, member{"waiting", "Waiting"})
+		made.kinds["Waiting"] = "string"
+	}
+	// A reference's choices are the records it can point at, for a select's items.
+	for _, field := range object.ReferenceFields() {
+		view := dataobject.ViewName(field.Name)
+		made.properties = append(made.properties, member{"options." + view, "Options" + upperFirst(view)})
+		made.kinds["Options"+upperFirst(view)] = "[]string"
+	}
+	// A link's picks are what the record picks of another object through it, for a
+	// multiple toggle-group's value, and the records it can pick, for its items.
+	for _, link := range dataobject.Links(objects, object.File) {
+		name := "Picks"
+		for part := range strings.SplitSeq(link.Name, ".") {
+			name += upperFirst(dataobject.ViewName(part))
+		}
+		made.properties = append(made.properties, member{"picks." + link.Name, name}, member{"picks." + link.Name + ".options", name + "Options"})
+		made.kinds[name], made.kinds[name+"Options"] = "string", "[]string"
+	}
+	return made
 }
 
 // sourceModels makes the models of a project's data-sources. Go comes first. A model
@@ -425,7 +531,7 @@ func sourceModels(plan *dataPlan, models []*model) ([]*model, error) {
 		if _, ok := structs[object.Name]; !ok {
 			structs[object.Name] = fieldsOfObject(object)
 		}
-		from := sourceModel(source, object, structs)
+		from := sourceModel(source, object, plan.objects, structs)
 		if hand != nil {
 			from.actions = slices.DeleteFunc(from.actions, func(candidate action) bool { return hand.hasAction(candidate.name) })
 		}
@@ -509,6 +615,15 @@ func writeRegistrations(b *bytes.Buffer, plan dataPlan) {
 		}
 		if source.limit > 0 {
 			options = append(options, fmt.Sprintf("Limit: %d", source.limit))
+		}
+		if source.where != "" {
+			options = append(options, fmt.Sprintf("Where: %q", source.where))
+		}
+		if source.follows != "" {
+			options = append(options, fmt.Sprintf("Follows: %q", source.follows))
+		}
+		if source.followsBy != "" {
+			options = append(options, fmt.Sprintf("FollowsBy: %q", source.followsBy))
 		}
 		fmt.Fprintf(b, "\tdataObjects.Connect(%q, %q, datasource.Options{%s})\n", source.name, source.object, strings.Join(options, ", "))
 	}

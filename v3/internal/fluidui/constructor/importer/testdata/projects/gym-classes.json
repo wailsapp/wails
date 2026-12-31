@@ -1,0 +1,420 @@
+{
+  "config": {},
+  "database": {
+    "tables": [
+      {
+        "columns": [
+          {
+            "name": "name",
+            "type": "text"
+          },
+          {
+            "name": "email",
+            "type": "text"
+          },
+          {
+            "choices": [
+              "Basic",
+              "Premium"
+            ],
+            "name": "membership",
+            "type": "text"
+          },
+          {
+            "name": "expires",
+            "type": "date"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "count(bookings where status = 'Booked' and class.starts \u003e= now.monthStart and class.starts \u003c= now.datetime)",
+            "name": "booked_this_month"
+          }
+        ],
+        "id": "members",
+        "sampleRows": [
+          {
+            "name": "Ada Lovelace",
+            "email": "ada.lovelace@example.com",
+            "membership": "Basic",
+            "expires": "2026-12-31"
+          },
+          {
+            "name": "Grace Hopper",
+            "email": "grace.hopper@example.com",
+            "membership": "Premium",
+            "expires": "2026-09-30"
+          },
+          {
+            "name": "Alan Turing",
+            "email": "alan.turing@example.com",
+            "membership": "Basic",
+            "expires": "2026-03-15"
+          },
+          {
+            "name": "Katherine Johnson",
+            "email": "katherine.johnson@example.com",
+            "membership": "Premium",
+            "expires": "2026-03-12"
+          },
+          {
+            "name": "Linus Torvalds",
+            "email": "linus.torvalds@example.com",
+            "membership": "Basic",
+            "expires": "2026-03-10"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "title",
+            "type": "text"
+          },
+          {
+            "name": "coach",
+            "type": "text"
+          },
+          {
+            "name": "starts",
+            "type": "datetime"
+          },
+          {
+            "min": 1,
+            "name": "capacity",
+            "type": "integer"
+          },
+          {
+            "name": "room",
+            "type": "text"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "capacity - count(bookings where status = 'Booked')",
+            "name": "places_left"
+          }
+        ],
+        "id": "classes",
+        "sampleRows": [
+          {
+            "title": "Class 1",
+            "coach": "Ada Lovelace",
+            "starts": "2026-03-19 09:15:00",
+            "capacity": 8,
+            "room": "Room 1"
+          },
+          {
+            "title": "Class 2",
+            "coach": "Grace Hopper",
+            "starts": "2026-03-21 14:30:00",
+            "capacity": 1,
+            "room": "Room 2"
+          },
+          {
+            "title": "Class 3",
+            "coach": "Alan Turing",
+            "starts": "2026-03-16 11:00:00",
+            "capacity": 12,
+            "room": "Room 3"
+          },
+          {
+            "title": "Class 4",
+            "coach": "Katherine Johnson",
+            "starts": "2026-03-24 16:45:00",
+            "capacity": 6,
+            "room": "Room 4"
+          },
+          {
+            "title": "Class 5",
+            "coach": "Linus Torvalds",
+            "starts": "2026-03-26 10:30:00",
+            "capacity": 20,
+            "room": "Room 5"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "member",
+            "references": "members",
+            "type": "reference"
+          },
+          {
+            "name": "class",
+            "references": "classes",
+            "type": "reference"
+          },
+          {
+            "choices": [
+              "Booked",
+              "Waitlisted",
+              "Cancelled"
+            ],
+            "default": "Booked",
+            "name": "status",
+            "type": "text"
+          },
+          {
+            "default": "now",
+            "name": "created",
+            "type": "datetime"
+          }
+        ],
+        "id": "bookings",
+        "sampleRows": [
+          {
+            "member": 2,
+            "class": 3,
+            "status": "Booked",
+            "created": "2026-03-18 09:15:00"
+          },
+          {
+            "member": 1,
+            "class": 2,
+            "status": "Booked",
+            "created": "2026-03-17 14:30:00"
+          },
+          {
+            "member": 1,
+            "class": 1,
+            "status": "Cancelled",
+            "created": "2026-03-15 11:00:00"
+          },
+          {
+            "member": 3,
+            "class": 1,
+            "status": "Booked",
+            "created": "2026-03-12 16:45:00"
+          },
+          {
+            "member": 2,
+            "class": 3,
+            "status": "Booked",
+            "created": "2026-03-10 10:30:00"
+          }
+        ]
+      }
+    ]
+  },
+  "events": [],
+  "menus": [],
+  "name": "Gym classes",
+  "rules": [
+    {
+      "actions": [
+        {
+          "params": {
+            "args": [
+              "${event.id}",
+              {
+                "status": "Cancelled"
+              }
+            ],
+            "method": "Update",
+            "service": "bookings"
+          },
+          "type": "service.call"
+        },
+        {
+          "params": {
+            "args": [
+              {
+                "sortBy": "created",
+                "where": "class = ${event.row.class} and status = 'Waitlisted'"
+              }
+            ],
+            "method": "First",
+            "service": "bookings"
+          },
+          "type": "service.call"
+        },
+        {
+          "params": {
+            "args": [
+              "${result.id}",
+              {
+                "status": "Booked"
+              }
+            ],
+            "method": "Update",
+            "service": "bookings"
+          },
+          "type": "service.call"
+        }
+      ],
+      "enabled": true,
+      "id": "rule-1",
+      "name": "Bookings table row clicked",
+      "trigger": {
+        "params": {
+          "dom": "rowAction",
+          "node": "table_3"
+        },
+        "type": "element"
+      }
+    }
+  ],
+  "services": [],
+  "theme": {
+    "accent": "#5268e8",
+    "radius": 8
+  },
+  "version": 1,
+  "windows": [
+    {
+      "centered": true,
+      "height": 600,
+      "id": "main",
+      "kind": "main",
+      "main": true,
+      "name": "Main",
+      "resizable": true,
+      "root": {
+        "children": [
+          {
+            "id": "heading",
+            "name": "Heading",
+            "props": {
+              "level": 1,
+              "size": "2",
+              "text": "Gym classes"
+            },
+            "type": "heading"
+          },
+          {
+            "id": "table_1",
+            "name": "Classes table",
+            "props": {
+              "columns": [],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "highlight": [
+                {
+                  "label": "Full",
+                  "tone": "danger",
+                  "where": "places_left \u003c= 0"
+                }
+              ],
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortDesc": false,
+              "source": "classes",
+              "striped": false
+            },
+            "type": "table"
+          },
+          {
+            "id": "list_1",
+            "name": "Classes list",
+            "props": {
+              "dividers": true,
+              "emptyText": "Nothing here yet",
+              "filterOp": "equals",
+              "groupBy": "starts",
+              "ordered": false,
+              "rowLimit": 0,
+              "selectable": true,
+              "sortBy": "starts",
+              "sortDesc": false,
+              "source": "classes",
+              "where": "starts \u003e= now.weekStart and days(now.weekStart, starts) \u003c 7"
+            },
+            "type": "list"
+          },
+          {
+            "id": "table_2",
+            "name": "Members table",
+            "props": {
+              "columns": [],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortDesc": false,
+              "source": "members",
+              "striped": false
+            },
+            "type": "table"
+          },
+          {
+            "id": "table_3",
+            "name": "Bookings table",
+            "props": {
+              "columns": [],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "rowActions": [
+                "cancel = Cancel"
+              ],
+              "rowActionsShowWhen": {
+                "cancel": "status = 'Booked'"
+              },
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortDesc": false,
+              "source": "bookings",
+              "striped": false,
+              "where": "member = node.table_2.value"
+            },
+            "type": "table"
+          },
+          {
+            "id": "database-form_1",
+            "name": "Bookings form",
+            "props": {
+              "checks": [
+                {
+                  "message": "That class is full: choose Waitlisted to join its waitlist.",
+                  "where": "count(bookings where class = form.class and status = 'Booked') \u003e form.class.capacity and form.status = 'Booked'"
+                },
+                {
+                  "message": "That membership has expired.",
+                  "on": "create",
+                  "where": "form.member.expires \u003c now.date"
+                }
+              ],
+              "fields": [
+                {
+                  "column": "member"
+                },
+                {
+                  "column": "class"
+                },
+                {
+                  "column": "status"
+                }
+              ],
+              "gap": "12px",
+              "hideSelfFilling": true,
+              "prefill": true,
+              "source": "bookings",
+              "submitLabel": "Book",
+              "title": "Book a class"
+            },
+            "type": "database-form"
+          }
+        ],
+        "id": "page",
+        "name": "Page",
+        "props": {
+          "gap": "16px",
+          "padding": "32px"
+        },
+        "type": "page"
+      },
+      "title": "Gym classes",
+      "width": 800
+    }
+  ]
+}

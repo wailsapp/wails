@@ -1,0 +1,495 @@
+{
+  "config": {},
+  "database": {
+    "tables": [
+      {
+        "columns": [
+          {
+            "name": "name",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "choices": [
+              "Camera",
+              "Lens",
+              "Lighting",
+              "Audio",
+              "Tripod"
+            ],
+            "default": "Camera",
+            "name": "kind",
+            "type": "text"
+          },
+          {
+            "name": "serial_number",
+            "type": "text",
+            "unique": true
+          },
+          {
+            "name": "notes",
+            "type": "text"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "if(count(loans where not returned_on) \u003e 0, 'Out', 'In')",
+            "label": "Status",
+            "name": "status"
+          }
+        ],
+        "id": "items",
+        "sampleRows": [
+          {
+            "name": "Canon R6",
+            "kind": "Camera",
+            "serial_number": "CR6-0412"
+          },
+          {
+            "name": "Sony A7 III",
+            "kind": "Camera",
+            "serial_number": "SA7-1180"
+          },
+          {
+            "name": "50mm f/1.8",
+            "kind": "Lens",
+            "serial_number": "L50-2231"
+          },
+          {
+            "name": "24-70mm f/2.8",
+            "kind": "Lens",
+            "serial_number": "L2470-0907"
+          },
+          {
+            "name": "LED panel kit",
+            "kind": "Lighting",
+            "serial_number": "LED-3340"
+          },
+          {
+            "name": "Rode VideoMic",
+            "kind": "Audio",
+            "serial_number": "RVM-5521"
+          },
+          {
+            "name": "Manfrotto tripod",
+            "kind": "Tripod",
+            "serial_number": "MT-7702"
+          },
+          {
+            "name": "Zoom H5 recorder",
+            "kind": "Audio",
+            "serial_number": "ZH5-0198"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "name",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "name": "email",
+            "type": "text"
+          },
+          {
+            "name": "phone",
+            "type": "text"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "count(loans where not returned_on)",
+            "label": "Out now",
+            "name": "out_now"
+          }
+        ],
+        "id": "borrowers",
+        "sampleRows": [
+          {
+            "name": "Priya Shah",
+            "email": "priya@example.com",
+            "phone": "+1 555 0101"
+          },
+          {
+            "name": "Marco Rossi",
+            "email": "marco@example.com",
+            "phone": "+1 555 0102"
+          },
+          {
+            "name": "Sam Okafor",
+            "email": "sam@example.com",
+            "phone": "+1 555 0103"
+          },
+          {
+            "name": "Lena Fischer",
+            "email": "lena@example.com",
+            "phone": "+1 555 0104"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "item",
+            "references": "items",
+            "required": true,
+            "type": "reference"
+          },
+          {
+            "name": "borrower",
+            "references": "borrowers",
+            "required": true,
+            "type": "reference"
+          },
+          {
+            "default": "now",
+            "name": "out_on",
+            "type": "date"
+          },
+          {
+            "default": "out_on + 14d",
+            "name": "due_on",
+            "required": true,
+            "type": "date"
+          },
+          {
+            "name": "returned_on",
+            "type": "date"
+          },
+          {
+            "name": "notes",
+            "type": "text"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "if(not returned_on and due_on \u003c now.date, days(due_on, now.date), 0)",
+            "label": "Days late",
+            "name": "days_late"
+          }
+        ],
+        "id": "loans",
+        "sampleRows": [
+          {
+            "item": 1,
+            "borrower": 1,
+            "out_on": "2027-05-03",
+            "due_on": "2027-05-10",
+            "returned_on": "2027-05-09"
+          },
+          {
+            "item": 3,
+            "borrower": 2,
+            "out_on": "2027-05-20",
+            "due_on": "2027-05-27",
+            "returned_on": "2027-05-28"
+          },
+          {
+            "item": 5,
+            "borrower": 3,
+            "out_on": "2027-06-01",
+            "due_on": "2027-06-08",
+            "notes": "For the Saturday shoot"
+          },
+          {
+            "item": 1,
+            "borrower": 4,
+            "out_on": "2027-06-10",
+            "due_on": "2027-06-17"
+          },
+          {
+            "item": 6,
+            "borrower": 1,
+            "out_on": "2027-06-14",
+            "due_on": "2027-06-21"
+          },
+          {
+            "item": 7,
+            "borrower": 2,
+            "out_on": "2027-06-07",
+            "due_on": "2027-06-14"
+          },
+          {
+            "item": 2,
+            "borrower": 3,
+            "out_on": "2027-06-02",
+            "due_on": "2027-06-05",
+            "returned_on": "2027-06-05"
+          }
+        ]
+      }
+    ]
+  },
+  "events": [],
+  "menus": [],
+  "name": "Blank",
+  "rules": [],
+  "services": [],
+  "theme": {
+    "accent": "#5268e8",
+    "radius": 8
+  },
+  "version": 1,
+  "windows": [
+    {
+      "centered": true,
+      "height": 900,
+      "id": "main",
+      "kind": "main",
+      "main": true,
+      "name": "Main",
+      "resizable": true,
+      "root": {
+        "children": [
+          {
+            "id": "heading",
+            "name": "Heading",
+            "props": {
+              "level": 1,
+              "size": "2",
+              "text": "Equipment lending"
+            },
+            "type": "heading"
+          },
+          {
+            "children": [
+              {
+                "id": "stat_1",
+                "name": "Out now stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "count",
+                    "source": "loans",
+                    "where": "not returned_on"
+                  },
+                  "label": "Out now",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_2",
+                "name": "Overdue stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "count",
+                    "source": "loans",
+                    "where": "not returned_on and due_on \u003c now.date"
+                  },
+                  "label": "Overdue",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_3",
+                "name": "On the shelf stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "count",
+                    "source": "items",
+                    "where": "status = 'In'"
+                  },
+                  "label": "On the shelf",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              }
+            ],
+            "id": "row_1",
+            "name": "Summary",
+            "nameSet": true,
+            "props": {
+              "align": "center",
+              "gap": "12px",
+              "justify": "start",
+              "padding": "0",
+              "wrap": false
+            },
+            "style": {
+              "gap": "16px"
+            },
+            "type": "row"
+          },
+          {
+            "id": "table_1",
+            "name": "Who has what",
+            "nameSet": true,
+            "props": {
+              "columnFormats": {
+                "due_on": "relative",
+                "out_on": "short"
+              },
+              "columns": [
+                "Borrower=borrower",
+                "Item=item",
+                "Kind=item.kind",
+                "Out=out_on",
+                "Due=due_on"
+              ],
+              "compact": false,
+              "emptyText": "Everything is on the shelf",
+              "filterOp": "equals",
+              "heading": "Who has what",
+              "highlight": [
+                {
+                  "label": "Overdue",
+                  "tone": "danger",
+                  "where": "due_on \u003c now.date"
+                },
+                {
+                  "label": "Due soon",
+                  "tone": "warning",
+                  "where": "due_on \u003e= now.date and days(now.date, due_on) \u003c= 2"
+                }
+              ],
+              "rowActions": [
+                "return = Returned"
+              ],
+              "rowActionsSet": {
+                "return": {
+                  "returned_on": "now.date"
+                }
+              },
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "due_on",
+              "sortDesc": false,
+              "source": "loans",
+              "striped": false,
+              "where": "not returned_on"
+            },
+            "type": "table"
+          },
+          {
+            "id": "table_2",
+            "name": "Overdue",
+            "nameSet": true,
+            "props": {
+              "columnFormats": {
+                "due_on": "short"
+              },
+              "columns": [
+                "Borrower=borrower",
+                "Email=borrower.email",
+                "Item=item",
+                "Due=due_on",
+                "Days late=days_late"
+              ],
+              "compact": false,
+              "emptyText": "Nothing overdue",
+              "filterOp": "equals",
+              "heading": "Overdue",
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "due_on",
+              "sortDesc": false,
+              "source": "loans",
+              "striped": false,
+              "where": "days_late \u003e 0"
+            },
+            "type": "table"
+          },
+          {
+            "id": "table_3",
+            "name": "Items",
+            "nameSet": true,
+            "props": {
+              "columns": [
+                "Item=name",
+                "Kind=kind",
+                "Serial=serial_number",
+                "Status=status"
+              ],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "Items",
+              "highlight": [
+                {
+                  "label": "Out",
+                  "tone": "muted",
+                  "where": "status = 'Out'"
+                }
+              ],
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "name",
+              "sortDesc": false,
+              "source": "items",
+              "striped": false
+            },
+            "type": "table"
+          },
+          {
+            "id": "database-form_1",
+            "name": "Loans form",
+            "props": {
+              "checks": [
+                {
+                  "message": "It's due back before it goes out.",
+                  "where": "form.due_on \u003c form.out_on"
+                },
+                {
+                  "message": "That item is already out.",
+                  "where": "not form.returned_on and item = form.item and not returned_on"
+                }
+              ],
+              "fields": [
+                {
+                  "column": "item"
+                },
+                {
+                  "column": "borrower"
+                },
+                {
+                  "column": "out_on",
+                  "label": "Out"
+                },
+                {
+                  "column": "due_on",
+                  "label": "Due back"
+                },
+                {
+                  "column": "notes",
+                  "placeholder": "Optional"
+                },
+                {
+                  "column": "returned_on",
+                  "hidden": true
+                }
+              ],
+              "gap": "12px",
+              "hideSelfFilling": true,
+              "prefill": true,
+              "source": "loans",
+              "submitLabel": "Lend",
+              "title": "Lend an item"
+            },
+            "type": "database-form"
+          }
+        ],
+        "id": "page",
+        "name": "Page",
+        "props": {
+          "gap": "16px",
+          "padding": "32px"
+        },
+        "type": "page"
+      },
+      "title": "Equipment lending",
+      "width": 1200
+    }
+  ]
+}

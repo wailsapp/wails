@@ -1,0 +1,139 @@
+[
+  {
+    "kind": "needs-data",
+    "property": "table items onDelete",
+    "reason": "deleting an item was refused while hires named it (onDelete \"restrict\", the default). Data files have no onDelete, so the delete goes through and leaves those hires naming an item that is gone. To refuse it instead, give item the computed value has_hires, \"count(hires) \u003e 0\", and a rule on delete whose condition is truthy ${event.has_hires} and whose action is record.refuse, with a message such as \"Move its hires first\""
+  },
+  {
+    "kind": "needs-data",
+    "property": "table customers onDelete",
+    "reason": "deleting a customer was refused while hires named it (onDelete \"restrict\", the default). Data files have no onDelete, so the delete goes through and leaves those hires naming a customer that is gone. To refuse it instead, give customer the computed value has_hires, \"count(hires) \u003e 0\", and a rule on delete whose condition is truthy ${event.has_hires} and whose action is record.refuse, with a message such as \"Move its hires first\""
+  },
+  {
+    "kind": "needs-data",
+    "property": "rules Remind the day before due back",
+    "reason": "a rule on a schedule or a timer has no home in data files or views yet: run it in Go with a time.Ticker"
+  },
+  {
+    "kind": "in-go",
+    "property": "config.currency",
+    "reason": "an application setting, which a views project keeps in build/config.yml or main.go"
+  },
+  {
+    "kind": "in-go",
+    "property": "config.productName",
+    "reason": "set info.productName in build/config.yml to \"Equipment Hire\""
+  },
+  {
+    "kind": "converted",
+    "view": "main.view.json",
+    "node": "heading",
+    "component": "heading",
+    "property": "size",
+    "reason": "its size step 2 is a font-size of 28px; its level stays 1"
+  },
+  {
+    "kind": "converted",
+    "view": "main.view.json",
+    "node": "stat_1",
+    "component": "stat",
+    "property": "binding",
+    "reason": "it shows the count of the rows of the data-source hires"
+  },
+  {
+    "kind": "converted",
+    "view": "main.view.json",
+    "node": "stat_2",
+    "component": "stat",
+    "property": "binding",
+    "reason": "it shows the count of the rows of the data-source hires"
+  },
+  {
+    "kind": "converted",
+    "view": "main.view.json",
+    "node": "stat_3",
+    "component": "stat",
+    "property": "binding",
+    "reason": "it shows the sum of late_fee of the rows of the data-source hires"
+  },
+  {
+    "kind": "converted",
+    "view": "main.view.json",
+    "node": "stat_4",
+    "component": "stat",
+    "property": "binding",
+    "reason": "it shows the sum of deposit_held of the rows of the data-source hires"
+  },
+  {
+    "kind": "converted",
+    "view": "main.view.json",
+    "node": "table_1",
+    "component": "table",
+    "property": "source",
+    "reason": "it shows the rows of the data-source hires, of hire.data.json"
+  },
+  {
+    "kind": "converted",
+    "view": "main.view.json",
+    "node": "table_1",
+    "component": "table",
+    "property": "columns",
+    "reason": "the heading \"Deposit\" is \"Deposit held\": a view's heading names the field it shows"
+  },
+  {
+    "kind": "converted",
+    "view": "main.view.json",
+    "node": "table_1",
+    "component": "table",
+    "property": "heading",
+    "reason": "it is the heading table_1-heading above it, in the column table_1-group"
+  },
+  {
+    "kind": "converted",
+    "view": "main.view.json",
+    "node": "table_2",
+    "component": "table",
+    "property": "source",
+    "reason": "it shows the rows of the data-source items, of item.data.json"
+  },
+  {
+    "kind": "converted",
+    "view": "main.view.json",
+    "node": "table_2",
+    "component": "table",
+    "property": "heading",
+    "reason": "it is the heading table_2-heading above it, in the column table_2-group"
+  },
+  {
+    "kind": "converted",
+    "view": "main.view.json",
+    "node": "table_3",
+    "component": "table",
+    "property": "source",
+    "reason": "it shows the rows of the data-source hires, of hire.data.json"
+  },
+  {
+    "kind": "converted",
+    "view": "main.view.json",
+    "node": "table_3",
+    "component": "table",
+    "property": "heading",
+    "reason": "it is the heading table_3-heading above it, in the column table_3-group"
+  },
+  {
+    "kind": "needs-data",
+    "view": "main.view.json",
+    "node": "database-form_1",
+    "component": "database-form",
+    "property": "prefill",
+    "reason": "a field starting on today or its first choice needs its default in the data file, which data files cannot give yet"
+  },
+  {
+    "kind": "needs-data",
+    "view": "main.view.json",
+    "node": "database-form_1",
+    "component": "database-form",
+    "property": "checks",
+    "reason": "1 checks across fields or rows: a save refuses what these refuse once data files have checks"
+  }
+]

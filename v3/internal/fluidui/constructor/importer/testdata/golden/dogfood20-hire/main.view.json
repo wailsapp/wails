@@ -1,0 +1,695 @@
+{
+  "version": 1,
+  "name": "Main",
+  "requires": [
+    "wails.native-views/1"
+  ],
+  "theme": {
+    "family": "australis",
+    "primary": "#5268e8",
+    "radius": 8
+  },
+  "windows": [
+    {
+      "id": "main",
+      "name": "Main",
+      "title": "Equipment Hire",
+      "width": 800,
+      "height": 600,
+      "root": {
+        "id": "page",
+        "type": "page",
+        "name": "Page",
+        "props": {
+          "gap": "16px",
+          "padding": "32px"
+        },
+        "children": [
+          {
+            "id": "data-customer",
+            "type": "data-source",
+            "props": {
+              "name": "customers",
+              "object": "customer"
+            }
+          },
+          {
+            "id": "data-hire",
+            "type": "data-source",
+            "props": {
+              "name": "hires",
+              "object": "hire"
+            }
+          },
+          {
+            "id": "data-item",
+            "type": "data-source",
+            "props": {
+              "name": "items",
+              "object": "item"
+            }
+          },
+          {
+            "id": "heading",
+            "type": "heading",
+            "name": "Heading",
+            "props": {
+              "level": 1,
+              "text": "Equipment Hire"
+            },
+            "style": {
+              "font-size": "28px"
+            }
+          },
+          {
+            "id": "grid_1",
+            "type": "grid",
+            "name": "Grid",
+            "props": {
+              "align": "stretch",
+              "columns": 4,
+              "gap": "12",
+              "padding": "0"
+            },
+            "children": [
+              {
+                "id": "stat_1",
+                "type": "stat",
+                "name": "Items out now stat",
+                "props": {
+                  "aggregate": "count",
+                  "label": "Items out now",
+                  "trend": "none",
+                  "where": "not returned_on"
+                },
+                "bindings": {
+                  "rows": {
+                    "mode": "oneWay",
+                    "source": "hires.rows"
+                  }
+                }
+              },
+              {
+                "id": "stat_2",
+                "type": "stat",
+                "name": "Overdue stat",
+                "props": {
+                  "aggregate": "count",
+                  "label": "Overdue",
+                  "trend": "none",
+                  "where": "not returned_on and due_back \u003c now.date"
+                },
+                "bindings": {
+                  "rows": {
+                    "mode": "oneWay",
+                    "source": "hires.rows"
+                  }
+                }
+              },
+              {
+                "id": "stat_3",
+                "type": "stat",
+                "name": "Late fees owed stat",
+                "props": {
+                  "aggregate": "sum",
+                  "column": "late_fee",
+                  "format": "currency",
+                  "label": "Late fees owed",
+                  "trend": "none",
+                  "where": "not returned_on"
+                },
+                "bindings": {
+                  "rows": {
+                    "mode": "oneWay",
+                    "source": "hires.rows"
+                  }
+                }
+              },
+              {
+                "id": "stat_4",
+                "type": "stat",
+                "name": "Deposits held stat",
+                "props": {
+                  "aggregate": "sum",
+                  "column": "deposit_held",
+                  "format": "currency",
+                  "label": "Deposits held",
+                  "trend": "none"
+                },
+                "bindings": {
+                  "rows": {
+                    "mode": "oneWay",
+                    "source": "hires.rows"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "table_1-group",
+            "type": "column",
+            "props": {
+              "gap": "8px"
+            },
+            "children": [
+              {
+                "id": "table_1-heading",
+                "type": "heading",
+                "props": {
+                  "level": 2,
+                  "text": "Out now"
+                },
+                "style": {
+                  "font-size": "24px"
+                }
+              },
+              {
+                "id": "table_1",
+                "type": "table",
+                "name": "Hires table",
+                "props": {
+                  "columnFormats": {
+                    "deposit_held": "currency",
+                    "late_fee": "currency",
+                    "out_on": "short"
+                  },
+                  "columns": [
+                    "Item",
+                    "Customer",
+                    "Out on",
+                    "Due back",
+                    "Days late",
+                    "Late fee",
+                    "Deposit held"
+                  ],
+                  "compact": false,
+                  "emptyText": "No data",
+                  "filterOp": "equals",
+                  "highlight": [
+                    {
+                      "label": "Overdue",
+                      "tone": "danger",
+                      "where": "due_back \u003c now.date"
+                    },
+                    {
+                      "label": "Due tomorrow",
+                      "tone": "warning",
+                      "where": "days(now.date, due_back) = 1"
+                    }
+                  ],
+                  "rowActions": [
+                    "returned = Return",
+                    "deposit = Return deposit"
+                  ],
+                  "rowActionsSet": {
+                    "deposit": {
+                      "deposit_returned": true
+                    },
+                    "returned": {
+                      "returned_on": "now.date"
+                    }
+                  },
+                  "rowActionsShowWhen": {
+                    "deposit": "not deposit_returned"
+                  },
+                  "rowDelete": false,
+                  "rowEdit": false,
+                  "rowLimit": 0,
+                  "rowToggle": false,
+                  "sortBy": "due_back",
+                  "sortDesc": false,
+                  "striped": false,
+                  "where": "not returned_on"
+                },
+                "bindings": {
+                  "rows": {
+                    "mode": "oneWay",
+                    "source": "hires.rows"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "table_2-group",
+            "type": "column",
+            "props": {
+              "gap": "8px"
+            },
+            "children": [
+              {
+                "id": "table_2-heading",
+                "type": "heading",
+                "props": {
+                  "level": 2,
+                  "text": "Items"
+                },
+                "style": {
+                  "font-size": "24px"
+                }
+              },
+              {
+                "id": "table_2",
+                "type": "table",
+                "name": "Items table",
+                "props": {
+                  "columns": [
+                    "name",
+                    "category",
+                    "daily_rate",
+                    "deposit",
+                    "out_now"
+                  ],
+                  "compact": false,
+                  "emptyText": "No data",
+                  "filterOp": "equals",
+                  "rowDelete": false,
+                  "rowEdit": false,
+                  "rowLimit": 0,
+                  "rowToggle": false,
+                  "sortDesc": false,
+                  "striped": false
+                },
+                "bindings": {
+                  "rows": {
+                    "mode": "oneWay",
+                    "source": "items.rows"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "table_3-group",
+            "type": "column",
+            "props": {
+              "gap": "8px"
+            },
+            "children": [
+              {
+                "id": "table_3-heading",
+                "type": "heading",
+                "props": {
+                  "level": 2,
+                  "text": "All hires"
+                },
+                "style": {
+                  "font-size": "24px"
+                }
+              },
+              {
+                "id": "table_3",
+                "type": "table",
+                "name": "Hires table 2",
+                "props": {
+                  "columnFormats": {
+                    "out_on": "short",
+                    "returned_on": "short"
+                  },
+                  "columns": [
+                    "Item",
+                    "Customer",
+                    "Out on",
+                    "Due back",
+                    "Returned on",
+                    "Cost"
+                  ],
+                  "compact": false,
+                  "emptyText": "No data",
+                  "filterOp": "equals",
+                  "highlight": [
+                    {
+                      "label": "Overdue",
+                      "tone": "danger",
+                      "where": "not returned_on and due_back \u003c now.date"
+                    }
+                  ],
+                  "rowDelete": false,
+                  "rowEdit": false,
+                  "rowLimit": 0,
+                  "rowToggle": false,
+                  "sortBy": "out_on",
+                  "sortDesc": true,
+                  "striped": false
+                },
+                "bindings": {
+                  "rows": {
+                    "mode": "oneWay",
+                    "source": "hires.rows"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "tabs_1",
+            "type": "tabs",
+            "name": "Tabs",
+            "props": {
+              "active": 0,
+              "variant": "underline"
+            },
+            "children": [
+              {
+                "id": "tab_1",
+                "type": "tab",
+                "name": "Tab General",
+                "props": {
+                  "gap": "10px",
+                  "label": "New hire",
+                  "padding": "12px 0"
+                },
+                "children": [
+                  {
+                    "id": "database-form_1",
+                    "type": "form",
+                    "name": "Hires form",
+                    "props": {
+                      "gap": "12px",
+                      "reset": true,
+                      "summary": true
+                    },
+                    "events": {
+                      "submit": "hires.save"
+                    },
+                    "children": [
+                      {
+                        "id": "database-form_1-heading",
+                        "type": "heading",
+                        "props": {
+                          "level": 2,
+                          "text": "New hire"
+                        },
+                        "style": {
+                          "font-size": "24px"
+                        }
+                      },
+                      {
+                        "id": "database-form_1-item",
+                        "type": "select",
+                        "props": {
+                          "label": "Item",
+                          "placeholder": "Choose item"
+                        },
+                        "bindings": {
+                          "items": {
+                            "source": "hires.options.item",
+                            "mode": "oneWay"
+                          },
+                          "value": {
+                            "source": "hires.current.item",
+                            "mode": "twoWay"
+                          }
+                        }
+                      },
+                      {
+                        "id": "database-form_1-customer",
+                        "type": "select",
+                        "props": {
+                          "label": "Customer",
+                          "placeholder": "Choose customer"
+                        },
+                        "bindings": {
+                          "items": {
+                            "source": "hires.options.customer",
+                            "mode": "oneWay"
+                          },
+                          "value": {
+                            "source": "hires.current.customer",
+                            "mode": "twoWay"
+                          }
+                        }
+                      },
+                      {
+                        "id": "database-form_1-days",
+                        "type": "input",
+                        "props": {
+                          "inputType": "number",
+                          "label": "Days",
+                          "min": "1",
+                          "required": true,
+                          "step": "1"
+                        },
+                        "bindings": {
+                          "value": {
+                            "mode": "twoWay",
+                            "source": "hires.current.days"
+                          }
+                        }
+                      },
+                      {
+                        "id": "database-form_1-returned-on",
+                        "type": "date",
+                        "props": {
+                          "label": "Returned on",
+                          "mode": "date"
+                        },
+                        "bindings": {
+                          "value": {
+                            "mode": "twoWay",
+                            "source": "hires.current.returnedOn"
+                          }
+                        }
+                      },
+                      {
+                        "id": "database-form_1-deposit-returned",
+                        "type": "checkbox",
+                        "props": {
+                          "label": "Deposit returned"
+                        },
+                        "bindings": {
+                          "checked": {
+                            "mode": "twoWay",
+                            "source": "hires.current.depositReturned"
+                          }
+                        }
+                      },
+                      {
+                        "id": "database-form_1-notes",
+                        "type": "input",
+                        "props": {
+                          "label": "Notes"
+                        },
+                        "bindings": {
+                          "value": {
+                            "mode": "twoWay",
+                            "source": "hires.current.notes"
+                          }
+                        }
+                      },
+                      {
+                        "id": "database-form_1-submit",
+                        "type": "button",
+                        "props": {
+                          "buttonType": "submit",
+                          "label": "Add hire"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "tab_2",
+                "type": "tab",
+                "name": "Tab Advanced",
+                "props": {
+                  "gap": "10px",
+                  "label": "Add item",
+                  "padding": "12px 0"
+                },
+                "children": [
+                  {
+                    "id": "database-form_2",
+                    "type": "form",
+                    "name": "Items form",
+                    "props": {
+                      "gap": "12px",
+                      "reset": true,
+                      "summary": true
+                    },
+                    "events": {
+                      "submit": "items.save"
+                    },
+                    "children": [
+                      {
+                        "id": "database-form_2-heading",
+                        "type": "heading",
+                        "props": {
+                          "level": 2,
+                          "text": "New item"
+                        },
+                        "style": {
+                          "font-size": "24px"
+                        }
+                      },
+                      {
+                        "id": "database-form_2-name",
+                        "type": "input",
+                        "props": {
+                          "label": "Name",
+                          "required": true
+                        },
+                        "bindings": {
+                          "value": {
+                            "mode": "twoWay",
+                            "source": "items.current.name"
+                          }
+                        }
+                      },
+                      {
+                        "id": "database-form_2-category",
+                        "type": "select",
+                        "props": {
+                          "label": "Category",
+                          "options": [
+                            "Power tools",
+                            "Garden",
+                            "Ladders",
+                            "Access",
+                            "Cleaning",
+                            "Party"
+                          ],
+                          "placeholder": "Choose category"
+                        },
+                        "bindings": {
+                          "value": {
+                            "mode": "twoWay",
+                            "source": "items.current.category"
+                          }
+                        }
+                      },
+                      {
+                        "id": "database-form_2-daily-rate",
+                        "type": "input",
+                        "props": {
+                          "label": "Daily rate",
+                          "placeholder": "£0.00",
+                          "required": true
+                        },
+                        "bindings": {
+                          "value": {
+                            "source": "items.current.dailyRate",
+                            "mode": "twoWay"
+                          }
+                        }
+                      },
+                      {
+                        "id": "database-form_2-deposit",
+                        "type": "input",
+                        "props": {
+                          "label": "Deposit",
+                          "placeholder": "£0.00"
+                        },
+                        "bindings": {
+                          "value": {
+                            "source": "items.current.deposit",
+                            "mode": "twoWay"
+                          }
+                        }
+                      },
+                      {
+                        "id": "database-form_2-submit",
+                        "type": "button",
+                        "props": {
+                          "buttonType": "submit",
+                          "label": "Add item"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "tab_3",
+                "type": "tab",
+                "name": "Add customer tab",
+                "props": {
+                  "gap": "10px",
+                  "label": "Add customer",
+                  "padding": "12px 0"
+                },
+                "children": [
+                  {
+                    "id": "database-form_3",
+                    "type": "form",
+                    "name": "Customers form",
+                    "props": {
+                      "gap": "12px",
+                      "reset": true,
+                      "summary": true
+                    },
+                    "events": {
+                      "submit": "customers.save"
+                    },
+                    "children": [
+                      {
+                        "id": "database-form_3-heading",
+                        "type": "heading",
+                        "props": {
+                          "level": 2,
+                          "text": "New customer"
+                        },
+                        "style": {
+                          "font-size": "24px"
+                        }
+                      },
+                      {
+                        "id": "database-form_3-name",
+                        "type": "input",
+                        "props": {
+                          "label": "Name",
+                          "required": true
+                        },
+                        "bindings": {
+                          "value": {
+                            "mode": "twoWay",
+                            "source": "customers.current.name"
+                          }
+                        }
+                      },
+                      {
+                        "id": "database-form_3-phone",
+                        "type": "input",
+                        "props": {
+                          "label": "Phone"
+                        },
+                        "bindings": {
+                          "value": {
+                            "mode": "twoWay",
+                            "source": "customers.current.phone"
+                          }
+                        }
+                      },
+                      {
+                        "id": "database-form_3-email",
+                        "type": "input",
+                        "props": {
+                          "label": "Email"
+                        },
+                        "bindings": {
+                          "value": {
+                            "mode": "twoWay",
+                            "source": "customers.current.email"
+                          }
+                        }
+                      },
+                      {
+                        "id": "database-form_3-submit",
+                        "type": "button",
+                        "props": {
+                          "buttonType": "submit",
+                          "label": "Add customer"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

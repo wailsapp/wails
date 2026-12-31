@@ -111,7 +111,7 @@ func (e *Editor) windowPresetWidgets(parent string, width float64, y *float64, w
 		choice = "custom"
 	}
 	windowID := window.ID
-	defs = append(defs, &fluidui.Widget{ID: "settings:window-preset", Parent: parent, Kind: fluidui.SelectKind, Choice: choice, Options: options, Flex: absolute(0, *y, width, 32), Tooltip: "Resize the selected window to a common preview size", OnEvent: func(ev fluidui.Event) {
+	defs = append(defs, &fluidui.Widget{ID: "settings:window-preset", Parent: parent, Kind: fluidui.SelectKind, Choice: choice, Options: options, Flex: absolute(0, *y, width, 32), Tooltip: "Resize the selected window to a common preview size", Accessibility: &fluidui.AccessibilityOptions{Label: ptr("Viewport preset")}, OnEvent: func(ev fluidui.Event) {
 		if ev.Type == fluidui.Change {
 			e.applyWindowPreset(windowID, fmt.Sprint(ev.Value))
 		}

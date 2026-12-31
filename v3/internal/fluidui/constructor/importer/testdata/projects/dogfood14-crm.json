@@ -1,0 +1,744 @@
+{
+  "config": {},
+  "database": {
+    "tables": [
+      {
+        "columns": [
+          {
+            "name": "name",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "name": "industry",
+            "type": "text"
+          },
+          {
+            "name": "website",
+            "type": "text"
+          }
+        ],
+        "id": "companies",
+        "sampleRows": [
+          {
+            "name": "Northwind Traders",
+            "industry": "Retail",
+            "website": "northwind.example"
+          },
+          {
+            "name": "Globex",
+            "industry": "Manufacturing",
+            "website": "globex.example"
+          },
+          {
+            "name": "Initech",
+            "industry": "Software",
+            "website": "initech.example"
+          },
+          {
+            "name": "Umbrella Health",
+            "industry": "Healthcare",
+            "website": "umbrella.example"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "name",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "name": "company",
+            "references": "companies",
+            "required": true,
+            "type": "reference"
+          },
+          {
+            "name": "email",
+            "type": "text"
+          },
+          {
+            "name": "phone",
+            "type": "text"
+          }
+        ],
+        "id": "contacts",
+        "sampleRows": [
+          {
+            "name": "Maria Anders",
+            "company": 1,
+            "email": "maria@northwind.example",
+            "phone": "555-0101"
+          },
+          {
+            "name": "Hank Scorpio",
+            "company": 2,
+            "email": "hank@globex.example",
+            "phone": "555-0102"
+          },
+          {
+            "name": "Peter Gibbons",
+            "company": 3,
+            "email": "peter@initech.example",
+            "phone": "555-0103"
+          },
+          {
+            "name": "Bill Lumbergh",
+            "company": 3,
+            "email": "bill@initech.example",
+            "phone": "555-0104"
+          },
+          {
+            "name": "Alice Wong",
+            "company": 4,
+            "email": "alice@umbrella.example",
+            "phone": "555-0105"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "title",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "name": "company",
+            "references": "companies",
+            "required": true,
+            "type": "reference"
+          },
+          {
+            "name": "contact",
+            "references": "contacts",
+            "type": "reference"
+          },
+          {
+            "choices": [
+              "Lead",
+              "Qualified",
+              "Proposal",
+              "Won",
+              "Lost"
+            ],
+            "default": "Lead",
+            "name": "stage",
+            "type": "text"
+          },
+          {
+            "format": "money",
+            "min": 0,
+            "name": "value",
+            "type": "real"
+          },
+          {
+            "name": "expected_close",
+            "type": "date"
+          },
+          {
+            "name": "closed_on",
+            "type": "date"
+          }
+        ],
+        "id": "deals",
+        "sampleRows": [
+          {
+            "title": "POS rollout",
+            "company": 1,
+            "contact": 1,
+            "stage": "Lead",
+            "value": 12000,
+            "expected_close": "2027-08-15"
+          },
+          {
+            "title": "Warehouse sensors",
+            "company": 2,
+            "contact": 2,
+            "stage": "Qualified",
+            "value": 30000,
+            "expected_close": "2027-07-30"
+          },
+          {
+            "title": "TPS automation",
+            "company": 3,
+            "contact": 3,
+            "stage": "Proposal",
+            "value": 18000,
+            "expected_close": "2027-06-30"
+          },
+          {
+            "title": "Clinic portal",
+            "company": 4,
+            "contact": 5,
+            "stage": "Proposal",
+            "value": 25000,
+            "expected_close": "2027-07-10"
+          },
+          {
+            "title": "Loyalty app",
+            "company": 1,
+            "contact": 1,
+            "stage": "Won",
+            "value": 9500,
+            "expected_close": "2027-05-20",
+            "closed_on": "2027-05-18"
+          },
+          {
+            "title": "ERP migration",
+            "company": 2,
+            "contact": 2,
+            "stage": "Won",
+            "value": 42000,
+            "expected_close": "2027-06-10",
+            "closed_on": "2027-06-09"
+          },
+          {
+            "title": "Printer fleet",
+            "company": 3,
+            "contact": 4,
+            "stage": "Lost",
+            "value": 7000,
+            "expected_close": "2027-04-30",
+            "closed_on": "2027-04-28"
+          },
+          {
+            "title": "Telehealth pilot",
+            "company": 4,
+            "contact": 5,
+            "stage": "Lost",
+            "value": 15000,
+            "expected_close": "2027-03-31",
+            "closed_on": "2027-03-25"
+          },
+          {
+            "title": "Analytics add-on",
+            "company": 3,
+            "contact": 3,
+            "stage": "Won",
+            "value": 6000,
+            "expected_close": "2027-03-15",
+            "closed_on": "2027-03-12"
+          },
+          {
+            "title": "Kiosk refresh",
+            "company": 1,
+            "stage": "Lead",
+            "value": 8000,
+            "expected_close": "2027-09-01"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "deal",
+            "references": "deals",
+            "required": true,
+            "type": "reference"
+          },
+          {
+            "choices": [
+              "Call",
+              "Email",
+              "Meeting"
+            ],
+            "default": "Call",
+            "name": "kind",
+            "type": "text"
+          },
+          {
+            "name": "due_on",
+            "required": true,
+            "type": "date"
+          },
+          {
+            "name": "done",
+            "type": "boolean"
+          },
+          {
+            "name": "notes",
+            "type": "text"
+          }
+        ],
+        "id": "activities",
+        "sampleRows": [
+          {
+            "deal": 3,
+            "kind": "Meeting",
+            "due_on": "2027-06-15",
+            "done": true,
+            "notes": "Walk through the proposal"
+          },
+          {
+            "deal": 3,
+            "kind": "Email",
+            "due_on": "2027-06-17",
+            "done": false,
+            "notes": "Send revised pricing"
+          },
+          {
+            "deal": 2,
+            "kind": "Call",
+            "due_on": "2027-06-18",
+            "done": false,
+            "notes": "Check budget sign-off"
+          },
+          {
+            "deal": 4,
+            "kind": "Call",
+            "due_on": "2027-06-11",
+            "done": false,
+            "notes": "Follow up on the portal demo"
+          },
+          {
+            "deal": 1,
+            "kind": "Email",
+            "due_on": "2027-06-22",
+            "done": false,
+            "notes": "Send the intro deck"
+          },
+          {
+            "deal": 6,
+            "kind": "Meeting",
+            "due_on": "2027-06-09",
+            "done": true,
+            "notes": "Kickoff"
+          },
+          {
+            "deal": 4,
+            "kind": "Meeting",
+            "due_on": "2027-06-14",
+            "done": true,
+            "notes": "Portal demo"
+          },
+          {
+            "deal": 10,
+            "kind": "Call",
+            "due_on": "2027-06-20",
+            "done": false,
+            "notes": "Discovery call"
+          }
+        ]
+      }
+    ]
+  },
+  "events": [],
+  "menus": [],
+  "name": "Blank",
+  "rules": [
+    {
+      "actions": [
+        {
+          "params": {
+            "target": "table_4"
+          },
+          "type": "details.show"
+        }
+      ],
+      "enabled": true,
+      "id": "rule-1",
+      "name": "Show the chosen deal's activities",
+      "trigger": {
+        "params": {
+          "dom": "rowClick",
+          "node": "table_1"
+        },
+        "type": "element"
+      }
+    }
+  ],
+  "services": [],
+  "theme": {
+    "accent": "#5268e8",
+    "radius": 8
+  },
+  "version": 1,
+  "windows": [
+    {
+      "centered": true,
+      "height": 900,
+      "id": "main",
+      "kind": "main",
+      "main": true,
+      "name": "Main",
+      "resizable": true,
+      "root": {
+        "children": [
+          {
+            "id": "heading",
+            "name": "Heading",
+            "props": {
+              "level": 1,
+              "size": "2",
+              "text": "Sales pipeline"
+            },
+            "type": "heading"
+          },
+          {
+            "children": [
+              {
+                "id": "stat_1",
+                "name": "Open pipeline stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "sum",
+                    "column": "value",
+                    "format": "currency",
+                    "source": "deals",
+                    "where": "not closed_on"
+                  },
+                  "label": "Open pipeline",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_2",
+                "name": "Won this quarter stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "sum",
+                    "column": "value",
+                    "format": "currency",
+                    "source": "deals",
+                    "where": "stage = 'Won' and closed_on \u003e= if(now.monthStart \u003e= add_months(now.yearStart, 9), add_months(now.yearStart, 9), if(now.monthStart \u003e= add_months(now.yearStart, 6), add_months(now.yearStart, 6), if(now.monthStart \u003e= add_months(now.yearStart, 3), add_months(now.yearStart, 3), now.yearStart)))"
+                  },
+                  "label": "Won this quarter",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_3",
+                "name": "Lost this quarter stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "count",
+                    "source": "deals",
+                    "where": "stage = 'Lost' and closed_on \u003e= if(now.monthStart \u003e= add_months(now.yearStart, 9), add_months(now.yearStart, 9), if(now.monthStart \u003e= add_months(now.yearStart, 6), add_months(now.yearStart, 6), if(now.monthStart \u003e= add_months(now.yearStart, 3), add_months(now.yearStart, 3), now.yearStart)))"
+                  },
+                  "label": "Lost this quarter",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_4",
+                "name": "Follow-ups this week stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "count",
+                    "source": "activities",
+                    "where": "not done and due_on \u003e= now.weekStart and days(now.weekStart, due_on) \u003c 7"
+                  },
+                  "label": "Follow-ups this week",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              }
+            ],
+            "id": "row_1",
+            "name": "Summary",
+            "nameSet": true,
+            "props": {
+              "align": "center",
+              "gap": "12px",
+              "justify": "start",
+              "padding": "0",
+              "wrap": false
+            },
+            "style": {
+              "gap": "16px"
+            },
+            "type": "row"
+          },
+          {
+            "id": "chart_1",
+            "name": "Open pipeline by stage",
+            "props": {
+              "axes": true,
+              "kind": "bar",
+              "series": [
+                {
+                  "aggregate": "sum",
+                  "column": "value",
+                  "label": "Value"
+                }
+              ],
+              "showTable": false,
+              "source": "deals",
+              "title": "Open pipeline by stage",
+              "where": "not closed_on",
+              "x": "stage"
+            },
+            "type": "chart"
+          },
+          {
+            "id": "table_1",
+            "name": "Open deals",
+            "nameSet": true,
+            "props": {
+              "columnFormats": {
+                "expected_close": "short",
+                "value": "currency"
+              },
+              "columns": [
+                "Deal=title",
+                "Company=company",
+                "Contact=contact",
+                "Stage=stage",
+                "Value=value",
+                "Expected close=expected_close"
+              ],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "Open deals",
+              "highlight": [
+                {
+                  "label": "Past expected close",
+                  "tone": "danger",
+                  "where": "expected_close \u003c now.date"
+                }
+              ],
+              "rowActions": [
+                "next = Next stage",
+                "won = Won",
+                "lost = Lost"
+              ],
+              "rowActionsSet": {
+                "lost": {
+                  "closed_on": "now.date",
+                  "stage": "'Lost'"
+                },
+                "next": {
+                  "stage": "if(stage = 'Lead', 'Qualified', if(stage = 'Qualified', 'Proposal', stage))"
+                },
+                "won": {
+                  "closed_on": "now.date",
+                  "stage": "'Won'"
+                }
+              },
+              "rowActionsShowWhen": {
+                "lost": "stage = 'Lead' or stage = 'Qualified' or stage = 'Proposal'",
+                "next": "stage = 'Lead' or stage = 'Qualified'",
+                "won": "stage = 'Lead' or stage = 'Qualified' or stage = 'Proposal'"
+              },
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "expected_close",
+              "sortDesc": false,
+              "source": "deals",
+              "striped": false,
+              "where": "not closed_on"
+            },
+            "type": "table"
+          },
+          {
+            "id": "table_2",
+            "name": "Closed this quarter",
+            "nameSet": true,
+            "props": {
+              "columnFormats": {
+                "closed_on": "short",
+                "value": "currency"
+              },
+              "columns": [
+                "Deal=title",
+                "Company=company",
+                "Stage=stage",
+                "Value=value",
+                "Closed=closed_on"
+              ],
+              "compact": false,
+              "emptyText": "Nothing closed this quarter yet",
+              "filterOp": "equals",
+              "heading": "Won and lost this quarter",
+              "highlight": [
+                {
+                  "label": "Won",
+                  "tone": "success",
+                  "where": "stage = 'Won'"
+                },
+                {
+                  "label": "Lost",
+                  "tone": "muted",
+                  "where": "stage = 'Lost'"
+                }
+              ],
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "closed_on",
+              "sortDesc": true,
+              "source": "deals",
+              "striped": false,
+              "where": "closed_on \u003e= if(now.monthStart \u003e= add_months(now.yearStart, 9), add_months(now.yearStart, 9), if(now.monthStart \u003e= add_months(now.yearStart, 6), add_months(now.yearStart, 6), if(now.monthStart \u003e= add_months(now.yearStart, 3), add_months(now.yearStart, 3), now.yearStart)))"
+            },
+            "type": "table"
+          },
+          {
+            "id": "table_3",
+            "name": "Follow-ups",
+            "nameSet": true,
+            "props": {
+              "columnFormats": {
+                "due_on": "short"
+              },
+              "columns": [
+                "Due=due_on",
+                "Deal=deal",
+                "Company=deal.company",
+                "Kind=kind",
+                "Notes=notes"
+              ],
+              "compact": false,
+              "emptyText": "No follow-ups this week",
+              "filterOp": "equals",
+              "heading": "Follow-ups due this week",
+              "highlight": [
+                {
+                  "label": "Overdue",
+                  "tone": "danger",
+                  "where": "due_on \u003c now.date"
+                }
+              ],
+              "rowActions": [
+                "done = Done"
+              ],
+              "rowActionsSet": {
+                "done": {
+                  "done": "true"
+                }
+              },
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "due_on",
+              "sortDesc": false,
+              "source": "activities",
+              "striped": false,
+              "where": "not done and due_on \u003c= now.weekEnd"
+            },
+            "type": "table"
+          },
+          {
+            "id": "table_4",
+            "name": "Deal activities",
+            "nameSet": true,
+            "props": {
+              "columnFormats": {
+                "due_on": "short"
+              },
+              "columns": [
+                "Due=due_on",
+                "Kind=kind",
+                "Notes=notes",
+                "Done=done"
+              ],
+              "compact": false,
+              "emptyText": "No data",
+              "filterBy": "deal",
+              "filterEmptyText": "Choose a deal to see its activities",
+              "filterOp": "equals",
+              "heading": "Activities",
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "due_on",
+              "sortDesc": false,
+              "source": "activities",
+              "striped": false
+            },
+            "type": "table"
+          },
+          {
+            "id": "database-form_1",
+            "name": "Deals form",
+            "props": {
+              "checks": [
+                {
+                  "message": "That contact works at another company.",
+                  "where": "form.contact and form.contact.company != form.company"
+                }
+              ],
+              "fields": [
+                {
+                  "column": "title",
+                  "label": "Deal"
+                },
+                {
+                  "column": "company"
+                },
+                {
+                  "column": "contact"
+                },
+                {
+                  "column": "value"
+                },
+                {
+                  "column": "expected_close"
+                }
+              ],
+              "gap": "12px",
+              "hideSelfFilling": true,
+              "prefill": true,
+              "source": "deals",
+              "submitLabel": "Add deal",
+              "title": "New deal"
+            },
+            "type": "database-form"
+          },
+          {
+            "id": "database-form_2",
+            "name": "Activities form",
+            "props": {
+              "fields": [
+                {
+                  "column": "deal"
+                },
+                {
+                  "column": "kind"
+                },
+                {
+                  "column": "due_on"
+                },
+                {
+                  "column": "notes"
+                }
+              ],
+              "gap": "12px",
+              "hideSelfFilling": true,
+              "prefill": true,
+              "source": "activities",
+              "submitLabel": "Add follow-up",
+              "title": "Plan a follow-up"
+            },
+            "type": "database-form"
+          }
+        ],
+        "id": "page",
+        "name": "Page",
+        "props": {
+          "gap": "16px",
+          "padding": "32px"
+        },
+        "type": "page"
+      },
+      "title": "Sales pipeline",
+      "width": 1200
+    }
+  ]
+}

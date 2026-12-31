@@ -298,6 +298,30 @@ of its menu. The role stays `button`. macOS publishes it as a menu button
 is how UI Automation describes a menu button. A split button is a `NewButtonGroup` of
 a button and a `NewDropdownMenu`: give the menu's half an `AccessibleName`.
 
+## Headings, menu bars, list boxes and status
+
+These roles are published by the widgets that are those things, and an
+application can set them through `AccessibilityOptions.Role`:
+
+| Role | Published by | Linux (AT-SPI2) | macOS | Windows (UI Automation) | iOS / Android |
+| --- | --- | --- | --- | --- | --- |
+| `heading` | typography headings, a view's `heading` | heading, `level` attribute | `AXHeading`, level as its value | Text, `HeadingLevel` | header trait / `setHeading` |
+| `menu-bar` | the menu bar's root | menu bar | `AXMenuBar` | MenuBar | not read |
+| `menu-bar-item` | each menu bar title | menu, has-popup | `AXMenuBarItem` | MenuItem, expand/collapse | button |
+| `list-box` | a select's open list | list box | `AXMenu` | List | not read |
+| `option` | each choice in that list | list item | `AXMenuItem` | ListItem | button |
+| `status` | a polite toast | status bar | group, `AXApplicationStatus` | StatusBar, `LiveSetting` polite | static text |
+
+A heading's level comes from its typography style, or from
+`AccessibilityOptions.Level`, kept within 1 to 6. A nested select's list stays a
+menu, because its rows open submenus: its choices are radio menu items, and the
+committed choice is the one that is checked. A dropdown's list stays a menu.
+A status is a polite live region, as an alert is an assertive one: Windows reads
+both through `LiveSetting`, and macOS through WebKit's live-region subroles.
+`fluidui.AccessibilityRoles()` lists every role, and each adapter's tests check that
+it maps all of them: the desktop adapters refuse a snapshot with a role they do
+not know.
+
 ## Keyboard focus contrast
 
 Built-in focus outlines use the full `Theme.Ring` colour and caller-specified alpha

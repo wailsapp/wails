@@ -539,11 +539,32 @@ func (ui *UI) layoutSmallAlertFooter(footer *Widget) {
 	}
 }
 
-func (ui *UI) modalViewport(r *Renderer) Rect {
+// modalViewport is where a modal panel dims what is behind it: its modal area.
+func (ui *UI) modalViewport(r *Renderer, w *Widget) Rect {
+	if area, ok := ui.confinedModal(w); ok {
+		return area
+	}
 	if ui.Viewport.W > 0 && ui.Viewport.H > 0 {
 		return ui.Viewport
 	}
 	return Rect{W: float64(r.width) / r.scale, H: float64(r.height) / r.scale}
+}
+
+// modalArea is where a modal panel lays itself out: the area ModalArea gives it, or
+// else the viewport.
+func (ui *UI) modalArea(w *Widget) Rect {
+	if area, ok := ui.confinedModal(w); ok {
+		return area
+	}
+	return ui.Viewport
+}
+
+func (ui *UI) confinedModal(w *Widget) (Rect, bool) {
+	if ui.ModalArea == nil || w == nil {
+		return Rect{}, false
+	}
+	area, ok := ui.ModalArea(w)
+	return area, ok && area.W > 0 && area.H > 0
 }
 
 func (ui *UI) drawModalPanel(r *Renderer, w *Widget) {
@@ -552,7 +573,7 @@ func (ui *UI) drawModalPanel(r *Renderer, w *Widget) {
 		return
 	}
 	if ui.presentationTransform(w).identity() {
-		ui.drawScrim(r)
+		ui.drawScrim(r, w)
 	}
 	ui.drawModalPanelContent(r, w)
 }

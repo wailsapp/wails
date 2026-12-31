@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "name": "Expense",
+  "table": "expense",
+  "fields": [
+    {"id": "id", "name": "ID", "type": "string", "key": true},
+    {"id": "date", "name": "Date", "type": "time", "default": "today"},
+    {"id": "description", "name": "Description", "type": "string", "required": true, "maxLength": 80},
+    {"id": "category", "name": "Category", "type": "string", "choices": ["Travel", "Meals", "Office", "Software", "Training", "Other"], "default": "Other"},
+    {"id": "amount", "name": "Amount", "type": "float64", "exclusiveMin": 0, "max": 100000},
+    {"id": "paidWith", "name": "PaidWith", "label": "Paid with", "type": "string", "choices": ["Company card", "Own card", "Cash"], "default": "Company card"},
+    {"id": "reimbursed", "name": "Reimbursed", "type": "bool"},
+    {"id": "reimbursedOn", "name": "ReimbursedOn", "label": "Reimbursed on", "type": "time"}
+  ],
+  "computed": [
+    {"id": "vat", "name": "VAT", "expr": "round(amount / 6, 2)"}
+  ],
+  "rules": [
+    {
+      "id": "expense-added",
+      "name": "Confirm a new expense",
+      "on": ["create"],
+      "actions": [
+        {"type": "notification.send", "params": {"title": "Expense added", "body": "${event.description} is recorded."}}
+      ]
+    },
+    {
+      "id": "reimburse",
+      "name": "Date a reimbursement",
+      "on": ["update"],
+      "conditions": [
+        {"type": "equals", "left": "${event.reimbursed}", "right": "true"},
+        {"type": "notEquals", "left": "${event.before.reimbursed}", "right": "true"}
+      ],
+      "actions": [
+        {"type": "record.set", "params": {"field": "reimbursedOn", "expr": "now.date"}},
+        {"type": "notification.send", "params": {"title": "Reimbursed", "body": "${event.description} is paid back."}}
+      ]
+    }
+  ],
+  "samples": [
+    {"date": "2026-12-02", "description": "Train to Manchester", "category": "Travel", "amount": 87.4, "paidWith": "Own card", "reimbursed": true, "reimbursedOn": "2026-12-09"},
+    {"date": "2026-12-04", "description": "Team lunch", "category": "Meals", "amount": 64.2, "paidWith": "Company card"},
+    {"date": "2026-12-08", "description": "Design tool subscription", "category": "Software", "amount": 29.99, "paidWith": "Company card"},
+    {"date": "2026-12-11", "description": "Printer paper and toner", "category": "Office", "amount": 118.5, "paidWith": "Own card"},
+    {"date": "2026-12-15", "description": "Accessibility course", "category": "Training", "amount": 345, "paidWith": "Own card"},
+    {"date": "2026-12-18", "description": "Taxi from the station", "category": "Travel", "amount": 18.6, "paidWith": "Cash"}
+  ],
+  "seed": true
+}

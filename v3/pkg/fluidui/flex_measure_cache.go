@@ -26,11 +26,16 @@ func (ui *UI) measuredFlex(w *Widget, width, height float64) (float64, float64) 
 		ui.flexMeasureCache = make(map[flexMeasureKey]ElementSize)
 		defer func() { ui.flexMeasureCache = nil }()
 	}
+	offered := height
+	height = ui.flexMeasureHeight(w, height) // layout_height_free.go
 	key := flexMeasureKey{w, width, height}
-	if size, ok := ui.flexMeasureCache[key]; ok {
-		return size.Width, size.Height
+	size, ok := ui.flexMeasureCache[key]
+	if !ok {
+		size.Width, size.Height = ui.intrinsicFlex(w, width, height)
+		ui.flexMeasureCache[key] = size
 	}
-	x, y := ui.intrinsicFlex(w, width, height)
-	ui.flexMeasureCache[key] = ElementSize{x, y}
-	return x, y
+	if verifyHeightFree && height != offered {
+		ui.verifyHeightFreeMeasure(w, width, offered, size.Width, size.Height)
+	}
+	return size.Width, size.Height
 }

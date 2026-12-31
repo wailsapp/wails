@@ -83,6 +83,9 @@ func (r *Renderer) selectItemWithIcons(b Rect, label string, s State, icons Icon
 		if s.Focused {
 			fg = r.Theme.AccentForeground
 		}
+		if !icons.any() {
+			label = r.fitSelectLabel(label, style, max(0, b.W-40)) // an ellipsis, not a cut (select_menu_fit.go)
+		}
 		r.iconLabel(Rect{b.X + 8, b.Y, max(0, b.W-40), b.H}, label, icons, style, fg)
 		if s.Checked {
 			r.svgLine(b.X+b.W-23, b.Y+(b.H-16)/2, 16, [][2]float64{{20, 6}, {9, 17}, {4, 12}}, r.Theme.MutedForeground)

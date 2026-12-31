@@ -1,0 +1,67 @@
+page flex "" (laid out)
+  data-booking flex "" (hidden)
+  data-menu-item flex "" (hidden)
+  data-order-line flex "" (hidden)
+  data-order flex "" (hidden)
+  data-table flex "" (hidden)
+  heading custom "Café" (laid out)
+  grid_1 flex "" (laid out)
+    stat_1 flex "" (laid out) shows "Today's takings | £23.80"
+    stat_2 flex "" (laid out) shows "Bookings today | 4"
+    stat_3 flex "" (laid out) shows "Covers today | 11"
+    stat_4 flex "" (laid out) shows "No-shows this week | 2"
+  table_1-group flex "" (laid out)
+    table_1-heading custom "Today's bookings" (laid out)
+    table_1 flex "" (laid out) shows "Starts at | Guest | Party size | Table | Status | 26 Dec 2026, 09:15 | Ada Lovelace | 2 | Beacon | Completed | 26 Dec 2…"
+  table_2-group flex "" (laid out)
+    table_2-heading custom "No-show bookings" (laid out)
+    table_2 flex "" (laid out) shows "Starts at | Guest | Phone | Party size | Table | 26 Dec 2026, 12:30 | Grace Hopper | 07700 900002 | 4 | Atlas | 24 Dec …"
+  table_3-group flex "" (laid out)
+    table_3-heading custom "Open orders" (laid out)
+    table_3 flex "" (laid out) shows "Table | Ordered at | Total | Delta | 26 Dec 2026, 13:05 | £18.00 | Mark paid"
+  table_4-group flex "" (laid out)
+    table_4-heading custom "Order lines for the chosen order" (laid out)
+    table_4 flex "" (laid out) shows "Item | Qty | Line total | Flat white | 2 | £6.80 | Delete | Avocado toast | 1 | £8.50 | Delete | Flat white | 3 | £10.2…"
+  tabs_1 flex "" (laid out) shows "New booking | New order | Add to order | Menu | Tables"
+    tab_1 collapsible "" (laid out)
+      database-form_1 flex "" (laid out)
+        database-form_1-heading custom "Make a booking" (laid out)
+        database-form_1-guest flex "" (laid out) shows "Guest *"
+        database-form_1-phone flex "" (laid out) shows "Phone"
+        database-form_1-party-size flex "" (laid out) shows "Party size * | 0"
+        database-form_1-table flex "" (laid out) shows "Table"
+        database-form_1-starts-at flex "" (laid out) shows "Starts at *"
+        database-form_1-submit button "Book" (laid out)
+    tab_2 collapsible "" (laid out)
+      database-form_2 flex "" (hidden)
+        database-form_2-heading custom "New order" (hidden)
+        database-form_2-table flex "" (hidden)
+        database-form_2-booking flex "" (hidden)
+        database-form_2-submit button "Add order" (hidden)
+    tab_3 collapsible "" (laid out)
+      database-form_3 flex "" (hidden)
+        database-form_3-heading custom "Add to the chosen order" (hidden)
+        database-form_3-item flex "" (hidden)
+        database-form_3-qty flex "" (hidden)
+        database-form_3-submit button "Add order line" (hidden)
+    tab_4 collapsible "" (laid out)
+      database-form_4 flex "" (hidden)
+        database-form_4-heading custom "New menu item" (hidden)
+        database-form_4-name flex "" (hidden)
+        database-form_4-category flex "" (hidden)
+        database-form_4-price flex "" (hidden)
+        database-form_4-available flex "" (hidden)
+        database-form_4-submit button "Add menu item" (hidden)
+      table_5-group flex "" (hidden)
+        table_5-heading custom "Menu items" (hidden)
+        table_5 flex "" (hidden)
+    tab_5 collapsible "" (laid out)
+      database-form_5 flex "" (hidden)
+        database-form_5-heading custom "New table" (hidden)
+        database-form_5-label flex "" (hidden)
+        database-form_5-seats flex "" (hidden)
+        database-form_5-area flex "" (hidden)
+        database-form_5-submit button "Add table" (hidden)
+      table_6-group flex "" (hidden)
+        table_6-heading custom "Tables" (hidden)
+        table_6 flex "" (hidden)

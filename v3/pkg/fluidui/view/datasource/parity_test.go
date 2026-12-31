@@ -14,6 +14,7 @@ import (
 	"time"
 
 	"github.com/wailsapp/wails/v3/internal/dataobject"
+	"github.com/wailsapp/wails/v3/internal/fluidui/automation"
 	"github.com/wailsapp/wails/v3/internal/fluidui/testrender"
 	"github.com/wailsapp/wails/v3/internal/fluidui/uihost"
 	"github.com/wailsapp/wails/v3/internal/fluidui/uitest"
@@ -391,6 +392,7 @@ func (w *window) press(id string) {
 	w.t.Helper()
 	for _, candidate := range []string{control(id), viewdoc.WidgetID(id)} {
 		if _, found := w.host.Lookup(candidate); found {
+			w.reveal(candidate)
 			must(w.t, w.app.Press(context.Background(), candidate))
 			// What the button queued lands before the next step, as it does between
 			// a person's clicks. Typing straight after New would otherwise race it.
@@ -406,7 +408,34 @@ func (w *window) press(id string) {
 
 func (w *window) typeInto(id, text string) {
 	w.t.Helper()
+	w.reveal(control(id))
 	must(w.t, w.app.Type(context.Background(), control(id), text))
+}
+
+// reveal scrolls the window, as a person would, until a widget is in it. A click
+// below the window's edge reaches nothing, which would pass for a button that does
+// nothing: the stock view is taller than the window it is tested in.
+func (w *window) reveal(id string) {
+	w.t.Helper()
+	var bounds fluidui.Rect
+	for range 40 {
+		found, err := w.app.Find(context.Background(), id)
+		must(w.t, err)
+		bounds = found.Bounds
+		shown := w.host.Viewport
+		delta := 0.
+		switch {
+		case bounds.Y < shown.Y:
+			delta = -72
+		case bounds.Y+bounds.H > shown.Y+shown.H:
+			delta = 72
+		default:
+			return
+		}
+		must(w.t, w.app.Driver.Input(context.Background(), automation.InputEvent{Type: "scroll", X: shown.X + shown.W/2, Y: shown.Y + shown.H/2, DeltaY: delta}))
+		w.settle()
+	}
+	w.t.Fatalf("%s stays out of the window, at %+v", id, bounds)
 }
 
 func (w *window) value(id string) string {

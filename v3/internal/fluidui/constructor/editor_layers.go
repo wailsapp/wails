@@ -28,6 +28,7 @@ type layersState struct {
 	pressed   string          // the row a pointer went down on
 	menu      string          // the row the context menu was opened for
 	shown     string          // the selection last given to the tree
+	rename    layerRename     // a row being renamed (editor_layers_rename.go)
 }
 
 // layerTooltipPlace keeps a row's tooltip off the rows around it. Above a row it covers
@@ -66,6 +67,7 @@ func (e *Editor) mountLayers(parent string) error {
 	}
 	tree.Root().ScrollArea = workspaces.Firm()
 	e.layers.tree = tree
+	named(tree.Root(), "Layers") // a screen reader says what the tree is before its rows
 	e.layers.payload = &nodeDragPayload{}
 	root := tree.Root()
 	root.Draggable, root.DragType, root.DragData = true, nodeDrag, e.layers.payload
@@ -75,6 +77,7 @@ func (e *Editor) mountLayers(parent string) error {
 		return e.intent(id, over).valid
 	}
 	root.OnPointer = e.layerPointer
+	root.OnKey = e.layerRenameKey
 	root.DragPaint = e.paintLayerGhost
 	root.TooltipOptions = layerTooltipPlace
 	e.widgets[layersMenu] = region
@@ -95,6 +98,9 @@ func (e *Editor) layerPointer(ev fluidui.PointerEvent) bool {
 		state.pressed = ""
 		if !ok {
 			return false
+		}
+		if e.layerSecondPress(id, ev.Modifiers) {
+			return true
 		}
 		state.pressed = id
 		e.selectNodeWithModifiers(id, ev.Modifiers)
@@ -251,6 +257,7 @@ func (e *Editor) syncLayers() {
 	e.reportBuild(tree.SetTree(nodes, expanded))
 	e.layers.shown = "\x00"
 	e.syncLayerSelection()
+	e.syncLayerRename()
 }
 
 // syncLayerSelection follows the canvas, and brings the selection into view, opening
@@ -291,4 +298,5 @@ func (e *Editor) layoutLayers(width, height float64) {
 	tall := max(4, height-(layersTop-40+e.libraryShift()))
 	region.Bounds = fluidui.Rect{Y: layersTop - 40 + e.libraryShift(), W: width, H: tall}
 	e.layers.tree.Root().Bounds = fluidui.Rect{X: 6, W: max(4, width-12), H: tall}
+	e.placeLayerRename()
 }

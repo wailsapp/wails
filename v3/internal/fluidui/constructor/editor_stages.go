@@ -99,7 +99,9 @@ func stageTree(s stage, known []string) *workspaces.LayoutNode {
 	switch s {
 	case stageDesign:
 		column("left-stack", 248, []float64{1}, group("library"))
-		column("center-stack", 656, []float64{1}, group("canvas"))
+		// Problems sits under the canvas, as under the editor in Code: one list, of the
+		// design's problems and the code's.
+		column("center-stack", 656, []float64{4, 1}, group("canvas"), group(problemsPanel))
 		column("right-stack", 296, []float64{1}, group("inspector"))
 	case stageComponent:
 		column("left-stack", 248, []float64{1}, group("library"))
@@ -158,7 +160,7 @@ func stagePanels(s stage) []string {
 	case stageComponent:
 		return []string{"library", "canvas", "inspector", componentPanelID}
 	}
-	return []string{"library", "canvas", "inspector"}
+	return []string{"library", "canvas", "inspector", problemsPanel}
 }
 
 func (e *Editor) panelIDs() []string {
@@ -175,7 +177,8 @@ func (e *Editor) stageDefault(s stage) workspaces.State {
 	state.Floating, state.ZoomPath = nil, nil
 	state.Panels = slices.Clone(state.Panels)
 	for i := range state.Panels {
-		state.Panels[i].Visible = true
+		// Design's Problems waits under the canvas until asked for (ShowProblems).
+		state.Panels[i].Visible = s != stageDesign || state.Panels[i].ID != problemsPanel
 	}
 	state.Widths = map[workspaces.Side]float64{workspaces.Left: 264, workspaces.Right: 296} // the Library: two cells, most labels whole
 	switch s {
@@ -1017,7 +1020,7 @@ type compileIssue struct {
 
 // syncProblems keeps the Problems panel true to the compile and to what gopls finds.
 func (e *Editor) syncProblems() bool {
-	key := fmt.Sprint(e.console.issues, e.code.diagnostics.stamp)
+	key := fmt.Sprint(e.console.issues, e.code.diagnostics.stamp, e.designProblemsKey())
 	if key == e.problemsShown {
 		return false
 	}
@@ -1035,7 +1038,9 @@ func (e *Editor) syncProblems() bool {
 			}
 		}})
 	}
-	if len(issues) == 0 {
+	design := e.designProblemRows() // editor_problems_design.go
+	rows = append(rows, design...)
+	if len(issues) == 0 && len(design) == 0 {
 		rows = append(rows, &fluidui.Widget{ID: "problems:none", Parent: "problems:rows", Kind: fluidui.TextKind, Text: "Nothing to fix. Problems in the code appear here as you type, and compile errors from a run or a save.", Size: 12, Flex: &fluidui.FlexStyle{Height: fluidui.Px(26)}})
 	}
 	e.reportBuild(e.UI.Replace("problems:rows", rows...))

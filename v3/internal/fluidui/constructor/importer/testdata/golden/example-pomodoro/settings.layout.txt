@@ -1,0 +1,11 @@
+page_1 flex "" (laid out)
+  column_1 flex "" (laid out)
+    column_2 flex "" (laid out)
+      text_4 custom "Durations are in minutes. Changes apply to the next session." (laid out)
+      slider_1 flex "" (laid out) shows "Focus | 60"
+      slider_2 flex "" (laid out) shows "Short break | 15"
+      slider_3 flex "" (laid out) shows "Long break | 45"
+      switch_1 flex "" (laid out) shows "Start breaks automatically"
+    row_3 flex "" (laid out)
+      button_5 button "Cancel" (laid out)
+      button_6 button "Save" (laid out)

@@ -94,6 +94,10 @@ func (ui *UI) expand(w *Widget) {
 	ui.emit(w, Change, w.Checked)
 }
 
+// inTabOrder reports whether Tab and Shift+Tab stop at w: a focusable
+// widget not marked SkipTab.
+func (ui *UI) inTabOrder(w *Widget) bool { return !w.SkipTab && ui.tabStop(w) }
+
 func (ui *UI) tabStop(w *Widget) bool {
 	if w.component != nil && w.component.tabStop != nil && !w.component.tabStop(ui, w) {
 		return false

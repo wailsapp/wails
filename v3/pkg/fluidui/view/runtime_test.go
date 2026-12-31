@@ -1105,3 +1105,109 @@ func TestManifestAcceptsEveryValueKind(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+// A type that is no component is answered with the types near it: what another
+// toolkit calls it, a typo, or a type in its name, so that a view writer need not read
+// the catalogue to find date.
+func TestAnUnknownComponentSaysWhichTypesAreNear(t *testing.T) {
+	for typeName, want := range map[string]string{
+		"date-picker": `unknown component "date-picker"; did you mean date?`,
+		"textbox":     "did you mean input or text?",
+		"buton":       "did you mean button?",
+		"modal":       "did you mean dialog?",
+		"radio":       "did you mean radio-group?",
+	} {
+		if _, err := load(t, wrap(fmt.Sprintf(`{"id": "n", "type": %q}`, typeName)), nil); err == nil || !strings.Contains(err.Error(), want) {
+			t.Errorf("%s: %v, want %q", typeName, err, want)
+		}
+	}
+}
+
+// A date field that holds a day keeps it when that day is picked again, by Enter or a
+// click: a form's date that starts on today, as a record's default gives it, saved no
+// date when Enter confirmed today. Backspace still empties a field that is not
+// required, and a required one keeps its day.
+func TestADateFieldKeepsTheDayPickedAgain(t *testing.T) {
+	for _, required := range []bool{false, true} {
+		day := fluidui.NewProperty("2026-03-04")
+		b := NewBindings()
+		Bind(b, "t.day", day)
+		h := mountNodes(t, b, fmt.Sprintf(`{"id": "d", "type": "date", "props": {"required": %v}, "bindings": {"value": {"source": "t.day", "mode": "twoWay"}}}`, required))
+		picker := h.view.control("d").ID
+		open := func() {
+			t.Helper()
+			if err := h.native.UI.OpenDatePicker(picker); err != nil {
+				t.Fatal(err)
+			}
+		}
+		open()
+		h.native.UI.KeyDown(fluidui.KeyEnter, false)
+		h.settle()
+		if got := day.Get(); got != "2026-03-04" {
+			t.Fatalf("required %v: Enter on the day it holds left %q", required, got)
+		}
+		if h.widget(picker).Open {
+			t.Fatalf("required %v: Enter on the day it holds left the calendar open", required)
+		}
+		open()
+		h.native.UI.KeyDown(fluidui.KeyBackspace, false)
+		h.settle()
+		if got := day.Get(); got != "" {
+			t.Fatalf("required %v: Backspace left %q, want it empty for its form to say so", required, got)
+		}
+	}
+}
+
+// A toggle-group whose items are bound picks many of what they give, as a form picks
+// the courses a student takes: what it holds is their values, comma-separated, kept
+// while the items change under it, and Go setting it turns those options on.
+func TestAToggleGroupPicksManyOfItsBoundItems(t *testing.T) {
+	courses := fluidui.NewProperty([]string{"1|Maths", "2|Art"})
+	picked := fluidui.NewProperty("")
+	b := NewBindings()
+	BindReadOnly(b, "t.courses", courses)
+	Bind(b, "t.picked", picked)
+	h := mountNodes(t, b,
+		`{"id": "g", "type": "toggle-group", "props": {"multiple": true, "label": "Courses"}, "bindings": {"items": {"source": "t.courses", "mode": "oneWay"}, "value": {"source": "t.picked", "mode": "twoWay"}}}`)
+	group := viewdoc.WidgetID("g")
+	on := func() []string {
+		t.Helper()
+		h.settle()
+		var labels []string
+		for i := range len(courses.Get()) {
+			if option := h.widget(fmt.Sprintf("%s::option%d", group, i)); option.Checked {
+				labels = append(labels, option.Text)
+			}
+		}
+		return labels
+	}
+	if got := on(); len(got) != 0 {
+		t.Fatalf("to begin with %v are on", got)
+	}
+	h.press(group + "::option1")
+	h.press(group + "::option0")
+	h.settle()
+	if got := picked.Get(); got != "1,2" && got != "2,1" {
+		t.Fatalf("picking Art and Maths holds %q", got)
+	}
+	courses.Set([]string{"1|Maths", "2|Art", "3|Music"})
+	if got := on(); !slices.Equal(got, []string{"Maths", "Art"}) {
+		t.Fatalf("after Music arrives %v are on, want Maths and Art", got)
+	}
+	picked.Set("3")
+	if got := on(); !slices.Equal(got, []string{"Music"}) {
+		t.Fatalf("Go picking Music shows %v on", got)
+	}
+	// A value set before its option arrives shows once it does.
+	picked.Set("3,4")
+	courses.Set([]string{"3|Music", "4|Drama"})
+	if got := on(); !slices.Equal(got, []string{"Music", "Drama"}) {
+		t.Fatalf("a pick that arrived before its option shows %v on", got)
+	}
+	courses.Set(nil)
+	picked.Set("5")
+	courses.Set([]string{"5|Dance"})
+	if got := on(); !slices.Equal(got, []string{"Dance"}) {
+		t.Fatalf("a pick made while there were no options shows %v on", got)
+	}
+}

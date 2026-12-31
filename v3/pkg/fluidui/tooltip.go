@@ -65,6 +65,9 @@ func (ui *UI) tooltipScroll(parent *Widget) {
 }
 
 func (ui *UI) dismissTooltip(owner *Widget) {
+	if owner != nil && owner.ID == ui.keyboardTooltipFocus {
+		ui.keyboardTooltipFocus = ""
+	}
 	if owner != nil && (owner.Tooltip != "" || ui.tooltipContent(owner) != nil) {
 		ui.dismissedTooltip = owner.ID
 		if owner.ID == ui.tooltip.owner || owner.ID == ui.tooltip.pending {
@@ -98,9 +101,17 @@ const tooltipHoverDelay = .7
 
 func (ui *UI) StepTooltips() bool { return ui.stepTooltips() }
 func (ui *UI) tooltipFocusChanged() {
-	if w := ui.byID[ui.focused]; ui.focusVisible && ui.tooltipAvailable(w) {
-		ui.requestTooltip(w, true)
+	w := ui.byID[ui.focused]
+	if !ui.focusVisible || !ui.tooltipAvailable(w) {
+		return
 	}
+	// Focus moved by code opens no tooltip, unless it returns to the control
+	// whose tooltip the keyboard opened (one rebuilt under the focus).
+	if ui.quietFocusTooltip && w.ID != ui.keyboardTooltipFocus {
+		return
+	}
+	ui.requestTooltip(w, true)
+	ui.keyboardTooltipFocus = w.ID
 }
 func (ui *UI) tooltipPointerUp(x, y float64) bool {
 	consumed := ui.tooltipPointerPressed

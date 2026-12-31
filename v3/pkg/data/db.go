@@ -162,6 +162,19 @@ func (db *DB) Held(table, id string) (int, error) {
 	return count, err
 }
 
+// Has reports whether the database has a table yet, which a store makes when it is
+// first opened. It is how something that fills a new table, such as a data file's
+// samples, tells a new table from one whose records were all deleted.
+func (db *DB) Has(table string) (bool, error) {
+	if err := db.begin(); err != nil {
+		return false, err
+	}
+	defer db.work.Done()
+	var count int
+	err := db.sql.QueryRow(`SELECT count(*) FROM sqlite_master WHERE type = 'table' AND name = ? COLLATE NOCASE`, table).Scan(&count)
+	return count > 0, err
+}
+
 // begin counts work that Close must wait for. Each begin that succeeds needs a call
 // to db.work.Done.
 func (db *DB) begin() error {

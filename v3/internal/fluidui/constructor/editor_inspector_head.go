@@ -17,7 +17,7 @@ func (e *Editor) mountInspector() error {
 	host := e.Workspace.ContentID("inspector")
 	for _, w := range []*fluidui.Widget{
 		{ID: inspectorHeadRoot, Parent: host, Kind: fluidui.FlexKind, Flex: absolute(0, 0, 230, 1)},
-		{ID: inspectorBody, Parent: host, Kind: fluidui.ScrollAreaKind, ScrollArea: workspaces.Firm(), Bounds: fluidui.Rect{W: 230, H: 100}, Flex: absolute(0, 0, 230, 100)},
+		{ID: inspectorBody, Parent: host, Kind: fluidui.ScrollAreaKind, ScrollArea: workspaces.Firm(), Bounds: fluidui.Rect{W: 230, H: 100}, Flex: absolute(0, 0, 230, 100), Accessibility: &fluidui.AccessibilityOptions{Label: &inspectorBodyName}},
 		{ID: "editor:inspector", Parent: inspectorBody, Kind: fluidui.FlexKind, Flex: &fluidui.FlexStyle{Direction: fluidui.Column, Width: fluidui.Px(230), Height: fluidui.Px(1500)}},
 	} {
 		if err := e.add(w); err != nil {
@@ -43,6 +43,7 @@ func (e *Editor) layoutInspector() {
 // follows them moves up by as much.
 func (e *Editor) installInspector(defs []*fluidui.Widget) error {
 	root := defs[0]
+	nameInspectorControls(defs) // editor_inspector_names.go
 	e.layoutInspector()
 	head := []*fluidui.Widget{{ID: inspectorHeadRoot, Bounds: e.widgets[inspectorHeadRoot].Bounds, Parent: e.Workspace.ContentID("inspector"), Kind: fluidui.FlexKind, Flex: e.widgets[inspectorHeadRoot].Flex}}
 	body := []*fluidui.Widget{root}
@@ -76,3 +77,6 @@ func (e *Editor) installInspector(defs []*fluidui.Widget) error {
 	}
 	return e.mountNumbers()
 }
+
+// inspectorBodyName is what a screen reader calls the Inspector's scrolling page.
+var inspectorBodyName = "Inspector page"

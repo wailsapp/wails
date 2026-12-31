@@ -192,6 +192,8 @@ func (n *Notes) New() error               { return nil }
 func (n *Notes) Save() fluidui.Snapshot   { return fluidui.Snapshot{} }
 func (n *Notes) Delete() fluidui.Snapshot { return fluidui.Snapshot{} }
 func (n *Notes) Remove(row Note) error    { return nil }
+func (n *Notes) ExportCSV() error         { return nil }
+func (n *Notes) ImportCSV() error         { return nil }
 `)
 	if _, err := Sync(hand); err != nil {
 		t.Fatal(err)
@@ -393,22 +395,24 @@ func TestARenameKeepsTheIDAndChangesTheViews(t *testing.T) {
 	}
 }
 
-func TestARenameLeavesAViewItCannotBeSureOf(t *testing.T) {
+func TestARenameChangesOnlyTheRowsOfItsObject(t *testing.T) {
 	dir := dataProject(t)
 	newNote(t, dir)
 	mixed := strings.Replace(dataTestView, `{"id": "title",`, `{"id": "others", "type": "list", "bindings": {"rows": {"source": "home.others", "mode": "oneWay"}},
 	 "children": [{"id": "other", "type": "text", "props": {"text": "{row.title}"}}]},
+	{"id": "loose", "type": "text", "props": {"text": "{row.title}"}},
 	{"id": "title",`, 1)
 	put(t, filepath.Join(dir, "notes.view.json"), mixed)
 	change, err := RenameField(dir, "note", "title", "Heading")
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(change.Problems) != 1 || !strings.Contains(change.Problems[0], "{row.heading}") {
+	// The text in no list of rows may be anyone's, so it stays and the change says so.
+	if len(change.Problems) != 1 || !strings.Contains(change.Problems[0], "{row.heading}") || !strings.Contains(change.Problems[0], "loose") {
 		t.Fatal(change.Problems)
 	}
 	view := readText(t, filepath.Join(dir, "notes.view.json"))
-	if !strings.Contains(view, `"notes.current.heading"`) || !strings.Contains(view, "{row.title}") {
+	if !strings.Contains(view, `"notes.current.heading"`) || strings.Count(view, "{row.title}") != 2 || strings.Count(view, "{row.heading}") != 1 {
 		t.Fatal(view)
 	}
 }
@@ -463,7 +467,9 @@ func TestRemovingAFieldAViewUsesIsRefused(t *testing.T) {
 	if _, err := Sync(dir); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := RemoveField(dir, "note", "Title", false, nil); err == nil || !strings.Contains(err.Error(), "notes.view.json uses Title") {
+	_, err := RemoveField(dir, "note", "Title", false, nil)
+	var used *NameInUse
+	if !errors.As(err, &used) || !strings.Contains(err.Error(), "Title is still used by notes.view.json (data, order)") || !strings.Contains(err.Error(), "notes.view.json (title, bindings.value)") {
 		t.Fatal(err)
 	}
 	if _, err := RemoveField(dir, "note", "ID", true, nil); err == nil || !strings.Contains(err.Error(), "key") {
@@ -653,5 +659,37 @@ func (data) Where(string) {}
 	put(t, filepath.Join(root, "broken.go"), "package main\n\nfunc {")
 	if _, err := Sync(dir); err != nil {
 		t.Fatal(err)
+	}
+}
+
+// A data-source ordered by a computed value and keeping rows by a where says so to
+// the shipped app's Connect, for Go to arrange its rows: the database has no
+// computed values. A name that is neither a field nor a computed value is refused.
+func TestSyncCarriesAComputedOrderAndAWhere(t *testing.T) {
+	dir := dataProject(t)
+	newNote(t, dir)
+	path := filepath.Join(dir, "data", "note.data.json")
+	var object map[string]any
+	if err := json.Unmarshal([]byte(readText(t, path)), &object); err != nil {
+		t.Fatal(err)
+	}
+	object["computed"] = []any{map[string]any{"id": "weight", "name": "Weight", "expr": "1"}}
+	written, err := json.MarshalIndent(object, "", "  ")
+	if err != nil {
+		t.Fatal(err)
+	}
+	put(t, path, string(written))
+	view := strings.Replace(dataTestView, `"order": "-title"`, `"order": "-weight, title", "where": " weight > 0 "`, 1)
+	put(t, filepath.Join(dir, "notes.view.json"), view)
+	if _, err := Sync(dir); err != nil {
+		t.Fatal(err)
+	}
+	want := `dataObjects.Connect("notes", "note", datasource.Options{Order: []string{"-weight", "title"}, Where: "weight > 0"})`
+	if generated := readText(t, filepath.Join(dir, GeneratedFile)); !strings.Contains(generated, want) {
+		t.Fatalf("%s not in\n%s", want, generated)
+	}
+	put(t, filepath.Join(dir, "notes.view.json"), strings.Replace(dataTestView, `"order": "-title"`, `"order": "-heft"`, 1))
+	if _, err := Sync(dir); err == nil || !strings.Contains(err.Error(), "no such field or computed value") {
+		t.Fatalf("an order by nothing gave %v", err)
 	}
 }

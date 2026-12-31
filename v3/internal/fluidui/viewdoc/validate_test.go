@@ -140,6 +140,9 @@ func TestValidationTeaches(t *testing.T) {
 		"hidden option":     {Node{Type: "tabs", Props: map[string]any{"variant": "pills"}}, "variant", []string{"not available in view files", "segmented"}},
 		"misspelt style":    {Node{Type: "button", Style: map[string]string{"colr": "red"}}, "colr", []string{"unknown style property", "did you mean color?"}},
 		"bad style length":  {Node{Type: "button", Style: map[string]string{"margin-top": "lots"}}, "margin-top", []string{"16px"}},
+		"other style name":  {Node{Type: "button", Style: map[string]string{"bg": "red"}}, "bg", []string{"unknown style property; did you mean background?"}},
+		"tooltip in props":  {Node{Type: "button", Props: map[string]any{"tooltip": "Saves"}}, "tooltip", []string{`tooltip is a key of the node, beside props, not one of its props: {"id": "…", "type": "…", "tooltip": "Saves the note", "props": {…}}`}},
+		"hidden in props":   {Node{Type: "button", Props: map[string]any{"hidden": true}}, "hidden", []string{"hidden is a key of the node"}},
 		"bad style colour":  {Node{Type: "button", Style: map[string]string{"background": "linear-gradient(red, blue)"}}, "background", []string{"not a colour"}},
 		"bad style choice":  {Node{Type: "row", Style: map[string]string{"align-items": "middle"}}, "align-items", []string{"use one of", "center"}},
 	} {
@@ -253,12 +256,17 @@ func TestStyleListIsACopy(t *testing.T) {
 func TestIconMessagesAlwaysGiveAWayForward(t *testing.T) {
 	for name, want := range map[string]string{
 		"chevron-rigth": "did you mean chevron-right?",
-		"plus-circle":   "did you mean circle-plus?",
+		"circle-plsu":   "did you mean circle-plus?",
 		"qqqqqq":        "wails3 edit list shows every icon",
 	} {
 		if got := iconProblem(name); !strings.Contains(got, want) {
 			t.Errorf("%s: %q lacks %q", name, got, want)
 		}
+	}
+	// A name Lucide retired draws as the icon it became, and the render check
+	// notes it with a fix (TestARetiredIconGetsAUseIconFix).
+	if got := iconProblem("plus-circle"); got != "" {
+		t.Errorf("plus-circle: %q; want it to draw as circle-plus", got)
 	}
 	names := IconNames()
 	if !slices.IsSorted(names) || !slices.Contains(names, "circle-plus") {
@@ -486,5 +494,24 @@ func TestNotesAreClassified(t *testing.T) {
 	}
 	if issueOn(t, issues, "max").Note {
 		t.Fatal("a slider that cannot work is a note")
+	}
+}
+
+// Each name another toolkit gives a component, or a style property, leads to one this
+// toolkit has, and none is a name it has already.
+func TestComponentTypeAliasesNameRealTypes(t *testing.T) {
+	types := ComponentTypes()
+	for alias, target := range componentTypeAliases {
+		if !slices.Contains(types, target) {
+			t.Errorf("%s leads to %s, which is not a component", alias, target)
+		}
+		if slices.Contains(types, alias) {
+			t.Errorf("%s is a component of its own", alias)
+		}
+	}
+	for alias, target := range styleAliases {
+		if !slices.Contains(StyleProperties(), target) || slices.Contains(StyleProperties(), alias) {
+			t.Errorf("style %s leads to %s", alias, target)
+		}
 	}
 }

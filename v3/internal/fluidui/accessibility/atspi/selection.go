@@ -14,7 +14,7 @@ type selectionObject struct {
 
 func selectionContainer(role fluidui.AccessibilityRole) bool {
 	switch role {
-	case fluidui.AccessibilityList, fluidui.AccessibilityTree, fluidui.AccessibilityTable, fluidui.AccessibilityGrid, fluidui.AccessibilityTabList, fluidui.AccessibilityRadioGroup:
+	case fluidui.AccessibilityList, fluidui.AccessibilityListBox, fluidui.AccessibilityTree, fluidui.AccessibilityTable, fluidui.AccessibilityGrid, fluidui.AccessibilityTabList, fluidui.AccessibilityRadioGroup:
 		return true
 	}
 	return false

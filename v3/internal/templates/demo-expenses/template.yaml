@@ -1,0 +1,11 @@
+name: Expenses
+shortname: demo-expenses
+title: Expenses
+author: Wails
+description: An expenses log with amounts in pounds, VAT worked out for each one, and a Paid back button on what is owed to you. Comes with sample expenses in a data file, and shows computed values, formatted columns, row buttons and a rule that dates a reimbursement.
+helpurl: https://v3.wails.io/experimental/fluidui/
+version: v0.0.1
+wailsVersion: 3
+native: true
+example: true
+preview: views/expenses.view.json

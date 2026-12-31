@@ -1,0 +1,729 @@
+{
+  "config": {},
+  "database": {
+    "tables": [
+      {
+        "columns": [
+          {
+            "maxLength": 80,
+            "name": "name",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "name": "email",
+            "type": "text"
+          }
+        ],
+        "id": "people",
+        "sampleRows": [
+          {
+            "name": "Ada Lovelace",
+            "email": "ada@example.com"
+          },
+          {
+            "name": "Grace Hopper",
+            "email": "grace@example.com"
+          },
+          {
+            "name": "Alan Turing",
+            "email": "alan@example.com"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "maxLength": 80,
+            "name": "name",
+            "required": true,
+            "type": "text",
+            "unique": true
+          },
+          {
+            "label": "Due",
+            "name": "due_on",
+            "type": "date"
+          }
+        ],
+        "id": "projects",
+        "sampleRows": [
+          {
+            "name": "Website relaunch",
+            "due_on": "2027-02-01"
+          },
+          {
+            "name": "Mobile app",
+            "due_on": "2027-03-15"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "maxLength": 120,
+            "name": "title",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "name": "project",
+            "references": "projects",
+            "required": true,
+            "type": "reference"
+          },
+          {
+            "name": "assignee",
+            "onDelete": "setNull",
+            "references": "people",
+            "type": "reference"
+          },
+          {
+            "choices": [
+              "To do",
+              "Doing",
+              "Done"
+            ],
+            "default": "To do",
+            "name": "status",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "label": "Due",
+            "name": "due_on",
+            "type": "date"
+          },
+          {
+            "label": "Completed",
+            "name": "completed_on",
+            "type": "date"
+          }
+        ],
+        "id": "tasks",
+        "sampleRows": [
+          {
+            "title": "Wireframes",
+            "project": 1,
+            "assignee": 1,
+            "status": "Done",
+            "due_on": "2026-12-10",
+            "completed_on": "2026-12-09"
+          },
+          {
+            "title": "Copy deck",
+            "project": 1,
+            "assignee": 2,
+            "status": "Doing",
+            "due_on": "2026-12-28"
+          },
+          {
+            "title": "Launch checklist",
+            "project": 1,
+            "assignee": 1,
+            "status": "To do",
+            "due_on": "2027-01-20"
+          },
+          {
+            "title": "API design",
+            "project": 2,
+            "assignee": 3,
+            "status": "Doing",
+            "due_on": "2027-01-05"
+          },
+          {
+            "title": "Login screen",
+            "project": 2,
+            "assignee": 1,
+            "status": "To do",
+            "due_on": "2027-01-30"
+          },
+          {
+            "title": "App store listing",
+            "project": 2,
+            "status": "To do",
+            "due_on": "2027-03-01"
+          }
+        ]
+      }
+    ]
+  },
+  "events": [],
+  "menus": [],
+  "name": "Blank",
+  "rules": [
+    {
+      "actions": [
+        {
+          "params": {
+            "node": "database-form_1"
+          },
+          "type": "form.new"
+        },
+        {
+          "params": {
+            "node": "dialog_1"
+          },
+          "type": "element.show"
+        }
+      ],
+      "enabled": true,
+      "id": "rule-1",
+      "name": "Add task",
+      "trigger": {
+        "params": {
+          "dom": "click",
+          "node": "button_1"
+        },
+        "type": "element"
+      }
+    },
+    {
+      "actions": [
+        {
+          "params": {
+            "fileName": "tasks.csv",
+            "node": "table_1"
+          },
+          "type": "table.exportCSV"
+        }
+      ],
+      "enabled": true,
+      "id": "rule-2",
+      "name": "Export tasks",
+      "trigger": {
+        "params": {
+          "dom": "click",
+          "node": "button_2"
+        },
+        "type": "element"
+      }
+    },
+    {
+      "actions": [
+        {
+          "params": {
+            "args": [
+              "${event.rowId}",
+              {
+                "status": "Done",
+                "completed_on": "${now.date}"
+              }
+            ],
+            "method": "Update",
+            "service": "tasks"
+          },
+          "type": "service.call"
+        }
+      ],
+      "conditions": [
+        {
+          "left": "${event.actionId}",
+          "right": "done",
+          "type": "equals"
+        }
+      ],
+      "enabled": true,
+      "id": "rule-3",
+      "name": "Mark done",
+      "trigger": {
+        "params": {
+          "dom": "rowAction",
+          "node": "table_1"
+        },
+        "type": "element"
+      }
+    },
+    {
+      "actions": [
+        {
+          "params": {
+            "args": [
+              "${event.id}",
+              {
+                "completed_on": "${now.date}"
+              }
+            ],
+            "method": "Update",
+            "service": "tasks"
+          },
+          "type": "service.call"
+        }
+      ],
+      "conditions": [
+        {
+          "left": "${event.status}",
+          "right": "Done",
+          "type": "equals"
+        },
+        {
+          "left": "${= not event.completed_on}",
+          "type": "truthy"
+        }
+      ],
+      "enabled": true,
+      "id": "rule-4",
+      "name": "Stamp completed date",
+      "trigger": {
+        "params": {
+          "node": "database-form_1"
+        },
+        "type": "form.submitted"
+      }
+    },
+    {
+      "actions": [
+        {
+          "params": {
+            "node": "dialog_2"
+          },
+          "type": "element.show"
+        }
+      ],
+      "enabled": true,
+      "id": "rule-5",
+      "name": "New project",
+      "trigger": {
+        "params": {
+          "dom": "click",
+          "node": "button_3"
+        },
+        "type": "element"
+      }
+    },
+    {
+      "actions": [
+        {
+          "params": {
+            "node": "dialog_3"
+          },
+          "type": "element.show"
+        }
+      ],
+      "enabled": true,
+      "id": "rule-6",
+      "name": "Add person",
+      "trigger": {
+        "params": {
+          "dom": "click",
+          "node": "button_4"
+        },
+        "type": "element"
+      }
+    }
+  ],
+  "services": [],
+  "theme": {
+    "accent": "#5268e8",
+    "radius": 8
+  },
+  "version": 1,
+  "windows": [
+    {
+      "centered": true,
+      "height": 780,
+      "id": "main",
+      "kind": "main",
+      "main": true,
+      "name": "Main",
+      "resizable": true,
+      "root": {
+        "children": [
+          {
+            "id": "heading",
+            "name": "Heading",
+            "props": {
+              "level": 1,
+              "size": "2",
+              "text": "Projects"
+            },
+            "type": "heading"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "id": "list_1",
+                    "name": "Projects list",
+                    "props": {
+                      "dividers": true,
+                      "emptyText": "Nothing here yet",
+                      "filterOp": "equals",
+                      "heading": "Projects",
+                      "ordered": false,
+                      "rowLimit": 0,
+                      "selectable": true,
+                      "sortDesc": false,
+                      "source": "projects"
+                    },
+                    "style": {
+                      "width": "240px"
+                    },
+                    "type": "list"
+                  },
+                  {
+                    "id": "button_3",
+                    "name": "New project button",
+                    "props": {
+                      "buttonType": "button",
+                      "disabled": false,
+                      "fullWidth": false,
+                      "icon": "folder-plus",
+                      "label": "New project",
+                      "size": "md",
+                      "variant": "outline"
+                    },
+                    "type": "button"
+                  }
+                ],
+                "id": "column_2",
+                "name": "Column 2",
+                "props": {
+                  "align": "stretch",
+                  "gap": "12px",
+                  "justify": "start",
+                  "padding": "0",
+                  "wrap": false
+                },
+                "style": {
+                  "width": "240px"
+                },
+                "type": "column"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "id": "button_1",
+                        "name": "Add task button",
+                        "props": {
+                          "buttonType": "button",
+                          "disabled": false,
+                          "fullWidth": false,
+                          "icon": "plus",
+                          "label": "Add task",
+                          "size": "md",
+                          "variant": "primary"
+                        },
+                        "type": "button"
+                      },
+                      {
+                        "id": "button_2",
+                        "name": "Export CSV button",
+                        "props": {
+                          "buttonType": "button",
+                          "disabled": false,
+                          "fullWidth": false,
+                          "icon": "download",
+                          "label": "Export CSV",
+                          "size": "md",
+                          "variant": "outline"
+                        },
+                        "type": "button"
+                      },
+                      {
+                        "id": "button_4",
+                        "name": "Add person button",
+                        "props": {
+                          "buttonType": "button",
+                          "disabled": false,
+                          "fullWidth": false,
+                          "icon": "user-plus",
+                          "label": "Add person",
+                          "size": "md",
+                          "variant": "outline"
+                        },
+                        "type": "button"
+                      }
+                    ],
+                    "id": "row_2",
+                    "name": "Row 2",
+                    "props": {
+                      "align": "center",
+                      "gap": "12px",
+                      "justify": "start",
+                      "padding": "0",
+                      "wrap": false
+                    },
+                    "type": "row"
+                  },
+                  {
+                    "id": "table_1",
+                    "name": "Tasks table",
+                    "props": {
+                      "columns": [
+                        "Title",
+                        "Assignee",
+                        "Status",
+                        "Due"
+                      ],
+                      "compact": false,
+                      "emptyText": "No data",
+                      "filterBy": "project",
+                      "filterEmpty": "none",
+                      "filterOp": "equals",
+                      "filterValueFrom": "list_1",
+                      "heading": "Tasks for the chosen project",
+                      "highlight": [
+                        {
+                          "label": "Done",
+                          "tone": "muted",
+                          "where": "status = 'Done'"
+                        }
+                      ],
+                      "rowActions": [
+                        "done = Mark done"
+                      ],
+                      "rowDelete": false,
+                      "rowEdit": true,
+                      "rowLimit": 0,
+                      "rowToggle": false,
+                      "sortDesc": false,
+                      "source": "tasks",
+                      "striped": false
+                    },
+                    "type": "table"
+                  },
+                  {
+                    "id": "chart_1",
+                    "name": "Tasks by status",
+                    "props": {
+                      "axes": true,
+                      "kind": "bar",
+                      "series": [
+                        {
+                          "aggregate": "count",
+                          "label": "Tasks"
+                        }
+                      ],
+                      "showTable": false,
+                      "source": "tasks",
+                      "title": "Tasks by status",
+                      "where": "project = node.list_1.value",
+                      "x": "status"
+                    },
+                    "type": "chart"
+                  }
+                ],
+                "id": "column_1",
+                "name": "Column",
+                "props": {
+                  "align": "stretch",
+                  "gap": "12px",
+                  "justify": "start",
+                  "padding": "0",
+                  "wrap": false
+                },
+                "style": {
+                  "flex": "1"
+                },
+                "type": "column"
+              }
+            ],
+            "id": "row_1",
+            "name": "Row",
+            "props": {
+              "align": "center",
+              "gap": "12px",
+              "justify": "start",
+              "padding": "0",
+              "wrap": false
+            },
+            "type": "row"
+          },
+          {
+            "children": [
+              {
+                "id": "database-form_1",
+                "name": "Tasks form",
+                "props": {
+                  "fields": [
+                    {
+                      "column": "title"
+                    },
+                    {
+                      "column": "assignee"
+                    },
+                    {
+                      "column": "status"
+                    },
+                    {
+                      "column": "due_on"
+                    },
+                    {
+                      "auto": "${node.list_1.selected}",
+                      "column": "project",
+                      "hidden": true
+                    }
+                  ],
+                  "gap": "12px",
+                  "hideSelfFilling": true,
+                  "prefill": true,
+                  "source": "tasks",
+                  "submitLabel": "Add task",
+                  "title": "",
+                  "updateLabel": "Save task"
+                },
+                "type": "database-form"
+              }
+            ],
+            "id": "dialog_1",
+            "name": "Task dialog",
+            "props": {
+              "closeButton": true,
+              "description": "",
+              "gap": "12px",
+              "open": false,
+              "outsideClose": true,
+              "size": "md",
+              "title": "Task"
+            },
+            "type": "dialog"
+          },
+          {
+            "id": "heading_1",
+            "name": "Heading 2",
+            "props": {
+              "align": "left",
+              "level": 2,
+              "text": "My open tasks"
+            },
+            "type": "heading"
+          },
+          {
+            "children": [
+              {
+                "id": "select_1",
+                "name": "Who am I select",
+                "props": {
+                  "disabled": false,
+                  "label": "Who am I",
+                  "options": [
+                    "Option 1",
+                    "Option 2",
+                    "Option 3"
+                  ],
+                  "source": "people"
+                },
+                "style": {
+                  "width": "240px"
+                },
+                "type": "select"
+              },
+              {
+                "id": "table_2",
+                "name": "Tasks table 2",
+                "props": {
+                  "columns": [
+                    "Title",
+                    "Project",
+                    "Status",
+                    "Due"
+                  ],
+                  "compact": false,
+                  "emptyText": "No data",
+                  "filterEmpty": "none",
+                  "filterEmptyText": "Choose who you are",
+                  "filterOp": "equals",
+                  "heading": "Tasks for the chosen person not done",
+                  "rowDelete": false,
+                  "rowEdit": false,
+                  "rowLimit": 0,
+                  "rowToggle": false,
+                  "sortBy": "due_on",
+                  "sortDesc": false,
+                  "source": "tasks",
+                  "striped": false,
+                  "where": "assignee = node.select_1.value and status != 'Done'"
+                },
+                "style": {
+                  "flex": "1"
+                },
+                "type": "table"
+              }
+            ],
+            "id": "row_3",
+            "name": "Row 3",
+            "props": {
+              "align": "center",
+              "gap": "12px",
+              "justify": "start",
+              "padding": "0",
+              "wrap": false
+            },
+            "type": "row"
+          },
+          {
+            "children": [
+              {
+                "id": "database-form_2",
+                "name": "Projects form",
+                "props": {
+                  "gap": "12px",
+                  "hideSelfFilling": true,
+                  "prefill": true,
+                  "source": "projects",
+                  "submitLabel": "Create",
+                  "title": ""
+                },
+                "type": "database-form"
+              }
+            ],
+            "id": "dialog_2",
+            "name": "New project dialog",
+            "props": {
+              "closeButton": true,
+              "description": "",
+              "gap": "12px",
+              "open": false,
+              "outsideClose": true,
+              "size": "md",
+              "title": "New project"
+            },
+            "type": "dialog"
+          },
+          {
+            "children": [
+              {
+                "id": "database-form_3",
+                "name": "People form",
+                "props": {
+                  "gap": "12px",
+                  "hideSelfFilling": true,
+                  "prefill": true,
+                  "source": "people",
+                  "submitLabel": "Create",
+                  "title": ""
+                },
+                "type": "database-form"
+              }
+            ],
+            "id": "dialog_3",
+            "name": "Add person dialog",
+            "props": {
+              "closeButton": true,
+              "description": "",
+              "gap": "12px",
+              "open": false,
+              "outsideClose": true,
+              "size": "md",
+              "title": "Add person"
+            },
+            "type": "dialog"
+          }
+        ],
+        "id": "page",
+        "name": "Page",
+        "props": {
+          "gap": "16px",
+          "padding": "32px"
+        },
+        "type": "page"
+      },
+      "title": "Blank",
+      "width": 1100
+    }
+  ]
+}

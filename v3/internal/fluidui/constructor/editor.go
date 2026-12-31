@@ -60,6 +60,7 @@ type Editor struct {
 	stage                                                   stage       // which of the four workspaces is showing
 	resize, resized                                         *resizeDrag // the drag under way, and the one to check once laid out
 	overlays                                                []string    // what sits over the hits on the canvas
+	paletteBuilt                                            string      // the paletteKey the Library's components were built for
 	deployDirty                                             bool
 	targets                                                 targetsState
 	dmg                                                     dmgState
@@ -105,6 +106,7 @@ type Editor struct {
 	navShown                                                string                  // what the navbar was laid out for
 	filesShown                                              string                  // what the Files panel lists
 	problemsShown                                           string                  // what the Problems panel lists
+	designProblems                                          designProblemsState     // what the design checks found: editor_problems_design.go
 	appMenuStates                                           map[string]CommandState // what the menu button last showed
 	FullScreen                                              bool
 	menuShown                                               map[string]CommandState // what that shows
@@ -135,8 +137,11 @@ type Editor struct {
 	inspectorWidth                                          float64
 	inspectorMeasured                                       bool
 	paletteShape                                            paletteShape
-	inspectorHead                                           float64  // the height of what stays in view
-	tabSlide                                                tabSlide // the highlight among the Inspector's tabs
+	dataObjects                                             dataObjectsState
+	rulesTab                                                rulesTabState  // the Rules tab's open rules (editor_rules_data.go)
+	inspectorHead                                           float64        // the height of what stays in view
+	inspectorState                                          inspectorState // what the Inspector keeps between builds (editor_inspector_failure.go)
+	tabSlide                                                tabSlide       // the highlight among the Inspector's tabs
 	manifest                                                *ViewManifest
 	manifestErr                                             error
 	pointerSelectionTarget                                  string
@@ -150,7 +155,8 @@ type Editor struct {
 	simulationReport                                        *SimulationReport
 	zoom                                                    float64
 	canvasRoot                                              string
-	revealed                                                string // what the canvas last brought into view
+	canvasBuilt                                             *canvasBuild // what the last build put on the canvas (editor_canvas_in_place.go)
+	revealed                                                string       // what the canvas last brought into view
 	drop                                                    dropIntent
 	inline                                                  *inlineEdit
 	inlineDone                                              bool
@@ -177,6 +183,19 @@ type Editor struct {
 	// rowLook is the property or style value of a node in a row template that the
 	// Inspector is choosing a row's field for. See addRowLook.
 	rowLook struct{ node, target string }
+
+	// previewRun is the data of the Preview showing, and previewForms its forms: see
+	// editor_preview_data.go.
+	previewRun   *previewSession
+	previewForms *fluidui.Forms
+	// previewConditions keeps Preview's visibleWhen and enabledWhen in step with its
+	// controls: see editor_conditions.go.
+	previewConditions *viewdoc.ConditionRuntime
+	// previewRemembered is what Preview's remembered components held, by view file
+	// and node, for as long as the editor is open.
+	previewRemembered map[string]map[string]any
+	// previewBuiltFor is the view file the canvas was last built for in Preview.
+	previewBuiltFor string
 }
 
 // Style is a look: the project's, for the canvas, or Constructor's, for all around it.
@@ -233,6 +252,8 @@ func newEditor(doc *Document, style, chrome Style, theme fluidui.Theme) (*Editor
 		return nil, fmt.Errorf("editor requires a document")
 	}
 	e := &Editor{UI: fluidui.NewUI(), Document: doc, Theme: theme, themeTarget: theme, systemDark: theme.Dark, style: style, own: chrome, Path: "constructor.json", RecentProjectsFile: defaultRecentProjectsFile(), widgets: map[string]*fluidui.Widget{}, logicDraft: map[string]string{}, simulationPayload: "{}", simulationPlatform: defaultSimulationPlatform(), zoom: 1, Status: designHint, sceneDirty: true, inspectorDirty: true, libraryDirty: true}
+	e.UI.ModalArea = e.previewModalArea // see editor_preview_overlays.go
+	e.attachHeadings()                  // see editor_view_headings.go
 	e.bind()
 	e.settings = DefaultSettings()
 	if settings, err := doc.Project.ThemeSettings(); err == nil {
@@ -306,6 +327,9 @@ func (e *Editor) add(w *fluidui.Widget) error {
 // undo takes a step back, and has the status line say so: what it said was about the
 // step that has gone. What the history moves in Go or on disk says more, a Tick later.
 func (e *Editor) undo() bool {
+	if e.Preview && e.previewRun.running() {
+		return e.previewUndo() // while Preview runs a view's data, Undo is about that
+	}
 	label := e.Document.UndoLabel()
 	if !e.Document.Undo() {
 		return false
@@ -314,7 +338,26 @@ func (e *Editor) undo() bool {
 	return true
 }
 
+// canUndo and canRedo say whether Undo and Redo have a step: Preview's, while it runs a
+// view's data, or else the design's.
+func (e *Editor) canUndo() bool {
+	if e.Preview && e.previewRun.running() {
+		return e.previewCanUndo()
+	}
+	return e.Document.CanUndo()
+}
+
+func (e *Editor) canRedo() bool {
+	if e.Preview && e.previewRun.running() {
+		return e.previewCanRedo()
+	}
+	return e.Document.CanRedo()
+}
+
 func (e *Editor) redo() bool {
+	if e.Preview && e.previewRun.running() {
+		return e.previewRedo()
+	}
 	label := e.Document.RedoLabel()
 	if !e.Document.Redo() {
 		return false
@@ -340,6 +383,7 @@ func (e *Editor) mountChrome() error {
 		}},
 		{"reset", "Reset layout", e.resetStageLayout},
 		{"preview", "Preview", func() { e.Preview = !e.Preview; e.sceneDirty = true; e.geometryDirty = true; e.inspectorDirty = true }},
+		{"problems", "Problems", e.ToggleProblems},
 		{"save", "Save all", e.saveAll},
 		{"build-app", "Build app", func() { e.ShowTargets(""); e.console.stopFirst("build", e.OnBuild) }},
 		{"run-app", "Run app", e.console.clickRun},
@@ -523,12 +567,14 @@ func (e *Editor) Tick() bool {
 	changed := e.tickStart()
 	changed = e.tickReleaseNotes() || changed
 	changed = e.advanceMotionPlay(time.Now()) || changed
+	changed = e.tickPreviewSchedules(time.Now()) || changed
 	changed = e.tickScene() || changed
 	changed = e.console.poll() || changed
 	changed = e.pollTimeline() || changed
 	changed = e.pollState() || changed
 	changed = e.debug.tick() || changed
 	changed = e.tickRecovery(time.Now()) || changed
+	changed = e.tickPreviewConditions() || changed
 	e.syncAppMenu() // what its commands can do now, as a native menu is kept
 	if e.FollowFiles {
 		e.followFiles(time.Now())
@@ -542,7 +588,9 @@ func (e *Editor) Tick() bool {
 		delete(e.designPanes, e.Document.Selected) // Its active property may have changed.
 		e.invalidateSimulation("")
 		e.sceneDirty = true
-		e.libraryDirty = true
+		// Layers shows the document; the components on offer change with it only when
+		// it makes or takes away a component of the project (editor_library_key.go).
+		e.libraryDirty = e.libraryDirty || e.libraryTab == "Layers" || e.paletteKey() != e.paletteBuilt
 	}
 	repaint = e.tickStagePill(time.Now()) || repaint // painted where it is: frames, not layout
 	changed = e.tabSlide.moving(time.Now(), e.UI.ReducedMotion) || changed
@@ -595,6 +643,12 @@ func (e *Editor) Tick() bool {
 	if changed {
 		e.reportBuild(e.UI.Layout(e.bounds))
 	}
+	// Preview's dialogs and sheets lay out over its window, which is only where it
+	// is once everything else is.
+	if e.tickPreviewOverlays() {
+		changed = true
+		e.reportBuild(e.UI.Layout(e.bounds))
+	}
 	// Last, for where everything it points at has ended up.
 	if e.tour.tick(time.Now()) {
 		changed = true
@@ -611,9 +665,10 @@ func (e *Editor) Tick() bool {
 	}
 	e.syncHits()
 	e.widgets["editor:window"].Choice = e.Document.WindowID
-	e.widgets["editor:undo"].Disabled = !e.Document.CanUndo()
+	e.widgets["editor:undo"].Disabled = !e.canUndo()
 	e.widgets["editor:save"].Disabled = !e.Unsaved()
-	e.widgets["editor:redo"].Disabled = !e.Document.CanRedo()
+	e.widgets["editor:redo"].Disabled = !e.canRedo()
+	e.widgets["editor:undo"].Tooltip, e.widgets["editor:redo"].Tooltip = e.undoTooltips()
 	e.syncJobButtons()
 	if e.Preview {
 		e.widgets["editor:preview"].Text = "Edit design"
@@ -629,7 +684,7 @@ func (e *Editor) Tick() bool {
 		e.navShown = nav
 		e.toolbarDirty = true
 	}
-	chrome := fmt.Sprint(e.statusLine(), e.Document.Project.Name, e.Unsaved(), e.Document.WindowID, e.Document.CanUndo(), e.Document.CanRedo(), e.Preview, e.themeTarget.Dark, e.console.headline, job, e.stageBadge(stageCode), e.stageBadge(stageTest), e.stageBadge(stageDeploy), e.stageBadge(stageComponent))
+	chrome := fmt.Sprint(e.statusLine(), e.Document.Project.Name, e.Unsaved(), e.Document.WindowID, e.canUndo(), e.canRedo(), e.Preview, e.themeTarget.Dark, e.console.headline, job, e.stageBadge(stageCode), e.stageBadge(stageTest), e.stageBadge(stageDeploy), e.stageBadge(stageComponent))
 	if chrome != e.chrome {
 		e.chrome = chrome
 		changed = true
@@ -671,6 +726,12 @@ func (e *Editor) NextTick() time.Duration {
 	}
 	if next := e.recoveryWait(time.Now()); next >= 0 && (wait < 0 || wait > next) {
 		wait = next // unsaved work is due its copy
+	}
+	if next := e.problemsWait(problemsClock()); next >= 0 && (wait < 0 || wait > next) {
+		wait = next // the Problems count put off while edits came
+	}
+	if next := e.previewScheduleWait(time.Now()); next >= 0 && (wait < 0 || wait > next) {
+		wait = next // Preview's schedules are checked each second
 	}
 	return wait
 }
@@ -746,6 +807,7 @@ func (e *Editor) event(ev fluidui.Event) {
 		}
 	}
 	e.canvasDragEvent(ev)
+	e.previewEvent(ev)
 }
 
 // Paint draws editor chrome. The application then draws UI using the same GPU
@@ -906,7 +968,8 @@ func (e *Editor) mountSelectors() error {
 	}}); err != nil {
 		return err
 	}
-	zoom := &fluidui.Widget{ID: "editor:zoom", Kind: fluidui.SelectKind, Choice: "100%", Options: zoomOptions("100%"), Tooltip: "Zoom · Primary+0 fits the page", OnEvent: func(ev fluidui.Event) {
+	zoomName := "Zoom"
+	zoom := &fluidui.Widget{ID: "editor:zoom", Kind: fluidui.SelectKind, Choice: "100%", Options: zoomOptions("100%"), Tooltip: "Zoom · Primary+0 fits the page", Accessibility: &fluidui.AccessibilityOptions{Label: &zoomName}, OnEvent: func(ev fluidui.Event) {
 		if ev.Type == fluidui.Change {
 			e.chooseZoom(fmt.Sprint(ev.Value))
 		}

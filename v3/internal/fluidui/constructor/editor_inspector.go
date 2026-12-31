@@ -20,7 +20,8 @@ import (
 	"github.com/wailsapp/wails/v3/pkg/fluidui/skins"
 )
 
-func (e *Editor) buildInspector() error {
+// buildInspectorPage builds the page; buildInspector shows why when it cannot.
+func (e *Editor) buildInspectorPage() error {
 	if viewdoc.IsViewFile(e.Path) && (e.inspectorTab == "Logic" || e.inspectorTab == "Database") {
 		e.inspectorTab = "Properties"
 	}
@@ -28,6 +29,9 @@ func (e *Editor) buildInspector() error {
 	parent := inspectorBody
 	e.inspectorHead = 0
 	width := e.panelWidth("inspector")
+	if page, ok := e.addedInspectorPage(e.inspectorTab); ok {
+		return e.buildAddedInspector(page, parent, width)
+	}
 	if len(e.Document.SelectedIDs()) > 1 && e.inspectorTab != "Project" && e.inspectorTab != "History" && e.inspectorTab != componentTabLabel {
 		return e.buildMultiInspector(parent, width)
 	}
@@ -415,6 +419,11 @@ func (e *Editor) propertyWidget(parent string, node *viewdoc.Node, spec viewdoc.
 			return defs
 		}
 	}
+	if (spec.Key == viewdoc.PropVisibleWhen || spec.Key == viewdoc.PropEnabledWhen) && !style {
+		if defs := e.conditionWidgets(parent, node, spec, value, y, width); defs != nil { // editor_condition_picker.go
+			return defs
+		}
+	}
 	if spec.Key == "slot" && !style {
 		if defs := e.slotWidgets(parent, node, spec, value, y, width); defs != nil {
 			return defs
@@ -516,12 +525,7 @@ func (e *Editor) offeredProps(typeName string) []viewdoc.PropertySpec {
 func (e *Editor) inspectorFields(parent string, node *viewdoc.Node, width float64, y *float64) []*fluidui.Widget {
 	var defs []*fluidui.Widget
 	if e.inspectorTab == "Style" {
-		defs = append(defs, e.fillWidgets(parent, node, width, y)...)
-		for _, key := range []string{"width", "height", "min-width", "min-height", "max-width", "padding", "gap", "margin", "background", "color", "border-radius", "border-width", "border-color", "overflow", "font-size", "font-weight", "opacity", "flex-grow", "align-items", "justify-content"} {
-			if key != "background" { // Fill has it
-				defs = append(defs, e.propertyWidget(parent, node, styleField(key), node.Style[key], true, y, width)...)
-			}
-		}
+		defs = append(defs, e.styleWidgets(parent, node, width, y)...) // editor_style_groups.go
 	} else if e.inspectorTab == "Motion" {
 		defs = append(defs, e.motionWidgets(parent, node, width, y)...)
 	} else {
@@ -548,10 +552,15 @@ func (e *Editor) inspectorFields(parent string, node *viewdoc.Node, width float6
 			case "$locked":
 				value = node.Locked
 			}
+			// A component can have a Name of its own, as a data source does. Two fields
+			// called Name cannot be told apart, so this one says it is the Layers name.
+			if field.Key == "$name" && slices.ContainsFunc(props, func(p viewdoc.PropertySpec) bool { return p.Label == field.Label }) {
+				field.Label = "Layer name"
+			}
 			defs = append(defs, e.propertyWidget(parent, node, field, value, false, y, width)...)
 		}
 		for _, field := range props {
-			if leads && field.Key == content.Key || slices.ContainsFunc(led, func(l viewdoc.PropertySpec) bool { return l.Key == field.Key }) || rowsReplace(node, field.Key) {
+			if leads && field.Key == content.Key || slices.ContainsFunc(led, func(l viewdoc.PropertySpec) bool { return l.Key == field.Key }) || rowsReplace(node, field.Key) || boundReplaces(node, field.Key) {
 				continue
 			}
 			defs = append(defs, e.componentField(parent, node, field, width, y)...)
@@ -620,7 +629,7 @@ func (e *Editor) inspectorTabLabels() []string {
 	if e.ProjectAnalysis != nil {
 		labels = append(labels, "Analysis")
 	}
-	return labels
+	return e.withAddedInspectorPages(labels)
 }
 
 // inspectorTabWidth is each of n tabs across a strip width wide.
@@ -674,6 +683,7 @@ func (e *Editor) inspectorTabs(parent string, width float64, y *float64) []*flui
 				e.inspectorTab = tab
 				e.inspectorFocus = "inspector:tab:" + tab
 				e.inspectorDirty = true
+				e.inspectorState.nav.byTab = true
 			}
 		}})
 	}
@@ -740,12 +750,23 @@ func paintInspectorTab(label string) func(*fluidui.Renderer, *fluidui.Widget, fl
 		if state.Focused {
 			r.Border(b, r.Theme.Corner(fluidui.RadiusMD), 1, r.Theme.Ring)
 		}
-		_ = r.DrawIcon(fluidui.Rect{X: b.X + (b.W-15)/2, Y: b.Y + (b.H-15)/2, W: 15, H: 15}, inspectorTabIcons[label], fluidui.IconOptions{Color: ink, StrokeWidth: 1.75, AbsoluteStrokeWidth: true})
+		_ = r.DrawIcon(fluidui.Rect{X: b.X + (b.W-15)/2, Y: b.Y + (b.H-15)/2, W: 15, H: 15}, inspectorTabIcon(label), fluidui.IconOptions{Color: ink, StrokeWidth: 1.75, AbsoluteStrokeWidth: true})
 		return true
 	}
 }
 
+// switchLabelClearance is what a switch's label stops short of the panel's edge by: the
+// switch shares the row, and words that ran under it would be hidden and take the press
+// meant for it.
+const switchLabelClearance = 36 + 8
+
 func fitInspectorFields(defs []*fluidui.Widget) {
+	switches := map[string]bool{}
+	for _, w := range defs {
+		if w.Kind == fluidui.SwitchKind {
+			switches[w.ID+":label"] = true
+		}
+	}
 	for _, w := range defs {
 		if w.Parent != "editor:inspector" || w.Kind == fluidui.TabKind || strings.HasPrefix(w.ID, "inspector:tab-") || strings.HasPrefix(w.ID, "inspector:multi:align:") {
 			continue
@@ -760,6 +781,9 @@ func fitInspectorFields(defs []*fluidui.Widget) {
 		default:
 			w.Flex.Left = fluidui.Px(inspectorInset)
 			w.Flex.Right = fluidui.Px(inspectorInset)
+			if switches[w.ID] {
+				w.Flex.Right = fluidui.Px(inspectorInset + switchLabelClearance)
+			}
 			w.Flex.Width = fluidui.Length{}
 		}
 	}

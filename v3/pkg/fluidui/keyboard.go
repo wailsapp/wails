@@ -150,7 +150,7 @@ func (ui *UI) KeyDownWithModifiers(key Key, modifiers Modifiers) error {
 		return nil
 	}
 	if ui.selectMenu != nil {
-		ui.selectKey(key)
+		ui.selectKey(key, modifiers)
 		return nil
 	}
 	if ui.dragKey(key, shift) {
@@ -250,7 +250,7 @@ func (ui *UI) KeyDownWithModifiers(key Key, modifiers Modifiers) error {
 }
 
 func (ui *UI) tab(reverse bool) {
-	order := ui.focusOrder()
+	order := ui.arrangedFocusOrder()
 	scope := ui.focusedPopover()
 	if scope == nil {
 		scope = ui.focusedDatePickerPopup()
@@ -275,7 +275,7 @@ func (ui *UI) tab(reverse bool) {
 	}
 	for step := 1; step <= count; step++ {
 		i := (index + step*dir + count*2) % count
-		if ui.tabStop(order[i]) && (scope == nil || ui.descendant(order[i], scope.ID)) {
+		if ui.inTabOrder(order[i]) && (scope == nil || ui.descendant(order[i], scope.ID)) {
 			ui.setFocus(order[i], true)
 			return
 		}

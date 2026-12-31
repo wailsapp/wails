@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "name": "Remember",
+  "requires": [
+    "wails.native-views/1"
+  ],
+  "windows": [
+    {
+      "id": "main",
+      "name": "Remember",
+      "title": "Remember",
+      "width": 480,
+      "height": 360,
+      "root": {
+        "id": "content",
+        "type": "page",
+        "props": {
+          "gap": "16px",
+          "padding": "24px"
+        },
+        "children": [
+          {
+            "id": "volume",
+            "type": "slider",
+            "props": {"label": "Volume", "min": 0, "max": 100, "remember": true},
+            "bindings": {
+              "value": {"source": "settings.volume", "mode": "twoWay"}
+            }
+          },
+          {
+            "id": "loud",
+            "type": "text",
+            "props": {
+              "text": "Loud",
+              "visibleWhen": {"node": "volume", "value": "> 60"}
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

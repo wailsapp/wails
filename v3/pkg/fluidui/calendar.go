@@ -46,6 +46,11 @@ type CalendarOptions struct {
 	HideOutsideDays, FixedWeeks     bool
 	Required, ExcludeDisabled       bool
 	ShowWeekNumbers, HideNavigation bool
+	// KeepOnReselect keeps a single selection when its date is picked
+	// again, instead of clearing it, and emits Commit so a date picker
+	// closes: a form's field that starts on today, where Enter on today
+	// confirms it. Backspace or Delete clears it unless Required.
+	KeepOnReselect bool
 	// CellSize defaults to 32 logical pixels. ISOWeek uses Monday and the
 	// first week containing January 4; otherwise FirstWeekContainsDate
 	// defaults to 1 and WeekStartsOn determines the week boundary.
@@ -454,6 +459,7 @@ func (ui *UI) selectCalendarDate(w *Widget, date time.Time) {
 		return
 	}
 	selected := append([]time.Time{}, c.Selected...)
+	reselected := false
 	switch c.Mode {
 	case CalendarMultiple:
 		index := -1
@@ -477,9 +483,10 @@ func (ui *UI) selectCalendarDate(w *Widget, date time.Time) {
 			selected = []time.Time{date}
 		}
 	default:
-		if len(selected) == 1 && selected[0].Equal(date) && !c.Required {
+		if len(selected) == 1 && selected[0].Equal(date) && !c.Required && !c.KeepOnReselect {
 			selected = nil
 		} else {
+			reselected = len(selected) == 1 && selected[0].Equal(date)
 			selected = []time.Time{date}
 		}
 	}
@@ -489,6 +496,11 @@ func (ui *UI) selectCalendarDate(w *Widget, date time.Time) {
 	_ = ui.SetCalendarSelection(w.ID, selected...)
 	if ui.byID[w.ID] == w && c.Month.Equal(calendarMonth(date)) && !c.Month.Equal(oldMonth) {
 		ui.emit(w, CalendarMonthChange, c.Month)
+	}
+	if reselected && ui.byID[w.ID] == w {
+		// Picking the selected day again changes nothing, so no Change
+		// fires: Commit lets a date picker close on it.
+		ui.emit(w, Commit, c.selection())
 	}
 }
 
@@ -540,6 +552,10 @@ func (ui *UI) calendarKey(w *Widget, key Key, shift bool) {
 	}
 	if key == KeyEnter || key == KeySpace {
 		ui.activateCalendarDate(w, c.focusedDate)
+		return
+	}
+	if calendarClearKey(c, key) {
+		_ = ui.SetCalendarSelection(w.ID) // calendar_keep_on_reselect.go
 		return
 	}
 	date, direction := c.focusedDate, 1

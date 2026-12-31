@@ -149,6 +149,8 @@ type wiredBinding struct {
 	target   string
 	twoWay   bool
 	property boundProperty
+	// source is the name the node binds, as notes.current.title.
+	source string
 }
 
 type wiredEvent struct {
@@ -158,6 +160,12 @@ type wiredEvent struct {
 	actionName string
 	emits      []ComponentEvent
 	opens      string // the view an open: action shows
+	// renew starts a new record after a form saves one, for a form on a data-source:
+	// see dataFormRenew.
+	renew *fluidui.Action
+	// savesData is a form's submit to a data-source's save, which closes the dialog
+	// the form is in once it works: see formDialog.
+	savesData bool
 }
 
 // windowActions are what a view's controls ask of the window showing them.
@@ -179,9 +187,15 @@ type View struct {
 	events   []wiredEvent
 	warnings []Diagnostic
 	onError  func(error)
+	// tables are the view's tables bound to a source's rows, which an export of the
+	// source writes what one shows of: see csv.go.
+	tables   map[string]shownTable
+	tablesMu sync.Mutex
 
 	// embedded is the widget holding the view inside a tree built in Go. See Element.
+	// unhook lets go of the handlers it added to that UI, which outlives it.
 	embedded string
+	unhook   func()
 	// rowEvents are what the nodes of row templates do, by node, and rowClicks what a
 	// list does with the row someone chooses.
 	rowEvents map[string]rowEvent
@@ -219,7 +233,11 @@ type View struct {
 	themeSettings viewdoc.ThemeSettings
 	publish       func(ComponentEvent)
 
-	mu         sync.Mutex
+	mu sync.Mutex
+	// building is set while populate builds the view, which it does with mu held. A
+	// value that fails as it is first shown is told of on the thread building it, and
+	// actionFailed must not wait there for mu.
+	building   atomic.Bool
 	appearance Appearance
 	native     *window.View
 	scope      *reactive.Scope
@@ -243,6 +261,16 @@ type View struct {
 	logLines     map[string][]string
 	width        int
 	height       int
+	// conditions keeps the components' visibleWhen and enabledWhen in step
+	// (conditions.go), and conditionsFlush is whether the UI's flush runs it.
+	conditions      *viewdoc.ConditionRuntime
+	conditionsFlush bool
+	// remembered are the components that keep their value between launches, and
+	// rememberStore where (remembered.go). rememberSeen is what each held last.
+	remembered    []*viewdoc.Node
+	rememberStore *rememberedStore
+	rememberSeen  map[string]any
+	rememberFlush bool
 }
 
 // LoadView reads and validates a view from fsys. Every name is resolved here, so
@@ -488,7 +516,7 @@ func (v *View) readNode(node *viewdoc.Node, bindings *Bindings, ahead *manifest)
 	if !viewdoc.RuntimeSupported(node.Type) {
 		reason := viewdoc.RuntimeProblem(node.Type)
 		if reason == "" {
-			problem("type", "unknown component %q%s", node.Type, hints.DidYouMean(node.Type, viewdoc.ComponentTypes()))
+			problem("type", "unknown component %q%s", node.Type, viewdoc.ComponentTypeHint(node.Type))
 		} else {
 			problem("", "component %q is not supported at runtime: %s", node.Type, reason)
 		}
@@ -507,6 +535,9 @@ func (v *View) readNode(node *viewdoc.Node, bindings *Bindings, ahead *manifest)
 				continue
 			}
 			source, ok := bindings.properties[spec.Source]
+			if ok && binding.kind == stringValue && source.kind == numberValue && (numberEntry[node.Type] || numberChoice[node.Type] && source.whole) {
+				source = numberAsText(source)
+			}
 			listed, pending := ahead.property(spec.Source)
 			switch {
 			case !ok && pending:
@@ -539,7 +570,7 @@ func (v *View) readNode(node *viewdoc.Node, bindings *Bindings, ahead *manifest)
 				problem(property, "mode must be oneWay or twoWay, not %q", spec.Mode)
 				continue
 			}
-			v.bindings = append(v.bindings, wiredBinding{node: node, target: property, twoWay: twoWay, property: source})
+			v.bindings = append(v.bindings, wiredBinding{node: node, target: property, twoWay: twoWay, property: source, source: spec.Source})
 		}
 		diagnostics = append(diagnostics, v.readList(node, specs, bindings)...)
 	}
@@ -577,7 +608,12 @@ func (v *View) readNode(node *viewdoc.Node, bindings *Bindings, ahead *manifest)
 				problem(event, "unknown action %q%s", events[event], hints.DidYouMean(events[event], sortedKeys(bindings.actions)))
 				continue
 			}
-			v.events = append(v.events, wiredEvent{node: node, name: event, action: action, actionName: events[event]})
+			wired := wiredEvent{node: node, name: event, action: v.renewing(events[event], v.exporting(events[event], action, bindings), bindings), actionName: events[event]}
+			if event == "submit" {
+				wired.renew = dataFormRenew(bindings, events[event])
+				wired.savesData = dataFormSaves(bindings, events[event])
+			}
+			v.events = append(v.events, wired)
 		}
 	}
 	if raw, ok := node.Extra[viewdoc.EmitsKey]; ok {
@@ -650,6 +686,13 @@ func (v *View) readList(node *viewdoc.Node, specs map[string]bindingSpec, bindin
 		return diagnostics
 	case !bound:
 		return v.readTextList(node, specs)
+	case node.Type == "table" && selected && key == "":
+		problem("selected", "needs a row key: name the field that identifies a row in rowKey")
+		return diagnostics
+	case node.Type == "table":
+		return v.readTable(node, rows, bindings)
+	case viewdoc.ShowsRows(node):
+		return v.readShownRows(node, rows, bindings) // rows_shown.go
 	case len(node.Children) == 0:
 		problem("rows", "a list of rows needs a row: put one component inside it")
 		return diagnostics
@@ -666,6 +709,23 @@ func (v *View) readList(node *viewdoc.Node, specs map[string]bindingSpec, bindin
 	for _, name := range viewdoc.RowNames(node.Children[0]) {
 		if !source.rows.has(name) {
 			problem("rows", fmt.Sprintf("a row of %q has no field %q", rows.Source, name))
+		}
+	}
+	return diagnostics
+}
+
+// readTable checks that a table bound to rows has a field for each of its columns.
+func (v *View) readTable(node *viewdoc.Node, rows bindingSpec, bindings *Bindings) []Diagnostic {
+	var diagnostics []Diagnostic
+	source, ok := bindings.properties[rows.Source]
+	if !ok || source.rows == nil {
+		return nil
+	}
+	for i, name := range viewdoc.TableFields(node) {
+		if !source.rows.has(name) {
+			heading := viewdoc.RenderList(viewdoc.NodeProps(node)["columns"])[i]
+			diagnostics = append(diagnostics, Diagnostic{Node: node.ID, Property: "columns",
+				Message: fmt.Sprintf("column %q shows the field %q, and a row of %q has no such field", heading, name, rows.Source)})
 		}
 	}
 	return diagnostics
@@ -995,7 +1055,9 @@ func (v *View) mount() (*window.View, error) {
 	light, dark := v.themes()
 	native.Host(uihost.Key{}).Preferences = &stage.PreferenceBinding{Light: light, Dark: dark, Fields: fields, Wake: native.Invalidate}
 	v.startWatching()
-	v.unsubscribe = v.source.bindings.subscribe(v.componentRegistered)
+	unsubscribe := v.source.bindings.subscribe(v.componentRegistered)
+	unsubscribeToasts := v.source.bindings.subscribeToasts(v.toastIfShown)
+	v.unsubscribe = func() { unsubscribe(); unsubscribeToasts() }
 	// Here and not in populate, which a live reload runs again.
 	if v.source.bindings.firstOpen(v.name) {
 		for _, event := range v.events {
@@ -1035,6 +1097,8 @@ func (v *View) fillsWindow(view *fluidui.UI) bool {
 
 // populate builds the view's widgets into the live UI and connects them.
 func (v *View) populate(theme fluidui.Theme) error {
+	v.building.Store(true)
+	defer v.building.Store(false)
 	view := v.native.UI
 	if v.embedded == "" {
 		view.SetSkin(v.skin())
@@ -1050,7 +1114,14 @@ func (v *View) populate(theme fluidui.Theme) error {
 	v.render = viewdoc.RenderOptions{
 		Theme: &theme, UI: view, ResolveImage: v.resolveImage, SystemInfo: v.systemInfo, ColorPickers: v.colors,
 		OnColorChange: v.colorChanged, Forms: v.forms,
+		// A bound table's heading and the rows mountLists puts in line up in one Columns.
+		TableColumns: map[string]*fluidui.Columns{},
+		// A data file's money and locale, as the canvas compiles with them.
+		BoundFormats: v.source.bindings.boundFormats(),
+		// The name a window condition gives this view's window.
+		View: viewdoc.ViewOfFile(v.name),
 	}
+	v.rememberValues() // remembered.go
 	widgets, _, err := viewdoc.BuildWidgetsWithOptions(v.window, v.embedded, v.render)
 	if err != nil {
 		return err
@@ -1073,6 +1144,12 @@ func (v *View) populate(theme fluidui.Theme) error {
 	}
 	for _, binding := range v.bindings {
 		v.wireBinding(binding)
+		// A field of an int takes no fraction, and its form says so.
+		if binding.target == "value" && binding.property.whole {
+			if control := v.control(binding.node.ID); control != nil {
+				v.forms.WholeNumbers(control.ID)
+			}
+		}
 	}
 	for i := range v.events {
 		// Bound here and not when the file is read: a reload hands these events to the
@@ -1082,6 +1159,8 @@ func (v *View) populate(theme fluidui.Theme) error {
 		}
 		v.wireEvent(v.events[i])
 	}
+	v.mountConditions()  // conditions.go
+	v.followRemembered() // remembered.go
 	return nil
 }
 
@@ -1259,8 +1338,12 @@ func (v *View) deliver(owner string, event fluidui.Event) {
 
 func (v *View) dispose() {
 	v.stopWatching()
+	v.forgetRemembered() // remembered.go
 	if v.unsubscribe != nil {
 		v.unsubscribe()
+	}
+	if v.unhook != nil {
+		v.unhook()
 	}
 	v.mu.Lock()
 	scope, native := v.scope, v.native
@@ -1341,6 +1424,9 @@ func (v *View) wireBinding(binding wiredBinding) {
 		v.scope.Cleanup(unbind)
 		return
 	}
+	if binding.property.typedOver && numberEntry[binding.node.Type] {
+		control.SelectOnFocus = true
+	}
 	id := control.ID
 	switch {
 	case binding.target == "open":
@@ -1403,7 +1489,7 @@ func bindNode[T any](v *View, binding wiredBinding, id string, ref fluidui.Ref[T
 			part.Text = value
 			return nil
 		}
-	} else if catalogueOwned(binding.target, node.Type) {
+	} else if catalogueOwned(binding.target, node.Type) || binding.target == "value" && viewdoc.ChoicesFromItems(node) {
 		target.Apply = func(_ *fluidui.UI, _ *fluidui.Widget, value T) error {
 			v.apply(binding, value)
 			return nil
@@ -1478,7 +1564,7 @@ func (v *View) applyValue(node *viewdoc.Node, value any) {
 		return
 	}
 	switch node.Type {
-	case "tabs", "pagination", "list":
+	case "tabs", "pagination", "list", "toggle-group":
 		viewdoc.SetChoice(view, node, value.(string))
 	case "breadcrumb":
 		// It acts on a pick and shows no selection.
@@ -1496,6 +1582,10 @@ func (v *View) eventValue(node *viewdoc.Node, event fluidui.Event) (any, bool) {
 	}
 	if value, reported, handled := viewdoc.InteractiveEvent(node.Type, event); handled {
 		return value, reported
+	}
+	if viewdoc.ChoicesFromItems(node) {
+		// The toolkit's group changed which of the options its items gave are on.
+		return viewdoc.ChosenOf(v.native.UI, node), event.Type == fluidui.Change
 	}
 	switch node.Type {
 	case "dropdown":
@@ -1554,6 +1644,19 @@ func (v *View) raises(event wiredEvent, input fluidui.Event) bool {
 // actionFailed is the view's UI.OnActionError. The application hears, and the user
 // sees it in the view's own toaster. It runs off the UI thread.
 func (v *View) actionFailed(failure *fluidui.ActionError) bool {
+	if v.building.Load() {
+		// A value the view binds failed as it was first shown, on the thread building
+		// the view, which holds mu until it is built: say so once it is.
+		go func() {
+			v.mu.Lock()
+			v.mu.Unlock()
+			v.actionFailed(failure)
+		}()
+		return true
+	}
+	if v.refuseField(failure) {
+		return true
+	}
 	if failure.Panic != nil {
 		v.report(fmt.Errorf("view action panicked: %v", failure.Panic))
 	} else {
@@ -1567,6 +1670,84 @@ func (v *View) actionFailed(failure *fluidui.ActionError) bool {
 	}
 	v.wake(native)
 	return true
+}
+
+// refuseField shows a *fluidui.FieldError by the field it names, as a form of Go's
+// does: by a field in a form whose value binds that name, as a data-source's Save
+// names notes.current.title, and that has a line for its messages. It reports false
+// for any other error. A name no such field binds is shown as any failure is.
+func (v *View) refuseField(failure *fluidui.ActionError) bool {
+	var refusal *fluidui.FieldError
+	var passed *unshown
+	if !errors.As(failure.Err, &refusal) || errors.As(failure.Err, &passed) {
+		return false
+	}
+	v.mu.Lock()
+	scope, native := v.scope, v.native
+	v.mu.Unlock()
+	if scope == nil || !scope.Post(func() {
+		if v.showRefusal(refusal) {
+			return
+		}
+		v.report(failure.Err)
+		shown := *failure
+		shown.Err = &unshown{v.refusalText(refusal), failure.Err}
+		if v.embedded != "" {
+			// A view inside Go leaves its failures to the UI around it, which shows
+			// them as it shows its own.
+			native.UI.ReportError(failure.Action, shown.Err)
+			return
+		}
+		v.raiseFailure(&shown)
+	}) {
+		return false
+	}
+	v.wake(native)
+	return true
+}
+
+// unshown is a refusal no field of the view could show, as a toast says it. The UI
+// around an embedded view is given it, and the view does not try it again.
+type unshown struct {
+	text string
+	err  error
+}
+
+func (u *unshown) Error() string { return u.text }
+func (u *unshown) Unwrap() error { return u.err }
+
+// refusalText is a refusal as a person reads it, with no line under its field to show
+// it on: the field's label and the message, not the name it binds, such as
+// members.current.email. A message that starts with the label, as a data file's
+// checks do, says it already.
+func (v *View) refusalText(refusal *fluidui.FieldError) string {
+	label := ""
+	for _, binding := range v.bindings {
+		if binding.source == refusal.Field && (binding.target == "value" || binding.target == "checked") {
+			if label, _ = viewdoc.NodeProps(binding.node)["label"].(string); label != "" {
+				break
+			}
+		}
+	}
+	if label == "" || strings.HasPrefix(strings.ToLower(refusal.Message), strings.ToLower(label)) {
+		return refusal.Message
+	}
+	return label + ": " + refusal.Message
+}
+
+// showRefusal puts a refusal's message on its field, on the UI thread.
+func (v *View) showRefusal(refusal *fluidui.FieldError) bool {
+	for _, binding := range v.bindings {
+		if binding.source != refusal.Field || binding.target != "value" && binding.target != "checked" {
+			continue
+		}
+		control := v.control(binding.node.ID)
+		if _, lined := v.native.UI.Lookup(viewdoc.WidgetID(binding.node.ID) + "::error"); control != nil && lined {
+			v.forms.SetFieldMessage(control.ID, refusal.Message)
+			return true
+		}
+	}
+	return false
 }
 
 // bindAppearance shows a bound choice or style value, such as a badge's variant or

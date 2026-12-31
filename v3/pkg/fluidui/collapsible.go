@@ -20,7 +20,7 @@ func (ui *UI) collapsedContent(w *Widget) bool {
 }
 
 func (ui *UI) skipLayout(w *Widget) bool {
-	return w.Hidden || ui.collapsedContent(w) || ui.inactiveTabsContent(w)
+	return w.Hidden || w.foldedOut() || ui.collapsedContent(w) || ui.inactiveTabsContent(w)
 }
 
 func (ui *UI) validateCollapsible(w *Widget) error {

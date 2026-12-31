@@ -1,0 +1,621 @@
+{
+  "config": {},
+  "database": {
+    "seedSampleRows": true,
+    "tables": [
+      {
+        "columns": [
+          {
+            "label": "SKU",
+            "name": "sku",
+            "required": true,
+            "type": "text",
+            "unique": true
+          },
+          {
+            "name": "name",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "default": "5",
+            "min": 0,
+            "name": "reorder_level",
+            "type": "integer"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "sum(movements.qty where kind = 'In') - sum(movements.qty where kind = 'Out')",
+            "label": "On hand",
+            "name": "on_hand"
+          }
+        ],
+        "id": "products",
+        "sampleRows": [
+          {
+            "sku": "CA-001",
+            "name": "USB-C cable",
+            "reorder_level": 10
+          },
+          {
+            "sku": "CA-002",
+            "name": "HDMI cable",
+            "reorder_level": 5
+          },
+          {
+            "sku": "AD-010",
+            "name": "Power adapter",
+            "reorder_level": 4
+          },
+          {
+            "sku": "KB-100",
+            "name": "Keyboard",
+            "reorder_level": 3
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "display": "name",
+            "name": "product",
+            "references": "products",
+            "required": true,
+            "type": "reference"
+          },
+          {
+            "default": "now",
+            "label": "Date",
+            "name": "moved_on",
+            "type": "date"
+          },
+          {
+            "choices": [
+              "In",
+              "Out"
+            ],
+            "default": "In",
+            "name": "kind",
+            "type": "text"
+          },
+          {
+            "exclusiveMin": 0,
+            "name": "qty",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "name": "note",
+            "type": "text"
+          }
+        ],
+        "id": "movements",
+        "sampleRows": [
+          {
+            "product": 1,
+            "moved_on": "2026-10-03",
+            "kind": "In",
+            "qty": 40
+          },
+          {
+            "product": 2,
+            "moved_on": "2026-10-03",
+            "kind": "In",
+            "qty": 20
+          },
+          {
+            "product": 3,
+            "moved_on": "2026-10-10",
+            "kind": "In",
+            "qty": 12
+          },
+          {
+            "product": 4,
+            "moved_on": "2026-10-10",
+            "kind": "In",
+            "qty": 8
+          },
+          {
+            "product": 1,
+            "moved_on": "2026-11-02",
+            "kind": "Out",
+            "qty": 25,
+            "note": "School order"
+          },
+          {
+            "product": 2,
+            "moved_on": "2026-11-15",
+            "kind": "Out",
+            "qty": 6
+          },
+          {
+            "product": 3,
+            "moved_on": "2026-11-20",
+            "kind": "Out",
+            "qty": 9
+          },
+          {
+            "product": 4,
+            "moved_on": "2026-12-01",
+            "kind": "Out",
+            "qty": 2
+          },
+          {
+            "product": 1,
+            "moved_on": "2026-12-05",
+            "kind": "Out",
+            "qty": 8
+          },
+          {
+            "product": 2,
+            "moved_on": "2026-12-12",
+            "kind": "In",
+            "qty": 10
+          },
+          {
+            "product": 3,
+            "moved_on": "2026-12-18",
+            "kind": "Out",
+            "qty": 2
+          }
+        ]
+      }
+    ]
+  },
+  "events": [],
+  "menus": [],
+  "name": "Blank",
+  "rules": [
+    {
+      "actions": [
+        {
+          "params": {
+            "node": "database-form_1"
+          },
+          "type": "form.new"
+        },
+        {
+          "params": {
+            "node": "dialog_1"
+          },
+          "type": "element.show"
+        }
+      ],
+      "enabled": true,
+      "id": "rule-1",
+      "name": "Record movement",
+      "trigger": {
+        "params": {
+          "dom": "click",
+          "node": "button_3"
+        },
+        "type": "element"
+      }
+    },
+    {
+      "actions": [
+        {
+          "params": {
+            "fileName": "products.csv",
+            "node": "table_1"
+          },
+          "type": "table.exportCSV"
+        }
+      ],
+      "enabled": true,
+      "id": "rule-2",
+      "name": "Export products",
+      "trigger": {
+        "params": {
+          "dom": "click",
+          "node": "button_2"
+        },
+        "type": "element"
+      }
+    },
+    {
+      "actions": [
+        {
+          "params": {
+            "args": [
+              {
+                "sortBy": "on_hand",
+                "order": "asc"
+              }
+            ],
+            "method": "First",
+            "service": "products"
+          },
+          "type": "service.call"
+        },
+        {
+          "params": {
+            "body": "${result.name} (${result.sku}) has the least on hand",
+            "title": "Lowest stock"
+          },
+          "type": "notification.send"
+        }
+      ],
+      "enabled": true,
+      "id": "rule-3",
+      "name": "Find lowest stock",
+      "trigger": {
+        "params": {
+          "dom": "click",
+          "node": "button_1"
+        },
+        "type": "element"
+      }
+    }
+  ],
+  "services": [],
+  "theme": {
+    "accent": "#5268e8",
+    "radius": 8
+  },
+  "version": 1,
+  "windows": [
+    {
+      "centered": true,
+      "height": 760,
+      "id": "main",
+      "kind": "main",
+      "main": true,
+      "name": "Main",
+      "resizable": true,
+      "root": {
+        "children": [
+          {
+            "id": "heading",
+            "name": "Heading",
+            "props": {
+              "level": 1,
+              "size": "2",
+              "text": "Stock"
+            },
+            "type": "heading"
+          },
+          {
+            "children": [
+              {
+                "id": "stat_1",
+                "name": "Products to reorder stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "count",
+                    "source": "products",
+                    "where": "on_hand \u003c= reorder_level"
+                  },
+                  "label": "Products to reorder",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_2",
+                "name": "Units on hand stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "sum",
+                    "expression": "if(kind = 'In', qty, -qty)",
+                    "source": "movements"
+                  },
+                  "label": "Units on hand",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "chart_1",
+                "name": "Stock in and out by month",
+                "props": {
+                  "axes": true,
+                  "bucket": "month",
+                  "kind": "bar",
+                  "series": [
+                    {
+                      "aggregate": "sum",
+                      "column": "qty",
+                      "label": "In",
+                      "where": "kind = 'In'"
+                    },
+                    {
+                      "aggregate": "sum",
+                      "column": "qty",
+                      "label": "Out",
+                      "where": "kind = 'Out'"
+                    }
+                  ],
+                  "showTable": false,
+                  "source": "movements",
+                  "title": "Stock in and out by month",
+                  "x": "moved_on"
+                },
+                "style": {
+                  "flex": "1"
+                },
+                "type": "chart"
+              }
+            ],
+            "id": "row_1",
+            "name": "Summary row",
+            "nameSet": true,
+            "props": {
+              "align": "start",
+              "gap": "12px",
+              "justify": "start",
+              "padding": "0",
+              "wrap": false
+            },
+            "style": {
+              "gap": "16px"
+            },
+            "type": "row"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "id": "button_1",
+                        "name": "Find lowest stock button",
+                        "props": {
+                          "buttonType": "button",
+                          "disabled": false,
+                          "fullWidth": false,
+                          "icon": "search",
+                          "label": "Find lowest stock",
+                          "size": "md",
+                          "variant": "outline"
+                        },
+                        "type": "button"
+                      },
+                      {
+                        "id": "button_2",
+                        "name": "Export CSV button",
+                        "props": {
+                          "buttonType": "button",
+                          "disabled": false,
+                          "fullWidth": false,
+                          "icon": "download",
+                          "label": "Export CSV",
+                          "size": "md",
+                          "variant": "outline"
+                        },
+                        "type": "button"
+                      }
+                    ],
+                    "id": "row_3",
+                    "name": "Product actions",
+                    "nameSet": true,
+                    "props": {
+                      "align": "center",
+                      "gap": "12px",
+                      "justify": "start",
+                      "padding": "0",
+                      "wrap": false
+                    },
+                    "style": {
+                      "gap": "8px"
+                    },
+                    "type": "row"
+                  },
+                  {
+                    "id": "table_1",
+                    "name": "Products",
+                    "nameSet": true,
+                    "props": {
+                      "columns": [
+                        "SKU=sku",
+                        "Product=name",
+                        "On hand=on_hand",
+                        "Reorder at=reorder_level"
+                      ],
+                      "compact": false,
+                      "emptyText": "No data",
+                      "filterOp": "equals",
+                      "heading": "Stock on hand",
+                      "highlight": [
+                        {
+                          "label": "Reorder",
+                          "tone": "warning",
+                          "where": "on_hand \u003c= reorder_level"
+                        }
+                      ],
+                      "rowDelete": false,
+                      "rowEdit": false,
+                      "rowLimit": 0,
+                      "rowToggle": false,
+                      "sortBy": "name",
+                      "sortDesc": false,
+                      "source": "products",
+                      "striped": false
+                    },
+                    "type": "table"
+                  }
+                ],
+                "id": "column_1",
+                "name": "Products column",
+                "nameSet": true,
+                "props": {
+                  "align": "stretch",
+                  "gap": "12px",
+                  "justify": "start",
+                  "padding": "0",
+                  "wrap": false
+                },
+                "style": {
+                  "flex": "3",
+                  "gap": "8px"
+                },
+                "type": "column"
+              },
+              {
+                "children": [
+                  {
+                    "id": "stat_3",
+                    "name": "On hand stat",
+                    "props": {
+                      "binding": {
+                        "aggregate": "sum",
+                        "column": "on_hand",
+                        "source": "products",
+                        "where": "id = node.table_1.value"
+                      },
+                      "label": "On hand",
+                      "trend": "none",
+                      "value": "1,284"
+                    },
+                    "type": "stat"
+                  },
+                  {
+                    "id": "button_3",
+                    "name": "Record movement button",
+                    "props": {
+                      "buttonType": "button",
+                      "disabled": false,
+                      "fullWidth": false,
+                      "icon": "plus",
+                      "label": "Record movement",
+                      "size": "md",
+                      "variant": "primary"
+                    },
+                    "type": "button"
+                  },
+                  {
+                    "id": "table_2",
+                    "name": "Movements",
+                    "nameSet": true,
+                    "props": {
+                      "columns": [
+                        "Date=moved_on",
+                        "Kind=kind",
+                        "Qty=qty",
+                        "Note=note"
+                      ],
+                      "compact": false,
+                      "emptyText": "No data",
+                      "filterBy": "product",
+                      "filterEmpty": "none",
+                      "filterEmptyText": "Choose a product",
+                      "filterOp": "equals",
+                      "filterValueFrom": "table_1",
+                      "heading": "Movements for the chosen product",
+                      "rowDelete": false,
+                      "rowEdit": false,
+                      "rowLimit": 0,
+                      "rowToggle": false,
+                      "sortBy": "moved_on",
+                      "sortDesc": true,
+                      "source": "movements",
+                      "striped": false
+                    },
+                    "type": "table"
+                  }
+                ],
+                "id": "column_2",
+                "name": "Movements column",
+                "nameSet": true,
+                "props": {
+                  "align": "stretch",
+                  "gap": "12px",
+                  "justify": "start",
+                  "padding": "0",
+                  "wrap": false
+                },
+                "style": {
+                  "flex": "2",
+                  "gap": "8px"
+                },
+                "type": "column"
+              }
+            ],
+            "id": "row_2",
+            "name": "Products and movements",
+            "nameSet": true,
+            "props": {
+              "align": "start",
+              "gap": "12px",
+              "justify": "start",
+              "padding": "0",
+              "wrap": false
+            },
+            "style": {
+              "gap": "16px"
+            },
+            "type": "row"
+          },
+          {
+            "children": [
+              {
+                "id": "database-form_1",
+                "name": "Movements form",
+                "props": {
+                  "checks": [
+                    {
+                      "message": "There isn't that much in stock.",
+                      "where": "form.kind = 'Out' and form.product.on_hand \u003c 0"
+                    }
+                  ],
+                  "fields": [
+                    {
+                      "auto": "${node.table_1.selected}",
+                      "column": "product",
+                      "hidden": true
+                    },
+                    {
+                      "column": "moved_on"
+                    },
+                    {
+                      "column": "kind"
+                    },
+                    {
+                      "column": "qty",
+                      "label": "Quantity"
+                    },
+                    {
+                      "column": "note"
+                    }
+                  ],
+                  "gap": "12px",
+                  "hideSelfFilling": true,
+                  "prefill": true,
+                  "source": "movements",
+                  "submitLabel": "Record",
+                  "title": ""
+                },
+                "type": "database-form"
+              }
+            ],
+            "id": "dialog_1",
+            "name": "Record movement dialog",
+            "props": {
+              "closeButton": true,
+              "description": "",
+              "gap": "12px",
+              "open": false,
+              "outsideClose": true,
+              "size": "md",
+              "title": "Record movement"
+            },
+            "type": "dialog"
+          }
+        ],
+        "id": "page",
+        "name": "Page",
+        "props": {
+          "gap": "16px",
+          "padding": "32px"
+        },
+        "type": "page"
+      },
+      "title": "Stock tracker",
+      "width": 1100
+    }
+  ]
+}

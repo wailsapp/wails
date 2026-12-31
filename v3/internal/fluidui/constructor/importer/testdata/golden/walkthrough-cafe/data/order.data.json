@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "name": "Order",
+  "table": "orders",
+  "fields": [
+    {
+      "id": "id",
+      "name": "ID",
+      "type": "int",
+      "key": true
+    },
+    {
+      "id": "table",
+      "name": "Table",
+      "type": "int",
+      "references": "table"
+    },
+    {
+      "id": "booking",
+      "name": "Booking",
+      "type": "int",
+      "references": "booking"
+    },
+    {
+      "id": "ordered_at",
+      "name": "OrderedAt",
+      "type": "time",
+      "default": "now"
+    },
+    {
+      "id": "status",
+      "name": "Status",
+      "type": "string",
+      "choices": [
+        "Open",
+        "Paid"
+      ],
+      "default": "Open"
+    }
+  ],
+  "computed": [
+    {
+      "id": "total_qty_times_unit_price",
+      "name": "TotalQtyTimesUnitPrice",
+      "expr": "sum(order_lines.qty_times_unit_price)"
+    }
+  ],
+  "samples": [
+    {
+      "booking": 2,
+      "id": 1,
+      "ordered_at": "2026-03-18 10:25",
+      "status": "Open",
+      "table": 2
+    },
+    {
+      "booking": 4,
+      "id": 2,
+      "ordered_at": "2026-03-12 17:10",
+      "status": "Paid",
+      "table": 4
+    },
+    {
+      "id": 3,
+      "ordered_at": "2026-03-18 10:15",
+      "status": "Paid",
+      "table": 1
+    },
+    {
+      "id": 4,
+      "ordered_at": "2026-03-17 16:45",
+      "status": "Paid",
+      "table": 1
+    },
+    {
+      "id": 5,
+      "ordered_at": "2026-03-17 10:30",
+      "status": "Paid",
+      "table": 2
+    }
+  ]
+}

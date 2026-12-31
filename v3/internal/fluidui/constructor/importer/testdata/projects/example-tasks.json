@@ -1,0 +1,285 @@
+{
+  "version": 1,
+  "name": "Tasks",
+  "config": {
+    "productName": "Tasks",
+    "version": "1.0.0",
+    "description": "A small to-do list stored in a local database."
+  },
+  "theme": {
+    "accent": "#2563eb",
+    "radius": 8
+  },
+  "windows": [
+    {
+      "id": "main",
+      "name": "Tasks",
+      "title": "Tasks",
+      "width": 1024,
+      "height": 720,
+      "main": true,
+      "root": {
+        "id": "page",
+        "type": "page",
+        "props": {
+          "padding": "28px",
+          "gap": "18px",
+          "scroll": true
+        },
+        "children": [
+          {
+            "id": "title",
+            "type": "heading",
+            "props": {
+              "text": "Tasks",
+              "level": 1
+            }
+          },
+          {
+            "id": "subtitle",
+            "type": "text",
+            "props": {
+              "text": "Add tasks, tick them off, and filter by status.",
+              "muted": true
+            }
+          },
+          {
+            "id": "body",
+            "type": "row",
+            "props": {
+              "gap": "18px",
+              "align": "start"
+            },
+            "children": [
+              {
+                "id": "new-card",
+                "type": "card",
+                "props": {
+                  "title": "New task"
+                },
+                "style": {
+                  "width": "320px"
+                },
+                "children": [
+                  {
+                    "id": "task-form",
+                    "type": "database-form",
+                    "props": {
+                      "source": "tasks",
+                      "submitLabel": "Add task",
+                      "title": "",
+                      "fields": [
+                        {
+                          "column": "Title",
+                          "placeholder": "What needs doing?"
+                        },
+                        {
+                          "column": "Due"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "lists",
+                "type": "column",
+                "props": {
+                  "gap": "18px"
+                },
+                "style": {
+                  "flex-grow": "1"
+                },
+                "children": [
+                  {
+                    "id": "tasks-card",
+                    "type": "card",
+                    "props": {
+                      "title": "Your tasks"
+                    },
+                    "children": [
+                      {
+                        "id": "tasks-empty",
+                        "type": "empty-state",
+                        "name": "No tasks yet",
+                        "props": {
+                          "icon": "list-todo",
+                          "title": "No tasks yet",
+                          "description": "Add your first task with the New task form. Your list appears here.",
+                          "visibleWhen": {
+                            "source": "tasks",
+                            "count": "== 0"
+                          }
+                        }
+                      },
+                      {
+                        "id": "status-tabs",
+                        "type": "tabs",
+                        "props": {
+                          "active": 0,
+                          "visibleWhen": {
+                            "source": "tasks",
+                            "count": "> 0"
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "tab-open",
+                            "type": "tab",
+                            "props": {
+                              "label": "Open"
+                            },
+                            "children": [
+                              {
+                                "id": "open-table",
+                                "type": "table",
+                                "props": {
+                                  "source": "tasks",
+                                  "columns": [],
+                                  "filterBy": "Done",
+                                  "filterOp": "equals",
+                                  "filterValue": "false",
+                                  "sortBy": "Due",
+                                  "rowToggle": true,
+                                  "rowDelete": true,
+                                  "striped": true,
+                                  "emptyText": "Nothing to do. Add a task to get started."
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "tab-done",
+                            "type": "tab",
+                            "props": {
+                              "label": "Done"
+                            },
+                            "children": [
+                              {
+                                "id": "done-table",
+                                "type": "table",
+                                "props": {
+                                  "source": "tasks",
+                                  "columns": [],
+                                  "filterBy": "Done",
+                                  "filterOp": "equals",
+                                  "filterValue": "true",
+                                  "rowToggle": true,
+                                  "rowDelete": true,
+                                  "striped": true,
+                                  "emptyText": "No finished tasks yet."
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "tab-all",
+                            "type": "tab",
+                            "props": {
+                              "label": "All"
+                            },
+                            "children": [
+                              {
+                                "id": "all-table",
+                                "type": "table",
+                                "props": {
+                                  "source": "tasks",
+                                  "columns": [],
+                                  "sortBy": "Due",
+                                  "rowToggle": true,
+                                  "rowDelete": true,
+                                  "striped": true,
+                                  "emptyText": "No tasks yet."
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "next-card",
+                    "type": "card",
+                    "props": {
+                      "title": "Up next"
+                    },
+                    "children": [
+                      {
+                        "id": "next-list",
+                        "type": "list",
+                        "props": {
+                          "source": "tasks",
+                          "itemColumn": "Title",
+                          "filterBy": "Done",
+                          "filterOp": "equals",
+                          "filterValue": "false",
+                          "sortBy": "Due",
+                          "rowLimit": 5,
+                          "emptyText": "You're all caught up."
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "style": {
+              "align-items": "flex-start"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "database": {
+    "tables": [
+      {
+        "id": "tasks",
+        "name": "Tasks",
+        "columns": [
+          {
+            "name": "Title",
+            "type": "text",
+            "required": true,
+            "label": "Task"
+          },
+          {
+            "name": "Due",
+            "type": "date"
+          },
+          {
+            "name": "Done",
+            "type": "boolean"
+          }
+        ],
+        "sampleRows": [
+          {
+            "Title": "Book the dentist",
+            "Due": "2027-01-08",
+            "Done": false
+          },
+          {
+            "Title": "Renew passport",
+            "Due": "2027-01-15",
+            "Done": false
+          },
+          {
+            "Title": "Pay electricity bill",
+            "Due": "2027-01-04",
+            "Done": true
+          },
+          {
+            "Title": "Plan team offsite",
+            "Due": "2027-02-02",
+            "Done": false
+          },
+          {
+            "Title": "Return library books",
+            "Done": true
+          }
+        ]
+      }
+    ]
+  }
+}

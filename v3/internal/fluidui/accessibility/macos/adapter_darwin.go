@@ -217,6 +217,13 @@ func (n *nativeAdapter) updateElement(e *element, node fluidui.AccessibilityNode
 	if first || nativeSubrole(old) != nativeSubrole(node) {
 		objc.Send[struct{}](e.object, sel("setAccessibilitySubrole:"), nsString(nativeSubrole(node)))
 	}
+	if first || nativeRoleDescription(old) != nativeRoleDescription(node) {
+		var description objc.ID // nil restores AppKit's own description
+		if d := nativeRoleDescription(node); d != "" {
+			description = nsString(d)
+		}
+		objc.Send[struct{}](e.object, sel("setAccessibilityRoleDescription:"), description)
+	}
 	if first || old.Selected != node.Selected {
 		objc.SendSuper[struct{}](e.object, sel("setAccessibilitySelected:"), node.Selected == fluidui.AccessibilityTrue)
 	}
@@ -229,7 +236,7 @@ func (n *nativeAdapter) updateElement(e *element, node fluidui.AccessibilityNode
 
 // Compare every input to setNativeValue, including transitions that clear a value.
 func sameNativeValue(a, b fluidui.AccessibilityNode) bool {
-	return a.Role == b.Role && a.Expanded == b.Expanded && a.Popup == b.Popup &&
+	return a.Role == b.Role && a.Expanded == b.Expanded && a.Popup == b.Popup && headingValue(a) == headingValue(b) &&
 		a.Checked == b.Checked && a.Pressed == b.Pressed && a.ValueText == b.ValueText &&
 		(a.Role != fluidui.AccessibilityText || a.Name == b.Name) && sameRange(a.Range, b.Range) &&
 		(a.Text == nil && b.Text == nil || a.Text != nil && b.Text != nil && a.Text.Value == b.Text.Value)
@@ -255,6 +262,8 @@ func setNativeValue(object objc.ID, node fluidui.AccessibilityNode) {
 		value = number(boolNumber(node.Pressed == fluidui.AccessibilityTrue))
 	case node.Role == fluidui.AccessibilityText:
 		value = nsString(node.Name)
+	case headingValue(node) > 0:
+		value = number(float64(headingValue(node)))
 	}
 	objc.SendSuper[struct{}](object, sel("setAccessibilityExpanded:"), node.Expanded == fluidui.AccessibilityTrue)
 	objc.Send[struct{}](object, sel("setAccessibilityValueDescription:"), description)

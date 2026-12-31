@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "name": "Item",
+  "table": "items",
+  "fields": [
+    {
+      "id": "id",
+      "name": "ID",
+      "type": "int",
+      "key": true
+    },
+    {
+      "id": "name",
+      "name": "Name",
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    {
+      "id": "category",
+      "name": "Category",
+      "type": "string",
+      "choices": [
+        "Power tools",
+        "Garden",
+        "Ladders",
+        "Access",
+        "Cleaning",
+        "Party"
+      ]
+    },
+    {
+      "id": "daily_rate",
+      "name": "DailyRate",
+      "type": "money",
+      "required": true,
+      "currency": "GBP",
+      "min": 0
+    },
+    {
+      "id": "deposit",
+      "name": "Deposit",
+      "type": "money",
+      "currency": "GBP",
+      "default": "0",
+      "min": 0
+    }
+  ],
+  "computed": [
+    {
+      "id": "out_now",
+      "name": "OutNow",
+      "expr": "count(hires where not returned_on)"
+    }
+  ],
+  "samples": [
+    {
+      "category": "Garden",
+      "daily_rate": 18,
+      "deposit": 50,
+      "id": 1,
+      "name": "Hedge trimmer"
+    },
+    {
+      "category": "Power tools",
+      "daily_rate": 25,
+      "deposit": 100,
+      "id": 2,
+      "name": "Cement mixer"
+    },
+    {
+      "category": "Cleaning",
+      "daily_rate": 22,
+      "deposit": 50,
+      "id": 3,
+      "name": "Carpet cleaner"
+    },
+    {
+      "category": "Ladders",
+      "daily_rate": 15,
+      "deposit": 40,
+      "id": 4,
+      "name": "Triple ladder"
+    },
+    {
+      "category": "Cleaning",
+      "daily_rate": 20,
+      "deposit": 60,
+      "id": 5,
+      "name": "Pressure washer"
+    },
+    {
+      "category": "Access",
+      "daily_rate": 45,
+      "deposit": 150,
+      "id": 6,
+      "name": "Scaffold tower"
+    },
+    {
+      "category": "Party",
+      "daily_rate": 35,
+      "deposit": 75,
+      "id": 7,
+      "name": "Gazebo 3x6m"
+    }
+  ]
+}

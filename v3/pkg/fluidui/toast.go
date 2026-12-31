@@ -27,6 +27,13 @@ type ToastOptions struct {
 	ActionLabel            string
 	OnAction               func()
 	OnDismiss              func()
+	// Details is longer text the notification keeps folded under a "Show
+	// details" button: a disclosure, so assistive technology hears whether
+	// it is open. The button reads "Hide details" while it is.
+	Details string
+	// Live is how a screen reader announces the toast as it appears: polite
+	// by default, assertive for a Destructive toast.
+	Live AccessibilityLive
 }
 type ToastState struct {
 	ID, Title, Description string
@@ -47,6 +54,7 @@ type Toaster struct {
 	entries []*toastEntry
 	next    uint64
 	foot    float64
+	area    func() Rect // SetArea (toast_area.go)
 }
 
 // KeepFootClear keeps toasts in a bottom corner this far above the window's foot, for
@@ -127,6 +135,7 @@ func (t *Toaster) Add(options ToastOptions) (string, error) {
 	}
 	e := &toastEntry{options: options, remaining: options.Duration.Seconds(), last: t.ui.AnimationTime}
 	root := &Widget{ID: options.ID, Parent: t.root.ID, Kind: FlexKind, surface: popoverSurface, Flex: &FlexStyle{Direction: Column, Gap: 6, Padding: AllEdges(16), NoShrink: true}}
+	root.Accessibility = toastAccessibility(options) // a live region (toast_live.go)
 	e.widget = root
 	root.component = &componentHooks{paint: func(r *Renderer, _ *Widget, b Rect) {
 		if t.ui.skinSurface(r, &SurfacePaint{Kind: SurfaceToast, Bounds: b, Variant: e.options.Variant}) {
@@ -160,8 +169,9 @@ func (t *Toaster) Add(options ToastOptions) (string, error) {
 			_ = t.Dismiss(e.options.ID)
 		}
 	}
-	actions.Children = []Element{{Widget: action}, {Widget: close}}
-	if err := t.ui.AddTree(Element{Widget: root, Children: []Element{title, description, actions}}); err != nil {
+	details, toggle := toastDetails(options)
+	actions.Children = []Element{{Widget: action}, {Widget: toggle}, {Widget: close}}
+	if err := t.ui.AddTree(Element{Widget: root, Children: []Element{title, description, details, actions}}); err != nil {
 		return "", err
 	}
 	t.entries = append(t.entries, e)
@@ -181,7 +191,8 @@ func (t *Toaster) Update(id string, options ToastOptions) error {
 			continue
 		}
 		title, description, action, close := t.ui.byID[id+"::title"], t.ui.byID[id+"::description"], t.ui.byID[id+"::action"], t.ui.byID[id+"::close"]
-		if t.ui.byID[id] != e.widget || title == nil || description == nil || action == nil || close == nil {
+		details, detailsText, toggle := t.ui.byID[id+"::details"], t.ui.byID[id+"::details:text"], t.ui.byID[id+"::details:toggle"]
+		if t.ui.byID[id] != e.widget || title == nil || description == nil || action == nil || close == nil || details == nil || detailsText == nil || toggle == nil {
 			return fmt.Errorf("toast %q is no longer complete", id)
 		}
 		options.ID = id
@@ -189,6 +200,7 @@ func (t *Toaster) Update(id string, options ToastOptions) error {
 			options.Duration = 5 * time.Second
 		}
 		e.options = options
+		e.widget.Accessibility = toastAccessibility(options) // toast_live.go
 		e.remaining = options.Duration.Seconds()
 		e.last = t.ui.AnimationTime
 		title.Text, title.Hidden = options.Title, options.Title == ""
@@ -196,6 +208,11 @@ func (t *Toaster) Update(id string, options ToastOptions) error {
 		action.Text, action.Hidden = options.ActionLabel, options.OnAction == nil
 		close.Variant = dismissVariant(options)
 		if action.Hidden && t.ui.focused == action.ID {
+			t.ui.setFocus(close, true)
+		}
+		detailsText.Text = options.Details
+		details.Hidden, toggle.Hidden = options.Details == "", options.Details == ""
+		if toggle.Hidden && t.ui.focused == toggle.ID {
 			t.ui.setFocus(close, true)
 		}
 		return nil
@@ -262,25 +279,26 @@ func (t *Toaster) layout(ui *UI, _ *Widget) {
 	if t.root.Parent != "" {
 		t.root.Flex.Position = Absolute
 	}
-	margin := min(16, ui.Viewport.W/2)
-	width := min(360, max(0, ui.Viewport.W-2*margin))
+	area := t.stackArea(ui)
+	margin := min(16, area.W/2)
+	width := min(360, max(0, area.W-2*margin))
 	height := 0.
 	for _, e := range t.entries {
 		if e.shown && ui.byID[e.options.ID] == e.widget {
-			_, h := ui.intrinsic(ui.byID[e.options.ID], width, ui.Viewport.H)
+			_, h := ui.intrinsic(ui.byID[e.options.ID], width, area.H)
 			if height > 0 {
 				height += 10
 			}
 			height += h
 		}
 	}
-	x := ui.Viewport.W - width - margin
-	y := max(16, ui.Viewport.H-height-16-t.foot)
+	x := area.X + area.W - width - margin
+	y := area.Y + max(16, area.H-height-16-t.foot)
 	if t.options.Position == ToastBottomLeft || t.options.Position == ToastTopLeft {
-		x = margin
+		x = area.X + margin
 	}
 	if t.options.Position == ToastTopLeft || t.options.Position == ToastTopRight {
-		y = 16
+		y = area.Y + 16
 	}
 	t.root.Flex.Width = Px(width)
 	t.root.Flex.Height = Px(height)

@@ -1,0 +1,326 @@
+{
+  "config": {},
+  "database": {
+    "tables": [
+      {
+        "columns": [
+          {
+            "name": "name",
+            "type": "text"
+          },
+          {
+            "name": "minutes",
+            "type": "integer"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "count(plan where date \u003e= now.weekStart and days(now.weekStart, date) \u003c 7)",
+            "name": "plan_this_week"
+          }
+        ],
+        "id": "recipes",
+        "sampleRows": [
+          {
+            "name": "Tomato soup",
+            "minutes": 15
+          },
+          {
+            "name": "Pancakes",
+            "minutes": 30
+          },
+          {
+            "name": "Chicken curry",
+            "minutes": 45
+          },
+          {
+            "name": "Caesar salad",
+            "minutes": 60
+          },
+          {
+            "name": "Banana bread",
+            "minutes": 75
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "name",
+            "type": "text"
+          },
+          {
+            "name": "unit",
+            "type": "text"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "sum(recipe_ingredients.plan_this_week_qty)",
+            "name": "this_week",
+            "renamedFrom": [
+              "total_plan_this_week_qty"
+            ]
+          }
+        ],
+        "id": "ingredients",
+        "sampleRows": [
+          {
+            "name": "Ingredient 1",
+            "unit": "Unit 1"
+          },
+          {
+            "name": "Ingredient 2",
+            "unit": "Unit 2"
+          },
+          {
+            "name": "Ingredient 3",
+            "unit": "Unit 3"
+          },
+          {
+            "name": "Ingredient 4",
+            "unit": "Unit 4"
+          },
+          {
+            "name": "Ingredient 5",
+            "unit": "Unit 5"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "recipe",
+            "references": "recipes",
+            "type": "reference"
+          },
+          {
+            "name": "ingredient",
+            "references": "ingredients",
+            "type": "reference"
+          },
+          {
+            "name": "qty",
+            "type": "real"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "qty * recipe.plan_this_week",
+            "name": "plan_this_week_qty"
+          }
+        ],
+        "id": "recipe_ingredients",
+        "sampleRows": [
+          {
+            "recipe": 1,
+            "ingredient": 3,
+            "qty": 1
+          },
+          {
+            "recipe": 2,
+            "ingredient": 2,
+            "qty": 4
+          },
+          {
+            "recipe": 1,
+            "ingredient": 1,
+            "qty": 7
+          },
+          {
+            "recipe": 3,
+            "ingredient": 1,
+            "qty": 10
+          },
+          {
+            "recipe": 2,
+            "ingredient": 2,
+            "qty": 1
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "date",
+            "type": "date"
+          },
+          {
+            "choices": [
+              "Breakfast",
+              "Lunch",
+              "Dinner"
+            ],
+            "name": "meal",
+            "type": "text"
+          },
+          {
+            "name": "recipe",
+            "references": "recipes",
+            "type": "reference"
+          }
+        ],
+        "id": "plan",
+        "sampleRows": [
+          {
+            "date": "2026-03-18",
+            "meal": "Breakfast",
+            "recipe": 3
+          },
+          {
+            "date": "2026-03-17",
+            "meal": "Lunch",
+            "recipe": 2
+          },
+          {
+            "date": "2026-03-15",
+            "meal": "Dinner",
+            "recipe": 1
+          },
+          {
+            "date": "2026-03-12",
+            "meal": "Breakfast",
+            "recipe": 1
+          },
+          {
+            "date": "2026-03-10",
+            "meal": "Lunch",
+            "recipe": 3
+          }
+        ]
+      }
+    ]
+  },
+  "events": [],
+  "menus": [],
+  "name": "Meal planner",
+  "rules": [],
+  "services": [],
+  "theme": {
+    "accent": "#5268e8",
+    "radius": 8
+  },
+  "version": 1,
+  "windows": [
+    {
+      "centered": true,
+      "height": 600,
+      "id": "main",
+      "kind": "main",
+      "main": true,
+      "name": "Main",
+      "resizable": true,
+      "root": {
+        "children": [
+          {
+            "id": "heading",
+            "name": "Heading",
+            "props": {
+              "level": 1,
+              "size": "2",
+              "text": "Meal planner"
+            },
+            "type": "heading"
+          },
+          {
+            "id": "table_1",
+            "name": "Ingredients table",
+            "props": {
+              "columns": [],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortDesc": false,
+              "source": "ingredients",
+              "striped": false,
+              "where": "this_week \u003e 0"
+            },
+            "type": "table"
+          },
+          {
+            "id": "list_1",
+            "name": "Plan list",
+            "props": {
+              "dividers": true,
+              "emptyText": "Nothing here yet",
+              "filterOp": "equals",
+              "groupBy": "date",
+              "itemColumn": "recipe",
+              "ordered": false,
+              "rowLimit": 0,
+              "selectable": true,
+              "sortBy": "date",
+              "sortDesc": false,
+              "source": "plan",
+              "where": "date \u003e= now.weekStart and days(now.weekStart, date) \u003c 7"
+            },
+            "type": "list"
+          },
+          {
+            "id": "table_2",
+            "name": "Recipes table",
+            "props": {
+              "columns": [],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortDesc": false,
+              "source": "recipes",
+              "striped": false
+            },
+            "type": "table"
+          },
+          {
+            "id": "table_3",
+            "name": "Recipe ingredients table",
+            "props": {
+              "columns": [],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortDesc": false,
+              "source": "recipe_ingredients",
+              "striped": false,
+              "where": "recipe = node.table_2.value"
+            },
+            "type": "table"
+          },
+          {
+            "id": "database-form_1",
+            "name": "Plan form",
+            "props": {
+              "gap": "12px",
+              "hideSelfFilling": true,
+              "prefill": true,
+              "source": "plan",
+              "submitLabel": "Plan",
+              "title": "Plan a meal"
+            },
+            "type": "database-form"
+          }
+        ],
+        "id": "page",
+        "name": "Page",
+        "props": {
+          "gap": "16px",
+          "padding": "32px"
+        },
+        "type": "page"
+      },
+      "title": "Meal planner",
+      "width": 800
+    }
+  ]
+}

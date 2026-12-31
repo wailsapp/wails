@@ -197,6 +197,40 @@ func TestToolkitLeavesTheDatabaseOut(t *testing.T) {
 	}
 }
 
+// TestAWebAppLeavesTheToolkitOut: a web app, such as wails3 init's vanilla template,
+// imports pkg/application, which links none of FluidUI, its data logic or SQLite on
+// any desktop.
+func TestAWebAppLeavesTheToolkitOut(t *testing.T) {
+	for _, goos := range []string{"linux", "darwin", "windows"} {
+		list := exec.Command("go", "list", "-deps", "../application")
+		list.Env = append(os.Environ(), "GOOS="+goos)
+		output, err := list.Output()
+		if err != nil {
+			t.Skip("go list: ", err)
+		}
+		for _, dependency := range strings.Fields(string(output)) {
+			if strings.Contains(dependency, "/fluidui") || strings.HasSuffix(dependency, "/datalogic") || strings.HasPrefix(dependency, "modernc.org/sqlite") {
+				t.Errorf("on %s pkg/application imports %s", goos, dependency)
+			}
+		}
+	}
+}
+
+// TestViewsLeaveDataLogicOut keeps a data file's computed values and rules, and the
+// expression language they use, out of an application with no data file: only
+// pkg/fluidui/view/datasource, which such a project's Register imports, links them.
+func TestViewsLeaveDataLogicOut(t *testing.T) {
+	output, err := exec.Command("go", "list", "-deps", ".", "./window", "./view").Output()
+	if err != nil {
+		t.Skip("go list: ", err)
+	}
+	for _, dependency := range strings.Fields(string(output)) {
+		if dependency == "github.com/wailsapp/wails/v3/internal/datalogic" || dependency == "github.com/wailsapp/wails/v3/internal/fluidui/constructor/expr" {
+			t.Fatalf("a views application imports %s", dependency)
+		}
+	}
+}
+
 func publicAPI(root string) ([]string, error) {
 	lines := map[string]bool{}
 	err := filepath.WalkDir(root, func(path string, entry fs.DirEntry, err error) error {

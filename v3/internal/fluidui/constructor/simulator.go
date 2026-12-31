@@ -3,7 +3,6 @@ package constructor
 import (
 	"encoding/json"
 	"fmt"
-	"reflect"
 	"runtime"
 	"strings"
 
@@ -136,110 +135,19 @@ func simulateRules(project *viewdoc.Project, trigger, target, eventName, payload
 }
 
 func simulationTriggerMatches(rule viewdoc.LogicTrigger, simulated, target, eventName string) (bool, string) {
-	switch rule.Type {
-	case "element":
-		if simulated != "element" {
-			return false, ""
-		}
-		dom := viewdoc.StringParam(rule.Params, "dom")
-		if dom != "" && dom != "click" {
-			return false, fmt.Sprintf("element event %q is unsupported; only click can be simulated.", dom)
-		}
-		return viewdoc.StringParam(rule.Params, "node") == target, ""
-	case "event":
-		if simulated != "event" {
-			return false, ""
-		}
-		return viewdoc.StringParam(rule.Params, "name") == eventName, ""
-	case "app.start":
-		return simulated == "app.start", ""
-	case "menu":
-		return false, "menu selection simulation is not supported yet."
-	default:
-		return false, fmt.Sprintf("trigger %q is unsupported by the simulator.", rule.Type)
-	}
+	return viewdoc.LogicTriggerMatches(rule, simulated, target, eventName)
 }
 
 func simulationConditionsMatch(conditions []viewdoc.LogicCondition, event any, targetPlatform string) (bool, string) {
-	for index, condition := range conditions {
-		leftText, rightText := strings.TrimSpace(condition.Left), strings.TrimSpace(condition.Right)
-		if leftText == "" {
-			return false, fmt.Sprintf("Skipped: condition %d has no value to check.", index+1)
-		}
-		if (condition.Type == "equals" || condition.Type == "notEquals" || condition.Type == "contains") && rightText == "" {
-			return false, fmt.Sprintf("Skipped: condition %d has no comparison value.", index+1)
-		}
-		left, right := simulationConditionValue(leftText, event), simulationConditionValue(rightText, event)
-		matched := false
-		switch condition.Type {
-		case "equals":
-			matched = fmt.Sprint(left) == fmt.Sprint(right)
-		case "notEquals":
-			matched = fmt.Sprint(left) != fmt.Sprint(right)
-		case "contains":
-			matched = strings.Contains(fmt.Sprint(left), fmt.Sprint(right))
-		case "truthy":
-			matched = simulationTruthy(left)
-		case "platform":
-			matched = strings.EqualFold(targetPlatform, fmt.Sprint(left))
-		default:
-			return false, fmt.Sprintf("Skipped: condition operator %q is unsupported.", condition.Type)
-		}
-		if !matched {
-			return false, fmt.Sprintf("Skipped: condition %d (%s) did not match.", index+1, condition.Type)
-		}
-	}
-	return true, ""
+	return viewdoc.LogicConditionsMatch(conditions, event, targetPlatform)
 }
 
 func simulationConditionValue(value string, event any) any {
-	value = strings.TrimSpace(value)
-	if value == "${event}" {
-		return event
-	}
-	if !strings.HasPrefix(value, "${event.") || !strings.HasSuffix(value, "}") {
-		return value
-	}
-	current := event
-	for _, part := range strings.Split(strings.TrimSuffix(strings.TrimPrefix(value, "${event."), "}"), ".") {
-		object, ok := current.(map[string]any)
-		if !ok {
-			return nil
-		}
-		current, ok = object[part]
-		if !ok {
-			return nil
-		}
-	}
-	return current
+	return viewdoc.LogicEventValue(value, event)
 }
 
 func simulationTruthy(value any) bool {
-	switch value := value.(type) {
-	case nil:
-		return false
-	case bool:
-		return value
-	case string:
-		return value != ""
-	case float64:
-		return value != 0
-	case json.Number:
-		number, err := value.Float64()
-		return err == nil && number != 0
-	default:
-		valueOf := reflect.ValueOf(value)
-		switch valueOf.Kind() {
-		case reflect.Array, reflect.Map, reflect.Slice, reflect.String:
-			return valueOf.Len() > 0
-		case reflect.Ptr, reflect.Interface:
-			return !valueOf.IsNil()
-		case reflect.Bool:
-			return valueOf.Bool()
-		default:
-			return true
-		}
-	}
+	return viewdoc.LogicTruthy(value)
 }
 
 func simulationActions(actions []viewdoc.LogicAction, event any, services map[string]map[string]bool, diagnostics *[]string, rule string) []string {
@@ -280,26 +188,5 @@ func simulationActions(actions []viewdoc.LogicAction, event any, services map[st
 }
 
 func simulationInterpolate(value string, event any) string {
-	var output strings.Builder
-	for {
-		start := strings.Index(value, "${event")
-		if start < 0 {
-			output.WriteString(value)
-			return output.String()
-		}
-		relativeEnd := strings.IndexByte(value[start:], '}')
-		if relativeEnd < 0 {
-			output.WriteString(value)
-			return output.String()
-		}
-		end := start + relativeEnd + 1
-		token := value[start:end]
-		output.WriteString(value[:start])
-		if token == "${event}" || strings.HasPrefix(token, "${event.") {
-			output.WriteString(fmt.Sprint(simulationConditionValue(token, event)))
-		} else {
-			output.WriteString(token)
-		}
-		value = value[end:]
-	}
+	return viewdoc.LogicInterpolate(value, event)
 }

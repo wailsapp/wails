@@ -1,0 +1,169 @@
+{
+  "version": 1,
+  "name": "Settings",
+  "requires": [
+    "wails.native-views/1"
+  ],
+  "theme": {
+    "family": "australis",
+    "primary": "#5268e8",
+    "radius": 8
+  },
+  "windows": [
+    {
+      "id": "settings",
+      "name": "Settings",
+      "title": "Timer settings",
+      "width": 420,
+      "height": 440,
+      "root": {
+        "id": "page_1",
+        "type": "page",
+        "name": "Page 2",
+        "props": {
+          "center": false,
+          "gap": "12px",
+          "padding": "24px",
+          "scroll": true
+        },
+        "children": [
+          {
+            "id": "column_1",
+            "type": "column",
+            "name": "Dialog layout",
+            "props": {
+              "align": "stretch",
+              "gap": "12px",
+              "justify": "between",
+              "padding": "0",
+              "wrap": false
+            },
+            "style": {
+              "height": "100%"
+            },
+            "children": [
+              {
+                "id": "column_2",
+                "type": "column",
+                "name": "Dialog body",
+                "props": {
+                  "align": "stretch",
+                  "gap": "14px",
+                  "justify": "start",
+                  "padding": "0",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "text_4",
+                    "type": "text",
+                    "name": "Dialog message",
+                    "props": {
+                      "align": "left",
+                      "muted": true,
+                      "size": "md",
+                      "text": "Durations are in minutes. Changes apply to the next session.",
+                      "weight": "normal"
+                    }
+                  },
+                  {
+                    "id": "slider_1",
+                    "type": "slider",
+                    "name": "Focus slider",
+                    "props": {
+                      "disabled": false,
+                      "label": "Focus",
+                      "max": 60,
+                      "min": 5,
+                      "showValue": true,
+                      "step": 5,
+                      "value": 25
+                    }
+                  },
+                  {
+                    "id": "slider_2",
+                    "type": "slider",
+                    "name": "Short break slider",
+                    "props": {
+                      "disabled": false,
+                      "label": "Short break",
+                      "max": 15,
+                      "min": 1,
+                      "showValue": true,
+                      "step": 1,
+                      "value": 5
+                    }
+                  },
+                  {
+                    "id": "slider_3",
+                    "type": "slider",
+                    "name": "Long break slider",
+                    "props": {
+                      "disabled": false,
+                      "label": "Long break",
+                      "max": 45,
+                      "min": 5,
+                      "showValue": true,
+                      "step": 5,
+                      "value": 15
+                    }
+                  },
+                  {
+                    "id": "switch_1",
+                    "type": "switch",
+                    "name": "Start breaks automatically switch",
+                    "props": {
+                      "checked": false,
+                      "disabled": false,
+                      "label": "Start breaks automatically"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "row_3",
+                "type": "row",
+                "name": "Dialog actions",
+                "props": {
+                  "align": "center",
+                  "gap": "8px",
+                  "justify": "end",
+                  "padding": "0",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "button_5",
+                    "type": "button",
+                    "name": "Cancel button",
+                    "props": {
+                      "buttonType": "button",
+                      "disabled": false,
+                      "fullWidth": false,
+                      "label": "Cancel",
+                      "size": "md",
+                      "variant": "secondary"
+                    }
+                  },
+                  {
+                    "id": "button_6",
+                    "type": "button",
+                    "name": "Save button",
+                    "props": {
+                      "buttonType": "button",
+                      "disabled": false,
+                      "fullWidth": false,
+                      "label": "Save",
+                      "size": "md",
+                      "variant": "primary"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

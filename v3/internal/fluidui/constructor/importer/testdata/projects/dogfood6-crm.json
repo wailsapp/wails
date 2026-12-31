@@ -1,0 +1,384 @@
+{
+  "config": {},
+  "database": {
+    "tables": [
+      {
+        "columns": [
+          {
+            "maxLength": 80,
+            "name": "name",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "name": "company",
+            "type": "text"
+          },
+          {
+            "name": "email",
+            "type": "text"
+          }
+        ],
+        "id": "contacts",
+        "sampleRows": [
+          {
+            "name": "Ada Lovelace",
+            "company": "Analytical Ltd",
+            "email": "ada@example.com"
+          },
+          {
+            "name": "Grace Hopper",
+            "company": "Cobol Co",
+            "email": "grace@example.com"
+          },
+          {
+            "name": "Alan Turing",
+            "company": "Enigma Labs",
+            "email": "alan@example.com"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "maxLength": 80,
+            "name": "title",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "label": "Contact",
+            "name": "contact_id",
+            "references": "contacts",
+            "type": "reference"
+          },
+          {
+            "min": 0,
+            "name": "value",
+            "required": true,
+            "type": "real"
+          },
+          {
+            "default": "Lead",
+            "name": "stage",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "name": "closes_on",
+            "type": "date"
+          }
+        ],
+        "id": "deals",
+        "sampleRows": [
+          {
+            "title": "Engine licence",
+            "contact_id": 1,
+            "value": 12000,
+            "stage": "Proposal",
+            "closes_on": "2027-01-15"
+          },
+          {
+            "title": "Support plan",
+            "contact_id": 1,
+            "value": 3000,
+            "stage": "Won",
+            "closes_on": "2026-12-10"
+          },
+          {
+            "title": "Compiler audit",
+            "contact_id": 2,
+            "value": 8500,
+            "stage": "Negotiation",
+            "closes_on": "2027-01-30"
+          },
+          {
+            "title": "Training",
+            "contact_id": 2,
+            "value": 1500,
+            "stage": "Lead",
+            "closes_on": "2027-02-20"
+          },
+          {
+            "title": "Codebreaking kit",
+            "contact_id": 3,
+            "value": 22000,
+            "stage": "Qualified",
+            "closes_on": "2027-03-01"
+          },
+          {
+            "title": "Pilot",
+            "contact_id": 3,
+            "value": 4000,
+            "stage": "Lost",
+            "closes_on": "2026-11-30"
+          }
+        ]
+      }
+    ]
+  },
+  "events": [],
+  "menus": [],
+  "name": "Blank",
+  "rules": [
+    {
+      "actions": [
+        {
+          "params": {
+            "node": "dialog_1"
+          },
+          "type": "element.show"
+        }
+      ],
+      "enabled": true,
+      "id": "rule-1",
+      "name": "Open Add deal",
+      "trigger": {
+        "params": {
+          "dom": "click",
+          "node": "button_1"
+        },
+        "type": "element"
+      }
+    }
+  ],
+  "services": [],
+  "theme": {
+    "accent": "#5268e8",
+    "radius": 8
+  },
+  "version": 1,
+  "windows": [
+    {
+      "centered": true,
+      "height": 900,
+      "id": "main",
+      "kind": "main",
+      "main": true,
+      "name": "Main",
+      "resizable": true,
+      "root": {
+        "children": [
+          {
+            "id": "heading",
+            "name": "Heading",
+            "props": {
+              "level": 1,
+              "size": "2",
+              "text": "Pipeline"
+            },
+            "type": "heading"
+          },
+          {
+            "children": [
+              {
+                "id": "stat_1",
+                "name": "Pipeline stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "sum",
+                    "column": "value",
+                    "format": "currency",
+                    "source": "deals",
+                    "where": "stage != 'Lost'"
+                  },
+                  "label": "Pipeline",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_2",
+                "name": "Won stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "sum",
+                    "column": "value",
+                    "format": "currency",
+                    "source": "deals",
+                    "where": "stage = 'Won'"
+                  },
+                  "label": "Won",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_3",
+                "name": "Open pipeline stat",
+                "props": {
+                  "binding": {
+                    "compute": "node.stat_1.total - node.stat_2.total",
+                    "format": "currency"
+                  },
+                  "label": "Open pipeline",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              }
+            ],
+            "id": "grid_1",
+            "name": "Grid",
+            "props": {
+              "align": "stretch",
+              "columns": 3,
+              "gap": "12px",
+              "padding": "0"
+            },
+            "type": "grid"
+          },
+          {
+            "id": "chart_1",
+            "name": "Deal value by stage",
+            "props": {
+              "axes": true,
+              "format": "currency",
+              "kind": "bar",
+              "series": [
+                {
+                  "aggregate": "sum",
+                  "column": "value",
+                  "label": "Value"
+                }
+              ],
+              "showTable": false,
+              "source": "deals",
+              "title": "Deal value by stage",
+              "x": "stage"
+            },
+            "type": "chart"
+          },
+          {
+            "id": "button_1",
+            "name": "Add deal button",
+            "props": {
+              "buttonType": "button",
+              "disabled": false,
+              "fullWidth": false,
+              "icon": "plus",
+              "label": "Add deal",
+              "size": "md",
+              "variant": "primary"
+            },
+            "type": "button"
+          },
+          {
+            "id": "list_1",
+            "name": "Contacts list",
+            "props": {
+              "dividers": true,
+              "emptyText": "Nothing here yet",
+              "filterOp": "equals",
+              "heading": "Contacts",
+              "ordered": false,
+              "rowLimit": 0,
+              "selectable": true,
+              "sortDesc": false,
+              "source": "contacts"
+            },
+            "type": "list"
+          },
+          {
+            "id": "table_1",
+            "name": "Deals table",
+            "props": {
+              "columnFormats": {
+                "value": "currency"
+              },
+              "columns": [],
+              "compact": false,
+              "emptyText": "No data",
+              "filterBy": "contact_id",
+              "filterEmpty": "none",
+              "filterOp": "equals",
+              "filterValueFrom": "list_1",
+              "heading": "Deals for the chosen contact",
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortDesc": false,
+              "source": "deals",
+              "striped": false
+            },
+            "type": "table"
+          },
+          {
+            "children": [
+              {
+                "id": "database-form_1",
+                "name": "Deals form",
+                "props": {
+                  "fields": [
+                    {
+                      "column": "title",
+                      "label": "Deal"
+                    },
+                    {
+                      "column": "value",
+                      "control": "number",
+                      "label": "Value"
+                    },
+                    {
+                      "column": "stage",
+                      "control": "select",
+                      "options": [
+                        "Lead",
+                        "Qualified",
+                        "Proposal",
+                        "Negotiation",
+                        "Won",
+                        "Lost"
+                      ]
+                    },
+                    {
+                      "column": "closes_on",
+                      "control": "date",
+                      "label": "Expected close"
+                    },
+                    {
+                      "auto": "${node.list_1.selected}",
+                      "column": "contact_id",
+                      "hidden": true
+                    }
+                  ],
+                  "gap": "12px",
+                  "hideSelfFilling": true,
+                  "prefill": true,
+                  "source": "deals",
+                  "submitLabel": "Create",
+                  "title": ""
+                },
+                "type": "database-form"
+              }
+            ],
+            "id": "dialog_1",
+            "name": "Add deal dialog",
+            "props": {
+              "closeButton": true,
+              "description": "A new deal starts as a Lead.",
+              "gap": "12px",
+              "open": false,
+              "outsideClose": true,
+              "size": "md",
+              "title": "Add deal"
+            },
+            "type": "dialog"
+          }
+        ],
+        "id": "page",
+        "name": "Page",
+        "props": {
+          "gap": "16px",
+          "padding": "32px"
+        },
+        "type": "page"
+      },
+      "title": "Pipeline",
+      "width": 1024
+    }
+  ]
+}

@@ -77,6 +77,11 @@ type CalendarOptions struct {
 	HideOutsideDays, FixedWeeks     bool
 	Required, ExcludeDisabled       bool
 	ShowWeekNumbers, HideNavigation bool
+	// KeepOnReselect keeps a single selection when its date is picked
+	// again, instead of clearing it, and emits Commit so a date picker
+	// closes: a form's field that starts on today, where Enter on today
+	// confirms it. Backspace or Delete clears it unless Required.
+	KeepOnReselect bool
 	// CellSize defaults to 32 logical pixels. ISOWeek uses Monday and the
 	// first week containing January 4; otherwise FirstWeekContainsDate
 	// defaults to 1 and WeekStartsOn determines the week boundary.

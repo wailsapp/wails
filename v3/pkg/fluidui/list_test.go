@@ -601,6 +601,67 @@ func TestATallerRowMakesRoom(t *testing.T) {
 	}
 }
 
+// longNote is a title that wraps in a list as narrow as one before its first layout,
+// and fits on one line in a window 800 wide.
+const longNote = "A note whose title runs on for a good many words"
+
+// Rows are measured before a list's first layout, at a stand-in width, where a long
+// title wraps. The list measures them again at the width it is laid out at, and again
+// whenever that changes, so a row is as tall as it is at the list's own width.
+func TestRowsTakeTheHeightOfTheListsWidth(t *testing.T) {
+	notes := NewProperty([]listNote{{ID: "a", Title: longNote}, {ID: "b", Title: longNote}, {ID: "c", Title: longNote}})
+	view := NewUI()
+	renderer, err := newTestRenderer(800, 600, 1, NeutralLight())
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { renderer.Close() })
+	view.MeasureWidget = renderer.MeasureWidget
+	view.Viewport = Rect{W: 800, H: 600}
+	if err := view.AddTree(idFlexColumn("page", idList("l", notes, func(n listNote) Element { return idText("title", n.Title) }).Key(noteKey).Element).Size(800, 600)); err != nil {
+		t.Fatal(err)
+	}
+	view.Flush()
+	if err := view.Layout(view.Viewport); err != nil {
+		t.Fatal(err)
+	}
+	if !view.HasPendingTimers() {
+		t.Fatal("an idle window would not step to lay out again a list whose width changed")
+	}
+	if !view.Update(0) {
+		t.Fatal("a list laid out at another width than its rows were measured at asked for no layout")
+	}
+	layoutTwice(t, view)
+	pool := view.mustPool("l")
+	line := widget(t, view, pool.slotAt(0).root.ID+":title").Bounds.H
+	if want := line + 8; pool.rowHeight != want { // a List's 4 above and below
+		t.Fatalf("rows of %v for one line of %v at %v wide, want %v", pool.rowHeight, line, pool.root.Bounds.W, want)
+	}
+	if bounds := pool.slotAt(2).root.Bounds; bounds.Y != 2*pool.rowHeight || bounds.H != pool.rowHeight {
+		t.Fatalf("third row at %+v, rows %v tall", bounds, pool.rowHeight)
+	}
+	wide := pool.rowHeight
+	view.Viewport = Rect{W: 200, H: 600}
+	page := widget(t, view, "page")
+	page.Flex.Width, page.Bounds.W = Px(200), 200
+	layoutTwice(t, view)
+	if pool.rowHeight <= wide {
+		t.Fatalf("rows of %v at %v wide, as at 800", pool.rowHeight, pool.root.Bounds.W)
+	}
+}
+
+// RowPadding replaces the room a List keeps around each row, so rows with their own
+// padding are as far apart as they are tall.
+func TestRowPaddingSetsTheRoomAroundEachRow(t *testing.T) {
+	view := listView(t, idList("l", NewProperty(someNotes(10)), noteRow).Key(noteKey).RowPadding(Edges{}).Element)
+	pool := view.mustPool("l")
+	row, _ := view.Bounds(pool.slotAt(1).root.ID + ":row")
+	slot, _ := view.Bounds(pool.slotAt(1).root.ID)
+	if pool.rowHeight != 40 || row != slot {
+		t.Fatalf("rows %v apart, the second row at %+v in a slot at %+v", pool.rowHeight, row, slot)
+	}
+}
+
 // A slot keeps the text of the row it last showed, so finding a row by its text would
 // find one that has gone.
 func TestInspectLeavesOutSlotsWithNoRow(t *testing.T) {
@@ -633,7 +694,7 @@ func TestRowPatchKeepsWhatIsLive(t *testing.T) {
 		"parent": true, "parentLookup": true, "componentVisual": true, "componentMorph": true, "inputGroup": true, "buttonGroup": true,
 		"scrollMotion": true, "scrollbar": true, "scrollTail": true, "carouselMotion": true, "textPresentation": true, "textBoundaries": true, "syntaxPaint": true, "textWrap": true,
 		"selectSearch": true, "returnFocus": true, "preferredColumn": true, "clipShape": true, "panelSkin": true, "dragResizes": true, "effects": true, "editHistory": true, "cursor": true, "selectionAnchor": true, "noCaret": true, "parked": true, "shimmerPhase": true, "svgPlay": true, "scene": true}
-	row := map[string]bool{"fileDrop": true, "pendingBinds": true, "labelFor": true, "component": true, "mount": true, "custom": true, "honeycomb": true, "number": true, "shimmer": true, "onFrame": true}
+	row := map[string]bool{"columnRole": true, "commaBreaks": true, "fileDrop": true, "pendingBinds": true, "labelFor": true, "component": true, "mount": true, "custom": true, "honeycomb": true, "number": true, "shimmer": true, "onFrame": true}
 	fields := reflect.TypeFor[Widget]()
 	for i := range fields.NumField() {
 		field := fields.Field(i)

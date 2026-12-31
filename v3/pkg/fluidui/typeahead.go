@@ -53,11 +53,15 @@ func (s *typeaheadSearch) match(options []SelectOption, current int, text string
 }
 
 func (ui *UI) closedSelectTypeahead(w *Widget, text string) {
+	if w.FilterMenu {
+		ui.openFilteredSelect(w, text) // a searchable select opens to search
+		return
+	}
 	if w.selectSearch == nil {
 		w.selectSearch = &typeaheadSearch{}
 	}
 	search := w.selectSearch
-	now := time.Now()
+	now := ui.typeaheadTime()
 	for _, char := range text {
 		// A change callback can remove the trigger, redirect focus, disable it,
 		// or open a popup. Do not continue the older text batch in that state.
@@ -74,7 +78,8 @@ func (ui *UI) closedSelectTypeahead(w *Widget, text string) {
 				break
 			}
 		}
-		if index := search.match(w.Options, current, string(char), now); index >= 0 {
+		// A submenu row chooses nothing (select_nested.go).
+		if index := search.match(closedTypeaheadOptions(w.Options), current, string(char), now); index >= 0 {
 			w.Choice = w.Options[index].Value
 			ui.emit(w, Change, w.Choice)
 		}

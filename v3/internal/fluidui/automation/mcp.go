@@ -67,12 +67,38 @@ type ClientObserver interface {
 	ClientDisconnected(name string)
 }
 
+// ServerInfo is an optional extension that names the server and replaces the
+// instructions MCP clients receive.
+type ServerInfo interface {
+	ServerName() string
+	ServerInstructions() string
+}
+
+// UnavailableTools is an optional extension naming tools the handler knows
+// but does not serve, each with the reason. They are not listed; a call to
+// one returns the reason as a tool error instead of "unknown tool".
+type UnavailableTools interface {
+	UnavailableTools() map[string]string
+}
+
+// StandardToolNamer is an optional extension for handlers that publish the
+// standard inspection, input and capture tools under other names and
+// descriptions, for example to tell them apart from the app's own tools.
+// StandardToolName receives each standard tool's name and description and
+// returns the ones to publish; Invoke then receives the published name.
+type StandardToolNamer interface {
+	StandardToolName(name, description string) (string, string)
+}
+
 // NewServer exposes inspection, capture, synthetic input and live component
 // editing through the standard Model Context Protocol.
 func NewServer(h Handler) *mcp.Server {
-	options := &mcp.ServerOptions{
-		Instructions: "Control this fluidui app only. Inspect first to find component IDs and logical coordinates. Input is synthetic and does not move the system pointer or type into other apps. Screenshots show the rendered app; videos are returned as capture resources. Component changes are applied to the running app.",
+	name := "fluidui"
+	instructions := "Control this fluidui app only. Inspect first to find component IDs and logical coordinates. Input is synthetic and does not move the system pointer or type into other apps. Screenshots show the rendered app; videos are returned as capture resources. Component changes are applied to the running app."
+	if info, ok := h.(ServerInfo); ok {
+		name, instructions = info.ServerName(), info.ServerInstructions()
 	}
+	options := &mcp.ServerOptions{Instructions: instructions}
 	if observer, ok := h.(ClientObserver); ok {
 		options.InitializedHandler = func(_ context.Context, request *mcp.InitializedRequest) {
 			name := "an agent"
@@ -86,16 +112,30 @@ func NewServer(h Handler) *mcp.Server {
 			}()
 		}
 	}
-	s := mcp.NewServer(&mcp.Implementation{Name: "fluidui", Version: "1.0.0"}, options)
+	s := mcp.NewServer(&mcp.Implementation{Name: name, Version: "1.0.0"}, options)
 	specs := automationTools()
 	if limiter, ok := h.(ToolLimiter); ok && limiter.OnlyOwnTools() {
 		specs = nil
+	}
+	if namer, ok := h.(StandardToolNamer); ok {
+		for i := range specs {
+			specs[i].name, specs[i].description = namer.StandardToolName(specs[i].name, specs[i].description)
+		}
 	}
 	if extension, ok := h.(ToolProvider); ok {
 		for _, tool := range extension.AutomationTools() {
 			specs = append(specs, automationTool{tool.Name, tool.Description, tool.Schema, tool.ReadOnly})
 		}
 	}
+	checkers := map[string]*argumentChecker{}
+	for _, spec := range specs {
+		// A schema the checker can't resolve is left to the SDK, which
+		// refuses it in AddTool.
+		if checker, err := newArgumentChecker(spec.name, spec.schema); err == nil {
+			checkers[spec.name] = checker
+		}
+	}
+	s.AddReceivingMiddleware(argumentErrorsMiddleware(checkers))
 	for _, spec := range specs {
 		mcp.AddTool(s, &mcp.Tool{
 			Name: spec.name, Description: spec.description, InputSchema: spec.schema,
@@ -113,6 +153,9 @@ func NewServer(h Handler) *mcp.Server {
 			return result, reply.Data, err
 		})
 	}
+	if extension, ok := h.(UnavailableTools); ok {
+		s.AddReceivingMiddleware(unavailableToolsMiddleware(extension.UnavailableTools()))
+	}
 	s.AddResourceTemplate(&mcp.ResourceTemplate{
 		URITemplate: "fluidui://captures/{id}", Name: "App captures",
 		Description: "Screenshots and videos captured by this app session.",
@@ -126,6 +169,19 @@ func NewServer(h Handler) *mcp.Server {
 		}}}, nil
 	})
 	return s
+}
+
+func unavailableToolsMiddleware(reasons map[string]string) mcp.Middleware {
+	return func(next mcp.MethodHandler) mcp.MethodHandler {
+		return func(ctx context.Context, method string, req mcp.Request) (mcp.Result, error) {
+			if call, ok := req.(*mcp.CallToolRequest); ok && call.Params != nil {
+				if reason, ok := reasons[call.Params.Name]; ok {
+					return &mcp.CallToolResult{IsError: true, Content: []mcp.Content{&mcp.TextContent{Text: reason}}}, nil
+				}
+			}
+			return next(ctx, method, req)
+		}
+	}
 }
 
 func toolReply(reply Reply) (*mcp.CallToolResult, error) {
@@ -223,6 +279,18 @@ type automationTool struct {
 	readOnly    bool
 }
 
+// StandardToolDefinitions returns the standard inspection, input and capture
+// tools an automation server publishes, before any StandardToolNamer renames
+// them.
+func StandardToolDefinitions() []ToolDefinition {
+	tools := automationTools()
+	out := make([]ToolDefinition, len(tools))
+	for i, tool := range tools {
+		out[i] = ToolDefinition{Name: tool.name, Description: tool.description, Schema: tool.schema, ReadOnly: tool.readOnly}
+	}
+	return out
+}
+
 func automationTools() []automationTool {
 	empty := json.RawMessage(`{"type":"object","properties":{},"additionalProperties":false}`)
 	widgetArray, err := json.Marshal(map[string]any{"type": "array", "minItems": 1, "maxItems": 256, "items": componentSchema()})
@@ -232,9 +300,9 @@ func automationTools() []automationTool {
 	widgets := string(widgetArray)
 	editInspect := `"inspect":{"type":"string","enum":["none","changed","full"],"default":"changed","description":"How much of the tree to reply with: none, changed (widgets that differ from the last inspect or changed/full reply, and removed ids) or full."}`
 	return []automationTool{
-		{"inspect", "Inspect the live component tree, state and logical bounds, and discover supported component kinds. Scroll areas also give scroll_x, scroll_y and scrolling (smooth scrolling still moving, so bounds are not final); settled is false while any is. If the window is covered or minimised it stops drawing: this then answers from the last drawn frame with stale: true and last_frame_age_ms.", empty, true},
+		{"inspect", "Inspect the live component tree, state and logical bounds, and discover supported component kinds. Each widget's hit_point is where a press on it lands; press there, or give its ID as an input event's target. Scroll areas also give scroll_x, scroll_y and scrolling (smooth scrolling still moving, so bounds are not final); settled is false while any is. If the window is covered or minimised it stops drawing: this then answers from the last drawn frame with stale: true and last_frame_age_ms.", empty, true},
 		{"screenshot", "Capture the app's next rendered frame as a PNG image and a downloadable capture resource.", empty, true},
-		{"input", "Send ordered synthetic mouse and keyboard events to this app. Types: move, down, up, click, scroll, key, key_up, text, reset. A key is held until its key_up. Keys use the app key names; text inserts Unicode at focus. Buttons: left (default), right. Pointer coordinates are logical app pixels. Events pass through the app's normal hit testing, focus and handlers. Set duration_ms on move for visible eased movement; calls finish after their sequence, and a batch that scrolls also waits (up to 3 seconds) for smooth scrolling to stop, so settled in the reply is normally true. Batches may span at most 15 seconds. The reply is small: ok, focused (the focused widget's id), viewport and settled. Set inspect to \"changed\" for the widgets whose state or bounds differ from the last inspect or changed/full reply (and removed IDs), or \"full\" for the whole tree; call inspect for the rest. If the window is covered or minimised it is not drawing, and this fails at once.", json.RawMessage(`{"type":"object","properties":{"events":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"object","properties":{"type":{"type":"string","enum":["move","down","up","click","scroll","key","key_up","text","reset"]},"x":{"type":"number"},"y":{"type":"number"},"button":{"type":"string","enum":["left","right"]},"key":{"type":"string"},"text":{"type":"string"},"duration_ms":{"type":"integer","minimum":0,"maximum":3000,"description":"Move only: ease the actual pointer over this many milliseconds; later events wait. Zero is immediate."},"delta_x":{"type":"number"},"delta_y":{"type":"number"},"wheel":{"type":"boolean","description":"A scroll from a mouse wheel rather than a trackpad."},"shift":{"type":"boolean"},"control":{"type":"boolean"},"alt":{"type":"boolean"},"meta":{"type":"boolean"}},"required":["type"],"additionalProperties":false}},"inspect":{"type":"string","enum":["none","changed","full"],"default":"none","description":"How much of the tree to reply with: none (default), changed (widgets that differ from the last inspect or changed/full reply, and removed ids) or full."}},"required":["events"],"additionalProperties":false}`), false},
+		{"input", "Send ordered synthetic mouse and keyboard events to this app. Types: move, down, up, click, scroll, key, key_up, text, reset. A key is held until its key_up. Keys use the app key names; text inserts Unicode at focus. Buttons: left (default), right. Pointer coordinates are logical app pixels; instead of x and y a pointer event may give target, a widget ID from inspect, to press that widget at its hit_point, found when the event runs. Events pass through the app's normal hit testing, focus and handlers. Set duration_ms on move for visible eased movement; calls finish after their sequence, and a batch that scrolls also waits (up to 3 seconds) for smooth scrolling to stop, so settled in the reply is normally true. Batches may span at most 15 seconds. The reply is small: ok, focused (the focused widget's id), viewport and settled. Set inspect to \"changed\" for the widgets whose state or bounds differ from the last inspect or changed/full reply (and removed IDs), or \"full\" for the whole tree; call inspect for the rest. If the window is covered or minimised it is not drawing, and this fails at once.", json.RawMessage(`{"type":"object","properties":{"events":{"type":"array","minItems":1,"maxItems":256,"items":{"type":"object","properties":{"type":{"type":"string","enum":["move","down","up","click","scroll","key","key_up","text","reset"]},"x":{"type":"number"},"y":{"type":"number"},"button":{"type":"string","enum":["left","right"]},"key":{"type":"string"},"text":{"type":"string"},"target":{"type":"string","description":"Pointer events only, instead of x and y: the ID of the widget to press, at its hit_point as inspect reports it."},"duration_ms":{"type":"integer","minimum":0,"maximum":3000,"description":"Move only: ease the actual pointer over this many milliseconds; later events wait. Zero is immediate."},"delta_x":{"type":"number"},"delta_y":{"type":"number"},"wheel":{"type":"boolean","description":"A scroll from a mouse wheel rather than a trackpad."},"shift":{"type":"boolean"},"control":{"type":"boolean"},"alt":{"type":"boolean"},"meta":{"type":"boolean"}},"required":["type"],"additionalProperties":false}},"inspect":{"type":"string","enum":["none","changed","full"],"default":"none","description":"How much of the tree to reply with: none (default), changed (widgets that differ from the last inspect or changed/full reply, and removed ids) or full."}},"required":["events"],"additionalProperties":false}`), false},
 		{"add_components", "Add component specifications to the live app. IDs must be unique. Specify parent to add into an existing container. The reply lists the widgets that changed; set inspect to none or full to change that.", json.RawMessage(`{"type":"object","properties":{"widgets":` + widgets + `,` + editInspect + `},"required":["widgets"],"additionalProperties":false}`), false},
 		{"replace_components", "Replace the component identified by id and its descendants with new component specifications. The update is validated before the live tree changes. The reply lists the widgets that changed; set inspect to none or full to change that.", json.RawMessage(`{"type":"object","properties":{"id":{"type":"string","minLength":1},"widgets":` + widgets + `,` + editInspect + `},"required":["id","widgets"],"additionalProperties":false}`), false},
 		{"start_video", "Start recording the app's rendered frames. Stop with stop_video to retrieve the playable video resource.", json.RawMessage(`{"type":"object","properties":{"fps":{"type":"integer","minimum":1,"maximum":30,"default":10},"max_seconds":{"type":"integer","minimum":1,"maximum":60,"default":10}},"additionalProperties":false}`), false},

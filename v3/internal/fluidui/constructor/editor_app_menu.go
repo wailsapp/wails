@@ -45,6 +45,7 @@ type CommandState struct {
 // AppMenus is the application menu. A shortcut here runs what the same keys run
 // without the menu, so the two cannot disagree.
 func AppMenus() []AppMenu {
+	problems := problemsMenuCommands()
 	fullScreen := AppCommand{ID: menuFullScreen, Label: "Enter Full Screen", Key: fluidui.KeyF, Control: true, Separator: true}
 	if runtime.GOOS != "darwin" {
 		fullScreen.Key, fullScreen.Control, fullScreen.Plain = fluidui.KeyF11, false, true
@@ -70,7 +71,8 @@ func AppMenus() []AppMenu {
 			{ID: menuFind, Label: "Find…", Key: fluidui.KeyF, Separator: true},
 		}},
 		{"View", []AppCommand{
-			{ID: stageCommand(stageDesign), Label: "Design", Key: fluidui.Key1},
+			{ID: commandPaletteID, Label: "Command Palette…", Key: fluidui.KeyK},
+			{ID: stageCommand(stageDesign), Label: "Design", Key: fluidui.Key1, Separator: true},
 			{ID: stageCommand(stageCode), Label: "Code", Key: fluidui.Key2},
 			{ID: stageCommand(stageTest), Label: "Test", Key: fluidui.Key3},
 			{ID: stageCommand(stageDeploy), Label: "Deploy", Key: fluidui.Key4},
@@ -78,6 +80,7 @@ func AppMenus() []AppMenu {
 			{ID: "zoom-actual", Label: "Actual Size", Key: fluidui.Key0, Shift: true},
 			{ID: "zoom-in", Label: "Zoom In", Key: fluidui.KeyEqual},
 			{ID: "zoom-out", Label: "Zoom Out", Key: fluidui.KeyMinus},
+			problems[0], problems[1], problems[2], // editor_problems_steps.go
 			{ID: "preview", Label: "Preview", Separator: true},
 			{ID: "theme-system", Label: "Use System Appearance", Separator: true},
 			{ID: "theme-light", Label: "Use Light Appearance"},
@@ -162,7 +165,11 @@ func (c AppCommand) Accelerator() string {
 func (e *Editor) MenuStates() map[string]CommandState {
 	target := e.UI.CurrentEditTarget()
 	document := e.start == nil
-	canUndo, canRedo := document && e.Document.CanUndo(), document && e.Document.CanRedo()
+	canUndo, canRedo := document && e.canUndo(), document && e.canRedo()
+	undo, redo := "Undo", "Redo"
+	if e.Preview && e.previewRun.running() {
+		undo, redo = "Undo in Preview", "Redo in Preview" // Preview's data, not the design
+	}
 	components := e.componentKeys() // with no text to edit, Cut, Copy and Paste are about components
 	preview, fullScreen := "Preview", "Enter Full Screen"
 	if e.Preview {
@@ -179,12 +186,13 @@ func (e *Editor) MenuStates() map[string]CommandState {
 		menuReleaseNotes: {"What's New in FluidUI", false},
 		"save":           {"Save All", !document},
 		"settings":       {"Settings…", false},
-		"undo":           {"Undo", !canUndo && !target.Supports(fluidui.EditUndo)},
-		"redo":           {"Redo", !canRedo && !target.Supports(fluidui.EditRedo)},
+		"undo":           {undo, !canUndo && !target.Supports(fluidui.EditUndo)},
+		"redo":           {redo, !canRedo && !target.Supports(fluidui.EditRedo)},
 		"cut":            {"Cut", !target.Supports(fluidui.EditCut) && !(components && e.canCut())},
 		"copy":           {"Copy", !target.Supports(fluidui.EditCopy) && !(components && e.canCopy())},
 		"paste":          {"Paste", !target.Supports(fluidui.EditPaste) && !(components && e.canPaste())},
-		"select-all":     {"Select All", !target.Supports(fluidui.EditSelectAll)},
+		"select-all":     {"Select All", !target.Supports(fluidui.EditSelectAll) && !e.canSelectSiblings()},
+		commandPaletteID: {"Command Palette…", !document},
 		menuFind:         {"Find…", !e.canFind()},
 		"preview":        {preview, !document || !e.onCanvas()},
 		"theme-system":   {"Use System Appearance", chosen == "system"},
@@ -205,6 +213,7 @@ func (e *Editor) MenuStates() map[string]CommandState {
 	for _, u := range tutorials {
 		states[tutorialCommand+u.id] = CommandState{"Tutorial: " + u.title, e.OnTourProject == nil}
 	}
+	e.problemsMenuStates(states)
 	return states
 }
 
@@ -248,6 +257,9 @@ func (e *Editor) RunMenuCommand(id string) {
 		return
 	case "preview", "reset":
 		e.pressButton("editor:" + id)
+		return
+	case problemsToggleID:
+		e.ToggleProblems()
 		return
 	case "tour":
 		// Picking one up where it was left, or choosing one on the Start screen.

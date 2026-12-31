@@ -1,0 +1,454 @@
+{
+  "config": {
+    "currency": "GBP"
+  },
+  "database": {
+    "tables": [
+      {
+        "columns": [
+          {
+            "name": "name",
+            "type": "text"
+          },
+          {
+            "name": "email",
+            "type": "text"
+          },
+          {
+            "name": "address",
+            "type": "text"
+          },
+          {
+            "name": "gift_aid_declared",
+            "type": "boolean"
+          }
+        ],
+        "id": "donors",
+        "sampleRows": [
+          {
+            "name": "Ada Lovelace",
+            "email": "ada.lovelace@example.com",
+            "address": "31 Church Street",
+            "gift_aid_declared": false
+          },
+          {
+            "name": "Grace Hopper",
+            "email": "grace.hopper@example.com",
+            "address": "12 High Street",
+            "gift_aid_declared": false
+          },
+          {
+            "name": "Alan Turing",
+            "email": "alan.turing@example.com",
+            "address": "4 Station Road",
+            "gift_aid_declared": true
+          },
+          {
+            "name": "Katherine Johnson",
+            "email": "katherine.johnson@example.com",
+            "address": "88 Park Lane",
+            "gift_aid_declared": false
+          },
+          {
+            "name": "Linus Torvalds",
+            "email": "linus.torvalds@example.com",
+            "address": "7 Mill Road",
+            "gift_aid_declared": false
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "name",
+            "type": "text"
+          },
+          {
+            "format": "money",
+            "min": 0,
+            "name": "target",
+            "type": "real"
+          },
+          {
+            "name": "ends_on",
+            "type": "date"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "sum(donations.amount)",
+            "name": "raised"
+          },
+          {
+            "computed": "raised / target",
+            "label": "% of target",
+            "name": "percent_of_target"
+          },
+          {
+            "computed": "sum(donations.amount where gift_aid_eligible) * 0.25",
+            "name": "gift_aid"
+          }
+        ],
+        "id": "campaigns",
+        "sampleRows": [
+          {
+            "name": "Atlas",
+            "target": 1200,
+            "ends_on": "2026-04-17"
+          },
+          {
+            "name": "Beacon",
+            "target": 4500,
+            "ends_on": "2026-06-01"
+          },
+          {
+            "name": "Cedar",
+            "target": 850,
+            "ends_on": "2026-04-01"
+          },
+          {
+            "name": "Delta",
+            "target": 12000,
+            "ends_on": "2026-03-06"
+          },
+          {
+            "name": "Ember",
+            "target": 3200,
+            "ends_on": "2026-02-06"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "donor",
+            "references": "donors",
+            "type": "reference"
+          },
+          {
+            "name": "campaign",
+            "references": "campaigns",
+            "type": "reference"
+          },
+          {
+            "format": "money",
+            "min": 0,
+            "name": "amount",
+            "type": "real"
+          },
+          {
+            "name": "given_on",
+            "type": "date"
+          },
+          {
+            "name": "gift_aid_eligible",
+            "type": "boolean"
+          },
+          {
+            "name": "thanked",
+            "type": "boolean"
+          }
+        ],
+        "id": "donations",
+        "sampleRows": [
+          {
+            "donor": 2,
+            "campaign": 1,
+            "amount": 9.5,
+            "given_on": "2026-03-18",
+            "gift_aid_eligible": true,
+            "thanked": false
+          },
+          {
+            "donor": 1,
+            "campaign": 2,
+            "amount": 46.75,
+            "given_on": "2026-03-17",
+            "gift_aid_eligible": false,
+            "thanked": false
+          },
+          {
+            "donor": 3,
+            "campaign": 1,
+            "amount": 84,
+            "given_on": "2026-03-15",
+            "gift_aid_eligible": false,
+            "thanked": true
+          },
+          {
+            "donor": 2,
+            "campaign": 3,
+            "amount": 121.25,
+            "given_on": "2026-03-12",
+            "gift_aid_eligible": true,
+            "thanked": false
+          },
+          {
+            "donor": 1,
+            "campaign": 2,
+            "amount": 157.5,
+            "given_on": "2026-03-10",
+            "gift_aid_eligible": false,
+            "thanked": false
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "donor",
+            "references": "donors",
+            "type": "reference"
+          },
+          {
+            "name": "campaign",
+            "references": "campaigns",
+            "type": "reference"
+          },
+          {
+            "format": "money",
+            "min": 0,
+            "name": "amount",
+            "type": "real"
+          },
+          {
+            "max": 28,
+            "min": 1,
+            "name": "day_of_month",
+            "type": "integer"
+          },
+          {
+            "name": "active",
+            "type": "boolean"
+          }
+        ],
+        "id": "pledges",
+        "sampleRows": [
+          {
+            "donor": 2,
+            "campaign": 3,
+            "amount": 9.5,
+            "day_of_month": 1,
+            "active": true
+          },
+          {
+            "donor": 1,
+            "campaign": 2,
+            "amount": 46.75,
+            "day_of_month": 2,
+            "active": false
+          },
+          {
+            "donor": 1,
+            "campaign": 1,
+            "amount": 84,
+            "day_of_month": 3,
+            "active": false
+          },
+          {
+            "donor": 3,
+            "campaign": 1,
+            "amount": 121.25,
+            "day_of_month": 4,
+            "active": true
+          },
+          {
+            "donor": 2,
+            "campaign": 3,
+            "amount": 157.5,
+            "day_of_month": 5,
+            "active": false
+          }
+        ]
+      }
+    ]
+  },
+  "events": [],
+  "menus": [],
+  "name": "Charity",
+  "rules": [
+    {
+      "actions": [
+        {
+          "params": {
+            "args": [
+              {
+                "where": "active"
+              }
+            ],
+            "each": true,
+            "method": "FindAll",
+            "service": "pledges"
+          },
+          "then": [
+            {
+              "params": {
+                "args": [
+                  {
+                    "amount": "${row.amount}",
+                    "campaign": "${row.campaign}",
+                    "donor": "${row.donor}",
+                    "given_on": "${now.date}"
+                  }
+                ],
+                "method": "Create",
+                "service": "donations"
+              },
+              "type": "service.call"
+            }
+          ],
+          "type": "service.call"
+        }
+      ],
+      "enabled": true,
+      "id": "rule-1",
+      "name": "Rule 1",
+      "trigger": {
+        "params": {
+          "at": "08:00",
+          "every": "month",
+          "on": "1st"
+        },
+        "type": "schedule"
+      }
+    }
+  ],
+  "services": [],
+  "theme": {
+    "accent": "#5268e8",
+    "radius": 8
+  },
+  "version": 1,
+  "windows": [
+    {
+      "centered": true,
+      "height": 600,
+      "id": "main",
+      "kind": "main",
+      "main": true,
+      "name": "Main",
+      "resizable": true,
+      "root": {
+        "children": [
+          {
+            "id": "heading",
+            "name": "Heading",
+            "props": {
+              "level": 1,
+              "size": "2",
+              "text": "Charity"
+            },
+            "type": "heading"
+          },
+          {
+            "id": "table_1",
+            "name": "Campaigns table",
+            "props": {
+              "columns": [],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "Campaigns",
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortDesc": false,
+              "source": "campaigns",
+              "striped": false
+            },
+            "type": "table"
+          },
+          {
+            "id": "table_2",
+            "name": "Donations table",
+            "props": {
+              "columns": [],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "Donations not thanked",
+              "rowActions": [
+                "thanked = Mark thanked"
+              ],
+              "rowActionsSet": {
+                "thanked": {
+                  "thanked": "true"
+                }
+              },
+              "rowActionsShowWhen": {
+                "thanked": "not thanked"
+              },
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortDesc": false,
+              "source": "donations",
+              "striped": false,
+              "where": "not thanked"
+            },
+            "type": "table"
+          },
+          {
+            "id": "table_3",
+            "name": "Pledges table",
+            "props": {
+              "columns": [],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "Active pledges",
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortDesc": false,
+              "source": "pledges",
+              "striped": false,
+              "where": "active"
+            },
+            "type": "table"
+          },
+          {
+            "id": "stat_1",
+            "name": "Total donated stat",
+            "props": {
+              "binding": {
+                "aggregate": "sum",
+                "column": "amount",
+                "source": "donations"
+              },
+              "label": "Total donated",
+              "trend": "none",
+              "value": "1,284"
+            },
+            "type": "stat"
+          },
+          {
+            "id": "database-form_1",
+            "name": "Donations form",
+            "props": {
+              "gap": "12px",
+              "hideSelfFilling": true,
+              "prefill": true,
+              "source": "donations",
+              "submitLabel": "Record",
+              "title": "Record a donation"
+            },
+            "type": "database-form"
+          }
+        ],
+        "id": "page",
+        "name": "Page",
+        "props": {
+          "gap": "16px",
+          "padding": "32px"
+        },
+        "type": "page"
+      },
+      "title": "Charity",
+      "width": 800
+    }
+  ]
+}

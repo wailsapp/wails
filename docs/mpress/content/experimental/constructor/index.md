@@ -116,7 +116,7 @@ This is what Constructor can do for you:
 | **Console** | The running application's output, its logs, and compile errors. **Open built app** runs what Build or Package made, and **Reveal** selects it in a file manager |
 | **Timeline** | What the running application did, and why: events, actions and property changes on a time axis. See [Debug with the Timeline](/experimental/constructor/visual-editor/#debug-with-the-timeline) |
 | **State** | The running application's named properties and their values. Type a new value and press Enter to change one while it runs. See [The State panel](/experimental/constructor/visual-editor/#the-state-panel) |
-| **Preview** | Try the interface on the canvas instead of editing it. Your Go only runs after **Run** |
+| **Preview** | Try the interface on the canvas instead of editing it. Its forms and row buttons save to the view's data files' samples in memory, through their rules, its schedules run, and **Undo in Preview** steps back through them. Your Go only runs after **Run** |
 | **Deploy** | The application's name, version, identifier and icon, what Package makes, and a **Pipeline** that follows Build and Package step by step. Click a finished step to reveal what it made, or a failed one to see the Console. Pinch or Ctrl-scroll to zoom it |
 | The **Project** tab in the Inspector | The look, the window's title and size, and new views, components and themes. With a project theme chosen as the look, its primary colour, background and corner radius are edited here, written to the theme file and shown on the canvas as you change them |
 | Right-click a project component in the Library | **Edit**, **Clone…** or **Delete…** it. Delete says first what it will do, and Undo in Design brings the component back. The info button on a row shows its preview, with Edit and Delete there too |
@@ -143,7 +143,7 @@ there.
 
 ### Example projects
 
-The **Examples** tab on the Start screen has six small finished applications, each with
+The **Examples** tab on the Start screen has eight small finished applications, each with
 sample data and a README saying what to look at. In a terminal they are templates like any
 other:
 
@@ -155,6 +155,8 @@ other:
 | `demo-chat` | A chat that answers from a bundled bird guide | A conversation that follows as it grows, streaming text, motion |
 | `demo-gallery` | An image gallery with favourites | Images, a virtual grid, a details panel, a full-size dialog |
 | `demo-settings` | Settings with live skins, light and dark, and accents | Validated forms, theme files, saving to disk |
+| `demo-contacts` | An address book with search, groups and favourites | A data file with checks and a rule, a table that edits a record in a form beside it, with no Go |
+| `demo-expenses` | An expenses log with VAT and a Paid back button | Computed values, formatted columns, a row button that runs a rule, and CSV export |
 
 ### Blank Go and layouts
 

@@ -216,7 +216,13 @@ func TestStartScreenFieldsAreFilledIn(t *testing.T) {
 func TestNativeTemplatesCarryCurrentGeneratedFiles(t *testing.T) {
 	for _, native := range nativeTemplates(t) {
 		t.Run(native.Name, func(t *testing.T) {
-			directory := t.TempDir()
+			// The project's module names a data object's database, as the BinaryName the
+			// template is rendered with below does.
+			root := t.TempDir()
+			if err := os.WriteFile(filepath.Join(root, "go.mod"), []byte("module hello\n\ngo 1.26.0\n"), 0o644); err != nil {
+				t.Fatal(err)
+			}
+			directory := filepath.Join(root, "views")
 			folder := native.Name + "/views"
 			if _, err := fs.Stat(templates, folder); errors.Is(err, fs.ErrNotExist) {
 				t.Skip("a template written in Go has nothing generated")

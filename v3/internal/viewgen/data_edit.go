@@ -11,7 +11,6 @@ import (
 	"go/token"
 	"os"
 	"path/filepath"
-	"regexp"
 	"slices"
 	"sort"
 	"strings"
@@ -212,6 +211,12 @@ func AddField(dir, file string, spec FieldSpec) (Change, error) {
 		field, _ := object.Field(added.Name)
 		field.Required = true
 	}
+	if added.Type == dataobject.TypeMoney && added.Currency == "" {
+		// A project's currency is chosen once: new money is in it.
+		objects, _ := readObjects(dir)
+		field, _ := object.Field(added.Name)
+		field.Currency = dataobject.ProjectCurrency(objects)
+	}
 	if err := storeObject(dir, object); err != nil {
 		return Change{}, err
 	}
@@ -219,8 +224,9 @@ func AddField(dir, file string, spec FieldSpec) (Change, error) {
 }
 
 // RenameField changes a field's name and keeps its ID, so its column and values stay.
-// The views that use it are changed to match. Go that uses the old name is not: it
-// stops compiling, or the Change lists it, and that is the point.
+// Every place that names it follows, in the views and in the rules (see renameNames).
+// Go that uses the old name does not: it stops compiling, or the Change lists it, and
+// that is the point.
 func RenameField(dir, file, old, name string) (Change, error) {
 	object, err := LoadObject(dir, file)
 	if err != nil {
@@ -230,120 +236,24 @@ func RenameField(dir, file, old, name string) (Change, error) {
 	if !found {
 		return Change{}, fmt.Errorf("%s has no field %s", object.Name, old)
 	}
-	before := field.Name
+	from := aName{field.Name, field.ID}
+	if at := FindComputed(object, name); at >= 0 {
+		return Change{}, fmt.Errorf("%s already has a computed value %s", object.Name, object.Computed[at].Name)
+	}
 	if err := object.RenameField(old, name); err != nil {
 		return Change{}, err
 	}
 	if err := storeObject(dir, object); err != nil {
 		return Change{}, err
 	}
-	views, problems, err := renameInViews(dir, object, dataobject.ViewName(before), dataobject.ViewName(name))
+	renamed, _ := object.Field(from.id)
+	files, problems, err := renameNames(dir, object, []objectRename{{nameChange{from, renamed.Name}, true}})
 	if err != nil {
 		return Change{}, err
 	}
-	change, err := finish(dir, object, false, Change{Files: append(views, relativeObject(file))})
+	change, err := finish(dir, object, false, Change{Files: append(files, relativeObject(file))})
 	change.Problems = append(problems, change.Problems...)
 	return change, err
-}
-
-// viewUse is where a view uses a field of an object.
-type viewUse struct {
-	path   string
-	data   []byte
-	source []string // the sources of the object it has
-	others bool     // it also lists rows of something else
-}
-
-// viewsUsing lists the views with a data-source on an object.
-func viewsUsing(dir string, object *dataobject.Object) ([]viewUse, error) {
-	paths, err := filepath.Glob(filepath.Join(dir, viewFileGlob))
-	if err != nil {
-		return nil, err
-	}
-	sort.Strings(paths)
-	sources, err := readDataSources(dir, []*dataobject.Object{object})
-	if err != nil {
-		// A view that names another object is that object's business.
-		sources = allSourcesOf(dir, object)
-	}
-	sources = slices.DeleteFunc(sources, func(source dataSource) bool { return source.object != object.File })
-	var uses []viewUse
-	for _, path := range paths {
-		data, err := os.ReadFile(path)
-		if err != nil {
-			return nil, err
-		}
-		use := viewUse{path: path, data: data}
-		rows := map[string]bool{}
-		for _, found := range rowsBinding.FindAllSubmatch(data, -1) {
-			rows[string(found[1])] = true
-		}
-		for _, source := range sources {
-			if bytes.Contains(data, []byte(`"`+source.name+`.`)) {
-				use.source = append(use.source, source.name)
-				delete(rows, source.name)
-			}
-		}
-		use.others = len(rows) > 0
-		if len(use.source) > 0 {
-			uses = append(uses, use)
-		}
-	}
-	return uses, nil
-}
-
-// allSourcesOf reads the sources of one object when another object's are wrong.
-func allSourcesOf(dir string, object *dataobject.Object) []dataSource {
-	objects, err := readObjects(dir)
-	if err != nil {
-		return nil
-	}
-	sources, err := readDataSources(dir, objects)
-	if err != nil {
-		return nil
-	}
-	return slices.DeleteFunc(sources, func(source dataSource) bool { return source.object != object.File })
-}
-
-var (
-	rowsBinding = regexp.MustCompile(`"rows"\s*:\s*\{\s*"source"\s*:\s*"([^".]+)\.`)
-	orderProp   = regexp.MustCompile(`"order"\s*:\s*"[^"]*"`)
-	rowKeyProp  = regexp.MustCompile(`"rowKey"\s*:\s*"[^"]*"`)
-)
-
-// renameInViews changes the name a view spells a field with. A view is plain text with
-// few ways to name a field, so this is replacement, not parsing. {row.title} does not
-// say which list it is in, so a view with lists of something else is left for a person.
-func renameInViews(dir string, object *dataobject.Object, old, name string) (changed, problems []string, err error) {
-	uses, err := viewsUsing(dir, object)
-	if err != nil {
-		return nil, nil, err
-	}
-	for _, use := range uses {
-		updated := use.data
-		for _, source := range use.source {
-			updated = bytes.ReplaceAll(updated, []byte(`"`+source+`.current.`+old+`"`), []byte(`"`+source+`.current.`+name+`"`))
-		}
-		updated = orderProp.ReplaceAllFunc(updated, func(found []byte) []byte {
-			return regexp.MustCompile(`([",-])`+regexp.QuoteMeta(old)+`([",])`).ReplaceAll(found, []byte("${1}"+name+"${2}"))
-		})
-		rowText := []byte("{row." + old + "}")
-		if use.others && bytes.Contains(updated, rowText) {
-			problems = append(problems, fmt.Sprintf("%s has %s and lists rows of something else as well, so it was left: change the ones in this object's lists to {row.%s}", filepath.Base(use.path), rowText, name))
-		} else {
-			updated = bytes.ReplaceAll(updated, rowText, []byte("{row."+name+"}"))
-			updated = rowKeyProp.ReplaceAllFunc(updated, func(found []byte) []byte {
-				return bytes.ReplaceAll(found, []byte(`"`+old+`"`), []byte(`"`+name+`"`))
-			})
-		}
-		if !bytes.Equal(updated, use.data) {
-			if err := writeAtomic(use.path, updated); err != nil {
-				return changed, problems, err
-			}
-			changed = append(changed, filepath.Base(use.path))
-		}
-	}
-	return changed, problems, nil
 }
 
 // FieldHasData refuses to remove a field with values in the database. The values would
@@ -361,26 +271,6 @@ func (e *FieldHasData) Error() string {
 	return fmt.Sprintf("%s a value in %s, so it was not removed. Removing keeps the column and values, and the application stops showing them: pass --force for that, or copy them elsewhere first. wails3 edit data add-field brings the field back with its values", held, e.Field)
 }
 
-// FieldUse lists what would stop working if a field went from the views.
-func FieldUse(dir string, object *dataobject.Object, field dataobject.Field) ([]string, error) {
-	uses, err := viewsUsing(dir, object)
-	if err != nil {
-		return nil, err
-	}
-	spelled := dataobject.ViewName(field.Name)
-	var found []string
-	for _, use := range uses {
-		mentioned := bytes.Contains(use.data, []byte("{row."+spelled+"}"))
-		for _, source := range use.source {
-			mentioned = mentioned || bytes.Contains(use.data, []byte(`"`+source+`.current.`+spelled+`"`))
-		}
-		if mentioned {
-			found = append(found, filepath.Base(use.path))
-		}
-	}
-	return found, nil
-}
-
 // RemoveField retires a field: it leaves the struct, and its ID, column and values
 // stay. records says how many records hold a value in it, which only the database can
 // know, and is not asked for a field no view or record uses.
@@ -393,14 +283,16 @@ func RemoveField(dir, file, name string, force bool, records func(table, id stri
 	if !found {
 		return Change{}, fmt.Errorf("%s has no field %s", object.Name, name)
 	}
+	named := field.Name
+	used, err := nameUses(dir, object, aName{field.Name, field.ID}, field)
+	if err != nil {
+		return Change{}, err
+	}
+	refused, left := forcedUses(used, force)
+	if len(refused) > 0 {
+		return Change{}, &NameInUse{object.Name, field.Name, refused}
+	}
 	if !force {
-		used, err := FieldUse(dir, object, *field)
-		if err != nil {
-			return Change{}, err
-		}
-		if len(used) > 0 {
-			return Change{}, fmt.Errorf("%s uses %s, so it was not removed. Take it out of the view first, or pass --force", strings.Join(used, " and "), field.Name)
-		}
 		if records != nil {
 			count, err := records(object.Table, field.ID)
 			if err != nil {
@@ -417,7 +309,9 @@ func RemoveField(dir, file, name string, force bool, records func(table, id stri
 	if err := storeObject(dir, object); err != nil {
 		return Change{}, err
 	}
-	return finish(dir, object, false, Change{Files: []string{relativeObject(file)}})
+	change, err := finish(dir, object, false, Change{Files: []string{relativeObject(file)}})
+	change.Problems = append(leftUses(named, left), change.Problems...)
+	return change, err
 }
 
 // AddHook adds a stub for a hook to a file beside the generated struct, which is
@@ -478,33 +372,6 @@ type bind struct {
 func oneWay(source string) bind { return bind{source, "oneWay"} }
 func twoWay(source string) bind { return bind{source, "twoWay"} }
 
-// fieldControl is what edits a field in a form, or nil for a field a form cannot bind.
-func fieldControl(source string, field dataobject.Field) *scaffoldNode {
-	spelled := dataobject.ViewName(field.Name)
-	id, name := "field-"+field.ID, source+".current."+spelled
-	label := field.Label
-	if label == "" {
-		label = field.Name
-	}
-	switch field.Type {
-	case "string", "text":
-		props := map[string]any{"label": label}
-		kind := "textarea"
-		if field.Type == "string" {
-			kind = "input"
-			if field.Required {
-				props["required"] = true // a textarea has no such property yet
-			}
-		}
-		return &scaffoldNode{ID: id, Type: kind, Props: props, Bindings: map[string]bind{"value": twoWay(name)}}
-	case "bool":
-		return &scaffoldNode{ID: id, Type: "checkbox", Props: map[string]any{"label": label}, Bindings: map[string]bind{"checked": twoWay(name)}}
-	case "float64":
-		return &scaffoldNode{ID: id, Type: "slider", Props: map[string]any{"label": label}, Bindings: map[string]bind{"value": twoWay(name)}}
-	}
-	return nil
-}
-
 // firstText is the field a row shows.
 func firstText(object *dataobject.Object) dataobject.Field {
 	for _, field := range object.Fields {
@@ -515,8 +382,9 @@ func firstText(object *dataobject.Object) dataobject.Field {
 	return object.Key()
 }
 
-// scaffoldTree is a list of records beside a form for one.
-func scaffoldTree(object *dataobject.Object, source string) *scaffoldNode {
+// scaffoldTree is a list of records beside a form for one. objects are the
+// project's, whose links the form picks many records through.
+func scaffoldTree(object *dataobject.Object, source string, objects []*dataobject.Object) *scaffoldNode {
 	title := dataobject.ViewName(firstText(object).Name)
 	key := dataobject.ViewName(object.Key().Name)
 	row := &scaffoldNode{ID: "row-title", Type: "text", Props: map[string]any{"text": "{row." + title + "}"}}
@@ -529,10 +397,20 @@ func scaffoldTree(object *dataobject.Object, source string) *scaffoldNode {
 	}}
 	sidebar := &scaffoldNode{ID: "records-pane", Type: "column", Props: map[string]any{"gap": "0px"}, Style: map[string]any{"width": "280px"}, Children: []*scaffoldNode{header, list}}
 	form := &scaffoldNode{ID: "record", Type: "form", Props: map[string]any{"gap": "12px", "padding": "16px"}, Style: map[string]any{"flex-grow": "1"}, Events: map[string]any{"submit": source + ".save"}}
+	fills := fillsItself(object)
 	for _, field := range object.Fields {
-		if control := fieldControl(source, field); control != nil && !field.Key {
+		if control := fieldControl(source, field); control != nil && !field.Key && !fills[field.ID] {
 			form.Children = append(form.Children, control)
 		}
+	}
+	for _, link := range dataobject.Links(objects, object.File) {
+		var picked *dataobject.Object
+		for _, other := range objects {
+			if other.File == link.Picked {
+				picked = other
+			}
+		}
+		form.Children = append(form.Children, pickManyControl(source, link, picked))
 	}
 	form.Children = append(form.Children, &scaffoldNode{ID: "record-actions", Type: "row", Props: map[string]any{"gap": "8px"}, Children: []*scaffoldNode{
 		{ID: "save-record", Type: "button", Props: map[string]any{"label": "Save", "buttonType": "submit"}},
@@ -563,11 +441,15 @@ func Scaffold(dir, file, view string, replace bool) (Change, error) {
 	if _, err := os.Stat(path); err == nil && !replace {
 		return Change{}, fmt.Errorf("%s already exists. Pass --replace to write over it", filepath.Base(path))
 	}
+	objects, err := readObjects(dir)
+	if err != nil {
+		return Change{}, err
+	}
 	title := upperFirst(view)
 	document := map[string]any{"version": 1, "requires": []string{"wails.native-views/1"}, "name": title,
 		"theme": map[string]any{"family": "borealis", "mode": "system"},
 		"windows": []any{map[string]any{"id": "main", "name": title, "title": title, "width": 860, "height": 560,
-			"root": scaffoldTree(object, source)}}}
+			"root": scaffoldTree(object, source, objects)}}}
 	var out bytes.Buffer
 	encoder := json.NewEncoder(&out)
 	encoder.SetEscapeHTML(false)

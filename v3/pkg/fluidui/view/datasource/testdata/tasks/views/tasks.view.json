@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "name": "Tasks",
+  "requires": [
+    "wails.native-views/1"
+  ],
+  "theme": {
+    "family": "borealis",
+    "mode": "system"
+  },
+  "windows": [
+    {
+      "id": "main",
+      "name": "Tasks",
+      "title": "Tasks",
+      "width": 720,
+      "height": 640,
+      "root": {
+        "id": "content",
+        "type": "page",
+        "props": {
+          "gap": "16px",
+          "padding": "24px",
+          "scroll": true
+        },
+        "children": [
+          {
+            "id": "tasks",
+            "type": "data-source",
+            "props": {
+              "object": "task",
+              "name": "tasks",
+              "order": "title"
+            }
+          },
+          {
+            "id": "history",
+            "type": "data-source",
+            "props": {
+              "object": "history",
+              "name": "history",
+              "order": "note"
+            }
+          },
+          {
+            "id": "title",
+            "type": "heading",
+            "props": {
+              "level": 2,
+              "text": "Tasks"
+            }
+          },
+          {
+            "id": "tasks_table",
+            "type": "table",
+            "props": {
+              "columns": [
+                "Title",
+                "Stage",
+                "Finished"
+              ],
+              "rowKey": "id"
+            },
+            "bindings": {
+              "rows": {
+                "source": "tasks.rows",
+                "mode": "oneWay"
+              },
+              "selected": {
+                "source": "tasks.current",
+                "mode": "twoWay"
+              }
+            }
+          },
+          {
+            "id": "edit_task",
+            "type": "form",
+            "events": {
+              "submit": "tasks.save"
+            },
+            "children": [
+              {
+                "id": "task_title",
+                "type": "input",
+                "props": {
+                  "label": "Title"
+                },
+                "bindings": {
+                  "value": {
+                    "source": "tasks.current.title",
+                    "mode": "twoWay"
+                  }
+                }
+              },
+              {
+                "id": "done",
+                "type": "checkbox",
+                "props": {
+                  "label": "Done"
+                },
+                "bindings": {
+                  "checked": {
+                    "source": "tasks.current.done",
+                    "mode": "twoWay"
+                  }
+                }
+              },
+              {
+                "id": "save",
+                "type": "button",
+                "props": {
+                  "label": "Save",
+                  "buttonType": "submit"
+                }
+              }
+            ]
+          },
+          {
+            "id": "new_task",
+            "type": "button",
+            "props": {
+              "label": "New task"
+            },
+            "events": {
+              "click": "tasks.new"
+            }
+          },
+          {
+            "id": "history_table",
+            "type": "table",
+            "props": {
+              "columns": [
+                "Note"
+              ]
+            },
+            "bindings": {
+              "rows": {
+                "source": "history.rows",
+                "mode": "oneWay"
+              }
+            }
+          },
+          {
+            "id": "toasts",
+            "type": "toaster"
+          }
+        ]
+      }
+    }
+  ]
+}

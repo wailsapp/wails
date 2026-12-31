@@ -1,0 +1,11 @@
+name: Contacts
+shortname: demo-contacts
+title: Contacts
+author: Wails
+description: An address book with a searchable table and a form beside it. Comes with sample contacts in a data file, and shows a data object with choices, checks and a rule, and a table and form that need no Go.
+helpurl: https://v3.wails.io/experimental/fluidui/
+version: v0.0.1
+wailsVersion: 3
+native: true
+example: true
+preview: views/contacts.view.json

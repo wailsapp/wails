@@ -81,3 +81,28 @@ func TestNearestWords(t *testing.T) {
 		}
 	}
 }
+
+// A name that is not one is answered with the names near it: what other toolkits call
+// a thing, then typos, then names it contains or that contain it.
+func TestNearestNamesFindAliasesTyposAndWords(t *testing.T) {
+	types := []string{"button", "input", "text", "textarea", "date", "dialog", "radio-group", "select"}
+	aliases := map[string]string{"textbox": "input", "modal": "dialog", "date-picker": "date", "missing": "nowhere"}
+	for name, want := range map[string]string{
+		"date-picker": "; did you mean date?",
+		"textbox":     "; did you mean input or text?",
+		"buton":       "; did you mean button?",
+		"modal":       "; did you mean dialog?",
+		"radio":       "; did you mean radio-group?",
+		"Date_Picker": "; did you mean date?",
+		"missing":     "",
+		"zzzz":        "",
+		"button":      "",
+	} {
+		if got := DidYouMeanAny(NearestNames(name, types, aliases)); got != want {
+			t.Errorf("%s: %q, want %q", name, got, want)
+		}
+	}
+	if got := NearestNames("text", []string{"text", "textarea", "texts", "context", "tex"}, nil); len(got) != 3 {
+		t.Errorf("no more than three names are offered: %q", got)
+	}
+}

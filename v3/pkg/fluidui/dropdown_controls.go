@@ -58,6 +58,9 @@ func (r *Renderer) dropdownItem(b Rect, option SelectOption, s State, style icon
 		if option.Shortcut != "" {
 			right -= r.menuShortcut(Rect{x, b.Y, max(0, right-x), b.H}, option.Shortcut, max(1, style.fontSize-2)) + 16
 		}
+		if option.Detail != "" {
+			right -= r.menuDetail(Rect{x, b.Y, max(0, right-x), b.H}, option, style) // menu_detail.go
+		}
 		icons := r.menuIcons(option)
 		label := Rect{x, b.Y, max(0, right-x), b.H}
 		r.clip(label, 0, func() { r.iconLabel(label, option.Label, icons, style, fg) })

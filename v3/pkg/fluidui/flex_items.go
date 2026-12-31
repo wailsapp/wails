@@ -224,7 +224,7 @@ func (ui *UI) flexItems(w *Widget, main, cross float64) []*flexItem {
 		if child.Kind == AccordionKind && child.Checked && child.Content != "" {
 			itemStyle.Margin.Bottom += 64
 		}
-		if ui.skipLayout(child) || itemStyle.Position == Absolute || isOverlay(child) {
+		if ui.skipFlexItem(child) || itemStyle.Position == Absolute || isOverlay(child) {
 			continue
 		}
 		margin := flexMargins(itemStyle, row, reversed(s.Direction), s.Wrap == WrapReverse)
@@ -272,6 +272,9 @@ func (ui *UI) flexItems(w *Widget, main, cross float64) []*flexItem {
 		item := ui.nextFlexItem()
 		*item = flexItem{widget: child, style: itemStyle, margin: margin, base: max(0, base), main: clamp(base, low, high), cross: dimensionLimit(naturalCross, minCross, maxCross, cross), min: low, max: high, crossDefined: crossDefined, keepsCross: control.keepsCross(row, itemStyle)}
 		items = append(items, item)
+	}
+	if row {
+		items = ui.fitColumns(w, s, items, main) // table_columns.go
 	}
 	return items
 }

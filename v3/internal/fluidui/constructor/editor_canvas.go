@@ -2,12 +2,16 @@ package constructor
 
 import (
 	"fmt"
-	"github.com/wailsapp/wails/v3/internal/fluidui/viewdoc"
-	"github.com/wailsapp/wails/v3/pkg/fluidui"
 	"image/color"
 	"math"
+	"os"
+	"path/filepath"
 	"slices"
 	"strings"
+
+	"github.com/wailsapp/wails/v3/internal/datalogic"
+	"github.com/wailsapp/wails/v3/internal/fluidui/viewdoc"
+	"github.com/wailsapp/wails/v3/pkg/fluidui"
 )
 
 type dropIntent struct {
@@ -142,6 +146,17 @@ func (e *Editor) buildCanvas() error {
 	window = e.componentShown(window)
 	options := e.designOptions(&canvasTheme)
 	options.Design = !e.Preview
+	options.BoundRows = e.previewRows(window)
+	options.Waiting = e.previewWaiting(window)
+	options.BoundFormats = e.previewFormats(window)
+	options.BoundLists = e.previewLists(window)
+	options.Expressions = datalogic.Expressions{} // a table's where, highlight and row buttons
+	e.previewForms = nil
+	e.previewOptions(e.previewData(window), window, &options)
+	options.Remembered = e.previewRememberedValues() // editor_conditions.go
+	options.View = e.conditionView()                 // editor_conditions.go
+	controls := e.previewControls()
+	e.dropRememberedControls(controls, window) // editor_conditions.go
 	defs, issues, err := viewdoc.BuildWidgetsWithOptions(window, canvasWindow, options)
 	if err != nil {
 		return err
@@ -154,9 +169,20 @@ func (e *Editor) buildCanvas() error {
 	}
 	e.syncCanvasMode()
 	e.placeOnCanvas(root)
-	if err := e.installCanvas(defs); err != nil {
-		return err
+	inputs := e.canvasInputs(window, options)
+	whole := e.updateCanvasInPlace(window, defs, inputs) // editor_canvas_in_place.go
+	inPlace := whole == ""
+	if !inPlace {
+		e.canvasBuilt = nil
+		if err := e.installCanvas(defs); err != nil {
+			return err
+		}
 	}
+	e.canvasBuilt = &canvasBuild{root: window.Root, inputs: inputs, defs: defs, whole: whole}
+	if e.Preview {
+		e.restorePreviewControls(controls, window)
+	}
+	e.mountPreviewConditions(window, options.BoundRows) // editor_conditions.go
 
 	// What is wrong with a value is shown beside the field, and this is when it is known.
 	e.inspectorDirty = e.inspectorDirty || !slices.Equal(e.Issues, issues)
@@ -192,7 +218,16 @@ func (e *Editor) buildCanvas() error {
 		e.revealNode(e.Document.Selected)
 		e.revealLaidOut = true // something new has no place to go to until it is laid out
 	}
-	return e.mountCanvasHits()
+	if inPlace {
+		// The components are where they were, so the hits are the ones they had. Tick
+		// puts them over the components when it has laid them out.
+		return nil
+	}
+	if err := e.mountCanvasHits(); err != nil {
+		e.canvasBuilt = nil
+		return err
+	}
+	return nil
 }
 
 // canvasTheme is the project's look with its settings applied. lookSkin tells the
@@ -205,6 +240,43 @@ func (e *Editor) canvasTheme() fluidui.Theme {
 		}
 	}
 	return theme
+}
+
+// previewRows are the samples of the data files beside a view, which its tables and
+// lists bound to a data-source show on the canvas and in Preview. They are worked out
+// by the code a running application uses for its own rows, computed values included.
+func (e *Editor) previewRows(window *viewdoc.Window) map[string][]map[string]string {
+	if !viewdoc.IsViewFile(e.Path) || window == nil {
+		return nil
+	}
+	return datalogic.PreviewRows(os.DirFS(filepath.Dir(e.Path)), ".", window.Root)
+}
+
+// previewWaiting is what the canvas's tables and lists say in place of rows that
+// follow a record nothing has chosen, which nothing is on the canvas.
+func (e *Editor) previewWaiting(window *viewdoc.Window) map[string]string {
+	if !viewdoc.IsViewFile(e.Path) || window == nil {
+		return nil
+	}
+	return datalogic.PreviewWaiting(os.DirFS(filepath.Dir(e.Path)), ".", window.Root)
+}
+
+// previewFormats are the formats of the fields of the data files beside a view, money
+// and the locale's numbers, which its tables, stats and charts show them in.
+func (e *Editor) previewFormats(window *viewdoc.Window) map[string]map[string]viewdoc.CellFormat {
+	if !viewdoc.IsViewFile(e.Path) || window == nil {
+		return nil
+	}
+	return datalogic.PreviewFormats(os.DirFS(filepath.Dir(e.Path)), ".", window.Root)
+}
+
+// previewLists are the choices of the fields of the data files beside a view, which
+// its selects bound to them show on the canvas and in Preview.
+func (e *Editor) previewLists(window *viewdoc.Window) map[string][]string {
+	if !viewdoc.IsViewFile(e.Path) || window == nil {
+		return nil
+	}
+	return datalogic.PreviewChoices(os.DirFS(filepath.Dir(e.Path)), ".", window.Root)
 }
 
 // designOptions compiles a design as the canvas does, in theme.
@@ -798,17 +870,16 @@ func (e *Editor) installCanvas(defs []*fluidui.Widget) error {
 	} else if err := e.UI.Replace(e.canvasRoot, defs...); err != nil {
 		return err
 	}
+	// The hits and what sits over them go together: one at a time, each removal looks
+	// at every widget of the editor.
+	gone := make([]string, 0, len(e.hits)+len(e.overlays))
 	for _, h := range e.hits {
-		if err := e.UI.Remove(h.ID); err != nil {
-			return err
-		}
+		gone = append(gone, h.ID)
 	}
-	e.hits = nil
-	for _, id := range e.overlays {
-		if err := e.UI.Remove(id); err != nil {
-			return err
-		}
+	gone = append(gone, e.overlays...)
+	if err := e.UI.RemoveAll(gone...); err != nil {
+		return err
 	}
-	e.overlays = nil
+	e.hits, e.overlays = nil, nil
 	return nil
 }

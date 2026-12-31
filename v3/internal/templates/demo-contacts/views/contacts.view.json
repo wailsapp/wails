@@ -1,0 +1,270 @@
+{
+  "version": 1,
+  "name": "Contacts",
+  "requires": [
+    "wails.native-views/1"
+  ],
+  "theme": {
+    "family": "borealis",
+    "mode": "system"
+  },
+  "windows": [
+    {
+      "id": "main",
+      "name": "Contacts",
+      "title": "Contacts",
+      "width": 1080,
+      "height": 700,
+      "root": {
+        "id": "content",
+        "type": "page",
+        "props": {
+          "gap": "16px",
+          "padding": "24px",
+          "scroll": true
+        },
+        "children": [
+          {
+            "id": "contacts",
+            "type": "data-source",
+            "props": {
+              "name": "contacts",
+              "object": "contact",
+              "order": "name"
+            }
+          },
+          {
+            "id": "title",
+            "type": "heading",
+            "props": {
+              "level": 1,
+              "text": "Contacts"
+            }
+          },
+          {
+            "id": "body",
+            "type": "row",
+            "props": {
+              "align": "start",
+              "gap": "24px"
+            },
+            "children": [
+              {
+                "id": "list",
+                "type": "column",
+                "props": {
+                  "gap": "12px"
+                },
+                "style": {
+                  "flex": "1 1 0"
+                },
+                "children": [
+                  {
+                    "id": "find",
+                    "type": "input",
+                    "props": {
+                      "label": "Search",
+                      "placeholder": "Name, company or group"
+                    }
+                  },
+                  {
+                    "id": "people",
+                    "type": "table",
+                    "props": {
+                      "columns": [
+                        "Name",
+                        "Company",
+                        "Group",
+                        "Phone"
+                      ],
+                      "emptyText": "No contacts match your search.",
+                      "highlight": [
+                        {
+                          "label": "Favourite",
+                          "tone": "success",
+                          "where": "favourite"
+                        }
+                      ],
+                      "rowEdit": true,
+                      "searchBox": "find",
+                      "sortBy": "name"
+                    },
+                    "bindings": {
+                      "rows": {
+                        "source": "contacts.rows",
+                        "mode": "oneWay"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "details",
+                "type": "card",
+                "props": {
+                  "description": "Edit a contact, or start a new one.",
+                  "title": "Details"
+                },
+                "style": {
+                  "width": "340px"
+                },
+                "children": [
+                  {
+                    "id": "contact_form",
+                    "type": "form",
+                    "events": {
+                      "submit": "contacts.save"
+                    },
+                    "children": [
+                      {
+                        "id": "name",
+                        "type": "input",
+                        "props": {
+                          "label": "Name",
+                          "required": true
+                        },
+                        "bindings": {
+                          "value": {
+                            "source": "contacts.current.name",
+                            "mode": "twoWay"
+                          }
+                        }
+                      },
+                      {
+                        "id": "email",
+                        "type": "input",
+                        "props": {
+                          "inputType": "email",
+                          "label": "Email"
+                        },
+                        "bindings": {
+                          "value": {
+                            "source": "contacts.current.email",
+                            "mode": "twoWay"
+                          }
+                        }
+                      },
+                      {
+                        "id": "phone",
+                        "type": "input",
+                        "props": {
+                          "inputType": "tel",
+                          "label": "Phone"
+                        },
+                        "bindings": {
+                          "value": {
+                            "source": "contacts.current.phone",
+                            "mode": "twoWay"
+                          }
+                        }
+                      },
+                      {
+                        "id": "company",
+                        "type": "input",
+                        "props": {
+                          "label": "Company"
+                        },
+                        "bindings": {
+                          "value": {
+                            "source": "contacts.current.company",
+                            "mode": "twoWay"
+                          }
+                        }
+                      },
+                      {
+                        "id": "group",
+                        "type": "select",
+                        "props": {
+                          "label": "Group"
+                        },
+                        "bindings": {
+                          "items": {
+                            "source": "contacts.choices.group",
+                            "mode": "oneWay"
+                          },
+                          "value": {
+                            "source": "contacts.current.group",
+                            "mode": "twoWay"
+                          }
+                        }
+                      },
+                      {
+                        "id": "favourite",
+                        "type": "checkbox",
+                        "props": {
+                          "label": "Favourite"
+                        },
+                        "bindings": {
+                          "checked": {
+                            "source": "contacts.current.favourite",
+                            "mode": "twoWay"
+                          }
+                        }
+                      },
+                      {
+                        "id": "notes",
+                        "type": "textarea",
+                        "props": {
+                          "label": "Notes"
+                        },
+                        "bindings": {
+                          "value": {
+                            "source": "contacts.current.notes",
+                            "mode": "twoWay"
+                          }
+                        }
+                      },
+                      {
+                        "id": "actions",
+                        "type": "row",
+                        "props": {
+                          "gap": "8px"
+                        },
+                        "children": [
+                          {
+                            "id": "save",
+                            "type": "button",
+                            "props": {
+                              "buttonType": "submit",
+                              "label": "Save"
+                            }
+                          },
+                          {
+                            "id": "new",
+                            "type": "button",
+                            "props": {
+                              "label": "New contact",
+                              "variant": "outline"
+                            },
+                            "events": {
+                              "click": "contacts.new"
+                            }
+                          },
+                          {
+                            "id": "delete",
+                            "type": "button",
+                            "props": {
+                              "label": "Delete",
+                              "variant": "ghost"
+                            },
+                            "events": {
+                              "click": "contacts.delete"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "toasts",
+            "type": "toaster"
+          }
+        ]
+      }
+    }
+  ]
+}

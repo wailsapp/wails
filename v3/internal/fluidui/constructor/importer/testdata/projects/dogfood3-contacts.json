@@ -1,0 +1,317 @@
+{
+  "config": {
+    "productIdentifier": "com.example.contacts",
+    "productName": "Contacts",
+    "version": "1.0.0"
+  },
+  "database": {
+    "tables": [
+      {
+        "columns": [
+          {
+            "name": "name",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "name": "email",
+            "type": "text"
+          },
+          {
+            "name": "phone",
+            "type": "text"
+          },
+          {
+            "name": "company",
+            "type": "text"
+          }
+        ],
+        "id": "contacts",
+        "sampleRows": [
+          {
+            "name": "Ada Lovelace",
+            "email": "ada@example.com",
+            "phone": "555-0101",
+            "company": "Analytical Engines"
+          },
+          {
+            "name": "Grace Hopper",
+            "email": "grace@example.com",
+            "phone": "555-0102",
+            "company": "US Navy"
+          },
+          {
+            "name": "Alan Turing",
+            "email": "alan@example.com",
+            "phone": "555-0103",
+            "company": "Bletchley Park"
+          }
+        ]
+      }
+    ]
+  },
+  "events": [
+    {
+      "name": "contact:new",
+      "source": "declared"
+    }
+  ],
+  "menus": [
+    {
+      "id": "file",
+      "name": "File",
+      "items": [
+        {
+          "id": "file-new",
+          "type": "item",
+          "label": "New contact",
+          "accelerator": "CmdOrCtrl+N",
+          "event": "contact:new"
+        },
+        {
+          "type": "separator"
+        },
+        {
+          "type": "role",
+          "role": "quit"
+        }
+      ]
+    }
+  ],
+  "name": "Blank",
+  "rules": [
+    {
+      "actions": [
+        {
+          "params": {
+            "node": "heading_1",
+            "value": "${event.row.name}"
+          },
+          "type": "element.setText"
+        },
+        {
+          "params": {
+            "rowId": "${event.rowId}",
+            "target": "database-form_1"
+          },
+          "type": "details.show"
+        }
+      ],
+      "enabled": true,
+      "id": "rule-1",
+      "name": "Show the chosen contact",
+      "trigger": {
+        "params": {
+          "dom": "change",
+          "node": "list_1"
+        },
+        "type": "element"
+      }
+    },
+    {
+      "actions": [
+        {
+          "params": {
+            "name": "contact:new"
+          },
+          "type": "event.emit"
+        }
+      ],
+      "enabled": true,
+      "id": "rule-2",
+      "name": "New contact button",
+      "trigger": {
+        "params": {
+          "dom": "click",
+          "node": "button_1"
+        },
+        "type": "element"
+      }
+    },
+    {
+      "actions": [
+        {
+          "params": {
+            "node": "heading_1",
+            "value": "New contact"
+          },
+          "type": "element.setText"
+        }
+      ],
+      "enabled": true,
+      "id": "rule-3",
+      "name": "New contact",
+      "trigger": {
+        "params": {
+          "name": "contact:new"
+        },
+        "type": "event"
+      }
+    }
+  ],
+  "services": [],
+  "theme": {
+    "accent": "#5268e8",
+    "radius": 8
+  },
+  "version": 1,
+  "windows": [
+    {
+      "centered": true,
+      "height": 640,
+      "id": "main",
+      "kind": "main",
+      "main": true,
+      "name": "Contacts",
+      "resizable": true,
+      "root": {
+        "children": [
+          {
+            "id": "heading",
+            "name": "Heading",
+            "props": {
+              "level": 1,
+              "size": "2",
+              "text": "Contacts"
+            },
+            "type": "heading"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "id": "label_1",
+                    "name": "Label",
+                    "props": {
+                      "for": "search_1",
+                      "text": "Search contacts"
+                    },
+                    "type": "label"
+                  },
+                  {
+                    "id": "search_1",
+                    "name": "Search",
+                    "props": {
+                      "autofocus": false,
+                      "clearable": true,
+                      "disabled": false,
+                      "placeholder": "Search contacts"
+                    },
+                    "type": "search"
+                  },
+                  {
+                    "id": "list_1",
+                    "name": "Contacts list",
+                    "props": {
+                      "dividers": true,
+                      "emptyText": "Nothing here yet",
+                      "filterOp": "equals",
+                      "heading": "Contacts",
+                      "itemColumn": "name",
+                      "ordered": false,
+                      "rowLimit": 0,
+                      "searchBox": "search_1",
+                      "selectable": true,
+                      "sortBy": "name",
+                      "sortDesc": false,
+                      "source": "contacts"
+                    },
+                    "type": "list"
+                  },
+                  {
+                    "id": "button_1",
+                    "name": "New contact button",
+                    "props": {
+                      "buttonType": "button",
+                      "disabled": false,
+                      "fullWidth": false,
+                      "icon": "plus",
+                      "label": "New contact",
+                      "size": "md",
+                      "variant": "outline"
+                    },
+                    "type": "button"
+                  }
+                ],
+                "id": "column_1",
+                "name": "Column",
+                "props": {
+                  "align": "stretch",
+                  "gap": "12px",
+                  "justify": "start",
+                  "padding": "0",
+                  "wrap": false
+                },
+                "style": {
+                  "width": "300px"
+                },
+                "type": "column"
+              },
+              {
+                "children": [
+                  {
+                    "id": "heading_1",
+                    "name": "Heading 2",
+                    "props": {
+                      "align": "left",
+                      "level": 2,
+                      "text": "Choose a contact"
+                    },
+                    "type": "heading"
+                  },
+                  {
+                    "id": "database-form_1",
+                    "name": "Contacts form",
+                    "props": {
+                      "gap": "12px",
+                      "hideSelfFilling": true,
+                      "prefill": true,
+                      "source": "contacts",
+                      "submitLabel": "Add contact",
+                      "title": "",
+                      "updateLabel": "Save changes"
+                    },
+                    "type": "database-form"
+                  }
+                ],
+                "id": "column_2",
+                "name": "Column 2",
+                "props": {
+                  "align": "stretch",
+                  "gap": "12px",
+                  "justify": "start",
+                  "padding": "0",
+                  "wrap": false
+                },
+                "style": {
+                  "flex": "1"
+                },
+                "type": "column"
+              }
+            ],
+            "id": "row_1",
+            "name": "Row",
+            "props": {
+              "align": "start",
+              "gap": "24px",
+              "justify": "start",
+              "padding": "0",
+              "wrap": false
+            },
+            "type": "row"
+          }
+        ],
+        "id": "page",
+        "name": "Page",
+        "props": {
+          "gap": "16px",
+          "padding": "32px"
+        },
+        "type": "page"
+      },
+      "title": "Contacts",
+      "width": 960
+    }
+  ]
+}

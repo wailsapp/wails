@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "name": "Campaign",
+  "table": "campaigns",
+  "fields": [
+    {
+      "id": "id",
+      "name": "ID",
+      "type": "int",
+      "key": true
+    },
+    {
+      "id": "name",
+      "name": "Name",
+      "type": "string",
+      "required": true
+    },
+    {
+      "id": "target",
+      "name": "Target",
+      "type": "money",
+      "required": true,
+      "currency": "GBP",
+      "min": 0
+    },
+    {
+      "id": "ends_on",
+      "name": "EndsOn",
+      "type": "time"
+    }
+  ],
+  "computed": [
+    {
+      "id": "raised",
+      "name": "Raised",
+      "expr": "sum(donations.amount)"
+    },
+    {
+      "id": "percent_of_target",
+      "name": "PercentOfTarget",
+      "label": "% of target",
+      "expr": "raised / target"
+    },
+    {
+      "id": "gift_aid",
+      "name": "GiftAid",
+      "expr": "sum(donations.amount where gift_aid_eligible) * 0.25"
+    }
+  ],
+  "samples": [
+    {
+      "ends_on": "2026-03-31",
+      "id": 1,
+      "name": "Winter Shelter Appeal",
+      "target": 5000
+    },
+    {
+      "ends_on": "2026-06-30",
+      "id": 2,
+      "name": "Clean Water Wells",
+      "target": 12000
+    },
+    {
+      "ends_on": "2026-02-28",
+      "id": 3,
+      "name": "Library Books",
+      "target": 2000
+    }
+  ]
+}

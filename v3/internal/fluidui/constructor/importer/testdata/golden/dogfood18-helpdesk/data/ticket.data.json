@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "name": "Ticket",
+  "table": "tickets",
+  "fields": [
+    {
+      "id": "id",
+      "name": "ID",
+      "type": "int",
+      "key": true
+    },
+    {
+      "id": "subject",
+      "name": "Subject",
+      "type": "string",
+      "required": true
+    },
+    {
+      "id": "customer",
+      "name": "Customer",
+      "type": "int",
+      "references": "customer",
+      "required": true
+    },
+    {
+      "id": "agent",
+      "name": "Agent",
+      "type": "int",
+      "references": "support-agent"
+    },
+    {
+      "id": "priority",
+      "name": "Priority",
+      "type": "int",
+      "references": "priority",
+      "required": true
+    },
+    {
+      "id": "status",
+      "name": "Status",
+      "type": "string",
+      "choices": [
+        "New",
+        "Open",
+        "Waiting",
+        "Resolved",
+        "Closed"
+      ],
+      "default": "New"
+    },
+    {
+      "id": "created_at",
+      "name": "CreatedAt",
+      "type": "time",
+      "default": "now"
+    },
+    {
+      "id": "first_response_at",
+      "name": "FirstResponseAt",
+      "type": "time"
+    },
+    {
+      "id": "reopened_count",
+      "name": "ReopenedCount",
+      "type": "int",
+      "default": "0",
+      "min": 0
+    }
+  ],
+  "computed": [
+    {
+      "id": "first_response_due",
+      "name": "FirstResponseDue",
+      "expr": "add_hours(created_at, priority.sla_hours)"
+    },
+    {
+      "id": "breached",
+      "name": "Breached",
+      "label": "SLA breached",
+      "expr": "if(first_response_at, hours(created_at, first_response_at) > priority.sla_hours, hours(created_at, now.datetime) > priority.sla_hours)"
+    }
+  ],
+  "samples": [
+    {
+      "agent": 1,
+      "created_at": "2026-03-18 07:00",
+      "customer": 1,
+      "id": 1,
+      "priority": 1,
+      "reopened_count": 0,
+      "status": "Open",
+      "subject": "VPN drops every hour"
+    },
+    {
+      "agent": 2,
+      "created_at": "2026-03-18 09:00",
+      "customer": 2,
+      "id": 2,
+      "priority": 3,
+      "reopened_count": 0,
+      "status": "New",
+      "subject": "Printer offline"
+    },
+    {
+      "agent": 3,
+      "created_at": "2026-03-17 14:00",
+      "customer": 3,
+      "first_response_at": "2026-03-17 15:00",
+      "id": 3,
+      "priority": 2,
+      "reopened_count": 0,
+      "status": "Resolved",
+      "subject": "Password reset"
+    },
+    {
+      "agent": 1,
+      "created_at": "2026-03-17 09:00",
+      "customer": 1,
+      "first_response_at": "2026-03-17 15:30",
+      "id": 4,
+      "priority": 2,
+      "reopened_count": 0,
+      "status": "Waiting",
+      "subject": "Email bounces"
+    },
+    {
+      "created_at": "2026-03-18 08:00",
+      "customer": 2,
+      "id": 5,
+      "priority": 4,
+      "reopened_count": 0,
+      "status": "New",
+      "subject": "New laptop setup"
+    },
+    {
+      "agent": 2,
+      "created_at": "2026-03-16 10:00",
+      "customer": 3,
+      "first_response_at": "2026-03-16 10:45",
+      "id": 6,
+      "priority": 1,
+      "reopened_count": 1,
+      "status": "Open",
+      "subject": "Invoice portal error"
+    },
+    {
+      "agent": 3,
+      "created_at": "2026-03-10 09:00",
+      "customer": 1,
+      "first_response_at": "2026-03-10 11:00",
+      "id": 7,
+      "priority": 3,
+      "reopened_count": 2,
+      "status": "Closed",
+      "subject": "Shared drive slow"
+    }
+  ]
+}

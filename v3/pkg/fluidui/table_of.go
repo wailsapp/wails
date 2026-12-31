@@ -62,7 +62,7 @@ func idTableOf[T any](id string, rows Ref[[]T]) ListElement[T] {
 		return ListElement[T]{failedElement(id, err), list}
 	}
 	table := &sortedTable[T]{list: list, columns: columns, column: -1}
-	list.row, list.arrange, list.label = table.row, table.arrange, table.label
+	list.row, list.arrange, list.label, list.fit = table.row, table.arrange, table.label, table.fitColumns
 	list.pool = newRowPool(id+"::body", list, rowPoolOptions{part: PartTableRow, role: AccessibilityTable, rowRole: AccessibilityRow, separator: true})
 	root := idFlexColumn(id).Width(Percent(100)).Grow(1).Basis(Px(0)).MinHeight(Px(0))
 	list.pool.outer = root.Widget
@@ -77,6 +77,19 @@ type sortedTable[T any] struct {
 	column     int // sorted by, or -1
 	descending bool
 	headings   []*Widget
+	// FitColumns: the table's Columns, and its heading cells.
+	fit       *Columns
+	sizing    []ColumnSizing
+	headCells []*Widget
+	texts     tableTexts
+}
+
+// tableTexts holds the cells' texts of the rows a table was last given, for
+// Columns to measure the rows it has not made yet.
+type tableTexts struct {
+	rows    uintptr
+	count   int
+	columns [][]string
 }
 
 func tableColumns[T any](rows Ref[[]T]) ([]tableColumn, error) {
@@ -148,6 +161,7 @@ func (t *sortedTable[T]) header(id string) Element {
 		heading.Widget.Tooltip = "Sort by " + column.label
 		t.headings = append(t.headings, heading.Widget)
 		cells[i] = idFlexRow(id+"::heading-cell-"+strconv.Itoa(i), heading).Grow(1).Basis(Px(0)).MinWidth(Px(0))
+		t.headCells = append(t.headCells, cells[i].Widget)
 		if column.right {
 			cells[i].Widget.Flex.Justify = JustifyEnd
 		}
@@ -193,14 +207,123 @@ func (t *sortedTable[T]) row(value T) Element {
 		}
 		id := strconv.Itoa(i)
 		cell := idNewFlex("cell-"+id, FlexStyle{Direction: Row, Grow: 1, Basis: Px(0), MinWidth: Px(0), Padding: Edges{tableCellPaddingY, tableCellPaddingX, tableCellPaddingY, tableCellPaddingX}},
-			idNewText("text-"+id, text, TextProps{Truncate: true}))
+			idNewText("text-"+id, text, TextProps{Truncate: t.fit == nil || t.truncates(i)}))
 		cell.Widget.Accessibility = &AccessibilityOptions{Role: AccessibilityCell}
 		if column.right {
 			cell.Widget.Flex.Justify = JustifyEnd
 		}
+		if t.fit != nil {
+			cell = cell.Column(t.fit, i)
+		}
 		cells[i] = cell
 	}
+	if t.fit != nil && t.folds() {
+		cells = append(cells, t.moreMenu())
+	}
 	return idFlexRow("row", cells...).Width(Percent(100))
+}
+
+// fitColumns is FitColumns on a table: its heading cells, and the rows it makes
+// from now on, are cells of one Columns.
+func (t *sortedTable[T]) fitColumns(root Element, sizing []ColumnSizing) {
+	t.sizing = append([]ColumnSizing(nil), sizing...)
+	t.fit = NewColumns(t.sizing...)
+	t.fit.values = t.columnTexts
+	for i, cell := range t.headCells {
+		Element{Widget: cell}.Column(t.fit, i)
+	}
+	if t.folds() && len(root.Children) > 0 {
+		header := &root.Children[0]
+		header.Children = append(header.Children, t.foldCount(header.Widget.ID))
+	}
+}
+
+func (t *sortedTable[T]) sizingOf(column int) ColumnSizing {
+	if column < len(t.sizing) {
+		return t.sizing[column]
+	}
+	return ColumnSizing{}
+}
+
+// truncates reports a column whose values end in "…" rather than wrap.
+func (t *sortedTable[T]) truncates(column int) bool {
+	s := t.sizingOf(column)
+	return s.Words <= 1 && s.Yield == 0 && !s.BreakAfterComma
+}
+
+func (t *sortedTable[T]) folds() bool {
+	return slices.ContainsFunc(t.sizing, func(s ColumnSizing) bool { return s.Fold > 0 })
+}
+
+// foldCount is the heading's count of its folded columns, "+2", which names them.
+func (t *sortedTable[T]) foldCount(header string) Element {
+	count := idButton(header+"::folded", "").Variant(Ghost).Width(Px(48)).FoldMenu()
+	count.Widget.columnRole.onFold = func(ui *UI, _, count *Widget, folded []int) {
+		var headings []string
+		for _, i := range folded {
+			if i < len(t.columns) {
+				headings = append(headings, t.columns[i].label)
+			}
+		}
+		count.Text = "+" + strconv.Itoa(len(folded))
+		name := foldedSummary(headings)
+		count.Tooltip = name
+		count.Accessibility = &AccessibilityOptions{Label: &name}
+	}
+	return count
+}
+
+// moreMenu is a row's menu of the values its folded columns hold.
+func (t *sortedTable[T]) moreMenu() Element {
+	menu := idNewDropdownMenu("more", "⋯", DropdownMenuProps{Variant: Ghost}).Width(Px(48))
+	menu.Widget.Tooltip = "More columns"
+	menu = menu.FoldMenu()
+	menu.Widget.columnRole.onFold = func(ui *UI, row, menu *Widget, folded []int) {
+		options := make([]SelectOption, 0, len(folded))
+		for _, i := range folded {
+			value := ""
+			for _, cell := range ui.children(row.ID) {
+				if role := cell.columnRole; role != nil && role.columns == t.fit && role.index == i {
+					if leaf := ui.cellText(cell); leaf != nil {
+						value = leaf.Text
+					}
+				}
+			}
+			label := ""
+			if i < len(t.columns) {
+				label = t.columns[i].label
+			}
+			options = append(options, SelectOption{Value: strconv.Itoa(i), Label: label + ": " + value})
+		}
+		menu.Options = options
+	}
+	return menu
+}
+
+// columnTexts is every row's text in a column, read once for the rows a table
+// was last given.
+func (t *sortedTable[T]) columnTexts(column int) []string {
+	values := t.list.values
+	key := reflect.ValueOf(values).Pointer()
+	if t.texts.rows != key || t.texts.count != len(values) || len(t.texts.columns) != len(t.columns) {
+		t.texts = tableTexts{rows: key, count: len(values), columns: make([][]string, len(t.columns))}
+	}
+	if column >= len(t.columns) {
+		return nil
+	}
+	if t.texts.columns[column] == nil {
+		texts := make([]string, 0, len(values))
+		for _, value := range values {
+			row := reflect.ValueOf(&value).Elem()
+			text := ""
+			if field, ok := t.field(row, t.columns[column]); ok {
+				text = cellText(field)
+			}
+			texts = append(texts, text)
+		}
+		t.texts.columns[column] = texts
+	}
+	return t.texts.columns[column]
 }
 
 func (t *sortedTable[T]) label(value T) string {

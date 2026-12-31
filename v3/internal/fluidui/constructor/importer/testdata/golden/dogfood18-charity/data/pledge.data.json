@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "name": "Pledge",
+  "table": "pledges",
+  "fields": [
+    {
+      "id": "id",
+      "name": "ID",
+      "type": "int",
+      "key": true
+    },
+    {
+      "id": "donor",
+      "name": "Donor",
+      "type": "int",
+      "references": "donor",
+      "required": true
+    },
+    {
+      "id": "campaign",
+      "name": "Campaign",
+      "type": "int",
+      "references": "campaign"
+    },
+    {
+      "id": "amount",
+      "name": "Amount",
+      "type": "money",
+      "required": true,
+      "currency": "GBP",
+      "exclusiveMin": 0
+    },
+    {
+      "id": "day_of_month",
+      "name": "DayOfMonth",
+      "type": "int",
+      "default": "1",
+      "min": 1,
+      "max": 28
+    },
+    {
+      "id": "active",
+      "name": "Active",
+      "type": "bool",
+      "default": "true"
+    },
+    {
+      "id": "gift_aid_eligible",
+      "name": "GiftAidEligible",
+      "type": "bool",
+      "default": "false"
+    }
+  ],
+  "samples": [
+    {
+      "active": true,
+      "amount": 25,
+      "campaign": 2,
+      "day_of_month": 5,
+      "donor": 1,
+      "gift_aid_eligible": true,
+      "id": 1
+    },
+    {
+      "active": true,
+      "amount": 10,
+      "campaign": 1,
+      "day_of_month": 20,
+      "donor": 4,
+      "gift_aid_eligible": true,
+      "id": 2
+    },
+    {
+      "active": false,
+      "amount": 50,
+      "campaign": 2,
+      "day_of_month": 1,
+      "donor": 2,
+      "gift_aid_eligible": false,
+      "id": 3
+    }
+  ]
+}

@@ -37,7 +37,12 @@ func (e *Editor) appendLogicConditionEditor(parent string, width, y float64, def
 		y += 20
 		for conditionIndex, condition := range rule.Conditions {
 			prefix := fmt.Sprintf("logic:condition:%d:%d", ruleIndex, conditionIndex)
-			*defs = append(*defs, &fluidui.Widget{ID: prefix + ":operator", Parent: parent, Kind: fluidui.SelectKind, Choice: condition.Type, Options: logicConditionOperators, Tooltip: "Choose how this value is checked", Flex: absolute(0, y, width, 30), OnEvent: func(ev fluidui.Event) {
+			// Each condition's controls are named by their rule and place, which a screen
+			// reader says, as every rule's conditions have controls alike.
+			named := func(what string) *fluidui.AccessibilityOptions {
+				return &fluidui.AccessibilityOptions{Label: ptr(fmt.Sprintf("%s, condition %d: %s", name, conditionIndex+1, what))}
+			}
+			*defs = append(*defs, &fluidui.Widget{ID: prefix + ":operator", Parent: parent, Kind: fluidui.SelectKind, Choice: condition.Type, Options: logicConditionOperators, Tooltip: "Choose how this value is checked", Accessibility: named("how it is checked"), Flex: absolute(0, y, width, 30), OnEvent: func(ev fluidui.Event) {
 				if ev.Type == fluidui.Change {
 					e.updateLogicConditions(ruleIndex, func(items []viewdoc.LogicCondition) []viewdoc.LogicCondition {
 						if conditionIndex < len(items) {
@@ -49,14 +54,14 @@ func (e *Editor) appendLogicConditionEditor(parent string, width, y float64, def
 			}})
 			y += 34
 			if condition.Type == "platform" {
-				*defs = append(*defs, &fluidui.Widget{ID: prefix + ":platform", Parent: parent, Kind: fluidui.SelectKind, Choice: condition.Left, Options: logicConditionPlatforms, Tooltip: "The rule runs only on this operating system", Flex: absolute(0, y, width, 30), OnEvent: func(ev fluidui.Event) {
+				*defs = append(*defs, &fluidui.Widget{ID: prefix + ":platform", Parent: parent, Kind: fluidui.SelectKind, Choice: condition.Left, Options: logicConditionPlatforms, Tooltip: "The rule runs only on this operating system", Accessibility: named("platform"), Flex: absolute(0, y, width, 30), OnEvent: func(ev fluidui.Event) {
 					if ev.Type == fluidui.Change {
 						e.updateLogicCondition(ruleIndex, conditionIndex, func(item *viewdoc.LogicCondition) { item.Left = fmt.Sprint(ev.Value) })
 					}
 				}})
 				y += 34
 			} else if condition.Type != "truthy" {
-				*defs = append(*defs, &fluidui.Widget{ID: prefix + ":left", Parent: parent, Kind: fluidui.InputKind, Text: condition.Left, Placeholder: "Value or ${event.field}", Tooltip: "Value to check; custom event rules can use ${event.field}", Flex: absolute(0, y, width, 30), OnEvent: func(ev fluidui.Event) {
+				*defs = append(*defs, &fluidui.Widget{ID: prefix + ":left", Parent: parent, Kind: fluidui.InputKind, Text: condition.Left, Placeholder: "Value or ${event.field}", Tooltip: "Value to check; custom event rules can use ${event.field}", Accessibility: named("value"), Flex: absolute(0, y, width, 30), OnEvent: func(ev fluidui.Event) {
 					if ev.Type == fluidui.Change {
 						e.updateLogicCondition(ruleIndex, conditionIndex, func(item *viewdoc.LogicCondition) { item.Left = fmt.Sprint(ev.Value) })
 					}
@@ -64,7 +69,7 @@ func (e *Editor) appendLogicConditionEditor(parent string, width, y float64, def
 				y += 34
 			}
 			if condition.Type == "equals" || condition.Type == "notEquals" || condition.Type == "contains" {
-				*defs = append(*defs, &fluidui.Widget{ID: prefix + ":right", Parent: parent, Kind: fluidui.InputKind, Text: condition.Right, Placeholder: "Compare with", Tooltip: "Comparison value; supports ${event.field} in custom event rules", Flex: absolute(0, y, width, 30), OnEvent: func(ev fluidui.Event) {
+				*defs = append(*defs, &fluidui.Widget{ID: prefix + ":right", Parent: parent, Kind: fluidui.InputKind, Text: condition.Right, Placeholder: "Compare with", Tooltip: "Comparison value; supports ${event.field} in custom event rules", Accessibility: named("compared with"), Flex: absolute(0, y, width, 30), OnEvent: func(ev fluidui.Event) {
 					if ev.Type == fluidui.Change {
 						e.updateLogicCondition(ruleIndex, conditionIndex, func(item *viewdoc.LogicCondition) { item.Right = fmt.Sprint(ev.Value) })
 					}
@@ -87,7 +92,7 @@ func (e *Editor) appendLogicConditionEditor(parent string, width, y float64, def
 				}},
 			} {
 				item := control
-				*defs = append(*defs, &fluidui.Widget{ID: prefix + ":" + item.name, Parent: parent, Kind: fluidui.ButtonKind, Text: item.label, Variant: fluidui.Ghost, Flex: absolute(float64(indexLogicControl(item.name))*(buttonWidth+4), y, buttonWidth, 26), OnEvent: func(ev fluidui.Event) {
+				*defs = append(*defs, &fluidui.Widget{ID: prefix + ":" + item.name, Parent: parent, Kind: fluidui.ButtonKind, Text: item.label, Variant: fluidui.Ghost, Accessibility: &fluidui.AccessibilityOptions{Label: ptr(fmt.Sprintf("%s, %s condition %d", item.label, name, conditionIndex+1))}, Flex: absolute(float64(indexLogicControl(item.name))*(buttonWidth+4), y, buttonWidth, 26), OnEvent: func(ev fluidui.Event) {
 					if ev.Type == fluidui.Click {
 						e.updateLogicConditions(ruleIndex, item.action)
 					}
@@ -95,7 +100,7 @@ func (e *Editor) appendLogicConditionEditor(parent string, width, y float64, def
 			}
 			y += 30
 		}
-		*defs = append(*defs, &fluidui.Widget{ID: fmt.Sprintf("logic:condition:%d:add", ruleIndex), Parent: parent, Kind: fluidui.ButtonKind, Text: "Add condition", Variant: fluidui.Ghost, Flex: absolute(0, y, width, 28), OnEvent: func(ev fluidui.Event) {
+		*defs = append(*defs, &fluidui.Widget{ID: fmt.Sprintf("logic:condition:%d:add", ruleIndex), Parent: parent, Kind: fluidui.ButtonKind, Text: "Add condition", Variant: fluidui.Ghost, Accessibility: &fluidui.AccessibilityOptions{Label: ptr("Add condition to " + name)}, Flex: absolute(0, y, width, 28), OnEvent: func(ev fluidui.Event) {
 			if ev.Type == fluidui.Click {
 				e.updateLogicConditions(ruleIndex, func(items []viewdoc.LogicCondition) []viewdoc.LogicCondition {
 					return append(items, viewdoc.LogicCondition{Type: "equals", Left: "${event}"})

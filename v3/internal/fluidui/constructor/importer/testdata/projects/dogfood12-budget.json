@@ -1,0 +1,776 @@
+{
+  "config": {},
+  "database": {
+    "tables": [
+      {
+        "columns": [
+          {
+            "name": "name",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "choices": [
+              "Checking",
+              "Savings",
+              "Credit card",
+              "Cash"
+            ],
+            "default": "Checking",
+            "name": "kind",
+            "type": "text"
+          },
+          {
+            "default": "0",
+            "format": "money",
+            "name": "opening_balance",
+            "type": "real"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "opening_balance + sum(transactions.amount where direction = 'In') - sum(transactions.amount where direction = 'Out')",
+            "label": "Balance",
+            "name": "balance"
+          }
+        ],
+        "id": "accounts",
+        "sampleRows": [
+          {
+            "name": "Everyday",
+            "kind": "Checking",
+            "opening_balance": 1850
+          },
+          {
+            "name": "Rainy day",
+            "kind": "Savings",
+            "opening_balance": 6200
+          },
+          {
+            "name": "Visa",
+            "kind": "Credit card",
+            "opening_balance": -420
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "name",
+            "type": "text"
+          },
+          {
+            "default": "0",
+            "format": "money",
+            "min": 0,
+            "name": "monthly_budget",
+            "type": "real"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "sum(transactions.amount where direction = 'Out' and occurred_on \u003e= now.monthStart and occurred_on \u003c= now.monthEnd)",
+            "label": "Spent this month",
+            "name": "spent"
+          },
+          {
+            "computed": "monthly_budget - spent",
+            "label": "Left",
+            "name": "left"
+          }
+        ],
+        "id": "categories",
+        "sampleRows": [
+          {
+            "name": "Groceries",
+            "monthly_budget": 600
+          },
+          {
+            "name": "Rent",
+            "monthly_budget": 1900
+          },
+          {
+            "name": "Transport",
+            "monthly_budget": 180
+          },
+          {
+            "name": "Eating out",
+            "monthly_budget": 150
+          },
+          {
+            "name": "Utilities",
+            "monthly_budget": 220
+          },
+          {
+            "name": "Salary",
+            "monthly_budget": 0
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "description",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "format": "money",
+            "min": 0,
+            "name": "amount",
+            "required": true,
+            "type": "real"
+          },
+          {
+            "choices": [
+              "In",
+              "Out"
+            ],
+            "default": "Out",
+            "name": "direction",
+            "type": "text"
+          },
+          {
+            "default": "now",
+            "name": "occurred_on",
+            "type": "date"
+          },
+          {
+            "name": "account",
+            "references": "accounts",
+            "required": true,
+            "type": "reference"
+          },
+          {
+            "name": "category",
+            "references": "categories",
+            "type": "reference"
+          }
+        ],
+        "id": "transactions",
+        "sampleRows": [
+          {
+            "description": "Salary",
+            "amount": 4200,
+            "direction": "In",
+            "occurred_on": "2027-05-01",
+            "account": 1,
+            "category": 6
+          },
+          {
+            "description": "Rent",
+            "amount": 1900,
+            "direction": "Out",
+            "occurred_on": "2027-05-01",
+            "account": 1,
+            "category": 2
+          },
+          {
+            "description": "Supermarket",
+            "amount": 142.35,
+            "direction": "Out",
+            "occurred_on": "2027-05-03",
+            "account": 1,
+            "category": 1
+          },
+          {
+            "description": "Train pass",
+            "amount": 64,
+            "direction": "Out",
+            "occurred_on": "2027-05-04",
+            "account": 3,
+            "category": 3
+          },
+          {
+            "description": "Thai dinner",
+            "amount": 58.9,
+            "direction": "Out",
+            "occurred_on": "2027-05-07",
+            "account": 3,
+            "category": 4
+          },
+          {
+            "description": "Supermarket",
+            "amount": 168.2,
+            "direction": "Out",
+            "occurred_on": "2027-05-09",
+            "account": 1,
+            "category": 1
+          },
+          {
+            "description": "Electricity",
+            "amount": 96.4,
+            "direction": "Out",
+            "occurred_on": "2027-05-10",
+            "account": 1,
+            "category": 5
+          },
+          {
+            "description": "Pizza night",
+            "amount": 104.5,
+            "direction": "Out",
+            "occurred_on": "2027-05-11",
+            "account": 3,
+            "category": 4
+          },
+          {
+            "description": "Transfer to savings",
+            "amount": 500,
+            "direction": "Out",
+            "occurred_on": "2027-05-02",
+            "account": 1
+          },
+          {
+            "description": "Transfer from everyday",
+            "amount": 500,
+            "direction": "In",
+            "occurred_on": "2027-05-02",
+            "account": 2
+          },
+          {
+            "description": "Supermarket",
+            "amount": 131.1,
+            "direction": "Out",
+            "occurred_on": "2027-04-26",
+            "account": 1,
+            "category": 1
+          },
+          {
+            "description": "Salary",
+            "amount": 4200,
+            "direction": "In",
+            "occurred_on": "2027-04-01",
+            "account": 1,
+            "category": 6
+          },
+          {
+            "description": "Rent",
+            "amount": 1900,
+            "direction": "Out",
+            "occurred_on": "2027-04-01",
+            "account": 1,
+            "category": 2
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "name",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "format": "money",
+            "min": 0,
+            "name": "amount",
+            "type": "real"
+          },
+          {
+            "name": "account",
+            "references": "accounts",
+            "type": "reference"
+          },
+          {
+            "name": "category",
+            "references": "categories",
+            "type": "reference"
+          },
+          {
+            "name": "last_paid",
+            "type": "date"
+          },
+          {
+            "default": "1",
+            "min": 1,
+            "name": "every_months",
+            "type": "integer"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "if(not last_paid, now.date, add_months(last_paid, every_months))",
+            "label": "Next due",
+            "name": "next_due"
+          }
+        ],
+        "id": "bills",
+        "sampleRows": [
+          {
+            "name": "Rent",
+            "amount": 1900,
+            "account": 1,
+            "category": 2,
+            "last_paid": "2027-05-01",
+            "every_months": 1
+          },
+          {
+            "name": "Electricity",
+            "amount": 96.4,
+            "account": 1,
+            "category": 5,
+            "last_paid": "2027-04-10",
+            "every_months": 1
+          },
+          {
+            "name": "Internet",
+            "amount": 79,
+            "account": 1,
+            "category": 5,
+            "last_paid": "2027-04-15",
+            "every_months": 1
+          },
+          {
+            "name": "Car insurance",
+            "amount": 540,
+            "account": 3,
+            "category": 3,
+            "last_paid": "2027-02-20",
+            "every_months": 3
+          },
+          {
+            "name": "Phone",
+            "amount": 45,
+            "account": 3,
+            "category": 5,
+            "last_paid": "2027-04-08",
+            "every_months": 1
+          }
+        ]
+      }
+    ]
+  },
+  "events": [],
+  "menus": [],
+  "name": "Blank",
+  "rules": [
+    {
+      "actions": [
+        {
+          "params": {
+            "node": "database-form_1"
+          },
+          "type": "form.new"
+        },
+        {
+          "params": {
+            "node": "dialog_1"
+          },
+          "type": "element.show"
+        }
+      ],
+      "enabled": true,
+      "id": "rule-1",
+      "name": "Add transaction",
+      "trigger": {
+        "params": {
+          "dom": "click",
+          "node": "button_1"
+        },
+        "type": "element"
+      }
+    },
+    {
+      "actions": [
+        {
+          "params": {
+            "args": [
+              "${event.id}",
+              {
+                "last_paid": "${now.date}"
+              }
+            ],
+            "method": "Update",
+            "service": "bills"
+          },
+          "type": "service.call"
+        },
+        {
+          "params": {
+            "args": [
+              {
+                "description": "${event.row.name}",
+                "amount": "${event.row.amount}",
+                "direction": "Out",
+                "occurred_on": "${now.date}",
+                "account": "${event.row.account}",
+                "category": "${event.row.category}"
+              }
+            ],
+            "method": "Create",
+            "service": "transactions"
+          },
+          "type": "service.call"
+        }
+      ],
+      "enabled": true,
+      "id": "rule-2",
+      "name": "Mark bill paid",
+      "trigger": {
+        "params": {
+          "dom": "rowAction",
+          "node": "table_2"
+        },
+        "type": "element"
+      }
+    }
+  ],
+  "services": [],
+  "theme": {
+    "accent": "#5268e8",
+    "radius": 8
+  },
+  "version": 1,
+  "windows": [
+    {
+      "centered": true,
+      "height": 900,
+      "id": "main",
+      "kind": "main",
+      "main": true,
+      "name": "Main",
+      "resizable": true,
+      "root": {
+        "children": [
+          {
+            "id": "heading",
+            "name": "Heading",
+            "props": {
+              "level": 1,
+              "size": "2",
+              "text": "Budget"
+            },
+            "type": "heading"
+          },
+          {
+            "children": [
+              {
+                "id": "stat_1",
+                "name": "Spent this month stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "sum",
+                    "column": "spent",
+                    "format": "currency",
+                    "source": "categories"
+                  },
+                  "label": "Spent this month",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_2",
+                "name": "Across all accounts stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "sum",
+                    "column": "balance",
+                    "format": "currency",
+                    "source": "accounts"
+                  },
+                  "label": "Across all accounts",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_3",
+                "name": "Bills due in 7 days stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "count",
+                    "source": "bills",
+                    "where": "days(now.date, next_due) \u003c= 7"
+                  },
+                  "label": "Bills due in 7 days",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              }
+            ],
+            "id": "row_1",
+            "name": "Summary",
+            "nameSet": true,
+            "props": {
+              "align": "center",
+              "gap": "12px",
+              "justify": "start",
+              "padding": "0",
+              "wrap": false
+            },
+            "style": {
+              "gap": "16px"
+            },
+            "type": "row"
+          },
+          {
+            "id": "chart_1",
+            "name": "Spending by category this month",
+            "props": {
+              "axes": true,
+              "format": "currency",
+              "kind": "bar",
+              "series": [
+                {
+                  "aggregate": "sum",
+                  "column": "amount",
+                  "label": "Spent"
+                }
+              ],
+              "showTable": false,
+              "sort": "value",
+              "source": "transactions",
+              "title": "Spending by category this month",
+              "where": "direction = 'Out' and occurred_on \u003e= now.monthStart and category",
+              "x": "category"
+            },
+            "type": "chart"
+          },
+          {
+            "id": "heading_1",
+            "name": "Heading 2",
+            "props": {
+              "align": "left",
+              "level": 2,
+              "text": "Budget vs actual"
+            },
+            "type": "heading"
+          },
+          {
+            "id": "table_1",
+            "name": "Budget vs actual",
+            "nameSet": true,
+            "props": {
+              "columnFormats": {
+                "left": "currency",
+                "monthly_budget": "currency",
+                "spent": "currency"
+              },
+              "columns": [
+                "Category=name",
+                "Budget=monthly_budget",
+                "Spent=spent",
+                "Left=left"
+              ],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "Categories with monthly budget over 0.00",
+              "highlight": [
+                {
+                  "label": "Over budget",
+                  "tone": "danger",
+                  "where": "left \u003c 0"
+                }
+              ],
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "name",
+              "sortDesc": false,
+              "source": "categories",
+              "striped": false,
+              "where": "monthly_budget \u003e 0"
+            },
+            "type": "table"
+          },
+          {
+            "id": "heading_2",
+            "name": "Heading 3",
+            "props": {
+              "align": "left",
+              "level": 2,
+              "text": "Bills"
+            },
+            "type": "heading"
+          },
+          {
+            "id": "table_2",
+            "name": "Bills",
+            "nameSet": true,
+            "props": {
+              "columnFormats": {
+                "amount": "currency",
+                "next_due": "short"
+              },
+              "columns": [
+                "Bill=name",
+                "Amount=amount",
+                "Every (months)=every_months",
+                "Next due=next_due"
+              ],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "Bills",
+              "highlight": [
+                {
+                  "label": "Overdue",
+                  "tone": "danger",
+                  "where": "next_due \u003c now.date"
+                },
+                {
+                  "label": "Due this week",
+                  "tone": "warning",
+                  "where": "next_due \u003e= now.date and days(now.date, next_due) \u003c= 7"
+                }
+              ],
+              "rowActionIcons": {
+                "paid": "banknote"
+              },
+              "rowActions": [
+                "paid = Mark paid"
+              ],
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "next_due",
+              "sortDesc": false,
+              "source": "bills",
+              "striped": false
+            },
+            "type": "table"
+          },
+          {
+            "id": "heading_3",
+            "name": "Heading 4",
+            "props": {
+              "align": "left",
+              "level": 2,
+              "text": "Accounts"
+            },
+            "type": "heading"
+          },
+          {
+            "id": "table_3",
+            "name": "Accounts",
+            "nameSet": true,
+            "props": {
+              "columnFormats": {
+                "balance": "currency"
+              },
+              "columns": [
+                "Account=name",
+                "Kind=kind",
+                "Balance=balance"
+              ],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "Accounts",
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "name",
+              "sortDesc": false,
+              "source": "accounts",
+              "striped": false
+            },
+            "type": "table"
+          },
+          {
+            "id": "heading_4",
+            "name": "Heading 5",
+            "props": {
+              "align": "left",
+              "level": 2,
+              "text": "Recent transactions"
+            },
+            "type": "heading"
+          },
+          {
+            "id": "table_4",
+            "name": "Transactions",
+            "nameSet": true,
+            "props": {
+              "columnFormats": {
+                "amount": "currency",
+                "occurred_on": "short"
+              },
+              "columns": [
+                "Date=occurred_on",
+                "Description=description",
+                "Category=category",
+                "Account=account",
+                "In/Out=direction",
+                "Amount=amount"
+              ],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "Transactions",
+              "rowDelete": true,
+              "rowEdit": true,
+              "rowLimit": 10,
+              "rowToggle": false,
+              "sortBy": "occurred_on",
+              "sortDesc": true,
+              "source": "transactions",
+              "striped": false
+            },
+            "type": "table"
+          },
+          {
+            "id": "button_1",
+            "name": "Add transaction button",
+            "props": {
+              "buttonType": "button",
+              "disabled": false,
+              "fullWidth": false,
+              "icon": "plus",
+              "label": "Add transaction",
+              "size": "md",
+              "variant": "primary"
+            },
+            "type": "button"
+          },
+          {
+            "children": [
+              {
+                "id": "database-form_1",
+                "name": "Transactions form",
+                "props": {
+                  "gap": "12px",
+                  "hideSelfFilling": true,
+                  "prefill": true,
+                  "source": "transactions",
+                  "submitLabel": "Create",
+                  "title": ""
+                },
+                "type": "database-form"
+              }
+            ],
+            "id": "dialog_1",
+            "name": "Transaction dialog",
+            "props": {
+              "closeButton": true,
+              "description": "",
+              "gap": "12px",
+              "open": false,
+              "outsideClose": true,
+              "size": "md",
+              "title": "Transaction"
+            },
+            "type": "dialog"
+          }
+        ],
+        "id": "page",
+        "name": "Page",
+        "props": {
+          "gap": "16px",
+          "padding": "32px"
+        },
+        "type": "page"
+      },
+      "title": "Budget",
+      "width": 1200
+    }
+  ]
+}

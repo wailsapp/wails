@@ -35,6 +35,54 @@ type Source[T any] struct {
 	New func() error
 	// Save and Delete are given a record.
 	Save, Delete func(T) error
+	// Computed reads a value a row shows that its struct does not hold, such as a
+	// data file's computed values, by its name in a view. known is false for a name
+	// it does not have. It is asked before the row's fields, so it can show a field
+	// another way, as a reference shows the record it points at. It may be nil.
+	Computed func(row T, name string) (text string, known bool)
+	// Choices are the values a field may take, by the field's name in a view, which
+	// BindSource registers for a select's items: notes.choices.status. It may be nil.
+	Choices map[string][]string
+	// Money are the fields and computed values that hold money, by their names in a
+	// view, and the ISO 4217 code of each one's currency: price is GBP. A table, a stat
+	// and a chart bound to the rows show them as money, £82.60, unless the view gives
+	// a format, and a form's field shows and reads them with the currency's decimals.
+	// It may be nil.
+	Money map[string]string
+	// Locale writes the records' numbers and money in a locale's separators, such as
+	// de-DE: 1.234,50 €. Empty is English's, 1,234.50.
+	Locale string
+	// ExportCSV writes the rows to a CSV file the person chooses, as a view shows them,
+	// and ImportCSV adds rows from one. Either may be nil. See csv.go.
+	ExportCSV func(CSVExport) error
+	ImportCSV func() error
+	// Version, if set, changes when what Computed reads beyond a row has changed, such
+	// as the records a total adds up: a row is made again when its value or Version
+	// changes, so it shows the total as it is now. It may be nil.
+	Version fluidui.Ref[uint64]
+	// Options are the choices of a field that follow something else, by its name in
+	// a view, each value|label as a select's items are: a reference's records, by what
+	// shows for each. They are registered as notes.options.customer.
+	Options map[string]fluidui.Ref[[]string]
+	// Waiting, for a source that follows another's chosen record, is what a view of it
+	// says while nothing is chosen, Choose an invoice, and is empty once something is.
+	// It is registered as lines.waiting. It may be nil.
+	Waiting fluidui.Ref[string]
+	// Picks are the links through which its records pick many records of another, by
+	// the link's name in a view: a student picks courses through enrolment. Each is
+	// registered as notes.picks.<link>, what the record being edited picks, and
+	// notes.picks.<link>.options, the records it can pick, for a multiple
+	// toggle-group's value and items. Saving the record saves what it picks. It may
+	// be nil.
+	Picks map[string]Picks
+}
+
+// Picks are what a record picks through one link: the keys of the records picked,
+// comma-separated as a multiple toggle-group holds them, and the records there are
+// to pick, each value|label as a select's items are.
+type Picks struct {
+	Picked  *fluidui.Property[string]
+	Options fluidui.Ref[[]string]
 }
 
 // BindSource registers a source, with the names a model holding the same things has:
@@ -46,6 +94,14 @@ type Source[T any] struct {
 //	notes.save             saves current, as it was when the event was raised
 //	notes.delete           deletes current
 //	notes.remove           deletes the row it is used in
+//	notes.choices.status   the choices of a field that has them
+//	notes.put              saves the row it is given, as a table's row buttons do
+//	notes.exportCSV        writes the rows to a CSV file, as the view shows them
+//	notes.importCSV        adds rows from a CSV file
+//	notes.options.customer the records a reference can point at, for a select
+//	notes.waiting          what a source following another says while nothing is chosen
+//	notes.picks.tags       what the record being edited picks through a link
+//	notes.picks.tags.options the records it can pick
 //
 // Go comes first: a name already registered from Go is left as it is, so an action of
 // a hand-written model replaces the source's own. Called again, as it is when a file
@@ -53,7 +109,31 @@ type Source[T any] struct {
 func BindSource[T any](b *Bindings, source Source[T]) {
 	name, kind := source.Name, valueKind(source.Kind)
 	if b.claim(name + ".rows") {
-		bindRows(b, name+".rows", source.Rows, "[]"+kind, source.Shape)
+		bindRows(b, name+".rows", source.Rows, "[]"+kind, source.Shape, source.Computed)
+		if source.Version != nil {
+			bound := b.properties[name+".rows"]
+			rows := bound.rows.(typedRows[T])
+			rows.version = source.Version
+			bound.rows = rows
+			b.properties[name+".rows"] = bound
+		}
+	}
+	for _, field := range sortedKeys(source.Options) {
+		if options := name + ".options." + field; b.claim(options) {
+			bindOptions(b, options, source.Options[field])
+		}
+	}
+	if source.Waiting != nil && b.claim(name+".waiting") {
+		bindWaiting(b, name+".waiting", source.Waiting)
+	}
+	for _, link := range sortedKeys(source.Picks) {
+		picks, picked := source.Picks[link], name+".picks."+link
+		if picks.Picked != nil && b.claim(picked) {
+			Bind(b, picked, picks.Picked)
+		}
+		if picks.Options != nil && b.claim(picked+".options") {
+			bindOptions(b, picked+".options", picks.Options)
+		}
 	}
 	if b.claim(name + ".current") {
 		bindStruct(b, name+".current", source.Current, kind, source.Shape)
@@ -70,6 +150,40 @@ func BindSource[T any](b *Bindings, source Source[T]) {
 	if b.claim(name + ".remove") {
 		actionOf(b, name+".remove", source.Delete, kind)
 	}
+	for _, field := range sortedKeys(source.Choices) {
+		if full := name + ".choices." + field; b.claim(full) {
+			BindReadOnly(b, full, fluidui.NewProperty(slices.Clone(source.Choices[field])))
+		}
+	}
+	if b.claim(name + ".put") {
+		actionOf(b, name+".put", source.Save, kind)
+	}
+	b.bindFormats(name, source.Shape, source.Money, source.Locale)
+	b.bindCSV(name, source.ExportCSV, source.ImportCSV)
+}
+
+// bindOptions registers a list of choices that a view can only read.
+func bindOptions(b *Bindings, name string, options fluidui.Ref[[]string]) {
+	b.properties[name] = boundProperty{kind: listValue, readOnly: true, ref: options,
+		get: func() any { return options.Get() }, set: func(any) {}, markSecret: func() {}, secret: func() bool { return false }}
+}
+
+// bindWaiting registers what a following source says while nothing is chosen, which
+// a view can only read.
+func bindWaiting(b *Bindings, name string, waiting fluidui.Ref[string]) {
+	b.properties[name] = boundProperty{kind: stringValue, readOnly: true, ref: waiting,
+		get: func() any { return waiting.Get() }, set: func(any) {}, markSecret: func() {}, secret: func() bool { return false }}
+}
+
+// waiting is what the source whose rows a view binds, products.rows, says while it
+// waits for another's record to be chosen, or nil when it follows none.
+func (b *Bindings) waiting(rows string) fluidui.Ref[string] {
+	bound, ok := b.properties[strings.TrimSuffix(rows, ".rows")+".waiting"]
+	if !ok {
+		return nil
+	}
+	ref, _ := bound.ref.(fluidui.Ref[string])
+	return ref
 }
 
 // claim reports whether a source may have a name: Go may have got there first.
@@ -100,10 +214,18 @@ type DataSource struct {
 	Node, Name string
 	// Object is the name of a file in views/data.
 	Object string
-	// Order is field names as a view spells them, each with a leading - to reverse it.
+	// Order is field and computed value names as a view spells them, each with a
+	// leading - to reverse it.
 	Order []string
 	// Limit is the most rows to show. Zero is no limit.
 	Limit int
+	// Where is an expression a row must make true to be shown. Empty shows them all.
+	Where string
+	// Follows names another data-source of the view: this one shows only the records
+	// whose reference points at that one's current record, an invoice's lines, and
+	// none while nothing is chosen. FollowsBy names the reference, when the object
+	// has more than one to that source's object.
+	Follows, FollowsBy string
 }
 
 // DataProvider connects a project's data files. A view has it Prepare before reading
@@ -148,6 +270,11 @@ func readDataSources(root *viewdoc.Node) []DataSource {
 		if limit, ok := props["limit"].(float64); ok {
 			source.Limit = int(limit)
 		}
+		where, _ := props["where"].(string)
+		source.Where = strings.TrimSpace(where)
+		follows, _ := props["follows"].(string)
+		by, _ := props["followsBy"].(string)
+		source.Follows, source.FollowsBy = strings.TrimSpace(follows), strings.TrimSpace(by)
 		sources = append(sources, source)
 		return true
 	})

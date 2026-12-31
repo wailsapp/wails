@@ -1,0 +1,8 @@
+hub_n39 flex "" (laid out)
+  hub_n38 flex "" (laid out)
+    hub_n32 icon "" (laid out)
+    hub_n33 custom "Control Room" (laid out)
+    hub_n34 custom "Version 1.0.0" (laid out)
+    hub_n35 custom "A showcase of event-driven multi-window apps built with the Wails Application Constructor." (laid out)
+    hub_n36 flex "" (laid out) shows "os · <os> | arch · <arch> | theme · System"
+    hub_n37 button "Close" (laid out)

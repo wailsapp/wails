@@ -26,6 +26,10 @@ type Document struct {
 	saved      []byte
 	steps      []historyStep
 	gesture    string // the gesture the last edit of history belongs to
+	encoded    documentEncoding
+	// follow brings what follows an edit into the same step of history: the headings
+	// of the views it changed (editor_view_headings.go).
+	follow func(before, after *viewdoc.Project)
 }
 
 // historyStep is a tagged edit that Undo or Redo has just crossed.
@@ -630,7 +634,7 @@ func (d *Document) Duplicate(id string) (string, error) {
 		if err := json.Unmarshal(data, &copy); err != nil {
 			return err
 		}
-		next.assignFreshIDsAndNames(&copy)
+		next.renameCopies(false, &copy) // document_copy.go
 		if err := insertNode(parent, &copy, slices.Index(parent.Children, n)+1); err != nil {
 			return err
 		}
@@ -643,8 +647,11 @@ func (d *Document) Duplicate(id string) (string, error) {
 	return added, err
 }
 
-// DuplicateMany duplicates selected siblings in document order as a single
-// undoable edit and selects the new copies.
+// DuplicateMany duplicates a selection as a single undoable edit and selects the new
+// copies. A component inside another that is selected goes with it, not twice. The
+// copies of the components of one container go together after the last of them, in
+// page order, whatever their kinds and wherever their containers are; what they name
+// among themselves (a Label's control, a Table's search box) names the copies.
 func (d *Document) DuplicateMany(ids []string) ([]string, error) {
 	ids = uniqueIDs(ids)
 	var added []string
@@ -652,17 +659,10 @@ func (d *Document) DuplicateMany(ids []string) ([]string, error) {
 		if len(ids) < 2 {
 			return fmt.Errorf("select at least two components to duplicate together")
 		}
-		var parent *viewdoc.Node
-		selected := make(map[string]*viewdoc.Node, len(ids))
 		for _, id := range ids {
 			n, p := next.activeNode(id)
 			if n == nil || p == nil {
 				return fmt.Errorf("cannot duplicate missing component or window root %q", id)
-			}
-			if parent == nil {
-				parent = p
-			} else if parent.ID != p.ID {
-				return fmt.Errorf("components must share a parent to duplicate together")
 			}
 			if next.IsLocked(id) || hasLockedNode(n) {
 				return fmt.Errorf("component %q or its subtree is locked", id)
@@ -670,35 +670,54 @@ func (d *Document) DuplicateMany(ids []string) ([]string, error) {
 			if err := next.accepts(p, n.Type); err != nil {
 				return err
 			}
-			selected[id] = n
 		}
-		var ordered []*viewdoc.Node
-		lastIndex := -1
-		for _, child := range parent.Children {
-			if selected[child.ID] != nil {
-				ordered = append(ordered, child)
+		// The outermost of what is selected, in page order, by container.
+		var parents []*viewdoc.Node
+		chosen := map[*viewdoc.Node][]*viewdoc.Node{}
+		var walk func(n *viewdoc.Node)
+		walk = func(n *viewdoc.Node) {
+			for _, child := range n.Children {
+				if slices.Contains(ids, child.ID) {
+					if chosen[n] == nil {
+						parents = append(parents, n)
+					}
+					chosen[n] = append(chosen[n], child)
+					continue
+				}
+				walk(child)
 			}
 		}
-		for i, child := range parent.Children {
-			if selected[child.ID] != nil {
-				lastIndex = max(lastIndex, i)
+		walk(next.CurrentWindow().Root)
+		var copies []*viewdoc.Node
+		for _, parent := range parents {
+			for _, child := range chosen[parent] {
+				data, err := json.Marshal(child)
+				if err != nil {
+					return err
+				}
+				var copy viewdoc.Node
+				if err := json.Unmarshal(data, &copy); err != nil {
+					return err
+				}
+				copies = append(copies, &copy)
 			}
 		}
-		added = make([]string, 0, len(ordered))
-		// The block goes immediately after its last selected sibling. Each copy is put
-		// in before the next is named, so that two of a kind do not get one name.
-		for _, child := range ordered {
-			data, err := json.Marshal(child)
-			if err != nil {
-				return err
+		// All are named at once, so that two of a kind do not get one name and what
+		// one copy names in another is followed (document_copy.go).
+		next.renameCopies(false, copies...)
+		added = make([]string, 0, len(copies))
+		i := 0
+		for _, parent := range parents {
+			last := -1
+			for _, child := range chosen[parent] {
+				last = max(last, slices.Index(parent.Children, child))
 			}
-			var copy viewdoc.Node
-			if err := json.Unmarshal(data, &copy); err != nil {
-				return err
+			for range chosen[parent] {
+				last++
+				parent.Children = slices.Insert(parent.Children, last, copies[i])
+				added = append(added, copies[i].ID)
+				i++
 			}
-			next.assignFreshIDsAndNames(&copy)
-			parent.Children = slices.Insert(parent.Children, lastIndex+1+len(added), &copy)
-			added = append(added, copy.ID)
 		}
 		next.Selection = slices.Clone(added)
 		next.Selected = added[len(added)-1]
@@ -805,7 +824,7 @@ func (d *Document) selectNodeWindow(id string) {
 }
 
 func (d *Document) snapshot(label string) (documentSnapshot, error) {
-	data, err := json.Marshal(d.Project)
+	data, err := d.encoding()
 	return documentSnapshot{data: data, selected: d.Selected, selection: d.SelectedIDs(), windowID: d.WindowID, label: label}, err
 }
 
@@ -814,13 +833,21 @@ func (d *Document) edit(label string, change func(*Document) error) error {
 	if err != nil {
 		return err
 	}
-	var project viewdoc.Project
-	if err := json.Unmarshal(before.data, &project); err != nil {
-		return err
+	// The copy equals decoding the encoding (viewdoc.CopyProject); only a project it
+	// cannot copy exactly takes the round trip.
+	project, ok := viewdoc.CopyProject(d.Project)
+	if !ok {
+		project = &viewdoc.Project{}
+		if err := json.Unmarshal(before.data, project); err != nil {
+			return err
+		}
 	}
-	next := &Document{Project: &project, Selected: d.Selected, Selection: d.SelectedIDs(), WindowID: d.WindowID}
+	next := &Document{Project: project, Selected: d.Selected, Selection: d.SelectedIDs(), WindowID: d.WindowID}
 	if err := change(next); err != nil {
 		return err
+	}
+	if d.follow != nil {
+		d.follow(d.Project, next.Project)
 	}
 	if err := viewdoc.CheckProject(next.Project); err != nil {
 		return err
@@ -842,6 +869,7 @@ func (d *Document) edit(label string, change func(*Document) error) error {
 	d.Selection = slices.Clone(next.Selection)
 	d.WindowID = next.WindowID
 	d.Revision++
+	d.encoded.keep(d.Project, after)
 	return nil
 }
 
@@ -940,12 +968,15 @@ func (d *Document) takeSteps() []historyStep {
 
 // markSaved says that what is in the document now has reached its file.
 func (d *Document) markSaved() {
-	if data, err := json.Marshal(d.Project); err == nil {
+	if data, err := d.encoding(); err == nil {
 		d.saved = data
 	}
 }
 
+// Dirty reports whether the project differs from what was last saved. It is asked
+// twice in every frame, so it compares the encoding the last edit made
+// (document_encoding.go) rather than encoding the project again.
 func (d *Document) Dirty() bool {
-	data, err := json.Marshal(d.Project)
+	data, err := d.encoding()
 	return err != nil || !bytes.Equal(data, d.saved)
 }

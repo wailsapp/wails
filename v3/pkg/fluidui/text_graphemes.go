@@ -75,19 +75,26 @@ func (b *textBoundaries) paragraphs() iter.Seq2[int, int] {
 }
 
 // lineBreak always retains at least one whole grapheme, even when that grapheme is
-// wider than the field. Spaces retain the existing word-wrap preference.
+// wider than the field. Spaces retain the existing word-wrap preference; a word
+// too wide for its line breaks at its punctuation first (text_word_breaks.go).
 func (b *textBoundaries) lineBreak(start, end int, width float64, measure func(string) float64) int {
 	previous, space := start, start
+	var marks wordBreakMarks
 	for i := sort.SearchInts(b.stops, start) + 1; i < len(b.stops) && b.stops[i] <= end; i++ {
 		next := b.stops[i]
 		if measure(string(b.runes[start:next])) > width && previous > start {
 			if space > start {
 				return space
 			}
+			if at := marks.best(start); at > start {
+				return at
+			}
 			return previous
 		}
 		if b.runes[previous] == ' ' {
 			space = next
+		} else {
+			marks.note(b.runes[next-1], next)
 		}
 		previous = next
 	}

@@ -1,0 +1,157 @@
+[
+  {
+    "kind": "in-go",
+    "property": "rules Start button",
+    "reason": "a rule a view's element starts is an action: name it in the view's events and register it in Go, with view.Bind"
+  },
+  {
+    "kind": "in-go",
+    "property": "rules Pause button",
+    "reason": "a rule a view's element starts is an action: name it in the view's events and register it in Go, with view.Bind"
+  },
+  {
+    "kind": "in-go",
+    "property": "rules Reset button",
+    "reason": "a rule a view's element starts is an action: name it in the view's events and register it in Go, with view.Bind"
+  },
+  {
+    "kind": "in-go",
+    "property": "rules Settings button",
+    "reason": "a rule a view's element starts is an action: name it in the view's events and register it in Go, with view.Bind"
+  },
+  {
+    "kind": "in-go",
+    "property": "rules Timer started",
+    "reason": "it follows the event timer:start, which is emitted and listened for in Go: listen with app.Event.On and do what the rule does there"
+  },
+  {
+    "kind": "in-go",
+    "property": "rules Timer paused",
+    "reason": "it follows the event timer:pause, which is emitted and listened for in Go: listen with app.Event.On and do what the rule does there"
+  },
+  {
+    "kind": "in-go",
+    "property": "rules Timer reset",
+    "reason": "it follows the event timer:reset, which is emitted and listened for in Go: listen with app.Event.On and do what the rule does there"
+  },
+  {
+    "kind": "needs-data",
+    "property": "rules Show the session's progress",
+    "reason": "a rule on a schedule or a timer has no home in data files or views yet: run it in Go with a time.Ticker"
+  },
+  {
+    "kind": "needs-data",
+    "property": "rules Session finished",
+    "reason": "a rule on a schedule or a timer has no home in data files or views yet: run it in Go with a time.Ticker"
+  },
+  {
+    "kind": "in-go",
+    "property": "rules Open settings",
+    "reason": "it follows the event app:settings, which is emitted and listened for in Go: listen with app.Event.On and do what the rule does there"
+  },
+  {
+    "kind": "in-go",
+    "property": "rules Cancel settings",
+    "reason": "a rule a view's element starts is an action: name it in the view's events and register it in Go, with view.Bind"
+  },
+  {
+    "kind": "in-go",
+    "property": "rules Save settings",
+    "reason": "a rule a view's element starts is an action: name it in the view's events and register it in Go, with view.Bind"
+  },
+  {
+    "kind": "in-go",
+    "property": "events timer:start",
+    "reason": "a custom event is emitted and listened for in Go, with app.Event.Emit and app.Event.On"
+  },
+  {
+    "kind": "in-go",
+    "property": "events timer:pause",
+    "reason": "a custom event is emitted and listened for in Go, with app.Event.Emit and app.Event.On"
+  },
+  {
+    "kind": "in-go",
+    "property": "events timer:reset",
+    "reason": "a custom event is emitted and listened for in Go, with app.Event.Emit and app.Event.On"
+  },
+  {
+    "kind": "in-go",
+    "property": "events app:settings",
+    "reason": "a custom event is emitted and listened for in Go, with app.Event.Emit and app.Event.On"
+  },
+  {
+    "kind": "in-go",
+    "property": "events settings:saved",
+    "reason": "a custom event is emitted and listened for in Go, with app.Event.Emit and app.Event.On"
+  },
+  {
+    "kind": "needs-data",
+    "property": "timers focus",
+    "reason": "a timer has no home in data files or views yet: run it in Go with a time.Ticker, and set what it shows through a binding"
+  },
+  {
+    "kind": "in-go",
+    "property": "menus",
+    "reason": "an application menu is made in main.go, with app.NewMenu and app.Menu.Set"
+  },
+  {
+    "kind": "converted",
+    "view": "main.view.json",
+    "node": "heading",
+    "component": "heading",
+    "property": "size",
+    "reason": "its size step 2 is a font-size of 28px; its level stays 1"
+  },
+  {
+    "kind": "ignored",
+    "view": "main.view.json",
+    "node": "card_1",
+    "component": "card",
+    "property": "elevated",
+    "reason": "a card's surface comes from the theme"
+  },
+  {
+    "kind": "needs-data",
+    "view": "main.view.json",
+    "node": "text_1",
+    "component": "text",
+    "property": "timer",
+    "reason": "it reads or writes the project's tables or rules, which become data objects"
+  },
+  {
+    "kind": "in-go",
+    "view": "settings.view.json",
+    "property": "hidden",
+    "reason": "hidden is true here; for a views window, set Hidden in its application.FluidUIWindowOptions, and call Show when it is wanted"
+  },
+  {
+    "kind": "in-go",
+    "view": "settings.view.json",
+    "property": "hideOnClose",
+    "reason": "hideOnClose is true here; for a views window, add a WindowClosing hook that hides the window and cancels the close"
+  },
+  {
+    "kind": "in-go",
+    "view": "settings.view.json",
+    "property": "minHeight",
+    "reason": "minHeight is 200 here; for a views window, set MinHeight in its application.FluidUIWindowOptions"
+  },
+  {
+    "kind": "in-go",
+    "view": "settings.view.json",
+    "property": "minWidth",
+    "reason": "minWidth is 320 here; for a views window, set MinWidth in its application.FluidUIWindowOptions"
+  },
+  {
+    "kind": "in-go",
+    "view": "settings.view.json",
+    "property": "modal",
+    "reason": "modal is true here; for a views window, views have no modal windows: open it from the window it belongs to"
+  },
+  {
+    "kind": "in-go",
+    "view": "settings.view.json",
+    "property": "resizable",
+    "reason": "resizable is false here; for a views window, set DisableResize in its application.FluidUIWindowOptions"
+  }
+]

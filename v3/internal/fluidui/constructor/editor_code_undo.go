@@ -51,6 +51,10 @@ func (e *Editor) followHistory() bool {
 			e.followConfig(edit, step.undone)
 			continue
 		}
+		if edit, ok := step.tag.(*dataEdit); ok {
+			e.followData(edit, step.undone)
+			continue
+		}
 		g, ok := step.tag.(*codeGesture)
 		if !ok || g.view != e.Path || e.Code == nil {
 			continue

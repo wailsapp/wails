@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "Line",
+  "table": "line",
+  "fields": [
+    {"id": "id", "name": "ID", "type": "string", "key": true},
+    {"id": "order", "name": "Order", "type": "string", "references": "order", "display": "number"},
+    {"id": "product", "name": "Product", "type": "string", "required": true},
+    {"id": "qty", "name": "Qty", "type": "float64"},
+    {"id": "price", "name": "Price", "type": "float64"}
+  ],
+  "computed": [
+    {"id": "amount", "name": "Amount", "expr": "round(qty * price, 2)"}
+  ],
+  "rules": [
+    {
+      "id": "line-added",
+      "name": "Confirm a new line",
+      "on": ["create"],
+      "actions": [
+        {"type": "notification.send", "params": {"title": "Line added", "body": "Added ${event.product}."}}
+      ]
+    }
+  ],
+  "samples": [
+    {"id": "l1", "order": "o1", "product": "Cable", "qty": 2, "price": 4.5},
+    {"id": "l2", "order": "o1", "product": "Hub", "qty": 1, "price": 32},
+    {"id": "l3", "order": "o2", "product": "Mouse", "qty": 3, "price": 19.99}
+  ],
+  "seed": true
+}

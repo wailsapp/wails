@@ -1,0 +1,445 @@
+{
+  "config": {},
+  "database": {
+    "seedSampleRows": true,
+    "tables": [
+      {
+        "columns": [
+          {
+            "name": "name",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "name": "location",
+            "type": "text"
+          },
+          {
+            "name": "notes",
+            "type": "text"
+          }
+        ],
+        "id": "assets",
+        "sampleRows": [
+          {
+            "name": "House",
+            "location": "12 Elm St"
+          },
+          {
+            "name": "Car",
+            "location": "Garage"
+          },
+          {
+            "name": "Furnace",
+            "location": "Basement"
+          },
+          {
+            "name": "Fridge",
+            "location": "Kitchen"
+          },
+          {
+            "name": "Garden",
+            "location": "Back yard"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "title",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "name": "asset",
+            "references": "assets",
+            "type": "reference"
+          },
+          {
+            "default": "1",
+            "min": 1,
+            "name": "every",
+            "type": "integer"
+          },
+          {
+            "choices": [
+              "Days",
+              "Months"
+            ],
+            "default": "Months",
+            "name": "unit",
+            "type": "text"
+          },
+          {
+            "name": "last_done",
+            "type": "date"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "if(not last_done, now.date, if(unit = 'Days', add_days(last_done, every), add_months(last_done, every)))",
+            "label": "Next due",
+            "name": "next_due"
+          }
+        ],
+        "id": "tasks",
+        "sampleRows": [
+          {
+            "title": "Replace furnace filter",
+            "asset": 3,
+            "every": 3,
+            "unit": "Months",
+            "last_done": "2027-01-05"
+          },
+          {
+            "title": "Test smoke alarms",
+            "asset": 1,
+            "every": 1,
+            "unit": "Months",
+            "last_done": "2027-03-16"
+          },
+          {
+            "title": "Check tyre pressure",
+            "asset": 2,
+            "every": 1,
+            "unit": "Months",
+            "last_done": "2027-03-19"
+          },
+          {
+            "title": "Mow the lawn",
+            "asset": 5,
+            "every": 7,
+            "unit": "Days",
+            "last_done": "2027-04-09"
+          },
+          {
+            "title": "Clean fridge coils",
+            "asset": 4,
+            "every": 6,
+            "unit": "Months",
+            "last_done": "2026-12-01"
+          },
+          {
+            "title": "Oil change",
+            "asset": 2,
+            "every": 6,
+            "unit": "Months"
+          },
+          {
+            "title": "Clean gutters",
+            "asset": 1,
+            "every": 90,
+            "unit": "Days",
+            "last_done": "2027-01-20"
+          }
+        ]
+      }
+    ]
+  },
+  "events": [],
+  "menus": [],
+  "name": "Blank",
+  "rules": [
+    {
+      "actions": [
+        {
+          "params": {
+            "node": "database-form_1"
+          },
+          "type": "form.new"
+        },
+        {
+          "params": {
+            "node": "dialog_1"
+          },
+          "type": "element.show"
+        }
+      ],
+      "enabled": true,
+      "id": "rule-1",
+      "name": "New task",
+      "trigger": {
+        "params": {
+          "dom": "click",
+          "node": "button_1"
+        },
+        "type": "element"
+      }
+    }
+  ],
+  "services": [],
+  "theme": {
+    "accent": "#5268e8",
+    "radius": 8
+  },
+  "version": 1,
+  "windows": [
+    {
+      "centered": true,
+      "height": 900,
+      "id": "main",
+      "kind": "main",
+      "main": true,
+      "name": "Main",
+      "resizable": true,
+      "root": {
+        "children": [
+          {
+            "id": "heading",
+            "name": "Heading",
+            "props": {
+              "level": 1,
+              "size": "2",
+              "text": "Home maintenance"
+            },
+            "type": "heading"
+          },
+          {
+            "children": [
+              {
+                "id": "stat_1",
+                "name": "Overdue stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "count",
+                    "source": "tasks",
+                    "where": "next_due \u003c now.date"
+                  },
+                  "label": "Overdue",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_2",
+                "name": "Due this week stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "count",
+                    "source": "tasks",
+                    "where": "next_due \u003e= now.date and next_due \u003c= now.weekEnd"
+                  },
+                  "label": "Due this week",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              }
+            ],
+            "id": "row_1",
+            "name": "Summary",
+            "nameSet": true,
+            "props": {
+              "align": "center",
+              "gap": "12px",
+              "justify": "start",
+              "padding": "0",
+              "wrap": false
+            },
+            "style": {
+              "gap": "16px"
+            },
+            "type": "row"
+          },
+          {
+            "children": [
+              {
+                "id": "table_1",
+                "name": "Overdue",
+                "nameSet": true,
+                "props": {
+                  "columnFormats": {
+                    "last_done": "short",
+                    "next_due": "short"
+                  },
+                  "columns": [
+                    "Overdue=title",
+                    "Asset=asset",
+                    "Last done=last_done",
+                    "Next due=next_due",
+                    "Days late = days(next_due, now.date)"
+                  ],
+                  "compact": false,
+                  "emptyText": "Nothing overdue",
+                  "filterOp": "equals",
+                  "heading": "Overdue tasks",
+                  "rowActions": [
+                    "done = Mark done"
+                  ],
+                  "rowActionsSet": {
+                    "done": {
+                      "last_done": "now.date"
+                    }
+                  },
+                  "rowDelete": false,
+                  "rowEdit": false,
+                  "rowLimit": 0,
+                  "rowToggle": false,
+                  "sortBy": "next_due",
+                  "sortDesc": false,
+                  "source": "tasks",
+                  "striped": false,
+                  "where": "next_due \u003c now.date"
+                },
+                "style": {
+                  "flex": "1"
+                },
+                "type": "table"
+              },
+              {
+                "id": "table_2",
+                "name": "Due this week",
+                "nameSet": true,
+                "props": {
+                  "columnFormats": {
+                    "next_due": "relative"
+                  },
+                  "columns": [
+                    "Due this week=title",
+                    "Asset=asset",
+                    "Due=next_due"
+                  ],
+                  "compact": false,
+                  "emptyText": "Nothing due this week",
+                  "filterOp": "equals",
+                  "rowActions": [
+                    "done = Mark done"
+                  ],
+                  "rowActionsSet": {
+                    "done": {
+                      "last_done": "now.date"
+                    }
+                  },
+                  "rowDelete": false,
+                  "rowEdit": false,
+                  "rowLimit": 0,
+                  "rowToggle": false,
+                  "sortBy": "next_due",
+                  "sortDesc": false,
+                  "source": "tasks",
+                  "striped": false,
+                  "where": "next_due \u003e= now.date and next_due \u003c= now.weekEnd"
+                },
+                "style": {
+                  "flex": "1"
+                },
+                "type": "table"
+              }
+            ],
+            "id": "row_2",
+            "name": "Due",
+            "nameSet": true,
+            "props": {
+              "align": "start",
+              "gap": "12px",
+              "justify": "start",
+              "padding": "0",
+              "wrap": false
+            },
+            "style": {
+              "gap": "16px"
+            },
+            "type": "row"
+          },
+          {
+            "id": "button_1",
+            "name": "New task button",
+            "props": {
+              "buttonType": "button",
+              "disabled": false,
+              "fullWidth": false,
+              "icon": "plus",
+              "label": "New task",
+              "size": "md",
+              "variant": "primary"
+            },
+            "type": "button"
+          },
+          {
+            "id": "table_3",
+            "name": "All tasks",
+            "nameSet": true,
+            "props": {
+              "columnFormats": {
+                "last_done": "short",
+                "next_due": "short"
+              },
+              "columns": [
+                "Task=title",
+                "Asset=asset",
+                "Every=every",
+                "Unit=unit",
+                "Last done=last_done",
+                "Next due=next_due"
+              ],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "Tasks",
+              "highlight": [
+                {
+                  "label": "Overdue",
+                  "tone": "danger",
+                  "where": "next_due \u003c now.date"
+                },
+                {
+                  "label": "This week",
+                  "tone": "warning",
+                  "where": "next_due \u003e= now.date and next_due \u003c= now.weekEnd"
+                }
+              ],
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "next_due",
+              "sortDesc": false,
+              "source": "tasks",
+              "striped": false
+            },
+            "type": "table"
+          },
+          {
+            "children": [
+              {
+                "id": "database-form_1",
+                "name": "Tasks form",
+                "props": {
+                  "gap": "12px",
+                  "hideSelfFilling": true,
+                  "prefill": true,
+                  "source": "tasks",
+                  "submitLabel": "Create",
+                  "title": ""
+                },
+                "type": "database-form"
+              }
+            ],
+            "id": "dialog_1",
+            "name": "New task dialog",
+            "props": {
+              "closeButton": true,
+              "description": "",
+              "gap": "12px",
+              "open": false,
+              "outsideClose": true,
+              "size": "md",
+              "title": "New task"
+            },
+            "type": "dialog"
+          }
+        ],
+        "id": "page",
+        "name": "Page",
+        "props": {
+          "gap": "16px",
+          "padding": "32px"
+        },
+        "type": "page"
+      },
+      "title": "Home maintenance",
+      "width": 1200
+    }
+  ]
+}

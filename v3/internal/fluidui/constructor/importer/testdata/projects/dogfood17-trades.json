@@ -1,0 +1,723 @@
+{
+  "config": {
+    "currency": "GBP",
+    "locale": "en-GB"
+  },
+  "database": {
+    "tables": [
+      {
+        "columns": [
+          {
+            "name": "name",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "name": "phone",
+            "type": "text"
+          },
+          {
+            "name": "email",
+            "type": "text"
+          },
+          {
+            "name": "address",
+            "type": "text"
+          }
+        ],
+        "id": "customers",
+        "sampleRows": [
+          {
+            "name": "Maya Patel",
+            "phone": "07700 900301",
+            "email": "maya.patel@example.org",
+            "address": "12 Elm Road"
+          },
+          {
+            "name": "Tom Hughes",
+            "phone": "07700 900302",
+            "email": "tom.hughes@example.org",
+            "address": "4 Mill Lane"
+          },
+          {
+            "name": "Greenway Cafe",
+            "phone": "0117 496 0303",
+            "email": "info@greenway-cafe.example",
+            "address": "8 High Street"
+          },
+          {
+            "name": "Ruth Okafor",
+            "phone": "07700 900304",
+            "email": "ruth.okafor@example.org",
+            "address": "27 Park View"
+          },
+          {
+            "name": "Daniel Novak",
+            "phone": "07700 900305",
+            "email": "dan.novak@example.org",
+            "address": "3 Station Road"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "customer",
+            "references": "customers",
+            "type": "reference"
+          },
+          {
+            "name": "title",
+            "type": "text"
+          },
+          {
+            "choices": [
+              "Draft",
+              "Sent",
+              "Accepted",
+              "Declined"
+            ],
+            "default": "Draft",
+            "name": "status",
+            "type": "text"
+          },
+          {
+            "default": "now",
+            "name": "issued_on",
+            "type": "date"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "sum(quote_items.line_total)",
+            "label": "Total",
+            "name": "total"
+          }
+        ],
+        "id": "quotes",
+        "sampleRows": [
+          {
+            "customer": 1,
+            "title": "Bathroom refit",
+            "status": "Accepted",
+            "issued_on": "2027-02-20"
+          },
+          {
+            "customer": 2,
+            "title": "Boiler service",
+            "status": "Accepted",
+            "issued_on": "2027-03-01"
+          },
+          {
+            "customer": 3,
+            "title": "Kitchen rewiring",
+            "status": "Sent",
+            "issued_on": "2027-03-10"
+          },
+          {
+            "customer": 4,
+            "title": "Garden fence",
+            "status": "Draft",
+            "issued_on": "2027-03-16"
+          },
+          {
+            "customer": 5,
+            "title": "Leaking tap",
+            "status": "Declined",
+            "issued_on": "2027-03-05"
+          },
+          {
+            "customer": 3,
+            "title": "Emergency lighting",
+            "status": "Accepted",
+            "issued_on": "2027-03-08"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "quote",
+            "references": "quotes",
+            "type": "reference"
+          },
+          {
+            "name": "description",
+            "type": "text"
+          },
+          {
+            "default": "1",
+            "min": 1,
+            "name": "quantity",
+            "type": "integer"
+          },
+          {
+            "format": "money",
+            "min": 0,
+            "name": "unit_price",
+            "type": "real"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "quantity * unit_price",
+            "label": "Line total",
+            "name": "line_total"
+          }
+        ],
+        "id": "quote_items",
+        "sampleRows": [
+          {
+            "quote": 1,
+            "description": "Labour (days)",
+            "quantity": 3,
+            "unit_price": 250
+          },
+          {
+            "quote": 1,
+            "description": "Tiles and fittings",
+            "quantity": 1,
+            "unit_price": 480
+          },
+          {
+            "quote": 2,
+            "description": "Annual boiler service",
+            "quantity": 1,
+            "unit_price": 95
+          },
+          {
+            "quote": 3,
+            "description": "Labour (days)",
+            "quantity": 2,
+            "unit_price": 250
+          },
+          {
+            "quote": 3,
+            "description": "Cable and sockets",
+            "quantity": 1,
+            "unit_price": 340
+          },
+          {
+            "quote": 4,
+            "description": "Fence panels",
+            "quantity": 8,
+            "unit_price": 45
+          },
+          {
+            "quote": 4,
+            "description": "Labour (days)",
+            "quantity": 1,
+            "unit_price": 250
+          },
+          {
+            "quote": 5,
+            "description": "Tap washer and labour",
+            "quantity": 1,
+            "unit_price": 65
+          },
+          {
+            "quote": 6,
+            "description": "Emergency light units",
+            "quantity": 6,
+            "unit_price": 38
+          },
+          {
+            "quote": 6,
+            "description": "Labour (days)",
+            "quantity": 1,
+            "unit_price": 250
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "customer",
+            "references": "customers",
+            "type": "reference"
+          },
+          {
+            "name": "quote",
+            "references": "quotes",
+            "type": "reference"
+          },
+          {
+            "name": "title",
+            "type": "text"
+          },
+          {
+            "name": "scheduled_on",
+            "type": "date"
+          },
+          {
+            "choices": [
+              "Scheduled",
+              "In progress",
+              "Done",
+              "Cancelled"
+            ],
+            "default": "Scheduled",
+            "name": "status",
+            "type": "text"
+          }
+        ],
+        "id": "jobs",
+        "sampleRows": [
+          {
+            "customer": 1,
+            "quote": 1,
+            "title": "Bathroom refit",
+            "scheduled_on": "2027-03-08",
+            "status": "Done"
+          },
+          {
+            "customer": 2,
+            "quote": 2,
+            "title": "Boiler service",
+            "scheduled_on": "2027-03-16",
+            "status": "Done"
+          },
+          {
+            "customer": 3,
+            "quote": 6,
+            "title": "Emergency lighting",
+            "scheduled_on": "2027-03-18",
+            "status": "Scheduled"
+          },
+          {
+            "customer": 1,
+            "title": "Fix extractor fan",
+            "scheduled_on": "2027-03-19",
+            "status": "Scheduled"
+          },
+          {
+            "customer": 4,
+            "title": "Gutter clearing",
+            "scheduled_on": "2027-03-24",
+            "status": "Scheduled"
+          },
+          {
+            "customer": 2,
+            "title": "Radiator bleed",
+            "scheduled_on": "2027-03-17",
+            "status": "Cancelled"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "customer",
+            "references": "customers",
+            "type": "reference"
+          },
+          {
+            "name": "job",
+            "references": "jobs",
+            "type": "reference"
+          },
+          {
+            "default": "now",
+            "name": "issued_on",
+            "type": "date"
+          },
+          {
+            "default": "issued_on + 30d",
+            "name": "due_on",
+            "type": "date"
+          },
+          {
+            "format": "money",
+            "min": 0,
+            "name": "total",
+            "type": "real"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "sum(payments.amount)",
+            "label": "Paid",
+            "name": "paid"
+          },
+          {
+            "computed": "total - sum(payments.amount)",
+            "label": "Owed",
+            "name": "owed"
+          }
+        ],
+        "id": "invoices",
+        "sampleRows": [
+          {
+            "customer": 1,
+            "job": 1,
+            "issued_on": "2027-03-09",
+            "due_on": "2027-04-08",
+            "total": 1230
+          },
+          {
+            "customer": 2,
+            "job": 2,
+            "issued_on": "2027-03-16",
+            "due_on": "2027-04-15",
+            "total": 95
+          },
+          {
+            "customer": 3,
+            "issued_on": "2027-02-01",
+            "due_on": "2027-03-03",
+            "total": 420
+          },
+          {
+            "customer": 5,
+            "issued_on": "2027-02-25",
+            "due_on": "2027-03-27",
+            "total": 65
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "invoice",
+            "references": "invoices",
+            "type": "reference"
+          },
+          {
+            "format": "money",
+            "min": 0,
+            "name": "amount",
+            "type": "real"
+          },
+          {
+            "default": "now",
+            "name": "paid_on",
+            "type": "date"
+          }
+        ],
+        "id": "payments",
+        "sampleRows": [
+          {
+            "invoice": 1,
+            "amount": 500,
+            "paid_on": "2027-03-10"
+          },
+          {
+            "invoice": 1,
+            "amount": 400,
+            "paid_on": "2027-03-15"
+          },
+          {
+            "invoice": 2,
+            "amount": 95,
+            "paid_on": "2027-03-16"
+          },
+          {
+            "invoice": 3,
+            "amount": 200,
+            "paid_on": "2027-02-10"
+          }
+        ]
+      }
+    ]
+  },
+  "events": [],
+  "menus": [],
+  "name": "Blank",
+  "rules": [],
+  "services": [],
+  "theme": {
+    "accent": "#5268e8",
+    "radius": 8
+  },
+  "version": 1,
+  "windows": [
+    {
+      "centered": true,
+      "height": 900,
+      "id": "main",
+      "kind": "main",
+      "main": true,
+      "name": "Main",
+      "resizable": true,
+      "root": {
+        "children": [
+          {
+            "id": "heading",
+            "name": "Heading",
+            "props": {
+              "level": 1,
+              "size": "2",
+              "text": "Trades business"
+            },
+            "type": "heading"
+          },
+          {
+            "children": [
+              {
+                "id": "stat_1",
+                "name": "Jobs this week stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "count",
+                    "source": "jobs",
+                    "where": "status != 'Cancelled' and scheduled_on \u003e= now.weekStart and days(now.weekStart, scheduled_on) \u003c 7"
+                  },
+                  "label": "Jobs this week",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_2",
+                "name": "Invoices owed stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "count",
+                    "source": "invoices",
+                    "where": "owed \u003e 0"
+                  },
+                  "label": "Invoices owed",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_3",
+                "name": "Owed stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "sum",
+                    "column": "owed",
+                    "source": "invoices",
+                    "where": "owed \u003e 0"
+                  },
+                  "label": "Owed",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_4",
+                "name": "Revenue this month stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "sum",
+                    "column": "amount",
+                    "source": "payments",
+                    "where": "paid_on \u003e= now.monthStart and days(paid_on, now.monthEnd) \u003e= 0"
+                  },
+                  "label": "Revenue this month",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              }
+            ],
+            "id": "row_1",
+            "name": "Summary",
+            "nameSet": true,
+            "props": {
+              "align": "center",
+              "gap": "12px",
+              "justify": "start",
+              "padding": "0",
+              "wrap": false
+            },
+            "style": {
+              "gap": "16px"
+            },
+            "type": "row"
+          },
+          {
+            "id": "table_1",
+            "name": "Quotes",
+            "nameSet": true,
+            "props": {
+              "columns": [
+                "Issued=issued_on",
+                "Customer=customer",
+                "Quote=title",
+                "Total=total",
+                "Status=status"
+              ],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "Quotes",
+              "rowActions": [
+                "sent = Send",
+                "accepted = Accept",
+                "declined = Decline"
+              ],
+              "rowActionsAdd": {
+                "accepted": {
+                  "set": {
+                    "customer": "customer",
+                    "quote": "row.id",
+                    "scheduled_on": "add_days(now.date, 7)",
+                    "status": "'Scheduled'",
+                    "title": "title"
+                  },
+                  "table": "jobs"
+                }
+              },
+              "rowActionsSet": {
+                "accepted": {
+                  "status": "'Accepted'"
+                },
+                "declined": {
+                  "status": "'Declined'"
+                },
+                "sent": {
+                  "status": "'Sent'"
+                }
+              },
+              "rowActionsShowWhen": {
+                "accepted": "status = 'Draft' or status = 'Sent'",
+                "declined": "status = 'Draft' or status = 'Sent'",
+                "sent": "status = 'Draft'"
+              },
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "issued_on",
+              "sortDesc": false,
+              "source": "quotes",
+              "striped": false
+            },
+            "type": "table"
+          },
+          {
+            "id": "table_2",
+            "name": "This week",
+            "nameSet": true,
+            "props": {
+              "columns": [
+                "Date=scheduled_on",
+                "Customer=customer",
+                "Job=title",
+                "Status=status"
+              ],
+              "compact": false,
+              "emptyText": "No jobs this week",
+              "filterOp": "equals",
+              "heading": "Jobs this week",
+              "rowActions": [
+                "in-progress = Start",
+                "done = Done",
+                "cancelled = Cancel"
+              ],
+              "rowActionsSet": {
+                "cancelled": {
+                  "status": "'Cancelled'"
+                },
+                "done": {
+                  "status": "'Done'"
+                },
+                "in-progress": {
+                  "status": "'In progress'"
+                }
+              },
+              "rowActionsShowWhen": {
+                "cancelled": "status = 'Scheduled' or status = 'In progress'",
+                "done": "status = 'Scheduled' or status = 'In progress'",
+                "in-progress": "status = 'Scheduled'"
+              },
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "scheduled_on",
+              "sortDesc": false,
+              "source": "jobs",
+              "striped": false,
+              "where": "status != 'Cancelled' and scheduled_on \u003e= now.weekStart and days(now.weekStart, scheduled_on) \u003c 7"
+            },
+            "type": "table"
+          },
+          {
+            "id": "table_3",
+            "name": "Owed",
+            "nameSet": true,
+            "props": {
+              "columns": [
+                "Customer=customer",
+                "Phone=customer.phone",
+                "Issued=issued_on",
+                "Due=due_on",
+                "Total=total",
+                "Paid=paid",
+                "Owed=owed"
+              ],
+              "compact": false,
+              "emptyText": "Nothing is owed",
+              "filterOp": "equals",
+              "heading": "Invoices owed",
+              "highlight": [
+                {
+                  "label": "Overdue",
+                  "tone": "danger",
+                  "where": "due_on \u003c now.date"
+                }
+              ],
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "due_on",
+              "sortDesc": false,
+              "source": "invoices",
+              "striped": false,
+              "where": "owed \u003e 0"
+            },
+            "type": "table"
+          },
+          {
+            "id": "database-form_1",
+            "name": "Payments form",
+            "props": {
+              "checks": [
+                {
+                  "message": "That is more than the invoice owes.",
+                  "where": "form.invoice.owed \u003c 0"
+                }
+              ],
+              "fields": [
+                {
+                  "column": "invoice"
+                },
+                {
+                  "column": "amount"
+                },
+                {
+                  "auto": "now",
+                  "column": "paid_on"
+                }
+              ],
+              "gap": "12px",
+              "hideSelfFilling": true,
+              "prefill": true,
+              "source": "payments",
+              "submitLabel": "Record",
+              "title": "Record a payment"
+            },
+            "type": "database-form"
+          }
+        ],
+        "id": "page",
+        "name": "Page",
+        "props": {
+          "gap": "16px",
+          "padding": "32px"
+        },
+        "type": "page"
+      },
+      "title": "Trades business",
+      "width": 1200
+    }
+  ]
+}

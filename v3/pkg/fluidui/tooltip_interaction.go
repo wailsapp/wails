@@ -18,7 +18,7 @@ type tooltipState struct {
 }
 
 func (ui *UI) tooltipAvailable(w *Widget) bool {
-	return w != nil && (w.Tooltip != "" || ui.tooltipContent(w) != nil) && w.ID != ui.dismissedTooltip && ui.available(w) && !ui.tooltipsSuppressed()
+	return w != nil && (w.Tooltip != "" || ui.tooltipContent(w) != nil) && w.ID != ui.dismissedTooltip && ui.available(w) && !ui.tooltipsSuppressed() && !w.labelRepeatedByTooltip()
 }
 
 func (ui *UI) tooltipOwner() *Widget {

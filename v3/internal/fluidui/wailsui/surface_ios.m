@@ -426,7 +426,7 @@ static void wailsuiDescribe(WailsuiAccessibilityElement *element, NSDictionary *
 
 	UIAccessibilityTraits traits = UIAccessibilityTraitNone;
 	NSString *checked = node[@"checked"];
-	if ([@[@"button", @"menu-item", @"tab", @"combo-box"] containsObject:role] || [node[@"clickable"] boolValue] && !editable) {
+	if ([@[@"button", @"menu-item", @"menu-bar-item", @"option", @"tab", @"combo-box"] containsObject:role] || [node[@"clickable"] boolValue] && !editable) {
 		traits |= UIAccessibilityTraitButton;
 	}
 	if (checked.length > 0) {
@@ -443,7 +443,10 @@ static void wailsuiDescribe(WailsuiAccessibilityElement *element, NSDictionary *
 		traits |= UIAccessibilityTraitLink;
 	} else if ([role isEqualToString:@"image"]) {
 		traits |= UIAccessibilityTraitImage;
-	} else if ([role isEqualToString:@"text"]) {
+	} else if ([role isEqualToString:@"heading"]) {
+		// VoiceOver says "heading", and its rotor moves between headings.
+		traits |= UIAccessibilityTraitHeader | UIAccessibilityTraitStaticText;
+	} else if ([@[@"text", @"status"] containsObject:role]) {
 		traits |= UIAccessibilityTraitStaticText;
 	}
 	if ([node[@"adjustable"] boolValue]) {

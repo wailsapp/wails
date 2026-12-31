@@ -1,0 +1,45 @@
+page flex "" (laid out)
+  data-customer flex "" (hidden)
+  data-priority flex "" (hidden)
+  data-support-agent flex "" (hidden)
+  data-ticket flex "" (hidden)
+  heading custom "Blank" (laid out)
+  grid_1 flex "" (laid out)
+    stat_1 flex "" (laid out) shows "Open tickets | 5"
+    stat_2 flex "" (laid out) shows "SLA breached tickets | 2"
+    stat_3 flex "" (laid out) shows "Times reopened | 3"
+  table_1-group flex "" (laid out)
+    table_1-heading custom "All tickets" (laid out)
+    table_1 flex "" (laid out) shows "Subject | Customer | Agent | Priority | Status | Created at | First response due | VPN drops every hour | Northwind Ltd…"
+  table_2-group flex "" (laid out)
+    table_2-heading custom "SLA breached tickets" (laid out)
+    table_2 flex "" (laid out) shows "Subject | Customer | Agent | Priority | Status | Created at | First response at | VPN drops every hour | Northwind Ltd …"
+  table_3-group flex "" (laid out)
+    table_3-heading custom "Open tickets per agent" (laid out)
+    table_3 flex "" (laid out) shows "Name | Open tickets | Priya Shah | 2 | Tom Becker | 2 | Ana Ruiz | 0"
+  database-form_1 flex "" (laid out)
+    database-form_1-heading custom "New ticket" (laid out)
+    database-form_1-subject flex "" (laid out) shows "Subject *"
+    database-form_1-customer flex "" (laid out) shows "Customer"
+    database-form_1-agent flex "" (laid out) shows "Agent"
+    database-form_1-priority flex "" (laid out) shows "Priority"
+    database-form_1-first-response-at flex "" (laid out) shows "First response at"
+    database-form_1-reopened-count flex "" (laid out) shows "Reopened count | 0"
+    database-form_1-submit button "Create" (laid out)
+  database-form_2 flex "" (laid out)
+    database-form_2-heading custom "New customer" (laid out)
+    database-form_2-name flex "" (laid out) shows "Name"
+    database-form_2-email flex "" (laid out) shows "Email"
+    database-form_2-phone flex "" (laid out) shows "Phone"
+    database-form_2-address flex "" (laid out) shows "Address"
+    database-form_2-submit button "Add customer" (laid out)
+  database-form_3 flex "" (laid out)
+    database-form_3-heading custom "New support agent" (laid out)
+    database-form_3-name flex "" (laid out) shows "Name *"
+    database-form_3-email flex "" (laid out) shows "Email"
+    database-form_3-submit button "Add support agent" (laid out)
+  database-form_4 flex "" (laid out)
+    database-form_4-heading custom "New priority" (laid out)
+    database-form_4-name flex "" (laid out) shows "Name *"
+    database-form_4-sla-hours flex "" (laid out) shows "Sla hours * | 0"
+    database-form_4-submit button "Add priority" (laid out)

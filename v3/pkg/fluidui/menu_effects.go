@@ -162,6 +162,8 @@ func (r *Renderer) drawMenuPanel(skin Skin, b Rect, panel menuPanel, options []S
 				}
 				if kind != SelectKind {
 					r.dropdownItem(row, option, state, style)
+				} else if len(option.Children) > 0 {
+					r.selectSubmenuItem(row, option, state, style) // select_nested.go
 				} else {
 					r.selectItemWithIcons(row, option.Label, state, option.Icons, style)
 				}

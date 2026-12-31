@@ -25,7 +25,7 @@ type ImageProps struct {
 	// NaN is treated as fully opaque.
 	Opacity *float64
 	// Label and Description provide accessibility semantics. A labelled image is
-	// exposed as text content; an unlabelled one is marked presentation-only.
+	// exposed as an image; an unlabelled one is marked presentation-only.
 	Label, Description string
 }
 
@@ -44,7 +44,7 @@ func NewImage(id string, props ImageProps) fluidui.Element {
 	}
 	options := &fluidui.AccessibilityOptions{Role: fluidui.AccessibilityPresentation, Description: props.Description}
 	if props.Label != "" || props.Description != "" {
-		options.Role = fluidui.AccessibilityText
+		options.Role = fluidui.AccessibilityImage
 	}
 	if props.Label != "" {
 		label := props.Label

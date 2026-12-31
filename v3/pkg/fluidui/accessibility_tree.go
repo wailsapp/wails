@@ -43,6 +43,7 @@ func (ui *UI) accessibilityTree(nodes []AccessibilityNode) []AccessibilityNode {
 		clear(a.building)
 	}
 	ui.accessibility.snapshotNodeCount = len(nodes)
+	ui.announceLiveRegions(nodes) // accessibility_live.go
 	return nodes
 }
 
@@ -91,7 +92,7 @@ func (ui *UI) accessibilityVisible(w *Widget) bool {
 }
 
 func (ui *UI) accessibilityNode(w *Widget) (AccessibilityNode, bool) {
-	if modal := ui.topModal(); modal != nil && !ui.descendant(w, modal.ID) && !ui.inGuide(w) {
+	if modal := ui.topModal(); modal != nil && !ui.modalAllows(w, modal) && !ui.inGuide(w) {
 		return AccessibilityNode{}, false
 	}
 	role := accessibilityRole(w)
@@ -126,6 +127,10 @@ func (ui *UI) accessibilityNode(w *Widget) (AccessibilityNode, bool) {
 		n.Pressed = accessibilityBoolean(w.Checked)
 	}
 	n.Expanded = ui.accessibilityExpanded(w)
+	n.Live = accessibilityLive(w, role) // accessibility_live.go
+	if a := w.Accessibility; a != nil && a.Level != 0 && role == AccessibilityHeading {
+		n.Level = min(6, max(1, a.Level))
+	}
 	if w.Kind == DropdownKind {
 		n.Popup = AccessibilityMenu
 	}

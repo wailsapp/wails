@@ -14,8 +14,11 @@ func layoutCatalog() []ComponentSpec {
 		Props: []PropertySpec{
 			{Key: "object", Label: "Object", Type: "string", Group: "Data", Default: "", Help: "A file in views/data, such as note."},
 			{Key: "name", Label: "Name", Type: "string", Group: "Data", Default: "", Help: "What its names begin with: notes gives notes.rows. Empty is the object's name with an s."},
-			{Key: "order", Label: "Order", Type: "string", Group: "Data", Default: "", Help: "Fields to sort by, with commas, each with a leading - to reverse it."},
+			{Key: "order", Label: "Order", Type: "string", Group: "Data", Default: "", Help: "Fields or computed values to sort by, with commas, each with a leading - to reverse it."},
+			{Key: "where", Label: "Where", Type: "string", Group: "Data", Default: "", Help: "Shows only the rows that make this true, such as value > 100. It reads fields and computed values."},
 			{Key: "limit", Label: "Limit", Type: "number", Group: "Data", Default: 0., Help: "The most rows to show. 0 is no limit."},
+			{Key: "follows", Label: "Follows", Type: "string", Group: "Data", Default: "", Help: "Another data-source of the view, such as invoices: this one shows only the records that reference the record chosen in it, and its views say what to choose while nothing is. Bind the other's table or list selected to its current."},
+			{Key: "followsBy", Label: "Follows by", Type: "string", Group: "Data", Default: "", Help: "The field that references the record followed, when the object has more than one."},
 		},
 	})
 	appMenu := withDefaults(ComponentSpec{

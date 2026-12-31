@@ -64,6 +64,9 @@ func NewWindow(app *application.App, options WindowOptions) (*Window, error) {
 	})
 	go func() {
 		<-window.Done()
+		// What the view started, such as a load event's action, finishes first, as it
+		// does when an application quits.
+		settleKeeps()
 		endProcess(window.Err())
 	}()
 	return window, nil

@@ -35,7 +35,7 @@ func typographyExample() fluidui.Element {
 func NewTypography(text string, props TypographyProps) Element
 ```
 
-NewTypography creates wrapped prose as a retained layout leaf. BindText shows a Ref, and Tone recolours it. Use an Input or Textarea when users need editing and selection.
+NewTypography creates wrapped prose as a retained layout leaf. BindText shows a Ref, and Tone recolours it. Use an Input or Textarea when users need editing and selection. A screen reader hears a heading style as a heading at its level, and the others as text.
 
 ### TypographyProps
 

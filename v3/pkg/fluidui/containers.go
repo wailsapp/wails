@@ -52,7 +52,8 @@ func generatedChildAllowed(parent, child *Widget) bool {
 	case CommandKind:
 		return child.Kind == InputKind && child.ID == parent.ID+"::input"
 	case DatePickerKind:
-		return child.Kind == PopoverKind && child.ID == parent.ID+"::popover"
+		return child.Kind == PopoverKind && child.ID == parent.ID+"::popover" ||
+			child.Kind == ButtonKind && child.ID == parent.ID+"::clear" // date_picker_clear.go
 	case ComboboxKind:
 		return child.Kind == InputGroupKind && child.ID == parent.ID+"::group" ||
 			child.Kind == PopoverKind && child.ID == parent.ID+"::popover"
@@ -121,7 +122,7 @@ func (ui *UI) focusAvailable(w *Widget) bool {
 		return false
 	}
 	if modal := ui.topModal(); modal != nil {
-		return ui.descendant(w, modal.ID) || ui.inGuide(w)
+		return ui.modalAllows(w, modal) || ui.inGuide(w)
 	}
 	return true
 }
@@ -454,7 +455,7 @@ func (ui *UI) treeOrder(visual bool) []*Widget {
 			sort.SliceStable(children, func(i, j int) bool { return !ui.carouselControl(children[i]) && ui.carouselControl(children[j]) })
 		}
 		for _, w := range children {
-			if isOverlay(w) || parent == "" && w.Guide {
+			if ui.stacked(w) || parent == "" && w.Guide {
 				continue
 			}
 			if !visual && w.Kind == CalendarKind {
@@ -503,7 +504,7 @@ func (ui *UI) drawTree(r *Renderer, parent string) {
 func (ui *UI) drawChildren(r *Renderer, parent string) {
 	ui.drawSelections(r, parent)
 	for _, w := range ui.paintChildren(parent) {
-		if !isOverlay(w) && !sharedMorphActive(w) && !(parent == "" && w.Guide) && ui.paintVisible(w) {
+		if !ui.stacked(w) && !sharedMorphActive(w) && !(parent == "" && w.Guide) && ui.paintVisible(w) {
 			// A parent's text effect and tint style its own text, not
 			// descendant widgets. A child that wants them installs its own in
 			// drawStyledNode.
@@ -635,7 +636,7 @@ func (ui *UI) drawStyledNode(r *Renderer, w *Widget) {
 		opacity *= motionOpacity
 	}
 	if isModal(w) && !ui.presentationTransform(w).identity() {
-		r.Fill(ui.modalViewport(r), 0, alpha(rgb(0), .5*opacity))
+		r.Fill(ui.modalViewport(r, w), 0, alpha(rgb(0), .5*opacity))
 	}
 	draw := func() {
 		ui.drawLoading(r, w, func() { ui.drawNodeSurface(r, w) })
@@ -754,7 +755,7 @@ func (ui *UI) drawNodeContent(r *Renderer, w *Widget) {
 			break
 		}
 		if ui.presentationTransform(w).identity() {
-			ui.drawScrim(r)
+			ui.drawScrim(r, w)
 		}
 		if ui.drawPanelSurface(r, w, b) {
 			r.dialogText(b, w.Text, w.Content)
@@ -782,6 +783,9 @@ func (ui *UI) drawNodeContent(r *Renderer, w *Widget) {
 			}
 			ui.drawTree(r, w.ID)
 		})
+	case DatePickerKind:
+		ui.drawControl(r, w)
+		ui.drawDatePickerClear(r, w) // date_picker_clear.go
 	default:
 		ui.drawControl(r, w)
 	}
@@ -807,7 +811,7 @@ func (ui *UI) drawDecoration(r *Renderer, w *Widget, s State) {
 		opacity := s.DisabledOpacity(w.skinSize(func(m Metrics) float64 { return m.DisabledOpacity }, .5))
 		r.WithOpacity(opacity, func() { ui.paintText(r, w, b, size, weight, w.textColor(r, r.Theme.Foreground)) })
 	case BadgeKind:
-		r.BadgeWithIcons(b, w.Text, w.Variant, w.componentIcons())
+		r.badgeWidget(w, b)
 	case CardKind:
 		if ui.skinsPanel(w) {
 			ui.drawPanel(r, w, b, func() { ui.paintCard(r, b) })
@@ -864,5 +868,38 @@ func (ui *UI) drawDecoration(r *Renderer, w *Widget, s State) {
 		}
 	case dialogCloseKind:
 		r.DialogClose(b, s)
+	}
+}
+
+// descendants returns a test of whether a widget is one of ids or inside one, for
+// asking of every widget in turn: each widget's chain of parents is walked once, so
+// asking of them all costs a pass over the tree, where descendant for each walks to
+// the root. For one ID it answers as descendant does, a cycle included.
+func (ui *UI) descendants(ids ...string) func(*Widget) bool {
+	roots := make(map[string]bool, len(ids))
+	for _, id := range ids {
+		roots[id] = true
+	}
+	known := make(map[*Widget]bool, len(ui.widgets))
+	var chain []*Widget
+	return func(w *Widget) bool {
+		chain = chain[:0]
+		result := false
+		for depth := 0; w != nil && depth <= len(ui.widgets); depth++ {
+			if answer, ok := known[w]; ok {
+				result = answer
+				break
+			}
+			if roots[w.ID] {
+				result = true
+				break
+			}
+			chain = append(chain, w)
+			w = ui.parentOf(w)
+		}
+		for _, c := range chain {
+			known[c] = result
+		}
+		return result
 	}
 }

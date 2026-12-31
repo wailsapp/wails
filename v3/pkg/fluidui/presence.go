@@ -69,7 +69,7 @@ func (ui *UI) paintVisible(w *Widget) bool {
 		return false
 	}
 	for depth := 0; w != nil && depth <= len(ui.widgets); depth++ {
-		if w.Hidden || ui.inactiveTabsContent(w) {
+		if w.Hidden || w.foldedOut() || ui.inactiveTabsContent(w) {
 			return false
 		}
 		if ui.collapsedContent(w) && (w.effects == nil || w.effects.expansion.value <= 0) {

@@ -45,7 +45,13 @@ func newScaleNativeTestGame(t *testing.T, width, height int) (*Stage, *float64, 
 	}
 	g := &Stage{UI: fluidui.NewUI(), Renderer: r, Width: width, Height: height, PaintOnDemand: true,
 		DeviceScaleFactor: func() float64 { return density }, ResizeRendererWithScale: create}
-	t.Cleanup(func() { g.Renderer.Close() })
+	t.Cleanup(func() {
+		// Close the Game, not only its renderer: the Game owns the retained
+		// frame texture. Then run the GPU work this test queued, so the next
+		// test that reads pixels does not pay for it.
+		g.Close()
+		flushNativeGPU()
+	})
 	g.GPUFrame = func() *gpu.Image { return backend.Image() }
 	g.Paint = func(r *fluidui.Renderer) {
 		scale := r.Scale()

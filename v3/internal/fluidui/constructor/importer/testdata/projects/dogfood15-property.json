@@ -1,0 +1,754 @@
+{
+  "config": {},
+  "database": {
+    "tables": [
+      {
+        "columns": [
+          {
+            "name": "name",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "name": "address",
+            "type": "text"
+          },
+          {
+            "name": "city",
+            "type": "text"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "sum(units.contractor_cost)",
+            "label": "Contractor cost",
+            "name": "contractor_cost"
+          }
+        ],
+        "id": "properties",
+        "sampleRows": [
+          {
+            "name": "Elm Court",
+            "address": "12 Elm Road",
+            "city": "Leeds"
+          },
+          {
+            "name": "Harbour View",
+            "address": "3 Quay Street",
+            "city": "Bristol"
+          },
+          {
+            "name": "Mill House",
+            "address": "7 Mill Lane",
+            "city": "York"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "property",
+            "references": "properties",
+            "required": true,
+            "type": "reference"
+          },
+          {
+            "name": "name",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "min": 0,
+            "name": "bedrooms",
+            "type": "integer"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "sum(requests.cost)",
+            "label": "Contractor cost",
+            "name": "contractor_cost"
+          }
+        ],
+        "id": "units",
+        "sampleRows": [
+          {
+            "property": 1,
+            "name": "Flat 1",
+            "bedrooms": 2
+          },
+          {
+            "property": 1,
+            "name": "Flat 2",
+            "bedrooms": 1
+          },
+          {
+            "property": 1,
+            "name": "Flat 3",
+            "bedrooms": 3
+          },
+          {
+            "property": 2,
+            "name": "Apt A",
+            "bedrooms": 2
+          },
+          {
+            "property": 2,
+            "name": "Apt B",
+            "bedrooms": 2
+          },
+          {
+            "property": 3,
+            "name": "Whole house",
+            "bedrooms": 4
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "name",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "name": "unit",
+            "references": "units",
+            "required": true,
+            "type": "reference"
+          },
+          {
+            "name": "email",
+            "type": "text"
+          },
+          {
+            "name": "phone",
+            "type": "text"
+          },
+          {
+            "name": "lease_start",
+            "required": true,
+            "type": "date"
+          },
+          {
+            "name": "lease_end",
+            "type": "date"
+          },
+          {
+            "format": "money",
+            "min": 0,
+            "name": "rent",
+            "type": "real"
+          },
+          {
+            "default": "1",
+            "max": 28,
+            "min": 1,
+            "name": "rent_day",
+            "type": "integer"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "add_days(now.monthStart, rent_day - 1)",
+            "label": "Rent due",
+            "name": "rent_due_on"
+          }
+        ],
+        "id": "tenants",
+        "sampleRows": [
+          {
+            "name": "Priya Shah",
+            "unit": 1,
+            "email": "priya@example.com",
+            "phone": "0113 496 0001",
+            "lease_start": "2026-10-01",
+            "lease_end": "2027-09-30",
+            "rent": 1250,
+            "rent_day": 1
+          },
+          {
+            "name": "Tom Becker",
+            "unit": 2,
+            "email": "tom@example.com",
+            "phone": "0113 496 0002",
+            "lease_start": "2027-01-15",
+            "lease_end": "2028-01-14",
+            "rent": 950,
+            "rent_day": 15
+          },
+          {
+            "name": "Lena Ortiz",
+            "unit": 3,
+            "email": "lena@example.com",
+            "phone": "0113 496 0003",
+            "lease_start": "2025-11-01",
+            "lease_end": "2027-10-31",
+            "rent": 1600,
+            "rent_day": 1
+          },
+          {
+            "name": "Sam Okafor",
+            "unit": 4,
+            "email": "sam@example.com",
+            "phone": "0117 496 0004",
+            "lease_start": "2027-03-01",
+            "lease_end": "2028-02-29",
+            "rent": 1400,
+            "rent_day": 1
+          },
+          {
+            "name": "Jo Martin",
+            "unit": 5,
+            "email": "jo@example.com",
+            "phone": "0117 496 0005",
+            "lease_start": "2024-06-01",
+            "lease_end": "2027-08-31",
+            "rent": 1350,
+            "rent_day": 1
+          },
+          {
+            "name": "Ravi Patel",
+            "unit": 5,
+            "email": "ravi@example.com",
+            "phone": "0117 496 0006",
+            "lease_start": "2027-09-01",
+            "lease_end": "2028-08-31",
+            "rent": 1450,
+            "rent_day": 1
+          },
+          {
+            "name": "Nguyen family",
+            "unit": 6,
+            "email": "nguyen@example.com",
+            "phone": "01904 496 007",
+            "lease_start": "2026-11-20",
+            "lease_end": "2027-11-19",
+            "rent": 2200,
+            "rent_day": 20
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "name",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "choices": [
+              "Plumbing",
+              "Electrical",
+              "Heating",
+              "Carpentry",
+              "General"
+            ],
+            "name": "trade",
+            "type": "text"
+          },
+          {
+            "format": "money",
+            "min": 0,
+            "name": "hourly_rate",
+            "type": "real"
+          },
+          {
+            "name": "phone",
+            "type": "text"
+          }
+        ],
+        "id": "contractors",
+        "sampleRows": [
+          {
+            "name": "Dave's Plumbing",
+            "trade": "Plumbing",
+            "hourly_rate": 65,
+            "phone": "07700 900101"
+          },
+          {
+            "name": "BrightSpark Electrical",
+            "trade": "Electrical",
+            "hourly_rate": 80,
+            "phone": "07700 900102"
+          },
+          {
+            "name": "Warm Homes Heating",
+            "trade": "Heating",
+            "hourly_rate": 75,
+            "phone": "07700 900103"
+          },
+          {
+            "name": "Handy Hal",
+            "trade": "General",
+            "hourly_rate": 40,
+            "phone": "07700 900104"
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "name": "unit",
+            "references": "units",
+            "required": true,
+            "type": "reference"
+          },
+          {
+            "name": "title",
+            "required": true,
+            "type": "text"
+          },
+          {
+            "choices": [
+              "Urgent",
+              "High",
+              "Normal",
+              "Low"
+            ],
+            "default": "Normal",
+            "name": "priority",
+            "type": "text"
+          },
+          {
+            "choices": [
+              "Open",
+              "Assigned",
+              "In progress",
+              "Done",
+              "Cancelled"
+            ],
+            "default": "Open",
+            "name": "status",
+            "type": "text"
+          },
+          {
+            "name": "contractor",
+            "references": "contractors",
+            "type": "reference"
+          },
+          {
+            "default": "now",
+            "name": "reported_on",
+            "type": "date"
+          },
+          {
+            "name": "due_on",
+            "type": "date"
+          },
+          {
+            "min": 0,
+            "name": "hours",
+            "type": "real"
+          },
+          {
+            "name": "done_on",
+            "type": "date"
+          }
+        ],
+        "computedColumns": [
+          {
+            "computed": "hours * contractor.hourly_rate",
+            "label": "Cost",
+            "name": "cost"
+          }
+        ],
+        "id": "requests",
+        "sampleRows": [
+          {
+            "unit": 1,
+            "title": "Leaking kitchen tap",
+            "priority": "Normal",
+            "status": "Done",
+            "contractor": 1,
+            "reported_on": "2027-09-02",
+            "due_on": "2027-09-09",
+            "hours": 1.5,
+            "done_on": "2027-09-06"
+          },
+          {
+            "unit": 3,
+            "title": "No hot water",
+            "priority": "Urgent",
+            "status": "In progress",
+            "contractor": 3,
+            "reported_on": "2027-09-13",
+            "due_on": "2027-09-14",
+            "hours": 2
+          },
+          {
+            "unit": 4,
+            "title": "Bathroom fan broken",
+            "priority": "Low",
+            "status": "Open",
+            "reported_on": "2027-09-10",
+            "due_on": "2027-10-10"
+          },
+          {
+            "unit": 6,
+            "title": "Front door lock sticking",
+            "priority": "High",
+            "status": "Assigned",
+            "contractor": 4,
+            "reported_on": "2027-09-08",
+            "due_on": "2027-09-12"
+          },
+          {
+            "unit": 2,
+            "title": "Socket sparking",
+            "priority": "Urgent",
+            "status": "Done",
+            "contractor": 2,
+            "reported_on": "2027-08-20",
+            "due_on": "2027-08-21",
+            "hours": 3,
+            "done_on": "2027-08-21"
+          },
+          {
+            "unit": 5,
+            "title": "Repaint hallway",
+            "priority": "Normal",
+            "status": "Assigned",
+            "contractor": 4,
+            "reported_on": "2027-09-14",
+            "due_on": "2027-10-14"
+          },
+          {
+            "unit": 6,
+            "title": "Boiler service",
+            "priority": "Normal",
+            "status": "Done",
+            "contractor": 3,
+            "reported_on": "2027-07-01",
+            "due_on": "2027-07-31",
+            "hours": 2.5,
+            "done_on": "2027-07-20"
+          },
+          {
+            "unit": 1,
+            "title": "Window won't close",
+            "priority": "High",
+            "status": "Cancelled",
+            "reported_on": "2027-08-01"
+          }
+        ]
+      }
+    ]
+  },
+  "events": [],
+  "menus": [],
+  "name": "Blank",
+  "rules": [],
+  "services": [],
+  "theme": {
+    "accent": "#5268e8",
+    "radius": 8
+  },
+  "version": 1,
+  "windows": [
+    {
+      "centered": true,
+      "height": 900,
+      "id": "main",
+      "kind": "main",
+      "main": true,
+      "name": "Main",
+      "resizable": true,
+      "root": {
+        "children": [
+          {
+            "id": "heading",
+            "name": "Heading",
+            "props": {
+              "level": 1,
+              "size": "2",
+              "text": "Property maintenance"
+            },
+            "type": "heading"
+          },
+          {
+            "children": [
+              {
+                "id": "stat_1",
+                "name": "Open requests stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "count",
+                    "source": "requests",
+                    "where": "status != 'Done' and status != 'Cancelled'"
+                  },
+                  "label": "Open requests",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_2",
+                "name": "Overdue stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "count",
+                    "source": "requests",
+                    "where": "status != 'Done' and status != 'Cancelled' and due_on \u003c now.date"
+                  },
+                  "label": "Overdue",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_3",
+                "name": "Rent due this month stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "sum",
+                    "column": "rent",
+                    "source": "tenants",
+                    "where": "lease_start \u003c= now.monthEnd and (not lease_end or lease_end \u003e= now.monthStart)"
+                  },
+                  "label": "Rent due this month",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              },
+              {
+                "id": "stat_4",
+                "name": "Leases ending in 60 days stat",
+                "props": {
+                  "binding": {
+                    "aggregate": "count",
+                    "source": "tenants",
+                    "where": "lease_end \u003e= now.date and days(now.date, lease_end) \u003c= 60"
+                  },
+                  "label": "Leases ending in 60 days",
+                  "trend": "none",
+                  "value": "1,284"
+                },
+                "type": "stat"
+              }
+            ],
+            "id": "row_1",
+            "name": "Summary",
+            "nameSet": true,
+            "props": {
+              "align": "center",
+              "gap": "12px",
+              "justify": "start",
+              "padding": "0",
+              "wrap": false
+            },
+            "style": {
+              "gap": "16px"
+            },
+            "type": "row"
+          },
+          {
+            "id": "chart_1",
+            "name": "Open requests by priority",
+            "props": {
+              "axes": true,
+              "kind": "bar",
+              "series": [
+                {
+                  "aggregate": "count",
+                  "label": "Requests"
+                }
+              ],
+              "showTable": false,
+              "source": "requests",
+              "title": "Open requests by priority",
+              "where": "status != 'Done' and status != 'Cancelled'",
+              "x": "priority"
+            },
+            "type": "chart"
+          },
+          {
+            "id": "table_1",
+            "name": "Open requests",
+            "nameSet": true,
+            "props": {
+              "columns": [
+                "Request=title",
+                "Unit=unit",
+                "Property=unit.property",
+                "Priority=priority",
+                "Status=status",
+                "Contractor=contractor",
+                "Due=due_on"
+              ],
+              "compact": false,
+              "emptyText": "No open requests",
+              "filterOp": "equals",
+              "heading": "Open requests",
+              "highlight": [
+                {
+                  "label": "Overdue",
+                  "tone": "danger",
+                  "where": "due_on \u003c now.date"
+                }
+              ],
+              "rowActions": [
+                "assigned = Assigned",
+                "in-progress = In progress",
+                "done = Done",
+                "cancelled = Cancel"
+              ],
+              "rowActionsSet": {
+                "assigned": {
+                  "status": "'Assigned'"
+                },
+                "cancelled": {
+                  "status": "'Cancelled'"
+                },
+                "done": {
+                  "done_on": "now.date",
+                  "status": "'Done'"
+                },
+                "in-progress": {
+                  "status": "'In progress'"
+                }
+              },
+              "rowActionsShowWhen": {
+                "assigned": "status = 'Open'",
+                "cancelled": "status = 'Open' or status = 'Assigned' or status = 'In progress'",
+                "done": "status = 'Open' or status = 'Assigned' or status = 'In progress'",
+                "in-progress": "status = 'Open' or status = 'Assigned'"
+              },
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "priority",
+              "sortDesc": false,
+              "source": "requests",
+              "striped": false,
+              "where": "status != 'Done' and status != 'Cancelled'"
+            },
+            "type": "table"
+          },
+          {
+            "id": "table_2",
+            "name": "Rent due",
+            "nameSet": true,
+            "props": {
+              "columns": [
+                "Tenant=name",
+                "Unit=unit",
+                "Property=unit.property",
+                "Rent=rent",
+                "Due=rent_due_on"
+              ],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "Rent due this month",
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "rent_due_on",
+              "sortDesc": false,
+              "source": "tenants",
+              "striped": false,
+              "where": "lease_start \u003c= now.monthEnd and (not lease_end or lease_end \u003e= now.monthStart)"
+            },
+            "type": "table"
+          },
+          {
+            "id": "table_3",
+            "name": "Leases ending",
+            "nameSet": true,
+            "props": {
+              "columns": [
+                "Tenant=name",
+                "Unit=unit",
+                "Property=unit.property",
+                "Lease ends=lease_end",
+                "Rent=rent"
+              ],
+              "compact": false,
+              "emptyText": "No leases end in the next 60 days",
+              "filterOp": "equals",
+              "heading": "Leases ending in the next 60 days",
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "lease_end",
+              "sortDesc": false,
+              "source": "tenants",
+              "striped": false,
+              "where": "lease_end \u003e= now.date and days(now.date, lease_end) \u003c= 60"
+            },
+            "type": "table"
+          },
+          {
+            "id": "table_4",
+            "name": "Cost per property",
+            "nameSet": true,
+            "props": {
+              "columns": [
+                "Property=name",
+                "City=city",
+                "Contractor cost=contractor_cost"
+              ],
+              "compact": false,
+              "emptyText": "No data",
+              "filterOp": "equals",
+              "heading": "Contractor cost per property",
+              "rowDelete": false,
+              "rowEdit": false,
+              "rowLimit": 0,
+              "rowToggle": false,
+              "sortBy": "contractor_cost",
+              "sortDesc": true,
+              "source": "properties",
+              "striped": false
+            },
+            "type": "table"
+          },
+          {
+            "id": "database-form_1",
+            "name": "Requests form",
+            "props": {
+              "fields": [
+                {
+                  "column": "unit"
+                },
+                {
+                  "column": "title",
+                  "label": "Problem"
+                },
+                {
+                  "column": "priority"
+                },
+                {
+                  "column": "due_on"
+                }
+              ],
+              "gap": "12px",
+              "hideSelfFilling": true,
+              "prefill": true,
+              "source": "requests",
+              "submitLabel": "Report",
+              "title": "Report a problem"
+            },
+            "type": "database-form"
+          }
+        ],
+        "id": "page",
+        "name": "Page",
+        "props": {
+          "gap": "16px",
+          "padding": "32px"
+        },
+        "type": "page"
+      },
+      "title": "Property maintenance",
+      "width": 1200
+    }
+  ]
+}

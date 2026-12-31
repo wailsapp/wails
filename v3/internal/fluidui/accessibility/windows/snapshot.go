@@ -157,10 +157,37 @@ var controlTypes = map[fluidui.AccessibilityRole]int32{
 	fluidui.AccessibilitySpinButton:       50016,
 	fluidui.AccessibilityText:             50020,
 	fluidui.AccessibilityGroup:            50026,
+	fluidui.AccessibilityHeading:          50020, // Text, with its HeadingLevel
+	fluidui.AccessibilityMenuBar:          50010,
+	fluidui.AccessibilityMenuBarItem:      50011, // MenuItem, with ExpandCollapse
+	fluidui.AccessibilityListBox:          50008,
+	fluidui.AccessibilityOption:           50007,
+	fluidui.AccessibilityStatus:           50017, // StatusBar
 }
 
 func controlType(role fluidui.AccessibilityRole) int32 {
 	return controlTypes[role]
+}
+
+// headingLevel is a node's UIA HeadingLevel property: HeadingLevel1 (80051)
+// to HeadingLevel9 for a heading, and HeadingLevel_None (80050) otherwise.
+func headingLevel(n fluidui.AccessibilityNode) int32 {
+	if n.Role != fluidui.AccessibilityHeading || n.Level < 1 {
+		return 80050
+	}
+	return 80050 + int32(min(9, n.Level))
+}
+
+// liveSetting is a node's UIA LiveSetting property: Off (0), Polite (1) or
+// Assertive (2).
+func liveSetting(n fluidui.AccessibilityNode) int32 {
+	switch n.Live {
+	case fluidui.AccessibilityLivePolite:
+		return 1
+	case fluidui.AccessibilityLiveAssertive:
+		return 2
+	}
+	return 0
 }
 
 func (s *snapshot) navigate(id fluidui.AccessibilityID, direction uint32) (fluidui.AccessibilityID, bool) {

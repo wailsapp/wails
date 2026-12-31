@@ -72,8 +72,11 @@ func (a *agentAutomation) Update(app *fluidui.UI) bool {
 				continue
 			}
 			invoke := a.editor.InvokeComponentTool
-			if constructor.IsTourTool(request.method) {
+			switch {
+			case constructor.IsTourTool(request.method):
 				invoke = a.editor.InvokeTourTool
+			case constructor.IsCommandTool(request.method):
+				invoke = a.editor.InvokeCommandTool
 			}
 			reply, err := invoke(request.method, request.args)
 			request.result <- agentResult{reply, err}
@@ -86,15 +89,16 @@ func (a *agentAutomation) Update(app *fluidui.UI) bool {
 }
 
 func (a *agentAutomation) AutomationTools() []automation.ToolDefinition {
-	return append(constructor.ComponentTools(), constructor.TourTools()...)
+	return slices.Concat(constructor.ComponentTools(), constructor.TourTools(), constructor.CommandTools())
 }
 
-// OnlyOwnTools keeps a person's Constructor out of an agent's hands: it builds components,
-// and it does not get their mouse, their keyboard or their close button.
+// OnlyOwnTools keeps a person's Constructor out of an agent's hands: it builds components
+// and runs the editor's commands, and it does not get their mouse, their keyboard or their
+// close button. The commands that are a person's to run, Quit among them, refuse it.
 func (a *agentAutomation) OnlyOwnTools() bool { return a.own }
 
 func (a *agentAutomation) Invoke(ctx context.Context, method string, args json.RawMessage) (automation.Reply, error) {
-	if !constructor.IsComponentTool(method) && !constructor.IsTourTool(method) {
+	if !constructor.IsComponentTool(method) && !constructor.IsTourTool(method) && !constructor.IsCommandTool(method) {
 		if a.own {
 			return automation.Reply{}, fmt.Errorf("unknown tool %q", method)
 		}

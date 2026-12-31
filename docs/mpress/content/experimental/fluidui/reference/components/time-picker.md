@@ -62,6 +62,10 @@ type TimePickerOptions struct {
 	Hour12    bool
 	Format    func(TimeOfDay) string
 	Parse     func(string) (TimeOfDay, error)
+	// MinuteStep, from 2 to 1440 at minute precision, is the minutes Up and
+	// Down step by, to the next multiple of it: 10:07 steps up to 10:15
+	// and down to 10:00 with 15.
+	MinuteStep int
 
 }
 ```

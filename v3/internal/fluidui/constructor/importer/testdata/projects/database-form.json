@@ -1,0 +1,206 @@
+{
+  "version": 1,
+  "name": "Form app",
+  "windows": [
+    {
+      "id": "main",
+      "name": "Main",
+      "title": "Tasks",
+      "width": 640,
+      "height": 560,
+      "root": {
+        "id": "page",
+        "type": "page",
+        "children": [
+          {
+            "id": "heading",
+            "type": "heading",
+            "props": {
+              "text": "Tasks",
+              "level": 1
+            }
+          },
+          {
+            "id": "task-form",
+            "type": "database-form",
+            "props": {
+              "source": "tasks",
+              "fields": [
+                {
+                  "column": "title",
+                  "placeholder": "What needs doing?"
+                },
+                {
+                  "column": "notes"
+                },
+                {
+                  "column": "done"
+                },
+                {
+                  "column": "due_on",
+                  "label": "Due"
+                },
+                {
+                  "column": "created_at",
+                  "hidden": true,
+                  "auto": "now"
+                },
+                {
+                  "column": "source",
+                  "hidden": true,
+                  "auto": "${event.label}"
+                }
+              ]
+            }
+          },
+          {
+            "id": "tasks-table",
+            "type": "table",
+            "props": {
+              "source": "tasks",
+              "columns": []
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "database": {
+    "tables": [
+      {
+        "id": "tasks",
+        "columns": [
+          {
+            "name": "title",
+            "type": "text",
+            "required": true
+          },
+          {
+            "name": "notes",
+            "type": "text"
+          },
+          {
+            "name": "done",
+            "type": "boolean"
+          },
+          {
+            "name": "due_on",
+            "type": "date"
+          },
+          {
+            "name": "created_at",
+            "type": "datetime"
+          },
+          {
+            "name": "source",
+            "type": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "menus": [
+    {
+      "id": "main-menu",
+      "name": "Application menu",
+      "kind": "app",
+      "items": [
+        {
+          "id": "m_file",
+          "type": "submenu",
+          "label": "File",
+          "items": [
+            {
+              "id": "m_save",
+              "type": "item",
+              "label": "Save",
+              "accelerator": "CmdOrCtrl+S"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "save",
+      "name": "Menu: Save",
+      "enabled": true,
+      "trigger": {
+        "type": "menu",
+        "params": {
+          "item": "m_save"
+        }
+      },
+      "actions": [
+        {
+          "id": "a1",
+          "type": "form.submit",
+          "params": {
+            "node": "task-form"
+          }
+        }
+      ]
+    },
+    {
+      "id": "saved",
+      "name": "Saved",
+      "enabled": true,
+      "trigger": {
+        "type": "form.submitted",
+        "params": {
+          "node": "task-form"
+        }
+      },
+      "actions": [
+        {
+          "id": "a2",
+          "type": "log",
+          "params": {
+            "message": "saved Buy milk from the menu"
+          }
+        }
+      ],
+      "conditions": [
+        {
+          "type": "equals",
+          "left": "${event.title}",
+          "right": "Buy milk"
+        },
+        {
+          "type": "equals",
+          "left": "${event.row.source}",
+          "right": "Save"
+        }
+      ]
+    },
+    {
+      "id": "rejected",
+      "name": "Rejected",
+      "enabled": true,
+      "trigger": {
+        "type": "form.invalid",
+        "params": {
+          "node": "task-form"
+        }
+      },
+      "actions": [
+        {
+          "id": "a3",
+          "type": "log",
+          "params": {
+            "message": "rejected an empty title"
+          }
+        }
+      ],
+      "conditions": [
+        {
+          "type": "equals",
+          "left": "${event.errors.title}",
+          "right": "Title is required"
+        }
+      ]
+    }
+  ],
+  "events": []
+}

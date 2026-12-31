@@ -370,3 +370,59 @@ func TestTwoGoElementsHaveStandInsOfTheirOwn(t *testing.T) {
 		`{"id": "first", "type": "go-element", "props": {"slot": "t.first"}}`,
 		`{"id": "second", "type": "go-element", "props": {"slot": "t.second"}}`)
 }
+
+// An action's *fluidui.FieldError shows by the field whose value binds the name it
+// gives, as a data-source's Save refuses notes.current.title, and the form is kept.
+// One naming no field of the form is shown as any failure is.
+func TestAFieldErrorShowsOnTheFieldItNames(t *testing.T) {
+	failed := make(chan error, 4)
+	title := fluidui.NewProperty("")
+	field := "t.title"
+	saves := make(chan struct{}, 4)
+	bindings := NewBindings()
+	Bind(bindings, "t.title", title)
+	bindings.Action("t.save", func() error {
+		defer func() { saves <- struct{}{} }()
+		return &fluidui.FieldError{Field: field, Message: "Title must be unique; that value is already in use"}
+	})
+	h := mountNodes(t, bindings, `{"id": "form", "type": "form", "props": {"reset": true}, "events": {"submit": "t.save"}, "children": [
+	  {"id": "title", "type": "input", "props": {"label": "Title", "required": true}, "bindings": {"value": {"source": "t.title", "mode": "twoWay"}}},
+	  {"id": "save", "type": "button", "props": {"label": "Save"}}]}`)
+	h.view.onError = func(err error) { failed <- err }
+	save := viewdoc.WidgetID("save")
+	h.typeInto("title", "Hello")
+	h.press(save)
+	<-saves
+	h.waitForButton(save, false)
+	if got := h.fieldError("title"); got != "Title must be unique; that value is already in use" || !h.view.control("title").Invalid {
+		t.Fatalf("the field says %q", got)
+	}
+	if title.Get() != "Hello" {
+		t.Fatal("a refused submit cleared the form")
+	}
+	select {
+	case err := <-failed:
+		t.Fatalf("a refusal shown on its field was reported as well: %v", err)
+	default:
+	}
+
+	field = "t.nothing"
+	h.typed("!")
+	h.press(save)
+	<-saves
+	for deadline := time.Now().Add(5 * time.Second); ; {
+		select {
+		case err := <-failed:
+			if !strings.Contains(err.Error(), "t.nothing") {
+				t.Fatalf("reported %v", err)
+			}
+			return
+		default:
+		}
+		if time.Now().After(deadline) {
+			t.Fatal("a refusal of a field the form does not have was not reported")
+		}
+		h.settle()
+		time.Sleep(time.Millisecond)
+	}
+}

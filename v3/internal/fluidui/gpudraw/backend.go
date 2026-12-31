@@ -100,6 +100,9 @@ type Backend struct {
 	// glyphCurve is the smoothing curve of the glyph quads being written, 0 for
 	// none: see smoothingCurve.
 	glyphCurve float32
+
+	// VerifyFrame's read-backs, kept for the next frame (verify_buffers.go).
+	verifyBefore, verifyAfter []byte
 }
 
 // New uses embedded Inter when fontFile is empty; otherwise it reads that path.

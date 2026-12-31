@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "name": "Table",
+  "table": "tables",
+  "fields": [
+    {
+      "id": "id",
+      "name": "ID",
+      "type": "int",
+      "key": true
+    },
+    {
+      "id": "label",
+      "name": "Label",
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    {
+      "id": "seats",
+      "name": "Seats",
+      "type": "int",
+      "default": "2",
+      "min": 1
+    }
+  ],
+  "samples": [
+    {
+      "id": 1,
+      "label": "Table 1",
+      "seats": 2
+    },
+    {
+      "id": 2,
+      "label": "Table 2",
+      "seats": 4
+    },
+    {
+      "id": 3,
+      "label": "Table 3",
+      "seats": 2
+    },
+    {
+      "id": 4,
+      "label": "Table 4",
+      "seats": 6
+    },
+    {
+      "id": 5,
+      "label": "Table 5",
+      "seats": 4
+    }
+  ]
+}
