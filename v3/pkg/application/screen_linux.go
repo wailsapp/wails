@@ -6,6 +6,23 @@ import (
 	"sync"
 )
 
+// screenAtPoint returns the screen whose bounds contain (x, y). Monitor
+// layouts can leave gaps, so a point that is not on any monitor returns nil;
+// callers then pick a fallback rather than attributing the point to the first
+// monitor in the list.
+func screenAtPoint(screens []*Screen, x, y int) *Screen {
+	for _, screen := range screens {
+		if screen == nil {
+			continue
+		}
+		if x >= screen.X && x < screen.X+screen.Size.Width &&
+			y >= screen.Y && y < screen.Y+screen.Size.Height {
+			return screen
+		}
+	}
+	return nil
+}
+
 func (a *linuxApp) processAndCacheScreens() error {
 	var wg sync.WaitGroup
 	var screens []*Screen
