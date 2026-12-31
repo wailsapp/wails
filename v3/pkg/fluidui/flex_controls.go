@@ -24,7 +24,7 @@ func controlFlexOf(kind Kind) controlFlex {
 
 // keepsCross reports whether a control ignores AlignStretch from its parent. A
 // control that sets AlignSelf or AspectRatio has chosen its own cross size.
-func (c controlFlex) keepsCross(row bool, style FlexStyle) bool {
+func (c controlFlex) keepsCross(row bool, style *FlexStyle) bool {
 	if style.AlignSelf != AlignAuto || style.AspectRatio > 0 {
 		return false
 	}

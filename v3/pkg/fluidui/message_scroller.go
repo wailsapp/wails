@@ -207,12 +207,14 @@ func (s *MessageScroller) captureAnchor() {
 	view := s.ui.scrollViewport(s.viewport)
 	for _, id := range s.messages {
 		w := s.ui.byID[id]
-		if w == nil || !s.laidOut[id] || !s.ui.visible(w) {
+		if w == nil || !s.laidOut[id] {
 			continue
 		}
 		b := s.ui.worldBounds(w)
 		b.Y += scrollVisualOffset(s.viewport).Y - s.viewport.ScrollY
-		if b.H > 0 && b.Y+b.H > view.Y && b.Y < view.Y+view.H {
+		// Position first: visible walks up the tree, and in a long history
+		// almost every message is out of view.
+		if b.H > 0 && b.Y+b.H > view.Y && b.Y < view.Y+view.H && s.ui.visible(w) {
 			s.anchor, s.anchorY = id, b.Y-view.Y
 			return
 		}
@@ -349,14 +351,21 @@ func (s *MessageScroller) ScrollToMessage(id string) error {
 }
 
 func (s *MessageScroller) State() MessageScrollerState {
+	state := s.state()
+	state.MessageIDs = slices.Clone(state.MessageIDs)
+	return state
+}
+
+// state is State sharing the scroller's own list of IDs, for comparison only.
+func (s *MessageScroller) state() MessageScrollerState {
 	_, height := s.ui.scrollExtent(s.viewport)
-	return MessageScrollerState{MessageIDs: slices.Clone(s.messages), Offset: ScrollOffset{s.viewport.ScrollX, s.viewport.ScrollY},
+	return MessageScrollerState{MessageIDs: s.messages, Offset: ScrollOffset{s.viewport.ScrollX, s.viewport.ScrollY},
 		ContentHeight: height, ViewportHeight: s.ui.scrollViewport(s.viewport).H,
 		FollowEnabled: s.followEnabled, Following: s.following, AtLatest: s.atLatest(), Unseen: s.unseen}
 }
 
 func (s *MessageScroller) notify() {
-	state, previous := s.State(), s.lastState
+	state, previous := s.state(), s.lastState
 	if slices.Equal(state.MessageIDs, previous.MessageIDs) && state.Offset == previous.Offset &&
 		state.ContentHeight == previous.ContentHeight && state.ViewportHeight == previous.ViewportHeight &&
 		state.FollowEnabled == previous.FollowEnabled && state.Following == previous.Following && state.AtLatest == previous.AtLatest && state.Unseen == previous.Unseen {
@@ -365,6 +374,7 @@ func (s *MessageScroller) notify() {
 	s.lastState = state
 	s.lastState.MessageIDs = slices.Clone(state.MessageIDs)
 	if s.onChange != nil {
+		state.MessageIDs = slices.Clone(state.MessageIDs)
 		s.onChange(state)
 	}
 }

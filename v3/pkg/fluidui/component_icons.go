@@ -158,18 +158,10 @@ func (r *Renderer) ellipsize(text string, size float64, weight int, width float6
 	if width < ellipsis {
 		return ""
 	}
-	runes := []rune(text)
-	lo, hi := 0, len(runes)
-	for lo < hi {
-		mid := (lo + hi + 1) / 2
-		measured, _ := r.Measure(string(runes[:mid])+"…", size, weight)
-		if measured <= width {
-			lo = mid
-		} else {
-			hi = mid - 1
-		}
-	}
-	return string(runes[:lo]) + "…"
+	return longestPrefix(text, func(prefix string) bool {
+		measured, _ := r.Measure(prefix+"…", size, weight)
+		return measured <= width
+	}) + "…"
 }
 
 func (w *Widget) componentIcons() IconSlots { return w.Icons.withFallback(w.Icon) }

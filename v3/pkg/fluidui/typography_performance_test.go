@@ -15,7 +15,7 @@ func TestWrappedTextPreservesRunsWhitespaceAndUnicode(t *testing.T) {
 	}{
 		{"", 30, []string{""}},
 		{"AV AV", 25, []string{"AV ", "AV"}},
-		{"ab  cd\n\n終\n", 30, []string{"ab ", " cd", "", "終", ""}},
+		{"ab  cd\n\n終\n", 30, []string{"ab  ", "cd", "", "終", ""}},
 		{"😀éx", 0, []string{"😀", "é", "x"}},
 		{"abc", 10, []string{"a", "b", "c"}},
 		{"a\xffb", 10, []string{"a", "�", "b"}},

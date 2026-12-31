@@ -33,6 +33,19 @@ func drain(t *testing.T, view *UI, done func() bool) {
 	view.Flush()
 }
 
+// hearFailures takes view's action errors, which arrive off the UI thread.
+func hearFailures(view *UI) <-chan *ActionError {
+	heard := make(chan *ActionError, 16)
+	view.OnActionError = func(failure *ActionError) bool {
+		select {
+		case heard <- failure:
+		default:
+		}
+		return true
+	}
+	return heard
+}
+
 func TestFormOfSubmitsTheStruct(t *testing.T) {
 	note := NewProperty(formNote{ID: "1", Title: "One", Body: "text"})
 	saved := make(chan formNote, 2)
@@ -269,15 +282,14 @@ func TestPagesKeepTheirStateAndFocus(t *testing.T) {
 func TestPagesFollowAnyRef(t *testing.T) {
 	page := NewProperty("")
 	view := mountTree(t, idPages("p", page).Page("a", idText("in-a", "A")).Page("b", idText("in-b", "B")))
-	var failed *ActionError
-	view.OnActionError = func(failure *ActionError) bool { failed = failure; return true }
+	failed := hearFailures(view)
 	if !view.Visible("in-a") {
 		t.Fatal("an empty value shows the first page")
 	}
 	page.Set("nowhere")
-	view.Flush()
-	if failed == nil || !view.Visible("in-a") {
-		t.Fatalf("%v", failed)
+	drain(t, view, func() bool { return len(failed) > 0 })
+	if !view.Visible("in-a") {
+		t.Fatal("a value naming no page changed the page shown")
 	}
 	page.Set("b")
 	view.Flush()

@@ -53,7 +53,7 @@ func carouselSlotSize(w, slide *Widget) float64 {
 	if !explicit {
 		size = view
 	}
-	_, _, minimum, maximum, _, _ := styleDimensions(style, !w.Carousel.Vertical)
+	_, _, minimum, maximum, _, _ := styleDimensions(&style, !w.Carousel.Vertical)
 	return max(gap, dimensionLimit(size, minimum, maximum, view))
 }
 

@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"image/color"
+	"math"
 	"runtime/trace"
 	"time"
 	"weak"
@@ -111,6 +112,10 @@ type Widget struct {
 	metrics   *Metrics
 	// pendingBinds are what an Element asked for, to connect once it is registered.
 	pendingBinds []func(view *UI, id string) error
+	// hasAction records that Do or DoWith gave the widget an action.
+	hasAction bool
+	// hasClick records that OnClick gave the widget a callback.
+	hasClick bool
 	// Source is optional author-supplied Go source metadata for the inspector.
 	Source SourceLocation
 	// TextInputSource supplies native composition for controller-owned editors.
@@ -430,6 +435,7 @@ type Widget struct {
 	parentLookup     widgetParentLookup
 	inputGroup       inputGroupLayout
 	buttonGroup      *buttonGroupState
+	pages            int // the page count of a pagination
 	component        *componentHooks
 	// WindowDrag makes the widget a handle that moves the window. See Element.WindowDrag.
 	WindowDrag     bool
@@ -524,10 +530,10 @@ type UI struct {
 	pressFocused                    string // what a pointer press last left focused
 	OnEvent                         func(Event)
 	// OnActionError hears an action that failed, panicked, stalled or was refused.
-	// Set it before the window shows. It can run on any goroutine, the UI thread
-	// included when a binding fails to apply, so it must not block. It returns true
-	// to say it has told the user. Otherwise the user sees a toast, so a failure is
-	// never only in a log. See ActionToast.
+	// Set it before the window shows. It runs off the UI thread, and more than one
+	// call can run at once, so guard what it shares and use UI.Post to change the
+	// UI. It returns true to say it has told the user. Otherwise the user sees a
+	// toast, so a failure is never only in a log. See ActionToast.
 	OnActionError func(*ActionError) bool
 	// OnKey handles application shortcuts after active menus, drags, overlays
 	// and separator interactions. Return true to consume the key, or false to
@@ -548,6 +554,7 @@ type UI struct {
 	hostMarked                 hostMark // the composition of a host that keeps it as text
 	textSelectAll              string   // a double-click selected this field's text: a drag held after it keeps the selection
 	textClick                  textClickState
+	textUnit                   textUnitDrag // a double- or triple-click in a textarea
 	selectMenu                 *selectMenu
 	menuPointer                bool
 	menuCapture                int
@@ -694,7 +701,7 @@ func (ui *UI) add(w *Widget) error {
 	case tooltipContentKind:
 		w.Open = false
 	case FlexKind, ButtonKind, CheckboxKind, SwitchKind, InputKind, TextareaKind, ToggleKind, dialogCloseKind,
-		LabelKind, TextKind, BadgeKind, CardKind, SeparatorKind, ProgressKind, SkeletonKind, AlertKind, AvatarKind, CustomKind, BreadcrumbKind,
+		LabelKind, TextKind, BadgeKind, CardKind, SeparatorKind, SkeletonKind, AlertKind, AvatarKind, CustomKind, BreadcrumbKind,
 		KbdKind, SpinnerKind, EmptyKind, ItemKind, ImageKind, IconKind:
 	case CommandKind:
 		if err := ui.validateCommand(w); err != nil {
@@ -754,6 +761,14 @@ func (ui *UI) add(w *Widget) error {
 	case SliderKind:
 		if w.Max <= w.Min || w.Step <= 0 {
 			return fmt.Errorf("slider requires Max > Min and Step > 0")
+		}
+		// A value such as done/total is NaN while total is 0.
+		if math.IsNaN(w.Value) {
+			w.Value = w.Min
+		}
+	case ProgressKind:
+		if math.IsNaN(w.Value) {
+			w.Value = 0
 		}
 	case SelectKind, DropdownKind, ContextMenuKind:
 		if err := validateSelect(w); err != nil {
@@ -1514,7 +1529,7 @@ func (ui *UI) drawControl(r *Renderer, w *Widget) {
 		ui.noteSurface(r, w)
 		return
 	}
-	if w.acceptsInput() && isDecoration(w.Kind) && s.Focused {
+	if w.acceptsInput() && isDecoration(w.Kind) && cs.Focused {
 		r.Border(w.Bounds.Inset(-3), 6, 3, alpha(r.Theme.Ring, .5))
 	}
 	switch w.Kind {

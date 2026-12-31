@@ -546,7 +546,7 @@ func TestMarkdownTableKeyboardNavigationAndAccessibility(t *testing.T) {
 	found := false
 	for _, node := range ui.AccessibilityTree() {
 		if node.WidgetID == tableWidget.ID {
-			found = node.Role == AccessibilityGroup && node.Name == *tableWidget.Accessibility.Label
+			found = node.Role == AccessibilityTable && node.Name == *tableWidget.Accessibility.Label
 		}
 	}
 	if !found {

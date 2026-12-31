@@ -154,6 +154,17 @@ func bindableGroup(name string, member Kind) bool {
 
 func isTypography(w *Widget) bool { return w.component != nil && w.component.name == typographyName }
 
+// typographyHeading is the heading level of typography, or 0.
+func typographyHeading(w *Widget) int {
+	if !isTypography(w) {
+		return 0
+	}
+	if cache, ok := w.component.state.(*typographyWrapCache); ok {
+		return cache.headingLevel
+	}
+	return 0
+}
+
 // kindName is what an error calls a widget. CustomKind is how a widget is painted, not
 // what it is, so it means nothing to someone who wrote NewTypography.
 func kindName(w *Widget) string {

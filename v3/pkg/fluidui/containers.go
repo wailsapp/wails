@@ -734,6 +734,7 @@ func (ui *UI) drawNodeContent(r *Renderer, w *Widget) {
 		if w.component != nil && w.component.paint != nil {
 			w.component.paint(r, w, b)
 		}
+		ui.drawPressable(r, w, b)
 		ui.drawTree(r, w.ID)
 	case ScrollAreaKind:
 		if ui.focused == w.ID && ui.focusVisible {
@@ -785,6 +786,50 @@ func (ui *UI) drawNodeContent(r *Renderer, w *Widget) {
 	default:
 		ui.drawControl(r, w)
 	}
+}
+
+// drawPressable draws the hover and press wash and the focus ring of a pressable
+// container, over its panel and under its children.
+func (ui *UI) drawPressable(r *Renderer, w *Widget, b Rect) {
+	if !w.pressableContainer() || !ui.enabled(w) {
+		return
+	}
+	hovered, focused := ui.hover == w.ID, ui.focused == w.ID && ui.focusVisible
+	pressed := hovered && ui.captured == w.ID && ui.pointerPressed
+	if shown := w.ShowAs; shown != nil {
+		hovered, pressed, focused = shown.Hovered, shown.Pressed, shown.Focused
+	}
+	if !hovered && !pressed && !focused {
+		return
+	}
+	radius := ui.pressableRadius(r, w, b)
+	if hovered || pressed {
+		wash := .05
+		if pressed {
+			wash = .1
+		}
+		r.Fill(b, radius, alpha(r.Theme.Foreground, wash))
+	}
+	if focused {
+		r.Border(b.Inset(-3), radius+3, 3, alpha(r.Theme.Ring, .5))
+	}
+}
+
+// pressableRadius is the corner radius of what a pressable container paints, for
+// its wash and focus ring to follow: glass, the application's surface, or the
+// panel as its painter left it. A container that paints no box has small corners.
+func (ui *UI) pressableRadius(r *Renderer, w *Widget, b Rect) float64 {
+	if glassSurface(w) {
+		return glassRadius(b, *w.Glass)
+	}
+	if surface := ui.componentSurface(w); surface != nil && (!hasPanel(w) || w.shownParts()&SurfaceRadius != 0) {
+		return surface.Radius
+	}
+	// A painter that never drew the box itself leaves nothing to follow.
+	if skin := w.panelSkin; hasPanel(w) && skin != nil && (skin.Fill != (Paint{}) || skin.BorderWidth > 0) {
+		return w.clipShape.radius
+	}
+	return r.Theme.Corner(RadiusSM)
 }
 
 func (ui *UI) drawDecoration(r *Renderer, w *Widget, s State) {
@@ -855,6 +900,17 @@ func (ui *UI) drawDecoration(r *Renderer, w *Widget, s State) {
 	case EmptyKind:
 		r.EmptyWithIcons(b, w.Text, w.Content, w.componentIcons())
 	case ItemKind:
+		hovered, pressed := s.Hovered, s.Hovered && ui.captured == w.ID && ui.pointerPressed
+		if shown := w.ShowAs; shown != nil && !s.Disabled {
+			hovered, pressed = shown.Hovered, shown.Pressed
+		}
+		if w.pressableItem() && (hovered || pressed) {
+			wash := .05
+			if pressed {
+				wash = .1
+			}
+			r.Fill(b, r.Theme.Corner(RadiusSM), alpha(r.Theme.Foreground, wash))
+		}
 		r.ItemWithIcons(b, w.Text, w.Content, w.Variant, w.componentIcons())
 	case CustomKind:
 		if w.component != nil && w.component.paint != nil {

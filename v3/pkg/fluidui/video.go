@@ -77,6 +77,7 @@ type Video struct {
 	skinVisible                bool
 	captionTrack               int
 	captionText                string
+	captionWrap                typographyWrapCache
 	remaining                  bool
 	scrubbing                  bool
 	scrubValue                 float64

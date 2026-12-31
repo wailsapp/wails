@@ -44,7 +44,7 @@ func TestTextWrapsInAColumnAndPushesWhatFollows(t *testing.T) {
 	if after.Bounds.Y != 44 {
 		t.Fatalf("what follows starts at %v, want 44", after.Bounds.Y)
 	}
-	if got := drawn(gpu); len(got) != 3 || got[0] != "aaaa bbbb " || got[1] != "cccc dddd" || got[2] != "next" {
+	if got := drawn(gpu); len(got) != 3 || got[0] != "aaaa bbbb cccc " || got[1] != "dddd" || got[2] != "next" {
 		t.Fatalf("painted %q", got)
 	}
 	if gpu.labels[0].bounds.Y != 0 || gpu.labels[1].bounds.Y != 20 || gpu.labels[1].bounds.H != 20 {
@@ -157,13 +157,13 @@ func TestTextAlignPlacesEachLine(t *testing.T) {
 		x0, x1, w1 float64 // first line's x, second line's x and width
 	}{
 		{TextAlignStart, false, 0, 0, 100},
-		// "aaaa bbbb " and "cccc dddd": 63px each, without the space a line breaks on.
-		{TextAlignCenter, false, 18.5, 18.5, 63},
-		{TextAlignEnd, false, 37, 37, 63},
+		// "aaaa bbbb cccc " is 98px and "dddd" 28px, without the space a line breaks on.
+		{TextAlignCenter, false, 1, 36, 28},
+		{TextAlignEnd, false, 2, 72, 28},
 		// Right to left the start is the right, which the backend finds in the whole
 		// width; the end is the left.
 		{TextAlignStart, true, 0, 0, 100},
-		{TextAlignEnd, true, 0, 0, 63},
+		{TextAlignEnd, true, 0, 0, 28},
 	} {
 		root := idFlexColumn("root", idText("text", "aaaa bbbb cccc dddd").TextAlign(test.align)).Width(Px(100))
 		if test.rtl {

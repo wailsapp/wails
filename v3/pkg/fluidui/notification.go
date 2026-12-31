@@ -71,7 +71,7 @@ func idNewNotification(id string, props NotificationProps) Element {
 		if props.OnDismiss != nil {
 			props.OnDismiss()
 		}
-	}).WithFlex(FlexStyle{Width: Px(28), Height: Px(28), NoShrink: true}).WithTooltip("Dismiss notification")
+	}).WithFlex(FlexStyle{Width: Px(28), Height: Px(28), NoShrink: true}).WithTooltip("Dismiss notification").AccessibleName("Dismiss notification")
 	e := idNewFlex(id, FlexStyle{Padding: AllEdges(12), Gap: 10, AlignItems: AlignCenter}, badge,
 		idNewFlex(id+"::message", FlexStyle{Direction: Column, Gap: 2, Grow: 1, MinWidth: Px(0)}, idNewText(id+"::title", props.Title, TextProps{Weight: 500, Truncate: true}), caption(id+"::description", props.Description)), close)
 	root = e.Widget

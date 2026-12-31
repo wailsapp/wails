@@ -705,9 +705,14 @@ func (p *rowPool) build(slot *rowSlot, i int, sameRow bool) {
 		return
 	}
 	if patchableRow(slot, fresh, parentOf) {
+		var gone []*removalObserver
+		if !sameRow {
+			gone = p.leaveRow(slot)
+		}
 		for n, next := range fresh {
 			p.patch(slot, slot.live[n], next, &slot.built[n], sameRow)
 		}
+		notifyRemoved(gone)
 		return
 	}
 	focus := ""
@@ -729,6 +734,39 @@ func (p *rowPool) build(slot *rowSlot, i int, sameRow bool) {
 	if focus != "" {
 		p.view.Post(func() { p.view.RestoreFocus(focus) })
 	}
+}
+
+// leaveRow lets go of the row a slot shows before its widgets are patched to show
+// another, as removing the row would. A press, hover or tooltip on the row ends, and
+// its widgets take new accessibility IDs, so neither a press let up nor a screen
+// reader's request for the row that went reaches the row that came. A drag from the
+// row is cancelled, and a drag over it leaves it, while the row's own handlers are
+// there to hear it. Removing the row would cancel a drag over it too, but this one
+// goes on: a slot takes another row whenever a row scrolls out of view, and a drag
+// held over the list must outlast that. A row being dragged keeps its slot, as the
+// focused row does. It returns the OnRemove observers of the row that went, for
+// after the patch.
+func (p *rowPool) leaveRow(slot *rowSlot) []*removalObserver {
+	view := p.view
+	removed := make(map[string]*Widget, len(slot.live))
+	for _, w := range slot.live {
+		removed[w.ID] = w
+	}
+	if d := view.drag; d != nil && removed[d.event.Source] != nil {
+		view.CancelDrag()
+	} else if d != nil && d.active && removed[d.event.Target] != nil {
+		view.setDragTarget(d, nil)
+	}
+	drag := view.drag
+	view.drag = nil
+	view.removingPointerState(removed, func(*Widget, EventType, any) {})
+	view.drag = drag
+	var observers []*removalObserver
+	for _, w := range slot.live {
+		observers = append(observers, view.takeRemovalObservers(w)...)
+		w.accessibilityID = AccessibilityID(accessibilitySequence.Add(1))
+	}
+	return observers
 }
 
 func (s *rowSlot) mounted() bool { return len(s.live) > 0 }
@@ -854,7 +892,8 @@ func propsOf(w *Widget) rowProps {
 //
 // A row that stays keeps what the user did to it: a value the row's function has
 // not changed stays as it is, and a focused field keeps its text. A slot taking
-// another row keeps only its identity.
+// another row keeps only its widgets' IDs: leaveRow has already given them new
+// accessibility IDs.
 func (p *rowPool) patch(slot *rowSlot, live, next *Widget, built *rowProps, sameRow bool) {
 	view := p.view
 	keep := *live
@@ -907,6 +946,15 @@ func (p *rowPool) patch(slot *rowSlot, live, next *Widget, built *rowProps, same
 	}
 	live.pendingBinds = binds
 	view.startBindsOf(live)
+	// A control that is now only read, such as an Item that lost its Do, hands
+	// the keyboard back to its row.
+	if id := live.ID; view.focused == id && keep.acceptsInput() && !live.acceptsInput() {
+		view.Post(func() {
+			if w := view.byID[id]; w != nil && view.focused == id && !w.acceptsInput() {
+				view.setFocus(slot.root, view.focusVisible)
+			}
+		})
+	}
 }
 
 // limitTabStops keeps Tab to the controls of one row.

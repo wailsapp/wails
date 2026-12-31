@@ -312,6 +312,14 @@ var releaseCallback = purego.NewCallback(func(gesture uintptr, count int32, x, y
 	s.button(gtk_gesture_single_get_current_button(gesture), false, x, y)
 })
 
+// unshiftedKeyval is what the key types with no modifiers held, in the layout in
+// use, or 0.
+func unshiftedKeyval(n *nativeSurface, controller uintptr, code uint32) uint32 {
+	var keyval uint32
+	gdk_display_translate_key(gtk_widget_get_display(n.area), code, 0, int32(gtk_event_controller_key_get_group(controller)), &keyval, nil, nil, nil)
+	return keyval
+}
+
 var keyPressCallback = purego.NewCallback(func(controller uintptr, key, code, state uint32, data uintptr) uintptr {
 	if activeDragSource != 0 {
 		if key == gdkKeyEscape {
@@ -319,8 +327,10 @@ var keyPressCallback = purego.NewCallback(func(controller uintptr, key, code, st
 		}
 		return 1
 	}
-	s, _ := surfaceOf(data)
-	s.key(key, state, true)
+	s, n := surfaceOf(data)
+	event := gtk_event_controller_get_current_event(controller)
+	s.beginKeyFilter()
+	s.endKeyFilter(key, unshiftedKeyval(n, controller, code), state, gtk_im_context_filter_keypress(n.ime, event) != 0)
 	return 1
 })
 
@@ -328,8 +338,11 @@ var keyReleaseCallback = purego.NewCallback(func(controller uintptr, key, code, 
 	if activeDragSource != 0 {
 		return
 	}
-	s, _ := surfaceOf(data)
-	s.key(key, state, false)
+	s, n := surfaceOf(data)
+	// The input method may need the release. The UI hears it either way, and
+	// ignores one for a key it never saw go down.
+	gtk_im_context_filter_keypress(n.ime, gtk_event_controller_get_current_event(controller))
+	s.key(key, unshiftedKeyval(n, controller, code), state, false)
 })
 
 var commitCallback = purego.NewCallback(func(context, text, data uintptr) {
@@ -424,7 +437,7 @@ var dragBeginCallback = purego.NewCallback(func(source, drag, data uintptr) {
 	s, n := surfaceOf(data)
 	activeDragSource = source
 	gtk_im_context_reset(n.ime)
-	label := gtk_label_new(s.dragLabel(n.dragToken))
+	label := gtk_label_new(s.dragBegin(n.dragToken))
 	gtk_widget_set_margin_start(label, 14)
 	gtk_widget_set_margin_end(label, 14)
 	gtk_widget_set_margin_top(label, 8)
@@ -559,7 +572,6 @@ func newNativeSurface(window unsafe.Pointer, handle uintptr) *nativeSurface {
 	connect(n.ime, "commit", commitCallback, n.data)
 	connect(n.ime, "preedit-changed", preeditCallback, n.data)
 	keys := gtk_event_controller_key_new()
-	gtk_event_controller_key_set_im_context(keys, n.ime)
 	connect(keys, "key-pressed", keyPressCallback, n.data)
 	connect(keys, "key-released", keyReleaseCallback, n.data)
 	gtk_widget_add_controller(n.area, keys)
@@ -656,9 +668,6 @@ func (n *nativeSurface) close() {
 			activeDragSource = 0
 		}
 		disconnectByData(controller, n.data)
-		if isA(controller, gtk_event_controller_key_get_type()) {
-			gtk_event_controller_key_set_im_context(controller, 0)
-		}
 		g_object_unref(controller)
 	}
 	g_object_unref(controllers)

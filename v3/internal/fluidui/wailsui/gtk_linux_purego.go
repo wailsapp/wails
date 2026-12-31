@@ -150,8 +150,6 @@ var (
 	gtk_event_controller_get_current_event_time   func(uintptr) uint32
 	gtk_event_controller_set_propagation_phase    func(uintptr, int32)
 	gtk_event_controller_key_new                  func() uintptr
-	gtk_event_controller_key_get_type             func() uint64
-	gtk_event_controller_key_set_im_context       func(uintptr, uintptr)
 	gtk_event_controller_motion_new               func() uintptr
 	gtk_event_controller_focus_new                func() uintptr
 	gtk_event_controller_scroll_new               func(uint32) uintptr
@@ -165,6 +163,8 @@ var (
 	gdk_event_get_device                          func(uintptr) uintptr
 	gdk_event_get_time                            func(uintptr) uint32
 	gdk_keyval_to_lower                           func(uint32) uint32
+	gdk_display_translate_key                     func(uintptr, uint32, uint32, int32, *uint32, *int32, *int32, *uint32) int32
+	gtk_event_controller_key_get_group            func(uintptr) uint32
 
 	gtk_im_multicontext_new            func() uintptr
 	gtk_im_context_set_client_widget   func(uintptr, uintptr)
@@ -173,6 +173,7 @@ var (
 	gtk_im_context_focus_in            func(uintptr)
 	gtk_im_context_focus_out           func(uintptr)
 	gtk_im_context_reset               func(uintptr)
+	gtk_im_context_filter_keypress     func(uintptr, uintptr) int32
 	gtk_im_context_set_cursor_location func(uintptr, *gdkRectangle)
 
 	gtk_drag_source_new              func() uintptr
@@ -363,8 +364,6 @@ func hostBindings() []hostBinding {
 		{&gtk_event_controller_get_current_event_time, gtk, "gtk_event_controller_get_current_event_time"},
 		{&gtk_event_controller_set_propagation_phase, gtk, "gtk_event_controller_set_propagation_phase"},
 		{&gtk_event_controller_key_new, gtk, "gtk_event_controller_key_new"},
-		{&gtk_event_controller_key_get_type, gtk, "gtk_event_controller_key_get_type"},
-		{&gtk_event_controller_key_set_im_context, gtk, "gtk_event_controller_key_set_im_context"},
 		{&gtk_event_controller_motion_new, gtk, "gtk_event_controller_motion_new"},
 		{&gtk_event_controller_focus_new, gtk, "gtk_event_controller_focus_new"},
 		{&gtk_event_controller_scroll_new, gtk, "gtk_event_controller_scroll_new"},
@@ -375,6 +374,8 @@ func hostBindings() []hostBinding {
 		{&gtk_gesture_set_state, gtk, "gtk_gesture_set_state"}, {&gdk_event_get_position, gtk, "gdk_event_get_position"},
 		{&gdk_event_get_device, gtk, "gdk_event_get_device"}, {&gdk_event_get_time, gtk, "gdk_event_get_time"},
 		{&gdk_keyval_to_lower, gtk, "gdk_keyval_to_lower"},
+		{&gdk_display_translate_key, gtk, "gdk_display_translate_key"},
+		{&gtk_event_controller_key_get_group, gtk, "gtk_event_controller_key_get_group"},
 
 		{&gtk_im_multicontext_new, gtk, "gtk_im_multicontext_new"},
 		{&gtk_im_context_set_client_widget, gtk, "gtk_im_context_set_client_widget"},
@@ -382,6 +383,7 @@ func hostBindings() []hostBinding {
 		{&gtk_im_context_get_preedit_string, gtk, "gtk_im_context_get_preedit_string"},
 		{&gtk_im_context_focus_in, gtk, "gtk_im_context_focus_in"}, {&gtk_im_context_focus_out, gtk, "gtk_im_context_focus_out"},
 		{&gtk_im_context_reset, gtk, "gtk_im_context_reset"},
+		{&gtk_im_context_filter_keypress, gtk, "gtk_im_context_filter_keypress"},
 		{&gtk_im_context_set_cursor_location, gtk, "gtk_im_context_set_cursor_location"},
 
 		{&gtk_drag_source_new, gtk, "gtk_drag_source_new"}, {&gtk_drag_source_set_actions, gtk, "gtk_drag_source_set_actions"},

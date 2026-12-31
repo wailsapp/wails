@@ -51,6 +51,21 @@ func typographyMetrics(style TypographyStyle) (size, line float64, weight int) {
 	}
 }
 
+// typographyHeadingLevel is 1 to 4 for the heading styles, and 0 for prose.
+func typographyHeadingLevel(style TypographyStyle) int {
+	switch style {
+	case Heading1:
+		return 1
+	case Heading2:
+		return 2
+	case Heading3:
+		return 3
+	case Heading4:
+		return 4
+	}
+	return 0
+}
+
 func typographyInset(style TypographyStyle) float64 {
 	switch style {
 	case Blockquote:
@@ -83,7 +98,7 @@ func idNewTypography(id, text string, props TypographyProps) Element {
 func newTypography(id, text string, props TypographyProps, size, line float64, weight int) Element {
 	pad := typographyInset(props.Style)
 	w := &Widget{ID: id, Kind: CustomKind, Text: text, Flex: &FlexStyle{NoShrink: true}, Baseline: &TextBaseline{Size: size, Weight: weight, LineHeight: line, Top: pad}}
-	cache := &typographyWrapCache{}
+	cache := &typographyWrapCache{headingLevel: typographyHeadingLevel(props.Style)}
 	if props.Style == InlineCode || props.Style == CodeBlock {
 		w.FontFamily = MonospaceFont
 	}
@@ -225,6 +240,9 @@ type typographyWrapCache struct {
 	count, next int
 	widestKey   typographyWrapKey
 	widestWidth float64
+	// headingLevel is what the text is to a screen reader, not part of the
+	// cache: clear keeps it.
+	headingLevel int
 }
 
 // widest is the text's max-content width, for one text at a time. Its key has no
@@ -236,7 +254,7 @@ func (c *typographyWrapCache) widest(key typographyWrapKey, measure func() float
 	return c.widestWidth
 }
 
-func (c *typographyWrapCache) clear() { *c = typographyWrapCache{} }
+func (c *typographyWrapCache) clear() { *c = typographyWrapCache{headingLevel: c.headingLevel} }
 
 // beforeLayout lets go of what the next layout cannot trust. The renderer's own
 // measurer answers the same for the same text until its font or scale changes, and

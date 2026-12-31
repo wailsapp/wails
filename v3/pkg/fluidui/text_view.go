@@ -5,6 +5,7 @@ import (
 	"math"
 	"strconv"
 	"strings"
+	"unicode/utf8"
 
 	"github.com/wailsapp/wails/v3/pkg/fluidui/syntax"
 )
@@ -33,6 +34,9 @@ type TextView struct {
 	language      syntax.Language
 	highlight     syntaxPaint
 	lineStarts    []int
+	// reading is the document as a screen reader gets it, shared by every
+	// snapshot so that a long document is not copied each frame.
+	reading *AccessibilityTextContent
 }
 
 func (ui *UI) AddTextView(options TextViewOptions) (*TextView, error) {
@@ -54,6 +58,7 @@ func idNewTextView(id string, options TextViewOptions) Element {
 	content := idNewCustom(id+"::lines", v.paint)
 	content.Widget.FontFamily = MonospaceFont
 	v.content = content.Widget
+	v.content.Accessibility = &AccessibilityOptions{Role: AccessibilityTextArea, TextSource: textViewReading{v}}
 	root := idScrollArea(id, content)
 	v.root = root.Widget
 	v.root.Parent = options.Parent
@@ -102,10 +107,45 @@ func (v *TextView) setText(text string) {
 		v.lineStarts[i] = start
 		start += len(v.lines[i]) + 1
 	}
-	v.highlight.document.SetText(strings.Join(v.lines, "\n"), v.language)
+	joined := strings.Join(v.lines, "\n")
+	v.highlight.document.SetText(joined, v.language)
+	// Invalid bytes are replaced, which cannot fail to make a payload.
+	v.reading, _ = NewAccessibilityTextContent(strings.ToValidUTF8(joined, "\ufffd"), nil)
 	v.dirty = true
 	v.content.Bounds.H = float64(len(v.lines))*22 + 16
 	v.root.ContentHeight = v.content.Bounds.H
+}
+
+// textViewReading gives screen readers a TextView's document. It is separate so
+// that the methods of AccessibilityTextSource stay out of TextView's API.
+type textViewReading struct{ view *TextView }
+
+// AccessibilityText is the document for a screen reader, as it is drawn: a
+// DiffView's rows keep their line numbers and +/- markers.
+func (s textViewReading) AccessibilityText() AccessibilityTextSnapshot {
+	v := s.view
+	return AccessibilityTextSnapshot{Value: v.reading.Value(), Content: v.reading, ReadOnly: true, Multiline: true}
+}
+
+// PerformAccessibilityTextRequest scrolls to the line holding the character a
+// screen reader asks to see. The text cannot be selected or changed.
+func (s textViewReading) PerformAccessibilityTextRequest(r AccessibilityRequest) bool {
+	v := s.view
+	if r.Action != AccessibilityScrollIntoView || r.Start < 0 || r.Start > v.reading.length {
+		return false
+	}
+	before := v.reading.Value()
+	for range r.Start {
+		_, size := utf8.DecodeRuneInString(before)
+		before = before[size:]
+	}
+	read := v.reading.Value()[:len(v.reading.Value())-len(before)]
+	top := 8 + float64(strings.Count(read, "\n"))*22
+	v.ui.scrollIntoView(v.root)
+	if view := v.ui.scrollViewport(v.root); top < v.root.ScrollY || top+22 > v.root.ScrollY+view.H {
+		return v.ui.ScrollTo(v.root.ID, v.root.ScrollX, top) == nil
+	}
+	return true
 }
 
 func (v *TextView) measure() {

@@ -105,6 +105,9 @@ func (ui *UI) widgetCursor(w *Widget) Cursor {
 	if w.Draggable {
 		return CursorGrab
 	}
+	if w.pressable() {
+		return CursorPointer
+	}
 	switch w.Kind {
 	case ButtonKind, CheckboxKind, SwitchKind, ToggleKind, RadioKind, TabKind,
 		AccordionKind, SelectKind, DropdownKind, SliderKind, PaginationKind,

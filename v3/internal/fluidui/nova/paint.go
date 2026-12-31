@@ -235,6 +235,10 @@ func paintSlider(r *fluidui.Renderer, w *fluidui.Widget, s fluidui.ControlState)
 	if w.Max > w.Min {
 		fraction = max(0, min(1, (w.Value-w.Min)/(w.Max-w.Min)))
 	}
+	// The value may have become NaN since the slider was added.
+	if math.IsNaN(fraction) {
+		fraction = 0
+	}
 	track := fluidui.Rect{X: b.X + 8, Y: b.Y + (b.H-7)/2, W: max(0, b.W-16), H: 7}
 	a := 1.
 	if s.Disabled {
