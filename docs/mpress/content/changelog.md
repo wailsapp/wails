@@ -28,6 +28,11 @@ _/
 
 ## [Unreleased]
 
+## v3.3.0-nightly.20261231 - 2026-12-31
+
+## Fixed
+- FluidUI: much better screen reader support, Unicode line breaking, word and paragraph selection, more faithful Markdown reading and writing, clickable cards, rows and items, Space and single-key shortcuts on Linux, and faster UI building, layout and long chats. in [PR](https://github.com/wailsapp/wails/pull/6856) by @leaanthony
+
 ## v3.3.0-nightly.20261228 - 2026-12-28
 
 ## Breaking Changes

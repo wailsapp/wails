@@ -1,7 +1,7 @@
 {
   "name": "@wailsio/runtime",
   "type": "module",
-  "version": "3.3.0-nightly.20261228",
+  "version": "3.3.0-nightly.20261231",
   "description": "Wails Runtime",
   "types": "types/index.d.ts",
   "exports": {
