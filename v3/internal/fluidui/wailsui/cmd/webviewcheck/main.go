@@ -110,6 +110,11 @@ func check(window *wailsui.Window, tree *fluidui.UI) error {
 	if !strings.Contains(result, `created\":1`) || !strings.Contains(result, `bridge\":\"undefined`) {
 		return fmt.Errorf("unexpected browser runtime: %s", result)
 	}
+	// A page in a hidden browser still loads and runs scripts, but nobody sees it.
+	result, err = eval(`document.visibilityState`)
+	if err != nil || result != `"visible"` {
+		return fmt.Errorf("browser is not visible after layout: %s %v", result, err)
+	}
 	if _, err = eval(`document.getElementById('value').value='preserved'`); err != nil {
 		return err
 	}

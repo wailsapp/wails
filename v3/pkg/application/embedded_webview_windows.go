@@ -99,7 +99,8 @@ func (v *windowsEmbeddedWebView) layout(bounds Rect, clips []Rect, radius float6
 	}
 	v.browser.ResizeWithBounds(&edge.Rect{Right: int32(w), Bottom: int32(h)})
 	embeddedUser32.NewProc("ShowWindow").Call(v.hwnd, 5)
-	return nil
+	// The controller was created in a hidden host, so its browser stays hidden until told.
+	return v.browser.Show()
 }
 func (v *windowsEmbeddedWebView) navigate(url string) error {
 	v.htmlNavigation = ""
