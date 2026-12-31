@@ -541,10 +541,12 @@ func endsWithAngularServer(script string) bool {
 	script = quotedText.ReplaceAllStringFunc(script, func(quoted string) string {
 		return strings.NewReplacer("&", "_", "|", "_", ";", "_", " ", "_").Replace(quoted)
 	})
+	// So is the & of a redirection, such as 2>&1.
+	script = strings.NewReplacer(">&", ">_", "&>", "_>").Replace(script)
 	fields := strings.Fields(script[strings.LastIndexAny(script, "&|;")+1:])
 	for i, field := range fields {
 		name := scriptCommandName(field)
-		if name == "ng" || name == "ng.cmd" {
+		if name == "ng" || name == "ng.cmd" || name == "ng.js" {
 			return i+1 < len(fields) && containsString([]string{"serve", "dev", "s"}, strings.Trim(fields[i+1], `"'`))
 		}
 		// Only launchers, their options and environment settings can come before it.
