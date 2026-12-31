@@ -227,7 +227,8 @@ func (g *Stage) updateKeyboard(mods fluidui.Modifiers, handled, ownsText bool) (
 				if err != nil {
 					log.Printf("clipboard: %v", err)
 				}
-				if consumed {
+				// A repeat is not the press the text came with.
+				if consumed && !repeat {
 					dropText = true
 				}
 				if g.UI.SurfaceHits() != hits {
