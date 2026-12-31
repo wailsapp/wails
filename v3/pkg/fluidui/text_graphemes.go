@@ -16,6 +16,8 @@ type textBoundaries struct {
 	value string
 	runes []rune
 	stops []int
+	// breaks[i] reports whether a line may end after rune i.
+	breaks []bool
 }
 
 func segmentText(value string) *textBoundaries {
@@ -25,6 +27,13 @@ func segmentText(value string) *textBoundaries {
 	for it := s.GraphemeIterator(); it.Next(); {
 		g := it.Grapheme()
 		b.stops = append(b.stops, g.Offset+len(g.Text))
+	}
+	b.breaks = make([]bool, len(b.runes))
+	for it := s.LineIterator(); it.Next(); {
+		line := it.Line()
+		if end := line.Offset + len(line.Text); end > 0 {
+			b.breaks[end-1] = true
+		}
 	}
 	return b
 }
@@ -74,24 +83,46 @@ func (b *textBoundaries) paragraphs() iter.Seq2[int, int] {
 	}
 }
 
-// lineBreak always retains at least one whole grapheme, even when that grapheme is
-// wider than the field. Spaces retain the existing word-wrap preference.
+// lineBreak ends a row at the last place the Unicode line breaking algorithm
+// (UAX #14) allows one that fits: after spaces and hyphens, between Chinese and
+// Japanese characters, but not before their closing punctuation. A word with no
+// such place is cut between graphemes; a row always keeps at least one of them,
+// even when it is wider than the field.
 func (b *textBoundaries) lineBreak(start, end int, width float64, measure func(string) float64) int {
-	previous, space := start, start
+	previous, opportunity := start, start
 	for i := sort.SearchInts(b.stops, start) + 1; i < len(b.stops) && b.stops[i] <= end; i++ {
 		next := b.stops[i]
-		if measure(string(b.runes[start:next])) > width && previous > start {
-			if space > start {
-				return space
+		if measure(string(b.runes[start:b.hangingEnd(start, next, end)])) > width && previous > start {
+			if opportunity > start {
+				return opportunity
 			}
 			return previous
 		}
-		if b.runes[previous] == ' ' {
-			space = next
+		if b.breaks[next-1] {
+			opportunity = next
 		}
 		previous = next
 	}
 	return end
+}
+
+// hangingEnd is where the part of the row [start,next) that has to fit ends.
+// Spaces before more text hang past the edge. Of those that end a paragraph only
+// one does, so that spaces being typed wrap and the caret stays in the field.
+func (b *textBoundaries) hangingEnd(start, next, end int) int {
+	solid := next
+	for solid > start && b.runes[solid-1] == ' ' {
+		solid--
+	}
+	if solid == next {
+		return next
+	}
+	for after := next; after < end; after++ {
+		if b.runes[after] != ' ' {
+			return solid
+		}
+	}
+	return next - 1
 }
 
 func (b *textBoundaries) rowStops(start, end int) []int {

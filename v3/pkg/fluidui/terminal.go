@@ -210,6 +210,7 @@ type Terminal struct {
 	syntax                  syntax.Language
 	syntaxKind              syntax.Kind
 	syntaxOn                bool
+	reading                 terminalReadingCache
 }
 
 type terminalScreen struct {
@@ -359,6 +360,7 @@ func idNewTerminal(id string, options TerminalOptions) Element {
 	content := idNewCustom(id+"::screen", t.paint)
 	content.Widget.FontFamily = MonospaceFont
 	t.content = content.Widget
+	t.content.Accessibility = &AccessibilityOptions{Role: AccessibilityTextArea, TextSource: terminalReading{t}}
 	root := idScrollArea(id, content).OnScroll(t.scrolled)
 	t.root = root.Widget
 	// Terminal scrollback keeps wheel easing but does not elastically move past
@@ -419,6 +421,14 @@ func idNewTerminal(id string, options TerminalOptions) Element {
 				return true
 			}
 			return true
+		}
+	}
+	if t.content.component == nil {
+		t.content.component = &componentHooks{}
+	}
+	t.content.component.accessible = func(ui *UI, _ *Widget, n *AccessibilityNode) {
+		if n.Name == "" {
+			n.Name = ui.Locale().Text("terminal")
 		}
 	}
 	previousRootEvent := t.root.OnEvent
@@ -717,6 +727,7 @@ func (t *Terminal) Write(p []byte) (int, error) {
 	}
 	oldTop := t.root.ScrollY
 	trimmed := t.trimmed
+	t.reading.stale = true
 	for _, b := range p {
 		t.advanceOutputByte(b)
 	}
@@ -882,6 +893,7 @@ func (t *Terminal) WriteImage(bitmap *Bitmap) error {
 	}
 	image := terminalImage{row: t.cursorY, bitmap: bitmap, width: float64(width) * scale, height: float64(height) * scale}
 	t.images = append(t.images, image)
+	t.reading.stale = true
 	rows := max(1, int(math.Ceil(image.height/t.lineH)))
 	for range rows {
 		t.lineFeed()
@@ -901,6 +913,7 @@ func (t *Terminal) Clear() error {
 	if err := t.registered(); err != nil {
 		return err
 	}
+	t.reading.stale = true
 	t.lines = make([][]terminalCell, t.rows)
 	t.lineFormats = make([]terminalLineFormat, t.rows)
 	t.cursorX, t.cursorY = 0, 0
@@ -929,6 +942,7 @@ func (t *Terminal) Resize(columns, rows int) error {
 			t.lines = t.lines[:len(t.lines)-1]
 		}
 	}
+	t.reading.stale = true
 	t.ensureLineFormats()
 	oldColumns := t.columns
 	t.columns, t.rows = columns, rows

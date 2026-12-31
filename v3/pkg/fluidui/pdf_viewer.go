@@ -918,18 +918,10 @@ func fitLabel(r *Renderer, text string, width, size float64, weight int) string 
 		return ""
 	}
 	limit := width - ellipsisWidth
-	runes := []rune(text)
-	low, high := 0, len(runes)
-	for low < high {
-		mid := (low + high + 1) / 2
-		width, _ := r.Measure(string(runes[:mid]), size, weight)
-		if width <= limit {
-			low = mid
-		} else {
-			high = mid - 1
-		}
-	}
-	return string(runes[:low]) + ellipsis
+	return longestPrefix(text, func(prefix string) bool {
+		measured, _ := r.Measure(prefix, size, weight)
+		return measured <= limit
+	}) + ellipsis
 }
 
 // pdfIconButton is an outline button showing only an icon, with a tooltip and

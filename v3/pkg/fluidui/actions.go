@@ -132,7 +132,7 @@ func (ui *UI) Enqueue(action Action) {
 		shared.refusing = true
 		shared.mu.Unlock()
 		if !told {
-			item.report(&ActionError{Action: action.Name, Err: ErrActionQueueFull})
+			ui.raise(item.report, &ActionError{Action: action.Name, Err: ErrActionQueueFull})
 		}
 		shared.finish(item, ErrActionQueueFull)
 		return
@@ -288,11 +288,11 @@ func ActionToast(failure *ActionError) ToastOptions {
 		toast.Title, toast.Variant = "Still working", Default
 	}
 	// Formatting survives an Error method that panics.
-	text := []rune(fmt.Sprintf("%v", failure.Err))
-	if len(text) > errorToastLimit {
-		text = append(text[:errorToastLimit], '…')
+	text := fmt.Sprintf("%v", failure.Err)
+	if shown := graphemePrefix(text, errorToastLimit); shown != text {
+		text = shown + "…"
 	}
-	toast.Description = string(text)
+	toast.Description = text
 	return toast
 }
 
@@ -301,11 +301,14 @@ type doEntry struct {
 	view   *UI
 	action Action
 	event  EventType
+	// own, when set, is the one widget whose events count: a container's action is
+	// for a press on it, not on a control inside it named as its part.
+	own    string
 	forget func()
 }
 
 func (d *doEntry) handle(event Event) {
-	if event.Type == d.event {
+	if event.Type == d.event && (d.own == "" || event.ID == d.own) {
 		d.view.Enqueue(d.action)
 	}
 }
@@ -332,6 +335,9 @@ func actionEvent(e Element) (EventType, bool) {
 	}
 	switch elementGroupKind(e) {
 	case "":
+		if e.Widget.Kind == FlexKind {
+			return Click, true
+		}
 		return "", false
 	case BreadcrumbKind:
 		return Click, true
@@ -370,9 +376,17 @@ func (e Element) connectAction(action Action) Element {
 	case !ok:
 		e.err = errors.Join(e.err, fmt.Errorf("a %s has no event to act on", e.Widget.Kind))
 	default:
+		// A group hears its choices, and is not itself something to press.
+		container := e.Widget.Kind == FlexKind && elementGroupKind(e) == ""
+		if e.Widget.Kind != FlexKind || container {
+			e.Widget.hasAction = true
+		}
 		e.Widget.pendingBinds = append(e.Widget.pendingBinds, func(view *UI, id string) error {
 			action.Name = id
 			entry := &doEntry{view: view, action: action, event: event}
+			if container {
+				entry.own = id
+			}
 			var err error
 			if entry.forget, err = view.OnRemove(id, func() { entry.close() }); err != nil {
 				return err

@@ -501,17 +501,17 @@ func TestBindingsInARowFollowTheRow(t *testing.T) {
 
 func TestDuplicateKeysAreReported(t *testing.T) {
 	notes := NewProperty([]listNote{{ID: "a", Title: "1"}, {ID: "a", Title: "2"}})
-	var failed *ActionError
 	list := idList("l", notes, noteRow).Key(noteKey).Element
 	view := NewUI()
-	view.OnActionError = func(failure *ActionError) bool { failed = failure; return true }
+	failed := hearFailures(view)
 	view.Viewport = Rect{W: 800, H: 600}
 	if err := view.AddTree(idFlexColumn("page", list).Size(800, 600)); err != nil {
 		t.Fatal(err)
 	}
 	layoutTwice(t, view)
-	if failed == nil || !strings.Contains(failed.Error(), "two rows have the key") {
-		t.Fatalf("%v", failed)
+	drain(t, view, func() bool { return len(failed) > 0 })
+	if failure := <-failed; !strings.Contains(failure.Error(), "two rows have the key") {
+		t.Fatal(failure)
 	}
 	if len(shownTitles(view, "l")) != 2 {
 		t.Fatalf("%v", shownTitles(view, "l"))
@@ -633,7 +633,7 @@ func TestRowPatchKeepsWhatIsLive(t *testing.T) {
 		"parent": true, "parentLookup": true, "componentVisual": true, "componentMorph": true, "inputGroup": true, "buttonGroup": true,
 		"scrollMotion": true, "scrollbar": true, "scrollTail": true, "carouselMotion": true, "textPresentation": true, "textBoundaries": true, "syntaxPaint": true, "textWrap": true,
 		"selectSearch": true, "returnFocus": true, "preferredColumn": true, "clipShape": true, "panelSkin": true, "dragResizes": true, "effects": true, "editHistory": true, "cursor": true, "selectionAnchor": true, "noCaret": true, "parked": true, "shimmerPhase": true, "svgPlay": true, "scene": true}
-	row := map[string]bool{"fileDrop": true, "pendingBinds": true, "labelFor": true, "component": true, "mount": true, "custom": true, "honeycomb": true, "number": true, "shimmer": true, "onFrame": true}
+	row := map[string]bool{"fileDrop": true, "pendingBinds": true, "labelFor": true, "hasAction": true, "hasClick": true, "component": true, "mount": true, "custom": true, "honeycomb": true, "number": true, "shimmer": true, "onFrame": true, "pages": true}
 	fields := reflect.TypeFor[Widget]()
 	for i := range fields.NumField() {
 		field := fields.Field(i)

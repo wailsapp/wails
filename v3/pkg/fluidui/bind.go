@@ -456,7 +456,18 @@ func (ui *UI) Quietly(fn func()) {
 
 // failed reports what went wrong applying a value, as a failed action is.
 func (ui *UI) failed(name string, err error) {
-	ui.actionReporter()(&ActionError{Action: name, Err: err})
+	ui.raise(ui.actionReporter(), &ActionError{Action: name, Err: err})
+}
+
+// raise reports a failure found on the UI thread. The application's handler runs
+// off it, so it may take a lock that the caller of whatever failed is holding, or
+// wait for the UI thread. With no handler the toast is queued at once.
+func (ui *UI) raise(report func(*ActionError), failure *ActionError) {
+	if ui.OnActionError == nil {
+		report(failure)
+		return
+	}
+	go report(failure)
 }
 
 // startBinds connects what an element asked for, now it is registered.

@@ -163,7 +163,7 @@ func TestMarkdownAutoHeightKeepsLinksTablesSelectionAndAccessibility(t *testing.
 	for _, node := range ui.AccessibilityTree() {
 		switch node.WidgetID {
 		case view.content.ID:
-			text = node.Name == markdownReply
+			text = node.Name == "Here is the plan.\n1. Read main.go\n2. Fix the handler\nFile, Change\nmain.go, +4 -1\nfunc main() {}"
 		case view.linkWidgets[0].ID:
 			link = node.Role == AccessibilityLink
 		case view.tableWidgets[0].ID:

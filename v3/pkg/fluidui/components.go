@@ -334,6 +334,11 @@ func NewKbd(text string) Element {
 func idNewKbd(id, text string) Element {
 	return Element{Widget: &Widget{ID: id, Kind: KbdKind, Text: text}}
 }
+
+// NewSpinner is a turning arc for work whose length is not known. Screen readers
+// are told of it as busy progress named "Loading", in the window's language. Set
+// Accessibility.Label to say what is loading, or give it the
+// AccessibilityPresentation role where something else already says so.
 func NewSpinner() Element {
 	return idNewSpinner(placeholderID())
 }
@@ -364,6 +369,8 @@ func idNewEmpty(id, title string, props EmptyProps) Element {
 	return Element{Widget: &Widget{ID: id, Kind: EmptyKind, Text: title, Content: props.Description, Icon: props.Icon}}
 }
 
+// ItemProps configures an Item. An Item given OnClick, Do or an event handler is
+// pressable: it takes focus, answers Space and Enter, and reads as a button.
 type ItemProps struct {
 	Description, Icon string
 	Variant           Variant

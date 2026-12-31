@@ -677,17 +677,10 @@ func fitNodeLabel(r *Renderer, label string, size, maxWidth float64) string {
 	if width <= maxWidth {
 		return label
 	}
-	runes := []rune(label)
-	ellipsis := "…"
-	for len(runes) > 0 {
-		runes = runes[:len(runes)-1]
-		candidate := string(runes) + ellipsis
-		width, _ := r.Measure(candidate, size, 600)
-		if width <= maxWidth {
-			return candidate
-		}
-	}
-	return ellipsis
+	return longestPrefix(label, func(prefix string) bool {
+		width, _ := r.Measure(prefix+"…", size, 600)
+		return width <= maxWidth
+	}) + "…"
 }
 
 func initialNodeIcon(name string) string {
@@ -695,7 +688,7 @@ func initialNodeIcon(name string) string {
 	if name == "" {
 		return "?"
 	}
-	return strings.ToUpper(name[:1])
+	return strings.ToUpper(name[:graphemeEnds(name)[0]])
 }
 
 // flowStatsVisible counts nodes and edges in the current viewport without

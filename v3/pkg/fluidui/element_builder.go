@@ -161,7 +161,15 @@ func (e Element) Options(options []SelectOption) Element {
 	return e.mutate(func(w *Widget) { w.Options = cloneSelectOptions(options) })
 }
 
-func (e Element) OnClick(fn func()) Element { return e.handle(elementAction(Click, fn)) }
+// A Card, Row, Column or other flex container given OnClick is pressed as a button
+// is: by pointer, Space or Enter, and by a screen reader. Controls inside it keep
+// their own clicks.
+func (e Element) OnClick(fn func()) Element {
+	if fn == nil {
+		return e
+	}
+	return e.handle(elementAction(Click, fn)).mutate(func(w *Widget) { w.hasClick = true })
+}
 
 // OnChange accepts func(bool), func(string) or func(float64), whichever the
 // control produces; Tabs take func(string) and an Accordion func([]string). Other

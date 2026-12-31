@@ -231,7 +231,7 @@ func (ui *UI) layoutSheetContent(w, content, footer *Widget, footerHeight float6
 		if ui.skipLayout(child) || isOverlay(child) {
 			continue
 		}
-		if flexStyle(child).Position == Absolute {
+		if absolutelyPositioned(child) {
 			ui.layoutRoot(child, Rect{W: content.Bounds.W, H: content.Bounds.H}, false)
 			continue
 		}
@@ -263,35 +263,43 @@ func (ui *UI) modalFooter(w *Widget) *Widget {
 	return footer
 }
 
-func (ui *UI) modalTextLines(text string, width, size float64, weight int) []string {
-	words := strings.Fields(text)
-	if len(words) == 0 {
+// overlayTextLines wraps the text of an overlay, its whitespace collapsed, where
+// the script allows. The lines keep the space they broke at, so together they are
+// the collapsed text, and an offset in it can be found in them.
+func overlayTextLines(text string, width float64, measure func(string) float64) []string {
+	text = collapseTooltipWhitespace(text)
+	if text == "" {
 		return nil
 	}
-	measure := func(text string) float64 {
-		if ui.MeasureWidget != nil {
-			width, _ := ui.MeasureWidget(&Widget{Kind: TextKind, Text: text, Size: size, Weight: weight})
-			return width
-		}
-		return float64(len([]rune(text))) * size * .52
+	return wrapMeasuredText(text, width, measure)
+}
+
+func (ui *UI) modalTextLines(text string, width, size float64, weight int) []string {
+	lines := overlayTextLines(text, width, componentTextMeasurer(ui, nil, size, weight))
+	for i, line := range lines {
+		lines[i] = strings.TrimRight(line, " ")
 	}
-	line := words[0]
-	var lines []string
-	for _, word := range words[1:] {
-		if measure(line+" "+word) > width {
-			lines = append(lines, line)
-			line = word
-		} else {
-			line += " " + word
-		}
+	return lines
+}
+
+// modalHeaderLines is modalTextLines for a modal's header, which layout and paint
+// ask for several times a frame. As with other wrapped text, the lines are kept
+// only while the renderer measures them, since another measurer may change what it
+// answers.
+func (ui *UI) modalHeaderLines(w *Widget, text string, width, size float64, weight int) []string {
+	if ui.rendererText() == nil {
+		return ui.modalTextLines(text, width, size, weight)
 	}
-	return append(lines, line)
+	key := ui.textWrapKey(typographyWrapKey{text: text, width: width, weight: weight<<8 | int(size), ui: ui})
+	return w.textWrapState().measured.lines(key, func() []string {
+		return ui.modalTextLines(text, width, size, weight)
+	})
 }
 
 func (ui *UI) modalHeader(w *Widget, width float64) (title, description []string, height float64) {
 	size, lineHeight, padding, gap := modalHeaderMetrics(w)
-	title = ui.modalTextLines(w.Text, max(0, width-2*padding), size, 600)
-	description = ui.modalTextLines(w.Content, max(0, width-2*padding), 14, 400)
+	title = ui.modalHeaderLines(w, w.Text, max(0, width-2*padding), size, 600)
+	description = ui.modalHeaderLines(w, w.Content, max(0, width-2*padding), 14, 400)
 	height = float64(len(title))*lineHeight + float64(len(description))*20
 	if len(title) > 0 && len(description) > 0 {
 		height += gap

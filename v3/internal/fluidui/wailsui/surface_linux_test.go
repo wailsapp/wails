@@ -80,17 +80,17 @@ func TestKeyCorrectsTheModifierStateOfItsOwnTransition(t *testing.T) {
 	}
 	const rightControl, controlMask = 0xffe4, 1 << 2
 	s := quietSurface()
-	s.key(rightControl, 0, true)
+	s.key(rightControl, 0, 0, true)
 	if !down(s.input, gpu.KeyControlLeft) || !down(s.input, gpu.KeyControlRight) {
 		t.Fatalf("pressing right Control: %+v", s.input)
 	}
 	s.input = nil
-	s.key(rightControl, controlMask, false)
+	s.key(rightControl, 0, controlMask, false)
 	if down(s.input, gpu.KeyControlLeft) || down(s.input, gpu.KeyControlRight) {
 		t.Fatalf("releasing right Control: %+v", s.input)
 	}
 	s.input = nil
-	s.key('A', 1<<0, true) // an upper-case keyval is the key of its lower-case letter
+	s.key('A', 'a', 1<<0, true) // an upper-case keyval is the key of its lower-case letter
 	if !down(s.input, gpu.KeyA) || !down(s.input, gpu.KeyShiftLeft) {
 		t.Fatalf("pressing Shift+A: %+v", s.input)
 	}

@@ -102,15 +102,10 @@ func (r *Renderer) ItemWithIcons(b Rect, title, description string, variant Vari
 	}
 	if len(lines) > 2 {
 		lines = lines[:2]
-		last := []rune(lines[1])
-		for len(last) > 0 {
-			measured, _ := r.Measure(string(last)+"…", 14, 400)
-			if measured <= width {
-				break
-			}
-			last = last[:len(last)-1]
-		}
-		lines[1] = string(last) + "…"
+		lines[1] = longestPrefix(lines[1], func(prefix string) bool {
+			measured, _ := r.Measure(prefix+"…", 14, 400)
+			return measured <= width
+		}) + "…"
 	}
 	height := 19.25
 	if len(lines) > 0 {
