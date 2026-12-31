@@ -1,0 +1,38 @@
+{
+  "/app.js": {
+    "body": "user /app.js",
+    "contentType": "text/plain; charset=utf-8",
+    "middleware": "yes",
+    "status": 200
+  },
+  "/wails/custom.js": {
+    "body": "404 page not found\n",
+    "contentType": "text/plain; charset=utf-8",
+    "middleware": "yes",
+    "status": 404
+  },
+  "/wails/eventpayload/x": {
+    "body": "404 page not found\n",
+    "contentType": "text/plain; charset=utf-8",
+    "middleware": "yes",
+    "status": 404
+  },
+  "/wails/runtime": {
+    "body": "user /wails/runtime",
+    "contentType": "text/plain; charset=utf-8",
+    "middleware": "yes",
+    "status": 200
+  },
+  "/wails/stream/x": {
+    "body": "404 page not found\n",
+    "contentType": "text/plain; charset=utf-8",
+    "middleware": "yes",
+    "status": 404
+  },
+  "/wails/transport.js": {
+    "body": "// client",
+    "contentType": "text/javascript; charset=utf-8",
+    "middleware": "yes",
+    "status": 200
+  }
+}

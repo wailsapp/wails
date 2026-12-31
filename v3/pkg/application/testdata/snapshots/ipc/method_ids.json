@@ -1,0 +1,243 @@
+{
+  "constants": {
+    "messageprocessor.go": {
+      "androidRequest": 12,
+      "applicationRequest": 2,
+      "browserRequest": 9,
+      "callRequest": 0,
+      "cancelCallRequest": 10,
+      "clipboardRequest": 1,
+      "contextMenuRequest": 4,
+      "dialogRequest": 5,
+      "eventsRequest": 3,
+      "iosRequest": 11,
+      "screensRequest": 7,
+      "systemRequest": 8,
+      "windowRequest": 6
+    },
+    "messageprocessor_android.go": {
+      "AndroidDeviceInfo": 1,
+      "AndroidHapticsVibrate": 0,
+      "AndroidToast": 2
+    },
+    "messageprocessor_application.go": {
+      "ApplicationHide": 0,
+      "ApplicationQuit": 2,
+      "ApplicationShow": 1
+    },
+    "messageprocessor_browser.go": {
+      "BrowserOpenURL": 0
+    },
+    "messageprocessor_call.go": {
+      "CallBinding": 0
+    },
+    "messageprocessor_clipboard.go": {
+      "ClipboardSetText": 0,
+      "ClipboardText": 1
+    },
+    "messageprocessor_contextmenu.go": {
+      "ContextMenuOpen": 0
+    },
+    "messageprocessor_dialog.go": {
+      "DialogError": 2,
+      "DialogInfo": 0,
+      "DialogOpenFile": 4,
+      "DialogQuestion": 3,
+      "DialogSaveFile": 5,
+      "DialogWarning": 1
+    },
+    "messageprocessor_events.go": {
+      "EventsEmit": 0
+    },
+    "messageprocessor_ios.go": {
+      "IOSDebugSetInspectableEnabled": 7,
+      "IOSDeviceInfo": 1,
+      "IOSHapticsImpact": 0,
+      "IOSLinksSetPreviewEnabled": 6,
+      "IOSNavigationSetBackForwardGestures": 5,
+      "IOSScrollSetBounceEnabled": 3,
+      "IOSScrollSetEnabled": 2,
+      "IOSScrollSetIndicatorsEnabled": 4,
+      "IOSUserAgentSet": 8
+    },
+    "messageprocessor_screens.go": {
+      "ScreensGetAll": 0,
+      "ScreensGetByID": 3,
+      "ScreensGetByIndex": 4,
+      "ScreensGetCurrent": 2,
+      "ScreensGetPrimary": 1
+    },
+    "messageprocessor_system.go": {
+      "Capabilities": 2,
+      "Environment": 1,
+      "Flags": 3,
+      "SystemIsDarkMode": 0
+    },
+    "messageprocessor_window.go": {
+      "WindowCenter": 1,
+      "WindowClose": 2,
+      "WindowDisableSizeConstraints": 3,
+      "WindowEnableSizeConstraints": 4,
+      "WindowFilesDropped": 50,
+      "WindowFocus": 5,
+      "WindowForceReload": 6,
+      "WindowFullscreen": 7,
+      "WindowGetScreen": 8,
+      "WindowGetZoom": 9,
+      "WindowHeight": 10,
+      "WindowHide": 11,
+      "WindowIsFocused": 12,
+      "WindowIsFullscreen": 13,
+      "WindowIsMaximised": 14,
+      "WindowIsMinimised": 15,
+      "WindowMaximise": 16,
+      "WindowMinimise": 17,
+      "WindowName": 18,
+      "WindowOpenDevTools": 19,
+      "WindowPosition": 0,
+      "WindowPrint": 51,
+      "WindowRelativePosition": 20,
+      "WindowReload": 21,
+      "WindowResizable": 22,
+      "WindowRestore": 23,
+      "WindowSetAlwaysOnTop": 25,
+      "WindowSetBackgroundColour": 26,
+      "WindowSetFrameless": 27,
+      "WindowSetFullscreenButtonEnabled": 28,
+      "WindowSetMaxSize": 29,
+      "WindowSetMinSize": 30,
+      "WindowSetPosition": 24,
+      "WindowSetRelativePosition": 31,
+      "WindowSetResizable": 32,
+      "WindowSetScreen": 52,
+      "WindowSetSize": 33,
+      "WindowSetTitle": 34,
+      "WindowSetZoom": 35,
+      "WindowShow": 36,
+      "WindowSize": 37,
+      "WindowSnapAssist": 49,
+      "WindowToggleFrameless": 40,
+      "WindowToggleFullscreen": 38,
+      "WindowToggleMaximise": 39,
+      "WindowUnFullscreen": 41,
+      "WindowUnMaximise": 42,
+      "WindowUnMinimise": 43,
+      "WindowWidth": 44,
+      "WindowZoom": 45,
+      "WindowZoomIn": 46,
+      "WindowZoomOut": 47,
+      "WindowZoomReset": 48
+    }
+  },
+  "names": {
+    "application": {
+      "0": "Hide",
+      "1": "Show",
+      "2": "Quit"
+    },
+    "browser": {
+      "0": "OpenURL"
+    },
+    "clipboard": {
+      "0": "SetText",
+      "1": "Text"
+    },
+    "contextMenu": {
+      "0": "Open"
+    },
+    "dialog": {
+      "0": "Info",
+      "1": "Warning",
+      "2": "Error",
+      "3": "Question",
+      "4": "OpenFile",
+      "5": "SaveFile"
+    },
+    "events": {
+      "0": "Emit"
+    },
+    "object": {
+      "0": "Call",
+      "1": "Clipboard",
+      "10": "CancelCall",
+      "11": "iOS",
+      "12": "Android",
+      "2": "Application",
+      "3": "Events",
+      "4": "ContextMenu",
+      "5": "Dialog",
+      "6": "Window",
+      "7": "Screens",
+      "8": "System",
+      "9": "Browser"
+    },
+    "screens": {
+      "0": "GetAll",
+      "1": "GetPrimary",
+      "2": "GetCurrent",
+      "3": "GetByID",
+      "4": "GetByIndex"
+    },
+    "system": {
+      "0": "IsDarkMode",
+      "1": "Environment",
+      "2": "Capabilities",
+      "3": "Flags"
+    },
+    "window": {
+      "0": "Position",
+      "1": "Center",
+      "10": "Height",
+      "11": "Hide",
+      "12": "IsFocused",
+      "13": "IsFullscreen",
+      "14": "IsMaximised",
+      "15": "IsMinimised",
+      "16": "Maximise",
+      "17": "Minimise",
+      "18": "Name",
+      "19": "OpenDevTools",
+      "2": "Close",
+      "20": "RelativePosition",
+      "21": "Reload",
+      "22": "Resizable",
+      "23": "Restore",
+      "24": "SetPosition",
+      "25": "SetAlwaysOnTop",
+      "26": "SetBackgroundColour",
+      "27": "SetFrameless",
+      "28": "SetFullscreenButtonEnabled",
+      "29": "SetMaxSize",
+      "3": "DisableSizeConstraints",
+      "30": "SetMinSize",
+      "31": "SetRelativePosition",
+      "32": "SetResizable",
+      "33": "SetSize",
+      "34": "SetTitle",
+      "35": "SetZoom",
+      "36": "Show",
+      "37": "Size",
+      "38": "ToggleFullscreen",
+      "39": "ToggleMaximise",
+      "4": "EnableSizeConstraints",
+      "40": "ToggleFrameless",
+      "41": "UnFullscreen",
+      "42": "UnMaximise",
+      "43": "UnMinimise",
+      "44": "Width",
+      "45": "Zoom",
+      "46": "ZoomIn",
+      "47": "ZoomOut",
+      "48": "ZoomReset",
+      "49": "SnapAssist",
+      "5": "Focus",
+      "50": "FilesDropped",
+      "51": "Print",
+      "52": "SetScreen",
+      "6": "ForceReload",
+      "7": "Fullscreen",
+      "8": "GetScreen",
+      "9": "GetZoom"
+    }
+  }
+}

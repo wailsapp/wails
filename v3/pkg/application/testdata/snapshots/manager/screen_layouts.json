@@ -1,0 +1,912 @@
+{
+  "bottom": [
+    {
+      "ID": "p",
+      "Name": "p",
+      "ScaleFactor": 1,
+      "X": 0,
+      "Y": 0,
+      "Size": {
+        "Width": 1000,
+        "Height": 800
+      },
+      "Bounds": {
+        "X": 0,
+        "Y": 0,
+        "Width": 1000,
+        "Height": 800
+      },
+      "PhysicalBounds": {
+        "X": 0,
+        "Y": 0,
+        "Width": 1000,
+        "Height": 800
+      },
+      "WorkArea": {
+        "X": 0,
+        "Y": 0,
+        "Width": 1000,
+        "Height": 760
+      },
+      "PhysicalWorkArea": {
+        "X": 0,
+        "Y": 0,
+        "Width": 1000,
+        "Height": 760
+      },
+      "IsPrimary": true,
+      "Rotation": 0
+    },
+    {
+      "ID": "s",
+      "Name": "s",
+      "ScaleFactor": 2,
+      "X": 200,
+      "Y": 800,
+      "Size": {
+        "Width": 400,
+        "Height": 300
+      },
+      "Bounds": {
+        "X": 200,
+        "Y": 800,
+        "Width": 400,
+        "Height": 300
+      },
+      "PhysicalBounds": {
+        "X": -200,
+        "Y": 800,
+        "Width": 800,
+        "Height": 600
+      },
+      "WorkArea": {
+        "X": 200,
+        "Y": 800,
+        "Width": 400,
+        "Height": 280
+      },
+      "PhysicalWorkArea": {
+        "X": -200,
+        "Y": 800,
+        "Width": 800,
+        "Height": 560
+      },
+      "IsPrimary": false,
+      "Rotation": 0
+    }
+  ],
+  "corner-above": [
+    {
+      "ID": "p",
+      "Name": "p",
+      "ScaleFactor": 1,
+      "X": 0,
+      "Y": 0,
+      "Size": {
+        "Width": 1000,
+        "Height": 800
+      },
+      "Bounds": {
+        "X": 0,
+        "Y": 0,
+        "Width": 1000,
+        "Height": 800
+      },
+      "PhysicalBounds": {
+        "X": 0,
+        "Y": 0,
+        "Width": 1000,
+        "Height": 800
+      },
+      "WorkArea": {
+        "X": 0,
+        "Y": 0,
+        "Width": 1000,
+        "Height": 760
+      },
+      "PhysicalWorkArea": {
+        "X": 0,
+        "Y": 0,
+        "Width": 1000,
+        "Height": 760
+      },
+      "IsPrimary": true,
+      "Rotation": 0
+    },
+    {
+      "ID": "s",
+      "Name": "s",
+      "ScaleFactor": 2,
+      "X": 1000,
+      "Y": -300,
+      "Size": {
+        "Width": 400,
+        "Height": 300
+      },
+      "Bounds": {
+        "X": 1000,
+        "Y": -300,
+        "Width": 400,
+        "Height": 300
+      },
+      "PhysicalBounds": {
+        "X": 1000,
+        "Y": -600,
+        "Width": 800,
+        "Height": 600
+      },
+      "WorkArea": {
+        "X": 1000,
+        "Y": -300,
+        "Width": 400,
+        "Height": 280
+      },
+      "PhysicalWorkArea": {
+        "X": 1000,
+        "Y": -600,
+        "Width": 800,
+        "Height": 560
+      },
+      "IsPrimary": false,
+      "Rotation": 0
+    }
+  ],
+  "corner-below": [
+    {
+      "ID": "p",
+      "Name": "p",
+      "ScaleFactor": 1,
+      "X": 0,
+      "Y": 0,
+      "Size": {
+        "Width": 1000,
+        "Height": 800
+      },
+      "Bounds": {
+        "X": 0,
+        "Y": 0,
+        "Width": 1000,
+        "Height": 800
+      },
+      "PhysicalBounds": {
+        "X": 0,
+        "Y": 0,
+        "Width": 1000,
+        "Height": 800
+      },
+      "WorkArea": {
+        "X": 0,
+        "Y": 0,
+        "Width": 1000,
+        "Height": 760
+      },
+      "PhysicalWorkArea": {
+        "X": 0,
+        "Y": 0,
+        "Width": 1000,
+        "Height": 760
+      },
+      "IsPrimary": true,
+      "Rotation": 0
+    },
+    {
+      "ID": "s",
+      "Name": "s",
+      "ScaleFactor": 2,
+      "X": 1000,
+      "Y": 800,
+      "Size": {
+        "Width": 400,
+        "Height": 300
+      },
+      "Bounds": {
+        "X": 1000,
+        "Y": 800,
+        "Width": 400,
+        "Height": 300
+      },
+      "PhysicalBounds": {
+        "X": 1000,
+        "Y": 800,
+        "Width": 800,
+        "Height": 600
+      },
+      "WorkArea": {
+        "X": 1000,
+        "Y": 800,
+        "Width": 400,
+        "Height": 280
+      },
+      "PhysicalWorkArea": {
+        "X": 1000,
+        "Y": 800,
+        "Width": 800,
+        "Height": 560
+      },
+      "IsPrimary": false,
+      "Rotation": 0
+    }
+  ],
+  "corner-left": [
+    {
+      "ID": "p",
+      "Name": "p",
+      "ScaleFactor": 1,
+      "X": 0,
+      "Y": 0,
+      "Size": {
+        "Width": 1000,
+        "Height": 800
+      },
+      "Bounds": {
+        "X": 0,
+        "Y": 0,
+        "Width": 1000,
+        "Height": 800
+      },
+      "PhysicalBounds": {
+        "X": 0,
+        "Y": 0,
+        "Width": 1000,
+        "Height": 800
+      },
+      "WorkArea": {
+        "X": 0,
+        "Y": 0,
+        "Width": 1000,
+        "Height": 760
+      },
+      "PhysicalWorkArea": {
+        "X": 0,
+        "Y": 0,
+        "Width": 1000,
+        "Height": 760
+      },
+      "IsPrimary": true,
+      "Rotation": 0
+    },
+    {
+      "ID": "s",
+      "Name": "s",
+      "ScaleFactor": 2,
+      "X": -400,
+      "Y": -300,
+      "Size": {
+        "Width": 400,
+        "Height": 300
+      },
+      "Bounds": {
+        "X": -400,
+        "Y": -300,
+        "Width": 400,
+        "Height": 300
+      },
+      "PhysicalBounds": {
+        "X": -800,
+        "Y": -600,
+        "Width": 800,
+        "Height": 600
+      },
+      "WorkArea": {
+        "X": -400,
+        "Y": -300,
+        "Width": 400,
+        "Height": 280
+      },
+      "PhysicalWorkArea": {
+        "X": -800,
+        "Y": -600,
+        "Width": 800,
+        "Height": 560
+      },
+      "IsPrimary": false,
+      "Rotation": 0
+    }
+  ],
+  "detached": [
+    {
+      "ID": "p",
+      "Name": "p",
+      "ScaleFactor": 1,
+      "X": 0,
+      "Y": 0,
+      "Size": {
+        "Width": 1000,
+        "Height": 800
+      },
+      "Bounds": {
+        "X": 0,
+        "Y": 0,
+        "Width": 1000,
+        "Height": 800
+      },
+      "PhysicalBounds": {
+        "X": 0,
+        "Y": 0,
+        "Width": 1000,
+        "Height": 800
+      },
+      "WorkArea": {
+        "X": 0,
+        "Y": 0,
+        "Width": 1000,
+        "Height": 760
+      },
+      "PhysicalWorkArea": {
+        "X": 0,
+        "Y": 0,
+        "Width": 1000,
+        "Height": 760
+      },
+      "IsPrimary": true,
+      "Rotation": 0
+    },
+    {
+      "ID": "s",
+      "Name": "s",
+      "ScaleFactor": 2,
+      "X": 5000,
+      "Y": 5000,
+      "Size": {
+        "Width": 800,
+        "Height": 600
+      },
+      "Bounds": {
+        "X": 5000,
+        "Y": 5000,
+        "Width": 800,
+        "Height": 600
+      },
+      "PhysicalBounds": {
+        "X": 5000,
+        "Y": 5000,
+        "Width": 800,
+        "Height": 600
+      },
+      "WorkArea": {
+        "X": 5000,
+        "Y": 5000,
+        "Width": 800,
+        "Height": 560
+      },
+      "PhysicalWorkArea": {
+        "X": 5000,
+        "Y": 5000,
+        "Width": 800,
+        "Height": 560
+      },
+      "IsPrimary": false,
+      "Rotation": 0
+    }
+  ],
+  "end-aligned": [
+    {
+      "ID": "p",
+      "Name": "p",
+      "ScaleFactor": 1,
+      "X": 0,
+      "Y": 0,
+      "Size": {
+        "Width": 1000,
+        "Height": 800
+      },
+      "Bounds": {
+        "X": 0,
+        "Y": 0,
+        "Width": 1000,
+        "Height": 800
+      },
+      "PhysicalBounds": {
+        "X": 0,
+        "Y": 0,
+        "Width": 1000,
+        "Height": 800
+      },
+      "WorkArea": {
+        "X": 0,
+        "Y": 0,
+        "Width": 1000,
+        "Height": 760
+      },
+      "PhysicalWorkArea": {
+        "X": 0,
+        "Y": 0,
+        "Width": 1000,
+        "Height": 760
+      },
+      "IsPrimary": true,
+      "Rotation": 0
+    },
+    {
+      "ID": "s",
+      "Name": "s",
+      "ScaleFactor": 2,
+      "X": 1000,
+      "Y": 500,
+      "Size": {
+        "Width": 400,
+        "Height": 300
+      },
+      "Bounds": {
+        "X": 1000,
+        "Y": 500,
+        "Width": 400,
+        "Height": 300
+      },
+      "PhysicalBounds": {
+        "X": 1000,
+        "Y": 200,
+        "Width": 800,
+        "Height": 600
+      },
+      "WorkArea": {
+        "X": 1000,
+        "Y": 500,
+        "Width": 400,
+        "Height": 280
+      },
+      "PhysicalWorkArea": {
+        "X": 1000,
+        "Y": 200,
+        "Width": 800,
+        "Height": 560
+      },
+      "IsPrimary": false,
+      "Rotation": 0
+    }
+  ],
+  "left": [
+    {
+      "ID": "p",
+      "Name": "p",
+      "ScaleFactor": 1,
+      "X": 0,
+      "Y": 0,
+      "Size": {
+        "Width": 1000,
+        "Height": 800
+      },
+      "Bounds": {
+        "X": 0,
+        "Y": 0,
+        "Width": 1000,
+        "Height": 800
+      },
+      "PhysicalBounds": {
+        "X": 0,
+        "Y": 0,
+        "Width": 1000,
+        "Height": 800
+      },
+      "WorkArea": {
+        "X": 0,
+        "Y": 0,
+        "Width": 1000,
+        "Height": 760
+      },
+      "PhysicalWorkArea": {
+        "X": 0,
+        "Y": 0,
+        "Width": 1000,
+        "Height": 760
+      },
+      "IsPrimary": true,
+      "Rotation": 0
+    },
+    {
+      "ID": "s",
+      "Name": "s",
+      "ScaleFactor": 2,
+      "X": -400,
+      "Y": 100,
+      "Size": {
+        "Width": 400,
+        "Height": 300
+      },
+      "Bounds": {
+        "X": -400,
+        "Y": 100,
+        "Width": 400,
+        "Height": 300
+      },
+      "PhysicalBounds": {
+        "X": -800,
+        "Y": 100,
+        "Width": 800,
+        "Height": 600
+      },
+      "WorkArea": {
+        "X": -400,
+        "Y": 100,
+        "Width": 400,
+        "Height": 280
+      },
+      "PhysicalWorkArea": {
+        "X": -800,
+        "Y": 100,
+        "Width": 800,
+        "Height": 560
+      },
+      "IsPrimary": false,
+      "Rotation": 0
+    }
+  ],
+  "overlap-after-dpi": [
+    {
+      "ID": "c",
+      "Name": "c",
+      "ScaleFactor": 1,
+      "X": 1000,
+      "Y": 800,
+      "Size": {
+        "Width": 2000,
+        "Height": 1000
+      },
+      "Bounds": {
+        "X": 1000,
+        "Y": 800,
+        "Width": 2000,
+        "Height": 1000
+      },
+      "PhysicalBounds": {
+        "X": 1000,
+        "Y": 800,
+        "Width": 2000,
+        "Height": 1000
+      },
+      "WorkArea": {
+        "X": 1000,
+        "Y": 800,
+        "Width": 2000,
+        "Height": 960
+      },
+      "PhysicalWorkArea": {
+        "X": 1000,
+        "Y": 800,
+        "Width": 2000,
+        "Height": 960
+      },
+      "IsPrimary": false,
+      "Rotation": 0
+    },
+    {
+      "ID": "b",
+      "Name": "b",
+      "ScaleFactor": 2,
+      "X": 500,
+      "Y": 800,
+      "Size": {
+        "Width": 500,
+        "Height": 500
+      },
+      "Bounds": {
+        "X": 500,
+        "Y": 800,
+        "Width": 500,
+        "Height": 500
+      },
+      "PhysicalBounds": {
+        "X": 0,
+        "Y": 800,
+        "Width": 1000,
+        "Height": 1000
+      },
+      "WorkArea": {
+        "X": 500,
+        "Y": 800,
+        "Width": 500,
+        "Height": 480
+      },
+      "PhysicalWorkArea": {
+        "X": 0,
+        "Y": 800,
+        "Width": 1000,
+        "Height": 960
+      },
+      "IsPrimary": false,
+      "Rotation": 0
+    },
+    {
+      "ID": "a",
+      "Name": "a",
+      "ScaleFactor": 0.5,
+      "X": 1000,
+      "Y": -800,
+      "Size": {
+        "Width": 2000,
+        "Height": 1600
+      },
+      "Bounds": {
+        "X": 1000,
+        "Y": -800,
+        "Width": 2000,
+        "Height": 1600
+      },
+      "PhysicalBounds": {
+        "X": 1000,
+        "Y": 0,
+        "Width": 1000,
+        "Height": 800
+      },
+      "WorkArea": {
+        "X": 1000,
+        "Y": -800,
+        "Width": 2000,
+        "Height": 1520
+      },
+      "PhysicalWorkArea": {
+        "X": 1000,
+        "Y": 0,
+        "Width": 1000,
+        "Height": 760
+      },
+      "IsPrimary": false,
+      "Rotation": 0
+    },
+    {
+      "ID": "p",
+      "Name": "p",
+      "ScaleFactor": 1,
+      "X": 0,
+      "Y": 0,
+      "Size": {
+        "Width": 1000,
+        "Height": 800
+      },
+      "Bounds": {
+        "X": 0,
+        "Y": 0,
+        "Width": 1000,
+        "Height": 800
+      },
+      "PhysicalBounds": {
+        "X": 0,
+        "Y": 0,
+        "Width": 1000,
+        "Height": 800
+      },
+      "WorkArea": {
+        "X": 0,
+        "Y": 0,
+        "Width": 1000,
+        "Height": 760
+      },
+      "PhysicalWorkArea": {
+        "X": 0,
+        "Y": 0,
+        "Width": 1000,
+        "Height": 760
+      },
+      "IsPrimary": true,
+      "Rotation": 0
+    }
+  ],
+  "starts-before": [
+    {
+      "ID": "p",
+      "Name": "p",
+      "ScaleFactor": 1,
+      "X": 0,
+      "Y": 0,
+      "Size": {
+        "Width": 1000,
+        "Height": 800
+      },
+      "Bounds": {
+        "X": 0,
+        "Y": 0,
+        "Width": 1000,
+        "Height": 800
+      },
+      "PhysicalBounds": {
+        "X": 0,
+        "Y": 0,
+        "Width": 1000,
+        "Height": 800
+      },
+      "WorkArea": {
+        "X": 0,
+        "Y": 0,
+        "Width": 1000,
+        "Height": 760
+      },
+      "PhysicalWorkArea": {
+        "X": 0,
+        "Y": 0,
+        "Width": 1000,
+        "Height": 760
+      },
+      "IsPrimary": true,
+      "Rotation": 0
+    },
+    {
+      "ID": "s",
+      "Name": "s",
+      "ScaleFactor": 2,
+      "X": 1000,
+      "Y": 200,
+      "Size": {
+        "Width": 400,
+        "Height": 300
+      },
+      "Bounds": {
+        "X": 1000,
+        "Y": 200,
+        "Width": 400,
+        "Height": 300
+      },
+      "PhysicalBounds": {
+        "X": 1000,
+        "Y": -100,
+        "Width": 800,
+        "Height": 600
+      },
+      "WorkArea": {
+        "X": 1000,
+        "Y": 200,
+        "Width": 400,
+        "Height": 280
+      },
+      "PhysicalWorkArea": {
+        "X": 1000,
+        "Y": -100,
+        "Width": 800,
+        "Height": 560
+      },
+      "IsPrimary": false,
+      "Rotation": 0
+    }
+  ],
+  "taller-than-both": [
+    {
+      "ID": "p",
+      "Name": "p",
+      "ScaleFactor": 1,
+      "X": 0,
+      "Y": 0,
+      "Size": {
+        "Width": 1000,
+        "Height": 800
+      },
+      "Bounds": {
+        "X": 0,
+        "Y": 0,
+        "Width": 1000,
+        "Height": 800
+      },
+      "PhysicalBounds": {
+        "X": 0,
+        "Y": 0,
+        "Width": 1000,
+        "Height": 800
+      },
+      "WorkArea": {
+        "X": 0,
+        "Y": 0,
+        "Width": 1000,
+        "Height": 760
+      },
+      "PhysicalWorkArea": {
+        "X": 0,
+        "Y": 0,
+        "Width": 1000,
+        "Height": 760
+      },
+      "IsPrimary": true,
+      "Rotation": 0
+    },
+    {
+      "ID": "s",
+      "Name": "s",
+      "ScaleFactor": 2,
+      "X": 1000,
+      "Y": -50,
+      "Size": {
+        "Width": 400,
+        "Height": 600
+      },
+      "Bounds": {
+        "X": 1000,
+        "Y": -50,
+        "Width": 400,
+        "Height": 600
+      },
+      "PhysicalBounds": {
+        "X": 1000,
+        "Y": -100,
+        "Width": 800,
+        "Height": 1200
+      },
+      "WorkArea": {
+        "X": 1000,
+        "Y": -50,
+        "Width": 400,
+        "Height": 580
+      },
+      "PhysicalWorkArea": {
+        "X": 1000,
+        "Y": -100,
+        "Width": 800,
+        "Height": 1160
+      },
+      "IsPrimary": false,
+      "Rotation": 0
+    }
+  ],
+  "top": [
+    {
+      "ID": "p",
+      "Name": "p",
+      "ScaleFactor": 1,
+      "X": 0,
+      "Y": 0,
+      "Size": {
+        "Width": 1000,
+        "Height": 800
+      },
+      "Bounds": {
+        "X": 0,
+        "Y": 0,
+        "Width": 1000,
+        "Height": 800
+      },
+      "PhysicalBounds": {
+        "X": 0,
+        "Y": 0,
+        "Width": 1000,
+        "Height": 800
+      },
+      "WorkArea": {
+        "X": 0,
+        "Y": 0,
+        "Width": 1000,
+        "Height": 760
+      },
+      "PhysicalWorkArea": {
+        "X": 0,
+        "Y": 0,
+        "Width": 1000,
+        "Height": 760
+      },
+      "IsPrimary": true,
+      "Rotation": 0
+    },
+    {
+      "ID": "s",
+      "Name": "s",
+      "ScaleFactor": 1.5,
+      "X": 100,
+      "Y": -400,
+      "Size": {
+        "Width": 534,
+        "Height": 400
+      },
+      "Bounds": {
+        "X": 100,
+        "Y": -400,
+        "Width": 534,
+        "Height": 400
+      },
+      "PhysicalBounds": {
+        "X": 100,
+        "Y": -600,
+        "Width": 800,
+        "Height": 600
+      },
+      "WorkArea": {
+        "X": 100,
+        "Y": -400,
+        "Width": 534,
+        "Height": 374
+      },
+      "PhysicalWorkArea": {
+        "X": 100,
+        "Y": -600,
+        "Width": 800,
+        "Height": 560
+      },
+      "IsPrimary": false,
+      "Rotation": 0
+    }
+  ]
+}

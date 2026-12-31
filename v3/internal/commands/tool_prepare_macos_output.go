@@ -6,7 +6,6 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
-	"runtime"
 	"slices"
 	"strings"
 	"time"
@@ -21,7 +20,7 @@ type PrepareMacOSOutputOptions struct {
 // the project's usual bin path while the actual bundle stays signable.
 func ToolPrepareMacOSOutput(options *PrepareMacOSOutputOptions) error {
 	DisableFooter = true
-	if runtime.GOOS != "darwin" {
+	if manifestHostOS != "darwin" {
 		return nil
 	}
 	if options == nil || options.Dir == "" {

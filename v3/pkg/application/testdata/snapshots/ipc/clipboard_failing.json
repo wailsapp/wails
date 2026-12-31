@@ -1,0 +1,27 @@
+[
+  {
+    "name": "set",
+    "method": 0,
+    "args": "{\"text\":\"x\"}",
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {},
+      "calls": [
+        "clipboard.setText(\"x\")"
+      ]
+    }
+  },
+  {
+    "name": "get",
+    "method": 1,
+    "reply": {
+      "status": 200,
+      "contentType": "text/plain",
+      "body": "stale",
+      "calls": [
+        "clipboard.text()"
+      ]
+    }
+  }
+]

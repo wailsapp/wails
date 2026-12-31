@@ -1,0 +1,5 @@
+xcrun simctl bootstatus DEV -b
+PlistBuddy -c Print :CFBundleIdentifier <stage>/Info.plist
+xcrun simctl install DEV <stage>/app.app
+xcrun simctl launch --console --terminate-running-process DEV com.example.ios --flag value
+xcrun simctl terminate DEV com.example.ios

@@ -10,6 +10,7 @@ import (
 	"unsafe"
 
 	"github.com/ebitengine/purego/objc"
+	"github.com/wailsapp/wails/v3/internal/objcblock"
 	"github.com/wailsapp/wails/v3/pkg/events"
 )
 
@@ -252,6 +253,7 @@ func appInit() {
 	// title-bar strip of frameless / transparent-titlebar windows. Mirrors the
 	// cgo handleLeftMouseDown: logic, implemented directly in Go.
 	installFramelessDragMonitor()
+	installFunctionKeyMonitor()
 
 	startCustomProtocolHandler()
 }
@@ -285,10 +287,47 @@ func takeLeftMouseDown(win id) id {
 	return 0
 }
 
+// installFunctionKeyMonitor offers the Fn/Globe key to the current input method
+// (cgo parity, see init in application_darwin.go). The key arrives as a modifier
+// change and WebKit drops keyCode 63 before it reaches interpretKeyEvent:, so an
+// input method bound to holding Fn would otherwise do nothing in a Wails window.
+// The event is returned unchanged, so the page still does not see Fn.
+func installFunctionKeyMonitor() {
+	const nsEventMaskFlagsChanged = 1 << 12
+	const kVKFunction = 63
+	block := objcblock.New(func(b objc.Block, event objc.ID) objc.ID {
+		ev := id(event)
+		if get[uint16](ev, "keyCode") != kVKFunction {
+			return event
+		}
+		win := ev.send("window")
+		if win.isNil() {
+			return event
+		}
+		if _, ours := nsWindowToID.Load(win.ptr()); !ours {
+			return event
+		}
+		// inputContext is declared on NSView, and the first responder is not
+		// necessarily a view.
+		responder := win.send("firstResponder")
+		if responder.isNil() || !get[bool](responder, "isKindOfClass:", class("NSView")) {
+			return event
+		}
+		if inputContext := responder.send("inputContext"); !inputContext.isNil() {
+			get[bool](inputContext, "handleEvent:", ev)
+		}
+		return event
+	})
+	class("NSEvent").send("addLocalMonitorForEventsMatchingMask:handler:",
+		uint(nsEventMaskFlagsChanged), block)
+	// The monitor copied the block; drop our +1.
+	block.Release()
+}
+
 func installFramelessDragMonitor() {
 	const nsEventMaskLeftMouseDown = 1 << 1
 	const nsEventMaskLeftMouseUp = 1 << 2
-	block := objc.NewBlock(func(b objc.Block, event objc.ID) objc.ID {
+	block := objcblock.New(func(b objc.Block, event objc.ID) objc.ID {
 		ev := id(event)
 		win := ev.send("window")
 		if win.isNil() {
@@ -322,7 +361,7 @@ func installFramelessDragMonitor() {
 	// The monitor copied the block; drop our +1.
 	block.Release()
 
-	upBlock := objc.NewBlock(func(b objc.Block, event objc.ID) objc.ID {
+	upBlock := objcblock.New(func(b objc.Block, event objc.ID) objc.ID {
 		if win := id(event).send("window"); !win.isNil() {
 			clearLeftMouseDown(win)
 		}
@@ -472,7 +511,9 @@ func (m *macosApp) run() error {
 		runOnMain(func() {
 			app := class("NSApplication").send("sharedApplication")
 			app.send("setActivationPolicy:", int(m.parent.options.Mac.ActivationPolicy))
-			app.send("activateIgnoringOtherApps:", true)
+			if m.parent.activateAtLaunch() {
+				app.send("activateIgnoringOtherApps:", true)
+			}
 		})
 		if err := m.processAndCacheScreens(); err != nil {
 			m.parent.handleError(err)

@@ -1,4 +1,4 @@
-//go:build linux && cgo && !gtk3 && !android && !server && !purego
+//go:build linux && cgo && !gtk3 && !android && !server && !purego && !fluidui
 
 package application
 
@@ -117,4 +117,11 @@ func gtkVersion() (major, minor, micro uint) {
 
 func webkitVersion() (major, minor, micro uint) {
 	return uint(C.get_compiled_webkit_major_version()), uint(C.get_compiled_webkit_minor_version()), uint(C.get_compiled_webkit_micro_version())
+}
+
+// webkitVersionText is the WebKitGTK this build is linked against, which a cgo build
+// always has.
+func webkitVersionText() string {
+	major, minor, micro := webkitVersion()
+	return fmt.Sprintf("%d.%d.%d", major, minor, micro)
 }

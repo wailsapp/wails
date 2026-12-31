@@ -1,0 +1,9 @@
+{
+  "status": 422,
+  "contentType": "text/plain",
+  "body": "Invalid screens call: Window.GetScreen failed: no screen",
+  "calls": [
+    "app.getCurrentWindowID()",
+    "window:main.getScreen()"
+  ]
+}

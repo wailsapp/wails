@@ -1,0 +1,22 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`binding calls > sends a cancel message for a running call 1`] = `
+[
+  {
+    "args": {
+      "args": [],
+      "call-id": "<id 1>",
+      "methodID": 7,
+    },
+    "method": 0,
+    "object": 0,
+  },
+  {
+    "args": {
+      "call-id": "<id 1>",
+    },
+    "method": 0,
+    "object": 10,
+  },
+]
+`;

@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "dec6f761cfa74415699f",
+  "sourceFile": "experimental/fluidui/reference/components/attachment.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "ko",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "dd3b8c2e64dde94041f6f3322475cdc353777edf4a908728e2b64587008168ef",
+      "machineHash": "dd3b8c2e64dde94041f6f3322475cdc353777edf4a908728e2b64587008168ef",
+      "machineText": "예제",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:57:30Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "21ebf6cc6bd7c30b024d182e1cc8c25375574b54ca1a23d87ac5c1e06f9f1ed9",
+      "machineHash": "21ebf6cc6bd7c30b024d182e1cc8c25375574b54ca1a23d87ac5c1e06f9f1ed9",
+      "machineText": "위 그림을 그린 코드입니다. 이 코드는 `Element`을 반환하며, 창 트리에서 이를 받는 곳이라면 어디에나 넣을 수 있습니다.",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:57:30Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:57:30Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "cb367b7a4a3b5e9b4de6dc228e24f061a36eee398b9213c67d1b5b921207b806",
+      "targetHash": "cb367b7a4a3b5e9b4de6dc228e24f061a36eee398b9213c67d1b5b921207b806",
+      "machineHash": "cb367b7a4a3b5e9b4de6dc228e24f061a36eee398b9213c67d1b5b921207b806",
+      "machineText": "NewAttachment",
+      "status": "machine-translated",
+      "sourcePreview": "NewAttachment",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:57:30Z"
+    },
+    "b0005-heading-01": {
+      "sourceHash": "c3f112aac0951446f0d31b04328a97a25ed3cea7fff1e2df2bf8ec2c194c04f7",
+      "targetHash": "c3f112aac0951446f0d31b04328a97a25ed3cea7fff1e2df2bf8ec2c194c04f7",
+      "machineHash": "c3f112aac0951446f0d31b04328a97a25ed3cea7fff1e2df2bf8ec2c194c04f7",
+      "machineText": "AttachmentProps",
+      "status": "machine-translated",
+      "sourcePreview": "AttachmentProps",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:57:30Z"
+    },
+    "b0006-heading-01": {
+      "sourceHash": "c0b738b86cda6ead8d3800d389ff44e492896ae01ca454120c627762f135c627",
+      "targetHash": "c0b738b86cda6ead8d3800d389ff44e492896ae01ca454120c627762f135c627",
+      "machineHash": "c0b738b86cda6ead8d3800d389ff44e492896ae01ca454120c627762f135c627",
+      "machineText": "AttachmentStatus",
+      "status": "machine-translated",
+      "sourcePreview": "AttachmentStatus",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:57:30Z"
+    },
+    "b0007-text-01": {
+      "sourceHash": "4690c7612d3943f669a54906f929a0fd50c0deb1e0426c52c66dbd5488501fdf",
+      "targetHash": "3fc3151f877278a76b05f440c74fb4643b048e6eae654a8684833c727ec84938",
+      "machineHash": "3fc3151f877278a76b05f440c74fb4643b048e6eae654a8684833c727ec84938",
+      "machineText": "터미널에서 이 API를 읽으려면 위 이름 중 하나를 사용하여 `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewAttachment`을 실행하세요.",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewAttachment`,…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:57:30Z"
+    },
+    "fm-description": {
+      "sourceHash": "d8bc082e3dd1aefa5e8c69e7190658158cef8ef9a54ef96b03f676f99ce9b1ac",
+      "targetHash": "bd5070c2eb8be73763db6a1ff76e74f2bae1e7e9ce798200572039a6d71c0c86",
+      "machineHash": "bd5070c2eb8be73763db6a1ff76e74f2bae1e7e9ce798200572039a6d71c0c86",
+      "machineText": "첨부 파일은 이름, 설명, 상태가 표시되는 파일 칩입니다. 상태로는 완료된 파일, 진행률 표시줄과 함께 업로드 중인 파일, 오류가 발생한 파일 등이 있습니다. 첨부 파일을 열거나 제거할 수 있습니다.",
+      "status": "machine-translated",
+      "sourcePreview": "An attachment is a file chip with a name, a description and a status, such as a finished file, an up…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:57:30Z"
+    },
+    "fm-title": {
+      "sourceHash": "040d2b3689dd1d4c9661e938f4633914f2c0aa0a1fbc3bc0047f554c0b16fd20",
+      "targetHash": "a39edaa52b23d856554272a4190a8597aa58d7de062729d2d1ae6f0c229ed41c",
+      "machineHash": "a39edaa52b23d856554272a4190a8597aa58d7de062729d2d1ae6f0c229ed41c",
+      "machineText": "첨부 파일",
+      "status": "machine-translated",
+      "sourcePreview": "Attachment",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:57:30Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "b358554b2ef2bc131142ca4c1f85bf41af071dd5ecca07a06a50c482f8079905",
+      "targetHash": "e06684901ab0144569344f445de9e699a9dba9ce045276043a241281e769b040",
+      "machineHash": "e06684901ab0144569344f445de9e699a9dba9ce045276043a241281e769b040",
+      "machineText": "파일 칩 3개: 제거 버튼이 있고 완료된 report.pdf, 60퍼센트 업로드된 design-assets.zip, 오류 상태인 contract.docx",
+      "status": "machine-translated",
+      "sourcePreview": "Three file chips: report.pdf done with a remove button, design-assets.zip uploading at 60 percent, a…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:57:30Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "b358554b2ef2bc131142ca4c1f85bf41af071dd5ecca07a06a50c482f8079905",
+      "targetHash": "e06684901ab0144569344f445de9e699a9dba9ce045276043a241281e769b040",
+      "machineHash": "e06684901ab0144569344f445de9e699a9dba9ce045276043a241281e769b040",
+      "machineText": "파일 칩 3개: 제거 버튼이 있고 완료된 report.pdf, 60퍼센트 업로드된 design-assets.zip, 오류 상태인 contract.docx",
+      "status": "machine-translated",
+      "sourcePreview": "Three file chips: report.pdf done with a remove button, design-assets.zip uploading at 60 percent, a…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:57:30Z"
+    }
+  }
+}

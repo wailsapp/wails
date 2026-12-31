@@ -519,20 +519,24 @@ func (g *gate) checkSecretScanning() {
 
 func (g *gate) checkAdvisories() {
 	type advisory struct {
-		GHSAID  string `json:"ghsa_id"`
-		HTMLURL string `json:"html_url"`
-		Summary string `json:"summary"`
+		GHSAID string `json:"ghsa_id"`
 	}
 	advisories, err := list[advisory](g.gh, fmt.Sprintf("repos/%s/security-advisories?state=triage&per_page=100", g.cfg.repo))
 	if err != nil {
 		g.failClosed("cannot read repository security advisories (token scope?)")
 		return
 	}
+	// Advisories in triage are unpublished vulnerabilities. The report goes to
+	// the public Actions log and job summary, so it names neither the advisory
+	// nor its summary: only how many there are and where maintainers look.
+	count := 0
 	for _, a := range advisories {
-		if a.GHSAID == "" {
-			continue
+		if a.GHSAID != "" {
+			count++
 		}
-		g.blockers = append(g.blockers, fmt.Sprintf("[advisory/triage] %s %s - %s", a.GHSAID, a.Summary, a.HTMLURL))
+	}
+	if count > 0 {
+		g.blockers = append(g.blockers, fmt.Sprintf("[advisory/triage] %d repository security advisories awaiting triage - https://github.com/%s/security/advisories", count, g.cfg.repo))
 	}
 }
 

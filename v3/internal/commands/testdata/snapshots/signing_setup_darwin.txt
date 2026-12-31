@@ -1,0 +1,24 @@
+=== darwin
+version: '3'
+vars:
+  ENTITLEMENTS: "build/darwin/entitlements.plist"
+  KEEP: me
+  KEYCHAIN_PROFILE: "my-profile"
+  SIGN_IDENTITY: "Developer ID Application: Me (TEAM)"
+tasks:
+  custom:
+    cmds: ['echo keep']
+=== windows
+version: '3'
+vars:
+  KEEP: me
+tasks:
+  custom:
+    cmds: ['echo keep']
+=== linux
+version: '3'
+vars:
+  KEEP: me
+tasks:
+  custom:
+    cmds: ['echo keep']

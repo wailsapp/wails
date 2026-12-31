@@ -1,11 +1,8 @@
 ---
-title: "YAML 构建"
+title: "使用 wails.yaml 配置构建"
 description: "使用一个 wails.yaml 文件配置并运行实验性 Wails v3 原生构建系统。"
-sidebar:
-  order: 2
-  badge:
-    text: "实验性"
-    variant: caution
+slug: "experimental/yaml-builds"
+sourcePath: "experimental/yaml-builds.md"
 ---
 
 @note{type="caution" title="实验性预览"}
@@ -31,6 +28,8 @@ $env:WAILS_EXP_USE_WAKE = '1'
 
 此变量按是否存在来决定是否选择启用：即使值为空或为`false`，也会启用该功能。取消设置该变量（在 Bash/Zsh 中使用`unset WAILS_EXP_USE_WAKE`，在 PowerShell 中使用`Remove-Item Env:WAILS_EXP_USE_WAKE`）可禁用此实验。启用`wails.yaml`后，命令要求重新启用 Wake，并且绝不会回退到 Taskfile。
 如果未设置该变量，YAML 构建/开发路由和 YAML 项目生成功能将被禁用，且`migrate`、`config`和`eject`命令不可用。尚未迁移的项目继续使用独立的嵌入式 Task 运行时。
+
+[FluidUI](/experimental/fluidui/) 项目只要其 `wails.yaml` 中包含 `native: true`，便会自行选择启用，无需设置任何变量。其默认的 Windows 安装程序使用 Go 构建，因此不需要 `makensis`。只有使用自定义安装程序脚本、NSIS 定义或英语以外的安装程序语言时，才需要 NSIS。
 
 ## 配置项目
 
@@ -100,6 +99,10 @@ wails3 build --targets darwin/universal --formats dmg
 
 第二条命令会合并两种 macOS 架构，并使用 Go 创建未签名的 DMG。它可以在任何受支持的桌面主机上运行。
 
+iOS 和 Android 始终使用 cgo 构建，因此还要为手机构建的项目应改为在 `targets:` 下每个桌面目标的 `environment` 中设置
+`CGO_ENABLED: "0"`，例如 `targets: { linux/amd64: { environment: { CGO_ENABLED: "0" } } }`。
+目标的环境会替换构建环境。
+
 系统会分别为每个可执行文件选择解析后的模式。声明的`build.environment.CGO_ENABLED`、目标环境或二进制文件环境会覆盖调用命令的终端中的值。否则，显式选择的`purego`标签、CLI/服务器程序或 Windows 目标默认为`0`；macOS 和 Linux GUI 程序默认为`1`。`--plan --json`会报告每个可执行文件解析后的编译器、CGo 模式和标签。交叉编译会创建目标文件；运行不兼容的桌面目标仍需使用相应的宿主机。
 
 使用`CGO_ENABLED=1`时，Wake 会首先使用兼容的原生工具链或已配置的`CC`交叉编译器；进行 Windows 交叉构建时，如果 Zig 可用，则接着使用 Zig；然后在支持的平台上使用现有的 Docker/Podman 回退方案。显式的`CC`必须提供目标编译器、库和 sysroot；仅有 Zig 并不能提供 Linux GTK/WebKit sysroot。打包和签名可能还需要下文所述的其他工具。移动端目标需要 CGo 及其平台 SDK。
@@ -165,13 +168,13 @@ Wake 会验证文件类型和目标架构，将可执行文件复制到其生成
 
 创建未签名包与进行签名对宿主机和工具的要求不同：
 
-IPA 有效负载和用于 macOS 公证的 ZIP 均由 Go 写入，并保留 bundle 路径、可执行权限和相对符号链接。这两项操作都不需要外部`zip`或`ditto`可执行文件。这些归档包含应用程序文件，而非 Finder 元数据或资源分支；macOS 签名本身就会移除这些元数据，因为它们会导致已签名的 bundle 失效。
+IPA 载荷和 macOS 公证 ZIP 均由 Go 写入，并保留包路径、可执行权限和相对符号链接。这两项操作都不需要外部 `zip` 或 `ditto` 可执行文件。这些归档包含应用程序文件，而非 Finder 元数据或资源分支；macOS 签名过程已移除这些元数据，因为它们会导致已签名的包失效。
 
 | 输出 | 创建所需的宿主机和工具 | 签名 |
 | --- | --- | --- |
 | Windows MSIX | Windows、macOS 或 Linux；使用 Go 写入器，无需 Windows SDK。 | 可在任何桌面主机上使用导出的 RSA PFX 通过 Go 签名；证书存储区/提供程序身份需要 Windows SignTool。 |
 | Windows NSIS 安装程序 | Windows、macOS 或 Linux；需要宿主机原生的`makensis`。 | 可在任何桌面主机上使用导出的 RSA PFX 通过 Go 为 PE 签名；证书存储区/提供程序身份需要 Windows SignTool。 |
-| macOS 应用程序和 DMG | Windows、macOS 或 Linux；使用 Go 进行组装、通用二进制文件合并，并通过可移植 DMG 写入器生成 DMG。 | 使用导出的 RSA PKCS#12身份通过 Go 签名，或进行临时签名；钥匙串身份仍使用 macOS 工具。API 密钥公证和票据装订通过 Go 运行。 |
+| macOS 应用程序和 DMG | Windows、macOS 或 Linux；使用 Go 进行组装、通用二进制文件合并，并通过可移植 DMG 写入器生成 DMG。 | 使用导出的 RSA PKCS#12 身份在 Go 中签名，或使用临时签名；钥匙串身份仍使用 macOS 工具。API 密钥公证和票据装订在 Go 中运行。 |
 | Linux DEB、RPM、Arch 和 Void | Windows、macOS 或 Linux；使用原生 Go 包写入器。 | 导出的 OpenPGP 密钥使用原生 DEB/RPM/Arch 签名器。旧版 DEB/RPM 密钥 ID 需要外部工具。Void 输出不签名。 |
 | Linux AppImage | Windows、macOS 或 Linux；通过 Go 部署并写入 SquashFS，另需目标 AppImage 运行时。跨平台打包 GUI 需要提供 Linux 运行时根目录树。 | 没有内置的 AppImage 签名流程。 |
 
@@ -179,7 +182,7 @@ IPA 有效负载和用于 macOS 公证的 ZIP 均由 Go 写入，并保留 bundl
 
 要进行可移植的 Apple 签名，请设置`darwin.signing.identity: "-"`以使用临时签名，或使用`darwin.signing.certificate`指定导出的 RSA PKCS#12身份。`darwin.signing.credential`指定其密码环境变量的名称。证书签名使用共享的 Go PFX/CMS 实现；不会自动从钥匙串导出私钥。使用生成的测试身份时，瘦可执行文件和通用可执行文件、嵌套 app bundle、框架及 DMG 均已通过 Apple 严格的原生签名检查，包括篡改拒绝检查。
 
-进行公证时，导出的 Developer ID 身份还需要兼容 RFC 3161 的`darwin.signing.timestamp_server`。共享验证器接受其支持的 SHA-2时间戳配置，并拒绝不受支持的旧版算法。临时签名无法通过公证。原生证书格式验证与真正的 Developer ID 信任及 Apple 是否接受提交相互独立。
+要进行公证，导出的 Developer ID 身份还需要兼容的 RFC 3161 `darwin.signing.timestamp_server`。共享验证器接受其支持的 SHA-2 时间戳配置，并拒绝不受支持的旧版算法。临时签名无法进行公证。原生证书格式验证独立于实际的 Developer ID 信任以及 Apple 是否接受提交。
 
 Go 装订器会验证 Apple 票据签名，并确认其涵盖所有架构，然后再将票据附加到私有副本。它使用观测到的票据交付协议，而 Apple 并未将该协议作为受支持的 API 发布。它不能取代 Gatekeeper 当前的吊销检查。App 和已签名的 DMG 输出均已通过原生`stapler validate`检查及严格签名检查。
 
@@ -196,11 +199,11 @@ Linux 支持 AppImage、DEB、RPM、Arch Linux 和 Void 软件包。Wake 直接�
 
 Arch 软件包会在原生软件包元数据中保留预发布版本，例如`1.2.3-beta.2`会变为`1.2.3beta.2-1`，其排序位置位于最终版本之前。Void 依赖项接受诸如`gtk4`的裸软件包名称，并将其规范化为`gtk4>=0`；显式版本比较和完整的`name-version_revision`值会予以保留。请使用 Void 软件包名称，而不是库文件名。
 
-在任何受支持的桌面主机上，DEB、RPM 和 Arch 签名均可使用导出的 ASCII 装甲格式或二进制 OpenPGP 私钥，而无需 GnuPG、`dpkg-sig`或`rpmsign`。通过`linux.signing.certificate`配置密钥文件，并通过`credential`配置其密码短语环境变量的名称。DEB 和 RPM 会嵌入签名；Arch 则发布分离式签名。私钥仅由签名步骤读取，不会复制到软件包资源或可复用的缓存制品中。
+在任何受支持的桌面主机上，DEB、RPM 和 Arch 签名均可使用导出的 ASCII 封装或二进制 OpenPGP 私钥，无需 GnuPG、`dpkg-sig` 或 `rpmsign`。将 `linux.signing.certificate` 配置为密钥文件，并将 `credential` 配置为其密码短语环境变量的名称。DEB 和 RPM 嵌入签名；Arch 发布分离式签名。私钥仅由签名步骤读取，不会复制到软件包资产或可复用的缓存制品中。
 
 包含裸 GnuPG 密钥标识符的现有 DEB/RPM 配置会继续使用外部签名器。要消除此依赖，请导出私钥并改为配置其路径。请使用类似`./signing/release.asc`的路径；如果密钥文件缺失、不可读或无效，操作将失败，而不会回退到密钥环。DEB 签名继续使用`dpkg-sig`软件包签名格式；这不能取代对 apt 仓库发布元数据的签名。
 
-要创建 Arch 软件包及其分离式签名，请使用导出的 ASCII 封装 PGP 私钥文件，并可选择指定一个口令环境变量：
+要创建 Arch 软件包和分离式签名，请使用导出的 ASCII 封装 PGP 私钥文件，并可选择指定密码短语环境变量的名称：
 
 ```yaml
 version: 3
@@ -226,7 +229,7 @@ profiles:
 
 通过本地环境或 CI 密钥存储区设置指定的环境变量，然后运行`wails3 build release`。如果密钥未加密，请省略`credential`。Go 签名器可在所有受支持的桌面主机上运行，且不需要 GPG。它会发布原始`.pkg.tar.zst`及同目录下的`.pkg.tar.zst.sig`；两者会分别记录在产物收据中。密钥内容不会暂存或存入构建缓存。签名及其发布结果绝不会从缓存中复用。签名失败时会保留之前发布的一对文件；如果安装任一文件失败，发布过程会回滚这两个文件。这并不能使两次文件系统重命名对并发读取者呈现原子性。
 
-macOS app bundle 包含伴随程序。设置`darwin.microphone_usage_description`可添加用途说明文本；若未提供自定义 entitlements 文件，还会添加音频输入 entitlement。自定义 plist 和 entitlements 源文件保持不变。导出的 RSA PKCS#12身份可在任何桌面主机上使用 Go 签名；`identity: "-"`用于选择可移植的临时签名。钥匙串身份在 macOS 上继续使用`codesign`。票据装订通过 Go 运行。公证提交可以使用现有的 macOS 公证钥匙串配置文件，也可以使用 App Store Connect 团队 API 凭据：
+macOS 应用包中包含配套程序。设置 `darwin.microphone_usage_description` 可添加用途说明文本；未提供自定义权利文件时，还会添加音频输入权利。自定义 plist 和权利源文件保持不变。导出的 RSA PKCS#12 身份会在所有桌面主机上使用 Go 签名；`identity: "-"` 用于选择可移植的临时签名。钥匙串身份在 macOS 上继续使用 `codesign`。票据装订在 Go 中运行。公证提交可以使用现有的 macOS 公证钥匙串配置文件，也可以使用 App Store Connect 团队 API 凭据：
 
 ```yaml
 version: 3
@@ -248,7 +251,7 @@ darwin:
 
 API 模式通过 Go 提交、上传和轮询，无需`notarytool`。请设置全部三个字段并省略`credential`；不要将私钥纳入版本控制。仅在签名时读取密钥，且不会将其复制到生成的资源或缓存中。此模式支持团队 API 密钥和最大5 GiB 的归档；尚未实现分段上传和个人 API 密钥。提交被拒绝时会保留提交 ID，并将 Apple 的诊断日志保存到私有临时文件，错误中会报告该文件的路径。提交被取消或拒绝时，不会替换此前发布的输出。Apple 接受提交后，Wake 会检索并验证其票据，再通过 Go 进行装订。使用导出的身份和团队 API 凭据时，可在 Linux、Windows 或 macOS 上完成签名、提交和装订。钥匙串配置文件仍需要 macOS 和`notarytool`。
 
-可移植证书签名支持采用 AES/PBKDF2 或旧版3DES 加密的 PKCS#12文件中的 RSA 身份。使用 RC2 加密的导出文件必须以受支持的密码重新导出。用于公证的可移植签名需要明确指定 SHA-2 RFC 3161时间戳服务；Go 验证器会拒绝旧版 SHA-1时间戳签名。票据服务遵循观测到的 Apple 协议，并固定信任 Apple Root G3；Gatekeeper 仍是分发信任和吊销的最终判定方。
+可移植证书签名支持 AES/PBKDF2 或旧版 3DES PKCS#12 文件中的 RSA 身份。必须使用受支持的密码算法重新导出采用 RC2 加密的导出文件。经过公证的可移植签名需要显式指定 SHA-2 RFC 3161 时间戳服务；Go 验证器会拒绝旧版 SHA-1 时间戳签名。票据服务遵循观察到的 Apple 协议并固定信任 Apple Root G3；Gatekeeper 仍是分发信任和吊销的最终权威。
 
 签名后的输出文件会保留其平台扩展名，例如
 `notes.signed.app` 和 `notes.signed.dmg`。
@@ -260,6 +263,7 @@ API 模式通过 Go 提交、上传和轮询，无需`notarytool`。请设置全
 | 命令 | 操作 |
 | --- | --- |
 | `r` | 强制重新构建并重启，包括未发生更改的后端。 |
+| `n` | 重新构建并重启，不保留应用程序的任何状态。适用于以桌面平台为目标的 FluidUI 项目。 |
 | `b` | 重新生成绑定并重新构建。 |
 | `f` | 重启前端。 |
 | `c` | 清空终端。 |
@@ -412,7 +416,11 @@ wails3 eject
 
 ## 兼容期
 
-`wails3 package`和`wails3 sign`是同一规划器的已弃用别名；新的自动化流程应使用带配置文件或格式的`wails3 build`。推出过程受版本发布约束：首个版本将 YAML 设为新建项目的默认路径，下一个版本会针对旧版 Taskfile 路由发出警告，再下一个版本则会移除 Taskfile 执行功能及这些别名。每次过渡都要求相应版本的原生主机验收矩阵全部通过。
+`wails3 package` 和 `wails3 sign` 是同一规划器的已弃用别名；
+新的自动化应使用带配置方案或格式的 `wails3 build`。[FluidUI](/experimental/fluidui/) 项目是例外：在这种项目中，`wails3 package`
+会生成 `wails.yaml` 为此计算机列出的格式，而 `wails3 sign` 会对它们签名。推广受发布门控：首个版本将 YAML 设为新项目的默认路径，下一个版本会对旧版 Taskfile 路由发出警告，再下一个版本会移除 Taskfile
+执行及这些别名。每次过渡都要求该版本的原生主机
+验收矩阵全部通过。
 
 有关每个字段、类型、默认值和适用规则，请参阅生成的[`wails.yaml`字段参考](/reference/wails-yaml-fields/)。
 

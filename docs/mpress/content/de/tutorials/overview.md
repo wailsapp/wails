@@ -19,8 +19,9 @@ Arbeite nach deiner ersten App die Desktop-Lektionen in dieser Reihenfolge durch
 | [TODO-Liste](/tutorials/02-todo-vanilla/) | Anwendungsdaten erstellen, aktualisieren und löschen |
 | [Notizen-App](/tutorials/03-notes-vanilla/) | Native Dialoge verwenden und Daten in Dateien speichern |
 | [App mit automatischen Updates](/tutorials/04-self-update-a-wails-app/) | Updates aus GitHub Releases suchen und anwenden |
+| [Notizen in Go mit FluidUI](/tutorials/05-notes-fluidui/) | Eine vollständige Anwendung in Go ohne Web-Frontend schreiben, die von der GPU gezeichnet wird und ihre Daten in SQLite speichert (experimentell) |
 
-Arbeite für eine optionale Mobilgeräte-Lektion [Deine erste mobile App](/guides/mobile/first-mobile-app/) durch. Die Unterstützung für Mobilgeräte ist experimentell.
+Eine optionale Lektion zur mobilen Entwicklung finden Sie unter [Ihre erste mobile App](/guides/mobile/first-mobile-app/).
 
 Wenn du an einer bestehenden App arbeitest und eine bestimmte Aufgabe erledigen musst, wähle stattdessen eine [Schritt-für-Schritt-Anleitung](/quick-start/next-steps/#features). Hintergrundinformationen zum Design findest du unter [Kernkonzepte](/concepts/architecture/).
 
@@ -33,7 +34,7 @@ Absolviere die [Go Tour](https://go.dev/tour/), bevor du mit den Tutorials begin
 
 ![QR-Code-Beispiel](/assets/qr1.png)
 
-Lerne die Grundlagen von Wails-Diensten kennen, indem du einen QR-Code-Generator erstellst. Dieses Tutorial führt dich in die Kernkonzepte zur Organisation deiner Anwendungslogik in wiederverwendbaren Diensten ein.
+Lernen Sie die Grundlagen von Wails-Diensten kennen, indem Sie einen QR-Code-Generator entwickeln. Dieses Tutorial führt Sie in die zentralen Konzepte ein, mit denen Sie Ihre Anwendungslogik in wiederverwendbaren Diensten organisieren.
 
 **Das wirst du lernen:**
 

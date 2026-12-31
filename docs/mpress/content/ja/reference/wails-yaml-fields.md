@@ -14,7 +14,8 @@ description: "Wails v3 YAML マニフェストの生成済みフィールド、�
 | `android.comments` | `string` | いいえ |  | `"value"` | `ios,android` | 追加のパッケージメタデータコメント。 |
 | `android.company` | `string` | いいえ |  | `"value"` | `ios,android` | 会社名または組織名。 |
 | `android.display_name` | `string` | いいえ |  | `"Example App"` | `ios,android` | モバイルプラットフォームに表示される名前。 |
-| `android.icon` | `string` | いいえ |  | `"assets/appicon.png"` | `windows,darwin,linux,ios,android` | ユーザーが管理する、プロジェクト相対パスのアイコンファイル。 |
+| `android.formats` | `list(string)` | いいえ |  | `["nsis"]` | `windows,darwin,linux,ios,android` | このプロファイルのターゲット向け、またはこのプラットフォームで wails3 package によって生成される成果物の形式。 |
+| `android.icon` | `string` | いいえ |  | `"assets/appicon.png"` | `windows,darwin,linux,ios,android` | プロジェクトからの相対パスで指定する、ユーザー管理のアイコンファイル。 |
 | `android.manifest` | `string` | いいえ |  | `"assets/manifest.xml"` | `windows,android` | ユーザーが管理する、プロジェクト相対パスのプラットフォームまたはパッケージのマニフェスト。 |
 | `android.minimum_sdk` | `integer` | いいえ |  | `24` | `android` | サポートする最小の Android SDK レベル。 |
 | `android.signing` | `object` | いいえ |  | `{}` |  | プラットフォームの署名設定。 |
@@ -32,31 +33,32 @@ description: "Wails v3 YAML マニフェストの生成済みフィールド、�
 | `binaries` | `map(object)` | いいえ |  | `{}` |  | アプリケーションに同梱する追加のプロジェクト実行ファイル。 |
 | `binaries["binary"].commit_symbol` | `string` | いいえ |  | `"value"` |  | リンカーフラグを介してアプリケーションの Git リビジョンを受け取る、完全修飾された Go の文字列変数。 |
 | `binaries["binary"].compiler_flags` | `list(string)` | いいえ |  | `["all=-l"]` |  | 追加の Go コンパイラーフラグ。 |
-| `binaries["binary"].environment` | `map(string)` | いいえ |  | `{RELEASE: "true"}` |  | この処理に追加する環境変数。 |
-| `binaries["binary"].kind` | `string` | いいえ |  | `"value"` |  | 実行ファイルの種類：gui、cli、または server。コンパニオンのデフォルトは cli です。 |
+| `binaries["binary"].environment` | `map(string)` | いいえ |  | `{RELEASE: "true"}` |  | この操作に追加する環境変数。 |
+| `binaries["binary"].kind` | `string` | いいえ |  | `"value"` |  | 実行ファイルの種類：gui、cli、server のいずれか。コンパニオンのデフォルトは cli。 |
 | `binaries["binary"].ldflags` | `list(string)` | いいえ |  | `["-X example/build.version=1.0.0"]` |  | 追加の Go リンカーフラグ。 |
-| `binaries["binary"].package` | `string` | いいえ |  | `"value"` |  | 1 つの Go main パッケージを含む、プロジェクト相対パスのディレクトリ。 |
+| `binaries["binary"].package` | `string` | いいえ |  | `"value"` |  | 1 つの Go main パッケージを含む、プロジェクト相対のディレクトリ。 |
 | `binaries["binary"].tags` | `list(string)` | いいえ |  | `["value"]` |  | 追加の Go ビルドタグ。 |
 | `binaries["binary"].upx_level` | `integer` | いいえ |  | `1` |  | オプションの UPX 圧縮レベル。0 で無効、1 から 9 までを指定できます。macOS および開発時にはスキップされます。 |
 | `build` | `object` | いいえ |  | `{}` |  | ネイティブの本番ビルド設定。 |
 | `build.compiler_flags` | `list(string)` | いいえ | `[]` | `["all=-l"]` |  | 追加の Go コンパイラーフラグ。 |
 | `build.environment` | `map(string)` | いいえ | `{}` | `{RELEASE: "true"}` |  | この処理に追加する環境変数。 |
-| `build.garble_args` | `list(string)` | いいえ | `[]` | `["-literals"]` |  | garble に渡す追加の引数。 |
+| `build.garble_args` | `list(string)` | いいえ | `[]` | `["-literals"]` |  | garble に渡す追加引数。 |
 | `build.ldflags` | `list(string)` | いいえ | `[]` | `["-X example/build.version=1.0.0"]` |  | 追加の Go リンカーフラグ。 |
 | `build.obfuscated` | `boolean` | いいえ | `false` | `false` |  | garble を使用して Go コードを難読化します。 |
-| `build.output` | `string` | いいえ | `bin` | `"bin"` |  | プロジェクトからの相対パスで指定する出力ディレクトリ。 |
+| `build.output` | `string` | いいえ | `bin` | `"bin"` |  | プロジェクト相対パスの出力ディレクトリ。 |
 | `build.strip` | `boolean` | いいえ | `true` | `true` |  | 本番用バイナリからデバッグ情報を削除します。 |
 | `build.tags` | `list(string)` | いいえ | `[]` | `[]` |  | 追加の Go ビルドタグ。 |
 | `build.trim_path` | `boolean` | いいえ | `true` | `true` |  | 本番用バイナリからローカルファイルシステムのパスを削除します。 |
 | `build.vcs_info` | `boolean` | いいえ | `false` | `false` |  | Go バイナリにバージョン管理メタデータを埋め込みます。 |
 | `darwin` | `object` | いいえ |  | `{}` |  | macOS プラットフォームの設定。 |
-| `darwin.assets_car` | `string` | いいえ |  | `"build/Assets.car"` | `darwin,ios` | ユーザーが管理する、コンパイル済みの Apple アセットカタログ。 |
+| `darwin.assets_car` | `string` | いいえ |  | `"build/Assets.car"` | `darwin,ios` | ユーザーが管理するコンパイル済み Apple アセットカタログ。 |
 | `darwin.build_number` | `integer` | いいえ |  | `1` | `windows,darwin,linux,ios` | プラットフォームのビルド番号。 |
 | `darwin.capabilities` | `list(string)` | いいえ |  | `["internetClient"]` | `windows,darwin,linux,ios` | アプリケーションが要求するネイティブプラットフォーム機能。 |
 | `darwin.cf_bundle_icon_name` | `string` | いいえ |  | `"AppIcon"` | `darwin,ios` | Apple アセットカタログのアイコンセット名。 |
-| `darwin.icon` | `string` | いいえ |  | `"assets/appicon.png"` | `windows,darwin,linux,ios,android` | プロジェクトからの相対パスで指定する、ユーザー管理のアイコンファイル。 |
+| `darwin.formats` | `list(string)` | いいえ |  | `["nsis"]` | `windows,darwin,linux,ios,android` | このプロファイルのターゲット向け、またはこのプラットフォームで wails3 package によって生成される成果物の形式。 |
+| `darwin.icon` | `string` | いいえ |  | `"assets/appicon.png"` | `windows,darwin,linux,ios,android` | ユーザーが管理する、プロジェクト相対パスのアイコンファイル。 |
 | `darwin.identifier` | `string` | いいえ |  | `"com.example.app"` | `windows,darwin,linux` | 逆ドメイン形式のアプリケーション識別子。 |
-| `darwin.info_plist` | `string` | いいえ |  | `"assets/Info.plist"` | `darwin,ios` | ユーザーが管理する Apple Info.plist ファイル。 |
+| `darwin.info_plist` | `string` | いいえ |  | `"assets/Info.plist"` | `darwin,ios` | ユーザー管理の Apple Info.plist ファイル。 |
 | `darwin.microphone_usage_description` | `string` | いいえ |  | `"value"` | `darwin` | macOS のマイク権限に表示するテキスト。ユーザー管理のエンタイトルメントファイルが設定されていない場合は、オーディオ入力のエンタイトルメントを生成します。 |
 | `darwin.minimum_version` | `string` | いいえ |  | `"12.0"` | `windows,darwin,linux,ios` | サポートするオペレーティングシステムの最小バージョン。 |
 | `darwin.notarization` | `object` | いいえ |  | `{}` | `darwin` | macOS の公証設定。 |
@@ -86,24 +88,24 @@ description: "Wails v3 YAML マニフェストの生成済みフィールド、�
 | `file_associations` | `map(object)` | いいえ |  | `{}` |  | 名前付きファイル関連付けの登録。 |
 | `file_associations["association"].description` | `string` | いいえ |  | `"value"` |  | 人が読める形式の説明。 |
 | `file_associations["association"].extensions` | `list(string)` | はい |  | `["example"]` |  | アプリケーションが処理するファイル拡張子。 |
-| `file_associations["association"].icon` | `string` | いいえ |  | `"assets/appicon.png"` |  | ユーザーが管理するプロジェクト相対パスのアイコンファイル。 |
+| `file_associations["association"].icon` | `string` | いいえ |  | `"assets/appicon.png"` |  | プロジェクト相対パスで指定するユーザー管理のアイコンファイル。 |
 | `file_associations["association"].mime_type` | `string` | いいえ |  | `"application/x-example"` |  | ファイル関連付けに登録する MIME タイプ。 |
 | `file_associations["association"].name` | `string` | いいえ |  | `"value"` |  | 変更されないプロジェクト名または登録名。 |
-| `file_associations["association"].platforms` | `list(string)` | いいえ |  | `["windows", "darwin", "linux"]` |  | この登録の適用対象プラットフォーム。 |
+| `file_associations["association"].platforms` | `list(string)` | いいえ |  | `["windows", "darwin", "linux"]` |  | この登録が適用されるプラットフォーム。 |
 | `file_associations["association"].role` | `string` | いいえ |  | `"editor"` |  | ファイル関連付けにおけるアプリケーションの役割。 |
 | `frontend` | `object` | いいえ |  | `{}` |  | フロントエンドのコマンド、出力、バインディングの設定。 |
 | `frontend.bindings` | `object` | いいえ |  | `{}` |  | 生成されるフロントエンドバインディングの設定。 |
 | `frontend.bindings.index_filename` | `string` | いいえ | `index` | `"index"` |  | 生成されるバインディングエクスポートのベースファイル名。 |
 | `frontend.bindings.interfaces` | `boolean` | いいえ | `true` | `true` |  | サポートされている場合、クラスではなく TypeScript インターフェイスを生成します。 |
 | `frontend.bindings.models_filename` | `string` | いいえ | `models` | `"models"` |  | 生成されるバインディングモデルのベースファイル名。 |
-| `frontend.bindings.output` | `string` | いいえ | `bindings` | `"bindings"` |  | プロジェクト相対パスの出力ディレクトリ。 |
+| `frontend.bindings.output` | `string` | いいえ | `bindings` | `"bindings"` |  | プロジェクトからの相対パスで指定する出力ディレクトリ。 |
 | `frontend.bindings.time_type` | `string` | いいえ | `string` | `"string"` |  | Go の時刻値の TypeScript 表現。 |
 | `frontend.bindings.typescript` | `boolean` | いいえ | `true` | `true` |  | TypeScript バインディングを生成します。 |
 | `frontend.build` | `list(string)` | いいえ | `["npm","run","build"]` | `["npm","run","build"]` |  | フロントエンドの本番ビルド用コマンドと引数。 |
 | `frontend.dev` | `list(string)` | いいえ | `["npm","run","dev"]` | `["npm","run","dev"]` |  | フロントエンドの開発サーバー用コマンドと引数。 |
 | `frontend.directory` | `string` | いいえ | `frontend` | `"frontend"` |  | プロジェクト相対パスのフロントエンドソースディレクトリ。 |
 | `frontend.disabled` | `boolean` | いいえ | `false` | `false` |  | Go のみのプロジェクトで、フロントエンド依存関係のインストール、バインディング生成、フロントエンドのビルドを無効にします。 |
-| `frontend.environment` | `map(string)` | いいえ | `{}` | `{RELEASE: "true"}` |  | この操作に追加する環境変数。 |
+| `frontend.environment` | `map(string)` | いいえ | `{}` | `{RELEASE: "true"}` |  | この処理に追加する環境変数。 |
 | `frontend.install` | `list(string)` | いいえ | `["npm","install"]` | `["npm","install"]` |  | フロントエンド依存関係のインストール用コマンドと引数。 |
 | `frontend.output` | `string` | いいえ | `dist` | `"dist"` |  | プロジェクト相対パスの出力ディレクトリ。 |
 | `hooks` | `map(object)` | いいえ |  | `{}` |  | 名前付きビルドライフサイクルフック。 |
@@ -113,7 +115,7 @@ description: "Wails v3 YAML マニフェストの生成済みフィールド、�
 | `hooks["phase"].outputs` | `list(string)` | いいえ | `[]` | `["generated/version.go"]` |  | キャッシュ対象のフックによって完全に生成される、プロジェクト相対パスのファイルまたはディレクトリ。 |
 | `hooks["phase"].script` | `string` | はい |  | `"scripts/generate-version.sh"` |  | シェルコマンド文字列を介さず直接呼び出される、プロジェクト相対パスの実行可能スクリプト。 |
 | `ios` | `object` | いいえ |  | `{}` |  | iOS プラットフォームの設定。 |
-| `ios.assets_car` | `string` | いいえ |  | `"build/Assets.car"` | `darwin,ios` | ユーザーが管理するコンパイル済み Apple アセットカタログ。 |
+| `ios.assets_car` | `string` | いいえ |  | `"build/Assets.car"` | `darwin,ios` | ユーザーが管理する、コンパイル済みの Apple アセットカタログ。 |
 | `ios.background_modes` | `list(string)` | いいえ |  | `["fetch"]` | `ios` | iOS のバックグラウンド実行モード。 |
 | `ios.build_number` | `integer` | いいえ |  | `1` | `windows,darwin,linux,ios` | プラットフォームのビルド番号。 |
 | `ios.bundle_id` | `string` | いいえ |  | `"com.example.app"` | `ios` | iOS バンドル識別子。 |
@@ -122,9 +124,10 @@ description: "Wails v3 YAML マニフェストの生成済みフィールド、�
 | `ios.comments` | `string` | いいえ |  | `"value"` | `ios,android` | 追加のパッケージメタデータコメント。 |
 | `ios.company` | `string` | いいえ |  | `"value"` | `ios,android` | 会社名または組織名。 |
 | `ios.display_name` | `string` | いいえ |  | `"Example App"` | `ios,android` | モバイルプラットフォームに表示される名前。 |
+| `ios.formats` | `list(string)` | いいえ |  | `["nsis"]` | `windows,darwin,linux,ios,android` | このプロファイルのターゲット向け、またはこのプラットフォームで wails3 package によって生成される成果物の形式。 |
 | `ios.icon` | `string` | いいえ |  | `"assets/appicon.png"` | `windows,darwin,linux,ios,android` | プロジェクト相対パスで指定する、ユーザー管理のアイコンファイル。 |
-| `ios.info_plist` | `string` | いいえ |  | `"assets/Info.plist"` | `darwin,ios` | ユーザー管理の Apple Info.plist ファイル。 |
-| `ios.minimum_version` | `string` | いいえ |  | `"12.0"` | `windows,darwin,linux,ios` | サポートされるオペレーティングシステムの最小バージョン。 |
+| `ios.info_plist` | `string` | いいえ |  | `"assets/Info.plist"` | `darwin,ios` | ユーザーが管理する Apple Info.plist ファイル。 |
+| `ios.minimum_version` | `string` | いいえ |  | `"12.0"` | `windows,darwin,linux,ios` | サポート対象となるオペレーティングシステムの最小バージョン。 |
 | `ios.signing` | `object` | いいえ |  | `{}` |  | プラットフォームの署名設定。 |
 | `ios.signing.certificate` | `string` | いいえ |  | `""` |  | このプラットフォームの署名処理では使用されません。 |
 | `ios.signing.credential` | `string` | いいえ |  | `""` |  | このプラットフォームの署名処理では使用されません。 |
@@ -137,10 +140,11 @@ description: "Wails v3 YAML マニフェストの生成済みフィールド、�
 | `linux` | `object` | いいえ |  | `{}` |  | Linux プラットフォームの設定。 |
 | `linux.build_number` | `integer` | いいえ |  | `1` | `windows,darwin,linux,ios` | プラットフォームのビルド番号。 |
 | `linux.capabilities` | `list(string)` | いいえ |  | `["internetClient"]` | `windows,darwin,linux,ios` | アプリケーションが要求するネイティブプラットフォーム機能。 |
-| `linux.desktop_entry` | `string` | いいえ |  | `"assets/app.desktop"` | `linux` | ユーザー管理の Linux デスクトップエントリファイル。 |
-| `linux.icon` | `string` | いいえ |  | `"assets/appicon.png"` | `windows,darwin,linux,ios,android` | プロジェクト相対パスで指定するユーザー管理のアイコンファイル。 |
+| `linux.desktop_entry` | `string` | いいえ |  | `"assets/app.desktop"` | `linux` | ユーザー管理の Linux デスクトップエントリーファイル。 |
+| `linux.formats` | `list(string)` | いいえ |  | `["nsis"]` | `windows,darwin,linux,ios,android` | このプロファイルのターゲット向け、またはこのプラットフォームで wails3 package によって生成される成果物の形式。 |
+| `linux.icon` | `string` | いいえ |  | `"assets/appicon.png"` | `windows,darwin,linux,ios,android` | ユーザーが管理するプロジェクト相対パスのアイコンファイル。 |
 | `linux.identifier` | `string` | いいえ |  | `"com.example.app"` | `windows,darwin,linux` | 逆ドメイン形式のアプリケーション識別子。 |
-| `linux.minimum_version` | `string` | いいえ |  | `"12.0"` | `windows,darwin,linux,ios` | サポートされるオペレーティングシステムの最低バージョン。 |
+| `linux.minimum_version` | `string` | いいえ |  | `"12.0"` | `windows,darwin,linux,ios` | サポート対象となるオペレーティングシステムの最小バージョン。 |
 | `linux.product_name` | `string` | いいえ |  | `"value"` | `windows,darwin,linux` | 人が読める形式の製品名。 |
 | `linux.signing` | `object` | いいえ |  | `{}` |  | プラットフォームの署名設定。 |
 | `linux.signing.certificate` | `string` | いいえ |  | `"signing/private-key.asc"` |  | ネイティブの DEB、RPM、または Arch 署名に使用する、エクスポート済みの ASCII Armor 形式またはバイナリ形式の OpenPGP 秘密鍵ファイル。修飾のない GnuPG キー識別子を指定した場合は、外部の DEB/RPM 署名ツールが引き続き使用されます。 |
@@ -155,14 +159,18 @@ description: "Wails v3 YAML マニフェストの生成済みフィールド、�
 | `packages["format"].background` | `string` | いいえ |  | `"assets/dmg-background.png"` | `dmg` | ユーザー管理の DMG 背景画像。 |
 | `packages["format"].categories` | `list(string)` | いいえ |  | `["Development"]` | `appimage` | デスクトップメニューのカテゴリ。 |
 | `packages["format"].checksum` | `boolean` | いいえ |  | `true` | `appimage` | AppImage と併せて SHA-256 チェックサムを公開します。 |
+| `packages["format"].compression` | `string` | いいえ |  | `"lzma"` | `nsis` | NSIS の圧縮方式：zlib、bzip2、または lzma。デフォルトは、NSIS 自体のデフォルトでもある zlib。 |
 | `packages["format"].defines` | `map(string)` | いいえ |  | `{KEY: value}` | `nsis` | カスタム NSIS プリプロセッサ定義のリテラル値。Wails が管理する名前は予約されています。 |
 | `packages["format"].dependencies` | `list(string)` | いいえ |  | `["libgtk-4-1"]` | `deb,rpm,archlinux,void` | ネイティブパッケージの依存関係。 |
-| `packages["format"].desktop_entry` | `string` | いいえ |  | `"assets/app.desktop"` | `appimage` | ユーザー管理の Linux デスクトップエントリーファイル。 |
+| `packages["format"].desktop_entry` | `string` | いいえ |  | `"assets/app.desktop"` | `appimage` | ユーザー管理の Linux デスクトップエントリファイル。 |
 | `packages["format"].file_icon` | `string` | いいえ |  | `"assets/file.icns"` | `dmg` | ユーザー管理の DMG ファイルアイコン。 |
 | `packages["format"].files` | `map(string)` | いいえ |  | `{License.pdf: LICENSE.pdf}` | `dmg` | DMG にコピーするユーザー管理のファイル。キーはコピー先の名前です。 |
 | `packages["format"].gtk_version` | `integer` | いいえ |  | `1` | `appimage` | GTK ランタイムプロファイル：3 または 4。デフォルトでは、付随する実行ファイルを含め、GUI 実行ファイルのビルドタグが使用されます。インポートする CGo ライブラリでも同じ設定を使用する必要があります。 |
-| `packages["format"].icon` | `string` | いいえ |  | `"assets/appicon.png"` | `appimage` | プロジェクト相対パスで指定する、ユーザー管理のアイコンファイル。 |
+| `packages["format"].icon` | `string` | いいえ |  | `"assets/appicon.png"` | `appimage` | ユーザーが管理する、プロジェクト相対のアイコンファイル。 |
+| `packages["format"].install_directory` | `string` | いいえ |  | `"Acme\\Notes"` | `nsis` | NSIS のデフォルトのインストール先フォルダー。install_scope に応じて、Program Files またはユーザーの Programs フォルダーの下に配置されます。 |
 | `packages["format"].install_scope` | `string` | いいえ |  | `"user"` | `nsis` | NSIS のインストールスコープ。 |
+| `packages["format"].language` | `string` | いいえ |  | `"Welsh"` | `nsis` | NSIS インストーラーの言語：NSIS の言語ファイルのいずれかの名前。 |
+| `packages["format"].license` | `string` | いいえ |  | `"build/windows/eula.txt"` | `nsis` | NSIS インストーラーがユーザーに同意を求める、プロジェクト相対パスの .txt または .rtf ライセンスファイル。 |
 | `packages["format"].maintainer` | `string` | いいえ |  | `"Example <release@example.com>"` | `deb,rpm,archlinux,void` | ネイティブ Linux パッケージのメンテナー。 |
 | `packages["format"].manifest` | `string` | いいえ |  | `"assets/manifest.xml"` | `msix` | ユーザーが管理する、プロジェクト相対のプラットフォームまたはパッケージのマニフェスト。 |
 | `packages["format"].post_install` | `string` | いいえ |  | `"packaging/postinstall.sh"` | `deb,rpm,archlinux,void` | プロジェクト相対パスで指定する Linux のインストール後スクリプト。 |
@@ -173,15 +181,17 @@ description: "Wails v3 YAML マニフェストの生成済みフィールド、�
 | `packages["format"].runtime_path` | `string` | いいえ |  | `"value"` | `appimage` | プロジェクト相対パスで指定する AppImage type-2 ランタイム ELF。デフォルトでは、バージョンが固定され、チェックサム検証済みのターゲットランタイムをダウンロードします。 |
 | `packages["format"].runtime_root` | `string` | いいえ |  | `"value"` | `appimage` | GTK/WebKit ライブラリとコンパイル済みリソースキャッシュを含む、プロジェクト相対パスのターゲット Linux ルートファイルシステム。デフォルトでは Linux ホストのルートを使用します。 |
 | `packages["format"].section` | `string` | いいえ |  | `"utils"` | `deb,rpm,archlinux,void` | Linux パッケージリポジトリのセクション。 |
+| `packages["format"].shortcuts` | `string` | いいえ |  | `"start_menu"` | `nsis` | NSIS のショートカット：both、start_menu、desktop、または none。デフォルトは both。 |
 | `packages["format"].template` | `string` | いいえ |  | `"packaging/package.tmpl"` | `nsis,dmg,deb,rpm,archlinux` | ユーザー管理の完全なパッケージテンプレートによる置き換え。 |
 | `packages["format"].update_info` | `string` | いいえ |  | `"value"` | `appimage` | AppImage の更新情報文字列。対応する zsync サイドカーファイルを Go で生成します。 |
 | `packages["format"].volume_icon` | `string` | いいえ |  | `"assets/volume.icns"` | `dmg` | ユーザー管理の DMG ボリュームアイコン。 |
+| `packages["format"].webview2` | `string` | いいえ |  | `"skip"` | `nsis` | NSIS による WebView2 の処理：install はランタイムがない場合にブートストラップをインストールし、skip はランタイムを含めません。デフォルトは install。ネイティブプロジェクトには WebView がありません。 |
 | `packages["format"].window_height` | `integer` | いいえ |  | `1` | `dmg` | DMG の Finder ウィンドウの高さ（ピクセル単位）。 |
 | `packages["format"].window_width` | `integer` | いいえ |  | `1` | `dmg` | DMG の Finder ウィンドウの幅（ピクセル単位）。 |
 | `profiles` | `map(object)` | いいえ |  | `{}` |  | 名前付きの本番ビルドプロファイル。 |
 | `profiles["profile"].targets` | `map(object)` | はい |  | `{}` |  | 名前付きターゲットのオーバーライド。 |
 | `profiles["profile"].targets["target"].destination` | `string` | いいえ |  | `"device"` |  | モバイルビルドの出力先。 |
-| `profiles["profile"].targets["target"].formats` | `list(string)` | いいえ |  | `["nsis"]` |  | このプロファイルターゲットで生成する成果物の形式。 |
+| `profiles["profile"].targets["target"].formats` | `list(string)` | いいえ |  | `["nsis"]` |  | このプロファイルのターゲット向け、またはこのプラットフォームで wails3 package によって生成される成果物の形式。 |
 | `profiles["profile"].targets["target"].notarize` | `boolean` | いいえ |  | `true` |  | 生成した成果物を公証する。 |
 | `profiles["profile"].targets["target"].sign` | `boolean` | いいえ |  | `true` |  | 生成した成果物に署名する。 |
 | `project` | `object` | はい |  | `{}` |  | プロジェクトの識別情報とメタデータ。 |
@@ -194,9 +204,10 @@ description: "Wails v3 YAML マニフェストの生成済みフィールド、�
 | `project.description` | `string` | いいえ |  | `"value"` |  | 人が読める形式の説明。 |
 | `project.icon` | `string` | いいえ |  | `"assets/appicon.png"` |  | プロジェクト相対パスで指定するユーザー管理のアイコンファイル。 |
 | `project.identifier` | `string` | はい |  | `"com.example.app"` |  | 逆ドメイン形式のアプリケーション識別子。 |
-| `project.kind` | `string` | いいえ | `gui` | `"gui"` |  | 実行ファイルの種類：gui、cli、server のいずれか。コンパニオンのデフォルトは cli。 |
+| `project.kind` | `string` | いいえ | `gui` | `"gui"` |  | 実行ファイルの種類：gui、cli、または server。コンパニオンのデフォルトは cli です。 |
 | `project.name` | `string` | はい |  | `"value"` |  | 安定したプロジェクト名または登録名。 |
-| `project.package` | `string` | いいえ | `.` | `"."` |  | 1 つの Go main パッケージを含む、プロジェクト相対のディレクトリ。 |
+| `project.native` | `boolean` | いいえ | `false` | `false` |  | アプリケーションは Wails ツールキットによって描画され、Web フロントエンドはありません。この場合、Wake はオプトインを必要とせず、ビューを生成し、macOS アプリにアドホック署名を行います。 |
+| `project.package` | `string` | いいえ | `.` | `"."` |  | 1 つの Go main パッケージを含む、プロジェクト相対パスのディレクトリ。 |
 | `project.product_name` | `string` | はい |  | `"value"` |  | 人が読める形式の製品名。 |
 | `project.supported_platforms` | `list(string)` | いいえ |  | `["linux"]` |  | このプロジェクトがサポートするプラットフォーム。空の場合はすべてのプラットフォームを許可します。 |
 | `project.upx_level` | `integer` | いいえ | `0` | `0` |  | 任意の UPX 圧縮レベル。0 で無効、または 1 から 9 まで。macOS および開発時にはスキップされます。 |
@@ -205,7 +216,7 @@ description: "Wails v3 YAML マニフェストの生成済みフィールド、�
 | `project.version_symbol` | `string` | いいえ |  | `"value"` |  | プロジェクトバージョンのリテラルの代わりに使用する、Go の静的な文字列宣言。 |
 | `protocols` | `map(object)` | いいえ |  | `{}` |  | 名前付きカスタムプロトコルの登録。 |
 | `protocols["scheme"].description` | `string` | いいえ |  | `"value"` |  | 人が読める形式の説明。 |
-| `protocols["scheme"].platforms` | `list(string)` | いいえ |  | `["windows", "darwin", "linux"]` |  | この登録が適用されるプラットフォーム。 |
+| `protocols["scheme"].platforms` | `list(string)` | いいえ |  | `["windows", "darwin", "linux"]` |  | この登録の適用対象プラットフォーム。 |
 | `run` | `object` | いいえ |  | `{}` |  | アプリケーション起動時のデフォルト設定。 |
 | `run.args` | `list(string)` | いいえ |  | `["value"]` |  | シェル展開を行わずに渡すアプリケーション引数。 |
 | `run.environment` | `map(string)` | いいえ |  | `{RELEASE: "true"}` |  | この処理に追加する環境変数。 |
@@ -216,9 +227,9 @@ description: "Wails v3 YAML マニフェストの生成済みフィールド、�
 | `targets["target"].dev` | `object` | いいえ |  | `{}` |  | 開発用ビルドおよびウォッチャーの設定。 |
 | `targets["target"].dev.args` | `list(string)` | いいえ |  | `["value"]` |  | シェル展開を行わずに渡す開発用アプリケーション引数。デスクトップと iOS でサポートされます。Android では空のリストが必要です。 |
 | `targets["target"].environment` | `map(string)` | いいえ |  | `{RELEASE: "true"}` |  | この処理に追加する環境変数。 |
-| `targets["target"].garble_args` | `list(string)` | いいえ |  | `["-literals"]` |  | garble に渡す追加引数。 |
+| `targets["target"].garble_args` | `list(string)` | いいえ |  | `["-literals"]` |  | garble に渡す追加の引数。 |
 | `targets["target"].ldflags` | `list(string)` | いいえ |  | `["-X example/build.version=1.0.0"]` |  | 追加の Go リンカーフラグ。 |
-| `targets["target"].minimum_version` | `string` | いいえ |  | `"12.0"` |  | サポート対象となるオペレーティングシステムの最小バージョン。 |
+| `targets["target"].minimum_version` | `string` | いいえ |  | `"12.0"` |  | サポートされるオペレーティングシステムの最低バージョン。 |
 | `targets["target"].obfuscated` | `boolean` | いいえ |  | `true` |  | garble で Go コードを難読化します。 |
 | `targets["target"].run` | `object` | いいえ |  | `{}` |  | アプリケーション起動時のデフォルト設定。 |
 | `targets["target"].run.args` | `list(string)` | いいえ |  | `["value"]` |  | シェル展開を行わずに渡すアプリケーション引数。 |
@@ -230,10 +241,11 @@ description: "Wails v3 YAML マニフェストの生成済みフィールド、�
 | `windows` | `object` | いいえ |  | `{}` |  | Windows プラットフォームの設定。 |
 | `windows.build_number` | `integer` | いいえ |  | `1` | `windows,darwin,linux,ios` | プラットフォームのビルド番号。 |
 | `windows.capabilities` | `list(string)` | いいえ |  | `["internetClient"]` | `windows,darwin,linux,ios` | アプリケーションが要求するネイティブプラットフォーム機能。 |
-| `windows.icon` | `string` | いいえ |  | `"assets/appicon.png"` | `windows,darwin,linux,ios,android` | ユーザーが管理する、プロジェクト相対のアイコンファイル。 |
+| `windows.formats` | `list(string)` | いいえ |  | `["nsis"]` | `windows,darwin,linux,ios,android` | このプロファイルのターゲット向け、またはこのプラットフォームで wails3 package によって生成される成果物の形式。 |
+| `windows.icon` | `string` | いいえ |  | `"assets/appicon.png"` | `windows,darwin,linux,ios,android` | プロジェクト相対パスで指定する、ユーザー管理のアイコンファイル。 |
 | `windows.identifier` | `string` | いいえ |  | `"com.example.app"` | `windows,darwin,linux` | 逆ドメイン形式のアプリケーション識別子。 |
 | `windows.manifest` | `string` | いいえ |  | `"assets/manifest.xml"` | `windows,android` | プロジェクト相対パスで指定するユーザー管理のプラットフォームマニフェストまたはパッケージマニフェスト。 |
-| `windows.minimum_version` | `string` | いいえ |  | `"12.0"` | `windows,darwin,linux,ios` | サポート対象となるオペレーティングシステムの最小バージョン。 |
+| `windows.minimum_version` | `string` | いいえ |  | `"12.0"` | `windows,darwin,linux,ios` | サポートされるオペレーティングシステムの最小バージョン。 |
 | `windows.product_name` | `string` | いいえ |  | `"value"` | `windows,darwin,linux` | 人が読みやすい製品名。 |
 | `windows.publisher` | `string` | いいえ |  | `"CN=Example"` | `windows` | Windows パッケージの発行元 ID。 |
 | `windows.signing` | `object` | いいえ |  | `{}` |  | プラットフォームの署名設定。 |

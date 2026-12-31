@@ -1,0 +1,6 @@
+minimal invalid: project: requires name, product_name, identifier, and version
+initial invalid: project: requires name, product_name, identifier, and version
+metadata invalid: project: requires name, product_name, identifier, and version
+metadata without manifest: could not find wails.yaml from $ROOT
+platform: unsupported signing platform "plan9"
+unparseable timestamp server: <nil>

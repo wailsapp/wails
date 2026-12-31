@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "description": "A figure with a caption and a note beneath it",
+  "category": "display",
+  "props": [
+    {
+      "name": "caption",
+      "default": "Revenue"
+    },
+    {
+      "name": "value",
+      "default": "£0"
+    },
+    {
+      "name": "note",
+      "default": ""
+    },
+    {
+      "name": "icon",
+      "default": "activity"
+    }
+  ],
+  "root": {
+    "id": "tile",
+    "type": "card",
+    "props": {
+      "gap": "4px",
+      "padding": "16px"
+    },
+    "motion": {
+      "hover": {
+        "y": -2
+      },
+      "transition": {
+        "spring": "snappy"
+      }
+    },
+    "children": [
+      {
+        "id": "top",
+        "type": "row",
+        "props": {
+          "justify": "between"
+        },
+        "children": [
+          {
+            "id": "caption",
+            "type": "text",
+            "props": {
+              "muted": true,
+              "size": "sm",
+              "text": "{caption}"
+            }
+          },
+          {
+            "id": "mark",
+            "type": "icon",
+            "props": {
+              "name": "{icon}",
+              "size": 16
+            }
+          }
+        ]
+      },
+      {
+        "id": "value",
+        "type": "heading",
+        "props": {
+          "level": 3,
+          "text": "{value}"
+        }
+      },
+      {
+        "id": "note",
+        "type": "text",
+        "props": {
+          "muted": true,
+          "size": "xs",
+          "text": "{note}"
+        }
+      },
+      {
+        "type": "slot"
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "android": {
+    "status": 422,
+    "contentType": "text/plain",
+    "body": "Invalid Android call: Android methods not available on this platform"
+  },
+  "ios": {
+    "status": 422,
+    "contentType": "text/plain",
+    "body": "Invalid iOS call: iOS methods not available on this platform"
+  }
+}

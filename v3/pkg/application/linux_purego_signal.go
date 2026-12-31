@@ -1,4 +1,4 @@
-//go:build linux && purego && !android && !server
+//go:build linux && (purego || (fluidui && !gtk3)) && !android && !server
 
 package application
 

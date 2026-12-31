@@ -1,0 +1,30 @@
+{
+  "call error": {
+    "status": 422,
+    "contentType": "application/json",
+    "body": {
+      "kind": "RuntimeError",
+      "message": "m"
+    }
+  },
+  "nil": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {}
+  },
+  "plain error": {
+    "status": 422,
+    "contentType": "text/plain",
+    "body": "plain"
+  },
+  "unmarshalable": {
+    "status": 422,
+    "contentType": "text/plain",
+    "body": "unable to encode the response as JSON: <json error>"
+  },
+  "unmarshalable call": {
+    "status": 422,
+    "contentType": "text/plain",
+    "body": "m"
+  }
+}

@@ -1,0 +1,731 @@
+{
+  "version": 1,
+  "name": "Board",
+  "requires": [
+    "wails.native-views/1"
+  ],
+  "theme": {
+    "family": "borealis",
+    "mode": "system"
+  },
+  "windows": [
+    {
+      "id": "main",
+      "name": "Board",
+      "title": "Task board",
+      "width": 1080,
+      "height": 700,
+      "root": {
+        "id": "content",
+        "type": "page",
+        "props": {
+          "gap": "16px",
+          "padding": "20px",
+          "scroll": false
+        },
+        "children": [
+          {
+            "id": "top",
+            "type": "row",
+            "props": {
+              "gap": "16px"
+            },
+            "children": [
+              {
+                "id": "title",
+                "type": "heading",
+                "props": {
+                  "level": 3,
+                  "text": "Board"
+                }
+              },
+              {
+                "id": "filter",
+                "type": "toggle-group",
+                "props": {
+                  "options": [
+                    "All",
+                    "Feature",
+                    "Bug",
+                    "Design",
+                    "Docs"
+                  ],
+                  "size": "sm",
+                  "value": "All",
+                  "variant": "outline"
+                }
+              },
+              {
+                "id": "gap",
+                "type": "spacer",
+                "props": {
+                  "grow": true
+                }
+              },
+              {
+                "id": "summary",
+                "type": "text",
+                "props": {
+                  "muted": true,
+                  "size": "sm",
+                  "text": "3 of 11 finished"
+                }
+              },
+              {
+                "id": "progress",
+                "type": "progress",
+                "props": {
+                  "max": 100,
+                  "value": 27
+                },
+                "style": {
+                  "width": "140px"
+                }
+              },
+              {
+                "id": "clear",
+                "type": "button",
+                "props": {
+                  "label": "Clear finished",
+                  "size": "sm",
+                  "variant": "ghost"
+                }
+              },
+              {
+                "id": "new",
+                "type": "button",
+                "props": {
+                  "icon": "plus",
+                  "label": "New task",
+                  "size": "sm"
+                },
+                "motion": {
+                  "tap": {
+                    "scale": 0.96
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "columns",
+            "type": "row",
+            "props": {
+              "align": "stretch",
+              "gap": "14px"
+            },
+            "style": {
+              "flex-grow": "1"
+            },
+            "children": [
+              {
+                "id": "todo-column",
+                "type": "card",
+                "props": {
+                  "gap": "10px",
+                  "padding": "12px"
+                },
+                "style": {
+                  "flex-basis": "0px",
+                  "flex-grow": "1",
+                  "min-width": "0px"
+                },
+                "motion": {
+                  "enter": {
+                    "preset": "fadeInUp",
+                    "duration": 0.3,
+                    "delay": 0
+                  }
+                },
+                "children": [
+                  {
+                    "id": "todo-header",
+                    "type": "column-header",
+                    "props": {
+                      "count": "5",
+                      "icon": "circle",
+                      "title": "To do"
+                    }
+                  },
+                  {
+                    "id": "todo-stack",
+                    "type": "column",
+                    "props": {
+                      "gap": "8px"
+                    },
+                    "children": [
+                      {
+                        "id": "card-t1",
+                        "type": "card",
+                        "props": {
+                          "gap": "8px",
+                          "padding": "12px"
+                        },
+                        "children": [
+                          {
+                            "id": "title-t1",
+                            "type": "text",
+                            "props": {
+                              "text": "Write the release notes",
+                              "weight": "medium"
+                            }
+                          },
+                          {
+                            "id": "meta-t1",
+                            "type": "row",
+                            "props": {
+                              "gap": "8px"
+                            },
+                            "children": [
+                              {
+                                "id": "label-t1",
+                                "type": "badge",
+                                "props": {
+                                  "text": "Docs",
+                                  "variant": "outline"
+                                }
+                              },
+                              {
+                                "id": "due-t1",
+                                "type": "text",
+                                "props": {
+                                  "muted": true,
+                                  "size": "xs",
+                                  "text": "12 Nov"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "card-t2",
+                        "type": "card",
+                        "props": {
+                          "gap": "8px",
+                          "padding": "12px"
+                        },
+                        "children": [
+                          {
+                            "id": "title-t2",
+                            "type": "text",
+                            "props": {
+                              "text": "Sketch the new start page",
+                              "weight": "medium"
+                            }
+                          },
+                          {
+                            "id": "meta-t2",
+                            "type": "row",
+                            "props": {
+                              "gap": "8px"
+                            },
+                            "children": [
+                              {
+                                "id": "label-t2",
+                                "type": "badge",
+                                "props": {
+                                  "text": "Design",
+                                  "variant": "secondary"
+                                }
+                              },
+                              {
+                                "id": "due-t2",
+                                "type": "text",
+                                "props": {
+                                  "muted": true,
+                                  "size": "xs",
+                                  "text": "14 Nov"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "card-t3",
+                        "type": "card",
+                        "props": {
+                          "gap": "8px",
+                          "padding": "12px"
+                        },
+                        "children": [
+                          {
+                            "id": "title-t3",
+                            "type": "text",
+                            "props": {
+                              "text": "Crash when a file has no name",
+                              "weight": "medium"
+                            }
+                          },
+                          {
+                            "id": "meta-t3",
+                            "type": "row",
+                            "props": {
+                              "gap": "8px"
+                            },
+                            "children": [
+                              {
+                                "id": "label-t3",
+                                "type": "badge",
+                                "props": {
+                                  "text": "Bug",
+                                  "variant": "destructive"
+                                }
+                              },
+                              {
+                                "id": "due-t3",
+                                "type": "text",
+                                "props": {
+                                  "muted": true,
+                                  "size": "xs",
+                                  "text": "10 Nov"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "card-t4",
+                        "type": "card",
+                        "props": {
+                          "gap": "8px",
+                          "padding": "12px"
+                        },
+                        "children": [
+                          {
+                            "id": "title-t4",
+                            "type": "text",
+                            "props": {
+                              "text": "Add an export to CSV",
+                              "weight": "medium"
+                            }
+                          },
+                          {
+                            "id": "meta-t4",
+                            "type": "row",
+                            "props": {
+                              "gap": "8px"
+                            },
+                            "children": [
+                              {
+                                "id": "label-t4",
+                                "type": "badge",
+                                "props": {
+                                  "text": "Feature",
+                                  "variant": "outline"
+                                }
+                              },
+                              {
+                                "id": "due-t4",
+                                "type": "text",
+                                "props": {
+                                  "muted": true,
+                                  "size": "xs",
+                                  "text": "21 Nov"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "card-t5",
+                        "type": "card",
+                        "props": {
+                          "gap": "8px",
+                          "padding": "12px"
+                        },
+                        "children": [
+                          {
+                            "id": "title-t5",
+                            "type": "text",
+                            "props": {
+                              "text": "Try the icon on a dark desktop",
+                              "weight": "medium"
+                            }
+                          },
+                          {
+                            "id": "meta-t5",
+                            "type": "row",
+                            "props": {
+                              "gap": "8px"
+                            },
+                            "children": [
+                              {
+                                "id": "label-t5",
+                                "type": "badge",
+                                "props": {
+                                  "text": "Design",
+                                  "variant": "secondary"
+                                }
+                              },
+                              {
+                                "id": "due-t5",
+                                "type": "text",
+                                "props": {
+                                  "muted": true,
+                                  "size": "xs",
+                                  "text": "18 Nov"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "doing-column",
+                "type": "card",
+                "props": {
+                  "gap": "10px",
+                  "padding": "12px"
+                },
+                "style": {
+                  "flex-basis": "0px",
+                  "flex-grow": "1",
+                  "min-width": "0px"
+                },
+                "motion": {
+                  "enter": {
+                    "preset": "fadeInUp",
+                    "duration": 0.3,
+                    "delay": 0.06
+                  }
+                },
+                "children": [
+                  {
+                    "id": "doing-header",
+                    "type": "column-header",
+                    "props": {
+                      "count": "3",
+                      "icon": "circle-dot",
+                      "title": "In progress"
+                    }
+                  },
+                  {
+                    "id": "doing-stack",
+                    "type": "column",
+                    "props": {
+                      "gap": "8px"
+                    },
+                    "children": [
+                      {
+                        "id": "card-t6",
+                        "type": "card",
+                        "props": {
+                          "gap": "8px",
+                          "padding": "12px"
+                        },
+                        "children": [
+                          {
+                            "id": "title-t6",
+                            "type": "text",
+                            "props": {
+                              "text": "Remember the window size",
+                              "weight": "medium"
+                            }
+                          },
+                          {
+                            "id": "meta-t6",
+                            "type": "row",
+                            "props": {
+                              "gap": "8px"
+                            },
+                            "children": [
+                              {
+                                "id": "label-t6",
+                                "type": "badge",
+                                "props": {
+                                  "text": "Feature",
+                                  "variant": "outline"
+                                }
+                              },
+                              {
+                                "id": "due-t6",
+                                "type": "text",
+                                "props": {
+                                  "muted": true,
+                                  "size": "xs",
+                                  "text": "11 Nov"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "card-t7",
+                        "type": "card",
+                        "props": {
+                          "gap": "8px",
+                          "padding": "12px"
+                        },
+                        "children": [
+                          {
+                            "id": "title-t7",
+                            "type": "text",
+                            "props": {
+                              "text": "Search is slow in big folders",
+                              "weight": "medium"
+                            }
+                          },
+                          {
+                            "id": "meta-t7",
+                            "type": "row",
+                            "props": {
+                              "gap": "8px"
+                            },
+                            "children": [
+                              {
+                                "id": "label-t7",
+                                "type": "badge",
+                                "props": {
+                                  "text": "Bug",
+                                  "variant": "destructive"
+                                }
+                              },
+                              {
+                                "id": "due-t7",
+                                "type": "text",
+                                "props": {
+                                  "muted": true,
+                                  "size": "xs",
+                                  "text": "9 Nov"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "card-t8",
+                        "type": "card",
+                        "props": {
+                          "gap": "8px",
+                          "padding": "12px"
+                        },
+                        "children": [
+                          {
+                            "id": "title-t8",
+                            "type": "text",
+                            "props": {
+                              "text": "Keyboard shortcuts page",
+                              "weight": "medium"
+                            }
+                          },
+                          {
+                            "id": "meta-t8",
+                            "type": "row",
+                            "props": {
+                              "gap": "8px"
+                            },
+                            "children": [
+                              {
+                                "id": "label-t8",
+                                "type": "badge",
+                                "props": {
+                                  "text": "Docs",
+                                  "variant": "outline"
+                                }
+                              },
+                              {
+                                "id": "due-t8",
+                                "type": "text",
+                                "props": {
+                                  "muted": true,
+                                  "size": "xs",
+                                  "text": "13 Nov"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "done-column",
+                "type": "card",
+                "props": {
+                  "gap": "10px",
+                  "padding": "12px"
+                },
+                "style": {
+                  "flex-basis": "0px",
+                  "flex-grow": "1",
+                  "min-width": "0px"
+                },
+                "motion": {
+                  "enter": {
+                    "preset": "fadeInUp",
+                    "duration": 0.3,
+                    "delay": 0.12
+                  }
+                },
+                "children": [
+                  {
+                    "id": "done-header",
+                    "type": "column-header",
+                    "props": {
+                      "count": "3",
+                      "icon": "circle-check",
+                      "title": "Finished"
+                    }
+                  },
+                  {
+                    "id": "done-stack",
+                    "type": "column",
+                    "props": {
+                      "gap": "8px"
+                    },
+                    "children": [
+                      {
+                        "id": "card-t9",
+                        "type": "card",
+                        "props": {
+                          "gap": "8px",
+                          "padding": "12px"
+                        },
+                        "children": [
+                          {
+                            "id": "title-t9",
+                            "type": "text",
+                            "props": {
+                              "text": "Choose a name for the beta",
+                              "weight": "medium"
+                            }
+                          },
+                          {
+                            "id": "meta-t9",
+                            "type": "row",
+                            "props": {
+                              "gap": "8px"
+                            },
+                            "children": [
+                              {
+                                "id": "label-t9",
+                                "type": "badge",
+                                "props": {
+                                  "text": "Design",
+                                  "variant": "secondary"
+                                }
+                              },
+                              {
+                                "id": "due-t9",
+                                "type": "text",
+                                "props": {
+                                  "muted": true,
+                                  "size": "xs",
+                                  "text": "3 Nov"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "card-t10",
+                        "type": "card",
+                        "props": {
+                          "gap": "8px",
+                          "padding": "12px"
+                        },
+                        "children": [
+                          {
+                            "id": "title-t10",
+                            "type": "text",
+                            "props": {
+                              "text": "Sign the macOS build",
+                              "weight": "medium"
+                            }
+                          },
+                          {
+                            "id": "meta-t10",
+                            "type": "row",
+                            "props": {
+                              "gap": "8px"
+                            },
+                            "children": [
+                              {
+                                "id": "label-t10",
+                                "type": "badge",
+                                "props": {
+                                  "text": "Feature",
+                                  "variant": "outline"
+                                }
+                              },
+                              {
+                                "id": "due-t10",
+                                "type": "text",
+                                "props": {
+                                  "muted": true,
+                                  "size": "xs",
+                                  "text": "4 Nov"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "card-t11",
+                        "type": "card",
+                        "props": {
+                          "gap": "8px",
+                          "padding": "12px"
+                        },
+                        "children": [
+                          {
+                            "id": "title-t11",
+                            "type": "text",
+                            "props": {
+                              "text": "Fix the blurry toolbar",
+                              "weight": "medium"
+                            }
+                          },
+                          {
+                            "id": "meta-t11",
+                            "type": "row",
+                            "props": {
+                              "gap": "8px"
+                            },
+                            "children": [
+                              {
+                                "id": "label-t11",
+                                "type": "badge",
+                                "props": {
+                                  "text": "Bug",
+                                  "variant": "destructive"
+                                }
+                              },
+                              {
+                                "id": "due-t11",
+                                "type": "text",
+                                "props": {
+                                  "muted": true,
+                                  "size": "xs",
+                                  "text": "5 Nov"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

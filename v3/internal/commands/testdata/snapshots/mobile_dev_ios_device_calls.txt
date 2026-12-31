@@ -1,0 +1,3 @@
+PlistBuddy -c Print :CFBundleIdentifier <stage>/Info.plist
+xcrun devicectl device install app --device DEV <stage>/app.app
+xcrun devicectl device process launch --device DEV --terminate-existing --console --environment-variables <json> com.example.ios --flag value

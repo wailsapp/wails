@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "320db077ea2d50b81ce0",
+  "sourceFile": "experimental/fluidui/reference/components/checkbox.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "ja",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "9a4632346963d7e188fd63da51ea5fc16d9b2274b4574bf371f7cbe50a15d61b",
+      "machineHash": "9a4632346963d7e188fd63da51ea5fc16d9b2274b4574bf371f7cbe50a15d61b",
+      "machineText": "例",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:03:37Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "151e8dddf0d8937adf5e521485eed355e1d04b566484d419a36e88e92a0e7ff0",
+      "machineHash": "151e8dddf0d8937adf5e521485eed355e1d04b566484d419a36e88e92a0e7ff0",
+      "machineText": "これは、上の画像を描画したコードです。`Element`を返すため、これを受け取るウィンドウツリー内の任意の場所に配置できます。",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:03:37Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:03:37Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "ddc50e6a352070ab133a9cb19162dc83d250c9135702a56ae85491654642dad0",
+      "targetHash": "ddc50e6a352070ab133a9cb19162dc83d250c9135702a56ae85491654642dad0",
+      "machineHash": "ddc50e6a352070ab133a9cb19162dc83d250c9135702a56ae85491654642dad0",
+      "machineText": "NewCheckbox",
+      "status": "machine-translated",
+      "sourcePreview": "NewCheckbox",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:03:37Z"
+    },
+    "b0005-heading-01": {
+      "sourceHash": "dacfbfbe3321fd89bbcb68a0af2aac925189ddcde6c9e5c4c4f339b9edcbf04e",
+      "targetHash": "dacfbfbe3321fd89bbcb68a0af2aac925189ddcde6c9e5c4c4f339b9edcbf04e",
+      "machineHash": "dacfbfbe3321fd89bbcb68a0af2aac925189ddcde6c9e5c4c4f339b9edcbf04e",
+      "machineText": "CheckboxProps",
+      "status": "machine-translated",
+      "sourcePreview": "CheckboxProps",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:03:37Z"
+    },
+    "b0006-text-01": {
+      "sourceHash": "380108d98d9e2993e1d3c2b55567e77f6f7ac5b22d4dacbfb078d1250a40affd",
+      "targetHash": "544d5385974bf507eec6348ce10b08fe25eee0295b69e14e4b4593563f59d810",
+      "machineHash": "544d5385974bf507eec6348ce10b08fe25eee0295b69e14e4b4593563f59d810",
+      "machineText": "このAPIをターミナルで確認するには、上記のいずれかの名前を指定して`go doc github.com/wailsapp/wails/v3/pkg/fluidui NewCheckbox`を実行します。",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewCheckbox`, w…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:03:37Z"
+    },
+    "fm-description": {
+      "sourceHash": "32e82c9c50dbfd85fda8c2632201e2405ad1dd33d2943374c2eb394430687be4",
+      "targetHash": "62d6f148ca0dcafc689281b7592f8b35a651b00eae2fa1007be525a43908ae6e",
+      "machineHash": "62d6f148ca0dcafc689281b7592f8b35a651b00eae2fa1007be525a43908ae6e",
+      "machineText": "チェックボックスは、オンまたはオフを選択するためのものです。子項目の一部だけが選択されている親項目では、不確定状態にすることもできます。",
+      "status": "machine-translated",
+      "sourcePreview": "A checkbox is an on or off choice. It can also be indeterminate, for a parent whose children are onl…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:03:37Z"
+    },
+    "fm-title": {
+      "sourceHash": "d103a1380b8c77c3335f5b246ef1716cfb0f303006739296030aeea7a9f88279",
+      "targetHash": "db082480b3366885a3982e2cec8d62224549549e1419df2bf2420abd1f738e7b",
+      "machineHash": "db082480b3366885a3982e2cec8d62224549549e1419df2bf2420abd1f738e7b",
+      "machineText": "チェックボックス",
+      "status": "machine-translated",
+      "sourcePreview": "Checkbox",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:03:37Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "13527b391093b3ea0c48c2063f7934acb50a4d8825764f69987668301ce55617",
+      "targetHash": "57a5fd0b4dc5d936ca5637e43508c9109ef2065089f52d19f19cfa9d4bd3f035",
+      "machineHash": "57a5fd0b4dc5d936ca5637e43508c9109ef2065089f52d19f19cfa9d4bd3f035",
+      "machineText": "ラベル付きの3つのチェックボックス。未選択の「利用規約に同意する」、選択済みの「製品ニュースを受け取る」、不確定状態を示す横線が入った「すべて選択」が、淡色表示された「続行」ボタンの上に並んでいる",
+      "status": "machine-translated",
+      "sourcePreview": "Three labelled checkboxes: Accept the terms and conditions unchecked, Send me product news checked, …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:03:37Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "13527b391093b3ea0c48c2063f7934acb50a4d8825764f69987668301ce55617",
+      "targetHash": "57a5fd0b4dc5d936ca5637e43508c9109ef2065089f52d19f19cfa9d4bd3f035",
+      "machineHash": "57a5fd0b4dc5d936ca5637e43508c9109ef2065089f52d19f19cfa9d4bd3f035",
+      "machineText": "ラベル付きの3つのチェックボックス。未選択の「利用規約に同意する」、選択済みの「製品ニュースを受け取る」、不確定状態を示す横線が入った「すべて選択」が、淡色表示された「続行」ボタンの上に並んでいる",
+      "status": "machine-translated",
+      "sourcePreview": "Three labelled checkboxes: Accept the terms and conditions unchecked, Send me product news checked, …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:03:37Z"
+    }
+  }
+}

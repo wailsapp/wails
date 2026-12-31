@@ -1,0 +1,17 @@
+{
+  "body": "{\"object\":6,\"method\":18}",
+  "headers": {
+    "X-Test": [
+      "1"
+    ],
+    "X-Wails-Window-Id": [
+      "2"
+    ],
+    "X-Wails-Window-Name": [
+      "second"
+    ]
+  },
+  "method": "POST",
+  "response is passed through": true,
+  "url": "wails://localhost/wails/runtime"
+}

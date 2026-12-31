@@ -5,11 +5,6 @@ slug: "guides/mcp-service"
 sourcePath: "guides/mcp-service.md"
 ---
 
-@note{type="caution" title="實驗性功能"}
-內建 MCP 伺服器仍屬實驗性質，API 可能會在未來版本中變更。
-
-@end
-
 Wails v3內建[模型情境協定](https://modelcontextprotocol.io)（MCP）伺服器，讓 LLM 代理程式（例如 Claude Code、IDE 助理或任何 MCP 用戶端）可以檢查、測試及操控**執行中**的 Wails 應用程式。
 
 若要自動化專案生命週期，請使用獨立的`wails3 mcp` CLI 伺服器。代理程式可透過該伺服器檢查及初始化專案、執行診斷、啟動建置及開發工作、產生繫結、執行具名的 Taskfile 工作，以及擷取有界限的工作輸出。CLI 伺服器預設僅限存取目前目錄，且不提供任意 Shell 命令執行功能。如需傳輸、驗證及工具的詳細資訊，請參閱[CLI MCP 文件](/guides/cli/#mcp)。
@@ -265,4 +260,4 @@ go run -tags mcp .
 
 ## 意見回饋
 
-內建 MCP 伺服器是一項實驗，其未來方向取決於您的回饋。如果您嘗試使用，我們很想知道您使用了哪些用戶端和工具、您的預期與實際發生的情況，以及讓代理程式操作您的應用程式是否有幫助——最有用的回報會明確說明實際執行了什麼。請前往[MCP 伺服器意見回饋討論](https://github.com/wailsapp/wails/discussions/5692)告訴我們。
+我們很期待收到您對內建 MCP 伺服器的意見回饋。如果您試用了它，請告訴我們您使用了哪些用戶端與工具、您的預期以及實際發生的情況，還有讓代理程式操作您的應用程式是否有幫助——最有價值的回報會明確說明您執行了哪些內容。請在[MCP 伺服器意見回饋討論](https://github.com/wailsapp/wails/discussions/5692)中告訴我們。

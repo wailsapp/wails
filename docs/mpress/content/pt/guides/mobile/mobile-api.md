@@ -5,11 +5,6 @@ slug: "guides/mobile/mobile-api"
 sourcePath: "guides/mobile/mobile-api.md"
 ---
 
-@note{type="caution" title="Recurso experimental"}
-O suporte a dispositivos móveis é experimental e pode mudar em versões futuras.
-
-@end
-
 Os recursos móveis nativos são disponibilizados de duas formas:
 
 - **Gerenciadores específicos de cada plataforma** — `application.IOS` (em arquivos `//go:build ios`) e `application.Android` (em arquivos `//go:build android`). Use-os para qualquer funcionalidade específica da plataforma. Consulte as referências do [iOS](/guides/mobile/ios/) e do [Android](/guides/mobile/android/) para ver a API completa de cada plataforma.

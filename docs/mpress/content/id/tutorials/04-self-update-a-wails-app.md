@@ -17,7 +17,7 @@ Kita akan menggunakan **GitHub Releases** sebagai sumber pemutakhiran karena gra
 
 @note{type="tip" title="Prasyarat"}
 - Go 1.26 atau yang lebih baru
-- CLI `wails3` telah terinstal (`go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0`)
+- CLI `wails3` telah terinstal (`go install github.com/wailsapp/wails/v3/cmd/wails3@latest`)
 - Repositori GitHub tempat Anda dapat mengunggah rilis
 - Pemahaman tentang [tutorial Layanan Kode QR](/tutorials/01-creating-a-service/) akan membantu, tetapi tidak diwajibkan
 

@@ -14,17 +14,18 @@ description: "Справочник по сгенерированным поля�
 | `android.comments` | `string` | нет |  | `"value"` | `ios,android` | Дополнительные комментарии к метаданным пакета. |
 | `android.company` | `string` | нет |  | `"value"` | `ios,android` | Название компании или организации. |
 | `android.display_name` | `string` | нет |  | `"Example App"` | `ios,android` | Название, отображаемое мобильной платформой. |
-| `android.icon` | `string` | нет |  | `"assets/appicon.png"` | `windows,darwin,linux,ios,android` | Принадлежащий пользователю файл значка с путём относительно проекта. |
-| `android.manifest` | `string` | нет |  | `"assets/manifest.xml"` | `windows,android` | Принадлежащий пользователю манифест платформы или пакета с путём относительно проекта. |
+| `android.formats` | `list(string)` | нет |  | `["nsis"]` | `windows,darwin,linux,ios,android` | Форматы артефактов, создаваемых для цели этого профиля или командой wails3 package для этой платформы. |
+| `android.icon` | `string` | нет |  | `"assets/appicon.png"` | `windows,darwin,linux,ios,android` | Пользовательский файл значка с путём относительно проекта. |
+| `android.manifest` | `string` | нет |  | `"assets/manifest.xml"` | `windows,android` | Принадлежащий пользователю манифест платформы или пакета, путь к которому указан относительно корня проекта. |
 | `android.minimum_sdk` | `integer` | нет |  | `24` | `android` | Минимальный поддерживаемый уровень Android SDK. |
-| `android.signing` | `object` | нет |  | `{}` |  | Настройки подписывания для платформы. |
+| `android.signing` | `object` | нет |  | `{}` |  | Параметры подписывания для платформы. |
 | `android.signing.certificate` | `string` | нет |  | `"signing/upload.jks"` |  | Файл хранилища ключей для подписывания Android с путём относительно проекта. |
 | `android.signing.credential` | `string` | нет |  | `"ANDROID_SIGNING_PASSWORD"` |  | Имя переменной окружения, содержащей пароль хранилища ключей; ни в коем случае не сам пароль. |
 | `android.signing.entitlements` | `string` | нет |  | `""` |  | Не используется операцией подписывания на этой платформе. |
 | `android.signing.identity` | `string` | нет |  | `"upload"` |  | Псевдоним ключа подписывания Android, если key_alias не указан. |
 | `android.signing.key_alias` | `string` | нет |  | `"upload"` |  | Псевдоним ключа подписывания Android. |
-| `android.signing.provisioning_profile` | `string` | нет |  | `""` |  | Не используется операцией подписывания на этой платформе. |
-| `android.signing.thumbprint` | `string` | нет |  | `""` |  | Не используется операцией подписывания на этой платформе. |
+| `android.signing.provisioning_profile` | `string` | нет |  | `""` |  | Не используется при подписывании для этой платформы. |
+| `android.signing.thumbprint` | `string` | нет |  | `""` |  | Не используется при подписывании для этой платформы. |
 | `android.signing.timestamp_server` | `string` | нет |  | `""` |  | Не используется операцией подписывания на этой платформе. |
 | `android.target_sdk` | `integer` | нет |  | `1` | `android` | Целевой уровень Android SDK для приложения. |
 | `android.version_code` | `integer` | нет |  | `1` | `android` | Монотонно возрастающий номер выпуска Android. |
@@ -35,16 +36,16 @@ description: "Справочник по сгенерированным поля�
 | `binaries["binary"].environment` | `map(string)` | нет |  | `{RELEASE: "true"}` |  | Переменные окружения, добавляемые для этой операции. |
 | `binaries["binary"].kind` | `string` | нет |  | `"value"` |  | Тип исполняемого файла: gui, cli или server; для вспомогательных программ по умолчанию используется cli. |
 | `binaries["binary"].ldflags` | `list(string)` | нет |  | `["-X example/build.version=1.0.0"]` |  | Дополнительные флаги компоновщика Go. |
-| `binaries["binary"].package` | `string` | нет |  | `"value"` |  | Каталог с путём относительно проекта, содержащий один пакет Go main. |
+| `binaries["binary"].package` | `string` | нет |  | `"value"` |  | Каталог относительно корня проекта, содержащий один основной пакет Go. |
 | `binaries["binary"].tags` | `list(string)` | нет |  | `["value"]` |  | Дополнительные теги сборки Go. |
 | `binaries["binary"].upx_level` | `integer` | нет |  | `1` |  | Необязательный уровень сжатия UPX: 0 отключает сжатие, допустимы значения от 1 до 9; сжатие пропускается в macOS и при разработке. |
 | `build` | `object` | нет |  | `{}` |  | Настройки нативной производственной сборки. |
 | `build.compiler_flags` | `list(string)` | нет | `[]` | `["all=-l"]` |  | Дополнительные флаги компилятора Go. |
-| `build.environment` | `map(string)` | нет | `{}` | `{RELEASE: "true"}` |  | Переменные окружения, добавляемые для этой операции. |
+| `build.environment` | `map(string)` | нет | `{}` | `{RELEASE: "true"}` |  | Переменные среды, добавляемые для этой операции. |
 | `build.garble_args` | `list(string)` | нет | `[]` | `["-literals"]` |  | Дополнительные аргументы, передаваемые garble. |
 | `build.ldflags` | `list(string)` | нет | `[]` | `["-X example/build.version=1.0.0"]` |  | Дополнительные флаги компоновщика Go. |
 | `build.obfuscated` | `boolean` | нет | `false` | `false` |  | Обфускация кода Go с помощью garble. |
-| `build.output` | `string` | нет | `bin` | `"bin"` |  | Каталог вывода относительно корня проекта. |
+| `build.output` | `string` | нет | `bin` | `"bin"` |  | Каталог выходных данных с путём относительно проекта. |
 | `build.strip` | `boolean` | нет | `true` | `true` |  | Удаление отладочной информации из производственных исполняемых файлов. |
 | `build.tags` | `list(string)` | нет | `[]` | `[]` |  | Дополнительные теги сборки Go. |
 | `build.trim_path` | `boolean` | нет | `true` | `true` |  | Удаление путей локальной файловой системы из производственных исполняемых файлов. |
@@ -54,9 +55,10 @@ description: "Справочник по сгенерированным поля�
 | `darwin.build_number` | `integer` | нет |  | `1` | `windows,darwin,linux,ios` | Номер сборки для платформы. |
 | `darwin.capabilities` | `list(string)` | нет |  | `["internetClient"]` | `windows,darwin,linux,ios` | Нативные возможности платформы, запрашиваемые приложением. |
 | `darwin.cf_bundle_icon_name` | `string` | нет |  | `"AppIcon"` | `darwin,ios` | Имя набора значков в каталоге ресурсов Apple. |
-| `darwin.icon` | `string` | нет |  | `"assets/appicon.png"` | `windows,darwin,linux,ios,android` | Предоставляемый пользователем файл значка с путём относительно корня проекта. |
+| `darwin.formats` | `list(string)` | нет |  | `["nsis"]` | `windows,darwin,linux,ios,android` | Форматы артефактов, создаваемых для цели этого профиля или командой wails3 package для этой платформы. |
+| `darwin.icon` | `string` | нет |  | `"assets/appicon.png"` | `windows,darwin,linux,ios,android` | Принадлежащий пользователю файл значка, путь к которому указан относительно корня проекта. |
 | `darwin.identifier` | `string` | нет |  | `"com.example.app"` | `windows,darwin,linux` | Идентификатор приложения в формате обратного доменного имени. |
-| `darwin.info_plist` | `string` | нет |  | `"assets/Info.plist"` | `darwin,ios` | Предоставляемый пользователем файл Apple Info.plist. |
+| `darwin.info_plist` | `string` | нет |  | `"assets/Info.plist"` | `darwin,ios` | Принадлежащий пользователю файл Apple Info.plist. |
 | `darwin.microphone_usage_description` | `string` | нет |  | `"value"` | `darwin` | Текст запроса разрешения на использование микрофона в macOS; создаёт право на аудиоввод, если не настроен предоставляемый пользователем файл прав. |
 | `darwin.minimum_version` | `string` | нет |  | `"12.0"` | `windows,darwin,linux,ios` | Минимальная поддерживаемая версия операционной системы. |
 | `darwin.notarization` | `object` | нет |  | `{}` | `darwin` | Настройки нотариального заверения macOS. |
@@ -65,17 +67,17 @@ description: "Справочник по сгенерированным поля�
 | `darwin.notarization.issuer_id` | `string` | нет |  | `"00000000-0000-0000-0000-000000000000"` |  | Идентификатор издателя команды App Store Connect для нотариального заверения через API. |
 | `darwin.notarization.key_id` | `string` | нет |  | `"ABCDEFGHIJ"` |  | Идентификатор API-ключа команды App Store Connect, соответствующий api_key. |
 | `darwin.product_name` | `string` | нет |  | `"value"` | `windows,darwin,linux` | Понятное пользователю название продукта. |
-| `darwin.signing` | `object` | нет |  | `{}` |  | Настройки подписывания для платформы. |
+| `darwin.signing` | `object` | нет |  | `{}` |  | Параметры подписывания для платформы. |
 | `darwin.signing.certificate` | `string` | нет |  | `"signing/developer-id.p12"` |  | Экспортированный идентификатор PKCS#12 с путём относительно проекта для переносимого подписывания средствами Go; не указывайте, чтобы использовать идентификатор из связки ключей macOS или специальную подпись. |
 | `darwin.signing.credential` | `string` | нет |  | `"APPLE_SIGNING_PASSWORD"` |  | Имя переменной окружения, содержащей пароль экспортированного идентификатора PKCS#12; никогда не указывайте здесь сам пароль. |
-| `darwin.signing.entitlements` | `string` | нет |  | `"signing/entitlements.plist"` |  | Файл прав Apple с путём относительно корня проекта. |
+| `darwin.signing.entitlements` | `string` | нет |  | `"signing/entitlements.plist"` |  | Файл Apple entitlements с путём относительно проекта. |
 | `darwin.signing.identity` | `string` | нет |  | `"Developer ID Application: Example"` |  | Идентификатор подписи кода macOS из связки ключей; укажите - для переносимого специального подписывания либо настройте экспортированный сертификат. |
-| `darwin.signing.key_alias` | `string` | нет |  | `""` |  | Не используется при подписывании на этой платформе. |
+| `darwin.signing.key_alias` | `string` | нет |  | `""` |  | Не используется при подписывании для этой платформы. |
 | `darwin.signing.provisioning_profile` | `string` | нет |  | `""` |  | Не используется при подписывании на этой платформе. |
 | `darwin.signing.thumbprint` | `string` | нет |  | `""` |  | Не используется при подписывании для этой платформы. |
 | `darwin.signing.timestamp_server` | `string` | нет |  | `"https://timestamp.example.com"` |  | URL-адрес службы меток времени RFC 3161 для переносимого подписывания сертификатом; обязателен для подписей сертификатом, подлежащих нотариальному заверению. |
-| `dev` | `object` | нет |  | `{}` |  | Настройки сборки для разработки и средства отслеживания изменений. |
-| `dev.args` | `list(string)` | нет |  | `["value"]` |  | Аргументы приложения для разработки, передаваемые без подстановок командной оболочки; поддерживаются в настольных системах и iOS. Для Android требуется пустой список. |
+| `dev` | `object` | нет |  | `{}` |  | Настройки сборки для разработки и отслеживания изменений. |
+| `dev.args` | `list(string)` | нет |  | `["value"]` |  | Аргументы приложения для разработки, передаваемые без подстановок оболочки; поддерживаются на настольных платформах и iOS. Для Android требуется пустой список. |
 | `dev.debounce_ms` | `integer` | нет | `250` | `250` |  | Задержка для объединения изменений файлов во время разработки. |
 | `dev.exclude` | `list(string)` | нет | `[".git",".wails","bin","node_modules","frontend/dist"]` | `["node_modules"]` |  | Шаблоны исключений средства отслеживания изменений при разработке. |
 | `dev.grace_period_ms` | `integer` | нет | `1500` | `1500` |  | Время, отведённое процессу разработки для корректного завершения. |
@@ -84,19 +86,19 @@ description: "Справочник по сгенерированным поля�
 | `dev.use_git_ignore` | `boolean` | нет | `true` | `true` |  | Применение правил .gitignore к средству отслеживания изменений при разработке. |
 | `dev.watch` | `list(string)` | нет | `["**/*.go","wails.yaml"]` | `["**/*.go", "wails.yaml"]` |  | Шаблоны включения файлов для отслеживания изменений при разработке. |
 | `file_associations` | `map(object)` | нет |  | `{}` |  | Именованные регистрации ассоциаций файлов. |
-| `file_associations["association"].description` | `string` | нет |  | `"value"` |  | Удобочитаемое описание. |
+| `file_associations["association"].description` | `string` | нет |  | `"value"` |  | Понятное пользователю описание. |
 | `file_associations["association"].extensions` | `list(string)` | да |  | `["example"]` |  | Расширения файлов, обрабатываемые приложением. |
 | `file_associations["association"].icon` | `string` | нет |  | `"assets/appicon.png"` |  | Пользовательский файл значка с путём относительно проекта. |
 | `file_associations["association"].mime_type` | `string` | нет |  | `"application/x-example"` |  | Тип MIME, зарегистрированный для ассоциации файлов. |
 | `file_associations["association"].name` | `string` | нет |  | `"value"` |  | Стабильное имя проекта или регистрации. |
-| `file_associations["association"].platforms` | `list(string)` | нет |  | `["windows", "darwin", "linux"]` |  | Платформы, для которых применяется эта регистрация. |
+| `file_associations["association"].platforms` | `list(string)` | нет |  | `["windows", "darwin", "linux"]` |  | Платформы, к которым применяется эта регистрация. |
 | `file_associations["association"].role` | `string` | нет |  | `"editor"` |  | Роль приложения для ассоциации файлов. |
 | `frontend` | `object` | нет |  | `{}` |  | Настройки команд, выходных данных и привязок фронтенда. |
 | `frontend.bindings` | `object` | нет |  | `{}` |  | Настройки генерируемых привязок фронтенда. |
 | `frontend.bindings.index_filename` | `string` | нет | `index` | `"index"` |  | Базовое имя файла для генерируемых экспортов привязок. |
 | `frontend.bindings.interfaces` | `boolean` | нет | `true` | `true` |  | Генерировать интерфейсы TypeScript вместо классов там, где это поддерживается. |
 | `frontend.bindings.models_filename` | `string` | нет | `models` | `"models"` |  | Базовое имя файла для генерируемых моделей привязок. |
-| `frontend.bindings.output` | `string` | нет | `bindings` | `"bindings"` |  | Каталог выходных данных с путём относительно проекта. |
+| `frontend.bindings.output` | `string` | нет | `bindings` | `"bindings"` |  | Каталог вывода относительно корня проекта. |
 | `frontend.bindings.time_type` | `string` | нет | `string` | `"string"` |  | Представление значений времени Go в TypeScript. |
 | `frontend.bindings.typescript` | `boolean` | нет | `true` | `true` |  | Генерировать привязки TypeScript. |
 | `frontend.build` | `list(string)` | нет | `["npm","run","build"]` | `["npm","run","build"]` |  | Команда и аргументы производственной сборки фронтенда. |
@@ -119,50 +121,56 @@ description: "Справочник по сгенерированным поля�
 | `ios.bundle_id` | `string` | нет |  | `"com.example.app"` | `ios` | Идентификатор пакета iOS. |
 | `ios.capabilities` | `list(string)` | нет |  | `["internetClient"]` | `windows,darwin,linux,ios` | Нативные возможности платформы, запрашиваемые приложением. |
 | `ios.cf_bundle_icon_name` | `string` | нет |  | `"AppIcon"` | `darwin,ios` | Имя набора значков в каталоге ресурсов Apple. |
-| `ios.comments` | `string` | нет |  | `"value"` | `ios,android` | Дополнительные комментарии к метаданным пакета. |
+| `ios.comments` | `string` | нет |  | `"value"` | `ios,android` | Дополнительные комментарии в метаданных пакета. |
 | `ios.company` | `string` | нет |  | `"value"` | `ios,android` | Название компании или организации. |
 | `ios.display_name` | `string` | нет |  | `"Example App"` | `ios,android` | Имя, отображаемое мобильной платформой. |
+| `ios.formats` | `list(string)` | нет |  | `["nsis"]` | `windows,darwin,linux,ios,android` | Форматы артефактов, создаваемых для цели этого профиля или командой wails3 package для этой платформы. |
 | `ios.icon` | `string` | нет |  | `"assets/appicon.png"` | `windows,darwin,linux,ios,android` | Принадлежащий пользователю файл значка с путём относительно проекта. |
-| `ios.info_plist` | `string` | нет |  | `"assets/Info.plist"` | `darwin,ios` | Принадлежащий пользователю файл Apple Info.plist. |
+| `ios.info_plist` | `string` | нет |  | `"assets/Info.plist"` | `darwin,ios` | Предоставляемый пользователем файл Apple Info.plist. |
 | `ios.minimum_version` | `string` | нет |  | `"12.0"` | `windows,darwin,linux,ios` | Минимальная поддерживаемая версия операционной системы. |
-| `ios.signing` | `object` | нет |  | `{}` |  | Параметры подписывания для платформы. |
-| `ios.signing.certificate` | `string` | нет |  | `""` |  | Не используется при подписывании для этой платформы. |
-| `ios.signing.credential` | `string` | нет |  | `""` |  | Не используется при подписывании для этой платформы. |
-| `ios.signing.entitlements` | `string` | нет |  | `"signing/entitlements.plist"` |  | Файл Apple entitlements с путём относительно проекта. |
+| `ios.signing` | `object` | нет |  | `{}` |  | Настройки подписывания для платформы. |
+| `ios.signing.certificate` | `string` | нет |  | `""` |  | Не используется операцией подписывания на этой платформе. |
+| `ios.signing.credential` | `string` | нет |  | `""` |  | Не используется при подписывании на этой платформе. |
+| `ios.signing.entitlements` | `string` | нет |  | `"signing/entitlements.plist"` |  | Файл прав Apple с путём относительно корня проекта. |
 | `ios.signing.identity` | `string` | нет |  | `"Apple Development: Example"` |  | Идентификатор подписи кода Apple из связки ключей macOS. |
-| `ios.signing.key_alias` | `string` | нет |  | `""` |  | Не используется при подписывании для этой платформы. |
+| `ios.signing.key_alias` | `string` | нет |  | `""` |  | Не используется при подписывании на этой платформе. |
 | `ios.signing.provisioning_profile` | `string` | нет |  | `"signing/app.mobileprovision"` |  | Профиль подготовки Apple с путём относительно проекта. |
-| `ios.signing.thumbprint` | `string` | нет |  | `""` |  | Не используется при подписывании на этой платформе. |
-| `ios.signing.timestamp_server` | `string` | нет |  | `""` |  | Не используется при подписывании на этой платформе. |
+| `ios.signing.thumbprint` | `string` | нет |  | `""` |  | Не используется при подписывании для этой платформы. |
+| `ios.signing.timestamp_server` | `string` | нет |  | `""` |  | Не используется операцией подписывания на этой платформе. |
 | `linux` | `object` | нет |  | `{}` |  | Параметры платформы Linux. |
 | `linux.build_number` | `integer` | нет |  | `1` | `windows,darwin,linux,ios` | Номер сборки для платформы. |
 | `linux.capabilities` | `list(string)` | нет |  | `["internetClient"]` | `windows,darwin,linux,ios` | Нативные возможности платформы, запрашиваемые приложением. |
-| `linux.desktop_entry` | `string` | нет |  | `"assets/app.desktop"` | `linux` | Принадлежащий пользователю файл desktop entry для Linux. |
-| `linux.icon` | `string` | нет |  | `"assets/appicon.png"` | `windows,darwin,linux,ios,android` | Пользовательский файл значка с путём относительно проекта. |
+| `linux.desktop_entry` | `string` | нет |  | `"assets/app.desktop"` | `linux` | Пользовательский файл элемента рабочего стола Linux. |
+| `linux.formats` | `list(string)` | нет |  | `["nsis"]` | `windows,darwin,linux,ios,android` | Форматы артефактов, создаваемых для цели этого профиля или командой wails3 package для этой платформы. |
+| `linux.icon` | `string` | нет |  | `"assets/appicon.png"` | `windows,darwin,linux,ios,android` | Принадлежащий пользователю файл значка с путём относительно проекта. |
 | `linux.identifier` | `string` | нет |  | `"com.example.app"` | `windows,darwin,linux` | Идентификатор приложения в формате обратного доменного имени. |
 | `linux.minimum_version` | `string` | нет |  | `"12.0"` | `windows,darwin,linux,ios` | Минимальная поддерживаемая версия операционной системы. |
 | `linux.product_name` | `string` | нет |  | `"value"` | `windows,darwin,linux` | Удобочитаемое название продукта. |
 | `linux.signing` | `object` | нет |  | `{}` |  | Параметры подписывания для платформы. |
 | `linux.signing.certificate` | `string` | нет |  | `"signing/private-key.asc"` |  | Экспортированный файл закрытого ключа OpenPGP в текстовом или двоичном формате для нативного подписывания DEB, RPM или Arch. Если указать только идентификатор ключа GnuPG, для DEB/RPM сохранится внешний инструмент подписывания. |
 | `linux.signing.credential` | `string` | нет |  | `"LINUX_SIGNING_PASSPHRASE"` |  | Необязательная переменная окружения, содержащая парольную фразу экспортированного закрытого ключа; не указывайте для незашифрованного ключа. |
-| `linux.signing.entitlements` | `string` | нет |  | `""` |  | Не используется при подписывании для этой платформы. |
+| `linux.signing.entitlements` | `string` | нет |  | `""` |  | Не используется при подписывании на этой платформе. |
 | `linux.signing.identity` | `string` | нет |  | `"builder"` |  | Роль для подписывания DEB; по умолчанию — builder. Не используется средством создания отделённой подписи Arch. |
-| `linux.signing.key_alias` | `string` | нет |  | `""` |  | Не используется при подписывании для этой платформы. |
+| `linux.signing.key_alias` | `string` | нет |  | `""` |  | Не используется при подписывании на этой платформе. |
 | `linux.signing.provisioning_profile` | `string` | нет |  | `""` |  | Не используется при подписывании на этой платформе. |
 | `linux.signing.thumbprint` | `string` | нет |  | `""` |  | Не используется при подписывании для этой платформы. |
-| `linux.signing.timestamp_server` | `string` | нет |  | `""` |  | Не используется при подписывании на этой платформе. |
+| `linux.signing.timestamp_server` | `string` | нет |  | `""` |  | Не используется при подписывании для этой платформы. |
 | `packages` | `map(object)` | нет |  | `{}` |  | Именованные параметры форматов пакетов. |
 | `packages["format"].background` | `string` | нет |  | `"assets/dmg-background.png"` | `dmg` | Принадлежащее пользователю фоновое изображение DMG. |
 | `packages["format"].categories` | `list(string)` | нет |  | `["Development"]` | `appimage` | Категории меню рабочего стола. |
 | `packages["format"].checksum` | `boolean` | нет |  | `true` | `appimage` | Публиковать контрольную сумму SHA-256 вместе с AppImage. |
+| `packages["format"].compression` | `string` | нет |  | `"lzma"` | `nsis` | Сжатие NSIS: zlib, bzip2 или lzma. По умолчанию используется zlib — собственное значение по умолчанию в NSIS. |
 | `packages["format"].defines` | `map(string)` | нет |  | `{KEY: value}` | `nsis` | Пользовательские определения препроцессора NSIS, задаваемые буквально; имена, принадлежащие Wails, зарезервированы. |
 | `packages["format"].dependencies` | `list(string)` | нет |  | `["libgtk-4-1"]` | `deb,rpm,archlinux,void` | Зависимости нативного пакета. |
-| `packages["format"].desktop_entry` | `string` | нет |  | `"assets/app.desktop"` | `appimage` | Пользовательский файл элемента рабочего стола Linux. |
+| `packages["format"].desktop_entry` | `string` | нет |  | `"assets/app.desktop"` | `appimage` | Принадлежащий пользователю файл desktop entry для Linux. |
 | `packages["format"].file_icon` | `string` | нет |  | `"assets/file.icns"` | `dmg` | Пользовательский файл значка DMG. |
 | `packages["format"].files` | `map(string)` | нет |  | `{License.pdf: LICENSE.pdf}` | `dmg` | Пользовательские файлы, копируемые в DMG; ключом служит имя файла в месте назначения. |
 | `packages["format"].gtk_version` | `integer` | нет |  | `1` | `appimage` | Профиль среды выполнения GTK: 3 или 4. По умолчанию определяется тегами сборки исполняемого файла с графическим интерфейсом, включая вспомогательные исполняемые файлы; импортированные библиотеки CGo должны использовать тот же профиль. |
-| `packages["format"].icon` | `string` | нет |  | `"assets/appicon.png"` | `appimage` | Пользовательский файл значка с путём относительно проекта. |
+| `packages["format"].icon` | `string` | нет |  | `"assets/appicon.png"` | `appimage` | Принадлежащий пользователю файл значка с путём относительно проекта. |
+| `packages["format"].install_directory` | `string` | нет |  | `"Acme\\Notes"` | `nsis` | Папка установки NSIS по умолчанию: в Program Files или в пользовательской папке Programs в зависимости от install_scope. |
 | `packages["format"].install_scope` | `string` | нет |  | `"user"` | `nsis` | Область установки NSIS. |
+| `packages["format"].language` | `string` | нет |  | `"Welsh"` | `nsis` | Язык установщика NSIS: имя одного из языковых файлов NSIS. |
+| `packages["format"].license` | `string` | нет |  | `"build/windows/eula.txt"` | `nsis` | Файл лицензии .txt или .rtf с путём относительно проекта, которую установщик NSIS предлагает пользователям принять. |
 | `packages["format"].maintainer` | `string` | нет |  | `"Example <release@example.com>"` | `deb,rpm,archlinux,void` | Сопровождающий нативного пакета Linux. |
 | `packages["format"].manifest` | `string` | нет |  | `"assets/manifest.xml"` | `msix` | Пользовательский манифест платформы или пакета с путём относительно проекта. |
 | `packages["format"].post_install` | `string` | нет |  | `"packaging/postinstall.sh"` | `deb,rpm,archlinux,void` | Сценарий Linux, выполняемый после установки, с путём относительно проекта. |
@@ -173,31 +181,34 @@ description: "Справочник по сгенерированным поля�
 | `packages["format"].runtime_path` | `string` | нет |  | `"value"` | `appimage` | ELF-файл среды выполнения AppImage типа 2 для целевой платформы с путём относительно проекта; по умолчанию загружается закреплённая версия среды выполнения для целевой платформы с проверкой контрольной суммы. |
 | `packages["format"].runtime_root` | `string` | нет |  | `"value"` | `appimage` | Корневая файловая система целевой платформы Linux с путём относительно проекта, содержащая библиотеки GTK/WebKit и скомпилированные кэши ресурсов; по умолчанию используется корневая файловая система хоста Linux. |
 | `packages["format"].section` | `string` | нет |  | `"utils"` | `deb,rpm,archlinux,void` | Раздел репозитория пакетов Linux. |
+| `packages["format"].shortcuts` | `string` | нет |  | `"start_menu"` | `nsis` | Ярлыки NSIS: both, start_menu, desktop или none. По умолчанию — both. |
 | `packages["format"].template` | `string` | нет |  | `"packaging/package.tmpl"` | `nsis,dmg,deb,rpm,archlinux` | Полная замена шаблона пакета пользовательским шаблоном. |
 | `packages["format"].update_info` | `string` | нет |  | `"value"` | `appimage` | Строка сведений об обновлении AppImage; средствами Go создаётся соответствующий сопутствующий файл zsync. |
 | `packages["format"].volume_icon` | `string` | нет |  | `"assets/volume.icns"` | `dmg` | Пользовательский значок тома DMG. |
+| `packages["format"].webview2` | `string` | нет |  | `"skip"` | `nsis` | Обработка WebView2 в NSIS: install устанавливает среду выполнения, если она отсутствует, а skip не включает её. По умолчанию — install. В нативном проекте веб-представление отсутствует. |
 | `packages["format"].window_height` | `integer` | нет |  | `1` | `dmg` | Высота окна Finder для DMG в пикселях. |
 | `packages["format"].window_width` | `integer` | нет |  | `1` | `dmg` | Ширина окна Finder для DMG в пикселях. |
 | `profiles` | `map(object)` | нет |  | `{}` |  | Именованные профили производственной сборки. |
-| `profiles["profile"].targets` | `map(object)` | да |  | `{}` |  | Именованные переопределения для целевых платформ. |
+| `profiles["profile"].targets` | `map(object)` | да |  | `{}` |  | Именованные переопределения целевых платформ. |
 | `profiles["profile"].targets["target"].destination` | `string` | нет |  | `"device"` |  | Целевое устройство мобильной сборки. |
-| `profiles["profile"].targets["target"].formats` | `list(string)` | нет |  | `["nsis"]` |  | Форматы артефактов, создаваемых для целевой платформы этого профиля. |
+| `profiles["profile"].targets["target"].formats` | `list(string)` | нет |  | `["nsis"]` |  | Форматы артефактов, создаваемых для цели этого профиля или командой wails3 package для этой платформы. |
 | `profiles["profile"].targets["target"].notarize` | `boolean` | нет |  | `true` |  | Нотаризовать созданный артефакт. |
 | `profiles["profile"].targets["target"].sign` | `boolean` | нет |  | `true` |  | Подписать созданный артефакт. |
 | `project` | `object` | да |  | `{}` |  | Идентификационные данные и метаданные проекта. |
 | `project.binary_name` | `string` | нет | `$project.name.slug` | `"my-app"` |  | Базовое имя нативного исполняемого файла. |
 | `project.build_number` | `integer` | нет | `1` | `1` |  | Номер сборки для платформы. |
-| `project.comments` | `string` | нет |  | `"value"` |  | Дополнительные комментарии в метаданных пакета. |
+| `project.comments` | `string` | нет |  | `"value"` |  | Дополнительные комментарии к метаданным пакета. |
 | `project.commit_symbol` | `string` | нет |  | `"value"` |  | Полностью квалифицированная строковая переменная Go, в которую через флаги компоновщика передаётся Git-ревизия приложения. |
 | `project.company` | `string` | нет |  | `"value"` |  | Название компании или организации. |
 | `project.copyright` | `string` | нет |  | `"value"` |  | Уведомление об авторских правах, встроенное в артефакты. |
-| `project.description` | `string` | нет |  | `"value"` |  | Понятное пользователю описание. |
-| `project.icon` | `string` | нет |  | `"assets/appicon.png"` |  | Принадлежащий пользователю файл значка с путём относительно проекта. |
+| `project.description` | `string` | нет |  | `"value"` |  | Удобочитаемое описание. |
+| `project.icon` | `string` | нет |  | `"assets/appicon.png"` |  | Пользовательский файл значка с путём относительно проекта. |
 | `project.identifier` | `string` | да |  | `"com.example.app"` |  | Идентификатор приложения в формате обратного доменного имени. |
 | `project.kind` | `string` | нет | `gui` | `"gui"` |  | Тип исполняемого файла: gui, cli или server; для вспомогательных программ по умолчанию используется cli. |
 | `project.name` | `string` | да |  | `"value"` |  | Стабильное имя проекта или регистрации. |
-| `project.package` | `string` | нет | `.` | `"."` |  | Каталог относительно корня проекта, содержащий один основной пакет Go. |
-| `project.product_name` | `string` | да |  | `"value"` |  | Понятное пользователю название продукта. |
+| `project.native` | `boolean` | нет | `false` | `false` |  | Приложение отрисовывается инструментарием Wails и не имеет веб-интерфейса. Поэтому Wake не требует явного включения, генерирует представления и подписывает приложение macOS специальной подписью ad hoc. |
+| `project.package` | `string` | нет | `.` | `"."` |  | Каталог с путём относительно проекта, содержащий один пакет Go main. |
+| `project.product_name` | `string` | да |  | `"value"` |  | Удобочитаемое название продукта. |
 | `project.supported_platforms` | `list(string)` | нет |  | `["linux"]` |  | Платформы, поддерживаемые этим проектом; пустое значение разрешает все платформы. |
 | `project.upx_level` | `integer` | нет | `0` | `0` |  | Необязательный уровень сжатия UPX: 0 — отключено, либо от 1 до 9; сжатие пропускается в macOS и при разработке. |
 | `project.version` | `string` | нет |  | `"value"` |  | Версия манифеста или приложения. |
@@ -205,17 +216,17 @@ description: "Справочник по сгенерированным поля�
 | `project.version_symbol` | `string` | нет |  | `"value"` |  | Статическое объявление строки Go, используемое вместо литерального значения версии проекта. |
 | `protocols` | `map(object)` | нет |  | `{}` |  | Именованные регистрации пользовательских протоколов. |
 | `protocols["scheme"].description` | `string` | нет |  | `"value"` |  | Понятное человеку описание. |
-| `protocols["scheme"].platforms` | `list(string)` | нет |  | `["windows", "darwin", "linux"]` |  | Платформы, к которым применяется эта регистрация. |
+| `protocols["scheme"].platforms` | `list(string)` | нет |  | `["windows", "darwin", "linux"]` |  | Платформы, для которых применяется эта регистрация. |
 | `run` | `object` | нет |  | `{}` |  | Параметры запуска приложения по умолчанию. |
 | `run.args` | `list(string)` | нет |  | `["value"]` |  | Аргументы приложения, передаваемые без подстановок командной оболочки. |
 | `run.environment` | `map(string)` | нет |  | `{RELEASE: "true"}` |  | Переменные среды, добавляемые для этой операции. |
 | `run.tags` | `list(string)` | нет |  | `["value"]` |  | Дополнительные теги сборки Go. |
-| `targets` | `map(object)` | нет |  | `{}` |  | Именованные переопределения целевых платформ. |
+| `targets` | `map(object)` | нет |  | `{}` |  | Именованные переопределения для целевых платформ. |
 | `targets["target"].build_number` | `integer` | нет |  | `1` |  | Номер сборки для платформы. |
 | `targets["target"].compiler_flags` | `list(string)` | нет |  | `["all=-l"]` |  | Дополнительные флаги компилятора Go. |
-| `targets["target"].dev` | `object` | нет |  | `{}` |  | Настройки сборки для разработки и отслеживания изменений. |
-| `targets["target"].dev.args` | `list(string)` | нет |  | `["value"]` |  | Аргументы приложения для разработки, передаваемые без подстановок оболочки; поддерживаются на настольных платформах и iOS. Для Android требуется пустой список. |
-| `targets["target"].environment` | `map(string)` | нет |  | `{RELEASE: "true"}` |  | Переменные среды, добавляемые для этой операции. |
+| `targets["target"].dev` | `object` | нет |  | `{}` |  | Настройки сборки для разработки и средства отслеживания изменений. |
+| `targets["target"].dev.args` | `list(string)` | нет |  | `["value"]` |  | Аргументы приложения для разработки, передаваемые без подстановок командной оболочки; поддерживаются в настольных системах и iOS. Для Android требуется пустой список. |
+| `targets["target"].environment` | `map(string)` | нет |  | `{RELEASE: "true"}` |  | Переменные окружения, добавляемые для этой операции. |
 | `targets["target"].garble_args` | `list(string)` | нет |  | `["-literals"]` |  | Дополнительные аргументы, передаваемые garble. |
 | `targets["target"].ldflags` | `list(string)` | нет |  | `["-X example/build.version=1.0.0"]` |  | Дополнительные флаги компоновщика Go. |
 | `targets["target"].minimum_version` | `string` | нет |  | `"12.0"` |  | Минимальная поддерживаемая версия операционной системы. |
@@ -230,18 +241,19 @@ description: "Справочник по сгенерированным поля�
 | `windows` | `object` | нет |  | `{}` |  | Настройки платформы Windows. |
 | `windows.build_number` | `integer` | нет |  | `1` | `windows,darwin,linux,ios` | Номер сборки для платформы. |
 | `windows.capabilities` | `list(string)` | нет |  | `["internetClient"]` | `windows,darwin,linux,ios` | Нативные возможности платформы, запрашиваемые приложением. |
-| `windows.icon` | `string` | нет |  | `"assets/appicon.png"` | `windows,darwin,linux,ios,android` | Принадлежащий пользователю файл значка, путь к которому указан относительно корня проекта. |
+| `windows.formats` | `list(string)` | нет |  | `["nsis"]` | `windows,darwin,linux,ios,android` | Форматы артефактов, создаваемых для цели этого профиля или командой wails3 package для этой платформы. |
+| `windows.icon` | `string` | нет |  | `"assets/appicon.png"` | `windows,darwin,linux,ios,android` | Предоставляемый пользователем файл значка с путём относительно корня проекта. |
 | `windows.identifier` | `string` | нет |  | `"com.example.app"` | `windows,darwin,linux` | Идентификатор приложения в формате обратного доменного имени. |
-| `windows.manifest` | `string` | нет |  | `"assets/manifest.xml"` | `windows,android` | Принадлежащий пользователю манифест платформы или пакета, путь к которому указан относительно корня проекта. |
+| `windows.manifest` | `string` | нет |  | `"assets/manifest.xml"` | `windows,android` | Принадлежащий пользователю манифест платформы или пакета с путём относительно проекта. |
 | `windows.minimum_version` | `string` | нет |  | `"12.0"` | `windows,darwin,linux,ios` | Минимальная поддерживаемая версия операционной системы. |
-| `windows.product_name` | `string` | нет |  | `"value"` | `windows,darwin,linux` | Удобочитаемое название продукта. |
+| `windows.product_name` | `string` | нет |  | `"value"` | `windows,darwin,linux` | Понятное пользователю название продукта. |
 | `windows.publisher` | `string` | нет |  | `"CN=Example"` | `windows` | Идентификатор издателя пакета Windows. |
-| `windows.signing` | `object` | нет |  | `{}` |  | Параметры подписывания для платформы. |
+| `windows.signing` | `object` | нет |  | `{}` |  | Настройки подписывания для платформы. |
 | `windows.signing.certificate` | `string` | нет |  | `"signing/windows.pfx"` |  | Экспортированный идентификатор RSA PFX с путём относительно проекта для переносимого подписывания PE/MSIX на любом настольном хосте. Поддерживаются AES/PBKDF2 и 3DES; экспортированные сертификаты с RC2 обрабатывает нативный Windows SignTool. В качестве альтернативы настройте отпечаток. |
 | `windows.signing.credential` | `string` | нет |  | `"WINDOWS_SIGNING_PASSWORD"` |  | Имя переменной среды, содержащей пароль сертификата PFX; никогда не указывайте здесь сам пароль. |
-| `windows.signing.entitlements` | `string` | нет |  | `""` |  | Не используется при подписывании на этой платформе. |
+| `windows.signing.entitlements` | `string` | нет |  | `""` |  | Не используется при подписывании для этой платформы. |
 | `windows.signing.identity` | `string` | нет |  | `""` |  | Не используется при подписывании для этой платформы. |
 | `windows.signing.key_alias` | `string` | нет |  | `""` |  | Не используется при подписывании для этой платформы. |
-| `windows.signing.provisioning_profile` | `string` | нет |  | `""` |  | Не используется при подписывании для этой платформы. |
+| `windows.signing.provisioning_profile` | `string` | нет |  | `""` |  | Не используется при подписывании на этой платформе. |
 | `windows.signing.thumbprint` | `string` | нет |  | `"0123456789ABCDEF"` |  | Отпечаток сертификата в хранилище сертификатов Windows; требуется Windows с SignTool. |
 | `windows.signing.timestamp_server` | `string` | нет |  | `"https://timestamp.example.com"` |  | URL службы меток времени RFC 3161; по умолчанию — `http://timestamp.digicert.com`. Подписи меток времени и цепочки доверия проверяются. |

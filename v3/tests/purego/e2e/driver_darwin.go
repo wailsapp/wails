@@ -15,6 +15,7 @@ import (
 
 	"github.com/ebitengine/purego"
 	"github.com/ebitengine/purego/objc"
+	"github.com/wailsapp/wails/v3/internal/objcblock"
 )
 
 // The darwin driver posts NSEvents to this process's NSApplication with
@@ -260,7 +261,7 @@ func onMain(fn func() error) error {
 		return runSafe(fn)
 	}
 	done := make(chan error, 1)
-	block := objc.NewBlock(func(objc.Block) { done <- runSafe(fn) })
+	block := objcblock.New(func(objc.Block) { done <- runSafe(fn) })
 	loop := cfRunLoopGetMain()
 	cfRunLoopPerformBlock(loop, cfCommonModes, block)
 	cfRunLoopWakeUp(loop)

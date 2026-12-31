@@ -1,0 +1,136 @@
+apt / installed
+  installed: true version="stale" err=<nil>
+  available: true version="4:12.2.0-3" err=<nil>
+  argv: apt list -qq gcc ; apt list -qq gcc
+apt / global and local
+  installed: true version="stale" err=<nil>
+  available: true version="1.0" err=<nil>
+  argv: apt list -qq gcc ; apt list -qq gcc
+apt / available only
+  installed: false version="stale" err=<nil>
+  available: true version="12.2" err=<nil>
+  argv: apt list -qq gcc ; apt list -qq gcc
+apt / prefix of another package
+  installed: false version="stale" err=<nil>
+  available: true version="12.2" err=<nil>
+  argv: apt list -qq gcc ; apt list -qq gcc
+apt / coloured name
+  installed: false version="stale" err=<nil>
+  available: false version="12.2" err=<nil>
+  argv: apt list -qq gcc ; apt list -qq gcc
+apt / empty
+  installed: false version="stale" err=<nil>
+  available: false version="stale" err=<nil>
+  argv: apt list -qq gcc ; apt list -qq gcc
+apt / failure
+  installed: false version="stale" err=exit status 100
+  available: false version="stale" err=exit status 100
+  argv: apt list -qq gcc ; apt list -qq gcc
+dnf / listed
+  installed: true version="14.2.1-7.fc41" err=<nil>
+  available: true version="14.2.1" err=<nil>
+  argv: dnf -q list --installed gcc-c++ ; dnf info gcc-c++
+dnf / no matching line
+  installed: false version="stale" err=<nil>
+  available: true version="stale" err=<nil>
+  argv: dnf -q list --installed gcc-c++ ; dnf info gcc-c++
+dnf / name only line
+  installed: true version="stale" err=<nil>
+  available: true version="stale" err=<nil>
+  argv: dnf -q list --installed gcc-c++ ; dnf info gcc-c++
+dnf / failure
+  installed: false version="stale" err=<nil>
+  available: false version="stale" err=<nil>
+  argv: dnf -q list --installed gcc-c++ ; dnf info gcc-c++
+dnf / Version line without colon
+  installed: false version="stale" err=<nil>
+  available: panic: runtime error: index out of range [1] with length 1
+  argv: dnf -q list --installed gcc-c++ ; dnf info gcc-c++
+emerge / installed
+  installed: true version="13.1.0" err=<nil>
+  available: true version="13.2.0" err=<nil>
+  argv: emerge -s sys-devel/gcc$ ; emerge -s sys-devel/gcc$
+emerge / not installed
+  installed: false version="" err=<nil>
+  available: true version="13.2.0" err=<nil>
+  argv: emerge -s sys-devel/gcc$ ; emerge -s sys-devel/gcc$
+emerge / no match
+  installed: false version="" err=<nil>
+  available: false version="" err=<nil>
+  argv: emerge -s sys-devel/gcc$ ; emerge -s sys-devel/gcc$
+emerge / failure
+  installed: false version="stale" err=<nil>
+  available: false version="stale" err=<nil>
+  argv: emerge -s sys-devel/gcc$ ; emerge -s sys-devel/gcc$
+eopkg / installed
+  installed: true version="stale" err=<nil>
+  available: false version="13.2.0 (r120)" err=<nil>
+  argv: eopkg info gcc ; eopkg info gcc
+eopkg / repository
+  installed: false version="stale" err=<nil>
+  available: true version="13.2.0 (r120)" err=<nil>
+  argv: eopkg info gcc ; eopkg info gcc
+eopkg / failure
+  installed: false version="stale" err=exit status 1
+  available: false version="" err=exit status 1
+  argv: eopkg info gcc ; eopkg info gcc
+pacman / listed
+  installed: true version="13.2.1-3" err=<nil>
+  available: true version="" err=<nil>
+  argv: pacman -Q gcc ; pacman -Si gcc
+pacman / info
+  installed: true version="stale" err=<nil>
+  available: true version="13.2.1-3" err=<nil>
+  argv: pacman -Q gcc ; pacman -Si gcc
+pacman / longer package sharing prefix
+  installed: true version="9.9" err=<nil>
+  available: true version="" err=<nil>
+  argv: pacman -Q gcc ; pacman -Si gcc
+pacman / line without version
+  installed: panic: runtime error: index out of range [1] with length 1
+  available: true version="" err=<nil>
+  argv: pacman -Q gcc ; pacman -Si gcc
+pacman / failure
+  installed: false version="stale" err=<nil>
+  available: false version="stale" err=<nil>
+  argv: pacman -Q gcc ; pacman -Si gcc
+xbps / installed
+  installed: true version="13.2.0_2" err=<nil>
+  available: true version="13.2.0_2" err=<nil>
+  argv: xbps-query gcc ; xbps-query -Rs gcc
+xbps / search hit
+  installed: false version="stale" err=<nil>
+  available: true version="13.2.0_2" err=<nil>
+  argv: xbps-query gcc ; xbps-query -Rs gcc
+xbps / search hit other case
+  installed: false version="stale" err=<nil>
+  available: true version="13.2.0_2" err=<nil>
+  argv: xbps-query GCC ; xbps-query -Rs GCC
+xbps / only near matches
+  installed: false version="stale" err=<nil>
+  available: false version="stale" err=<nil>
+  argv: xbps-query gcc ; xbps-query -Rs gcc
+xbps / failure silent
+  installed: false version="stale" err=<nil>
+  available: false version="stale" err=<nil>
+  argv: xbps-query gcc ; xbps-query -Rs gcc
+xbps / failure with output
+  installed: false version="stale" err=<nil>
+  available: false version="stale" err=exit status 2
+  argv: xbps-query gcc ; xbps-query -Rs gcc
+zypper / installed
+  installed: true version="13-1.1" err=<nil>
+  available: true version="13-1.1" err=<nil>
+  argv: zypper info gcc-c++ ; zypper info gcc-c++
+zypper / available
+  installed: false version="" err=<nil>
+  available: true version="13-1.1" err=<nil>
+  argv: zypper info gcc-c++ ; zypper info gcc-c++
+zypper / not found
+  installed: false version="" err=<nil>
+  available: false version="stale" err=<nil>
+  argv: zypper info gcc-c++ ; zypper info gcc-c++
+zypper / failure
+  installed: false version="stale" err=<nil>
+  available: false version="stale" err=<nil>
+  argv: zypper info gcc-c++ ; zypper info gcc-c++

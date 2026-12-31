@@ -16,7 +16,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "a0002-title-01": {
       "sourceHash": "c2339e6b069d455134586a6a037b400f70964f5b4405251af646b5584ed094d6",
@@ -28,31 +28,31 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0001-text-01": {
       "sourceHash": "faebced2e1f322f7d6e78a0a35e7a1493a97b2fd2aff7ac03600fd441485af21",
-      "targetHash": "12aad15a9b78e88c34ff22e8f93ac25f49173de3d161e582d18befbb8687edc8",
-      "machineHash": "12aad15a9b78e88c34ff22e8f93ac25f49173de3d161e582d18befbb8687edc8",
-      "machineText": "Wake は Wails の試験的なビルドシステムです。1 つの `wails.yaml` に、アプリケーション、フロントエンド、ターゲットプラットフォーム、パッケージ、署名設定を記述します。Wake はその設定を使用してビルドを計画および実行し、変更のない処理をキャッシュして、生成されたファイルを報告します。",
+      "targetHash": "41cae89a94125720e3918c1dbe084b17470832980860380b4ee875e19d92a5c7",
+      "machineHash": "41cae89a94125720e3918c1dbe084b17470832980860380b4ee875e19d92a5c7",
+      "machineText": "Wake は Wails の実験的なビルドシステムです。1 つの `wails.yaml` に、アプリケーション、フロントエンド、ターゲットプラットフォーム、パッケージ、署名設定を記述します。Wake はその設定を使用してビルドを計画および実行し、変更のない処理をキャッシュして、生成されたファイルを報告します。",
       "status": "machine-translated",
       "sourcePreview": "Wake is Wails' experimental build system. One `wails.yaml` describes your application, frontend, tar…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0002-text-01": {
       "sourceHash": "4f0db72c5e538a7cc659e5ad672c8fd07ead2b485c15523236a0ddc28b22c718",
-      "targetHash": "72bca2c09a75564144871520f1f9ca1ff49d2179aafa1da6fb2c067283478d78",
-      "machineHash": "72bca2c09a75564144871520f1f9ca1ff49d2179aafa1da6fb2c067283478d78",
-      "machineText": "このチュートリアルでは、小規模なデスクトップアプリケーションを作成し、ブラウザーで設定して、自分のコンピューター向けにビルドし、開発モードで実行します。まず、ローカルターゲットを 1 つだけ指定し、署名なしでビルドします。クロスコンパイルと配布の設定は、最初のビルドが成功してから追加してください。",
+      "targetHash": "dfdafeb9f1939f335723d124bba99bbb6431f9fe0c57aa96a60f9ab0c97c9489",
+      "machineHash": "dfdafeb9f1939f335723d124bba99bbb6431f9fe0c57aa96a60f9ab0c97c9489",
+      "machineText": "このチュートリアルでは、小さなデスクトップアプリケーションを作成し、ブラウザーで設定して、自分のコンピューター向けにビルドした後、開発モードで実行します。まず、ローカルターゲットを 1 つだけ指定し、署名なしでビルドします。その最初のビルドが動作してから、クロスコンパイルと配布を追加してください。",
       "status": "machine-translated",
       "sourcePreview": "In this tutorial, you will create a small desktop application, configure it in the browser, build it…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0003-text-01": {
       "sourceHash": "e13a357d5a858289aaf9ad5a84888fd3c89f5b4fbf9cef378b3dac24c631e557",
@@ -64,67 +64,67 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0004-heading-01": {
       "sourceHash": "863cbd894853d26c52ae0fdbe73acd90ffa54a545052ecd227ded2b7df4d52e0",
-      "targetHash": "5068223a7f56fdddf3ce3c6fbe37555e52a6e0bbce2964570ba51c83fa92be0c",
-      "machineHash": "5068223a7f56fdddf3ce3c6fbe37555e52a6e0bbce2964570ba51c83fa92be0c",
-      "machineText": "試験機能の利用にあたって",
+      "targetHash": "68ee833eb69e1c6775d41ea665dfac78bb52b0439cacd4dfb04516178bec4a09",
+      "machineHash": "68ee833eb69e1c6775d41ea665dfac78bb52b0439cacd4dfb04516178bec4a09",
+      "machineText": "この実験で想定されること",
       "status": "machine-translated",
       "sourcePreview": "What to expect from the experiment",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0005-text-01": {
       "sourceHash": "a087cb41f11c8d9f2c42fc91d9419f0345cb9fa3b5f3e66265ad987d9e4ac902",
-      "targetHash": "b317e8af84c013615a832f919d70a594fdfea1a4770a19a102acc58e99688546",
-      "machineHash": "b317e8af84c013615a832f919d70a594fdfea1a4770a19a102acc58e99688546",
-      "machineText": "Wake はオプトイン機能であり、その設定、コマンド、動作はプレビュービルド間で変更される可能性があります。現時点では、安定版ビルドシステムと同等の互換性は保証されません。プロジェクトの正常に動作することが確認済みのリビジョンを保持し、テストした CLI とフレームワークのバージョンを記録してください。パッケージは配布前に配布先のシステムでテストしてください。",
+      "targetHash": "7f7364895925435035cc67b7bf052397d2f73623b6c4402b2a8af951f7b11eb6",
+      "machineHash": "7f7364895925435035cc67b7bf052397d2f73623b6c4402b2a8af951f7b11eb6",
+      "machineText": "Wake はオプトイン機能であり、その設定、コマンド、動作はプレビュービルド間で変更される可能性があります。安定版ビルドシステムと同等の互換性はまだ保証されていません。プロジェクトの正常に動作することが確認済みのリビジョンを保持し、テストした CLI とフレームワークのバージョンを記録してください。パッケージは配布前に配布先のシステムでテストしてください。",
       "status": "machine-translated",
       "sourcePreview": "Wake is opt-in and its configuration, commands and behaviour may change between preview builds. It d…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0006-text-01": {
       "sourceHash": "a71bc239c3f14ece41c06a33bd1d294dfed8a9649166bf680bfa094100f3a983",
-      "targetHash": "ced40c44c1ec8fe35e11893744e3ffbcd80b2b1d7fd6da2615535708dc3d7dcf",
-      "machineHash": "ced40c44c1ec8fe35e11893744e3ffbcd80b2b1d7fd6da2615535708dc3d7dcf",
-      "machineText": "Wake と **Pure Go** バックエンドは、それぞれ独立した選択項目です。Wake を有効にしても、Pure Go は自動的には有効になりません。このレッスンでは標準バックエンドを使用するため、macOS および Linux の GUI ビルドには、通常どおり各環境のネイティブ開発ツールが必要です。",
+      "targetHash": "e2747757362db196d912eee81113b2a1d0d5fc8b5559c9a0befa935d7cec7f49",
+      "machineHash": "e2747757362db196d912eee81113b2a1d0d5fc8b5559c9a0befa935d7cec7f49",
+      "machineText": "Wake と **Pure Go** バックエンドは、それぞれ独立した選択肢です。Wake を有効にしても、Pure Go は自動的には有効になりません。このレッスンでは標準バックエンドを使用するため、macOS および Linux の GUI ビルドには通常どおり各環境のネイティブ開発ツールが必要です。",
       "status": "machine-translated",
       "sourcePreview": "Wake and the **Pure Go** backend are separate choices. Enabling Wake does not automatically enable P…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0007-text-01": {
       "sourceHash": "692ed0ee94704ac759c043cdc4f590d6a1c786e38e63f576aca78408ac50213d",
-      "targetHash": "25942b57dd99f38efd00fe4a3a8229a7319976f963981c00fa30fe8a954e567d",
-      "machineHash": "25942b57dd99f38efd00fe4a3a8229a7319976f963981c00fa30fe8a954e567d",
-      "machineText": "ウィザードは要件を確認し、設定を保存します。保存はビルドではなく、選択したすべてのターゲットの準備が整っていることを証明するものでもありません。不足しているツールや認証情報には、たとえば CI ホスト上で後から対処できます。無効なターゲットとパッケージの組み合わせは、保存前に修正する必要があります。",
+      "targetHash": "67938fe959058d4ccfecc2aa91522fd66151ba651568a8139f55b15b018b5a83",
+      "machineHash": "67938fe959058d4ccfecc2aa91522fd66151ba651568a8139f55b15b018b5a83",
+      "machineText": "ウィザードは要件を確認して設定を保存します。保存はビルドではなく、選択したすべてのターゲットの準備が整っていることを証明するものでもありません。不足しているツールや認証情報には、たとえば CI ホスト上で後から対応できます。無効なターゲットとパッケージの組み合わせは、保存前に修正する必要があります。",
       "status": "machine-translated",
       "sourcePreview": "The wizard checks requirements and saves configuration. Saving is not a build, and it is not proof t…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0008-text-01": {
       "sourceHash": "b75db35ef5a3993b68b3bd27e64cdd250db6403a5535967c18b7a527f24a8c68",
-      "targetHash": "96352fda2628e69a657f9afc63d27eb1169c0528a0dcbdf56bfb6f6a997c7970",
-      "machineHash": "96352fda2628e69a657f9afc63d27eb1169c0528a0dcbdf56bfb6f6a997c7970",
-      "machineText": "移行は**一方向**です。Wake は Taskfile の実行、Task テンプレートの展開、YAML から Taskfile への逆変換を行いません。未移行のプロジェクトでは、引き続き別個の従来版 Task ランタイムを使用します。有効な `wails.yaml` が暗黙的に従来版ランタイムへフォールバックすることはありません。",
+      "targetHash": "ae839479237cec28efcb0125d1c44eb1035f8237b12e686c23a6106ef736c986",
+      "machineHash": "ae839479237cec28efcb0125d1c44eb1035f8237b12e686c23a6106ef736c986",
+      "machineText": "移行は**一方向**です。Wake は Taskfile を実行せず、Task テンプレートを展開せず、YAML を Taskfile に戻す変換も行いません。未移行のプロジェクトでは、引き続き別の従来型 Task ランタイムを使用します。有効な `wails.yaml` が暗黙のうちにそのランタイムへフォールバックすることはありません。",
       "status": "machine-translated",
       "sourcePreview": "Migration is **one-way**. Wake does not execute Taskfiles, expand Task templates, or translate YAML …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0009-heading-01": {
       "sourceHash": "74e492d5d0df0babb6b2dce8690ab0041564fafa87e3007502c04d218c4a1e30",
@@ -136,43 +136,43 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0010-text-01": {
       "sourceHash": "06fcb16617cd280fe07746de9058e2f51acd4083cb9397833030b746d9a20895",
-      "targetHash": "d7a6d94762b60514b03f1d48a93bfe36a70839f87e5fb5c10d443b008949be6a",
-      "machineHash": "d7a6d94762b60514b03f1d48a93bfe36a70839f87e5fb5c10d443b008949be6a",
-      "machineText": "Go、スターターフロントエンド用の npm を含む Node.js、お使いのコンピューター向けの[プラットフォーム依存関係](/getting-started/installation/#platform-specific-dependencies)が必要です。新しいプロジェクトフォルダーを作成するディレクトリから開始してください。ウィザードを使用するためのブラウザーも必要です。",
+      "targetHash": "b8ba6b3c3b9d365ca95de590c99f1a7f5168e25fe6c559c9aee626a7b02e8f38",
+      "machineHash": "b8ba6b3c3b9d365ca95de590c99f1a7f5168e25fe6c559c9aee626a7b02e8f38",
+      "machineText": "Go、スターターフロントエンド用の npm を含む Node.js、および使用するコンピューター向けの[プラットフォーム依存関係](/getting-started/installation/#platform-specific-dependencies)が必要です。新しいプロジェクトフォルダーを作成するディレクトリから開始してください。ウィザードを使用するためのブラウザーも必要です。",
       "status": "machine-translated",
       "sourcePreview": "You need Go, Node.js with npm for the starter frontend, and the [platform dependencies](/getting-sta…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0011-text-01": {
-      "sourceHash": "595ac4eb2e6edbdfa87b61a066fdf2023749ba7550c21a3c0c6d1780ed8b0a38",
-      "targetHash": "bba910c679dd668dfb9e63beaf9558895905705962ea4a72a24bbe9c813105c3",
-      "machineHash": "bba910c679dd668dfb9e63beaf9558895905705962ea4a72a24bbe9c813105c3",
-      "machineText": "このプレビューを含む CLI とフレームワークのリビジョンを使用してください。安定版の `v3.0.0` CLI をインストールしても、ここで説明する Wake のプロジェクト作成画面は追加されません。次のコマンドでは、[PR #6531](https://github.com/wailsapp/wails/pull/6531) のプレビューを固定して使用します。",
+      "sourceHash": "39a5d50f18efb6f5def141df5a2f591c1d47e3e17c07672c91fb21d248c8ed0f",
+      "targetHash": "aed989bfd1b5646e0737281c192248cd8c416d3331f260aceef3fbb6a7dd2591",
+      "machineHash": "aed989bfd1b5646e0737281c192248cd8c416d3331f260aceef3fbb6a7dd2591",
+      "machineText": "ここで説明する Wake のプロジェクト作成画面は、CLI の最新リリースに含まれています。次のようにインストールしてください。",
       "status": "machine-translated",
-      "sourcePreview": "Use a CLI and framework revision that include this preview. Installing the stable `v3.0.0` CLI does …",
+      "sourcePreview": "The Wake project creation screens described here are in the latest release of the CLI. Install it:",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0012-text-01": {
-      "sourceHash": "ac7de44b429e0b2fdf7190e21f36b2db7f1c9174597f6fb6af86bf515f5b16fe",
-      "targetHash": "07bce5d66ea10bc64680c6b15da46ca9b9f948cdac3b9d058ece96d143919162",
-      "machineHash": "07bce5d66ea10bc64680c6b15da46ca9b9f948cdac3b9d058ece96d143919162",
-      "machineText": "Go の実行ファイルがあるディレクトリを `PATH` に追加してください。手順については、[インストールガイド](/getting-started/installation/)を参照してください。このチュートリアルの後半では、アプリケーションの Go 依存関係を同じリビジョンに固定します。より新しいプレビューをテストする場合は、両方のリビジョン引数を同時に更新してください。",
+      "sourceHash": "b845a223c782715f892c4307e2666702163aad47d88e5ce160a3362ea19e22c3",
+      "targetHash": "420d0028d5e12d92e1e7045107e37e2c9a2111b4d20eac7497d448abfc763755",
+      "machineHash": "420d0028d5e12d92e1e7045107e37e2c9a2111b4d20eac7497d448abfc763755",
+      "machineText": "Go の実行ファイルがあるディレクトリを `PATH` に含めてください。詳しくは[インストールガイド](/getting-started/installation/)を参照してください。このチュートリアルの後半では、アプリケーションの Go 依存関係に同じリリースを指定します。再現可能なビルドのために、CLI とフレームワークには同じバージョンを使用してください。",
       "status": "machine-translated",
       "sourcePreview": "Make sure the Go executable directory is on `PATH`; the [installation guide](/getting-started/instal…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0013-heading-01": {
       "sourceHash": "d2b8dcfda8bcd05a723f9b1b531ae6e19f1ef00110ee93d9b349cb886411913a",
@@ -184,43 +184,43 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0014-text-01": {
       "sourceHash": "47941a9c0f109636f471a8a98286ed8fb9dceff8995bb944bcaf463974e8f189",
-      "targetHash": "8ac3f512bcc8b791507a04c47fdbac0e291a1ca1fd1b4f31ffa3bfdd92bc8edf",
-      "machineHash": "8ac3f512bcc8b791507a04c47fdbac0e291a1ca1fd1b4f31ffa3bfdd92bc8edf",
-      "machineText": "Bash または Zsh の場合：",
+      "targetHash": "1468e1a9d257100002f9608467ff0dc83c1eb914cb451c15ba7110429b1b8003",
+      "machineHash": "1468e1a9d257100002f9608467ff0dc83c1eb914cb451c15ba7110429b1b8003",
+      "machineText": "Bash または Zsh の場合:",
       "status": "machine-translated",
       "sourcePreview": "In Bash or Zsh:",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0015-text-01": {
       "sourceHash": "d989748f55716a9dcceab7e7bdfcea39c17adc4a7fca625480d504280c51527e",
-      "targetHash": "25917d81b35ac21cfb5c526c553756d6a28630846287b61bfe11ffa0801e4062",
-      "machineHash": "25917d81b35ac21cfb5c526c553756d6a28630846287b61bfe11ffa0801e4062",
-      "machineText": "PowerShell の場合：",
+      "targetHash": "1317ba7a8ea1b25296d9c5f6c3e889212168f47924dd6df624cc1c0c2d8f639f",
+      "machineHash": "1317ba7a8ea1b25296d9c5f6c3e889212168f47924dd6df624cc1c0c2d8f639f",
+      "machineText": "PowerShell の場合:",
       "status": "machine-translated",
       "sourcePreview": "In PowerShell:",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0016-text-01": {
       "sourceHash": "c834cf955e5dd667f4016074ba4e9cc0eca1240faeb696608993cdc3d36a354e",
-      "targetHash": "6fee41c8878d453c5413c154afe247f589eec926bd5f94c05d208f740b019572",
-      "machineHash": "6fee41c8878d453c5413c154afe247f589eec926bd5f94c05d208f740b019572",
-      "machineText": "チュートリアルの残りの手順では、このターミナルを開いたままにしてください。Wake コマンドを実行する新しいターミナルや CI ジョブでは、その都度この変数を設定してください。この変数が**存在すること**で Wake が有効になります。`false` または空文字列を設定しても無効にはなりません。以前の `WAILS_USE_WAKE` という名前は無視されます。",
+      "targetHash": "62784237aa7261db811e5244beba0c4790c3d588cd78d0c46d1beee469d29ca4",
+      "machineHash": "62784237aa7261db811e5244beba0c4790c3d588cd78d0c46d1beee469d29ca4",
+      "machineText": "チュートリアルの残りの作業では、このターミナルを開いたままにしてください。Wake コマンドを実行する新しいターミナルや CI ジョブでは、その都度この変数を設定してください。この変数は**存在すること**で Wake を有効にします。`false` または空文字列を設定しても無効にはなりません。以前の `WAILS_USE_WAKE` という名前は無視されます。",
       "status": "machine-translated",
       "sourcePreview": "Keep this terminal open for the rest of the tutorial. Set the variable again in any new terminal or …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0017-heading-01": {
       "sourceHash": "895aec84e96ab7f4a34698069cd8f68d3524cf3ce7e3fb8213a9b513aacd2fee",
@@ -232,7 +232,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0018-text-01": {
       "sourceHash": "eb4a8aebb3d11bf0d0828a40afada7ac2856da35a3657273320bb7f3a6868faf",
@@ -244,19 +244,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0019-text-01": {
       "sourceHash": "190fd2a3e7d2f5664fd768f4c3849d471a6d39c41f89df7d4b2bf3fa34802e7a",
-      "targetHash": "30b8b38d9a43437454e3fde411a2f34d9d0243a57b34f055012ec81d85294752",
-      "machineHash": "30b8b38d9a43437454e3fde411a2f34d9d0243a57b34f055012ec81d85294752",
-      "machineText": "ブラウザーでプロジェクトウィザードが開きます。Wake が有効な場合、ソースとビルドに関する選択を 1 つのフローで収集します。最後の **プロジェクトを作成**ボタンを押すまで、何も作成されません。`wails3 setup` はグローバル設定、ツール、署名用認証情報を設定する別のウィザードであり、このプロジェクトの Wake プロファイルは設定しません。",
+      "targetHash": "84da757f79c795b9e59f78b8f65fabf729f17d6ce0ac936347006d5cf73ae95c",
+      "machineHash": "84da757f79c795b9e59f78b8f65fabf729f17d6ce0ac936347006d5cf73ae95c",
+      "machineText": "ブラウザーでプロジェクトウィザードが開きます。Wake が有効な場合、ソースとビルドに関する選択項目が 1 つのフローにまとめて表示されます。最後の **プロジェクトを作成**ボタンを押すまで、何も作成されません。`wails3 setup` は、グローバル設定、ツール、署名用認証情報を扱う別のウィザードです。このプロジェクトの Wake プロファイルは設定しません。",
       "status": "machine-translated",
       "sourcePreview": "The browser opens a project wizard. With Wake enabled, it collects the source and build choices in o…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0020-cell-01": {
       "sourceHash": "6e56137e21d3222a2e3135fc3458286fc3fb6b2e2c679e9ae28db268fe982af7",
@@ -268,7 +268,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0021-cell-01": {
       "sourceHash": "0505e08ad3c53fd4906584e292a2f5ed5ab631622e87022915ce9f771b8c3dd7",
@@ -280,7 +280,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0022-cell-01": {
       "sourceHash": "8f9b77e6e0b4eebac0a0786b761ecfaf5782fd7223b1fb34ae6c6bbe2fd63a9b",
@@ -292,7 +292,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0023-cell-01": {
       "sourceHash": "544c87a4cf968f0b61304027944842221f3b8672859589ea7703ce5edcc09743",
@@ -304,7 +304,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0024-cell-01": {
       "sourceHash": "776ee83185fd799204146fd7e81dfe7e9e46f558888845dfe65eb9eb28b15f87",
@@ -316,7 +316,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0025-cell-01": {
       "sourceHash": "d53072f536fd540ba196811812a08f969efdc0c77dcf0320e678df9a7cdbd815",
@@ -328,7 +328,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0026-cell-01": {
       "sourceHash": "f4f51741e8662a7995cd9fb1eda1b141d001136b548a1c2deb2c84e33a7d9236",
@@ -340,7 +340,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0027-cell-01": {
       "sourceHash": "3cc0e592eef74238b00f62e75754eb63b4e33718f4053d4c37ebaa746e739b56",
@@ -352,19 +352,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0028-cell-01": {
       "sourceHash": "4c3334f2971155dec278ea179138f86c247125228993949d43382782326a089d",
-      "targetHash": "f0be69ad2b3e3b10e83005b62816016c33dee6884433b5227a5b2f53485a2f50",
-      "machineHash": "f0be69ad2b3e3b10e83005b62816016c33dee6884433b5227a5b2f53485a2f50",
-      "machineText": "フレームワーク固有の学習手順を必要としない、小規模なフロントエンドが作成されます。",
+      "targetHash": "adcddbfe8a47ebfaea6dbedd5ca21b69e0c74c649542d176aad6c508605660f2",
+      "machineHash": "adcddbfe8a47ebfaea6dbedd5ca21b69e0c74c649542d176aad6c508605660f2",
+      "machineText": "フレームワーク固有の学習を必要としない、小規模なフロントエンドが得られます。",
       "status": "machine-translated",
       "sourcePreview": "You get a small frontend without a framework-specific learning step.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0029-cell-01": {
       "sourceHash": "ca27442df8a2d612bc31bddc50a976a4d44a88fde2750a51c44a46263d2d4355",
@@ -376,7 +376,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0030-cell-01": {
       "sourceHash": "3ee785b094e4b38aff58c636158ae1e8b0c5e54bea9eac67dbed441e6f1b96a9",
@@ -388,7 +388,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0031-cell-01": {
       "sourceHash": "10640fa19ec1eb3a6a116258d8bdc061c088c5936b2ca5d44585acb989b22358",
@@ -400,7 +400,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0032-cell-01": {
       "sourceHash": "a838384a7215c4ede8b5924d7118db313181538cd49f996fa9841db5a102e45c",
@@ -412,43 +412,43 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0033-cell-01": {
       "sourceHash": "83b7312243c8753945428bb795ebe2e4f38c3a109ca65f0d247795f450908fe1",
-      "targetHash": "f350df40cdcafb2cf52a0885ba581186485950e5f3bb0e056cc88c23f79ddf8a",
-      "machineHash": "f350df40cdcafb2cf52a0885ba581186485950e5f3bb0e056cc88c23f79ddf8a",
-      "machineText": "製品名に `Wake Demo`、バンドル識別子に `com.example.wakedemo`、バージョンに `0.1.0` を指定します。**続行**をクリックします。",
+      "targetHash": "1e1c9f303332fe466aab8b4cadcf3371bcbdd88a40b24b7cb03ee4d834630be6",
+      "machineHash": "1e1c9f303332fe466aab8b4cadcf3371bcbdd88a40b24b7cb03ee4d834630be6",
+      "machineText": "製品名に `Wake Demo`、バンドル識別子に `com.example.wakedemo`、バージョンに `0.1.0` を使用します。**続行**をクリックします。",
       "status": "machine-translated",
       "sourcePreview": "Use product name `Wake Demo`, bundle identifier `com.example.wakedemo`, and version `0.1.0`. Click *…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0034-cell-01": {
       "sourceHash": "5482ed10c969dcf90cc151fc1ec3e9164a1847c8f555331082de2d4c44ff5ee5",
-      "targetHash": "d3fbc56f547d2b873f1a5868d9f4ac794ecbb72f03d58ad7ef759300abd100f5",
-      "machineHash": "d3fbc56f547d2b873f1a5868d9f4ac794ecbb72f03d58ad7ef759300abd100f5",
-      "machineText": "ビルド設定を選択している間、メタデータはウィザードに保持されます。",
+      "targetHash": "4b5c13411fa1f812b2d6df722614b715699fdb5555cb10287c66b6680a1280df",
+      "machineHash": "4b5c13411fa1f812b2d6df722614b715699fdb5555cb10287c66b6680a1280df",
+      "machineText": "ビルド設定を選択している間、メタデータはウィザード内に保持されます。",
       "status": "machine-translated",
       "sourcePreview": "Your metadata stays in the wizard while you choose the build settings.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0035-text-01": {
       "sourceHash": "b46f43cda65fcab772571af87d6749add4c991aee22c3c0607891b17d1b33c0b",
-      "targetHash": "9c99e673078d31d511f2297cb87e1cc20f08665a3f96a93a8766379c7dace93e",
-      "machineHash": "9c99e673078d31d511f2297cb87e1cc20f08665a3f96a93a8766379c7dace93e",
-      "machineText": "このレッスンでは **グローバルの既定値を使用**を選択しないでください。選択すると、フレームワークと言語の選択がスキップされます。別のプロジェクトで TypeScript を選択した場合は、**バインディング**画面で、生成する Go データバインディングにインターフェースとクラスのどちらを使用するか選択できます。",
+      "targetHash": "3ffa8d9f4af4b0270be29056a9131461037ded0e7bc32cdd61b2f26b509d715e",
+      "machineHash": "3ffa8d9f4af4b0270be29056a9131461037ded0e7bc32cdd61b2f26b509d715e",
+      "machineText": "このレッスンでは **グローバルのデフォルトを使用**を選択しないでください。これを選択すると、フレームワークと言語の選択がスキップされます。別のプロジェクトで TypeScript を選択した場合、**バインディング**画面で、生成される Go データバインディングにインターフェースとクラスのどちらを使用するかを選択できます。",
       "status": "machine-translated",
       "sourcePreview": "Do not use **Use global defaults** for this lesson: it skips the framework and language choices. If …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0036-heading-01": {
       "sourceHash": "fab7f6f95f742688fb0a77ed6266244ed277f4f1086ed3857e0e1465aff9e8b8",
@@ -460,19 +460,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0037-text-01": {
       "sourceHash": "56a0599dcc3303e4cd195082b464a88454ae0f492051556015727bc1dacd027b",
-      "targetHash": "4ebdfba9f688ae271978df64c55f35e111e082ffe2a99d3b0f6a6df0671a2121",
-      "machineHash": "4ebdfba9f688ae271978df64c55f35e111e082ffe2a99d3b0f6a6df0671a2121",
-      "machineText": "同じブラウザーウィンドウで続行してください。以下のスクリーンショットは、Linux でこの手順を実行した場合のものです。ホストのターゲットと必要なツールは、Windows または macOS では異なります。",
+      "targetHash": "1e1752ffc60c6ee9978de5b661cea0142efd6735087e9834aa37e94631072c38",
+      "machineHash": "1e1752ffc60c6ee9978de5b661cea0142efd6735087e9834aa37e94631072c38",
+      "machineText": "同じブラウザーウィンドウで続行してください。以下のスクリーンショットは、この手順を Linux で実行した場合のものです。ホストターゲットと必要なツールは、Windows または macOS では異なります。",
       "status": "machine-translated",
       "sourcePreview": "Continue in the same browser window. The screenshots below show this walkthrough on Linux. Your host…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0038-heading-01": {
       "sourceHash": "d1c319134bafb88b4a804f6e53473fd76b7617adf144cfe43b1e234fb6711424",
@@ -484,55 +484,55 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0039-text-01": {
       "sourceHash": "e5bc43a180634fd17a727664736523106c09443636ed3fb9d1fb21fb81946b15",
-      "targetHash": "0d0cf14889ebe183fe040ae52c9e839da4932ce6aab4ce0569a903199571ed47",
-      "machineHash": "0d0cf14889ebe183fe040ae52c9e839da4932ce6aab4ce0569a903199571ed47",
-      "machineText": "**デスクトップアプリケーション**のままにして、**標準バックエンド**を選択します。**続行**をクリックします。",
+      "targetHash": "7265f6641c2800885c8ac4fbe4617fd0dcc5371a4ba4fc180187c9f95778194b",
+      "machineHash": "7265f6641c2800885c8ac4fbe4617fd0dcc5371a4ba4fc180187c9f95778194b",
+      "machineText": "**デスクトップアプリケーション**をそのままにして、**標準バックエンド**を選択します。**続行**をクリックします。",
       "status": "machine-translated",
       "sourcePreview": "Keep **Desktop application** and choose **Standard backend**. Click **Continue**.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0040-text-01": {
       "sourceHash": "20e8cd5e38e4c814d467374e0ae0d37fb78a646eeed9d52396956e990712b5f7",
-      "targetHash": "763323f355b30f1c1d47cd81146fb8172af9ae6482a1a450d09139b6a84758e7",
-      "machineHash": "763323f355b30f1c1d47cd81146fb8172af9ae6482a1a450d09139b6a84758e7",
-      "machineText": "![プロジェクト作成ウィザードのアプリケーション画面。「デスクトップアプリケーション」と「標準バックエンド」が選択されています。](/assets/screenshots/wake/application.png)",
+      "targetHash": "5c76facb69cb0dcfa800a319000bf1337168ff17c0558f02d1d63f53744b814f",
+      "machineHash": "5c76facb69cb0dcfa800a319000bf1337168ff17c0558f02d1d63f53744b814f",
+      "machineText": "![デスクトップアプリケーションと標準バックエンドが選択された、プロジェクト作成ウィザードのアプリケーション画面。](/assets/screenshots/wake/application.png)",
       "status": "machine-translated",
       "sourcePreview": "![Application screen in the project creation wizard with Desktop application and Standard backend se…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0041-text-01": {
       "sourceHash": "ac387b514188f0b029340231d792aaad4929db11dd2dc18be2bcdd3846235733",
-      "targetHash": "5c04dbfacb54c1f40dbf163d346c1e58beb6486ae2d243ed1fbadf723e56f4ff",
-      "machineHash": "5c04dbfacb54c1f40dbf163d346c1e58beb6486ae2d243ed1fbadf723e56f4ff",
-      "machineText": "このレッスンでは、Web フロントエンドを備えた GUI を作成します。\u003cstrong\u003ePure Go（試験的）\u003c/strong\u003eは独立したオプトイン機能です。依存関係も CGo なしでビルドできる場合、サポートされているデスクトップ向けのコンパイルで C コンパイラーが不要になります。ただし、ターゲットのランタイムライブラリや、すべてのパッケージ化および署名ツールが不要になるわけではありません。",
+      "targetHash": "53038a5a8de528486ad9dd9c80ea8359480143715bf16762a0324987a8bb0893",
+      "machineHash": "53038a5a8de528486ad9dd9c80ea8359480143715bf16762a0324987a8bb0893",
+      "machineText": "このレッスンでは、Web フロントエンドを備えた GUI を作成します。\u003cstrong\u003ePure Go（実験的）\u003c/strong\u003eは、独立したオプトイン機能です。依存関係も CGo なしでビルドできる場合、サポート対象のデスクトップ向けコンパイルで C コンパイラーが不要になります。ただし、ターゲットのランタイムライブラリや、すべてのパッケージ化ツールおよび署名ツールが不要になるわけではありません。",
       "status": "machine-translated",
       "sourcePreview": "This lesson creates a GUI with a web frontend. **Pure Go (experimental)** is a separate opt-in. It r…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0042-text-01": {
       "sourceHash": "811a43affc6ac2e9569d53f0197b85f9dc750fe228fd0bdd5ae13199d71e3684",
-      "targetHash": "c52d877694be55d5425ebb5af1cf224f7b1bf20dbeed9d49d3ee367438d97644",
-      "machineHash": "c52d877694be55d5425ebb5af1cf224f7b1bf20dbeed9d49d3ee367438d97644",
-      "machineText": "バックエンドは**プロジェクト全体に適用される設定**です。これらの設定を継承する他のプロファイルでも、選択したバックエンドが使用されます。",
+      "targetHash": "ea0d4f6d09be392d47940a60d355efbc6d7a63fe1b2693b9bcad1525ae75fa10",
+      "machineHash": "ea0d4f6d09be392d47940a60d355efbc6d7a63fe1b2693b9bcad1525ae75fa10",
+      "machineText": "バックエンドは**プロジェクト全体の設定**です。その設定を継承するほかのプロファイルでも、選択したバックエンドが使用されます。",
       "status": "machine-translated",
       "sourcePreview": "The backend is a **project-wide setting**. Other profiles that inherit those settings use the select…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0043-heading-01": {
       "sourceHash": "c53070f0accfde6ebda3247ee0a73274e8e576e8a955966fbbc0832e9c3e49a1",
@@ -544,55 +544,55 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0044-text-01": {
       "sourceHash": "7b9118eeafa225b0b9000740f3364bf13bea1ee89357951160a4fe92a117db08",
-      "targetHash": "9e4eb304502f2048948259962622d9f5c4e082bc7e7efebcc947358a8b45f61b",
-      "machineHash": "9e4eb304502f2048948259962622d9f5c4e082bc7e7efebcc947358a8b45f61b",
-      "machineText": "現在使用しているコンピューター向けのターゲットだけを残し、**続行**をクリックします。ウィザードでは最初に、ホストのオペレーティングシステムとアーキテクチャが選択されています。",
+      "targetHash": "d5ee65bdc27be0ba8139e8e077af9138ba41e9ef19848856ce882b02e0fc6c3f",
+      "machineHash": "d5ee65bdc27be0ba8139e8e077af9138ba41e9ef19848856ce882b02e0fc6c3f",
+      "machineText": "使用中のコンピューター向けのターゲットだけを残し、**続行**をクリックします。ウィザードでは、最初にホストのオペレーティングシステムとアーキテクチャが選択されています。",
       "status": "machine-translated",
       "sourcePreview": "Keep only the target for the computer you are using, then click **Continue**. The wizard initially s…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0045-text-01": {
       "sourceHash": "d3c142fd6ac66facd89a58fd2db01edbc83546da98cd417a3a45ac699fcb2e41",
-      "targetHash": "ced21aae3350ee2e9953fa4f8dff3bf4dd9b7a6a5d4e190fd53a214af1d8913d",
-      "machineHash": "ced21aae3350ee2e9953fa4f8dff3bf4dd9b7a6a5d4e190fd53a214af1d8913d",
-      "machineText": "![チュートリアル用ホストの linux/amd64 だけが選択されたターゲット画面。](/assets/screenshots/wake/targets.png)",
+      "targetHash": "1a72114bf8f482c666c59a779a027f1f9b2b14a04880c350b5835defafcef6eb",
+      "machineHash": "1a72114bf8f482c666c59a779a027f1f9b2b14a04880c350b5835defafcef6eb",
+      "machineText": "![チュートリアル用ホスト向けに linux/amd64 だけが選択されたターゲット画面。](/assets/screenshots/wake/targets.png)",
       "status": "machine-translated",
       "sourcePreview": "![Targets screen with only linux/amd64 selected for the tutorial host.](/assets/screenshots/wake/tar…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0046-text-01": {
       "sourceHash": "cdf7a40066b1bbcae7bd377b403d86dcde09ea3d76c22fbba86d79290c3e43b2",
-      "targetHash": "2fdd3ab674232ebef05a8149dc9183b58ac0ad9f5bc724b424f1770931877122",
-      "machineHash": "2fdd3ab674232ebef05a8149dc9183b58ac0ad9f5bc724b424f1770931877122",
-      "machineText": "ターゲット名は、オペレーティングシステムと CPU アーキテクチャを組み合わせたものです。たとえば、`windows/amd64`、Apple Silicon Mac 向けの `darwin/arm64`、または `linux/amd64` があります。`darwin` は macOS を意味します。別のターゲットを選択すると、そのマシン向けの実行ファイルが要求されます。その実行ファイルが現在のコンピューターで実行可能になるわけではありません。",
+      "targetHash": "789e2139f2ba2e02c55cf83aaf9f01b28e0972c0e789b4f062baff5ecfb65bb7",
+      "machineHash": "789e2139f2ba2e02c55cf83aaf9f01b28e0972c0e789b4f062baff5ecfb65bb7",
+      "machineText": "ターゲット名は、オペレーティングシステムと CPU アーキテクチャの組み合わせです。たとえば、`windows/amd64`、Apple Silicon Mac 向けの `darwin/arm64`、または `linux/amd64` です。`darwin` は macOS を意味します。別のターゲットを選択すると、そのマシン向けの実行ファイルが生成対象になりますが、その実行ファイルが現在のコンピューター上で実行可能になるわけではありません。",
       "status": "machine-translated",
       "sourcePreview": "Target names combine an operating system and CPU architecture: for example, `windows/amd64`, `darwin…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0047-text-01": {
-      "sourceHash": "ab7435c956c602681c61e98dd12d9fbc6b8e654274afa6c32ee2c93c9b59aa67",
-      "targetHash": "6c7a20d7730f37a86f159ff1950a516282769e0edd7a9091c59bd10508e1360f",
-      "machineHash": "6c7a20d7730f37a86f159ff1950a516282769e0edd7a9091c59bd10508e1360f",
-      "machineText": "追加のアーキテクチャ、macOS ユニバーサルビルド、試験的なモバイルターゲットは後で設定してください。最初のローカルビルド後に `wails.yaml` へ追加できます。",
+      "sourceHash": "0166b548833d1224b9e73b844281e1c450397a5785d8b464503e8d0da1a157a7",
+      "targetHash": "27444efbaa7bad269ce259b5b94e1dbffd6563c5f3a1831ae4bb4ceb6b02d960",
+      "machineHash": "27444efbaa7bad269ce259b5b94e1dbffd6563c5f3a1831ae4bb4ceb6b02d960",
+      "machineText": "追加のアーキテクチャ、macOS ユニバーサルビルド、モバイルターゲットは後で設定してください。最初のローカルビルド後に `wails.yaml` へ追加できます。",
       "status": "machine-translated",
-      "sourcePreview": "Leave additional architectures, macOS universal builds and experimental mobile targets for later. Yo…",
+      "sourcePreview": "Leave additional architectures, macOS universal builds and mobile targets for later. You can add the…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0048-heading-01": {
       "sourceHash": "b4957542684c0e4314729c581f5a1caccde6b49578814530f832453e748e922d",
@@ -604,67 +604,67 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0049-text-01": {
       "sourceHash": "d43dea1655a7049ce2c28f3b9ab6007333be6de512289d911342b33649634491",
-      "targetHash": "e2229b73f74922e36ba134437bb0061b7ba5b3acfe357c47fc3975fadf32d71c",
-      "machineHash": "e2229b73f74922e36ba134437bb0061b7ba5b3acfe357c47fc3975fadf32d71c",
-      "machineText": "パッケージ形式のチェックボックスはすべて未選択のままにし、**リリース出力に署名**をオフにします。**続行**をクリックします。",
+      "targetHash": "5af61f1627276d9d151a95e9c3ab39f3c1444c5b9fc93689928dbaace69a01b1",
+      "machineHash": "5af61f1627276d9d151a95e9c3ab39f3c1444c5b9fc93689928dbaace69a01b1",
+      "machineText": "パッケージ形式のチェックボックスは選択せず、**リリース出力に署名**もオフのままにします。**続行**をクリックします。",
       "status": "machine-translated",
       "sourcePreview": "Leave the package format boxes unchecked and **Sign release outputs** off. Click **Continue**.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0050-text-01": {
       "sourceHash": "231d13f8baae8fedf2713999c8de6e5d3eb42acda295d763343d5a655074349f",
-      "targetHash": "2799b917675087a4f0bee2a24cbc357d70a10faf93665c279c3489d98a80620a",
-      "machineHash": "2799b917675087a4f0bee2a24cbc357d70a10faf93665c279c3489d98a80620a",
-      "machineText": "![追加の Linux パッケージ形式が選択されておらず、署名がオフになっているパッケージ画面。](/assets/screenshots/wake/packages.png)",
+      "targetHash": "4a5594a01c0df0e5aa11cb55f5b56a81b8f1d42090b40990a9127c050708fb87",
+      "machineHash": "4a5594a01c0df0e5aa11cb55f5b56a81b8f1d42090b40990a9127c050708fb87",
+      "machineText": "![追加の Linux パッケージ形式が選択されておらず、署名もオフになっているパッケージ画面。](/assets/screenshots/wake/packages.png)",
       "status": "machine-translated",
       "sourcePreview": "![Packages screen with no additional Linux package formats selected and signing off.](/assets/screen…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0051-text-01": {
       "sourceHash": "ba63c632b4796fc0c5bcfa848dab23d9104aa125834b199bb9216569b7097475",
-      "targetHash": "3b7cee2ef3b3e0d4565c6cc34dad182bf011684314e9e9d4a43b1481a06b8477",
-      "machineHash": "3b7cee2ef3b3e0d4565c6cc34dad182bf011684314e9e9d4a43b1481a06b8477",
-      "machineText": "追加の形式を選択しない場合、Wake はターゲットのデフォルト出力（デスクトップ実行可能ファイル、または macOS GUI の場合は macOS アプリケーションバンドル）を生成します。ローカルでアプリケーションを確認するには、これで十分です。形式を選択すると、サポートされている場合は DMG、MSIX、NSIS、DEB、AppImage などの配布用出力が追加されます。",
+      "targetHash": "b3249350dcc45928655e8b4e76d295bf3398e529f7b228277f75535030d33809",
+      "machineHash": "b3249350dcc45928655e8b4e76d295bf3398e529f7b228277f75535030d33809",
+      "machineText": "追加の形式を選択しない場合、Wake はターゲットのデフォルト出力を生成します。デスクトップ実行ファイル、または macOS GUI の場合は macOS アプリケーションバンドルです。ローカルでアプリケーションを確認するには、これで十分です。形式を選択すると、サポートされている場合に DMG、MSIX、NSIS、DEB、AppImage などの配布用出力が追加されます。",
       "status": "machine-translated",
       "sourcePreview": "With no additional formats selected, Wake produces the target's default output: a desktop executable…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0052-text-01": {
       "sourceHash": "eaadf8a0193471159dcf7586f28ef6397b55a4c2dd9c5b35c9c1a36d3ba8f209",
-      "targetHash": "00cbba502782ac54aca24b05cec0b11129ff3d3328535080f0af453110f71aa7",
-      "machineHash": "00cbba502782ac54aca24b05cec0b11129ff3d3328535080f0af453110f71aa7",
-      "machineText": "この最初のローカルビルドでは、署名は任意です。未署名のビルドが成功しても、アプリケーションを一般公開できる状態になったとは限りません。署名付きプロジェクトの場合は、作成前に `wails3 setup` で再利用可能な認証情報を設定するか、作成後に `wails.yaml` で署名を設定します。作成ウィザードは設定済みの認証情報を使用しますが、グローバルな署名設定は変更しません。",
+      "targetHash": "9c2e84f373b6c51303d0e4075ac9b559d06ea540bbfd75d0562f7eb0d87506de",
+      "machineHash": "9c2e84f373b6c51303d0e4075ac9b559d06ea540bbfd75d0562f7eb0d87506de",
+      "machineText": "この最初のローカルビルドでは、署名は任意です。未署名のビルドが成功しても、アプリケーションを公開配布する準備が整ったことにはなりません。署名するプロジェクトでは、作成前に `wails3 setup` で再利用可能な認証情報を設定するか、作成後に `wails.yaml` で署名を設定してください。作成ウィザードは設定済みの認証情報を使用しますが、グローバルな署名設定は変更しません。",
       "status": "machine-translated",
       "sourcePreview": "Signing is optional for this first local build. A successful unsigned build does not mean the applic…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0053-text-01": {
       "sourceHash": "3e51c95e901a04a41f5796294225430b520df5f7c3b169e3079ec8ca35831b61",
-      "targetHash": "42e9aa72940ae32d1e94fd34668df68f2f5abc4464f8faebb8f5f300812907e0",
-      "machineHash": "42e9aa72940ae32d1e94fd34668df68f2f5abc4464f8faebb8f5f300812907e0",
-      "machineText": "Wake は、秘密鍵やパスワードを `wails.yaml` にコピーせずに、プロジェクト外にある設定済みの証明書ファイルを使用できます。プロジェクトで明示した署名設定が優先されます。一般公開用リリースを準備する前に、[署名設定ガイド](/getting-started/setup/)と[パッケージ化および署名ガイド](/experimental/yaml-builds/#package-and-sign-for-distribution)に従ってください。モバイル署名は YAML で設定します。",
+      "targetHash": "8fb620736dcd0a2458527cabfd99d10e72952437ca7fc94a24cbb025dfbd721d",
+      "machineHash": "8fb620736dcd0a2458527cabfd99d10e72952437ca7fc94a24cbb025dfbd721d",
+      "machineText": "Wake は、秘密鍵やパスワードを `wails.yaml` にコピーせずに、プロジェクト外にある設定済みの証明書ファイルを使用できます。プロジェクトで明示した署名設定が優先されます。公開リリースを準備する前に、[セットアップの署名ガイダンス](/getting-started/setup/)および[パッケージ化と署名のガイド](/experimental/yaml-builds/#package-and-sign-for-distribution)に従ってください。モバイル署名は YAML で設定します。",
       "status": "machine-translated",
       "sourcePreview": "Wake can use configured certificate files outside the project without copying private keys or passwo…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0054-heading-01": {
       "sourceHash": "d2a5d669a61021c631f688884f8d1a16eacaa9b9b3f9210aac874c44e9d901b6",
@@ -676,67 +676,67 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0055-text-01": {
       "sourceHash": "60f835f13a87c19b6b4ceb833bf542bf7f46b77ab69ddc026021d65de0717381",
-      "targetHash": "2542f9f1b27f2e69d0e305e6505b6bcdae5ad0b9f570870e1d315a030b1fbfee",
-      "machineHash": "2542f9f1b27f2e69d0e305e6505b6bcdae5ad0b9f570870e1d315a030b1fbfee",
-      "machineText": "選択内容に応じた要件を確認してください。この一覧は Wake のビルドプランに基づいており、すべてのプラットフォームにすべてのツールをインストールするよう求めるものではありません。",
+      "targetHash": "f74d292df72ff44ebf866b8c3f52a10e6f0ebfbea64b3a1d8deb3f2c9f8be95e",
+      "machineHash": "f74d292df72ff44ebf866b8c3f52a10e6f0ebfbea64b3a1d8deb3f2c9f8be95e",
+      "machineText": "選択内容に応じた要件を確認してください。この一覧は Wake のビルドプランから生成されたものであり、すべてのプラットフォームにすべてのツールをインストールするよう求めるものではありません。",
       "status": "machine-translated",
       "sourcePreview": "Read the requirements for your selections. The list comes from Wake's build plan; it is not a reques…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0056-text-01": {
       "sourceHash": "fa5b51c2f06db842ce3b12e7f28809b056596a29b0cadfd6c28912a1f04d7e3d",
-      "targetHash": "35beddae1492a6cf432fdc299c72c6b56b7cd5da3718a0677bcb56eabf6e4328",
-      "machineHash": "35beddae1492a6cf432fdc299c72c6b56b7cd5da3718a0677bcb56eabf6e4328",
-      "machineText": "![ローカルの Linux ソースビルドについて解決された要件を示す「ツール」画面。](/assets/screenshots/wake/tools.png)",
+      "targetHash": "96c9102a1b896f35f9ab88e7384da41e73ca2bdd9bb1b39556ea6c55be4d89c3",
+      "machineHash": "96c9102a1b896f35f9ab88e7384da41e73ca2bdd9bb1b39556ea6c55be4d89c3",
+      "machineText": "![ローカルの Linux ソースビルドについて解決された要件を表示するツール画面。](/assets/screenshots/wake/tools.png)",
       "status": "machine-translated",
       "sourcePreview": "![Tools screen showing the requirements resolved for the local Linux source build.](/assets/screensh…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0057-text-01": {
       "sourceHash": "f86493e6940487cfc121c57f603f00396cf8c648629dd1c2bab905b98cfc1ccd",
-      "targetHash": "0f05fe1fb7d4497f96cb5de89525354f929efb84d5d2ee1aef8e2449c4fda16a",
-      "machineHash": "0f05fe1fb7d4497f96cb5de89525354f929efb84d5d2ee1aef8e2449c4fda16a",
-      "machineText": "このレッスンでは、Go とフロントエンド用ツールに加えて、ホストの標準 GUI バックエンドに必要なネイティブ開発ツールが必要です。Docker が一律に必要なわけではありません。CGo を使用するクロスビルドでは、コンパイラとターゲットライブラリ、またはサポートされているコンテナツールチェーンが必要になる場合があります。",
+      "targetHash": "c78ca018c9a60ba8ba203989ce54baa60869021e28e571f39a30b9129d23e084",
+      "machineHash": "c78ca018c9a60ba8ba203989ce54baa60869021e28e571f39a30b9129d23e084",
+      "machineText": "このレッスンでは、Go とフロントエンドツールに加えて、ホストの標準 GUI バックエンドに必要なネイティブ開発ツールが必要です。Docker が一律に必要なわけではありません。CGo を使用するクロスビルドでは、コンパイラとターゲット用ライブラリ、またはサポートされているコンテナツールチェーンが必要になる場合があります。",
       "status": "machine-translated",
       "sourcePreview": "For this lesson, expect Go and the frontend tools, plus the native development tools required by you…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0058-text-01": {
       "sourceHash": "333d40078cbe8b2256ad5f14e07f8764da06f6f48d425831b36fc8a763014270",
-      "targetHash": "0e4fa6c2ece20a8f15dc6bbe9badac6a012724300e0c7ea5bba9d774305e1d43",
-      "machineHash": "0e4fa6c2ece20a8f15dc6bbe9badac6a012724300e0c7ea5bba9d774305e1d43",
-      "machineText": "ローカルビルドを試す前に、**準備未完了**、**設定が必要**、または **更新が必要** と表示された行を解決してください。表示されている手順があればそれを使用し、なければ[プラットフォーム別インストールガイド](/getting-started/installation/)を参照してから、**要件を再確認**をクリックします。インストールによってターミナルの `PATH` が変更された場合は、更新後のターミナルから `wails3 init -ui` を再起動し、選択をやり直してください。",
+      "targetHash": "e740edd748858724925513831254a3c5b76f63008d17f858f643cc27546a9196",
+      "machineHash": "e740edd748858724925513831254a3c5b76f63008d17f858f643cc27546a9196",
+      "machineText": "ローカルビルドを試す前に、**準備未完了**、**設定が必要**、または**更新が必要**と表示された行の問題を解消してください。表示されている手順があればそれを使用し、なければ[プラットフォーム別インストールガイド](/getting-started/installation/)を参照してから、**要件を再確認**をクリックします。インストールによってターミナルの `PATH` が変更された場合は、更新済みのターミナルから `wails3 init -ui` を再起動し、選択をやり直してください。",
       "status": "machine-translated",
       "sourcePreview": "Resolve rows marked **Not ready**, **Needs configuration** or **Update needed** before trying the lo…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0059-text-01": {
       "sourceHash": "83683df24567d2ca3624075c261a1e8ff4428a5f9d13e04f3b1c5a9476dab8f8",
-      "targetHash": "2e27f389954d53da7956bc1a5175efea4b73a293e1bbc0c0382254a08a634eee",
-      "machineHash": "2e27f389954d53da7956bc1a5175efea4b73a293e1bbc0c0382254a08a634eee",
-      "machineText": "このコンピューターにツールや署名用認証情報がなくても、ウィザードは有効なプロジェクトを作成できます。これは CI の設定には便利ですが、このチュートリアルでは、このコンピューター上で実行できるビルドが必要です。無効な設定は作成前に修正する必要があります。",
+      "targetHash": "20ae782ee97d6eb4679f72a9ddb5f093b56407a36867e349a000fb1a80d2ab0a",
+      "machineHash": "20ae782ee97d6eb4679f72a9ddb5f093b56407a36867e349a000fb1a80d2ab0a",
+      "machineText": "このコンピューターにツールや署名用の認証情報がなくても、ウィザードは有効なプロジェクトを作成できます。これは CI の設定には便利ですが、このチュートリアルでは、このコンピューターで実行できるビルドが必要です。無効な設定は、作成前に修正する必要があります。",
       "status": "machine-translated",
       "sourcePreview": "The wizard can create a valid project even when this computer lacks tools or signing credentials. Th…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0060-heading-01": {
       "sourceHash": "25c173f6ced6f99ec77add8c3bc15df61b51db04149b136bd84933cb4648ff7a",
@@ -748,67 +748,67 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0061-text-01": {
       "sourceHash": "089e548dfbb2919f2828b8a2bbec1eef85599e58b1deaaf58273b79394309ad0",
-      "targetHash": "883d32200458984879cede48b831fe81b6d63fb310cf0712fc5500fa593e83be",
-      "machineHash": "883d32200458984879cede48b831fe81b6d63fb310cf0712fc5500fa593e83be",
-      "machineText": "選択内容が、デスクトップアプリケーション、標準バックエンド、ホスト環境のターゲット、署名無効になっていることを確認します。**ツール**で**プロジェクトを作成**をクリックし、**プロジェクトの選択内容を受け付けました**と表示されるまで待ちます。ターミナルに戻り、CLI によるプロジェクトの作成が完了するまで待ちます。ブラウザーでの確認は、選択内容を受け付けるだけです。",
+      "targetHash": "8bbc2bfc158f4892a843198bbffb6249a3da8118cb71f122d20ed3393e9b3a0a",
+      "machineHash": "8bbc2bfc158f4892a843198bbffb6249a3da8118cb71f122d20ed3393e9b3a0a",
+      "machineText": "デスクトップアプリケーション、標準バックエンド、使用中のホストをターゲットに指定し、署名を無効にしていることを確認します。**ツール**画面で **プロジェクトを作成**をクリックし、**プロジェクトの選択内容を受け付けました**と表示されるまで待ちます。ターミナルに戻り、CLI によるプロジェクト作成が完了するまで待ってください。ブラウザーでの確認は、選択内容を受け付けるだけです。",
       "status": "machine-translated",
       "sourcePreview": "Check your choices: desktop application, standard backend, your host target, and signing disabled. O…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:57:14Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0062-text-01": {
       "sourceHash": "86aacf14d019a8b3e1b8d5544c5330497a4bf9cc211aaa10f2e8e01369facd1c",
-      "targetHash": "e7b87c3404cebe40fd0db356c489887537b967d9136666f421db3701be00fa41",
-      "machineHash": "e7b87c3404cebe40fd0db356c489887537b967d9136666f421db3701be00fa41",
-      "machineText": "![作成成功後に使用する予定のアプリケーションパスとコマンドが表示された「プロジェクトの選択内容を受け付けました」画面。](/assets/screenshots/wake/save.png)",
+      "targetHash": "46ab9d6c3440feffee3f6cd40115ab995246dc71c421283f6ba6bfd92b09ae09",
+      "machineHash": "46ab9d6c3440feffee3f6cd40115ab995246dc71c421283f6ba6bfd92b09ae09",
+      "machineText": "![予定されているアプリケーションのパスと、作成成功後に使用するコマンドを表示する、プロジェクトの選択内容の受付完了画面。](/assets/screenshots/wake/save.png)",
       "status": "machine-translated",
       "sourcePreview": "![Project choices accepted screen showing the planned application path and commands to use after cre…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:57:14Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0063-text-01": {
       "sourceHash": "5d6a5fbfb2909dadeca4fba4c9cf41778ee3a430993a419b79ae80ec0ad352a2",
-      "targetHash": "d765ce8f51a10bd5e4cd2b8acfc39514335408fe6e8a8df0687d6efc98ea0764",
-      "machineHash": "d765ce8f51a10bd5e4cd2b8acfc39514335408fe6e8a8df0687d6efc98ea0764",
-      "machineText": "ウィザードはソースを作成し、ターゲット、パッケージ、署名の選択内容を `wails.yaml` 内の `profiles.setup` に保存します。また、アプリケーションの種類、フロントエンドの有効化、プロジェクト全体のバックエンドも設定します。ブラウザーを閉じてターミナルに戻ることができます。プロジェクトの作成が完了するまで待ってから、次を実行します。",
+      "targetHash": "c552828d1d86b7cb09c2e094f6fca134b3f6068cdffe47ddbff1f85643ab9fcd",
+      "machineHash": "c552828d1d86b7cb09c2e094f6fca134b3f6068cdffe47ddbff1f85643ab9fcd",
+      "machineText": "ウィザードはソースを作成し、ターゲット、パッケージ、署名の選択内容を `wails.yaml` 内の `profiles.setup` に保存します。また、アプリケーションの種類、フロントエンドの有効化、およびプロジェクト全体のバックエンドも設定します。ブラウザーを閉じてターミナルに戻ってかまいません。プロジェクトの作成が完了するまで待ってから、次を実行します。",
       "status": "machine-translated",
       "sourcePreview": "The wizard creates the source and saves the target, package and signing choices under `profiles.setu…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0064-text-01": {
       "sourceHash": "0dac4df2632f8797436ca8fd0be001536765c817085e1eded7adc4fa9df7b079",
-      "targetHash": "bff4ae39b1c78ac1dd9501f54bdb3f86d533b1168cc08c7caef95da1de0b1dc7",
-      "machineHash": "bff4ae39b1c78ac1dd9501f54bdb3f86d533b1168cc08c7caef95da1de0b1dc7",
-      "machineText": "これで、`main.go`、Go モジュール、`frontend` ディレクトリ、ネイティブの `wails.yaml` が作成されているはずです。組み込みテンプレートは Wake を直接使用するため、この新しいプロジェクトを移行する必要はありません。コミュニティテンプレートには独自のレガシータスクが含まれている場合があり、その場合は後述する移行レビューが必要になることがあります。",
+      "targetHash": "4d7bfa8c3c0ad21a87cc354f02fe7afb8e00f76e6556b6102524901087041816",
+      "machineHash": "4d7bfa8c3c0ad21a87cc354f02fe7afb8e00f76e6556b6102524901087041816",
+      "machineText": "これで、`main.go`、Go モジュール、`frontend` ディレクトリ、およびネイティブの `wails.yaml` が作成されているはずです。組み込みテンプレートは Wake を直接使用するため、この新しいプロジェクトを移行する必要はありません。コミュニティテンプレートには独自の従来タスクが含まれている場合があり、その場合は代わりに後述の移行レビューが必要になることがあります。",
       "status": "machine-translated",
       "sourcePreview": "You should now have `main.go`, a Go module, a `frontend` directory and a native `wails.yaml`. The bu…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0065-text-01": {
       "sourceHash": "198c81f9344497805cff609214e513995a6e091cb9907694ae060df441c88f93",
-      "targetHash": "712d863c9380c5147592131baea324a15f8cdffb6593d9760e0d8d1622b3cb34",
-      "machineHash": "712d863c9380c5147592131baea324a15f8cdffb6593d9760e0d8d1622b3cb34",
-      "machineText": "完了画面には `wails3 build setup` と `wails3 dev` が表示されます。プロファイル名は重要です。`wails3 build setup` は、直前に保存した選択内容を使用します。単に `wails3 build` を実行しても、`setup` プロファイルは自動的に選択されません。プロファイル名は、`wails3 setup` を実行する必要があるという意味ではありません。",
+      "targetHash": "eabc3f055431399167c79eb73b65ac47676d014c5b26e6cc9a147b4bf2acb0da",
+      "machineHash": "eabc3f055431399167c79eb73b65ac47676d014c5b26e6cc9a147b4bf2acb0da",
+      "machineText": "完了画面には `wails3 build setup` と `wails3 dev` が表示されます。プロファイル名は重要です。`wails3 build setup` は、直前に保存した選択内容を使用します。単独の `wails3 build` では、`setup` プロファイルは自動選択されません。プロファイル名にかかわらず、`wails3 setup` を実行する必要はありません。",
       "status": "machine-translated",
       "sourcePreview": "The completion screen shows `wails3 build setup` and `wails3 dev`. The profile name matters: `wails3…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0066-heading-01": {
       "sourceHash": "25879dfe5933593f0e50901fe9309b753e08f3cfe7e6c3ce517b1c7db25b9b04",
@@ -820,7 +820,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0067-text-01": {
       "sourceHash": "1aa17bcf650f7e8671856af3e3cc3ae7746c69340ecef10eb368a41276970d86",
@@ -832,67 +832,67 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0068-text-01": {
       "sourceHash": "1764781bef265d9b79b7ca7de88dd3b515e6c0e6caa217f3ada9a16d021c30d0",
-      "targetHash": "cb54172eeff4b22330a96177a943c05894ac6dbcae1890fdf17de7f0a0d9489e",
-      "machineHash": "cb54172eeff4b22330a96177a943c05894ac6dbcae1890fdf17de7f0a0d9489e",
-      "machineText": "最初のビルドでは、フロントエンドの依存関係をインストールし、バインディングを生成して、アプリケーションをコンパイルします。以降のビルドでは、変更されていない処理の結果を再利用できます。**ビルド成功**と表示されるまで待ち、CLI が出力するパスを確認してください。デフォルトの出力ディレクトリは `bin` です。macOS GUI は `.app` バンドルとして構成されます。",
+      "targetHash": "55059a8912a589851d8d02e804314918ca2919425c0ce1ecf511e171277c4d48",
+      "machineHash": "55059a8912a589851d8d02e804314918ca2919425c0ce1ecf511e171277c4d48",
+      "machineText": "最初のビルドでは、フロントエンドの依存関係をインストールし、バインディングを生成して、アプリケーションをコンパイルします。以降のビルドでは、変更されていない処理の結果を再利用できます。**ビルド成功**と表示されるまで待ち、CLI が出力したパスを確認してください。デフォルトの出力ディレクトリは `bin` です。macOS GUI は `.app` バンドルとして構成されます。",
       "status": "machine-translated",
       "sourcePreview": "The first build installs frontend dependencies, generates bindings and compiles the application. Lat…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0069-text-01": {
       "sourceHash": "8b364d3c87156dd83880b27180f396e9f22a965503f022842f4dbb4559d20f8f",
-      "targetHash": "4af2d33bf32e35dd4e987bea198c48757a443893e36ef2a1b7478fcbe4f24cda",
-      "machineHash": "4af2d33bf32e35dd4e987bea198c48757a443893e36ef2a1b7478fcbe4f24cda",
-      "machineText": "自分のコンピューターで開発モードを開始します。",
+      "targetHash": "e46d10c7592cd1b033c6e75c8f176d77f79162b449fcbf7cf943223dad3593f9",
+      "machineHash": "e46d10c7592cd1b033c6e75c8f176d77f79162b449fcbf7cf943223dad3593f9",
+      "machineText": "使用中のコンピューターで開発モードを開始します。",
       "status": "machine-translated",
       "sourcePreview": "Start development mode on your own computer:",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0070-text-01": {
       "sourceHash": "ee8076070e5225e53b577517cafe89c520b13a4585d851cfdd071e576cad03e6",
-      "targetHash": "ff3973608eca989aba8a837ded2beb632a7a37d00beb2861606b456438c662f0",
-      "machineHash": "ff3973608eca989aba8a837ded2beb632a7a37d00beb2861606b456438c662f0",
-      "machineText": "スターターアプリケーションのウィンドウが表示されます。名前を入力し、挨拶機能を試してください。`frontend/index.html` で名前入力欄のプレースホルダーを変更してファイルを保存すると、フロントエンドが更新されます。Go の再ビルドを試すには、`greetservice.go` の挨拶文を編集します。終了したら、ターミナルで **Ctrl+C** を押します。",
+      "targetHash": "684bc5c4cff562966a2e8fedfe65642df7cac0fd727698321458480dd03c8d5c",
+      "machineHash": "684bc5c4cff562966a2e8fedfe65642df7cac0fd727698321458480dd03c8d5c",
+      "machineText": "スターターアプリケーションのウィンドウが表示されるはずです。名前を入力し、あいさつ機能を試してください。`frontend/index.html` にある名前入力欄のプレースホルダーを変更してファイルを保存すると、フロントエンドが更新されるはずです。Go の再ビルドを試すには、`greetservice.go` のあいさつ文を編集します。終了したら、ターミナルで **Ctrl+C** を押してください。",
       "status": "machine-translated",
       "sourcePreview": "You should see the starter application window. Enter your name and try its greeting. Change the name…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0071-text-01": {
       "sourceHash": "51b4143f7cbe5dc1095ab905671ee1792c3c129cb3235bf0a19676166de5c690",
-      "targetHash": "a41e57b96dbcd9c6895b7015abb9e86c405feaa96b51b807fefa277e863a4ff9",
-      "machineHash": "a41e57b96dbcd9c6895b7015abb9e86c405feaa96b51b807fefa277e863a4ff9",
-      "machineText": "開発はローカルホスト上で行うワークフローです。リリースプロファイルに複数のクロスビルドターゲットを含めても、開発ウィンドウを実行できるマシンは変わりません。プロダクション用アプリケーションをローカルでビルドして起動するには、`wails3 run` を使用します。[run リファレンス](/reference/wails-yaml-run/)を参照してください。",
+      "targetHash": "9097946e03a15b2a16a04a2de6ccd3c8dbd5acde9d64623984cf21d407caec8d",
+      "machineHash": "9097946e03a15b2a16a04a2de6ccd3c8dbd5acde9d64623984cf21d407caec8d",
+      "machineText": "開発はローカルホスト上で行うワークフローです。リリースプロファイルに複数のクロスビルドターゲットを含めても、開発ウィンドウを実行できるマシンは変わりません。ローカルで本番用アプリケーションをビルドして起動するには、`wails3 run` を使用してください。詳しくは[run リファレンス](/reference/wails-yaml-run/)を参照してください。",
       "status": "machine-translated",
       "sourcePreview": "Development is a local host workflow. A release profile can contain several cross-build targets with…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0072-text-01": {
       "sourceHash": "0facac5930a964c49d0734413981e1a8470745f9b93c16104328ecad2d756667",
-      "targetHash": "2029969ce1847271b562d010cc794d8654c10445a5d5581d3e9ab32308153360",
-      "machineHash": "2029969ce1847271b562d010cc794d8654c10445a5d5581d3e9ab32308153360",
-      "machineText": "これで、ソースプロジェクト、レビュー済みのビルドプロファイル、正常に動作するローカル開発ループが用意できました。ソースと `wails.yaml` をバージョン管理にコミットしてください。生成された `.wails/` 作業ファイルは、設定の基準となるソースではありません。",
+      "targetHash": "3804a945f4c6665286c14607fc647765ee6758175e0b32bbe58679c0053d28db",
+      "machineHash": "3804a945f4c6665286c14607fc647765ee6758175e0b32bbe58679c0053d28db",
+      "machineText": "これで、ソースプロジェクト、レビュー済みのビルドプロファイル、および機能するローカル開発ループが用意できました。ソースと `wails.yaml` をバージョン管理にコミットしてください。生成された `.wails/` 作業ファイルは、設定のソースではありません。",
       "status": "machine-translated",
       "sourcePreview": "You now have a source project, a reviewed build profile and a working local development loop. Commit…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0073-heading-01": {
       "sourceHash": "05c7efd0a4c9879c1ebf75377b4eea981db8708aa7158ddc13bfb2c0aa9b779b",
@@ -904,7 +904,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0074-cell-01": {
       "sourceHash": "cdbf6975e8a35b0d03558be6822dfae166482c24fb86b0433f60e8167f5c91e4",
@@ -916,19 +916,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0075-cell-01": {
       "sourceHash": "837023af09c576fa10ead2a261590e7814990dcb10a5cc9c20356ca8a7112e40",
-      "targetHash": "fa45b7c86e9b287e37c7bb22d3caf27ae23ca334df9bc312c15dd3b228b82be7",
-      "machineHash": "fa45b7c86e9b287e37c7bb22d3caf27ae23ca334df9bc312c15dd3b228b82be7",
-      "machineText": "Wake のサポート",
+      "targetHash": "6f659dea566e5e14a6bdddfbb2d21d5ca42590ab21dfc3b68ba33e51af3a8043",
+      "machineHash": "6f659dea566e5e14a6bdddfbb2d21d5ca42590ab21dfc3b68ba33e51af3a8043",
+      "machineText": "Wake の対応範囲",
       "status": "machine-translated",
       "sourcePreview": "Wake support",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0076-cell-01": {
       "sourceHash": "b377cd72237b7de58e470fc0c18b30499c2096c32494c4c99dc77bb33aa94a32",
@@ -940,7 +940,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0077-cell-01": {
       "sourceHash": "6748d28d19370ac36e00459f65ceb5acf244170d0d870995ca1d3ab84db3d8eb",
@@ -952,7 +952,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0078-cell-01": {
       "sourceHash": "75b4c662fdd3436b4790bf005a91ad63d396b3dd65c3261cfd944ba1ab702588",
@@ -964,19 +964,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0079-cell-01": {
       "sourceHash": "5d1c0121bf2b1296413c0aa672917e69f457ed4204536aef88b4128935ed6f24",
-      "targetHash": "7ff5c0632b61a5210fce9416e01430290e9cf9a59cd47296d1ff042ff4cb0623",
-      "machineHash": "7ff5c0632b61a5210fce9416e01430290e9cf9a59cd47296d1ff042ff4cb0623",
-      "machineText": "Pure Go と CGo では、コンパイラ要件が異なります。対象の OS とアーキテクチャーでテストしてください。",
+      "targetHash": "f7c2190743c2180c0d2fb48ffafd75377a8626dcd6fb4bff8ca283bf99f9107e",
+      "machineHash": "f7c2190743c2180c0d2fb48ffafd75377a8626dcd6fb4bff8ca283bf99f9107e",
+      "machineText": "Pure Go と CGo では、必要なコンパイラが異なります。配布先の OS とアーキテクチャーでテストしてください。",
       "status": "machine-translated",
       "sourcePreview": "Pure Go and CGo have different compiler requirements. Test on the destination OS and architecture.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0080-cell-01": {
       "sourceHash": "709b6b52260c039aee702481217d7f5cc406e9ac8a82f6ddfe9b73550f5dab73",
@@ -988,7 +988,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0081-cell-01": {
       "sourceHash": "79ef497ad69a530b0fa62afce066d5b8b11bb294f92c8582643c9e0e672c98b6",
@@ -1000,7 +1000,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0082-cell-01": {
       "sourceHash": "3c6a84c413cf8ab81ad7ff5ddc1d31a38282666215d1c22b8c31174a8ae0f5f3",
@@ -1012,7 +1012,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0083-cell-01": {
       "sourceHash": "8bf2800752891ae2155dab2a6e3189cbb8960068f09a3dedd123ff9b8ae588c7",
@@ -1024,31 +1024,31 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0084-cell-01": {
       "sourceHash": "6813d7c822d92924a1425bca12c96c86fd4432c35ce7b38e7a76db97daf4aaed",
-      "targetHash": "d38c1e0cbd1314738b240904ec50dd3773a3a5acb1981505df750b9ee05425ee",
-      "machineHash": "d38c1e0cbd1314738b240904ec50dd3773a3a5acb1981505df750b9ee05425ee",
-      "machineText": "Windows、macOS、DEB/RPM/Arch 向けの、エクスポート済みキーを使用するポータブル署名。ネイティブの ID ストアも引き続き使用できます。",
+      "targetHash": "15ab706e07180805621d94e8f4846ecb1d8cd9a8f1473c40aca1783cfa26521e",
+      "machineHash": "15ab706e07180805621d94e8f4846ecb1d8cd9a8f1473c40aca1783cfa26521e",
+      "machineText": "Windows、macOS、DEB/RPM/Arch 向けの、エクスポート済みキーを使用する移植可能な署名。ネイティブの ID ストアも引き続き使用できます。",
       "status": "machine-translated",
       "sourcePreview": "Portable exported-key signing for Windows, macOS and DEB/RPM/Arch; native identity stores remain ava…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0085-cell-01": {
       "sourceHash": "f8985acc3aa1498b9e885a0f55ddf8bdaa5aed7f710bf42c3436020f1cb8092f",
-      "targetHash": "511953e07e22eb98454d64333e178c3ac5f85dc674a51776b1197d349e42b007",
-      "machineHash": "511953e07e22eb98454d64333e178c3ac5f85dc674a51776b1197d349e42b007",
-      "machineText": "ID、形式、ホストごとに制限があります。AppImage と Void には組み込みの署名フローがありません。",
+      "targetHash": "52cd1ba4565f6c7046d0281f3e06ee85a4c1c7adc5d42b84ca6af4bf6f719216",
+      "machineHash": "52cd1ba4565f6c7046d0281f3e06ee85a4c1c7adc5d42b84ca6af4bf6f719216",
+      "machineText": "ID、形式、ホストには、それぞれ制限があります。AppImage と Void には組み込みの署名フローがありません。",
       "status": "machine-translated",
       "sourcePreview": "Each identity, format and host has limits. AppImage and Void have no built-in signing flow.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0086-cell-01": {
       "sourceHash": "ef6c53c3d466ea115fde97f6f477e10825c67c02db78f3c044e7f9cb2d833349",
@@ -1060,31 +1060,31 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0087-cell-01": {
       "sourceHash": "4ed57a347945bec37c3cb2f2e2a2fa18ab81beccc125c335b684d7875d625a7f",
-      "targetHash": "885bdb6ff96ff870feef1a1753cdc0f1feaff40bda0d4deb70993f17cbcf8fa7",
-      "machineHash": "885bdb6ff96ff870feef1a1753cdc0f1feaff40bda0d4deb70993f17cbcf8fa7",
-      "machineText": "チーム API キーによる送信とチケットのステープル処理、または macOS キーチェーンプロファイル。",
+      "targetHash": "ee898581931025867e5ce95b6b7de3ecaa7c77837fbb6d68a6f134e3544b7496",
+      "machineHash": "ee898581931025867e5ce95b6b7de3ecaa7c77837fbb6d68a6f134e3544b7496",
+      "machineText": "チーム用 API キーによる提出とチケットのステープル、または macOS キーチェーンプロファイル。",
       "status": "machine-translated",
       "sourcePreview": "Team API-key submission and ticket stapling, or a macOS keychain profile.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0088-cell-01": {
       "sourceHash": "f14e8eb0bc362b8fa739f4fa94103e61b548b346c8a29192bf2b3b39b4e1fdab",
-      "targetHash": "1fd2c320254caeba3acc26910821f463a5c34c06346853cb58e7d6bc83101a76",
-      "machineHash": "1fd2c320254caeba3acc26910821f463a5c34c06346853cb58e7d6bc83101a76",
-      "machineText": "適切な Developer ID 署名とタイムスタンプは、引き続き必要です。Go で生成したテスト署名がネイティブチェックに合格しても、Apple がリリースを受理する証明にはなりません。",
+      "targetHash": "8fb9fc8b9a930d3d3e6b95a6cc112a81ca0dfe984b00bc8d62d449798618dc72",
+      "machineHash": "8fb9fc8b9a930d3d3e6b95a6cc112a81ca0dfe984b00bc8d62d449798618dc72",
+      "machineText": "適切な Developer ID 署名とタイムスタンプも必要です。Go で生成したテスト署名がネイティブチェックに合格しても、Apple がリリースを受け入れることの証明にはなりません。",
       "status": "machine-translated",
       "sourcePreview": "A suitable Developer ID signature and timestamp are still required. Go-generated test signatures pas…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0089-cell-01": {
       "sourceHash": "6c36a117c3c19848f51c0bd61dbbeb70ca128c725854518f2d2f59be38c11705",
@@ -1096,31 +1096,31 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0090-cell-01": {
       "sourceHash": "61ff360cbd823384c44774090e58e300c0b7da32f534d14ae90a0e2ff1430691",
-      "targetHash": "653f93caac5e140a5bca8f9feda0e76b427b7cc523889793838093d3af9e436f",
-      "machineHash": "653f93caac5e140a5bca8f9feda0e76b427b7cc523889793838093d3af9e436f",
-      "machineText": "GUI、CLI、またはサーバーのプライマリプログラムと、名前付きの付随プログラム。",
+      "targetHash": "570c141de08b0a032554dc4797b22e5a9069d8af20f3a733cff99e02ea2b8d9c",
+      "machineHash": "570c141de08b0a032554dc4797b22e5a9069d8af20f3a733cff99e02ea2b8d9c",
+      "machineText": "GUI、CLI、またはサーバーのプライマリプログラムと、名前付きのコンパニオンプログラム。",
       "status": "machine-translated",
       "sourcePreview": "A GUI, CLI or server primary program plus named companion programs.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0091-cell-01": {
       "sourceHash": "472d66570cd1d76cbc58230dc873b4779e8314b39e12840a7860212189596653",
-      "targetHash": "d472e1f56fb98a99197aa6776730be2e767fd7b9ca61c4f8c68da141a70c1429",
-      "machineHash": "d472e1f56fb98a99197aa6776730be2e767fd7b9ca61c4f8c68da141a70c1429",
-      "machineText": "付随プログラムのパッケージと種類を YAML で宣言します。ウィザードはそれらのソースを生成しません。",
+      "targetHash": "680fca2de2a5511622d45dc0df268c3704b0ba95ccbaddf1117f81659a727737",
+      "machineHash": "680fca2de2a5511622d45dc0df268c3704b0ba95ccbaddf1117f81659a727737",
+      "machineText": "コンパニオンパッケージとその種類を YAML で宣言します。ウィザードはそれらのソースを生成しません。",
       "status": "machine-translated",
       "sourcePreview": "Declare companion packages and kinds in YAML. The wizard does not generate their source.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0092-cell-01": {
       "sourceHash": "636ff467d045549525c6b325959a7c247c543bde5e0d46b97fb79d431d815363",
@@ -1132,91 +1132,91 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0093-cell-01": {
       "sourceHash": "f4a0f3a9a779ee7ee63f10fcefa392a9b876e6599aa9fdcc8ed77340e024749e",
-      "targetHash": "f4a0f3a9a779ee7ee63f10fcefa392a9b876e6599aa9fdcc8ed77340e024749e",
+      "targetHash": "08d7a7d31418607793efecb90bbcc8fb09384a95cd2cdda852f8470e13bf8a61",
       "machineHash": "08d7a7d31418607793efecb90bbcc8fb09384a95cd2cdda852f8470e13bf8a61",
       "machineText": "`wails3 build setup --skip-build`。",
-      "status": "protected",
+      "status": "machine-translated",
       "sourcePreview": "`wails3 build setup --skip-build`.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0094-cell-01": {
       "sourceHash": "cbc6edd387d64e9d6d3c93e46e2d38b2d5a63a7b11da1b17d64db32edd91a539",
-      "targetHash": "b841d39f95ea085ddedbc1fc7767e5f496618940a81959debf5b4808571c9a54",
-      "machineHash": "b841d39f95ea085ddedbc1fc7767e5f496618940a81959debf5b4808571c9a54",
-      "machineText": "`build.output` で、実行可能ファイル名とアーキテクチャーが一致するものを指定します。このフラグはコマンド実行時に一度だけ指定する選択肢であり、永続的なプロファイル設定ではありません。",
+      "targetHash": "fa8b0a3e786c508959e019db3123acf407ea5129232d82bbcb3cd15867bffcbb",
+      "machineHash": "fa8b0a3e786c508959e019db3123acf407ea5129232d82bbcb3cd15867bffcbb",
+      "machineText": "`build.output` で、一致する実行ファイル名とアーキテクチャーを指定します。このフラグは一度限りのコマンド選択であり、永続的なプロファイル設定ではありません。",
       "status": "machine-translated",
       "sourcePreview": "Supply matching executable names and architectures in `build.output`. This flag is a one-time comman…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0095-cell-01": {
       "sourceHash": "d71317a40e5bf33833e45d37d54b8229d7ab0cc32f461120bbc2fb895e076715",
-      "targetHash": "9d72efdcdb4c00fe4a1003b9791aa63858b82061a928273117ada93dcb7c182a",
-      "machineHash": "9d72efdcdb4c00fe4a1003b9791aa63858b82061a928273117ada93dcb7c182a",
-      "machineText": "リリースの自動化を追加する",
+      "targetHash": "3a839de0fa0ae2e5a419b7b092c4d4645f297ae8d94fc51c8ebd1f98d485f3f5",
+      "machineHash": "3a839de0fa0ae2e5a419b7b092c4d4645f297ae8d94fc51c8ebd1f98d485f3f5",
+      "machineText": "リリース自動化を追加する",
       "status": "machine-translated",
       "sourcePreview": "Add release automation",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0096-cell-01": {
       "sourceHash": "6110c8cbccad0a9a6905408c3c16abae79f9f73ca878ee6e99da3c1d887933e1",
-      "targetHash": "3943f2577c3e0c07af6d0ff5ceece7466c455db9efa99c844322f49f35a3a2fc",
-      "machineHash": "3943f2577c3e0c07af6d0ff5ceece7466c455db9efa99c844322f49f35a3a2fc",
-      "machineText": "名前付きプロファイル、範囲が制限されたライフサイクルフック、キャッシュ、パッケージ処理の並列実行。",
+      "targetHash": "f8761abff70fcafb711cd935882b942c49422ceb3ecd275abba38dec70fccb9c",
+      "machineHash": "f8761abff70fcafb711cd935882b942c49422ceb3ecd275abba38dec70fccb9c",
+      "machineText": "名前付きプロファイル、範囲が限定されたライフサイクルフック、キャッシュ、およびパッケージ処理の並列実行。",
       "status": "machine-translated",
       "sourcePreview": "Named profiles, bounded lifecycle hooks, caching and parallel package work.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0097-cell-01": {
       "sourceHash": "8b1ad4aed93ce90fbc84846df534f3a33e946e0ab9fd057c07a8739444a7d651",
-      "targetHash": "ea022979c53383ed7fc39bc97d048e2648256c3e27a02bbe1b00ea5010c7324d",
-      "machineHash": "ea022979c53383ed7fc39bc97d048e2648256c3e27a02bbe1b00ea5010c7324d",
-      "machineText": "リテラル YAML と、宣言済みのプロジェクト所有スクリプトを使用してください。任意の Taskfile 動作を Wake の拡張機構として使用することはできません。",
+      "targetHash": "b4b32ce592c6eac7133fc7ee3356f07f7ec3b51d61bee7f21a90c62f792500d6",
+      "machineHash": "b4b32ce592c6eac7133fc7ee3356f07f7ec3b51d61bee7f21a90c62f792500d6",
+      "machineText": "リテラル YAML と、宣言済みのプロジェクト所有スクリプトを使用してください。任意の Taskfile 動作は、Wake の拡張メカニズムではありません。",
       "status": "machine-translated",
       "sourcePreview": "Use literal YAML and declared project-owned scripts. Arbitrary Taskfile behaviour is not a Wake exte…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0098-text-01": {
       "sourceHash": "d548daa22c0a7950648b54b6c21c32c3125e83fcdeffdf5aa6978607af787324",
-      "targetHash": "32f53087d69c4eef1dc2dd463c4a97eedb70a94fe23f6117a3fab8ffbd6230ec",
-      "machineHash": "32f53087d69c4eef1dc2dd463c4a97eedb70a94fe23f6117a3fab8ffbd6230ec",
-      "machineText": "`wails.yaml` で `profiles.setup`、その他の名前付きプロファイル、詳細設定を編集します。共有設定と認証情報を変更するには、`wails3 setup` を使用します。完全な例とパッケージ要件については、[YAML ビルドガイド](/experimental/yaml-builds/)を参照してください。GUI アプリケーションには、引き続き対象環境のシステムライブラリが必要です。Pure Go を使用しても、完全な静的アプリケーションにはなりません。",
+      "targetHash": "150bb61b1045940b68390608fa2481abad5385e2e79b774f4ac2f8b6e8300749",
+      "machineHash": "150bb61b1045940b68390608fa2481abad5385e2e79b774f4ac2f8b6e8300749",
+      "machineText": "`wails.yaml` で、`profiles.setup`、その他の名前付きプロファイル、および詳細設定を編集します。共有設定と認証情報を変更するには、`wails3 setup` を使用してください。完全な例とパッケージ要件については、[YAML ビルドガイド](/experimental/yaml-builds/)を参照してください。GUI アプリケーションには、引き続き配布先のシステムライブラリが必要です。Pure Go を使用しても、完全な静的アプリケーションになるわけではありません。",
       "status": "machine-translated",
       "sourcePreview": "Edit `profiles.setup`, other named profiles and advanced settings in `wails.yaml`. Use `wails3 setup…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0099-text-01": {
-      "sourceHash": "143a2be1f20940665441114f6267e59248f1ba6560be05545dfd6d9d460fc275",
-      "targetHash": "4244d1723940b781301bcc1546ccfb88f1f61b92da657ce9bb10fa07d9656dfe",
-      "machineHash": "4244d1723940b781301bcc1546ccfb88f1f61b92da657ce9bb10fa07d9656dfe",
-      "machineText": "iOS と Android は引き続き実験的な機能であり、それぞれのプラットフォーム SDK と CGo が必要です。この最初のデスクトップ向けレッスンの対象外です。ウィザードを使用しても、任意のホスト間でモバイルビルドを移植可能にはできません。",
+      "sourceHash": "1116887cb42ab1a7f55ca55df93bd6b9927ea9db7eba86c2d35e37c41c54cd88",
+      "targetHash": "5e29b7e210546ab9a76a761474046ca28ed6900ab515efe82fafa61e89b7aa40",
+      "machineHash": "5e29b7e210546ab9a76a761474046ca28ed6900ab515efe82fafa61e89b7aa40",
+      "machineText": "iOS と Android には、それぞれのプラットフォーム SDK と CGo が必要であり、この最初のデスクトップ向けレッスンの範囲外です。ウィザードを使用しても、任意のホスト間でモバイルビルドを移植できるようにはなりません。",
       "status": "machine-translated",
-      "sourcePreview": "iOS and Android remain experimental, need their platform SDKs and CGo, and are outside this first de…",
+      "sourcePreview": "iOS and Android need their platform SDKs and CGo, and are outside this first desktop lesson. The wiz…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0100-heading-01": {
       "sourceHash": "391ff241dbd12b1515fc1bb2839545855c219145a62076327fbb7dc4acabe618",
@@ -1228,19 +1228,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0101-text-01": {
       "sourceHash": "1eedc005c31db637637f1dadae9fd6faedb575281b1035b039de29c9f52e0764",
-      "targetHash": "b95c41d9ce7ebff980b22e611fcc82074b96e0c9089a556615796978179a775b",
-      "machineHash": "b95c41d9ce7ebff980b22e611fcc82074b96e0c9089a556615796978179a775b",
-      "machineText": "作業中の **Wails v3** プロジェクトについて、別のブランチまたは作業コピーで作業してください。これはビルド設定の移行であり、Wails v2 からのアップグレードではありません。有効化後に動作を比較できるよう、既存のビルド結果とテストを保持してください。",
+      "targetHash": "f8cf194a297a2d9c653917fa33b49590a4510959599bf9cab6a5d3dbca14f906",
+      "machineHash": "f8cf194a297a2d9c653917fa33b49590a4510959599bf9cab6a5d3dbca14f906",
+      "machineText": "作業中の **Wails v3** プロジェクトとは別のブランチまたは作業コピーで作業してください。これはビルド設定の移行であり、Wails v2 からのアップグレードではありません。有効化後に動作を比較できるよう、既存のビルド結果とテストを残しておいてください。",
       "status": "machine-translated",
       "sourcePreview": "Work on a separate branch or copy of a working **Wails v3** project. This is a build-configuration m…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0102-text-01": {
       "sourceHash": "2b04bfe22531e38afddcbcc1f7d3018a6a595bbd87dc8b0c059640c8d5a65f2f",
@@ -1252,19 +1252,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0103-text-01": {
       "sourceHash": "638c3bdf43c68e99f2000e04abffc1810a6317756edf3f62c1c38dae12985fad",
-      "targetHash": "617a274b169a387fe543433ac0c835df1e4a1bf127f919a0ef012613cc13d562",
-      "machineHash": "617a274b169a387fe543433ac0c835df1e4a1bf127f919a0ef012613cc13d562",
-      "machineText": "カスタムタスク、変数のオーバーライド、開発ポリシーについては、引き続き確認が必要です。解析でプロジェクトを表現できない場合は、レガシービルドのままにして診断結果を報告してください。アクティベーションを通すためだけに、必要な動作を削除しないでください。上記の新規プロジェクト向けチュートリアルでは移行は不要です。",
+      "targetHash": "a94aa2bbea8ca2cb8e29fb65c25acb06bbf81201b8ab59da9613096d6af9970f",
+      "machineHash": "a94aa2bbea8ca2cb8e29fb65c25acb06bbf81201b8ab59da9613096d6af9970f",
+      "machineText": "カスタムタスク、変数のオーバーライド、開発ポリシーについては、引き続きレビューが必要です。解析でプロジェクトを表現できない場合は、レガシービルドのままにして診断結果を報告してください。アクティベーションを通すためだけに必要な動作を削除しないでください。上記の新規プロジェクト向けチュートリアルでは、移行は不要です。",
       "status": "machine-translated",
       "sourcePreview": "Custom tasks, variable overrides and development policies still require review. If analysis cannot r…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0104-heading-01": {
       "sourceHash": "3cccaaf063a2738607afa567ccfb7abc6c4237df88728d379deb1569bd25bd25",
@@ -1276,79 +1276,79 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0105-text-01": {
       "sourceHash": "e82fc5aa46adaf8a1db3d894284c76d497fc2e5b32d0da071ed6bf1b0293fdb4",
-      "targetHash": "1e11c689e27d9186beffbb6e9a20078bf39191972ff38391c4d35a2dd8cad3a5",
-      "machineHash": "1e11c689e27d9186beffbb6e9a20078bf39191972ff38391c4d35a2dd8cad3a5",
-      "machineText": "このページの冒頭に従って Wake を有効にし、プレビュー版 CLI を使用します。既存のプロジェクトルートで次を実行します。",
+      "targetHash": "445cefe7d432375f3781726254f42db81936b9963407cba3217d206d00c77310",
+      "machineHash": "445cefe7d432375f3781726254f42db81936b9963407cba3217d206d00c77310",
+      "machineText": "このページの冒頭にある手順で Wake を有効にし、プレビュー版 CLI を使用してください。既存プロジェクトのルートで、次を実行します。",
       "status": "machine-translated",
       "sourcePreview": "Enable Wake and use the preview CLI from the start of this page. From the existing project root, run…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0106-text-01": {
       "sourceHash": "87ef1ee5e673a4cefacbfd43375d498e782ac727815f517a2f0e16b103f4ee14",
-      "targetHash": "bba9e87e8eea39e1468ed5d34e775944550a0a7e0d101f3e2b14e4a6b7acc77f",
-      "machineHash": "bba9e87e8eea39e1468ed5d34e775944550a0a7e0d101f3e2b14e4a6b7acc77f",
-      "machineText": "報告された、サポート対象の設定とブロッカーを確認してください。アナライザーはレガシー宣言を読み取りますが、そのコマンドは実行しません。ドライランではアクティブなマニフェストは作成されません。機械可読の診断結果を得るには `wails3 migrate --json` を使用します。ドラフトの書き込みも避ける場合は、`--dry-run --json` を使用してください。",
+      "targetHash": "42fae32c09e98cd0746791012fe8f5ef65f894f61a63631ea42118df4a9f41f0",
+      "machineHash": "42fae32c09e98cd0746791012fe8f5ef65f894f61a63631ea42118df4a9f41f0",
+      "machineText": "報告された対応設定とブロッカーを確認してください。アナライザーはレガシー宣言を読み取りますが、そのコマンドは実行しません。ドライランではアクティブなマニフェストは作成されません。機械可読な診断には `wails3 migrate --json` を使用します。ドラフトの書き込みも避ける場合は `--dry-run --json` を使用してください。",
       "status": "machine-translated",
       "sourcePreview": "Read the reported supported settings and blockers. The analyser reads legacy declarations; it does n…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0107-heading-01": {
       "sourceHash": "852ceed3434c62f88bf0e15d1fb70042ae314e1bf17eba4ce483b39ca7b50da4",
-      "targetHash": "9ad64dbcba20e14d802c3ab47a9d5b8f88f7fc5a8ae11761fb3be81b23b5a219",
-      "machineHash": "9ad64dbcba20e14d802c3ab47a9d5b8f88f7fc5a8ae11761fb3be81b23b5a219",
-      "machineText": "2. 非アクティブな提案を作成して確認する",
+      "targetHash": "a561012e3b1baa88369cc06e0fe8595d6dbb1221fdad8a435748e910b502fdda",
+      "machineHash": "a561012e3b1baa88369cc06e0fe8595d6dbb1221fdad8a435748e910b502fdda",
+      "machineText": "2. 非アクティブな提案を作成してレビューする",
       "status": "machine-translated",
       "sourcePreview": "2. Create and review the inactive proposal",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0108-text-01": {
       "sourceHash": "a2831c3fb0b1df91164e6a6ddbb342e5f9c8c5073d6c2bde671218d5fc96326c",
-      "targetHash": "23591dae73f407abb50799d9e65852ee2738bda54348654731a81c881e0ad830",
-      "machineHash": "23591dae73f407abb50799d9e65852ee2738bda54348654731a81c881e0ad830",
-      "machineText": "これにより作成されるのは **`wails.migrated.yaml`** であり、`wails.yaml` ではありません。既存の Taskfile および `build/config.yml` と照らし合わせて確認してください。プロジェクトのメタデータ、フロントエンドコマンド、ターゲットアーキテクチャ、パッケージの内容、アセット、署名設定を確認します。シークレットは環境変数または認証情報ストアに保管してください。",
+      "targetHash": "890f70d02acf4e498b668e1aa5bb2de31b58600196135b3f0d4fe5c36f88274b",
+      "machineHash": "890f70d02acf4e498b668e1aa5bb2de31b58600196135b3f0d4fe5c36f88274b",
+      "machineText": "これにより作成されるのは **`wails.migrated.yaml`** であり、`wails.yaml` ではありません。既存の Taskfile および `build/config.yml` と照らし合わせて確認してください。プロジェクトのメタデータ、フロントエンドコマンド、ターゲットアーキテクチャ、パッケージ内容、アセット、署名設定を確認します。シークレットは環境変数または認証情報ストアに保管してください。",
       "status": "machine-translated",
       "sourcePreview": "This creates **`wails.migrated.yaml`**, not `wails.yaml`. Inspect it alongside your existing Taskfil…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0109-text-01": {
       "sourceHash": "fe2aa5c0a38408091feabd7e904fc7707e1e3c14009f8b82cc91f51e7db91ac5",
-      "targetHash": "bd42d759a2cd70bb65485d6c7855079ba0c1c35018be09f845536581e8b4e5db",
-      "machineHash": "bd42d759a2cd70bb65485d6c7855079ba0c1c35018be09f845536581e8b4e5db",
-      "machineText": "既知の組み込みタスクはネイティブ設定にマッピングできます。引数を取らず、プロジェクトが所有するスクリプトを呼び出す保守的なライフサイクルタスクは、フックに変換できます。それ以外の到達可能なカスタムタスクの動作はブロッカーです。Wake が暗黙に破棄したり、フォールバックとして Task 経由で実行したりすることはありません。",
+      "targetHash": "6e7907835c010df50fd57d0dbc2a4077b088cabaea4bbae8555b456bed3c1612",
+      "machineHash": "6e7907835c010df50fd57d0dbc2a4077b088cabaea4bbae8555b456bed3c1612",
+      "machineText": "既知の組み込みタスクはネイティブ設定にマッピングできます。プロジェクトが所有するスクリプトを呼び出す、保守的で引数のないライフサイクルタスクはフックに変換できます。それ以外の到達可能なカスタムタスクの動作はブロッカーです。Wake が暗黙に削除したり、フォールバックとして Task 経由で実行したりすることはありません。",
       "status": "machine-translated",
       "sourcePreview": "Known built-in tasks can be mapped to native settings. Conservative, argument-free lifecycle tasks t…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0110-text-01": {
       "sourceHash": "5d188374e7a8fc769d3c3834e749363194ac062c6b012f5833c73bb9d2acba16",
-      "targetHash": "d14ea5d46a3adbb30039d4b7d0111d93a776e9baa5a9906d7e00ee8da440bfa7",
-      "machineHash": "d14ea5d46a3adbb30039d4b7d0111d93a776e9baa5a9906d7e00ee8da440bfa7",
-      "machineText": "ドラフトがすでに存在する場合、移行によって確認済みの編集内容が上書きされることはありません。意図的に置換または再生成する前に、コピーを保存してください。アクティベーションチェックを回避するために、ブロックされたドラフトを `wails.yaml` に改名しないでください。サポートされていないレガシー動作を削減または置換し、アクティベーションの前に解析を再実行してください。まだプロジェクトを表現できない場合は、レガシービルドを維持して不足点を報告してください。",
+      "targetHash": "9ced790b78b392789d5c4a072b29ec3942a429b7efbcb98340dff6fd769f85f1",
+      "machineHash": "9ced790b78b392789d5c4a072b29ec3942a429b7efbcb98340dff6fd769f85f1",
+      "machineText": "ドラフトがすでに存在する場合、移行によってレビュー済みの編集内容が上書きされることはありません。意図的に置き換えたり再生成したりする前に、コピーを保存してください。アクティベーションチェックを回避するために、ブロックされたドラフトの名前を `wails.yaml` に変更しないでください。対応していないレガシー動作を削減または置換し、アクティベーション前に解析を再実行してください。プロジェクトをまだ表現できない場合は、レガシービルドを維持して不足点を報告してください。",
       "status": "machine-translated",
       "sourcePreview": "If a draft already exists, migration does not overwrite your reviewed edits. Keep a copy before deli…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0111-heading-01": {
       "sourceHash": "73cfcf00e138521ca8e0553a9dcedb689a9af8383d799cff8816d1b52e6ba5be",
@@ -1360,43 +1360,43 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0112-text-01": {
       "sourceHash": "f297bf4d0d715b41d1e6ea9d622611d3e7e5cce23f4e08eca85134618a1dc7cc",
-      "targetHash": "f3fd25f3b32f168399371941af94ca1f77b751bc5d65dda54f383a88e49bc2c0",
-      "machineHash": "f3fd25f3b32f168399371941af94ca1f77b751bc5d65dda54f383a88e49bc2c0",
-      "machineText": "ドラフトを確認してブロッカーを解消したら、次を実行します。",
+      "targetHash": "efa6b56f24015d1f432d07708b502e845a9b1aa2a8f972ad77e2a239967ab3bc",
+      "machineHash": "efa6b56f24015d1f432d07708b502e845a9b1aa2a8f972ad77e2a239967ab3bc",
+      "machineText": "ドラフトをレビューしてブロッカーを解消したら、次を実行します。",
       "status": "machine-translated",
       "sourcePreview": "After reviewing the draft and resolving blockers, run:",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0113-text-01": {
       "sourceHash": "feb47e0275592f02ea18d37c85a7bc45284833b07bcc9691caa2a9ed0dd5feb1",
-      "targetHash": "ed03fe8d9787f2425f503e3dd24c2f416d749a2351a8a91a006ca5161dffae5d",
-      "machineHash": "ed03fe8d9787f2425f503e3dd24c2f416d749a2351a8a91a006ca5161dffae5d",
-      "machineText": "最初のコマンドは、アクティベーションを反映せずに検査します。2 番目のコマンドはレガシー宣言を再確認し、ドラフトを検証してから `wails.yaml` をアトミックに作成します。アクティベーションに成功すると、非アクティブな `wails.migrated.yaml` は削除されます。Taskfile、`build/config.yml`、スクリプト、アセットには変更を加えません。この時点以降、Wake のビルドはアクティブなマニフェストによって制御されます。古いファイルは第 2 の設定ソースにはなりません。",
+      "targetHash": "2bcab6e9e8ee817b0d536b9937aa54c6620653aa3e0c4628fb5df3e9c0d32c57",
+      "machineHash": "2bcab6e9e8ee817b0d536b9937aa54c6620653aa3e0c4628fb5df3e9c0d32c57",
+      "machineText": "最初のコマンドは、公開せずにアクティベーションを検証します。2 番目のコマンドは、レガシー宣言を再確認し、ドラフトを検証してから `wails.yaml` をアトミックに作成します。アクティベーションに成功すると、非アクティブな `wails.migrated.yaml` は削除されます。Taskfile、`build/config.yml`、スクリプト、アセットは変更されません。これ以降、アクティブなマニフェストが Wake のビルドを制御します。古いファイルは第 2 の設定ソースではありません。",
       "status": "machine-translated",
       "sourcePreview": "The first command checks activation without publishing it. The second rechecks the legacy declaratio…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0114-text-01": {
       "sourceHash": "1b870375ab32146535981fe6d90c5d840cd52a503bffea31d0abec517b7141c2",
-      "targetHash": "482e2ef4038173d69efc7205d6ccf979126a89161fa332aaa13dd88403f4ccdb",
-      "machineHash": "482e2ef4038173d69efc7205d6ccf979126a89161fa332aaa13dd88403f4ccdb",
-      "machineText": "一部の古いプロジェクトには、トップレベルの `info:` セクションを持つ、メタデータ専用の `wails.yaml` がすでに存在します。これはネイティブの Wake マニフェストではありませんが、アクティベーション先をすでに占有しています。そのレガシーファイルを保持したうえで、アクティベーション前に意図的に移動してください。移行ツールが上書きしたり改名したりすることはありません。",
+      "targetHash": "24d3e950fcb303242bc3b416beae501a7e03a7a0a4de610f48d59c73a3f99e9c",
+      "machineHash": "24d3e950fcb303242bc3b416beae501a7e03a7a0a4de610f48d59c73a3f99e9c",
+      "machineText": "一部の古いプロジェクトには、トップレベルの `info:` セクションを持つメタデータ専用の `wails.yaml` がすでに存在します。これはネイティブの Wake マニフェストではありませんが、アクティベーション先をすでに占有しています。アクティベーション前に、そのレガシーファイルを保持したうえで意図的に移動してください。移行ツールがそのファイルを上書きしたり、代わりに名前を変更したりすることはありません。",
       "status": "machine-translated",
       "sourcePreview": "Some older projects already have a metadata-only `wails.yaml` with a top-level `info:` section. Alth…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0115-heading-01": {
       "sourceHash": "f6a005de278ed89396870cad73823650a3cee6633801e9b601dc850e5e4ef37f",
@@ -1408,7 +1408,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0116-text-01": {
       "sourceHash": "78d9133e4779785186cca06c328d49e9961c2528ef8e44568052ec63111484e8",
@@ -1420,7 +1420,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0117-text-01": {
       "sourceHash": "b2e52ea4be42f0bfa530cc9c4f8e87205944a27d5a28935946b02a264812c7bb",
@@ -1432,7 +1432,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0118-heading-01": {
       "sourceHash": "d79dc2dcfffe62b17cef144cef8134f3e0fb2a77fbecbe7d9a7638a009fa1444",
@@ -1444,31 +1444,31 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0119-text-01": {
       "sourceHash": "96dba827ea705dbac52cb4f38e3029a578e0d0d3ed68e515a5dfbedde8bce588",
-      "targetHash": "4e10a5618cbf4a862138864ca3b80219e38ac66d4ffbdbfe6f16857f4203cd78",
-      "machineHash": "4e10a5618cbf4a862138864ca3b80219e38ac66d4ffbdbfe6f16857f4203cd78",
-      "machineText": "`WAILS_EXP_USE_WAKE` の設定を解除するとオプトインは無効になりますが、アクティブな `wails.yaml` がある場合、Taskfile への自動ルーティングは引き続きブロックされます。無効な YAML がある場合もエラーで停止します。逆移行コマンドはありません。",
+      "targetHash": "ba963cc16fee9d68ad56755af53a877f3d35ec5ec430b7426f06e1339cb94359",
+      "machineHash": "ba963cc16fee9d68ad56755af53a877f3d35ec5ec430b7426f06e1339cb94359",
+      "machineText": "`WAILS_EXP_USE_WAKE` の設定を解除するとオプトインは無効になりますが、アクティブな `wails.yaml` が存在する場合は、Taskfile への自動ルーティングが引き続きブロックされます。YAML が無効な場合もエラーで停止します。逆移行コマンドはありません。",
       "status": "machine-translated",
       "sourcePreview": "Unsetting `WAILS_EXP_USE_WAKE` disables the opt-in, but an active `wails.yaml` still blocks automati…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0120-text-01": {
       "sourceHash": "bce5e9d2b1a9be3686fc0d957e27584a61c5c7a1e58025ccc05e7c091a58345d",
-      "targetHash": "01afc7c0ed68ec367796a5e5de09ba27b1dd5e015f190483c1b37f0dc12a8812",
-      "machineHash": "01afc7c0ed68ec367796a5e5de09ba27b1dd5e015f190483c1b37f0dc12a8812",
-      "machineText": "以前のワークフローに戻すには、アクティブなマニフェストが存在しない状態も含め、移行前のプロジェクトリビジョン全体をバージョン管理から復元し、それと互換性のある CLI と依存関係を使用してください。その前に、必要な新しいソース変更を保存してください。試行用に別のブランチを使用すると、この意図的な復旧が大幅に容易になります。",
+      "targetHash": "b5c314193c4a607d0811bcaeb8be7b935c33713ab93003fd5852c277ea9cf202",
+      "machineHash": "b5c314193c4a607d0811bcaeb8be7b935c33713ab93003fd5852c277ea9cf202",
+      "machineText": "以前のワークフローに戻すには、アクティブなマニフェストが存在しない状態も含め、移行前のプロジェクトリビジョン全体をバージョン管理から復元し、互換性のある CLI と依存関係を使用してください。その前に、必要な新しいソース変更を保持しておいてください。試行用のブランチを分けておくと、この意図的な復旧がはるかに容易になります。",
       "status": "machine-translated",
       "sourcePreview": "To return to the old workflow, restore the complete pre-migration project revision in version contro…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0121-heading-01": {
       "sourceHash": "32369f20ead928a46c487513dd203afdfd47013a7d19285458faf9d10582c74c",
@@ -1480,7 +1480,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0122-cell-01": {
       "sourceHash": "a6527b2eb4a96dd41fbc735c8c1cc1bd698317358a7e9693e5afb731ebb82dd8",
@@ -1492,7 +1492,7 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0123-cell-01": {
       "sourceHash": "2b97151e589ed86eabeff6f10984bae9b5bafc47ae29824db7c040da370d1d80",
@@ -1504,31 +1504,31 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0124-cell-01": {
       "sourceHash": "d96195155a2d2268feed01100f12f1941ae53cfba8c7ed2aa59c9e8b7ac20943",
-      "targetHash": "b020e677580d5c7c7dc7078548694a540f518a2417e5eb23056a2f9072c06f5b",
-      "machineHash": "b020e677580d5c7c7dc7078548694a540f518a2417e5eb23056a2f9072c06f5b",
-      "machineText": "プロジェクト作成時に Application、Targets、Packages、Tools が省略される",
+      "targetHash": "5535ca72eb36626de07e269925a83f3d9b6c51e830e326129eb87bbc53215b26",
+      "machineHash": "5535ca72eb36626de07e269925a83f3d9b6c51e830e326129eb87bbc53215b26",
+      "machineText": "プロジェクト作成時に Application、Targets、Packages、Tools がスキップされる",
       "status": "machine-translated",
       "sourcePreview": "Project creation skips Application, Targets, Packages and Tools",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0125-cell-01": {
       "sourceHash": "4e704daf099504dcf4e0863e0aa04cf482b88b78a0397c6478a9c1f6acaa118e",
-      "targetHash": "09e4c8b2335862a012ddb61439ff7773c0f9f3396a35dc4ef5d215eed7328076",
-      "machineHash": "09e4c8b2335862a012ddb61439ff7773c0f9f3396a35dc4ef5d215eed7328076",
-      "machineText": "起動元のターミナルで `WAILS_EXP_USE_WAKE` を設定し、`PATH` 上にある `wails3` 実行ファイルを確認してください。グローバルな `wails3 setup` では常に設定フローが維持されます。",
+      "targetHash": "0568cda947912de1e1c9ab6694e3ff9f59251d017a1873cad56bcaa27d1f2fb7",
+      "machineHash": "0568cda947912de1e1c9ab6694e3ff9f59251d017a1873cad56bcaa27d1f2fb7",
+      "machineText": "起動元のターミナルで `WAILS_EXP_USE_WAKE` を設定し、`PATH` 上のどの `wails3` 実行ファイルが使用されているか確認してください。グローバルの `wails3 setup` では、常に設定フローが維持されます。",
       "status": "machine-translated",
       "sourcePreview": "Set `WAILS_EXP_USE_WAKE` in the launching terminal and check which `wails3` executable is on `PATH`.…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0126-cell-01": {
       "sourceHash": "d862ad02ce05f6874e56f43847d405f5a64f5e2418b2371b0c75cd7ff85c4d8a",
@@ -1540,19 +1540,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0127-cell-01": {
       "sourceHash": "ee4473e21c6ff63660106e563a9215825dab735a09c7fceec50c3340ca648ab2",
-      "targetHash": "0275ffdd66266823250517d845d86e6ddcaf62a1c657d29e10bd3850624cc567",
-      "machineHash": "0275ffdd66266823250517d845d86e6ddcaf62a1c657d29e10bd3850624cc567",
-      "machineText": "アクティベーションの前に、移行コマンドを使用してレガシー設定を確認してください。",
+      "targetHash": "9d64989fce3587bdeef5449ec6137ea004f0cdb376d72c963d4a7a635ef6be5e",
+      "machineHash": "9d64989fce3587bdeef5449ec6137ea004f0cdb376d72c963d4a7a635ef6be5e",
+      "machineText": "アクティベーション前に、移行コマンドを使用してレガシー設定を確認してください。",
       "status": "machine-translated",
       "sourcePreview": "Review its legacy configuration with the migration commands before activation.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0128-cell-01": {
       "sourceHash": "c1b2f1c8e0b8d59f7e5a48bf2c02ca2766adc9fbca62c86bd65a54ef3b37087b",
@@ -1564,43 +1564,43 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0129-cell-01": {
       "sourceHash": "cd8299d45dccb1d2fe9e672f85466795f3ccae60d0f218bb3b13fd61d402b0d6",
-      "targetHash": "495286357939265ad68e2005c9833dd19b07c4dfc647a43b2d81d3357a3dac8d",
-      "machineHash": "495286357939265ad68e2005c9833dd19b07c4dfc647a43b2d81d3357a3dac8d",
-      "machineText": "プロジェクトを作成すると、指定した内容が記録されます。ビルドする前に、報告されたホスト要件をインストールしてください。プロジェクト作成時に、選択したすべてのツールがインストールされるわけではありません。",
+      "targetHash": "37f898ea277f5690bc37ef602fe5a67e78d14f767aea22f351c65a47f0af9c2d",
+      "machineHash": "37f898ea277f5690bc37ef602fe5a67e78d14f767aea22f351c65a47f0af9c2d",
+      "machineText": "プロジェクトを作成すると、選択内容が記録されます。ビルド前に、報告されたホスト要件をインストールしてください。プロジェクトを作成しても、選択したすべてのツールがインストールされるわけではありません。",
       "status": "machine-translated",
       "sourcePreview": "Creating a project records intent. Install the reported host requirements before building; creation …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0130-cell-01": {
       "sourceHash": "b63e896b3ce61dc85b23ee7993f5920198b544e827ddc4564e3d2310d9446020",
-      "targetHash": "96458c12fe8a79235e0082bbbbf0609691bb6c1b09a98f519d50d95a78d7b258",
-      "machineHash": "96458c12fe8a79235e0082bbbbf0609691bb6c1b09a98f519d50d95a78d7b258",
-      "machineText": "クロスビルドした実行ファイルをこの環境で起動できない",
+      "targetHash": "8d7ad6dbd5ab1089e394877332c581043ee7eb7c9080ea904204cffea24d0734",
+      "machineHash": "8d7ad6dbd5ab1089e394877332c581043ee7eb7c9080ea904204cffea24d0734",
+      "machineText": "クロスビルドした実行ファイルがこの環境で起動しない",
       "status": "machine-translated",
       "sourcePreview": "A cross-built executable will not start here",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0131-cell-01": {
       "sourceHash": "24d18de4e92ba1afed81534e76f76f8829df455fa7115bb6fed983cbc24bf04d",
-      "targetHash": "c3b8102a2ee963302299c30ba0cafe35b42db592b2b6880f40ff6a38867d123c",
-      "machineHash": "c3b8102a2ee963302299c30ba0cafe35b42db592b2b6880f40ff6a38867d123c",
-      "machineText": "選択したオペレーティングシステムとアーキテクチャ上で実行してください。ローカル開発にはホストターゲットを使用します。",
+      "targetHash": "6ce7faa5dc35fca4a94dcb6151ba069e53b55f66a1c77c22240134552909e877",
+      "machineHash": "6ce7faa5dc35fca4a94dcb6151ba069e53b55f66a1c77c22240134552909e877",
+      "machineText": "選択したオペレーティングシステムとアーキテクチャで実行してください。ローカル開発にはホストターゲットを使用します。",
       "status": "machine-translated",
       "sourcePreview": "Run it on the selected operating system and architecture; use the host target for local development.",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0132-cell-01": {
       "sourceHash": "9ebd62cfa1dd050de50943eee5b38d968be484fbcd8fdb2ccd27093953277d97",
@@ -1612,19 +1612,19 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0133-cell-01": {
       "sourceHash": "0c0123bcf6cb1b20f05b51f9b2dadd7360e23efd02e7eba8f45104176351e219",
-      "targetHash": "84144e62fea1b98568440b0d0df55b1af1b8a09fd6b70eba9ef1795f8667c304",
-      "machineHash": "84144e62fea1b98568440b0d0df55b1af1b8a09fd6b70eba9ef1795f8667c304",
-      "machineText": "マルチターゲット用のサブディレクトリも含め、[プリビルドのファイル名とパス](/experimental/yaml-builds/#use-prebuilt-desktop-executables)を確認してください。",
+      "targetHash": "a00bdce888fe8cdc30c379186707ca6538aac79ecad92084aa5f3d3a36f4494c",
+      "machineHash": "a00bdce888fe8cdc30c379186707ca6538aac79ecad92084aa5f3d3a36f4494c",
+      "machineText": "複数ターゲット用のサブディレクトリも含め、[プリビルド済みファイルの名前とパス](/experimental/yaml-builds/#use-prebuilt-desktop-executables)を確認してください。",
       "status": "machine-translated",
       "sourcePreview": "Check the [prebuilt filenames and paths](/experimental/yaml-builds/#use-prebuilt-desktop-executables…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0134-cell-01": {
       "sourceHash": "4f9bb6109a0d9071a08c1e1746599ada4956f9b0e7d466f3f3f33e942cda6afd",
@@ -1636,67 +1636,67 @@
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0135-cell-01": {
       "sourceHash": "8f6dcb212a1f1da9efc8879c9e67355cfc3d927e1a717fcba372db531f56941d",
-      "targetHash": "8f1624f1a96bc727eb73d09d5a011a2b66b6a4a546d8ff97c45b7d81a46ff71a",
-      "machineHash": "8f1624f1a96bc727eb73d09d5a011a2b66b6a4a546d8ff97c45b7d81a46ff71a",
-      "machineText": "該当するプロファイルに対して `wails3 config check` を実行し、フィールドの診断結果に従ってください。Wake は Taskfile にフォールバックしません。",
+      "targetHash": "5536c582acc4fa9a67e8b2232500954cd608a5d523f6d133f5cfc76029e8ce90",
+      "machineHash": "5536c582acc4fa9a67e8b2232500954cd608a5d523f6d133f5cfc76029e8ce90",
+      "machineText": "該当するプロファイルに対して `wails3 config check` を実行し、フィールドの診断に従ってください。Wake は Taskfile にフォールバックしません。",
       "status": "machine-translated",
       "sourcePreview": "Run `wails3 config check` for the relevant profile and follow the field diagnostic. Wake does not fa…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0136-text-01": {
       "sourceHash": "27d1b350d7a2641e210301b86b828d386935245986fa649a7bf5befe40634cbb",
-      "targetHash": "88d0d7d56e87a465b5889cecceac14ef52bd7eb40cd02af3cf7c5baf2e5fecaa",
-      "machineHash": "88d0d7d56e87a465b5889cecceac14ef52bd7eb40cd02af3cf7c5baf2e5fecaa",
-      "machineText": "ビルドを実行する前に、`wails3 build setup --plan --json` を使用して内容を確認してください。`wails3 config check` は設定を検証し、`wails3 eject` はアクティブなマニフェストを変更せずに、非アクティブな `wails.ejected.yaml` スナップショットを書き込みます。コマンド出力を共有する前に確認してください。プロジェクトのパスや認証情報の保存場所から、ローカル環境が特定される可能性があります。",
+      "targetHash": "12d8b77ed87f419625826a058c51860f1322dee262e133ad84f55362741fa3b8",
+      "machineHash": "12d8b77ed87f419625826a058c51860f1322dee262e133ad84f55362741fa3b8",
+      "machineText": "ビルドを実行する前に、`wails3 build setup --plan --json` で内容を確認してください。`wails3 config check` は設定を検証し、`wails3 eject` はアクティブなマニフェストを変更せずに、非アクティブな `wails.ejected.yaml` スナップショットを書き込みます。コマンド出力を共有する前に確認してください。プロジェクトのパスや認証情報の保存場所から、ローカル環境が特定される可能性があります。",
       "status": "machine-translated",
       "sourcePreview": "Inspect a build before running it with `wails3 build setup --plan --json`. `wails3 config check` val…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "b0137-text-01": {
       "sourceHash": "f0feca01458c24141f5945938da64d3de1449ef3fb8b75231b10b41a90935093",
-      "targetHash": "6a0f53fef0d9be9bd9bc5ee589ad32ce8b6db937508213d8f013ab93034ad4d7",
-      "machineHash": "6a0f53fef0d9be9bd9bc5ee589ad32ce8b6db937508213d8f013ab93034ad4d7",
-      "machineText": "[Experiments Discussions](https://github.com/wailsapp/wails/discussions/categories/experiments) でフィードバックを共有するか、[再現可能なバグを報告](https://github.com/wailsapp/wails/issues)してください。CLI とフレームワークのリビジョン、ホストの OS／アーキテクチャ、選択したターゲット、正確なコマンド、Pure Go を選択したかどうか、関連する診断結果を含めてください。失敗した段階が、コンパイル、パッケージ化、署名、アプリケーションの実行のいずれであったかを明記してください。シークレットを削除した最小限のマニフェストと、役立つ場合は `wails3 doctor` の出力も含めてください。",
+      "targetHash": "96be1787ed24e69a12fe9d02d870e7fdfdffe7035da9bdb61d142163f43a5b56",
+      "machineHash": "96be1787ed24e69a12fe9d02d870e7fdfdffe7035da9bdb61d142163f43a5b56",
+      "machineText": "[Experiments Discussions](https://github.com/wailsapp/wails/discussions/categories/experiments) でフィードバックを共有するか、[再現可能なバグを報告](https://github.com/wailsapp/wails/issues)してください。CLI とフレームワークのリビジョン、ホストの OS／アーキテクチャ、選択したターゲット、実行した正確なコマンド、Pure Go を選択したかどうか、関連する診断結果を含めてください。失敗した段階がコンパイル、パッケージ化、署名、アプリケーションの実行のいずれであるかを明記してください。シークレットを削除した最小限のマニフェストと、役立つ場合は `wails3 doctor` の出力も含めてください。",
       "status": "machine-translated",
       "sourcePreview": "Share feedback in [Experiments Discussions](https://github.com/wailsapp/wails/discussions/categories…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "fm-description": {
       "sourceHash": "97d65860af00ffd71b156a67908f10def34114cdc252c78e72353c2aac04c667",
-      "targetHash": "a0dc6c6827f4c94d8567215d8184c6ddaac9fd63c0fda31475a2188751a84c93",
-      "machineHash": "a0dc6c6827f4c94d8567215d8184c6ddaac9fd63c0fda31475a2188751a84c93",
-      "machineText": "最初の Wake プロジェクトを作成し、プロジェクト作成ウィザードに沿ってビルドおよび実行する方法と、既存の Taskfile プロジェクトを移行する方法を説明します。",
+      "targetHash": "e7777306683241f74fa027017e211d619640c691901142daef295139f0fd2c01",
+      "machineHash": "e7777306683241f74fa027017e211d619640c691901142daef295139f0fd2c01",
+      "machineText": "最初の Wake プロジェクトを作成し、プロジェクト作成ウィザードに従ってビルドおよび実行する方法と、既存の Taskfile プロジェクトを移行する方法を説明します。",
       "status": "machine-translated",
       "sourcePreview": "Create your first Wake project, follow the project creation wizard, build and run it, and migrate an…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     },
     "fm-title": {
-      "sourceHash": "33a7e908344d7d3901a5fcfc60a6d528bf077050c78a1432da3f6422070aa01b",
-      "targetHash": "33a7e908344d7d3901a5fcfc60a6d528bf077050c78a1432da3f6422070aa01b",
-      "machineHash": "33a7e908344d7d3901a5fcfc60a6d528bf077050c78a1432da3f6422070aa01b",
-      "machineText": "Wake",
+      "sourceHash": "c3d721a180f192ecdc3c529d7766c76143dd5f469517d27ce77587b48f2ca340",
+      "targetHash": "8d599b555d26d71730c6172742e70e5534379ac61ad151675794791c4bcbab9e",
+      "machineHash": "8d599b555d26d71730c6172742e70e5534379ac61ad151675794791c4bcbab9e",
+      "machineText": "Wake を使い始める",
       "status": "machine-translated",
-      "sourcePreview": "Wake",
+      "sourcePreview": "Get started with Wake",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-11-01T05:55:49Z"
+      "updatedAt": "2026-12-23T00:44:16Z"
     }
   }
 }

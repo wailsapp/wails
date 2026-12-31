@@ -15,11 +15,23 @@ import (
 
 var devMode = false
 
+// awaitsWebview reports whether any window will load a page and report in. One with native
+// content draws itself, and never does.
+func awaitsWebview(windows []Window) bool {
+	for _, window := range windows {
+		if w, ok := window.(*WebviewWindow); !ok || w.options.NativeContent == nil {
+			return true
+		}
+	}
+	return false
+}
+
 func (a *App) preRun() error {
 	if os.Getenv(devruntime.TokenEnv) != "" {
 		a.Event.OnApplicationEvent(events.Common.ApplicationStarted, func(*ApplicationEvent) {
-			// Tray-only applications have no webview handshake to wait for.
-			if len(a.Window.GetAll()) == 0 {
+			// Only a webview shakes hands. An application with none, whether tray-only or
+			// all GPU windows, is as ready as it will get.
+			if !awaitsWebview(a.Window.GetAll()) {
 				devruntime.Notify()
 			}
 		})

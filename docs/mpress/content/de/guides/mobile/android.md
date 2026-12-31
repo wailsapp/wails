@@ -5,11 +5,6 @@ slug: "guides/mobile/android"
 sourcePath: "guides/mobile/android.md"
 ---
 
-@note{type="caution" title="Experimentelle Funktion"}
-Die Android-Unterstützung ist experimentell und kann sich in zukünftigen Versionen ändern.
-
-@end
-
 @note{type="tip"}
 Sie entwickeln erstmals mobile Anwendungen mit Wails? Beginnen Sie mit [Ihre erste mobile App →](/guides/mobile/first-mobile-app/) für eine schrittweise Anleitung und kehren Sie anschließend zur vollständigen Referenz hierher zurück.
 

@@ -13,13 +13,15 @@ Wizard penyiapan ini masih baru dan terutama telah diuji di Linux. Jika Anda men
 
 ```bash
 # 1. Install the Wails CLI
-go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0
+go install github.com/wailsapp/wails/v3/cmd/wails3@latest
 
 # 2. Run the setup wizard
 wails3 setup
 ```
 
-Wizard akan terbuka di browser dan memandu Anda melalui pemeriksaan dependensi, pengaturan default proyek global, alat lintas platform opsional, serta kredensial penandatanganan. Preferensi ini dapat digunakan kembali di berbagai proyek.
+Wizard memandu Anda melalui pemeriksaan dependensi, default proyek global, alat lintas platform opsional, dan kredensial penandatanganan. Preferensi ini dapat digunakan kembali di berbagai proyek.
+
+Wizard terbuka di jendelanya sendiri, yang dirender dengan toolkit [FluidUI](/experimental/fluidui/). Jendela tersebut memerlukan [eksperimen FluidUI](/experimental/fluidui/#turn-it-on) yang harus diaktifkan secara eksplisit (`WAILS_EXP_FLUIDUI=1`), dan akan dikompilasi saat pertama kali dijalankan, yang memerlukan waktu sekitar satu menit. Tanpanya, `wails3` membuka wizard yang sama di peramban Anda. Hal yang sama terjadi jika jendela tidak dapat dibuka, misalnya karena tidak ada GPU, sesi desktop, atau—di macOS—Command Line Tools dari Apple. Jalankan `wails3 setup --browser` untuk memilih sendiri peramban yang akan digunakan.
 
 Setelah itu, Anda siap membuat proyek pertama:
 

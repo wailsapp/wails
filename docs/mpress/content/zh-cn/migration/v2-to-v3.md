@@ -25,7 +25,7 @@ Wails v3是一次**彻底重写**，在架构、性能和开发者体验方面�
 
 v3将这些职责分为不同阶段：创建应用、创建窗口和执行。这样，你便可以明确控制应用生命周期的每个阶段，并使代码更加模块化且更易于测试。
 
-**v2：**
+**v2:**
 
 ```go
 err := wails.Run(&options.App{
@@ -38,7 +38,7 @@ err := wails.Run(&options.App{
 })
 ```
 
-**v3：**
+**v3:**
 
 ```go
 app := application.New(application.Options{
@@ -71,7 +71,7 @@ app.Run()
 
 v3引入了服务模式。在此模式下，结构体完全独立，无需存储运行时上下文。如果服务需要访问应用实例，则通过依赖注入显式接收该实例，而不是隐式传递上下文。
 
-**v2：**
+**v2:**
 
 ```go
 type App struct {
@@ -87,7 +87,7 @@ func (a *App) Greet(name string) string {
 }
 ```
 
-**v3：**
+**v3:**
 
 ```go
 type GreetService struct{}
@@ -118,7 +118,7 @@ app := application.New(application.Options{
 
 v3不再使用基于上下文的运行时，而是直接调用应用对象和窗口对象的方法。操作直接在其影响的对象上调用，使代码更直观，也更符合面向对象的方式。
 
-**v2：**
+**v2:**
 
 ```go
 import "github.com/wailsapp/wails/v2/pkg/runtime"
@@ -127,7 +127,7 @@ runtime.WindowSetTitle(a.ctx, "New Title")
 runtime.EventsEmit(a.ctx, "event-name", data)
 ```
 
-**v3：**
+**v3:**
 
 ```go
 // Store app reference
@@ -159,7 +159,7 @@ func (s *MyService) EmitEvent() {
 
 v3按服务名称和应用模块组织绑定，从而形成更清晰的逻辑结构。绑定会生成到`bindings`目录中，并按应用名称和服务名称组织，让你更容易了解有哪些可用功能。
 
-**v2：**
+**v2:**
 
 ```javascript
 import { Greet } from '../wailsjs/go/main/App'
@@ -167,7 +167,7 @@ import { Greet } from '../wailsjs/go/main/App'
 const result = await Greet("World")
 ```
 
-**v3：**
+**v3:**
 
 ```javascript
 import { Greet } from './bindings/changeme/greetservice'
@@ -189,7 +189,7 @@ const result = await Greet("World")
 
 v3引入了有类型的事件对象，并取消了上下文要求。事件处理程序会接收包含类型化数据的规范事件对象，使事件系统更可靠、更易于使用。
 
-**v2：**
+**v2:**
 
 ```go
 runtime.EventsOn(ctx, "event-name", func(data ...interface{}) {
@@ -199,7 +199,7 @@ runtime.EventsOn(ctx, "event-name", func(data ...interface{}) {
 runtime.EventsEmit(ctx, "event-name", data)
 ```
 
-**v3：**
+**v3:**
 
 ```go
 app.Event.On("event-name", func(e *application.CustomEvent) {
@@ -224,14 +224,14 @@ v2每个应用仅支持一个窗口。该窗口在启动时创建，所有窗口
 
 v3将原生多窗口支持作为核心功能引入。每个窗口都是一等对象，拥有自己的方法和生命周期。在应用的整个生命周期内，你可以动态创建、管理和销毁多个窗口。
 
-**v2：**
+**v2:**
 
 ```go
 // Single window only
 runtime.WindowSetSize(ctx, 800, 600)
 ```
 
-**v3：**
+**v3:**
 
 ```go
 // Multiple windows supported
@@ -269,13 +269,13 @@ require (
 **更新后：**
 
 ```bash
-go get github.com/wailsapp/wails/v3@v3.0.0
+go get github.com/wailsapp/wails/v3@latest
 go mod tidy
 ```
 
 ### 步骤2：更新 main.go
 
-**v2：**
+**v2:**
 
 ```go
 package main
@@ -314,7 +314,7 @@ func main() {
 }
 ```
 
-**v3：**
+**v3:**
 
 ```go
 package main
@@ -353,7 +353,7 @@ func main() {
 
 ### 步骤3：将 App 结构体转换为服务
 
-**v2：**
+**v2:**
 
 ```go
 type App struct {
@@ -374,7 +374,7 @@ func (a *App) Greet(name string) string {
 }
 ```
 
-**v3：**
+**v3:**
 
 ```go
 type MyService struct {
@@ -401,7 +401,7 @@ app.RegisterService(application.NewService(NewMyService(app)))
 
 ### 步骤4：更新运行时调用
 
-**v2：**
+**v2:**
 
 ```go
 func (a *App) DoSomething() {
@@ -411,7 +411,7 @@ func (a *App) DoSomething() {
 }
 ```
 
-**v3：**
+**v3:**
 
 ```go
 func (s *MyService) DoSomething() {
@@ -498,7 +498,7 @@ Events.Emit("action", data)
 
 ### 对话框
 
-**v2：**
+**v2:**
 
 ```go
 selection, err := runtime.OpenFileDialog(ctx, runtime.OpenDialogOptions{
@@ -506,7 +506,7 @@ selection, err := runtime.OpenFileDialog(ctx, runtime.OpenDialogOptions{
 })
 ```
 
-**v3：**
+**v3:**
 
 ```go
 selection, err := app.Dialog.OpenFileWithOptions(&application.OpenFileDialogOptions{
@@ -516,7 +516,7 @@ selection, err := app.Dialog.OpenFileWithOptions(&application.OpenFileDialogOpti
 
 ### 菜单
 
-**v2：**
+**v2:**
 
 ```go
 menu := menu.NewMenu()
@@ -527,7 +527,7 @@ menu.Append(menu.Text("File", nil, []*menu.MenuItem{
 }))
 ```
 
-**v3：**
+**v3:**
 
 ```go
 menu := app.NewMenu()
@@ -539,13 +539,13 @@ fileMenu.Add("Quit").OnClick(func(ctx *application.Context) {
 
 ### 系统托盘
 
-**v2：**
+**v2:**
 
 ```go
 // Not available in v2
 ```
 
-**v3：**
+**v3:**
 
 ```go
 systray := app.SystemTray.New()
@@ -683,7 +683,7 @@ wails3 generate bindings
 
 <strong>问：我可以同时运行v2和v3吗？</strong>答：可以，它们使用不同的导入路径。
 
-<strong>问：v3是否已可用于生产环境？</strong>Wails v3.0.0是面向 Windows、macOS 和 Linux 桌面应用程序的稳定版本。Android 和 iOS 支持仍处于实验阶段，不在稳定桌面兼容性承诺的范围内。
+**问：v3是否已可用于生产环境？** Wails v3.0.0是适用于 Windows、macOS 和 Linux 桌面应用程序的稳定版本。从v3.2.0开始支持 Android 和 iOS。
 
 <strong>问：v2会继续维护吗？</strong>答：会，v2将获得关键更新。
 
