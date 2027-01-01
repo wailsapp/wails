@@ -36,8 +36,9 @@ of its own. An application that uses `application.New` and `NewFluidUIWindow` ca
 `js` becomes a platform like the others, selected by `GOOS`:
 
 1. `application_js.go` and `webview_window_js.go` implement `platformApp` and `webviewWindowImpl`. The window that was
-   made first stands for the page, and when it closes, the next one takes over. What a page cannot do does nothing or
-   returns an error, as in server mode.
+   made first stands for the page. When a window with a web frontend closes, the next one takes over. What a page cannot
+   do does nothing or returns an error, as in server mode. What it can do works, see
+   [What a page can do](#what-a-page-can-do).
 2. `internal/operatingsystem`, `internal/fileexplorer`, `internal/assetserver`, `internal/browser`, `pkg/updater` and the
    dock and notifications services each get a small `_js.go` file.
 3. `pkg/application/wails_wasm.js` starts the module. It provides `window.wails.invoke` and
@@ -160,6 +161,16 @@ event, whose `detail` says why. `window._wailsWasm.failure` has the same text, f
 Go calls the event dispatcher directly instead of evaluating script source. A Content-Security-Policy therefore only
 needs `'wasm-unsafe-eval'`, which WebAssembly always does.
 
+### What a page can do
+
+Some functions of a window or the application have an equivalent in the browser, for both kinds of window:
+
+- **Events**: `WindowDidResize`, `WindowFocus`, `WindowLostFocus`, `WindowShow`, `WindowHide`, `WindowFullscreen`,
+  `WindowUnFullscreen` and `ThemeChanged` come from the events of the page.
+- **Clipboard**: reading and writing text. The browser allows it only on HTTPS and localhost, and may ask the user.
+- **Fullscreen**: only just after a click or a key press, which is the browser's rule.
+- **Screens**: one, the screen that the page is on.
+
 ### The bridge
 
 The runtime finds the bridge by `window.wails.invokeAsync` and receives the answers in `window._wailsAndroidCallback`.
@@ -185,12 +196,15 @@ app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
 - **Window**: `pkg/fluidui/window` has a host for each platform behind `newWindow`, and returns `ErrUnsupportedPlatform`
   where there is none. The new one for `js` shows a canvas that fills the page. It takes what `window.Content` and
   `window.Retained` return, so both work.
-- **Host code**: the demo in `internal/fluidui/cmd/fluidui-web` already has what the host needs: fonts, the size of the
-  page, system preferences and the frame loop. This moves into a package that the demo and the new host share.
+- **Host code**: what the native host and the new one have in common moves out of `window_native.go` into a file that both
+  use. Native windows behave as before.
+- **Drawing**: the host asks the browser for frames only while something changes, so a page at rest draws nothing.
 - **Calls**: the user interface calls Go directly. It needs neither the bridge nor generated bindings nor
   `@wailsio/runtime`.
 - **Page**: it loads `wasm_exec.js` and `wails_wasm.js` and has no frontend of its own. The script starts the module and
-  reports failures as above, and does not queue events for a runtime that never loads. The guide has a page to copy.
+  reports failures as above, and does not queue events for a runtime that never loads. The page gets a `wails:ready` event
+  after the first frame, so that it can take away what it showed while the application loaded. The guide has a page to
+  copy.
 - **Events, services and lifecycle**: as for web frontends, since both use the same platform.
 
 What differs from FluidUI on the desktop:
@@ -198,14 +212,17 @@ What differs from FluidUI on the desktop:
 - **Accessibility**: everything is drawn on a canvas, and there is no bridge to the accessibility features of the browser.
   **People who use a screen reader cannot use such an application.** This is the largest gap. An application that must be
   accessible in the browser should use a web frontend there. The guide says so at the start.
-- **Windows**: a page shows one window, as with a web frontend. The renderer can start only once in a process, so when a
-  FluidUI window closes, no other FluidUI window can take over. Opening one reports an error. If an application has web
-  and FluidUI windows, the one that was made first stands for the page.
-- **Fonts**: only the bundled ones and those the application brings, not those of the system. The demo downloads a font
-  for Chinese, Japanese and Korean from a public CDN. The host does not do that by itself, because a request to a third
-  party is for the application to decide.
+- **Windows**: a page shows one window, as with a web frontend. The renderer can start only once in a process, so when the
+  FluidUI window that stands for the page closes, the application quits, with its shutdown hooks. Opening a second one
+  reports an error. If an application has web and FluidUI windows, the one that was made first stands for the page.
+- **Fonts**: only the bundled ones and those the application brings, not those of the system. The bundled ones have no
+  Chinese, Japanese, Korean or Arabic, so an application needs a way to add a font. This is the only new Go API:
+  `View.FallbackFontData` in `pkg/fluidui/window`, and the option `view.FallbackFonts` for a view file. Both work on the
+  desktop too. The demo downloads a font from a public CDN. The host does not do that by itself, because a request to a
+  third party is for the application to decide.
 - **Threading**: Go and drawing share the main thread of the page, so long work in Go stalls the user interface.
-  Goroutines do not help, as they run on the same thread.
+  Goroutines do not help, as they run on the same thread. Sound that Go streams can stutter for the same reason. Giving
+  the browser whole sounds as an `AudioBuffer` avoids that, and the guide says so.
 - **Embedded webviews**: not available.
 
 ### Lifecycle
@@ -221,7 +238,8 @@ comes from the page:
 | The user reloads the page | Go starts again with empty memory | On the desktop, Go keeps running |
 | The browser freezes the page | Go pauses, and continues with the page | As when a mobile system suspends an application |
 | The page becomes hidden or visible | The window gets `WindowHide` or `WindowShow` | As when a window is hidden or shown |
-| The last window closes | The application keeps running until `app.Quit()` | As in server mode |
+| The last window closes, with a web frontend | The application keeps running until `app.Quit()` | As in server mode |
+| The FluidUI window of the page closes | The application quits, with its shutdown hooks | On the desktop, this depends on the platform and the options |
 | A second tab opens | It runs its own application, `SingleInstance` has no effect | Android and iOS keep one instance themselves |
 | Go crashes | Calls are rejected, and `wails:wasm:failed` has the exit code, or the error with TinyGo | On the desktop, the window is gone |
 
@@ -234,13 +252,14 @@ hidden. A web frontend can use the page's `visibilitychange` event, but a FluidU
 The platform therefore turns this event into the existing `events.Common.WindowHide` and `WindowShow`. Work that has to
 wait for the browser may still not finish. The guide explains this for services that come from a desktop application.
 
-There is no new Go API, option or CLI command. For the page there are the `data-app` attribute, the `wails:wasm:failed`
-event and `window._wailsWasm.failure`. An application builds with `go build` and copies `wasm_exec.js` and
-`wails_wasm.js` next to its frontend. A frontend that does not bundle `@wailsio/runtime` needs a copy of `runtime.js` too.
+The platform adds no Go API, option or CLI command. The FluidUI window adds the two names for fonts above. For the page
+there are the `data-app` attribute, the `wails:wasm:failed` and `wails:ready` events and `window._wailsWasm.failure`.
+
+An application builds with `go build` and copies `wasm_exec.js` and `wails_wasm.js` next to its frontend. A frontend that does not bundle `@wailsio/runtime` needs a copy of `runtime.js` too.
 
 `application.System.IsMobile`, `IsDesktop` and `IsServer` are all false, although exactly one of them is documented to be
 true, and `system_test.go` checks that. CI does not run that test for this target. A page is none of these,
-and a new `IsWeb` would be public API for an experiment. Until then, `runtime.GOOS == "js"` tells. I am happy to add it if maintainers prefer that.
+and a new `IsWeb` or `IsBrowser` would be public API for an experiment. Until then, `runtime.GOOS == "js"` tells. I am happy to add it if maintainers prefer that.
 
 Platform-specific modules need nothing from Wails. Go's own build constraints choose between, for example,
 `store_js.go` and `store_native.go` behind an interface of the application. The guide and the example show this.
@@ -260,14 +279,19 @@ learn about `js`, and four shared files change by a few lines:
 The work has two phases. Phase 1 is the platform with web frontends (steps 1 to 3). Phase 2 is the FluidUI window (step 4),
 which builds on the same platform. Phase 1 can be merged and released without phase 2.
 
-The prototype covers phase 1. The FluidUI design has not been tried in a prototype yet, so its details may change.
+Both phases have a prototype, see [Reference Implementation](#reference-implementation). They were written separately, and
+each has its own `application_js.go` and `webview_window_js.go`. These become one platform in step 3, which takes the
+loader, the bridge and web frontends from the first, and what is in [What a page can do](#what-a-page-can-do) from the
+second. Step 4 is then only the FluidUI window. This order is a suggestion, and maintainers may prefer another.
 
 Each step is a PR of its own, and useful without the ones after it:
 
 1. Cancelling a call without a window.
 2. The neutral name in the runtime, with both bundles.
 3. The platform with web frontends, its CI job, the guide and an example.
-4. The FluidUI window: the host code of the demo as a package, the browser host, its CI checks and an example.
+4. The FluidUI window: the code that it shares with the native host, the browser host, the API for fonts, its CI checks
+   and an example. The renderer should also remove its listeners from the page when the application quits. Today they stay,
+   and each event logs an error in the console.
 5. If there is interest, a Taskfile task, like `build:server` for server mode, and a smaller module, see
    [Module size](#module-size).
 
@@ -275,7 +299,8 @@ Each step is a PR of its own, and useful without the ones after it:
 
 - `wails3 build` and `wails3 dev` support, and templates, in these steps. These can follow once the target has proved
   itself.
-- Dialogs, clipboard, menus, key bindings, notifications, dock badges, streams and more than one visible window.
+- Dialogs, clipboard contents other than text, menus, key bindings, notifications, dock badges, streams and more
+  than one visible window.
 - The Wails asset server: the `Route` of a service, `Assets.Handler`, middleware and calls through a custom `Transport`.
 - Installing updates. Reloading the page gets the version that the host has.
 - Go events for a page that is frozen.
@@ -287,8 +312,8 @@ Each step is a PR of its own, and useful without the ones after it:
 ## Platform Considerations
 
 - **Windows, macOS, Linux, Android, iOS, server mode**: no change, except that a call can be cancelled without a window.
-- **Browsers**: meant for current versions of all major browsers. The prototype is tested in Chrome 147 so far. FluidUI
-  needs WebGL2. APIs that an application uses itself may need more, as not every browser has all of them.
+- **Browsers**: meant for current versions of all major browsers. The prototype with web frontends is tested in Chrome
+  147 so far, the one with FluidUI in a Chromium browser on Windows. FluidUI needs WebGL2. APIs that an application uses itself may need more, as not every browser has all of them.
 - **TinyGo**: 0.45 also compiles the target with a web frontend, and passes the same tests when run by hand. This is a
   bonus, not a promise. It is not tested with FluidUI.
 
@@ -297,6 +322,7 @@ Each step is a PR of its own, and useful without the ones after it:
 | Module, gzipped | Go 1.26 | TinyGo 0.45 |
 |---|---|---|
 | `examples/wasm`, a web frontend | 3.5 MB | 2.0 MB |
+| `examples/fluidui-browser` of #6944, a small FluidUI application | 12.6 MB | not tested |
 | FluidUI demo with its component gallery | 16.6 MB | not tested |
 | FluidUI renderer with an empty window, without `pkg/application` | 11.6 MB | not tested |
 
@@ -316,7 +342,8 @@ Pros:
 
 - One codebase for desktop and web, with the same bindings or the same FluidUI content.
 - Static hosting. User data stays on the user's device, unless the application or a script in its page sends it elsewhere.
-- Small and separate: mostly new files, few shared lines, one more name in the runtime, no new Go API.
+- Small and separate: mostly new files, few shared lines, one more name in the runtime, and no new Go API except for
+  fonts in FluidUI.
 
 Cons:
 
@@ -382,14 +409,20 @@ GOOS=js GOARCH=wasm go vet ./pkg/application
 ## Reference Implementation
 
 [`feat/v3-wasm-target`](https://github.com/Xelus22/wails/tree/feat/v3-wasm-target) has the platform with web frontends. It
-includes the example, which works with both compilers. It does not have the neutral name, the `WindowHide` and `WindowShow`
-events or the FluidUI window yet. Merged into `master` at `60ae682eb`, `pkg/application` and `pkg/fluidui/window` both
-compile for js/wasm, and opening a FluidUI window returns `ErrUnsupportedPlatform`.
+includes the example, which works with both compilers. It does not have the neutral name, most of
+[What a page can do](#what-a-page-can-do) or the FluidUI window.
+
+[#6944](https://github.com/wailsapp/wails/pull/6944) by @oktalz has the FluidUI window, on a small platform of its own
+without web frontends. It runs `examples/fluidui-browser`, and a larger game, without changes to their source. It starts the
+module with a script in the page instead of `wails_wasm.js`.
+[#6943](https://github.com/wailsapp/wails/pull/6943) fixes a custom element that is drawn again and again while the
+pointer rests on it. This concerns the desktop too, so it is separate.
 
 ## Maintenance Plan
 
 The author maintains the platform and handles its issues. The FluidUI window shares its renderer with the desktop, so its
-host needs review and help from the maintainers of FluidUI. Nearly all of its code is in files that only compile for `js`.
+host needs review and help from people who know FluidUI. @oktalz wrote its prototype and has offered to help
+with it. Nearly all of the code of the platform is in files that only compile for `js`.
 If it breaks and nobody repairs it, maintainers can take its CI job out of the required results or remove the target,
 without affecting other platforms.
 
