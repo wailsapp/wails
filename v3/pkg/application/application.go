@@ -20,7 +20,6 @@ import (
 	"github.com/wailsapp/wails/v3/internal/assetserver"
 	"github.com/wailsapp/wails/v3/internal/assetserver/webview"
 	"github.com/wailsapp/wails/v3/internal/capabilities"
-	"github.com/wailsapp/wails/v3/pkg/updater"
 
 	// A clear error, not hundreds, when no native backend is selected.
 	_ "github.com/wailsapp/wails/v3/internal/buildguard"
@@ -49,7 +48,7 @@ func New(appOptions Options) *App {
 	// swap and exit before any application machinery touches the disk. This
 	// is a no-op when the sentinel env vars are absent, so normal startup is
 	// unaffected.
-	updater.HandleHelperMode()
+	handleUpdaterHelperMode()
 
 	if globalApplication != nil {
 		return globalApplication
@@ -449,7 +448,7 @@ type App struct {
 	SystemTray     *SystemTrayManager
 	Autostart      *AutostartManager
 	GlobalShortcut *GlobalShortcutManager
-	Updater        *updater.Updater
+	updaterState
 
 	// Windows
 	windows     map[uint]Window
@@ -625,7 +624,7 @@ func (a *App) init() {
 	a.SystemTray = newSystemTrayManager(a)
 	a.Autostart = newAutostartManager(a)
 	a.GlobalShortcut = newGlobalShortcutManager(a)
-	a.Updater = updater.New(newUpdaterHost(a))
+	a.initUpdater()
 }
 
 func (a *App) Capabilities() capabilities.Capabilities {
