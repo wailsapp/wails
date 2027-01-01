@@ -4,7 +4,6 @@ import (
 	"errors"
 	"fmt"
 	"net/url"
-	"regexp"
 	"strings"
 )
 
@@ -34,7 +33,7 @@ func ValidateAndSanitizeURL(rawURL string) (string, error) {
 		return "", fmt.Errorf("missing host for %s URL", scheme)
 	}
 
-	shellDangerous := `[;|` + "`" + `$\\<> \t\n\r]`
+	allowSemicolon := false
 	if scheme == "http" || scheme == "https" {
 		if strings.ContainsRune(parsedURL.Scheme, ';') ||
 			strings.ContainsRune(parsedURL.Host, ';') ||
@@ -50,18 +49,46 @@ func ValidateAndSanitizeURL(rawURL string) (string, error) {
 			}
 		}
 		// RFC 3986 allows ';' in the path, query, and fragment.
-		shellDangerous = `[|` + "`" + `$\\<> \t\n\r]`
+		allowSemicolon = true
 	}
-	if matched, _ := regexp.MatchString(shellDangerous, rawURL); matched {
+	if hasShellDangerousChar(rawURL, allowSemicolon) {
 		return "", errors.New("shell metacharacters not allowed")
 	}
 
 	// U+0085 (NEXT LINE) is a C1 control and is classified as White_Space by Unicode.
 	// The loop above only checks C0 controls (r < 32), so it would not catch U+0085.
-	unicodeDangerous := "[\u0000-\u001F\u007F\u0085\u00A0\u1680\u2000-\u200F\u2028-\u202F\u205F\u3000\uFEFF\u200B-\u200D\u2060\u2061\u2062\u2063\u2064\u206A-\u206F\uFFF0-\uFFFF]"
-	if matched, _ := regexp.MatchString(unicodeDangerous, rawURL); matched {
+	if hasDangerousUnicode(rawURL) {
 		return "", errors.New("dangerous unicode characters not allowed")
 	}
 
 	return parsedURL.String(), nil
+}
+
+func hasShellDangerousChar(s string, allowSemicolon bool) bool {
+	for i := 0; i < len(s); i++ {
+		switch s[i] {
+		case ';':
+			if !allowSemicolon {
+				return true
+			}
+		case '|', '`', '$', '\\', '<', '>', ' ', '\t', '\n', '\r':
+			return true
+		}
+	}
+	return false
+}
+
+func hasDangerousUnicode(s string) bool {
+	for _, r := range s {
+		if r <= 0x001F || r == 0x007F || r == 0x0085 || r == 0x00A0 || r == 0x1680 ||
+			(r >= 0x2000 && r <= 0x200F) ||
+			(r >= 0x2028 && r <= 0x202F) ||
+			r == 0x205F || r == 0x3000 || r == 0xFEFF ||
+			(r >= 0x2060 && r <= 0x2064) ||
+			(r >= 0x206A && r <= 0x206F) ||
+			(r >= 0xFFF0 && r <= 0xFFFF) {
+			return true
+		}
+	}
+	return false
 }
