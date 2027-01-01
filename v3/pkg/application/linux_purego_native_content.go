@@ -135,12 +135,12 @@ func windowX11Frame(window pointer) (width, height, frameWidth, frameHeight int,
 }
 
 // screenWorkArea returns the area panels and docks leave free, in X11 pixels, and
-// whether it could be determined at all. rootWidth is the width of the X11 root window,
-// or 0 if the scale of the monitor applies.
+// whether it could be determined at all. right is the right edge of the rightmost monitor
+// in the same pixels, or 0 if the scale of the monitor applies.
 //
 // It is the port of screen_work_area in linux_cgo.c, which says why the X11 root window
 // is asked, also from a Wayland app.
-func screenWorkArea() (area Rect, rootWidth int, ok bool) {
+func screenWorkArea() (area Rect, right int, ok bool) {
 	resolveX11Funcs()
 	if xOpenDisplay == nil || xCloseDisplay == nil || xDefaultRootWindow == nil || xDefaultScreen == nil ||
 		xDisplayWidth == nil || xInternAtom == nil || xGetWindowProperty == nil || xFree == nil {
@@ -161,10 +161,37 @@ func screenWorkArea() (area Rect, rootWidth int, ok bool) {
 		areas = areas[desktop[0]*4:]
 	}
 	if !isX11Display(gdk_display_get_default()) {
-		rootWidth = int(xDisplayWidth(xdisplay, xDefaultScreen(xdisplay)))
+		right = x11MonitorsRight(xdisplay)
 	}
 	area = Rect{X: int(areas[0]), Y: int(areas[1]), Width: int(areas[2]), Height: int(areas[3])}
-	return area, rootWidth, area.Width > 0 && area.Height > 0
+	return area, right, area.Width > 0 && area.Height > 0
+}
+
+// xrrMonitorInfo is XRRMonitorInfo.
+type xrrMonitorInfo struct {
+	name                                       uint64
+	primary, automatic, noutput                int32
+	x, y, width, height, widthInMM, heightInMM int32
+	outputs                                    uintptr
+}
+
+// x11MonitorsRight is the right edge of the rightmost monitor, in X11 pixels. The root
+// window is no substitute: Xwayland may make it larger than the monitors.
+func x11MonitorsRight(xdisplay uintptr) int {
+	var count int32
+	var monitors uintptr
+	if xrrGetMonitors != nil {
+		monitors = xrrGetMonitors(xdisplay, xDefaultRootWindow(xdisplay), 1, &count)
+	}
+	if monitors == 0 {
+		return int(xDisplayWidth(xdisplay, xDefaultScreen(xdisplay)))
+	}
+	defer xFree(monitors)
+	right := 0
+	for _, monitor := range unsafe.Slice((*xrrMonitorInfo)(*(*unsafe.Pointer)(unsafe.Pointer(&monitors))), int(count)) {
+		right = max(right, int(monitor.x+monitor.width))
+	}
+	return right
 }
 
 // rootCardinals reads a CARDINAL list from the X11 root window. It is empty if the

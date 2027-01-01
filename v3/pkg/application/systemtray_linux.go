@@ -298,14 +298,14 @@ func (s *linuxSystemTray) positionWindow(window Window, offset int) error {
 	// taskbar. currentScreen.WorkArea is the whole monitor here — GTK4 dropped
 	// the API it came from — so it is asked for separately.
 	bounds := Rect{X: currentScreen.X, Y: currentScreen.Y, Width: currentScreen.Size.Width, Height: currentScreen.Size.Height}
-	if area, rootWidth, ok := screenWorkArea(); ok {
+	if area, right, ok := screenWorkArea(); ok {
 		scale := float64(currentScreen.ScaleFactor)
-		if rootWidth > 0 {
+		if right > 0 {
 			screens, err := getScreens(nilPointer)
 			if err != nil {
 				return err
 			}
-			scale = xwaylandScale(rootWidth, screens)
+			scale = xwaylandScale(right, screens)
 		}
 		bounds = clipToWorkArea(bounds, area, scale)
 	}
@@ -360,8 +360,9 @@ func clampSpan(position, size, start, length int) int {
 
 // xwaylandScale returns how many X11 pixels a logical pixel of the Wayland desktop is.
 // That is the compositor's choice and not the scale of any monitor, so it is taken from
-// the X11 root window, which covers all of them.
-func xwaylandScale(rootWidth int, screens []*Screen) float64 {
+// where the rightmost monitor ends in both. Both measure from the same origin, also if
+// there is a monitor to the left of it.
+func xwaylandScale(x11Right int, screens []*Screen) float64 {
 	right := 0
 	for _, screen := range screens {
 		if screen != nil {
@@ -371,7 +372,7 @@ func xwaylandScale(rootWidth int, screens []*Screen) float64 {
 	if right == 0 {
 		return 1
 	}
-	return float64(rootWidth) / float64(right)
+	return float64(x11Right) / float64(right)
 }
 
 // clipToWorkArea returns the part of a monitor that is in the work area, which is in

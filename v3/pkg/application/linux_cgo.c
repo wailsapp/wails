@@ -20,6 +20,16 @@ typedef int (*WailsXCloseDisplayFunc)(Display*);
 typedef int (*WailsXGetWindowPropertyFunc)(Display*, Window, Atom, long, long, Bool, Atom, Atom*, int*, unsigned long*, unsigned long*, unsigned char**);
 typedef int (*WailsXFreeFunc)(void*);
 
+// WailsXRRMonitorInfo is XRRMonitorInfo, declared here so that building does not need
+// the headers of libXrandr.
+typedef struct {
+    Atom name;
+    Bool primary, automatic;
+    int noutput, x, y, width, height, mwidth, mheight;
+    XID *outputs;
+} WailsXRRMonitorInfo;
+typedef WailsXRRMonitorInfo* (*WailsXRRGetMonitorsFunc)(Display*, Window, Bool, int*);
+
 static WailsXMoveWindowFunc wails_XMoveWindow = NULL;
 static WailsXFlushFunc wails_XFlush = NULL;
 static WailsXTranslateCoordinatesFunc wails_XTranslateCoordinates = NULL;
@@ -29,6 +39,7 @@ static WailsXOpenDisplayFunc wails_XOpenDisplay = NULL;
 static WailsXCloseDisplayFunc wails_XCloseDisplay = NULL;
 static WailsXGetWindowPropertyFunc wails_XGetWindowProperty = NULL;
 static WailsXFreeFunc wails_XFree = NULL;
+static WailsXRRGetMonitorsFunc wails_XRRGetMonitors = NULL;
 static gboolean x11_funcs_resolved = FALSE;
 
 static void resolve_x11_funcs(void) {
@@ -43,6 +54,7 @@ static void resolve_x11_funcs(void) {
     wails_XCloseDisplay = (WailsXCloseDisplayFunc)dlsym(RTLD_DEFAULT, "XCloseDisplay");
     wails_XGetWindowProperty = (WailsXGetWindowPropertyFunc)dlsym(RTLD_DEFAULT, "XGetWindowProperty");
     wails_XFree = (WailsXFreeFunc)dlsym(RTLD_DEFAULT, "XFree");
+    wails_XRRGetMonitors = (WailsXRRGetMonitorsFunc)dlsym(RTLD_DEFAULT, "XRRGetMonitors");
 }
 
 // GTK 4.18 deprecated its X11 calls, and X11 stays supported here for as long as GTK
@@ -1083,6 +1095,20 @@ static long *root_cardinals(Display *display, const char *name, unsigned long *c
     }
     return (long *)data;
 }
+
+// monitors_right is the right edge of the rightmost monitor, in X11 pixels. The root
+// window is no substitute: Xwayland may make it larger than the monitors.
+static int monitors_right(Display *display) {
+    int count = 0, right = 0;
+    if (wails_XRRGetMonitors == NULL) return DisplayWidth(display, DefaultScreen(display));
+    WailsXRRMonitorInfo *monitors = wails_XRRGetMonitors(display, DefaultRootWindow(display), True, &count);
+    if (monitors == NULL) return DisplayWidth(display, DefaultScreen(display));
+    for (int i = 0; i < count; i++) {
+        right = MAX(right, monitors[i].x + monitors[i].width);
+    }
+    wails_XFree(monitors);
+    return right;
+}
 #endif
 
 // screen_work_area reports the desktop area left free by panels and docks.
@@ -1096,9 +1122,9 @@ static long *root_cardinals(Display *display, const char *name, unsigned long *c
 // because GTK links both backends. Returns FALSE when there is no X display at
 // all, leaving the caller on the full monitor as before.
 //
-// The area is in X11 pixels. root_width is the width of the root window in the
-// same pixels, or 0 if GTK itself is on X11, where the monitor's scale applies.
-gboolean screen_work_area(int *x, int *y, int *width, int *height, int *root_width) {
+// The area is in X11 pixels. right is the right edge of the rightmost monitor in
+// the same pixels, or 0 if GTK itself is on X11, where the monitor's scale applies.
+gboolean screen_work_area(int *x, int *y, int *width, int *height, int *right) {
 #ifdef GDK_WINDOWING_X11
     resolve_x11_funcs();
     if (wails_XOpenDisplay == NULL || wails_XGetWindowProperty == NULL || wails_XFree == NULL ||
@@ -1125,7 +1151,7 @@ gboolean screen_work_area(int *x, int *y, int *width, int *height, int *root_wid
             *y = (int)areas[first + 1];
             *width = (int)areas[first + 2];
             *height = (int)areas[first + 3];
-            *root_width = GDK_IS_X11_DISPLAY(gdk_display_get_default()) ? 0 : DisplayWidth(display, DefaultScreen(display));
+            *right = GDK_IS_X11_DISPLAY(gdk_display_get_default()) ? 0 : monitors_right(display);
             ok = *width > 0 && *height > 0;
         }
         wails_XFree(areas);
@@ -1134,7 +1160,7 @@ gboolean screen_work_area(int *x, int *y, int *width, int *height, int *root_wid
     wails_XCloseDisplay(display);
     return ok;
 #else
-    (void)x; (void)y; (void)width; (void)height; (void)root_width;
+    (void)x; (void)y; (void)width; (void)height; (void)right;
     return FALSE;
 #endif
 }

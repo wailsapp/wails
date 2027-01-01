@@ -31,6 +31,10 @@ func TestXwaylandScale(t *testing.T) {
 	if got := xwaylandScale(6400, screens); got != 2 {
 		t.Errorf("got %v, want 2", got)
 	}
+	leftOfOrigin := []*Screen{{X: -1920, Size: Size{Width: 1920}}, {Size: Size{Width: 1920}}}
+	if got := xwaylandScale(1920, leftOfOrigin); got != 1 {
+		t.Errorf("monitor left of the origin: got %v, want 1", got)
+	}
 	if got := xwaylandScale(1920, nil); got != 1 {
 		t.Errorf("no screens: got %v, want 1", got)
 	}

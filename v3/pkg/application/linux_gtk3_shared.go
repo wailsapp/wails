@@ -17,7 +17,7 @@ func unregisterMenuItemAccelerator(_ uint) {}
 
 // screenWorkArea is not determined on GTK3, which leaves tray windows positioned
 // against the full monitor.
-func screenWorkArea() (area Rect, rootWidth int, ok bool) {
+func screenWorkArea() (area Rect, right int, ok bool) {
 	return Rect{}, 0, false
 }
 
