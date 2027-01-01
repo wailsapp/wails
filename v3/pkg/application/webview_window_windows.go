@@ -1058,6 +1058,9 @@ func (w *windowsWebviewWindow) closedWhileStarting() bool {
 	return w.parent.isDestroyed() || !w32.IsWindow(w.hwnd)
 }
 
+// destroy cancels requests, restores a modal parent, and shuts down Chromium
+// before destroying the HWND. It runs on the UI thread and performs shutdown
+// explicitly because DestroyWindow bypasses the WM_CLOSE handler.
 func (w *windowsWebviewWindow) destroy() {
 	w.requestCancellation.close()
 	// Re-enable parent window if this was a modal window
@@ -1067,6 +1070,11 @@ func (w *windowsWebviewWindow) destroy() {
 	}
 
 	w.parent.markAsDestroyed()
+	// DestroyWindow bypasses WM_CLOSE; release the drop target before the
+	// HWND becomes invalid, just as the normal close path does.
+	if w.chromium != nil {
+		w.chromium.ShuttingDown()
+	}
 	// destroy the window
 	w32.DestroyWindow(w.hwnd)
 }
