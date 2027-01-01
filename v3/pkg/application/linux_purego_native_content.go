@@ -178,9 +178,12 @@ type xrrMonitorInfo struct {
 // x11MonitorsRight is the right edge of the rightmost monitor, in X11 pixels. The root
 // window is no substitute: Xwayland may make it larger than the monitors.
 func x11MonitorsRight(xdisplay uintptr) int {
-	var count int32
+	var major, minor, count int32
 	var monitors uintptr
-	if xrrGetMonitors != nil {
+	// A server older than RandR 1.5 answers the request with an error, and Xlib exits
+	// the process on one.
+	if xrrQueryVersion != nil && xrrGetMonitors != nil &&
+		xrrQueryVersion(xdisplay, &major, &minor) != 0 && (major > 1 || major == 1 && minor >= 5) {
 		monitors = xrrGetMonitors(xdisplay, xDefaultRootWindow(xdisplay), 1, &count)
 	}
 	if monitors == 0 {

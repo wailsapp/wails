@@ -28,6 +28,7 @@ typedef struct {
     int noutput, x, y, width, height, mwidth, mheight;
     XID *outputs;
 } WailsXRRMonitorInfo;
+typedef Status (*WailsXRRQueryVersionFunc)(Display*, int*, int*);
 typedef WailsXRRMonitorInfo* (*WailsXRRGetMonitorsFunc)(Display*, Window, Bool, int*);
 
 static WailsXMoveWindowFunc wails_XMoveWindow = NULL;
@@ -39,6 +40,7 @@ static WailsXOpenDisplayFunc wails_XOpenDisplay = NULL;
 static WailsXCloseDisplayFunc wails_XCloseDisplay = NULL;
 static WailsXGetWindowPropertyFunc wails_XGetWindowProperty = NULL;
 static WailsXFreeFunc wails_XFree = NULL;
+static WailsXRRQueryVersionFunc wails_XRRQueryVersion = NULL;
 static WailsXRRGetMonitorsFunc wails_XRRGetMonitors = NULL;
 static gboolean x11_funcs_resolved = FALSE;
 
@@ -54,6 +56,7 @@ static void resolve_x11_funcs(void) {
     wails_XCloseDisplay = (WailsXCloseDisplayFunc)dlsym(RTLD_DEFAULT, "XCloseDisplay");
     wails_XGetWindowProperty = (WailsXGetWindowPropertyFunc)dlsym(RTLD_DEFAULT, "XGetWindowProperty");
     wails_XFree = (WailsXFreeFunc)dlsym(RTLD_DEFAULT, "XFree");
+    wails_XRRQueryVersion = (WailsXRRQueryVersionFunc)dlsym(RTLD_DEFAULT, "XRRQueryVersion");
     wails_XRRGetMonitors = (WailsXRRGetMonitorsFunc)dlsym(RTLD_DEFAULT, "XRRGetMonitors");
 }
 
@@ -1099,9 +1102,14 @@ static long *root_cardinals(Display *display, const char *name, unsigned long *c
 // monitors_right is the right edge of the rightmost monitor, in X11 pixels. The root
 // window is no substitute: Xwayland may make it larger than the monitors.
 static int monitors_right(Display *display) {
-    int count = 0, right = 0;
-    if (wails_XRRGetMonitors == NULL) return DisplayWidth(display, DefaultScreen(display));
-    WailsXRRMonitorInfo *monitors = wails_XRRGetMonitors(display, DefaultRootWindow(display), True, &count);
+    int major = 0, minor = 0, count = 0, right = 0;
+    WailsXRRMonitorInfo *monitors = NULL;
+    // A server older than RandR 1.5 answers the request with an error, and Xlib exits
+    // the process on one.
+    if (wails_XRRQueryVersion != NULL && wails_XRRGetMonitors != NULL &&
+        wails_XRRQueryVersion(display, &major, &minor) && (major > 1 || (major == 1 && minor >= 5))) {
+        monitors = wails_XRRGetMonitors(display, DefaultRootWindow(display), True, &count);
+    }
     if (monitors == NULL) return DisplayWidth(display, DefaultScreen(display));
     for (int i = 0; i < count; i++) {
         right = MAX(right, monitors[i].x + monitors[i].width);
