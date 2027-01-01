@@ -93,12 +93,13 @@ func idNewMessageScroller(id string, options MessageScrollerOptions) Element {
 		laidOut: map[string]bool{}, onChange: options.OnChange}
 	s.root = &Widget{ID: id, Parent: options.Parent, Kind: FlexKind, Bounds: options.Bounds, Flex: &style}
 	s.root.component = &componentHooks{beforeLayout: func(*UI, *Widget) { s.beforeLayout() }, afterLayout: func(*UI, *Widget) { s.afterLayout() }}
+	viewportEvent := func(e Event) {
+		if e.Type == Scroll {
+			s.scrolled()
+		}
+	}
 	s.viewport = &Widget{ID: id + "::viewport", Parent: id, Kind: ScrollAreaKind, Bounds: Rect{W: 320, H: 320},
-		Flex: &FlexStyle{Width: Percent(100), Grow: 1, Basis: Px(0), MinHeight: Px(40)}, component: &componentHooks{ownEvents: true}, OnEvent: func(e Event) {
-			if e.Type == Scroll {
-				s.scrolled()
-			}
-		}}
+		Flex: &FlexStyle{Width: Percent(100), Grow: 1, Basis: Px(0), MinHeight: Px(40)}, component: &componentHooks{ownEvent: viewportEvent}, OnEvent: viewportEvent}
 	s.content = &Widget{ID: id + "::content", Parent: s.viewport.ID, Kind: FlexKind,
 		Flex: &FlexStyle{Direction: Column, Width: Percent(100), Gap: gap, Padding: options.Padding}}
 	inner := Element{Widget: s.content}

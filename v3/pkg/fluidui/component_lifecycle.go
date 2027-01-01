@@ -31,8 +31,9 @@ type componentHooks struct {
 	// scrollContent is the height a scroll area's rows take, for one that does not
 	// keep them all as children.
 	scrollContent func() float64
-	// ownEvents marks an OnEvent that is the component's own and changes no widget.
-	ownEvents     bool
+	// ownEvent is an OnEvent that is the component's own and changes no widget. It
+	// is exempt from marking a scroll heard only while it is still installed.
+	ownEvent      func(Event)
 	key           func(*UI, *Widget, Key, Modifiers) bool
 	text          func(*UI, *Widget, string, Modifiers)
 	pointer       func(*UI, *Widget, pointerPhase, float64, float64) bool

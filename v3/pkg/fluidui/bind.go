@@ -3,6 +3,7 @@ package fluidui
 import (
 	"errors"
 	"fmt"
+	"reflect"
 	"slices"
 	"strings"
 	"sync/atomic"
@@ -28,7 +29,9 @@ type Target[T any] struct {
 	Show func(T) T
 	// After runs on the UI thread each time a value has been shown.
 	After func(view *UI, control *Widget)
-	// Read returns the value an event writes back, if it writes one.
+	// Read returns the value an event writes back, if it writes one. Returning
+	// false declines the event and must not change any control: the layout may be
+	// kept for the scroll that raised it.
 	Read func(view *UI, control *Widget, event Event) (T, bool)
 	// OneWay stops the control writing back, even where it can.
 	OneWay bool
@@ -412,7 +415,8 @@ func (ui *UI) boundTo(id string) (owner string, entries []boundEntry) {
 // if the control's callback has made the event stale. While a binding writes to a
 // control, its events are not the user's, and only the control's callback hears.
 func (ui *UI) deliver(w *Widget, event Event, current func() bool) {
-	if ui.OnEvent != nil && !ui.ownEvents || w != nil && w.OnEvent != nil && (w.component == nil || !w.component.ownEvents) {
+	internal := w != nil && w.component != nil && sameHandler(w.OnEvent, w.component.ownEvent)
+	if ui.OnEvent != nil && !ui.ownEvents || w != nil && w.OnEvent != nil && !internal {
 		ui.scrollHeard = true
 	}
 	if ui.quiet > 0 || ui.staging {
@@ -443,6 +447,10 @@ func (ui *UI) deliver(w *Widget, event Event, current func() bool) {
 	if ui.OnEvent != nil {
 		ui.OnEvent(event)
 	}
+}
+
+func sameHandler(a, b func(Event)) bool {
+	return a != nil && b != nil && reflect.ValueOf(a).Pointer() == reflect.ValueOf(b).Pointer()
 }
 
 // Dispatch delivers an event as if its control had raised it, to the control's

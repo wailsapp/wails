@@ -469,6 +469,11 @@ func TestATouchpadScrollKeepsTheLayout(t *testing.T) {
 		{name: "a binding that only shows", page: area().BindVisible(NewProperty(true)), keeps: true},
 		{name: "messages", page: messages(nil), keeps: true},
 		{name: "messages with OnChange", page: messages(func(MessageScrollerState) {})},
+		{name: "messages with a wrapped OnEvent", page: messages(nil), then: func(view *UI) {
+			viewport := view.byID["chat::viewport"]
+			inner := viewport.OnEvent
+			viewport.OnEvent = func(e Event) { inner(e) }
+		}},
 		{name: "a list of controls", page: idList("rows", NewProperty(someNotes(100)), noteRow).Key(noteKey).Size(400, 200)},
 		{name: "a list with OnHover", page: area(list(func(int) {}))},
 		{name: "a list with OnHover, on the same row", page: area(list(func(int) {})), then: func(view *UI) { view.PointerMove(20, 20) }, again: func(in *ScrollInput) { in.DeltaY = 5 }, keeps: true},
