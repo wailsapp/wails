@@ -1618,6 +1618,8 @@ var (
 	xSendEvent            func(uintptr, uintptr, int32, int64, uintptr) int32
 	xInternAtom           func(uintptr, string, int32) uintptr
 	xDefaultRootWindow    func(uintptr) uintptr
+	xOpenDisplay          func(uintptr) uintptr
+	xCloseDisplay         func(uintptr) int32
 	gdkX11DisplayType     uint64
 )
 
@@ -1635,6 +1637,10 @@ func resolveX11Funcs() {
 		reg(&xSendEvent, "XSendEvent")
 		reg(&xInternAtom, "XInternAtom")
 		reg(&xDefaultRootWindow, "XDefaultRootWindow")
+		reg(&xOpenDisplay, "XOpenDisplay")
+		reg(&xCloseDisplay, "XCloseDisplay")
+		reg(&xGetWindowProperty, "XGetWindowProperty")
+		reg(&xFree, "XFree")
 	})
 }
 

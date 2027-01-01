@@ -8,7 +8,6 @@ package application
 // next run.
 
 import (
-	"sync"
 	"unsafe"
 
 	"github.com/ebitengine/purego"
@@ -116,13 +115,6 @@ func windowX11Frame(window pointer) (width, height, frameWidth, frameHeight int,
 	frameWidth, frameHeight = width, height
 
 	xdisplay, xwindow, found := x11WindowForGtkWindow(uintptr(window))
-	x11FrameOnce.Do(func() {
-		for name, function := range map[string]any{"XGetWindowProperty": &xGetWindowProperty, "XFree": &xFree} {
-			if symbol, err := purego.Dlsym(purego.RTLD_DEFAULT, name); err == nil && symbol != 0 {
-				purego.RegisterFunc(function, symbol)
-			}
-		}
-	})
 	if !found || xGetWindowProperty == nil || xInternAtom == nil || xFree == nil {
 		return width, height, frameWidth, frameHeight, workArea, true
 	}
@@ -140,6 +132,40 @@ func windowX11Frame(window pointer) (width, height, frameWidth, frameHeight int,
 		xFree(data)
 	}
 	return width, height, frameWidth, frameHeight, workArea, true
+}
+
+// screenWorkArea returns the area panels and docks leave free, and whether it could be
+// determined at all. It is the port of screen_work_area in linux_cgo.c, which says why
+// the X11 root window is asked, also from a Wayland app.
+func screenWorkArea() (x, y, width, height int, ok bool) {
+	resolveX11Funcs()
+	if xOpenDisplay == nil || xCloseDisplay == nil || xDefaultRootWindow == nil ||
+		xInternAtom == nil || xGetWindowProperty == nil || xFree == nil {
+		return
+	}
+	xdisplay := xOpenDisplay(0)
+	if xdisplay == 0 {
+		return
+	}
+	defer xCloseDisplay(xdisplay)
+	property := xInternAtom(xdisplay, "_NET_WORKAREA", 1)
+	if property == 0 {
+		return
+	}
+	var kind, data uintptr
+	var format int32
+	var count, remaining uint64
+	if xGetWindowProperty(xdisplay, xDefaultRootWindow(xdisplay), property, 0, 4, 0, xaCardinal, &kind, &format, &count, &remaining, &data) != 0 || data == 0 {
+		return
+	}
+	defer xFree(data)
+	if format != 32 || count < 4 {
+		return
+	}
+	// Xlib gives a 32-bit property as longs. Only the first desktop's are read.
+	area := unsafe.Slice((*int64)(*(*unsafe.Pointer)(unsafe.Pointer(&data))), 4)
+	x, y, width, height = int(area[0]), int(area[1]), int(area[2]), int(area[3])
+	return x, y, width, height, width > 0 && height > 0
 }
 
 // A window manager frames a window a moment after GDK calls it mapped, and GDK has no
@@ -163,8 +189,6 @@ var (
 	windowFrameWaits    = map[uintptr]*windowFrameWait{}
 	lastWindowFrameWait uintptr
 )
-
-var x11FrameOnce sync.Once
 
 var checkWindowFramePtr = purego.NewCallback(func(data uintptr) uintptr {
 	wait := windowFrameWaits[data]

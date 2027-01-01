@@ -294,8 +294,8 @@ func (s *linuxSystemTray) positionWindow(window Window, offset int) error {
 	}
 
 	// The area panels and docks leave free, so the window is not laid over the
-	// taskbar. currentScreen.WorkArea is the whole monitor on this backend —
-	// GTK4 dropped the API it came from — so it is asked for separately.
+	// taskbar. currentScreen.WorkArea is the whole monitor here — GTK4 dropped
+	// the API it came from — so it is asked for separately.
 	//
 	// What comes back describes the whole desktop rather than one monitor, so
 	// it is intersected with the screen the window is opening on: taking it
