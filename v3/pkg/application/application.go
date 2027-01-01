@@ -670,7 +670,7 @@ func (a *App) error(message string, args ...any) {
 // runFailed is set by a platform that has to tell its user when the application cannot start.
 var runFailed func(a *App, err error)
 
-func (a *App) Run() (err error) {
+func (a *App) Run() error {
 	a.runLock.Lock()
 	// Prevent double invocations.
 	if a.starting || a.running {
@@ -682,15 +682,19 @@ func (a *App) Run() (err error) {
 	failure := a.gpuWindowFailure
 	a.runLock.Unlock()
 
+	err := a.runOnce(failure)
+	// By now the services have shut down. A panic does not get here and is reported as such.
+	if err != nil && runFailed != nil {
+		runFailed(a, err)
+	}
+	return err
+}
+
+// runOnce does the work of Run, which has made sure that this happens once. failure is that
+// of a GPU window that could not open.
+func (a *App) runOnce(failure error) error {
 	// Ensure application context is cancelled in case of failures.
-	// By then the services have shut down, so this is also when to tell that the start failed.
-	// A panic leaves err nil and is reported as such.
-	defer func() {
-		a.cancel()
-		if err != nil && runFailed != nil {
-			runFailed(a, err)
-		}
-	}()
+	defer a.cancel()
 
 	// A GPU window that could not open has nobody else to tell.
 	if failure != nil {
@@ -698,7 +702,8 @@ func (a *App) Run() (err error) {
 	}
 
 	// Call post-create hooks
-	if err = a.preRun(); err != nil {
+	err := a.preRun()
+	if err != nil {
 		return err
 	}
 
