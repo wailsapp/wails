@@ -5,19 +5,23 @@ package application
 import (
 	"errors"
 	"fmt"
-	"regexp"
 	"strings"
 )
-
-var invalidAppNameChars = regexp.MustCompile(`[^a-zA-Z0-9_-]`)
-var leadingDigits = regexp.MustCompile(`^[0-9]+`)
 
 // sanitizeAppName sanitizes the application name into a single element of a
 // GTK/D-Bus application id: only alphanumeric characters, hyphens and
 // underscores, and never a leading digit.
 func sanitizeAppName(name string) string {
-	// Replace invalid characters with underscores
-	name = invalidAppNameChars.ReplaceAllString(name, "_")
+	var b strings.Builder
+	b.Grow(len(name))
+	for _, r := range name {
+		if r < 128 && isApplicationIDChar(byte(r)) {
+			b.WriteByte(byte(r))
+		} else {
+			b.WriteByte('_')
+		}
+	}
+	name = b.String()
 	// Remove consecutive underscores
 	for strings.Contains(name, "__") {
 		name = strings.ReplaceAll(name, "__", "_")
@@ -30,7 +34,9 @@ func sanitizeAppName(name string) string {
 	// Prefix with underscore if starts with digit. This has to happen after the
 	// trim, which would otherwise strip the prefix again and leave an element
 	// GTK refuses, e.g. "1Password" -> "org.wails.1password".
-	name = leadingDigits.ReplaceAllString(name, "_$0")
+	if name[0] >= '0' && name[0] <= '9' {
+		name = "_" + name
+	}
 	return strings.ToLower(name)
 }
 
