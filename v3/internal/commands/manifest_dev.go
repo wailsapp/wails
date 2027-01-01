@@ -11,6 +11,7 @@ import (
 	"os/signal"
 	"path"
 	"path/filepath"
+	"regexp"
 	"runtime"
 	"slices"
 	"strconv"
@@ -440,12 +441,12 @@ func startFrontendDev(root string, config manifest.Config, host string, port int
 	if len(config.Frontend.Dev) > 0 {
 		args := append([]string(nil), config.Frontend.Dev...)
 		// Migration and explicit YAML defaults express package scripts as argv.
-		// Recognised Vite scripts need the same endpoint configuration as
+		// Recognised dev servers need the same endpoint configuration as
 		// compiled defaults. Other user commands keep their exact argv/launcher.
 		if manager, script, ok := frontendPackageScript(args); ok {
 			config.Frontend.PackageManager = manager
 			config.Frontend.DevCommand = script
-			if frontendDevCommandUsesVite(root, config) {
+			if len(frontendDevServerArgs(root, config, host, port)) > 0 {
 				config.Frontend.Dev = nil
 				return startFrontendDev(root, config, host, port, frontendURL, output...)
 			}
@@ -458,11 +459,7 @@ func startFrontendDev(root string, config manifest.Config, host string, port int
 	if config.Frontend.DevCommand == "" {
 		return nil, fmt.Errorf("frontend.dev_command is not set in %s", manifest.Filename)
 	}
-	var serverArgs []string
-	if frontendDevCommandUsesVite(root, config) {
-		serverArgs = []string{"--host", host, "--port", strconv.Itoa(port), "--strictPort"}
-	}
-	args, err := frontendDevArgs(manager, config.Frontend.DevCommand, serverArgs)
+	args, err := frontendDevArgs(manager, config.Frontend.DevCommand, frontendDevServerArgs(root, config, host, port))
 	if err != nil {
 		return nil, err
 	}
@@ -507,27 +504,74 @@ func frontendDevArgs(manager, command string, serverArgs []string) ([]string, er
 	return args, nil
 }
 
-func frontendDevCommandUsesVite(root string, config manifest.Config) bool {
+// frontendDevServerArgs returns the flags that make the dev server started by
+// the configured package script listen where the app expects it, or nil when the
+// script starts a server Wails doesn't recognise.
+func frontendDevServerArgs(root string, config manifest.Config, host string, port int) []string {
 	data, err := os.ReadFile(filepath.Join(root, config.Frontend.Directory, "package.json"))
 	if err != nil {
-		return false
+		return nil
 	}
 	var packageJSON struct {
 		Scripts map[string]string `json:"scripts"`
 	}
 	if json.Unmarshal(data, &packageJSON) != nil {
-		return false
+		return nil
 	}
-	command := strings.NewReplacer("&&", " ", "||", " ", ";", " ", "|", " ").Replace(packageJSON.Scripts[config.Frontend.DevCommand])
+	script := packageJSON.Scripts[config.Frontend.DevCommand]
+	endpoint := []string{"--host", host, "--port", strconv.Itoa(port)}
+	command := strings.NewReplacer("&&", " ", "||", " ", ";", " ", "|", " ").Replace(script)
 	for _, field := range strings.Fields(command) {
-		field = strings.Trim(strings.ReplaceAll(field, `\`, "/"), `"'`)
-		base := path.Base(field)
-		if base == "vite" || base == "vite.cmd" {
-			return true
+		if name := scriptCommandName(field); name == "vite" || name == "vite.cmd" {
+			return append(endpoint, "--strictPort")
+		}
+	}
+	if endsWithAngularServer(script) {
+		// The Angular CLI has no --strictPort and rejects unknown flags.
+		return endpoint
+	}
+	return nil
+}
+
+// endsWithAngularServer reports whether the last command of a package script
+// starts the Angular dev server. Package managers append flags to the end of a
+// script, so in any other position they would reach a different program.
+func endsWithAngularServer(script string) bool {
+	// Separators and spaces in quotes are part of an argument.
+	script = quotedText.ReplaceAllStringFunc(script, func(quoted string) string {
+		return strings.NewReplacer("&", "_", "|", "_", ";", "_", " ", "_").Replace(quoted)
+	})
+	// So is the & of a redirection, such as 2>&1.
+	script = strings.NewReplacer(">&", ">_", "&>", "_>").Replace(script)
+	fields := strings.Fields(script[strings.LastIndexAny(script, "&|;")+1:])
+	for i, field := range fields {
+		if strings.Contains(field, "=") {
+			continue // an environment setting, or an option with a value
+		}
+		name := scriptCommandName(field)
+		if name == "ng" || name == "ng.cmd" || name == "ng.js" {
+			return i+1 < len(fields) && containsString([]string{"serve", "dev", "s"}, strings.Trim(fields[i+1], `"'`))
+		}
+		// Only launchers, their options and environment settings can come before it.
+		if name == "npm" && !containsString(fields[i:], "--") {
+			return false // npm exec takes the flags itself without a --
+		}
+		if !strings.HasPrefix(field, "-") && !containsString(angularLaunchers, name) {
+			return false
 		}
 	}
 	return false
 }
+
+var (
+	quotedText       = regexp.MustCompile(`"[^"]*"|'[^']*'`)
+	angularLaunchers = []string{"cross-env", "node", "npm", "npx", "pnpm", "yarn", "bun", "bunx", "exec", "dlx", "run", "x"}
+)
+
+func scriptCommandName(field string) string {
+	return path.Base(strings.Trim(strings.ReplaceAll(field, `\`, "/"), `"'`))
+}
+
 func startPackageManagerProcess(dir, manager string, env []string, args ...string) (*manifestProcess, error) {
 	name, resolvedArgs, err := resolvePackageManagerProcess(manager, args, exec.LookPath, filepath.EvalSymlinks)
 	if err != nil {
