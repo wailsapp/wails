@@ -5,6 +5,11 @@ on:
   schedule:
     - cron: "17 2 * * 0" # Sundays at 02:17 UTC
 
+# One run at a time, so an older image cannot replace a newer one.
+concurrency:
+  group: automation-star-history-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   generate-star-history:
     name: Generate Star History
@@ -37,7 +42,7 @@ jobs:
 
   publish-star-history:
     name: Publish Star History
-    if: github.event_name == 'workflow_dispatch'
+    if: github.repository == 'wailsapp/wails'
     needs: generate-star-history
     runs-on: ubuntu-latest
     permissions:
@@ -45,7 +50,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          # Publishing is restricted to an explicitly dispatched run.
           persist-credentials: false
 
       - name: Download generated image
@@ -65,11 +69,14 @@ jobs:
             exit 0
           fi
           git add website/static/img/star-history.svg
-          git commit -m "chore: update star history [skip ci]"
+          git commit -m "chore: update star history"
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
-      - name: Push updated image
-        if: steps.commit-image.outputs.changed == 'true'
+      - name: Queue the updated image for master
+        if: steps.commit-image.outputs.changed == 'true' && github.ref == 'refs/heads/master'
         env:
-          WAILS_PUSH_TOKEN: ${{ secrets.WAILS_REPO_TOKEN || github.token }}
-        run: git push "https://x-access-token:${WAILS_PUSH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${GITHUB_REF_NAME}"
+          GH_TOKEN: ${{ secrets.WAILS_REPO_TOKEN }}
+        run: >-
+          bash .github/scripts/queue-automation-pr.sh automation/star-history
+          "chore: update star history"
+          "Opened by the star history workflow."

@@ -1,0 +1,41 @@
+{
+  "decode struct": {
+    "err": null,
+    "type": "application.payload",
+    "value": {
+      "a": 2
+    }
+  },
+  "decode struct error": {
+    "err": "json type error",
+    "type": "<nil>",
+    "value": null
+  },
+  "decode unregistered": {
+    "err": null,
+    "type": "map[string]interface {}",
+    "value": {
+      "a": 2
+    }
+  },
+  "decode void": {
+    "err": null,
+    "type": "<nil>",
+    "value": null
+  },
+  "decode void data": {
+    "err": "non-null data for event 'headless-window:typed:void' does not match registered data type application.Void",
+    "type": "float64",
+    "value": 1
+  },
+  "interface mismatch": "data of type int for event 'headless-window:typed:interface' does not match registered data type fmt.Stringer",
+  "interface ok": null,
+  "register duplicate": "event 'headless-window:typed:struct' is already registered with data type application.payload",
+  "register system event": "'common:WindowClosing' is a known system event name",
+  "struct nil": "data of type %!s(<nil>) for event 'headless-window:typed:struct' does not match registered data type application.payload",
+  "struct ok": null,
+  "struct pointer": "data of type *application.payload for event 'headless-window:typed:struct' does not match registered data type application.payload",
+  "unregistered": null,
+  "void data": "data of type int for event 'headless-window:typed:void' does not match registered data type application.Void",
+  "void ok": null
+}

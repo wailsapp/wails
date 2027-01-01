@@ -1,0 +1,21 @@
+
+  build › linux/amd64 (5 steps)
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ✓ [1/5] go:mod:tidy                                                       1.5s
+  ⊙ [3/5] test:unit                                                       cached
+  · [4/5] package:deb                                                    skipped
+  ✓ [2/5] Build frontend                                                   12.0s
+  ✓ [5/5] Sign it                                                           2.0s
+
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ✓  build succeeded    10.0s  17.5s summed step time  3 ran  •  1 cached  •  1 skipped
+
+  Where time went  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+                   compile 12.0s  package 2.0s  prepare 1.5s
+
+  Output
+  bin/app  binary                                                        3.0 MiB
+  /abs/app.deb                                                             512 B
+

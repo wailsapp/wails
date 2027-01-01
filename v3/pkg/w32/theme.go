@@ -161,7 +161,10 @@ func init() {
 				}
 			}
 
-			windows.FreeLibrary(localUXTheme)
+			// Keep the module loaded for the process lifetime: the package-level
+			// function pointers above remain in use after init (e.g.
+			// AllowDarkModeForWindow is called later from applyDarkMode), so
+			// freeing it here would leave them pointing into unmapped memory.
 		}
 	}
 }
@@ -233,17 +236,31 @@ func SetMenuTheme(hwnd uintptr, useDarkMode bool) {
 
 func SetTheme(hwnd uintptr, useDarkMode bool) {
 	if SupportsThemes() {
-		attr := DwmwaUseImmersiveDarkModeBefore20h1
-		if SupportsImmersiveDarkMode() {
-			attr = DwmwaUseImmersiveDarkMode
-		}
-		var winDark int32
-		if useDarkMode {
-			winDark = 1
-		}
-		dwmSetWindowAttribute(hwnd, attr, unsafe.Pointer(&winDark), unsafe.Sizeof(winDark))
+		setImmersiveDark(hwnd, useDarkMode)
 		SetMenuTheme(hwnd, useDarkMode)
 	}
+}
+
+// SetTitleBarDark gives a window a dark or light title bar and leaves its menu alone,
+// for a window whose appearance differs from the desktop's. Windows does not repaint a
+// title bar for this by itself, so the frame is asked to change.
+func SetTitleBarDark(hwnd uintptr, dark bool) {
+	if SupportsThemes() {
+		setImmersiveDark(hwnd, dark)
+		SetWindowPos(HWND(hwnd), 0, 0, 0, 0, 0, SWP_NOMOVE|SWP_NOSIZE|SWP_NOZORDER|SWP_NOACTIVATE|SWP_FRAMECHANGED)
+	}
+}
+
+func setImmersiveDark(hwnd uintptr, dark bool) {
+	attr := DwmwaUseImmersiveDarkModeBefore20h1
+	if SupportsImmersiveDarkMode() {
+		attr = DwmwaUseImmersiveDarkMode
+	}
+	var winDark int32
+	if dark {
+		winDark = 1
+	}
+	dwmSetWindowAttribute(hwnd, attr, unsafe.Pointer(&winDark), unsafe.Sizeof(winDark))
 }
 
 func EnableTranslucency(hwnd uintptr, backdrop uint32) {
@@ -276,6 +293,21 @@ func IsCurrentlyDarkMode() bool {
 		return false
 	}
 	return AppsUseLightTheme == 0
+}
+
+// IsSystemCurrentlyDarkMode reports whether Windows system surfaces use dark mode.
+func IsSystemCurrentlyDarkMode() bool {
+	key, err := registry.OpenKey(registry.CURRENT_USER, `SOFTWARE\Microsoft\Windows\CurrentVersion\Themes\Personalize`, registry.QUERY_VALUE)
+	if err != nil {
+		return false
+	}
+	defer key.Close()
+
+	systemUsesLightTheme, _, err := key.GetIntegerValue("SystemUsesLightTheme")
+	if err != nil {
+		return false
+	}
+	return systemUsesLightTheme == 0
 }
 
 type highContrast struct {

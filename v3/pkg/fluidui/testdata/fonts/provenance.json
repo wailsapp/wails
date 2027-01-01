@@ -1,0 +1,13 @@
+{
+  "source": "https://github.com/google/fonts/tree/main/ofl/notosansarabic",
+  "files": {
+    "NotoSansArabic.ttf": {
+      "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosansarabic/NotoSansArabic%5Bwdth,wght%5D.ttf",
+      "sha256": "63111b5b2e074dd48cc67692e0a2726d86ee94c1c37fe8598257b7b4e87e869e"
+    },
+    "NotoSansArabic-OFL.txt": {
+      "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosansarabic/OFL.txt",
+      "sha256": "07fc70bfeb985cc1a87a8587d0a0c80bab11c86c9dc3fd95b6f0cb332f983e96"
+    }
+  }
+}

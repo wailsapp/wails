@@ -1,0 +1,33 @@
+<script>
+// Explicit lifecycle-test graphics stress; this page never edits app input.
+(() => {
+  const audit = window.fluiduiGraphicsAudit = {
+    pageID: crypto.randomUUID(), available: false, lost: 0, ack: 0, error: null,
+  };
+  let extension, polling = false;
+  setInterval(async () => {
+    if (polling) return;
+    polling = true;
+    try {
+      if (!extension) {
+        const canvas = document.querySelector('canvas');
+        if (!canvas || typeof fluiduiInspect !== 'function') return;
+        extension = canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context');
+        if (!extension) return;
+        canvas.addEventListener('webglcontextlost', () => audit.lost++);
+        audit.available = true;
+      }
+      const command = await (await fetch('/__audit/graphics')).json();
+      if (command.id <= audit.ack) return;
+      if (command.action === 'lose') extension.loseContext();
+      else if (command.action === 'restore') extension.restoreContext();
+      else throw new Error('Unknown graphics test command');
+      audit.ack = command.id;
+    } catch (error) {
+      audit.error = String(error);
+    } finally {
+      polling = false;
+    }
+  }, 100);
+})();
+</script>

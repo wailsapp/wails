@@ -4,7 +4,11 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
+	"runtime"
+	"slices"
+	"strings"
 
 	"github.com/wailsapp/wails/v3/internal/flags"
 	"github.com/wailsapp/wails/v3/internal/generator"
@@ -13,6 +17,48 @@ import (
 )
 
 func GenerateBindings(options *flags.GenerateBindingsOptions, patterns []string) error {
+	var environment []string
+	if os.Getenv("GOOS") == "" && selectsAndroidOnHost(options) {
+		environment = androidBindingsEnvironment()
+	}
+	return generateBindingsWithEnvironment(options, patterns, environment)
+}
+
+// androidBindingsEnvironment loads packages in the Android build context, with
+// the non-cgo stubs, so that host platform files are not mixed with Android
+// files and no NDK is needed. The architecture is always arm64: it is the only
+// one for which the go command loads an Android application without cgo.
+func androidBindingsEnvironment() []string {
+	return append(os.Environ(), "GOOS=android", "GOARCH=arm64", "CGO_ENABLED=0")
+}
+
+// selectsAndroidOnHost reports whether the packages would load with the android
+// tag while the target is the host. The go command gives the answer, in the
+// directory of the packages: it has its own rules for the value of -tags, and
+// can have tags and a target in its settings.
+func selectsAndroidOnHost(options *flags.GenerateBindingsOptions) bool {
+	buildFlags, err := options.BuildFlags()
+	if err != nil {
+		return false
+	}
+	args := append([]string{"list", "-f", "{{context.GOOS}}{{range context.BuildTags}}\n{{.}}{{end}}"}, buildFlags...)
+	probe := func(environment []string) ([]string, error) {
+		command := exec.Command("go", append(args, "unsafe")...)
+		command.Dir, command.Env = options.PackageDirectory, environment
+		output, err := command.Output()
+		return strings.Split(strings.TrimSpace(string(output)), "\n"), err
+	}
+	// Loading the packages reports an error of the go command.
+	context, err := probe(nil)
+	if err != nil || context[0] != runtime.GOOS || !slices.Contains(context[1:], "android") {
+		return false
+	}
+	// Some flags, such as -race, are not possible for Android without cgo.
+	_, err = probe(androidBindingsEnvironment())
+	return err == nil
+}
+
+func generateBindingsWithEnvironment(options *flags.GenerateBindingsOptions, patterns, environment []string) error {
 	DisableFooter = true
 
 	if options.Silent {
@@ -90,7 +136,7 @@ func GenerateBindings(options *flags.GenerateBindingsOptions, patterns []string)
 		options,
 		creator,
 		logger,
-	).Generate(patterns...)
+	).WithEnvironment(environment).Generate(patterns...)
 
 	summary := fmt.Sprintf(
 		"Processed: %s, %s, %s, %s, %s, %s in %s.",
@@ -139,7 +185,7 @@ func GenerateBindings(options *flags.GenerateBindingsOptions, patterns []string)
 	// a file watcher (e.g. Vite's dev server) holds it open (#5515).
 	if !swapped && generationDir != absPath {
 		if err := syncDirs(generationDir, absPath); err != nil {
-			return fmt.Errorf("failed to install new bindings at %q: %w\nThe bindings directory may be partially updated. Re-run the command to retry.", absPath, err)
+			return fmt.Errorf("failed to install new bindings at %q: %w; the bindings directory may be partially updated; rerun the command to retry", absPath, err)
 		}
 		swapped = true
 	}

@@ -1,0 +1,372 @@
+{
+  "browser": "151.0.7922.71",
+  "mode": "software CPU; GPU compositing, GL and software GL rasterizer disabled",
+  "states": [
+    {
+      "kind": "input",
+      "name": "insert-japanese",
+      "updates": [
+        {
+          "text": "hello に",
+          "anchor": 7,
+          "caret": 7
+        },
+        {
+          "text": "hello 日本",
+          "anchor": 6,
+          "caret": 8
+        }
+      ],
+      "result": {
+        "text": "hello 日本",
+        "anchor": 8,
+        "caret": 8
+      },
+      "undo": {
+        "text": "hello ",
+        "anchor": 6,
+        "caret": 6
+      }
+    },
+    {
+      "kind": "input",
+      "name": "replace-selection",
+      "updates": [
+        {
+          "text": "hello にほん",
+          "anchor": 6,
+          "caret": 9
+        },
+        {
+          "text": "hello 日本",
+          "anchor": 8,
+          "caret": 8
+        }
+      ],
+      "result": {
+        "text": "hello 日本",
+        "anchor": 8,
+        "caret": 8
+      },
+      "undo": {
+        "text": "hello world",
+        "anchor": 6,
+        "caret": 8
+      }
+    },
+    {
+      "kind": "input",
+      "name": "reverse-selection",
+      "updates": [
+        {
+          "text": "a雪b",
+          "anchor": 2,
+          "caret": 2
+        }
+      ],
+      "result": {
+        "text": "a雪b",
+        "anchor": 2,
+        "caret": 2
+      },
+      "undo": {
+        "text": "a😀b",
+        "anchor": 1,
+        "caret": 2
+      }
+    },
+    {
+      "kind": "input",
+      "name": "cancel-at-caret",
+      "updates": [
+        {
+          "text": "hello 日本world",
+          "anchor": 8,
+          "caret": 8
+        }
+      ],
+      "result": {
+        "text": "hello world",
+        "anchor": 6,
+        "caret": 6
+      },
+      "undo": {
+        "text": "hello world",
+        "anchor": 6,
+        "caret": 8
+      }
+    },
+    {
+      "kind": "input",
+      "name": "cancel-selection",
+      "updates": [
+        {
+          "text": "hello 日本",
+          "anchor": 8,
+          "caret": 8
+        }
+      ],
+      "result": {
+        "text": "hello ",
+        "anchor": 6,
+        "caret": 6
+      },
+      "undo": {
+        "text": "hello world",
+        "anchor": 6,
+        "caret": 8
+      }
+    },
+    {
+      "kind": "input",
+      "name": "emoji-preedit",
+      "updates": [
+        {
+          "text": "a👩🏽‍💻b",
+          "anchor": 1,
+          "caret": 5
+        }
+      ],
+      "result": {
+        "text": "a👩🏽‍💻b",
+        "anchor": 5,
+        "caret": 5
+      },
+      "undo": {
+        "text": "ab",
+        "anchor": 1,
+        "caret": 1
+      }
+    },
+    {
+      "kind": "input",
+      "name": "combining-preedit",
+      "updates": [
+        {
+          "text": "aéc",
+          "anchor": 3,
+          "caret": 3
+        }
+      ],
+      "result": {
+        "text": "aéc",
+        "anchor": 2,
+        "caret": 2
+      },
+      "undo": {
+        "text": "abc",
+        "anchor": 1,
+        "caret": 3
+      }
+    },
+    {
+      "kind": "input",
+      "name": "chinese-candidates",
+      "updates": [
+        {
+          "text": "zhong",
+          "anchor": 5,
+          "caret": 5
+        },
+        {
+          "text": "中文",
+          "anchor": 0,
+          "caret": 2
+        }
+      ],
+      "result": {
+        "text": "中文",
+        "anchor": 2,
+        "caret": 2
+      },
+      "undo": {
+        "text": "中国",
+        "anchor": 0,
+        "caret": 0
+      }
+    },
+    {
+      "kind": "textarea",
+      "name": "insert-japanese",
+      "updates": [
+        {
+          "text": "hello に",
+          "anchor": 7,
+          "caret": 7
+        },
+        {
+          "text": "hello 日本",
+          "anchor": 6,
+          "caret": 8
+        }
+      ],
+      "result": {
+        "text": "hello 日本",
+        "anchor": 8,
+        "caret": 8
+      },
+      "undo": {
+        "text": "hello ",
+        "anchor": 6,
+        "caret": 6
+      }
+    },
+    {
+      "kind": "textarea",
+      "name": "replace-selection",
+      "updates": [
+        {
+          "text": "hello にほん",
+          "anchor": 6,
+          "caret": 9
+        },
+        {
+          "text": "hello 日本",
+          "anchor": 8,
+          "caret": 8
+        }
+      ],
+      "result": {
+        "text": "hello 日本",
+        "anchor": 8,
+        "caret": 8
+      },
+      "undo": {
+        "text": "hello world",
+        "anchor": 6,
+        "caret": 8
+      }
+    },
+    {
+      "kind": "textarea",
+      "name": "reverse-selection",
+      "updates": [
+        {
+          "text": "a雪b",
+          "anchor": 2,
+          "caret": 2
+        }
+      ],
+      "result": {
+        "text": "a雪b",
+        "anchor": 2,
+        "caret": 2
+      },
+      "undo": {
+        "text": "a😀b",
+        "anchor": 1,
+        "caret": 2
+      }
+    },
+    {
+      "kind": "textarea",
+      "name": "cancel-at-caret",
+      "updates": [
+        {
+          "text": "hello 日本world",
+          "anchor": 8,
+          "caret": 8
+        }
+      ],
+      "result": {
+        "text": "hello world",
+        "anchor": 6,
+        "caret": 6
+      },
+      "undo": {
+        "text": "hello world",
+        "anchor": 6,
+        "caret": 8
+      }
+    },
+    {
+      "kind": "textarea",
+      "name": "cancel-selection",
+      "updates": [
+        {
+          "text": "hello 日本",
+          "anchor": 8,
+          "caret": 8
+        }
+      ],
+      "result": {
+        "text": "hello ",
+        "anchor": 6,
+        "caret": 6
+      },
+      "undo": {
+        "text": "hello world",
+        "anchor": 6,
+        "caret": 8
+      }
+    },
+    {
+      "kind": "textarea",
+      "name": "emoji-preedit",
+      "updates": [
+        {
+          "text": "a👩🏽‍💻b",
+          "anchor": 1,
+          "caret": 5
+        }
+      ],
+      "result": {
+        "text": "a👩🏽‍💻b",
+        "anchor": 5,
+        "caret": 5
+      },
+      "undo": {
+        "text": "ab",
+        "anchor": 1,
+        "caret": 1
+      }
+    },
+    {
+      "kind": "textarea",
+      "name": "combining-preedit",
+      "updates": [
+        {
+          "text": "aéc",
+          "anchor": 3,
+          "caret": 3
+        }
+      ],
+      "result": {
+        "text": "aéc",
+        "anchor": 2,
+        "caret": 2
+      },
+      "undo": {
+        "text": "abc",
+        "anchor": 1,
+        "caret": 3
+      }
+    },
+    {
+      "kind": "textarea",
+      "name": "chinese-candidates",
+      "updates": [
+        {
+          "text": "zhong",
+          "anchor": 5,
+          "caret": 5
+        },
+        {
+          "text": "中文",
+          "anchor": 0,
+          "caret": 2
+        }
+      ],
+      "result": {
+        "text": "中文",
+        "anchor": 2,
+        "caret": 2
+      },
+      "undo": {
+        "text": "中国",
+        "anchor": 0,
+        "caret": 0
+      }
+    }
+  ]
+}

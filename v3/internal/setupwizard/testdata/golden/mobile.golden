@@ -1,0 +1,179 @@
+[java home, sdk not exported, no avd]
+200 application/json
+[
+  {
+    "name": "Xcode (iOS)",
+    "installed": false,
+    "status": "not_installed",
+    "required": false,
+    "message": "iOS apps can only be built on macOS with Xcode",
+    "helpUrl": "https://v3.wails.io/guides/mobile/ios",
+    "imageBuilt": false
+  },
+  {
+    "name": "iOS Simulator Runtime",
+    "installed": false,
+    "status": "not_installed",
+    "required": false,
+    "message": "iOS development requires macOS",
+    "helpUrl": "https://v3.wails.io/guides/mobile/ios",
+    "imageBuilt": false
+  },
+  {
+    "name": "Java (JDK 17+)",
+    "installed": true,
+    "status": "needs_config",
+    "required": true,
+    "message": "A JDK is installed but isn't on your PATH. Add these to your shell config (~/.zshrc or ~/.bashrc), then Re-check:",
+    "configCommand": "export JAVA_HOME=\"$DIR0/jdk\"\nexport PATH=\"$JAVA_HOME/bin:$PATH\"",
+    "imageBuilt": false
+  },
+  {
+    "name": "Android SDK",
+    "installed": true,
+    "status": "needs_config",
+    "required": true,
+    "message": "SDK found, but ANDROID_HOME isn't set. Add these to your shell config (~/.zshrc or ~/.bashrc), then Re-check:",
+    "configCommand": "export ANDROID_HOME=\"$DIR0/Android/Sdk\"\nexport PATH=\"$ANDROID_HOME/platform-tools:$PATH\"",
+    "imageBuilt": false
+  },
+  {
+    "name": "Android NDK",
+    "installed": false,
+    "status": "not_installed",
+    "required": true,
+    "message": "The NDK is required to compile Go for Android",
+    "helpUrl": "https://developer.android.com/studio/projects/install-ndk",
+    "helpLabel": "Install via Android Studio's SDK Manager",
+    "imageBuilt": false
+  },
+  {
+    "name": "Android Emulator",
+    "installed": true,
+    "status": "needs_update",
+    "required": false,
+    "message": "Installed, but no virtual device (AVD) exists yet — create one in Android Studio or with avdmanager",
+    "helpUrl": "https://developer.android.com/studio/run/managing-avds",
+    "imageBuilt": false
+  }
+]
+[java home in shell config, everything ready]
+200 application/json
+[
+  {
+    "name": "Xcode (iOS)",
+    "installed": false,
+    "status": "not_installed",
+    "required": false,
+    "message": "iOS apps can only be built on macOS with Xcode",
+    "helpUrl": "https://v3.wails.io/guides/mobile/ios",
+    "imageBuilt": false
+  },
+  {
+    "name": "iOS Simulator Runtime",
+    "installed": false,
+    "status": "not_installed",
+    "required": false,
+    "message": "iOS development requires macOS",
+    "helpUrl": "https://v3.wails.io/guides/mobile/ios",
+    "imageBuilt": false
+  },
+  {
+    "name": "Java (JDK 17+)",
+    "installed": true,
+    "version": "17.0.9",
+    "status": "installed",
+    "required": true,
+    "helpUrl": "https://adoptium.net/",
+    "imageBuilt": false
+  },
+  {
+    "name": "Android SDK",
+    "installed": true,
+    "version": "$DIR0/Android/Sdk",
+    "status": "installed",
+    "required": true,
+    "helpUrl": "https://developer.android.com/studio",
+    "imageBuilt": false
+  },
+  {
+    "name": "Android NDK",
+    "installed": true,
+    "status": "installed",
+    "required": true,
+    "helpUrl": "https://developer.android.com/ndk",
+    "imageBuilt": false
+  },
+  {
+    "name": "Android Emulator",
+    "installed": true,
+    "status": "installed",
+    "required": false,
+    "message": "Ready",
+    "helpUrl": "https://developer.android.com/studio/run/managing-avds",
+    "imageBuilt": false
+  }
+]
+[old java on PATH, sdkmanager]
+200 application/json
+[
+  {
+    "name": "Xcode (iOS)",
+    "installed": false,
+    "status": "not_installed",
+    "required": false,
+    "message": "iOS apps can only be built on macOS with Xcode",
+    "helpUrl": "https://v3.wails.io/guides/mobile/ios",
+    "imageBuilt": false
+  },
+  {
+    "name": "iOS Simulator Runtime",
+    "installed": false,
+    "status": "not_installed",
+    "required": false,
+    "message": "iOS development requires macOS",
+    "helpUrl": "https://v3.wails.io/guides/mobile/ios",
+    "imageBuilt": false
+  },
+  {
+    "name": "Java (JDK 17+)",
+    "installed": true,
+    "version": "11.0.2",
+    "status": "needs_update",
+    "required": true,
+    "message": "JDK 17 or newer is recommended for Android builds (found 11.0.2)",
+    "installCommand": "sudo apt-get install -y openjdk-21-jdk",
+    "helpUrl": "https://adoptium.net/",
+    "imageBuilt": false
+  },
+  {
+    "name": "Android SDK",
+    "installed": false,
+    "status": "not_installed",
+    "required": true,
+    "message": "Android SDK command-line tools are required; then set ANDROID_HOME",
+    "helpUrl": "https://developer.android.com/studio",
+    "helpLabel": "Download Android Studio for Linux",
+    "imageBuilt": false
+  },
+  {
+    "name": "Android NDK",
+    "installed": false,
+    "status": "not_installed",
+    "required": true,
+    "message": "The NDK is required to compile Go for Android",
+    "installCommand": "sdkmanager --install ndk;26.3.11579264",
+    "helpUrl": "https://developer.android.com/ndk",
+    "imageBuilt": false
+  },
+  {
+    "name": "Android Emulator",
+    "installed": false,
+    "status": "not_installed",
+    "required": false,
+    "message": "Optional — needed to run your app on a virtual device",
+    "installCommand": "sdkmanager --install emulator platform-tools",
+    "helpUrl": "https://developer.android.com/studio/run/managing-avds",
+    "imageBuilt": false
+  }
+]

@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "0e81956092a547b96fef",
+  "sourceFile": "experimental/fluidui/reference/components/skeleton.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "ja",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "9a4632346963d7e188fd63da51ea5fc16d9b2274b4574bf371f7cbe50a15d61b",
+      "machineHash": "9a4632346963d7e188fd63da51ea5fc16d9b2274b4574bf371f7cbe50a15d61b",
+      "machineText": "例",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:28:17Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "1552793c3a7077333b1e8235da061ef8b53362bba27c5dad40598b82a333ee06",
+      "machineHash": "1552793c3a7077333b1e8235da061ef8b53362bba27c5dad40598b82a333ee06",
+      "machineText": "上の図を描画したコードを次に示します。このコードは `Element` を返します。ウィンドウのツリーでこれを受け取れる場所なら、どこにでも配置できます。",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:28:17Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:28:17Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "0e3e27de2a8a57cf99581e12063feec058dc762a5d3bd0606b481d68a602b222",
+      "targetHash": "0e3e27de2a8a57cf99581e12063feec058dc762a5d3bd0606b481d68a602b222",
+      "machineHash": "0e3e27de2a8a57cf99581e12063feec058dc762a5d3bd0606b481d68a602b222",
+      "machineText": "NewSkeleton",
+      "status": "machine-translated",
+      "sourcePreview": "NewSkeleton",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:28:17Z"
+    },
+    "b0005-text-01": {
+      "sourceHash": "b6e0638578916dac72179d408bb60f00ef5248a5015cbd594bb9da7fe09484b4",
+      "targetHash": "f73258d9b11a1f26456d54a75250ff069c9bf9648a6215995c8e46d81909f6d0",
+      "machineHash": "f73258d9b11a1f26456d54a75250ff069c9bf9648a6215995c8e46d81909f6d0",
+      "machineText": "この API をターミナルで参照するには、上記のいずれかの名前を指定して `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewSkeleton` を実行します。",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewSkeleton`, w…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:28:17Z"
+    },
+    "fm-description": {
+      "sourceHash": "1507e9d70c796f83c3eb8f648bbd77f18dff82c92ae087562a3c657df636908c",
+      "targetHash": "6f5fa58e5636a19d2f4da03399dea5358e30898a31cdd926ad4b74dd868ec98e",
+      "machineHash": "6f5fa58e5636a19d2f4da03399dea5358e30898a31cdd926ad4b74dd868ec98e",
+      "machineText": "スケルトンは、読み込み中のコンテンツの場所を確保する薄いグレーのブロックです。コンテンツが表示されたときにページがずれるのを防ぎます。",
+      "status": "machine-translated",
+      "sourcePreview": "A skeleton is a soft grey block that holds the place of content still loading, so the page does not …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:28:17Z"
+    },
+    "fm-title": {
+      "sourceHash": "ea5f6bdc79b884c397d6163ed999deafd3908d8c928097911d4085a99ef1b575",
+      "targetHash": "82750f82fee29eb0b6a9220f52df44006defd19f1598192bf7c160b6b574afef",
+      "machineHash": "82750f82fee29eb0b6a9220f52df44006defd19f1598192bf7c160b6b574afef",
+      "machineText": "スケルトン",
+      "status": "machine-translated",
+      "sourcePreview": "Skeleton",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:28:17Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "72c7e4a532d5c3d2c784211233b542848950c5569dd71b9e914058c4df4d1d94",
+      "targetHash": "6b62101ef9c23054ae5d6203218087f20485ec58c0402e378b252200805946aa",
+      "machineHash": "6b62101ef9c23054ae5d6203218087f20485ec58c0402e378b252200805946aa",
+      "machineText": "長さの異なる2本のグレーのバーが横に並ぶグレーの円。タイトルとサブタイトルを伴うアバターの輪郭を表しています",
+      "status": "machine-translated",
+      "sourcePreview": "A grey circle with two grey bars of different lengths beside it, the outline of an avatar with a tit…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:28:17Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "72c7e4a532d5c3d2c784211233b542848950c5569dd71b9e914058c4df4d1d94",
+      "targetHash": "6b62101ef9c23054ae5d6203218087f20485ec58c0402e378b252200805946aa",
+      "machineHash": "6b62101ef9c23054ae5d6203218087f20485ec58c0402e378b252200805946aa",
+      "machineText": "長さの異なる2本のグレーのバーが横に並ぶグレーの円。タイトルとサブタイトルを伴うアバターの輪郭を表しています",
+      "status": "machine-translated",
+      "sourcePreview": "A grey circle with two grey bars of different lengths beside it, the outline of an avatar with a tit…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:28:17Z"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "name": "Motion tour",
+  "requires": [
+    "wails.native-views/1"
+  ],
+  "theme": {
+    "family": "borealis",
+    "mode": "system"
+  },
+  "windows": [
+    {
+      "id": "main",
+      "name": "Motion tour",
+      "title": "Motion tour",
+      "width": 980,
+      "height": 640,
+      "root": {
+        "id": "content",
+        "type": "page",
+        "props": {
+          "gap": "12px",
+          "padding": "24px"
+        },
+        "children": [
+          {
+            "id": "heading",
+            "type": "heading",
+            "props": {
+              "level": 2,
+              "text": "Presets"
+            }
+          },
+          {
+            "id": "intro",
+            "type": "text",
+            "props": {
+              "muted": true,
+              "text": "Name one, on the way in or on a widget that is on screen."
+            }
+          },
+          {
+            "id": "bounce",
+            "type": "button",
+            "props": {
+              "label": "bounce",
+              "variant": "outline"
+            }
+          },
+          {
+            "id": "rubber",
+            "type": "button",
+            "props": {
+              "label": "rubberBand",
+              "variant": "outline"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

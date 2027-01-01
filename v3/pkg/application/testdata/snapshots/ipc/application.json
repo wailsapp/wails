@@ -1,0 +1,47 @@
+[
+  {
+    "name": "hide",
+    "method": 0,
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {},
+      "calls": [
+        "app.hide()"
+      ]
+    }
+  },
+  {
+    "name": "show",
+    "method": 1,
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {},
+      "calls": [
+        "app.show()"
+      ]
+    }
+  },
+  {
+    "name": "quit",
+    "method": 2,
+    "reply": {
+      "status": 200,
+      "contentType": "application/json",
+      "body": {},
+      "calls": [
+        "app.destroy()"
+      ]
+    }
+  },
+  {
+    "name": "unknown",
+    "method": 99,
+    "reply": {
+      "status": 422,
+      "contentType": "text/plain",
+      "body": "Invalid application call: unknown method 99"
+    }
+  }
+]

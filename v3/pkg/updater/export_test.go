@@ -1,6 +1,10 @@
 package updater
 
-import "os/exec"
+import (
+	"context"
+	"os/exec"
+	"time"
+)
 
 // SetSelfExecutableForTest replaces the package-level selfExecutable
 // resolver for the duration of a test. Returns a restore function the
@@ -20,3 +24,14 @@ func SetNewDetachedCommandForTest(f func(path string) *exec.Cmd) (restore func()
 	newDetachedCommand = f
 	return func() { newDetachedCommand = prev }
 }
+
+// SetWaitForHelperReadyForTest replaces the helper readiness wait for the
+// duration of a test. Returns a restore function the caller should defer.
+func SetWaitForHelperReadyForTest(f func(path string, timeout time.Duration) error) (restore func()) {
+	prev := waitForHelperReady
+	waitForHelperReady = f
+	return func() { waitForHelperReady = prev }
+}
+
+// InstallForTest is what a click on Install Update or Try Again does.
+func (u *Updater) InstallForTest(ctx context.Context) error { return u.install(ctx) }

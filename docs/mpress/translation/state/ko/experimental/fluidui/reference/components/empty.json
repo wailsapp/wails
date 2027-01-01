@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "bdb9b474b6e6b54c960a",
+  "sourceFile": "experimental/fluidui/reference/components/empty.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "ko",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "dd3b8c2e64dde94041f6f3322475cdc353777edf4a908728e2b64587008168ef",
+      "machineHash": "dd3b8c2e64dde94041f6f3322475cdc353777edf4a908728e2b64587008168ef",
+      "machineText": "예제",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:08:25Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "a07016008e9bc67f023220b39ed332f1a82e6a8aa364bd3a32e73f178f30716b",
+      "machineHash": "a07016008e9bc67f023220b39ed332f1a82e6a8aa364bd3a32e73f178f30716b",
+      "machineText": "위 그림을 그리는 코드입니다. 이 코드는 `Element`을 반환하며, 창 트리에서 이를 받는 곳이라면 어디에든 넣을 수 있습니다.",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:08:25Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:08:25Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "c78cccde64947297f76eeacbf8d1140c901f7bfa5c414fd615624fee2752927b",
+      "targetHash": "c78cccde64947297f76eeacbf8d1140c901f7bfa5c414fd615624fee2752927b",
+      "machineHash": "c78cccde64947297f76eeacbf8d1140c901f7bfa5c414fd615624fee2752927b",
+      "machineText": "NewEmpty",
+      "status": "machine-translated",
+      "sourcePreview": "NewEmpty",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:08:25Z"
+    },
+    "b0005-heading-01": {
+      "sourceHash": "e4bdf195755701b34a80f515e2e7ff753885c438ec74d1864569b76cff7a1690",
+      "targetHash": "e4bdf195755701b34a80f515e2e7ff753885c438ec74d1864569b76cff7a1690",
+      "machineHash": "e4bdf195755701b34a80f515e2e7ff753885c438ec74d1864569b76cff7a1690",
+      "machineText": "EmptyProps",
+      "status": "machine-translated",
+      "sourcePreview": "EmptyProps",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:08:25Z"
+    },
+    "b0006-text-01": {
+      "sourceHash": "82b8f121555a7ed6c6d7ba492ccdb8dbbce0e7fd087ebed1b405e23f13c06420",
+      "targetHash": "dccfb90a981213abea9406ed263d3009e209f924481d82dc8824d85ebc7e62ec",
+      "machineHash": "dccfb90a981213abea9406ed263d3009e209f924481d82dc8824d85ebc7e62ec",
+      "machineText": "터미널에서 이 API를 확인하려면 위 이름 중 하나를 사용하여 `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewEmpty`을 실행하세요.",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewEmpty`, with…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:08:25Z"
+    },
+    "fm-description": {
+      "sourceHash": "62e14142d67a80a2ea14bef69975018e41b5e709ac21beed14d7b4e5d41149a0",
+      "targetHash": "979a7be4a37cf7d305d772f7b6edb1f067166923812732192b2fb2e580aa703f",
+      "machineHash": "979a7be4a37cf7d305d772f7b6edb1f067166923812732192b2fb2e580aa703f",
+      "machineText": "빈 상태는 아직 아무것도 없는 공간을 채워 무엇이 없고 이를 해결하려면 무엇을 해야 하는지 안내합니다. 첫 작업을 시작하는 버튼과 함께 사용하세요.",
+      "status": "machine-translated",
+      "sourcePreview": "An empty state fills a space that has nothing in it yet, saying what is missing and what to do about…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:08:25Z"
+    },
+    "fm-title": {
+      "sourceHash": "b725568f17565cd943857a7613339696e7026a0047501f066eaa0095c784dfd3",
+      "targetHash": "feb9c9857a69f6d75237510b79498a792d5928f41958206caa96488c49f426e4",
+      "machineHash": "feb9c9857a69f6d75237510b79498a792d5928f41958206caa96488c49f426e4",
+      "machineText": "빈 상태",
+      "status": "machine-translated",
+      "sourcePreview": "Empty state",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:08:25Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "3f80ed8d28992f5b98d9a11205d72f66f0a50ae2bb9efde3c531138ad0845f2b",
+      "targetHash": "6ed40f59eb35eedb2837f1cc59c16dc84bd63649562d16a56f0dee747b63074e",
+      "machineHash": "6ed40f59eb35eedb2837f1cc59c16dc84bd63649562d16a56f0dee747b63074e",
+      "machineText": "‘아직 프로젝트가 없습니다’라는 제목 위의 폴더 아이콘, 한 줄의 설명, ‘프로젝트 만들기’ 버튼이 가운데 정렬된 모습",
+      "status": "machine-translated",
+      "sourcePreview": "A folder icon over the title No projects yet, a line of description and a Create project button, cen…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:08:25Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "3f80ed8d28992f5b98d9a11205d72f66f0a50ae2bb9efde3c531138ad0845f2b",
+      "targetHash": "6ed40f59eb35eedb2837f1cc59c16dc84bd63649562d16a56f0dee747b63074e",
+      "machineHash": "6ed40f59eb35eedb2837f1cc59c16dc84bd63649562d16a56f0dee747b63074e",
+      "machineText": "‘아직 프로젝트가 없습니다’라는 제목 위의 폴더 아이콘, 한 줄의 설명, ‘프로젝트 만들기’ 버튼이 가운데 정렬된 모습",
+      "status": "machine-translated",
+      "sourcePreview": "A folder icon over the title No projects yet, a line of description and a Create project button, cen…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:08:25Z"
+    }
+  }
+}

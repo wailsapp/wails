@@ -1,0 +1,8 @@
+zsync: 0.6.2
+Filename: My App.AppImage
+Blocksize: 2048
+Length: 5000
+Hash-Lengths: 1,4,16
+URL: My%20App.AppImage
+SHA-1: 3cddac446c53f7785e44f70539b2f1f1585cb684
+block bytes=60 sha256=36e3c7c6e5262d1e331ea0e18d72f1daa5c4f799d5b8387732dacedae48030d5

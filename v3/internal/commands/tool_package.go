@@ -4,10 +4,11 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
-	"runtime"
+	"strconv"
 	"strings"
 
 	"github.com/leaanthony/dmg/dmg"
+	"github.com/wailsapp/wails/v3/internal/dmgdesign"
 	"github.com/wailsapp/wails/v3/internal/flags"
 	"github.com/wailsapp/wails/v3/internal/packager"
 )
@@ -15,7 +16,10 @@ import (
 // ToolPackage generates a package in the specified format
 func ToolPackage(options *flags.ToolPackage) error {
 	DisableFooter = true
+	return toolPackage(options)
+}
 
+func toolPackage(options *flags.ToolPackage) error {
 	// Check if we're creating a DMG
 	isDMG := strings.ToLower(options.Format) == "dmg" || options.CreateDMG
 
@@ -30,10 +34,6 @@ func ToolPackage(options *flags.ToolPackage) error {
 
 	// Handle DMG creation for macOS
 	if isDMG {
-		if runtime.GOOS != "darwin" {
-			return fmt.Errorf("DMG creation is only supported on macOS")
-		}
-
 		// For DMG, we expect the .app bundle to already exist
 		appPath := filepath.Join(options.Out, fmt.Sprintf("%s.app", options.ExecutableName))
 		if _, err := os.Stat(appPath); os.IsNotExist(err) {
@@ -47,7 +47,7 @@ func ToolPackage(options *flags.ToolPackage) error {
 		if err != nil {
 			return err
 		}
-		if err := dmg.Build(opts); err != nil {
+		if err := buildDMG(opts, dmg.Build); err != nil {
 			return fmt.Errorf("error creating DMG: %w", err)
 		}
 		return nil
@@ -110,20 +110,56 @@ func buildDMGOptions(options *flags.ToolPackage, appPath, dmgPath string) (dmg.O
 		windowHeight = 380
 	}
 	opts.Window = dmg.WindowConfig{X: 100, Y: 100, Width: windowWidth, Height: windowHeight}
-	opts.Icon = dmg.IconConfig{Size: 96, TextSize: 12, GridSpace: 100}
+	iconSize, textSize := options.DmgIconSize, options.DmgTextSize
+	if iconSize <= 0 {
+		iconSize = dmgdesign.DefaultIconSize
+	}
+	if textSize <= 0 {
+		textSize = dmgdesign.DefaultTextSize
+	}
+	opts.Icon = dmg.IconConfig{Size: iconSize, TextSize: float64(textSize), GridSpace: 100}
 	opts.Files[filepath.Base(appPath)] = appPath
-	// Finder renders the stored Y from the top of its content area, below a
-	// small title-bar offset. Subtract it so the default row is visibly centred.
-	iconY := windowHeight/2 - 26
-	if iconY < 0 {
-		iconY = windowHeight / 2
+	// An icon's position is its centre, from the top left of the window's content:
+	// see dmgdesign, which also says where the two go when nobody has placed them.
+	// Other projects keep the layout the packaging has always made.
+	var app, applications dmgdesign.Point
+	if nativeProject(defaultProjectConfig) {
+		app, applications = dmgdesign.DefaultPositions(windowWidth, windowHeight)
+	} else {
+		// Finder renders the stored Y from the top of its content area, below a
+		// small title-bar offset. Subtract it so the default row is visibly centred.
+		iconY := windowHeight/2 - 26
+		if iconY < 0 {
+			iconY = windowHeight / 2
+		}
+		app = dmgdesign.Point{X: windowWidth * 28 / 100, Y: iconY}
+		applications = dmgdesign.Point{X: windowWidth * 72 / 100, Y: iconY}
+	}
+	for _, placed := range []struct {
+		flag, name string
+		target     *dmgdesign.Point
+	}{{options.DmgAppPosition, "app-position", &app}, {options.DmgApplicationsPosition, "applications-position", &applications}} {
+		if placed.flag == "" {
+			continue
+		}
+		point, err := parseDMGPosition(placed.flag)
+		if err != nil {
+			return dmg.Options{}, fmt.Errorf("%s: %w", placed.name, err)
+		}
+		*placed.target = point
 	}
 	opts.IconPositions = map[string]dmg.IconPosition{
-		filepath.Base(appPath): {X: windowWidth * 28 / 100, Y: iconY},
-		"Applications":         {X: windowWidth * 72 / 100, Y: iconY},
+		filepath.Base(appPath): {X: app.X, Y: app.Y},
+		"Applications":         {X: applications.X, Y: applications.Y},
 	}
 	if options.BackgroundImage != "" {
 		opts.Background = &dmg.BackgroundConfig{File: options.BackgroundImage}
+	} else if options.DmgBackgroundColor != "" {
+		c, err := dmgdesign.ParseColor(options.DmgBackgroundColor)
+		if err != nil {
+			return dmg.Options{}, fmt.Errorf("background-color: %w", err)
+		}
+		opts.Background = &dmg.BackgroundConfig{Color: &dmg.ColorRGB{R: float64(c.R) / 255, G: float64(c.G) / 255, B: float64(c.B) / 255}}
 	}
 	if options.DmgVolumeIcon != "" {
 		opts.VolumeIcon = options.DmgVolumeIcon
@@ -135,6 +171,17 @@ func buildDMGOptions(options *flags.ToolPackage, appPath, dmgPath string) (dmg.O
 		return dmg.Options{}, err
 	}
 	return opts, nil
+}
+
+// parseDMGPosition reads an icon's centre written as x,y.
+func parseDMGPosition(value string) (dmgdesign.Point, error) {
+	x, y, found := strings.Cut(value, ",")
+	px, errX := strconv.Atoi(strings.TrimSpace(x))
+	py, errY := strconv.Atoi(strings.TrimSpace(y))
+	if !found || errX != nil || errY != nil || px < 0 || py < 0 {
+		return dmgdesign.Point{}, fmt.Errorf("%q is not a position like 151,164", value)
+	}
+	return dmgdesign.Point{X: px, Y: py}, nil
 }
 
 // addDMGFiles adds optional installer resources configured in a Taskfile. The
@@ -159,6 +206,24 @@ func addDMGFiles(opts *dmg.Options, value string) error {
 			return fmt.Errorf("DMG file %q conflicts with an existing entry", name)
 		}
 		opts.Files[name] = path
+	}
+	return nil
+}
+
+// buildDMG installs a completed image at its requested output path.
+func buildDMG(opts dmg.Options, build func(dmg.Options) error) error {
+	outputPath := opts.OutputPath
+	stageDir, err := os.MkdirTemp(filepath.Dir(outputPath), ".wails-dmg-*")
+	if err != nil {
+		return fmt.Errorf("create DMG staging directory: %w", err)
+	}
+	defer os.RemoveAll(stageDir)
+	opts.OutputPath = filepath.Join(stageDir, filepath.Base(outputPath))
+	if err := build(opts); err != nil {
+		return err
+	}
+	if err := os.Rename(opts.OutputPath, outputPath); err != nil {
+		return fmt.Errorf("replace output DMG: %w", err)
 	}
 	return nil
 }

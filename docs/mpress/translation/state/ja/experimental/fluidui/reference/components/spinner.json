@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "8a123241f9f0a9113bda",
+  "sourceFile": "experimental/fluidui/reference/components/spinner.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "ja",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "9a4632346963d7e188fd63da51ea5fc16d9b2274b4574bf371f7cbe50a15d61b",
+      "machineHash": "9a4632346963d7e188fd63da51ea5fc16d9b2274b4574bf371f7cbe50a15d61b",
+      "machineText": "例",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:28:57Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "513d58fd24c5afeb010f4a5d2914ad49c72943df7ba652d2e8b04e76e3afec84",
+      "machineHash": "513d58fd24c5afeb010f4a5d2914ad49c72943df7ba652d2e8b04e76e3afec84",
+      "machineText": "上の図を描画したコードを以下に示します。このコードは `Element` を返します。これは、ウィンドウのツリーで受け入れられる任意の場所に配置できます。",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:28:57Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:28:57Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "82028805536b6a5cd22d26d094918e9a5ef9c7a07f76980770ad652d605d5aa3",
+      "targetHash": "82028805536b6a5cd22d26d094918e9a5ef9c7a07f76980770ad652d605d5aa3",
+      "machineHash": "82028805536b6a5cd22d26d094918e9a5ef9c7a07f76980770ad652d605d5aa3",
+      "machineText": "NewSpinner",
+      "status": "machine-translated",
+      "sourcePreview": "NewSpinner",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:28:57Z"
+    },
+    "b0005-text-01": {
+      "sourceHash": "c7d936e5e9b9d6ff47c2d2c8f6ee56cbd58b507dd5bfbb0786f73d2c9fed3b60",
+      "targetHash": "f30bf45151b5780f5673eb47c82ec68c25674695bba409198fc3c1ba293395b1",
+      "machineHash": "f30bf45151b5780f5673eb47c82ec68c25674695bba409198fc3c1ba293395b1",
+      "machineText": "ターミナルでこの API を確認するには、上記の任意の名前を指定して `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewSpinner` を実行します。",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewSpinner`, wi…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:28:57Z"
+    },
+    "fm-description": {
+      "sourceHash": "c1b0ac255783569f89f3aeb508e604476172abfbf797180f5dd841654a3d08bf",
+      "targetHash": "ae11c977dc887d63a842b3c5b9955833a32d80145ca2ad1ae4a4192b2c9b0a3e",
+      "machineHash": "ae11c977dc887d63a842b3c5b9955833a32d80145ca2ad1ae4a4192b2c9b0a3e",
+      "machineText": "スピナーは、進捗の度合いを示せない処理が進行中であることを、回転する円弧で示します。進捗が分かる場合は、プログレスバーを使用します。",
+      "status": "machine-translated",
+      "sourcePreview": "A spinner is a turning arc that shows something is working when you cannot say how far along it is. …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:28:57Z"
+    },
+    "fm-title": {
+      "sourceHash": "fd1172cfe3d279b894b52b76cd13a3e47850a6e1b007c319bdaf46be5466d446",
+      "targetHash": "cdbb7552d3ebfe2ffaf896003c48d2d32e337f1cae3b00d4fbd14e2dc31967b8",
+      "machineHash": "cdbb7552d3ebfe2ffaf896003c48d2d32e337f1cae3b00d4fbd14e2dc31967b8",
+      "machineText": "スピナー",
+      "status": "machine-translated",
+      "sourcePreview": "Spinner",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:28:57Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "11608c28951f02e30e85fd70797c0c9734690371dc00ef4b003712c1191836c3",
+      "targetHash": "a2b047b74534cd9a11f7c550c9e3547a9ca840b76c0e5ea59043d39c4499ff24",
+      "machineHash": "a2b047b74534cd9a11f7c550c9e3547a9ca840b76c0e5ea59043d39c4499ff24",
+      "machineText": "「ライブラリを同期中」というテキストの横にある小さなスピナー",
+      "status": "machine-translated",
+      "sourcePreview": "A small spinner beside the text Syncing your library",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:28:57Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "11608c28951f02e30e85fd70797c0c9734690371dc00ef4b003712c1191836c3",
+      "targetHash": "a2b047b74534cd9a11f7c550c9e3547a9ca840b76c0e5ea59043d39c4499ff24",
+      "machineHash": "a2b047b74534cd9a11f7c550c9e3547a9ca840b76c0e5ea59043d39c4499ff24",
+      "machineText": "「ライブラリを同期中」というテキストの横にある小さなスピナー",
+      "status": "machine-translated",
+      "sourcePreview": "A small spinner beside the text Syncing your library",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:28:57Z"
+    }
+  }
+}

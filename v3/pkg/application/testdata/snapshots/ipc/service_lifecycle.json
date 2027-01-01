@@ -1,0 +1,18 @@
+{
+  "log": [
+    "start hooked route=/hooked",
+    "plain: <nil>",
+    "start hooked route=/hooked",
+    "again: <nil>",
+    "unbindable: cannot bind service methods: application.ipcPoint is a named type, not a pointer to named type",
+    "GET /routed/a/b -> 200 \"served /a/b\"",
+    "GET /hooked/x -> 503 \"Service 'application.ipcHooked' does not handle HTTP requests\\n\"",
+    "stop hooked",
+    "error: error shutting down service 'application.ipcHooked': stop failed"
+  ],
+  "names": [
+    "application.ipcHooked",
+    "lifecycle",
+    "explicit"
+  ]
+}

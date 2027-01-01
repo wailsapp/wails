@@ -1,0 +1,16 @@
+content signers: invalid timestamp CMS content or signer count
+signer version: invalid timestamp signer algorithm or version
+missing certificate: timestamp signer certificate is missing
+duplicate attribute: duplicate or malformed timestamp signed attribute
+content type: incorrect timestamp signed content type
+message digest: timestamp CMS digest does not match content
+ess shape: asn1: structure error
+ess empty: timestamp certificate identifier is missing
+ess v2 entry: asn1: structure error
+ess hash: timestamp certificate identifier does not match signer
+ess issuer shape: asn1: structure error
+ess serial: timestamp certificate serial number mismatch
+ess issuer name: timestamp certificate issuer mismatch
+legacy ess entry: asn1: structure error
+signature algorithm: unsupported timestamp signature algorithm
+missing content type: timestamp CMS is missing required signed attributes

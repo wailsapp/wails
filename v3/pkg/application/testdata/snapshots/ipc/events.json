@@ -1,0 +1,155 @@
+{
+  "received": [
+    {
+      "name": "ipc:plain",
+      "data": {
+        "a": [
+          1,
+          "b",
+          null
+        ]
+      },
+      "sender": "main"
+    },
+    {
+      "name": "ipc:int",
+      "data": 4,
+      "sender": "main"
+    },
+    {
+      "name": "ipc:void",
+      "data": null,
+      "sender": "main"
+    },
+    {
+      "name": "ipc:cancel",
+      "data": true,
+      "sender": "main"
+    },
+    {
+      "name": "",
+      "data": 1,
+      "sender": "main"
+    }
+  ],
+  "replies": [
+    {
+      "name": "emit",
+      "method": 0,
+      "args": "{\"name\":\"ipc:plain\",\"data\":{\"a\":[1,\"b\",null]}}",
+      "reply": {
+        "status": 200,
+        "contentType": "application/json",
+        "body": false
+      }
+    },
+    {
+      "name": "typed",
+      "method": 0,
+      "args": "{\"name\":\"ipc:int\",\"data\":4}",
+      "reply": {
+        "status": 200,
+        "contentType": "application/json",
+        "body": false
+      }
+    },
+    {
+      "name": "typed mismatch",
+      "method": 0,
+      "args": "{\"name\":\"ipc:int\",\"data\":\"four\"}",
+      "reply": {
+        "status": 422,
+        "contentType": "text/plain",
+        "body": "Invalid events call: error parsing event data: <json error>"
+      }
+    },
+    {
+      "name": "void",
+      "method": 0,
+      "args": "{\"name\":\"ipc:void\",\"data\":null}",
+      "reply": {
+        "status": 200,
+        "contentType": "application/json",
+        "body": false
+      }
+    },
+    {
+      "name": "void with data",
+      "method": 0,
+      "args": "{\"name\":\"ipc:void\",\"data\":1}",
+      "reply": {
+        "status": 422,
+        "contentType": "text/plain",
+        "body": "Invalid events call: error parsing event data: non-null data for event 'ipc:void' does not match registered data type application.Void"
+      }
+    },
+    {
+      "name": "cancelled by hook",
+      "method": 0,
+      "args": "{\"name\":\"ipc:cancel\",\"data\":true}",
+      "reply": {
+        "status": 200,
+        "contentType": "application/json",
+        "body": true
+      }
+    },
+    {
+      "name": "empty name",
+      "method": 0,
+      "args": "{\"name\":\"\",\"data\":1}",
+      "reply": {
+        "status": 200,
+        "contentType": "application/json",
+        "body": false
+      }
+    },
+    {
+      "name": "missing data",
+      "method": 0,
+      "args": "{\"name\":\"ipc:plain\"}",
+      "reply": {
+        "status": 422,
+        "contentType": "text/plain",
+        "body": "Invalid events call: error parsing event data: <json error>"
+      }
+    },
+    {
+      "name": "missing name",
+      "method": 0,
+      "args": "{\"data\":1}",
+      "reply": {
+        "status": 422,
+        "contentType": "text/plain",
+        "body": "Invalid events call: missing event name"
+      }
+    },
+    {
+      "name": "bad name type",
+      "method": 0,
+      "args": "{\"name\":5}",
+      "reply": {
+        "status": 422,
+        "contentType": "text/plain",
+        "body": "Invalid events call: error parsing event: <json error>"
+      }
+    },
+    {
+      "name": "no args",
+      "method": 0,
+      "reply": {
+        "status": 422,
+        "contentType": "text/plain",
+        "body": "Invalid events call: error parsing event: <json error>"
+      }
+    },
+    {
+      "name": "unknown",
+      "method": 99,
+      "reply": {
+        "status": 422,
+        "contentType": "text/plain",
+        "body": "Invalid events call: unknown method: 99"
+      }
+    }
+  ]
+}

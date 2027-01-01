@@ -29,7 +29,7 @@ func (f *Frontend) handleCallback(menuItemID uint) error {
 	wailsMenuItem := menuItem.wailsMenuItem
 	if wailsMenuItem.Type == menu.CheckboxType {
 		wailsMenuItem.Checked = !wailsMenuItem.Checked
-		C.UpdateMenuItem(menuItem.nsmenuitem, bool2Cint(wailsMenuItem.Checked))
+		C.UpdateMenuItem(C.int(menuItem.id), bool2Cint(wailsMenuItem.Checked))
 	}
 	if wailsMenuItem.Type == menu.RadioType {
 		// Ignore if we clicked the item that is already checked
@@ -37,11 +37,11 @@ func (f *Frontend) handleCallback(menuItemID uint) error {
 			for _, item := range menuItem.radioGroupMembers {
 				if item.wailsMenuItem.Checked {
 					item.wailsMenuItem.Checked = false
-					C.UpdateMenuItem(item.nsmenuitem, C.int(0))
+					C.UpdateMenuItem(C.int(item.id), C.int(0))
 				}
 			}
 			wailsMenuItem.Checked = true
-			C.UpdateMenuItem(menuItem.nsmenuitem, C.int(1))
+			C.UpdateMenuItem(C.int(menuItem.id), C.int(1))
 		}
 	}
 	if wailsMenuItem.Click != nil {

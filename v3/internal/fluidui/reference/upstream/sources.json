@@ -1,0 +1,307 @@
+[
+  {
+    "name": "button",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/button.json",
+    "sha256": "4b8d7d848742727973c1b088af8d15f0b628272a1316f2d2fa344e73ddff9e9c"
+  },
+  {
+    "name": "badge",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/badge.json",
+    "sha256": "0f988b37cf1c56e7ecc83b1dcf24c9af4e73ce4341da5caf2c9d9b07a551319b"
+  },
+  {
+    "name": "checkbox",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/checkbox.json",
+    "sha256": "567b649e4cd68c05bfdc58ca00fa04aee38bca291cd6f16ed7776ec06ba3d6bd"
+  },
+  {
+    "name": "switch",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/switch.json",
+    "sha256": "cc526c3a4827be315be746355a988e22dacc99d663ed31924fd30c2507cdc005"
+  },
+  {
+    "name": "input",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/input.json",
+    "sha256": "b1fffa12ba72ce30a291749012b47235eda110648b8106725ced22b5b31c8f1b"
+  },
+  {
+    "name": "textarea",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/textarea.json",
+    "sha256": "2367d3964326b19ca2355f872d08153c86932abd4b103b5fd02039a3f2cb8ae5"
+  },
+  {
+    "name": "slider",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/slider.json",
+    "sha256": "99f6044fa83df91dfda17d3cc57cf5297c3759d57fd483665e518e4961208e73"
+  },
+  {
+    "name": "progress",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/progress.json",
+    "sha256": "ca0c7ae4d88b8039a9ee64653569cf8be6a058070d9f719d2294c9d49d56bcab"
+  },
+  {
+    "name": "separator",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/separator.json",
+    "sha256": "4242a9fe839cae9083acff1280b7cccfda10e97bbc83283aed12d2d12bebdc6a"
+  },
+  {
+    "name": "card",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/card.json",
+    "sha256": "c7ebaa49ba2a0613838558f3892c5007523c2dc26d6b36a244145d454a796106"
+  },
+  {
+    "name": "tabs",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/tabs.json",
+    "sha256": "49320e6dcf56570753bb14ed3f5d66acf07d12e183c0e9024466995b25be5b1d"
+  },
+  {
+    "name": "select",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/select.json",
+    "sha256": "ca3189ea8101a04f144b6d0f0e7330841639bfa5f4d57e7cca0894d39b30817b"
+  },
+  {
+    "name": "label",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/label.json",
+    "sha256": "b03d6bc91da205758df87c5403d74bae4d742f1f4ac5ae0b94ad7a29ab6350ea"
+  },
+  {
+    "name": "skeleton",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/skeleton.json",
+    "sha256": "1ed4d99f9d632d9697a054eefcd19932abd68cef7808407986f6e14da401edf7"
+  },
+  {
+    "name": "toggle",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/toggle.json",
+    "sha256": "8c9f96fb87e2aa88961f4ded82fa9867ef0dadbc3e5ec51d16f1ebfa820037ea"
+  },
+  {
+    "name": "accordion",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/accordion.json",
+    "sha256": "93254d43d27259998b10c7bb5261f85bdc44509d46309a5c10a1e5d126a8d279"
+  },
+  {
+    "name": "alert",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/alert.json",
+    "sha256": "413c97869ec0e53efa4a37f590833bcf4a7a57255f5a2e909c6bb5bac7b4570d"
+  },
+  {
+    "name": "dialog",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/dialog.json",
+    "sha256": "0115e3a57aa55a978c5fed0d77f7e98edd694215aae3e569def3fff722ba9f26"
+  },
+  {
+    "name": "popover",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/popover.json",
+    "sha256": "78793171b536e0c335ad51b1313619e533566b514d3503ef60c94dc9d3ccfbef"
+  },
+  {
+    "name": "tooltip",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/tooltip.json",
+    "sha256": "1b7b452b34beab05b22bd653963abd1c88ebd8e9ebcc89dcaebf4ac4938c929e"
+  },
+  {
+    "name": "radio-group",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/radio-group.json",
+    "sha256": "299fa36d5c5df3aefa40a59d8d3f92a1ccc9feae6b5187135851d9846348f1af"
+  },
+  {
+    "name": "scroll-area",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/scroll-area.json",
+    "sha256": "a5e2e040b90e584c5282ee7ea758d1af5f5fbd88ecc89f11dddb098462d1e865"
+  },
+  {
+    "name": "avatar",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/avatar.json",
+    "sha256": "f843fc6e2d2fea1337bdcdc8b70c5189f84562d87f8e852e994f4bbdd7cd229d"
+  },
+  {
+    "name": "breadcrumb",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/breadcrumb.json",
+    "sha256": "18043f281e20e08fa017a3bba2b2dec462ebba2b0ebf9685b34225cf7b253bfa"
+  },
+  {
+    "name": "pagination",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/pagination.json",
+    "sha256": "e70ae7251fdb0f3c4c7473b158a15b35fa0a84ce999ce3aea66e6d6d3d409750"
+  },
+  {
+    "name": "table",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/table.json",
+    "sha256": "35a45f90ee92883533c4c1029212d38bd263694e90ea54fbfaf66a099f7d3cc4"
+  },
+  {
+    "name": "dropdown-menu",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/dropdown-menu.json",
+    "sha256": "235b1231cf71d94225eccd6c19117e7fa7b09cf256d23a199d63aee53265fd52"
+  },
+  {
+    "name": "toggle-group",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/toggle-group.json",
+    "sha256": "7b010cdf719088efdf887e392fbdc9fdd0b76d4f7b3b0e9db319616a90e8cf16"
+  },
+  {
+    "name": "alert-dialog",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/alert-dialog.json",
+    "sha256": "03c0d4de131a9b049e9080724666045c8785074af7e07040a0a0f922a810e7c2"
+  },
+  {
+    "name": "aspect-ratio",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/aspect-ratio.json",
+    "sha256": "f80a95d041bfc0b7fb0f15c88eaccfb449803733b5254a83f2401e4383ced9e7"
+  },
+  {
+    "name": "attachment",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/attachment.json",
+    "sha256": "f956407828a239269d4a23503045f4b300aeeb84c7ff7eb076c07f5d75c9b0b0"
+  },
+  {
+    "name": "bubble",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/bubble.json",
+    "sha256": "b1a9d96c03a81a98e1f3a789892210dfeeee9d7b65cbd1708bd0bbca41f84c76"
+  },
+  {
+    "name": "button-group",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/button-group.json",
+    "sha256": "750f0d0a247e36446efcb257b289657a6f98a492b4b7c5a2b7aabe291d23f1ec"
+  },
+  {
+    "name": "calendar",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/calendar.json",
+    "sha256": "746d0f9d907a20959c28b1e9ea38e163a28487c1219d45db5c457733fc3066ac"
+  },
+  {
+    "name": "carousel",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/carousel.json",
+    "sha256": "85fb22d3ec3b4db46aa107bdc57747543e2819049c31f48e6d50a3a14a10268b"
+  },
+  {
+    "name": "chart",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/chart.json",
+    "sha256": "2ea906f5c8e304dfb81c84e7b2172d13c03a302e183b7195cac24c101dee72e5"
+  },
+  {
+    "name": "collapsible",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/collapsible.json",
+    "sha256": "fdc6666e9c728d7e731b0e4d67e11db81020aff47408c259549fc1aefcc8e3e7"
+  },
+  {
+    "name": "combobox",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/combobox.json",
+    "sha256": "ecc152a123416631dd63058fdd92834a690947dd71b8b9746c6889b0aadb934b"
+  },
+  {
+    "name": "command",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/command.json",
+    "sha256": "c1f02d0805a0c5c55428e3350214ca8150a4ce98a40ec962118ec66709f60038"
+  },
+  {
+    "name": "context-menu",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/context-menu.json",
+    "sha256": "e9680a7b71840b7203e1625acab8754d7c18122b66289baf281c3a6e31246ada"
+  },
+  {
+    "name": "drawer",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/drawer.json",
+    "sha256": "3a7c12a2ebfd888f76d3eb5a19ab12f64a8b09d37b8138492b39ac32e4fd8d09"
+  },
+  {
+    "name": "empty",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/empty.json",
+    "sha256": "2c377f47c4e661d73a565d37c0678d2445edfdcae5446e5b79f23ccda9b80f1d"
+  },
+  {
+    "name": "field",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/field.json",
+    "sha256": "5524eca8a5aca35b2f02dac696144053ea8d3d02f722676942e4e92bb08efeb2"
+  },
+  {
+    "name": "form",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/form.json",
+    "sha256": "0e1fde9ab64595d6feb30e05d9afd310669db871d7ab1c620d4f6793c325295e"
+  },
+  {
+    "name": "hover-card",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/hover-card.json",
+    "sha256": "205af771916016bd2d483032060ca4c10eb3f72887230d1acc258c2229e4e63a"
+  },
+  {
+    "name": "input-group",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/input-group.json",
+    "sha256": "6f9d7df429c5916bb4a5ade1a12e912e51fc7e0cf1539edf2b296d1994967c70"
+  },
+  {
+    "name": "input-otp",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/input-otp.json",
+    "sha256": "4700e3d241168a63ef104531a643c7949b170b47351e6b005137f99d0b6b4a41"
+  },
+  {
+    "name": "item",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/item.json",
+    "sha256": "b8ad17f300d4de1dcee9b2b07abd3e7a97829cb7fcaaa4f6a9abee97504217e9"
+  },
+  {
+    "name": "kbd",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/kbd.json",
+    "sha256": "7e3ede01884e7ca5050d730b1fc2db92cc7350109ae50f776cebfb2c5a7e0fc3"
+  },
+  {
+    "name": "marker",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/marker.json",
+    "sha256": "3591c333d65e0aa6014c937d34d554f15e76288a10b5cdcf4bbb290e5ccb235e"
+  },
+  {
+    "name": "menubar",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/menubar.json",
+    "sha256": "a2e17191b5c4fda9e05ca144845ccb687bd8b23665e27032d95f1d20635bc48f"
+  },
+  {
+    "name": "message",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/message.json",
+    "sha256": "0004ca776ddc0a5eddcb2e10dd9253856db96037962238b36ed6a71493edffd0"
+  },
+  {
+    "name": "message-scroller",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/message-scroller.json",
+    "sha256": "9fa06194196391e5bda4fbd890f06ee06c8f1d2016b5f8e8d6d05a0780bbf091"
+  },
+  {
+    "name": "native-select",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/native-select.json",
+    "sha256": "950729a758bef332865adc55f25c16667f45347ef850ee7be20b741667f55d8b"
+  },
+  {
+    "name": "navigation-menu",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/navigation-menu.json",
+    "sha256": "43549da4f61ef6040c62c7ed9eede9bf0c304c7a6378a3e515c5a47d6421e50d"
+  },
+  {
+    "name": "resizable",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/resizable.json",
+    "sha256": "d6aa302ab794f451e9a38a68c746ded280eba15bcc4b9cf7a453624c4bcbafc6"
+  },
+  {
+    "name": "sheet",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/sheet.json",
+    "sha256": "bdf118300491675f05a9181af491217ba690929338aefd108437c2b07d25432f"
+  },
+  {
+    "name": "sidebar",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/sidebar.json",
+    "sha256": "421f1735955361a12466c5c6e7d4c1124cc7f76422b4fdd5dcdf8451b8ae4052"
+  },
+  {
+    "name": "sonner",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/sonner.json",
+    "sha256": "439c5d5256091829350d3136309f55f8ba788f1cc0f0dbad016ce6b5b2765488"
+  },
+  {
+    "name": "spinner",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/spinner.json",
+    "sha256": "9516791ff6443cb5dee344f4f61df812c6b1fa455b86eb2febd10acc66c0c178"
+  },
+  {
+    "name": "direction",
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/direction.json",
+    "sha256": "c6ad9acaec6ee7273cc4827c5b16981b2395875d5ce91702d0c213b7f5c959ac"
+  }
+]

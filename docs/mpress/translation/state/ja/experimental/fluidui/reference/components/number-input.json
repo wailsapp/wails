@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "105c4b8120912046c632",
+  "sourceFile": "experimental/fluidui/reference/components/number-input.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "ja",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "9a4632346963d7e188fd63da51ea5fc16d9b2274b4574bf371f7cbe50a15d61b",
+      "status": "adopted",
+      "sourcePreview": "Example",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "8d7de2d551a1e88fdf974dcea82f0512f6074d0ddd82d70a291a6511a0c34fdd",
+      "status": "adopted",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "status": "adopted",
+      "sourcePreview": "API",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "3379db5295afd08e59ba468b09ef61c8d52bb015d1fa16979d0dbfea38d244b8",
+      "targetHash": "3379db5295afd08e59ba468b09ef61c8d52bb015d1fa16979d0dbfea38d244b8",
+      "status": "adopted",
+      "sourcePreview": "NewNumberInput",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0005-text-01": {
+      "sourceHash": "e7ddb37184b72de62f425d9c059e4cb06310614ac1903b67351a693eaff75ba8",
+      "targetHash": "a16afe89ac38bb241e5457f6e1f9a0991f5e7ff0ff86486aa965d9890d915171",
+      "status": "adopted",
+      "sourcePreview": "NewNumberInput edits a number, usually with a unit. Options.ID is replaced by id. Use Into to reach …",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0006-heading-01": {
+      "sourceHash": "129b16b24d5162e2ed29d82ee9034d910d2c9de78a9d6d4198ae7af9015429ac",
+      "targetHash": "129b16b24d5162e2ed29d82ee9034d910d2c9de78a9d6d4198ae7af9015429ac",
+      "status": "adopted",
+      "sourcePreview": "NumberInputOptions",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0007-text-01": {
+      "sourceHash": "ce47ec4ced609bb5f8c51cf8aaf3001aa05a617656fe7c994bfc7a7369bff426",
+      "targetHash": "3bdb8c25d9b8e6389bb887f37f82176a819a16698fd3bb821b66971764894b8b",
+      "status": "adopted",
+      "sourcePreview": "NumberInputOptions configures a number field with an optional unit beside it, joined into one contro…",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0008-text-01": {
+      "sourceHash": "dd7fe6f837112f9672f284669538aa5e8c4d3917bbed4883a62bd73e0999660b",
+      "targetHash": "5ad0e3eb9fb8bb5ccb61eeefe4fdb5c2db00ff585453b65b5467a8516d05ef1b",
+      "status": "adopted",
+      "sourcePreview": "Step defaults to 1 and Precision is the most decimals a value keeps, never fewer than its Step needs…",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0009-text-01": {
+      "sourceHash": "a3079a07290ff4c9f246f880c2612deb9ac1fce43aa6cc9161a4324626ffb94f",
+      "targetHash": "a02b36528e0fe58f0581b708d7b4565e6a17e1bd288f6896c489c51a19fda65c",
+      "status": "adopted",
+      "sourcePreview": "OnChange fires for every value a gesture passes through, and OnCommit once at its end, so one OnComm…",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0010-text-01": {
+      "sourceHash": "4fc94e08f44b4cfad0ec83d9c30e5243529d3d84306530edf35a26c2b395c4a2",
+      "targetHash": "30a4878b499684f7c70b5abac396d39a61ae0ea1351a25b99e24c753ea0ba230",
+      "status": "adopted",
+      "sourcePreview": "AllowEmpty lets a person clear the field, giving an Empty value, and Default is where stepping start…",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0011-heading-01": {
+      "sourceHash": "4b2a26fc231451748d1041ccbcf7d2f1ff601daf93b3de4dcba5d1c3c0e42fd6",
+      "targetHash": "4b2a26fc231451748d1041ccbcf7d2f1ff601daf93b3de4dcba5d1c3c0e42fd6",
+      "status": "adopted",
+      "sourcePreview": "NumberValue",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0012-text-01": {
+      "sourceHash": "cd59754c53d46a67a6da8435469d1987ef771c068ab359f76494646948763ce7",
+      "targetHash": "9f4e9cd5dfbe3f520e7e2367fd6b8c439c79c7f5594fcb8a5e173edd3701e122",
+      "status": "adopted",
+      "sourcePreview": "NumberValue is what a NumberInput holds: a number and its unit, a keyword with no number, such as au…",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0013-heading-01": {
+      "sourceHash": "b69bf264a3038b47e439bf5857b637468e8588f8ba2ed30db0e1d9ba5ee634f0",
+      "targetHash": "b69bf264a3038b47e439bf5857b637468e8588f8ba2ed30db0e1d9ba5ee634f0",
+      "status": "adopted",
+      "sourcePreview": "NumberUnit",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0014-text-01": {
+      "sourceHash": "e9d5991106f66572081e74695b570919463e0f90f1bd574320f32eb75165c8c7",
+      "targetHash": "6d3036cfcf7dc9c18630553277b3dd210f70fa1f275371a2c1b786c21cb37dbe",
+      "status": "adopted",
+      "sourcePreview": "NumberUnit is one choice of a NumberInput's unit dropdown. Value is what a NumberValue carries and w…",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0015-heading-01": {
+      "sourceHash": "5c5ef7a1456291bb0e802d11440ed4fe44ede65ed5a3d70e9ae3702c9d48d3e0",
+      "targetHash": "5c5ef7a1456291bb0e802d11440ed4fe44ede65ed5a3d70e9ae3702c9d48d3e0",
+      "status": "adopted",
+      "sourcePreview": "NumberLimit",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0016-text-01": {
+      "sourceHash": "c4115f83c61c6e6393b1f2436930f1b4009669b76339fb48e6550d2fd91df97e",
+      "targetHash": "04efa146d323d69c9e40345340c61e1d539d20b608358ea37326ecd7c8d45281",
+      "status": "adopted",
+      "sourcePreview": "NumberLimit makes a Min or Max for NumberInputOptions.",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0017-heading-01": {
+      "sourceHash": "6fe0487e93a4157ab1bbc36807116ce5bc32438f7a1086abe8ee58a505f666bf",
+      "targetHash": "6fe0487e93a4157ab1bbc36807116ce5bc32438f7a1086abe8ee58a505f666bf",
+      "status": "adopted",
+      "sourcePreview": "UI.AddNumberInput",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0018-text-01": {
+      "sourceHash": "b56a5e3aa3d3ae201cd408ab2264076fae04421a1ac7558e89ee05d93aa5da5a",
+      "targetHash": "0324ad3e024c39ac05755a8a2c73b5045f97bef8af98ca037c43085925289172",
+      "status": "adopted",
+      "sourcePreview": "AddNumberInput mounts a number input and returns its controller.",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0019-text-01": {
+      "sourceHash": "bc9f93faee4a02184836e98f3c169396bf848839df9c31d7b3f7eb29f4e0edbe",
+      "targetHash": "2169b5081b8e7a750486d05cf2e030fb7d0c8db86dd9686fd23ac07289688929",
+      "status": "adopted",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewNumberInput`…",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "fm-description": {
+      "sourceHash": "0248a95505fab299caec98bb05bbe9b09418c93d4ea47d2cef6b05db5e8fd475",
+      "targetHash": "55bd7e757bc50cb3ac10ef6214e07b647bd9985e8de126cce9ce5ad8e024b424",
+      "machineHash": "55bd7e757bc50cb3ac10ef6214e07b647bd9985e8de126cce9ce5ad8e024b424",
+      "machineText": "数値入力では、キーボードや矢印キーを使用するか、フィールドをドラッグして数値を編集できます。単位、auto などのキーワード、ステップ値、制限を指定できます。",
+      "status": "machine-translated",
+      "sourcePreview": "A number input edits a number with the keyboard, the arrow keys or a drag on the field. It can carry…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-22T09:26:26Z"
+    },
+    "fm-title": {
+      "sourceHash": "ef76dcaf4bfd2edc84a3f584b8468f5d134017eba614aa9d554e5f5f3d44a8ac",
+      "targetHash": "93a8c053f3546eb32e7c04d16e161dcf95ae5b081f808c739ea8a9259f7c1959",
+      "status": "adopted",
+      "sourcePreview": "Number input",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "h0001-text-001": {
+      "sourceHash": "85203de16444ff1d68685245311762a20df75f46b8685f330eb7baf6639e1577",
+      "targetHash": "057deb6b2414aae6a9d8638f08ff3bcbe8f8eee07357c3f264984cb8517ddf30",
+      "status": "adopted",
+      "sourcePreview": "Two number inputs, the first showing 240 with a px unit drop-down and the second showing 0.3 with an…",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "h0001-text-002": {
+      "sourceHash": "85203de16444ff1d68685245311762a20df75f46b8685f330eb7baf6639e1577",
+      "targetHash": "057deb6b2414aae6a9d8638f08ff3bcbe8f8eee07357c3f264984cb8517ddf30",
+      "status": "adopted",
+      "sourcePreview": "Two number inputs, the first showing 240 with a px unit drop-down and the second showing 0.3 with an…",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    }
+  }
+}

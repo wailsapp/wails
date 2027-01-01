@@ -1,4 +1,4 @@
-//go:build darwin && !ios && !server
+//go:build darwin && !ios && !server && !purego
 
 #import <Cocoa/Cocoa.h>
 #import "webview_panel_darwin.h"
@@ -87,6 +87,13 @@ extern void processWindowKeyDownEvent(unsigned int, const char*);
         return;
     }
     [super cancelOperation:sender];
+}
+
+- (void)doCommandBySelector:(SEL)selector {
+    if (windowDropsEscapeCommand(self, selector)) {
+        return;
+    }
+    [super doCommandBySelector:selector];
 }
 
 - (void)setDelegate:(id<NSWindowDelegate>)delegate {

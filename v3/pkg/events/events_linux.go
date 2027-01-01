@@ -1,4 +1,4 @@
-//go:build linux && !android
+//go:build linux && cgo && !purego && !(fluidui && !gtk3) && !android
 
 package events
 

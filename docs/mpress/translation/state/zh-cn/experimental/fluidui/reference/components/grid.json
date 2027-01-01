@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "f49ac41db635be9a3682",
+  "sourceFile": "experimental/fluidui/reference/components/grid.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "zh-cn",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "0d53f08678d8101b0c7e5053b30224fc671c55051770ba18207435ead7ad37bd",
+      "status": "adopted",
+      "sourcePreview": "Example",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "45c74196a8d5ec7ef2b08c184c26e728225ecd1d71f17ff2948019b16988bc3a",
+      "status": "adopted",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "status": "adopted",
+      "sourcePreview": "API",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "f6675c0292c4a3f229612a31c35087ea8f801f3cbae5d7b4f30dff3fd35349c5",
+      "targetHash": "f6675c0292c4a3f229612a31c35087ea8f801f3cbae5d7b4f30dff3fd35349c5",
+      "status": "adopted",
+      "sourcePreview": "NewGrid",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0005-heading-01": {
+      "sourceHash": "c167fc04062e53074cc3b7eac8e31df085d2410b5329673203cf3fc6aef348aa",
+      "targetHash": "c167fc04062e53074cc3b7eac8e31df085d2410b5329673203cf3fc6aef348aa",
+      "status": "adopted",
+      "sourcePreview": "GridStyle",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0006-text-01": {
+      "sourceHash": "eb6eb61bdf90c8792d15702e57ae66a75c80871079c2ff4d5cbace31b8065189",
+      "targetHash": "c96073752a95a0ab36e69e95f883c86ab6b256c5646dde1365aeab5ff33f4397",
+      "status": "adopted",
+      "sourcePreview": "GridStyle specifies explicit tracks and the tracks made by auto placement. An empty Columns starts w…",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0007-heading-01": {
+      "sourceHash": "dacc3d52d46be0d0c3376ce28b578adc5abfa52ee89046971e2506b0781057e0",
+      "targetHash": "dacc3d52d46be0d0c3376ce28b578adc5abfa52ee89046971e2506b0781057e0",
+      "status": "adopted",
+      "sourcePreview": "GridTrack",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0008-text-01": {
+      "sourceHash": "ed53d0ab8de274be6b21ffafa4a8467030e2ff6fe44e381d931dd97b31a09955",
+      "targetHash": "5ce923b264f7da2b9060c6417762796e1b5634edbc26e18fc16782a4b84dc6f3",
+      "status": "adopted",
+      "sourcePreview": "GridTrack describes a fixed, content-sized or fractional track. Min is a lower bound in logical pixe…",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0009-heading-01": {
+      "sourceHash": "9e658c83bbeb0608b31faf28c74ef8d8cb1d8904e97f2dd3fa5189edd8f88bb4",
+      "targetHash": "9e658c83bbeb0608b31faf28c74ef8d8cb1d8904e97f2dd3fa5189edd8f88bb4",
+      "status": "adopted",
+      "sourcePreview": "FixedTrack",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0010-heading-01": {
+      "sourceHash": "99d4de51d61bcc69fa1523b978246634fdcdcf1d2a8e6fb27e231a613c76766c",
+      "targetHash": "99d4de51d61bcc69fa1523b978246634fdcdcf1d2a8e6fb27e231a613c76766c",
+      "status": "adopted",
+      "sourcePreview": "FractionTrack",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0011-heading-01": {
+      "sourceHash": "6529bf519e262fc37dd205e7c3fe6ec38679e1cb6ecb23756369a8ebb8c6ac49",
+      "targetHash": "6529bf519e262fc37dd205e7c3fe6ec38679e1cb6ecb23756369a8ebb8c6ac49",
+      "status": "adopted",
+      "sourcePreview": "ContentTrack",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0012-heading-01": {
+      "sourceHash": "7be58fb7be1a2a636cc826cd0a6c49213224752c74c8d1130e1e784c1e22bc3e",
+      "targetHash": "7be58fb7be1a2a636cc826cd0a6c49213224752c74c8d1130e1e784c1e22bc3e",
+      "status": "adopted",
+      "sourcePreview": "MinTrack",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0013-heading-01": {
+      "sourceHash": "10e2be5a383c1d8a150ad0967d8d2a84dc8d58ae051387661fed52f226900d02",
+      "targetHash": "10e2be5a383c1d8a150ad0967d8d2a84dc8d58ae051387661fed52f226900d02",
+      "status": "adopted",
+      "sourcePreview": "GridCell",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0014-text-01": {
+      "sourceHash": "453ce9fa8c73ec1354ff6202a7a0acefa5b86996b32a4f462a4846277f7b2828",
+      "targetHash": "559506583bdaf7dcd7cddf1750129f73e9847a312f0d33f9a8f835aa74c03104",
+      "status": "adopted",
+      "sourcePreview": "GridCell uses one-based starts; zero means automatic placement. A zero span means one track, and -1 …",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "b0015-text-01": {
+      "sourceHash": "cc1aa12c3bb0f65bf35165f2ce0ed60152937d66ba98d02ec4cadd5044a18143",
+      "targetHash": "4c9a4479f767af0fc91d32deb653bfc9b5aa3139d5769f53bb26ff1231867650",
+      "status": "adopted",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewGrid`, with …",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "fm-description": {
+      "sourceHash": "5655b8e993f1c3167b76f76db6f4158b3afa03e4537f4796380cebea788f8eb9",
+      "targetHash": "6b260fbad12a1e70c8ad274bbabd897c324acef2ace2bbfa0c158dd4fe6e70d8",
+      "status": "adopted",
+      "sourcePreview": "A grid places its children in rows and columns that line up, with fixed, fractional or content-sized…",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "fm-title": {
+      "sourceHash": "0d7d12ac624c66e687f98a68ce621c8a44531d5da1db7d0005aa215e2f1d964f",
+      "targetHash": "e41ecc67ca28ade2108f332662a6c114273e20eedb963eb3ed064e2c9d0c5b0e",
+      "status": "adopted",
+      "sourcePreview": "Grid",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "h0001-text-001": {
+      "sourceHash": "1b289999a32279b9e6f0b0c8be23c9a414b448e98f9cef14d2c2c5f41d373101",
+      "targetHash": "950e75c222d678a8e76bee119a4b05a09db3d57db1dab970f3c4330b442b3e8d",
+      "status": "adopted",
+      "sourcePreview": "Three equal cards in a row, Visitors, Orders and Revenue, each with a large number, and a fourth car…",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    },
+    "h0001-text-002": {
+      "sourceHash": "1b289999a32279b9e6f0b0c8be23c9a414b448e98f9cef14d2c2c5f41d373101",
+      "targetHash": "950e75c222d678a8e76bee119a4b05a09db3d57db1dab970f3c4330b442b3e8d",
+      "status": "adopted",
+      "sourcePreview": "Three equal cards in a row, Visitors, Orders and Revenue, each with a large number, and a fourth car…",
+      "provider": "adopted",
+      "updatedAt": "2026-12-21T23:26:22Z",
+      "adoptedFrom": "working-tree"
+    }
+  }
+}

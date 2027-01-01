@@ -1,0 +1,15 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`import side effects > announces readiness once and installs the Go-facing hooks 1`] = `
+[
+  "__stream",
+  "clientId",
+  "dispatchWailsEvent",
+  "handleDragEnter",
+  "handleDragLeave",
+  "handleDragOver",
+  "handlePlatformFileDrop",
+  "invoke",
+  "setResizable",
+]
+`;

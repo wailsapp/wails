@@ -1,6 +1,7 @@
 package setupwizard
 
 import (
+	"bytes"
 	"context"
 	"embed"
 	"encoding/json"
@@ -21,9 +22,9 @@ import (
 	"time"
 
 	"github.com/wailsapp/wails/v3/internal/browser"
+	"github.com/wailsapp/wails/v3/internal/doctor"
 	"github.com/wailsapp/wails/v3/internal/operatingsystem"
 	"github.com/wailsapp/wails/v3/internal/version"
-	"gopkg.in/yaml.v3"
 )
 
 //go:embed frontend/dist/*
@@ -201,37 +202,23 @@ type DockerStatus struct {
 
 const crossImageName = "ghcr.io/wailsapp/wails-cross"
 
-// WailsConfigInfo represents the info section of wails.yaml
-type WailsConfigInfo struct {
-	CompanyName       string `json:"companyName" yaml:"companyName"`
-	ProductName       string `json:"productName" yaml:"productName"`
-	ProductIdentifier string `json:"productIdentifier" yaml:"productIdentifier"`
-	Description       string `json:"description" yaml:"description"`
-	Copyright         string `json:"copyright" yaml:"copyright"`
-	Comments          string `json:"comments,omitempty" yaml:"comments,omitempty"`
-	Version           string `json:"version" yaml:"version"`
-}
-
-// WailsConfig represents the wails.yaml configuration
-type WailsConfig struct {
-	Info WailsConfigInfo `json:"info" yaml:"info"`
-}
-
 // SystemInfo contains detected system information
 type SystemInfo struct {
-	OS           string `json:"os"`
-	Arch         string `json:"arch"`
-	WailsVersion string `json:"wailsVersion"`
-	GoVersion    string `json:"goVersion"`
-	HomeDir      string `json:"homeDir"`
-	OSName       string `json:"osName,omitempty"`
-	OSVersion    string `json:"osVersion,omitempty"`
-	GitName      string `json:"gitName,omitempty"`
-	GitEmail     string `json:"gitEmail,omitempty"`
+	OS           string               `json:"os"`
+	Arch         string               `json:"arch"`
+	WailsVersion string               `json:"wailsVersion"`
+	GoVersion    string               `json:"goVersion"`
+	HomeDir      string               `json:"homeDir"`
+	OSName       string               `json:"osName,omitempty"`
+	OSVersion    string               `json:"osVersion,omitempty"`
+	GitName      string               `json:"gitName,omitempty"`
+	GitEmail     string               `json:"gitEmail,omitempty"`
+	Details      *doctor.SystemReport `json:"details,omitempty"`
 }
 
 // WizardState represents the complete wizard state
 type WizardState struct {
+	WakeEnabled  bool               `json:"wakeEnabled"`
 	Dependencies []DependencyStatus `json:"dependencies"`
 	System       SystemInfo         `json:"system"`
 	StartTime    time.Time          `json:"startTime"`
@@ -240,16 +227,28 @@ type WizardState struct {
 // Wizard is the setup wizard server
 type Wizard struct {
 	server          *http.Server
+	origin          string
 	state           WizardState
 	stateMu         sync.RWMutex
 	dockerStatus    DockerStatus
 	dockerBuildLogs string
 	dockerMu        sync.RWMutex
+	stopping        bool
 	done            chan struct{}
 	doneOnce        sync.Once
 	shutdown        chan struct{}
 	shutdownOnce    sync.Once
 	buildWg         sync.WaitGroup
+
+	// Notarization state. The macOS notarization profile is created in a
+	// terminal window of the wizard's own making, so the job outlives the
+	// request that started it.
+	notarizeMu       sync.Mutex
+	notarizeJob      *notarizeJob
+	notarizeStarting bool
+	// Bumped on every cancel, so a job whose window was still opening when the
+	// user gave up can tell that it is no longer wanted.
+	notarizeCancelGen uint64
 
 	// Init-mode state. When initData is non-nil the wizard runs as the project
 	// "init" wizard (wails3 init -ui) instead of the global setup wizard.
@@ -281,6 +280,7 @@ func (w *Wizard) Run() error {
 
 	port := listener.Addr().(*net.TCPAddr).Port
 	url := fmt.Sprintf("http://127.0.0.1:%d", port)
+	w.origin = url
 
 	// Set up HTTP routes
 	mux := http.NewServeMux()
@@ -320,7 +320,10 @@ func (w *Wizard) Run() error {
 
 func (w *Wizard) setupRoutes(mux *http.ServeMux) {
 	// API routes
+	mux.HandleFunc("/api/", http.NotFound)
 	mux.HandleFunc("/api/state", w.handleState)
+	mux.HandleFunc("/api/wake/setup", w.handleWakeSetup)
+	mux.HandleFunc("/api/wake/setup/requirements", w.handleWakeRequirements)
 	mux.HandleFunc("/api/dependencies/check", w.handleCheckDependencies)
 	mux.HandleFunc("/api/dependencies/mobile", w.handleCheckMobileDependencies)
 	mux.HandleFunc("/api/dependencies/install", w.handleInstallDependency)
@@ -329,11 +332,12 @@ func (w *Wizard) setupRoutes(mux *http.ServeMux) {
 	mux.HandleFunc("/api/docker/build", w.handleDockerBuild)
 	mux.HandleFunc("/api/docker/logs", w.handleDockerLogs)
 	mux.HandleFunc("/api/docker/start-background", w.handleDockerStartBackground)
-	mux.HandleFunc("/api/wails-config", w.handleWailsConfig)
 	mux.HandleFunc("/api/defaults", w.handleDefaults)
 	mux.HandleFunc("/api/signing", w.handleSigning)
 	mux.HandleFunc("/api/signing/status", w.handleSigningStatus)
 	mux.HandleFunc("/api/signing/notarize/create", w.handleNotarizeCreate)
+	mux.HandleFunc("/api/signing/notarize/status", w.handleNotarizeStatus)
+	mux.HandleFunc("/api/signing/notarize/cancel", w.handleNotarizeCancel)
 	mux.HandleFunc("/api/signing/notarize/validate", w.handleNotarizeValidate)
 	mux.HandleFunc("/api/init", w.handleInit)
 	mux.HandleFunc("/api/init/create", w.handleInitCreate)
@@ -414,6 +418,7 @@ func staticContentType(path string) string {
 }
 
 func (w *Wizard) initSystemInfo() {
+	details, detailsErr := doctor.CollectSystemInfo()
 	w.stateMu.Lock()
 	defer w.stateMu.Unlock()
 
@@ -426,11 +431,18 @@ func (w *Wizard) initSystemInfo() {
 		GoVersion:    runtime.Version(),
 		HomeDir:      homeDir,
 	}
+	if detailsErr == nil {
+		w.state.System.Details = &details
+		w.state.System.OSName = details.Name
+		w.state.System.OSVersion = details.Version
+	}
 
 	// Get OS details
-	if info, err := operatingsystem.Info(); err == nil {
-		w.state.System.OSName = info.Name
-		w.state.System.OSVersion = info.Version
+	if detailsErr != nil {
+		if info, err := operatingsystem.Info(); err == nil {
+			w.state.System.OSName = info.Name
+			w.state.System.OSVersion = info.Version
+		}
 	}
 
 	// Pre-fill author identity from git config (effective config: local repo
@@ -444,20 +456,12 @@ func (w *Wizard) initSystemInfo() {
 }
 
 func (w *Wizard) handleState(rw http.ResponseWriter, r *http.Request) {
-	w.stateMu.RLock()
-	defer w.stateMu.RUnlock()
-
 	rw.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(rw).Encode(w.state)
+	json.NewEncoder(rw).Encode(w.State())
 }
 
 func (w *Wizard) handleCheckDependencies(rw http.ResponseWriter, r *http.Request) {
-	deps := w.checkAllDependencies()
-
-	w.stateMu.Lock()
-	w.state.Dependencies = deps
-	w.stateMu.Unlock()
-
+	deps := w.CheckDependencies()
 	rw.Header().Set("Content-Type", "application/json")
 	json.NewEncoder(rw).Encode(deps)
 }
@@ -466,115 +470,32 @@ func (w *Wizard) handleCheckDependencies(rw http.ResponseWriter, r *http.Request
 // mobile platforms, e.g. /api/dependencies/mobile?ios=true&android=true.
 func (w *Wizard) handleCheckMobileDependencies(rw http.ResponseWriter, r *http.Request) {
 	q := r.URL.Query()
-	deps := w.checkMobileDependencies(q.Get("ios") == "true", q.Get("android") == "true")
+	deps := w.CheckMobileDependencies(q.Get("ios") == "true", q.Get("android") == "true")
 	rw.Header().Set("Content-Type", "application/json")
 	json.NewEncoder(rw).Encode(deps)
 }
 
-func (w *Wizard) handleWailsConfig(rw http.ResponseWriter, r *http.Request) {
-	rw.Header().Set("Content-Type", "application/json")
-
-	// Find wails.yaml in current directory or parent directories
-	configPath := findWailsConfig()
-
-	switch r.Method {
-	case http.MethodGet:
-		if configPath == "" {
-			json.NewEncoder(rw).Encode(nil)
-			return
-		}
-
-		data, err := os.ReadFile(configPath)
-		if err != nil {
-			json.NewEncoder(rw).Encode(nil)
-			return
-		}
-
-		var config WailsConfig
-		if err := yaml.Unmarshal(data, &config); err != nil {
-			json.NewEncoder(rw).Encode(nil)
-			return
-		}
-
-		json.NewEncoder(rw).Encode(config)
-
-	case http.MethodPost:
-		var config WailsConfig
-		if err := json.NewDecoder(r.Body).Decode(&config); err != nil {
-			http.Error(rw, err.Error(), http.StatusBadRequest)
-			return
-		}
-
-		if configPath == "" {
-			configPath = "wails.yaml"
-		}
-
-		data, err := yaml.Marshal(&config)
-		if err != nil {
-			http.Error(rw, err.Error(), http.StatusInternalServerError)
-			return
-		}
-
-		if err := os.WriteFile(configPath, data, 0644); err != nil {
-			http.Error(rw, err.Error(), http.StatusInternalServerError)
-			return
-		}
-
-		json.NewEncoder(rw).Encode(map[string]string{"status": "saved", "path": configPath})
-
-	default:
-		http.Error(rw, "Method not allowed", http.StatusMethodNotAllowed)
-	}
-}
-
-func findWailsConfig() string {
-	dir, err := os.Getwd()
-	if err != nil {
-		return ""
-	}
-
-	for {
-		configPath := filepath.Join(dir, "wails.yaml")
-		if _, err := os.Stat(configPath); err == nil {
-			return configPath
-		}
-
-		parent := filepath.Dir(dir)
-		if parent == dir {
-			break
-		}
-		dir = parent
-	}
-
-	return ""
-}
-
 func (w *Wizard) handleComplete(rw http.ResponseWriter, r *http.Request) {
-	w.stateMu.RLock()
-	state := w.state
-	w.stateMu.RUnlock()
-
-	duration := time.Since(state.StartTime)
-
-	response := map[string]interface{}{
-		"status":   "complete",
-		"duration": duration.String(),
+	if r.Method != http.MethodPost {
+		http.Error(rw, "Method not allowed", http.StatusMethodNotAllowed)
+		return
 	}
-
+	if !w.isWizardOrigin(r) {
+		http.Error(rw, "Origin not allowed", http.StatusForbidden)
+		return
+	}
+	dockerBuilding, duration := w.Complete()
 	rw.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(rw).Encode(response)
-
-	w.doneOnce.Do(func() { close(w.done) })
+	json.NewEncoder(rw).Encode(map[string]interface{}{
+		"status":         "complete",
+		"duration":       duration.String(),
+		"dockerBuilding": dockerBuilding,
+	})
 }
 
 func (w *Wizard) handleClose(rw http.ResponseWriter, r *http.Request) {
 	rw.Header().Set("Content-Type", "application/json")
-
-	// Check if Docker build is in progress
-	w.dockerMu.RLock()
-	dockerBuilding := w.dockerStatus.PullStatus == "pulling"
-	w.dockerMu.RUnlock()
-
+	dockerBuilding := w.Close()
 	response := map[string]interface{}{
 		"status":         "closing",
 		"dockerBuilding": dockerBuilding,
@@ -583,50 +504,16 @@ func (w *Wizard) handleClose(rw http.ResponseWriter, r *http.Request) {
 		response["message"] = "Docker image build will continue in the background"
 	}
 	json.NewEncoder(rw).Encode(response)
-
-	// Wait for any running Docker builds to complete before shutting down
-	go func() {
-		w.buildWg.Wait()
-		w.shutdownOnce.Do(func() { close(w.shutdown) })
-	}()
 }
 
 func (w *Wizard) handleReportBug(rw http.ResponseWriter, r *http.Request) {
 	rw.Header().Set("Content-Type", "application/json")
-
-	// Get current step from query parameter
-	currentStep := r.URL.Query().Get("step")
-	if currentStep == "" {
-		currentStep = "unknown"
-	}
-
-	// Gather system info
-	w.stateMu.RLock()
-	system := w.state.System
-	w.stateMu.RUnlock()
-
-	// Build a concise comment body - description first, then details table
-	var sb strings.Builder
-	sb.WriteString("**What went wrong?**\n\n\n\n")
-	sb.WriteString("**What were you doing when the issue occurred?**\n\n\n\n")
-	sb.WriteString("---\n\n")
-	sb.WriteString("| | |\n")
-	sb.WriteString("|--|--|\n")
-	sb.WriteString(fmt.Sprintf("| Platform | %s |\n", system.OS))
-	sb.WriteString(fmt.Sprintf("| Arch | %s |\n", system.Arch))
-	sb.WriteString(fmt.Sprintf("| Wails | %s |\n", system.WailsVersion))
-	sb.WriteString(fmt.Sprintf("| Go | %s |\n", system.GoVersion))
-	sb.WriteString(fmt.Sprintf("| Step | %s |\n", currentStep))
-
-	issueURL := "https://github.com/wailsapp/wails/issues/4904#issue-comment-box"
-	commentBody := sb.String()
-
-	// Return the body for the frontend to copy to clipboard
-	// Frontend will handle opening the browser after showing the overlay
+	// The frontend copies the body to the clipboard and opens the issue.
+	url, body := w.BugReport(r.URL.Query().Get("step"))
 	json.NewEncoder(rw).Encode(map[string]interface{}{
 		"status": "ready",
-		"url":    issueURL,
-		"body":   commentBody,
+		"url":    url,
+		"body":   body,
 	})
 }
 
@@ -644,24 +531,7 @@ func commandExists(name string) bool {
 }
 
 func (w *Wizard) handleDockerStatus(rw http.ResponseWriter, r *http.Request) {
-	// Get fresh Docker info (installed, running, image status)
-	freshStatus := w.checkDocker()
-
-	w.dockerMu.Lock()
-	if w.dockerStatus.PullStatus == "pulling" || w.dockerStatus.PullStatus == "complete" || w.dockerStatus.PullStatus == "error" {
-		freshStatus.PullStatus = w.dockerStatus.PullStatus
-		freshStatus.PullProgress = w.dockerStatus.PullProgress
-		freshStatus.PullMessage = w.dockerStatus.PullMessage
-		freshStatus.PullError = w.dockerStatus.PullError
-		freshStatus.BytesTotal = w.dockerStatus.BytesTotal
-		freshStatus.BytesDone = w.dockerStatus.BytesDone
-		freshStatus.LayerCount = w.dockerStatus.LayerCount
-		freshStatus.LayersDone = w.dockerStatus.LayersDone
-	}
-	w.dockerStatus = freshStatus
-	status := w.dockerStatus
-	w.dockerMu.Unlock()
-
+	status := w.Docker()
 	rw.Header().Set("Content-Type", "application/json")
 	json.NewEncoder(rw).Encode(status)
 }
@@ -775,7 +645,7 @@ type layerProgress struct {
 
 func (w *Wizard) startDockerPull() {
 	w.dockerMu.Lock()
-	if w.dockerStatus.PullStatus == "pulling" {
+	if w.stopping || w.dockerStatus.PullStatus == "pulling" {
 		w.dockerMu.Unlock()
 		return
 	}
@@ -789,9 +659,9 @@ func (w *Wizard) startDockerPull() {
 	w.dockerStatus.LayerCount = 0
 	w.dockerStatus.LayersDone = 0
 	w.dockerBuildLogs = ""
+	w.buildWg.Add(1)
 	w.dockerMu.Unlock()
 
-	w.buildWg.Add(1)
 	go func() {
 		defer w.buildWg.Done()
 
@@ -808,6 +678,9 @@ func (w *Wizard) startDockerPull() {
 	}()
 }
 
+// dockerSocketPath is a variable so tests never reach a real Docker daemon.
+var dockerSocketPath = "/var/run/docker.sock"
+
 // pullViaDockerAPI attempts to pull the image using Docker's HTTP API directly.
 // This provides detailed progress tracking with layer-by-layer download status.
 // Uses API v1.44 (Docker 25.0+). If this fails for any reason (older Docker version,
@@ -817,7 +690,7 @@ func (w *Wizard) pullViaDockerAPI() error {
 	if runtime.GOOS == "windows" {
 		return fmt.Errorf("windows named pipes not supported, falling back to CLI")
 	}
-	socketPath := "/var/run/docker.sock"
+	socketPath := dockerSocketPath
 
 	client := &http.Client{
 		Transport: &http.Transport{
@@ -1087,12 +960,8 @@ func (w *Wizard) handleDockerBuild(rw http.ResponseWriter, r *http.Request) {
 }
 
 func (w *Wizard) handleDockerLogs(rw http.ResponseWriter, r *http.Request) {
-	w.dockerMu.RLock()
-	logs := w.dockerBuildLogs
-	w.dockerMu.RUnlock()
-
 	rw.Header().Set("Content-Type", "text/plain")
-	rw.Write([]byte(logs))
+	rw.Write([]byte(w.DockerLogs()))
 }
 
 func (w *Wizard) handleDockerStartBackground(rw http.ResponseWriter, r *http.Request) {
@@ -1159,28 +1028,150 @@ type InstallResponse struct {
 	Error   string `json:"error,omitempty"`
 }
 
-// allowedInstallers is the set of executables permitted by handleInstallDependency.
-// The wizard only ever sends package-manager install commands, so we restrict to
-// those to prevent an adversarial local process from invoking arbitrary binaries.
-var allowedInstallers = map[string]bool{
-	// Linux package managers (invoked directly or via sudo)
-	"sudo": true, "apt": true, "apt-get": true, "dnf": true, "yum": true, "rpm-ostree": true,
-	"pacman": true, "zypper": true, "emerge": true, "xbps-install": true,
-	"eopkg": true, "nix-env": true,
-	// macOS
-	"brew": true,
-	// Mobile toolchains: install SDK packages / simulator runtimes
-	"sdkmanager": true, "xcodebuild": true,
-	// Windows
-	"winget": true, "choco": true, "scoop": true,
+// safeInstallers maps request-controlled executable names to constants. The
+// command is still executed by the wizard, but only after its complete
+// package-manager shape has been checked below.
+var safeInstallers = map[string]string{
+	"apt": "apt", "apt-get": "apt-get", "apk": "apk", "dnf": "dnf", "yum": "yum",
+	"rpm-ostree": "rpm-ostree", "pacman": "pacman", "zypper": "zypper",
+	"emerge": "emerge", "xbps-install": "xbps-install", "eopkg": "eopkg",
+	"nix-env": "nix-env", "brew": "brew", "port": "port", "snap": "snap",
+	"flatpak": "flatpak", "winget": "winget", "choco": "choco", "scoop": "scoop",
+	"sdkmanager": "sdkmanager", "xcodebuild": "xcodebuild", "xcode-select": "xcode-select",
+	"sudo": "sudo", "pkexec": "pkexec", "doas": "doas",
 }
 
-// allowedSudoSubcmds lists the second word (the real executable) when the
-// command starts with "sudo", so callers cannot do e.g. "sudo rm -rf /".
-var allowedSudoSubcmds = map[string]bool{
-	"apt": true, "apt-get": true, "dnf": true, "yum": true, "rpm-ostree": true,
-	"pacman": true, "zypper": true, "emerge": true, "xbps-install": true,
-	"eopkg": true, "nix-env": true,
+var safeElevatedInstallers = map[string]bool{
+	"apt": true, "apt-get": true, "apk": true, "dnf": true, "yum": true,
+	"rpm-ostree": true, "pacman": true, "zypper": true, "emerge": true,
+	"xbps-install": true, "eopkg": true, "nix-env": true,
+}
+
+// Package names are generated by Wails' dependency tables. Keep the accepted
+// alphabet deliberately small so an attacker cannot turn an installer option
+// into a config-file or command-substitution primitive. Android SDK package
+// names use ';' (for example, ndk;26.3.11579264), hence it is included.
+var safeInstallArgument = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9+._:@/;=#,\-]*$`)
+
+func validInstallArguments(args []string) bool {
+	if len(args) == 0 {
+		return false
+	}
+	for _, arg := range args {
+		if !safeInstallArgument.MatchString(arg) {
+			return false
+		}
+	}
+	return true
+}
+
+func hasSubcommand(args []string, subcommand string) bool {
+	return len(args) >= 2 && args[0] == subcommand && validInstallArguments(args[1:])
+}
+
+func hasPackageInstallSubcommand(args []string, subcommand string, optionalFlag string) bool {
+	if len(args) < 2 || args[0] != subcommand {
+		return false
+	}
+	packageArgs := args[1:]
+	if optionalFlag != "" && len(packageArgs) >= 2 && packageArgs[0] == optionalFlag {
+		packageArgs = packageArgs[1:]
+	}
+	return validInstallArguments(packageArgs)
+}
+
+func isSafeInstallShape(command string, args []string) bool {
+	switch command {
+	case "apt", "apt-get", "apk", "dnf", "yum", "rpm-ostree":
+		if command == "apk" {
+			return hasSubcommand(args, "add")
+		}
+		if command == "apt-get" || command == "dnf" || command == "yum" {
+			return hasPackageInstallSubcommand(args, "install", "-y")
+		}
+		return hasSubcommand(args, "install")
+	case "pacman":
+		if len(args) < 2 || args[0] != "-S" {
+			return false
+		}
+		packageArgs := args[1:]
+		if len(packageArgs) >= 2 && packageArgs[0] == "--noconfirm" {
+			packageArgs = packageArgs[1:]
+		}
+		return validInstallArguments(packageArgs)
+	case "zypper":
+		return hasSubcommand(args, "in")
+	case "eopkg":
+		return hasSubcommand(args, "it")
+	case "nix-env":
+		return len(args) >= 2 && args[0] == "-iA" && validInstallArguments(args[1:])
+	case "xbps-install":
+		return len(args) >= 2 && args[0] == "-Sy" && validInstallArguments(args[1:])
+	case "emerge":
+		return validInstallArguments(args)
+	case "brew":
+		if len(args) < 2 || args[0] != "install" {
+			return false
+		}
+		if args[1] == "--cask" {
+			return len(args) >= 3 && validInstallArguments(args[2:])
+		}
+		return validInstallArguments(args[1:])
+	case "port", "snap", "flatpak", "winget", "choco", "scoop":
+		return hasSubcommand(args, "install")
+	case "sdkmanager":
+		return len(args) >= 2 && args[0] == "--install" && validInstallArguments(args[1:])
+	case "xcodebuild":
+		return len(args) == 2 && args[0] == "-downloadPlatform" && args[1] == "iOS"
+	case "xcode-select":
+		return len(args) == 1 && args[0] == "--install"
+	default:
+		return false
+	}
+}
+
+// getSafeCommand validates a complete command and returns constant executable
+// names plus the validated arguments. Privilege-escalation wrappers cannot
+// receive flags: their next token must be one of the approved installers.
+func getSafeCommand(parts []string) (safeCmd string, elevatedCmd string, args []string, ok bool) {
+	if len(parts) == 0 {
+		return "", "", nil, false
+	}
+
+	requested := parts[0]
+	if requested == "sudo" || requested == "pkexec" || requested == "doas" {
+		if len(parts) < 3 || strings.HasPrefix(parts[1], "-") || !safeElevatedInstallers[parts[1]] {
+			return "", "", nil, false
+		}
+		if !isSafeInstallShape(parts[1], parts[2:]) {
+			return "", "", nil, false
+		}
+		return safeInstallers[requested], safeInstallers[parts[1]], parts[2:], true
+	}
+
+	safeCmd, exists := safeInstallers[requested]
+	if !exists || !isSafeInstallShape(requested, parts[1:]) {
+		return "", "", nil, false
+	}
+	return safeCmd, "", parts[1:], true
+}
+
+func isCommandAllowed(parts []string) bool {
+	_, _, _, ok := getSafeCommand(parts)
+	return ok
+}
+
+func (w *Wizard) isWizardOrigin(r *http.Request) bool {
+	origin := r.Header.Get("Origin")
+	if origin == "" {
+		// Non-browser clients do not send Origin. They are already local to the
+		// loopback listener, so retain support for CLI/test callers.
+		return true
+	}
+	if w.origin == "" {
+		return false
+	}
+	return origin == w.origin || origin == strings.Replace(w.origin, "127.0.0.1", "localhost", 1)
 }
 
 func (w *Wizard) handleInstallDependency(rw http.ResponseWriter, r *http.Request) {
@@ -1188,55 +1179,23 @@ func (w *Wizard) handleInstallDependency(rw http.ResponseWriter, r *http.Request
 		http.Error(rw, "Method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
+	if !w.isWizardOrigin(r) {
+		http.Error(rw, "Origin not allowed", http.StatusForbidden)
+		return
+	}
+
+	r.Body = http.MaxBytesReader(rw, r.Body, 4<<10)
 
 	var req InstallRequest
-	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+	decoder := json.NewDecoder(r.Body)
+	decoder.DisallowUnknownFields()
+	if err := decoder.Decode(&req); err != nil {
 		http.Error(rw, err.Error(), http.StatusBadRequest)
 		return
 	}
 
 	rw.Header().Set("Content-Type", "application/json")
-
-	parts := strings.Fields(req.Command)
-	if len(parts) == 0 {
-		json.NewEncoder(rw).Encode(InstallResponse{
-			Success: false,
-			Error:   "Empty command",
-		})
-		return
-	}
-
-	if !allowedInstallers[parts[0]] {
-		json.NewEncoder(rw).Encode(InstallResponse{
-			Success: false,
-			Error:   fmt.Sprintf("command not allowed: %s", parts[0]),
-		})
-		return
-	}
-	if parts[0] == "sudo" && (len(parts) < 2 || !allowedSudoSubcmds[parts[1]]) {
-		json.NewEncoder(rw).Encode(InstallResponse{
-			Success: false,
-			Error:   "sudo subcommand not allowed",
-		})
-		return
-	}
-
-	cmd := exec.Command(parts[0], parts[1:]...)
-	output, err := cmd.CombinedOutput()
-
-	if err != nil {
-		json.NewEncoder(rw).Encode(InstallResponse{
-			Success: false,
-			Output:  string(output),
-			Error:   err.Error(),
-		})
-		return
-	}
-
-	json.NewEncoder(rw).Encode(InstallResponse{
-		Success: true,
-		Output:  string(output),
-	})
+	json.NewEncoder(rw).Encode(w.InstallDependency(req.Command))
 }
 
 func (w *Wizard) handleDefaults(rw http.ResponseWriter, r *http.Request) {
@@ -1244,35 +1203,36 @@ func (w *Wizard) handleDefaults(rw http.ResponseWriter, r *http.Request) {
 
 	switch r.Method {
 	case http.MethodGet:
-		defaults, err := LoadGlobalDefaults()
+		defaults, err := w.Defaults()
 		if err != nil {
 			http.Error(rw, err.Error(), http.StatusInternalServerError)
 			return
 		}
-
-		// Try to pre-populate author info from git config if empty
-		if defaults.Author.Name == "" {
-			if name, err := execCommand("git", "config", "--global", "user.name"); err == nil && name != "" {
-				defaults.Author.Name = name
-			}
-		}
-
 		json.NewEncoder(rw).Encode(defaults)
 
 	case http.MethodPost:
 		// Load existing defaults first so that fields absent from the POST body
 		// retain their current values (merge semantics, not replace semantics).
-		existing, err := LoadGlobalDefaults()
+		// A defaults document is a few kilobytes; refuse anything far larger
+		// rather than hold it in memory.
+		body, err := io.ReadAll(http.MaxBytesReader(rw, r.Body, 1<<20))
 		if err != nil {
-			http.Error(rw, err.Error(), http.StatusInternalServerError)
-			return
-		}
-		if err := json.NewDecoder(r.Body).Decode(&existing); err != nil {
 			http.Error(rw, err.Error(), http.StatusBadRequest)
 			return
 		}
-
-		if err := SaveGlobalDefaults(existing); err != nil {
+		var badRequest error
+		err = updateDefaults(func(existing *GlobalDefaults) error {
+			if err := json.NewDecoder(bytes.NewReader(body)).Decode(existing); err != nil {
+				badRequest = err
+				return err
+			}
+			return nil
+		})
+		if badRequest != nil {
+			http.Error(rw, badRequest.Error(), http.StatusBadRequest)
+			return
+		}
+		if err != nil {
 			http.Error(rw, err.Error(), http.StatusInternalServerError)
 			return
 		}
@@ -1287,9 +1247,7 @@ func (w *Wizard) handleDefaults(rw http.ResponseWriter, r *http.Request) {
 
 func (w *Wizard) handleSigningStatus(rw http.ResponseWriter, r *http.Request) {
 	rw.Header().Set("Content-Type", "application/json")
-
-	status := checkSigningStatus()
-	json.NewEncoder(rw).Encode(status)
+	json.NewEncoder(rw).Encode(w.SigningStatus())
 }
 
 func (w *Wizard) handleSigning(rw http.ResponseWriter, r *http.Request) {
@@ -1297,12 +1255,12 @@ func (w *Wizard) handleSigning(rw http.ResponseWriter, r *http.Request) {
 
 	switch r.Method {
 	case http.MethodGet:
-		defaults, err := LoadGlobalDefaults()
+		signing, err := w.Signing()
 		if err != nil {
 			http.Error(rw, err.Error(), http.StatusInternalServerError)
 			return
 		}
-		json.NewEncoder(rw).Encode(defaults.Signing)
+		json.NewEncoder(rw).Encode(signing)
 
 	case http.MethodPost:
 		var signing SigningDefaults
@@ -1310,20 +1268,10 @@ func (w *Wizard) handleSigning(rw http.ResponseWriter, r *http.Request) {
 			http.Error(rw, err.Error(), http.StatusBadRequest)
 			return
 		}
-
-		defaults, err := LoadGlobalDefaults()
-		if err != nil {
+		if err := w.SaveSigning(signing); err != nil {
 			http.Error(rw, err.Error(), http.StatusInternalServerError)
 			return
 		}
-
-		defaults.Signing = signing
-
-		if err := SaveGlobalDefaults(defaults); err != nil {
-			http.Error(rw, err.Error(), http.StatusInternalServerError)
-			return
-		}
-
 		json.NewEncoder(rw).Encode(map[string]string{"status": "saved"})
 
 	default:
@@ -1378,9 +1326,14 @@ type notarizeCreateRequest struct {
 	ProfileName string `json:"profileName"`
 	AppleID     string `json:"appleID"`
 	TeamID      string `json:"teamID"`
-	Password    string `json:"password"`
 }
 
+// handleNotarizeCreate hands the credential setup to a terminal window of its
+// own rather than running it against the wizard's own stdin. notarytool needs to
+// prompt for the app-specific password on a terminal, and the user is looking at
+// a browser: spawning the window puts that prompt in front of them instead of
+// asking them to go and find the terminal `wails3 setup` was started from. The
+// browser polls /api/signing/notarize/status while the window is open.
 func (w *Wizard) handleNotarizeCreate(rw http.ResponseWriter, r *http.Request) {
 	rw.Header().Set("Content-Type", "application/json")
 
@@ -1388,82 +1341,52 @@ func (w *Wizard) handleNotarizeCreate(rw http.ResponseWriter, r *http.Request) {
 		http.Error(rw, "Method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
-
 	if runtime.GOOS != "darwin" {
-		json.NewEncoder(rw).Encode(map[string]interface{}{
-			"success": false,
-			"error":   "Notarization profiles can only be created on macOS",
-		})
+		json.NewEncoder(rw).Encode(NotarizeResult{Error: "Notarization profiles can only be created on macOS"}.wire())
 		return
 	}
 
 	var req notarizeCreateRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		json.NewEncoder(rw).Encode(map[string]interface{}{
-			"success": false,
-			"error":   "Invalid request: " + err.Error(),
-		})
+		json.NewEncoder(rw).Encode(NotarizeResult{Error: "Invalid request: " + err.Error()}.wire())
 		return
 	}
+	json.NewEncoder(rw).Encode(w.CreateNotarizationProfile(req.ProfileName, req.AppleID, req.TeamID).wire())
+}
 
-	if req.ProfileName == "" || req.AppleID == "" || req.TeamID == "" || req.Password == "" {
-		json.NewEncoder(rw).Encode(map[string]interface{}{
-			"success": false,
-			"error":   "All fields are required",
-		})
-		return
-	}
+// handleNotarizeStatus reports on the terminal window opened by
+// handleNotarizeCreate.
+func (w *Wizard) handleNotarizeStatus(rw http.ResponseWriter, r *http.Request) {
+	rw.Header().Set("Content-Type", "application/json")
 
-	cmd := exec.Command("xcrun", "notarytool", "store-credentials",
-		req.ProfileName,
-		"--apple-id", req.AppleID,
-		"--team-id", req.TeamID,
-		"--password-stdin",
-		"--validate",
-	)
-	cmd.Stdin = strings.NewReader(req.Password)
-	output, err := cmd.CombinedOutput()
-	if err != nil {
-		errMsg := strings.TrimSpace(string(output))
-		// Clean up the error message
-		if strings.Contains(errMsg, "Error:") {
-			lines := strings.Split(errMsg, "\n")
-			for _, line := range lines {
-				if strings.Contains(line, "Error:") {
-					errMsg = strings.TrimSpace(strings.TrimPrefix(line, "Error:"))
-					break
-				}
-			}
-		}
+	status := w.NotarizationStatus()
+	if status.State == notarizeStateIdle && status.Command == "" {
 		json.NewEncoder(rw).Encode(map[string]interface{}{
-			"success": false,
-			"error":   errMsg,
+			"state": notarizeStateIdle,
 		})
 		return
 	}
+	json.NewEncoder(rw).Encode(map[string]interface{}{
+		"state":   status.State,
+		"error":   status.Error,
+		"command": status.Command,
+	})
+}
 
-	// Save the profile name to defaults
-	defs, err := LoadGlobalDefaults()
-	if err != nil {
-		json.NewEncoder(rw).Encode(map[string]interface{}{
-			"success": false,
-			"error":   "Profile created but failed to load defaults: " + err.Error(),
-		})
-		return
-	}
-	defs.Signing.Darwin.KeychainProfile = req.ProfileName
-	defs.Signing.Darwin.TeamID = req.TeamID
-	if err := SaveGlobalDefaults(defs); err != nil {
-		json.NewEncoder(rw).Encode(map[string]interface{}{
-			"success": false,
-			"error":   "Profile created but failed to save defaults: " + err.Error(),
-		})
-		return
-	}
+// handleNotarizeCancel stops the wizard waiting on a terminal window the user
+// has given up on. The window itself is left alone: it may still be sitting at
+// notarytool's password prompt, and killing it out from under the user would be
+// ruder than letting them close it.
+func (w *Wizard) handleNotarizeCancel(rw http.ResponseWriter, r *http.Request) {
+	rw.Header().Set("Content-Type", "application/json")
 
+	if r.Method != http.MethodPost {
+		http.Error(rw, "Method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+	w.CancelNotarization()
 	json.NewEncoder(rw).Encode(map[string]interface{}{
 		"success": true,
-		"output":  strings.TrimSpace(string(output)),
 	})
 }
 
@@ -1495,90 +1418,17 @@ func (w *Wizard) handleGPGCreate(rw http.ResponseWriter, r *http.Request) {
 		http.Error(rw, "Method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
-
-	gpg := gpgBinary()
-	if gpg == "" {
-		json.NewEncoder(rw).Encode(map[string]any{"success": false, "error": "gpg is not installed"})
+	if gpgBinary() == "" {
+		json.NewEncoder(rw).Encode(KeyResult{Error: "gpg is not installed"}.wire())
 		return
 	}
 
 	var req gpgCreateRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		json.NewEncoder(rw).Encode(map[string]any{"success": false, "error": "Invalid request: " + err.Error()})
+		json.NewEncoder(rw).Encode(KeyResult{Error: "Invalid request: " + err.Error()}.wire())
 		return
 	}
-
-	name, okName := gpgFieldClean(req.Name)
-	email, okEmail := gpgFieldClean(req.Email)
-	if !okName || !okEmail || !strings.Contains(email, "@") {
-		json.NewEncoder(rw).Encode(map[string]any{"success": false, "error": "A valid name and email are required"})
-		return
-	}
-
-	// Build a batch key-parameter file in a private temp dir. The passphrase, if
-	// any, lives only inside this 0600 file and is removed immediately after.
-	tmpDir, err := os.MkdirTemp("", "wails-gpg-*")
-	if err != nil {
-		json.NewEncoder(rw).Encode(map[string]any{"success": false, "error": "Failed to create temp dir: " + err.Error()})
-		return
-	}
-	defer os.RemoveAll(tmpDir)
-
-	var params strings.Builder
-	params.WriteString("Key-Type: RSA\nKey-Length: 4096\n")
-	params.WriteString("Subkey-Type: RSA\nSubkey-Length: 4096\n")
-	params.WriteString("Name-Real: " + name + "\n")
-	params.WriteString("Name-Email: " + email + "\n")
-	params.WriteString("Expire-Date: 0\n")
-	if req.Passphrase == "" {
-		params.WriteString("%no-protection\n")
-	} else {
-		params.WriteString("Passphrase: " + strings.ReplaceAll(strings.Trim(req.Passphrase, "\r\n"), "\n", "") + "\n")
-	}
-	params.WriteString("%commit\n")
-
-	paramFile := filepath.Join(tmpDir, "keyparams")
-	if err := os.WriteFile(paramFile, []byte(params.String()), 0o600); err != nil {
-		json.NewEncoder(rw).Encode(map[string]any{"success": false, "error": "Failed to write key params: " + err.Error()})
-		return
-	}
-
-	cmd := exec.Command(gpg, "--batch", "--pinentry-mode", "loopback", "--gen-key", paramFile)
-	if out, err := cmd.CombinedOutput(); err != nil {
-		json.NewEncoder(rw).Encode(map[string]any{"success": false, "error": cleanToolError(string(out), err)})
-		return
-	}
-
-	// Find the freshly created key by matching the email in the UID list.
-	keyID := ""
-	for _, k := range listGPGSecretKeys() {
-		if strings.Contains(k.UID, email) {
-			keyID = k.KeyID // last match wins → newest
-		}
-	}
-
-	// Export the key to an armoured file. The build pipeline signs DEB/RPM
-	// packages with a key *file path* (the Taskfile's PGP_KEY var → `wails3 tool
-	// sign --pgp-key`), not a keyring ID — so generating the key alone wouldn't
-	// be usable by a build. Export it and record the path alongside the ID.
-	keyPath := ""
-	if keyID != "" {
-		if p, err := exportGPGSecretKey(gpg, keyID, req.Passphrase); err == nil {
-			keyPath = p
-		}
-		if defs, err := LoadGlobalDefaults(); err == nil {
-			defs.Signing.Linux.GPGKeyID = keyID
-			if keyPath != "" {
-				defs.Signing.Linux.GPGKeyPath = keyPath
-			}
-			if err := SaveGlobalDefaults(defs); err != nil {
-				json.NewEncoder(rw).Encode(map[string]any{"success": false, "error": "Key created but failed to save config: " + err.Error()})
-				return
-			}
-		}
-	}
-
-	json.NewEncoder(rw).Encode(map[string]any{"success": true, "keyID": keyID, "keyPath": keyPath})
+	json.NewEncoder(rw).Encode(w.CreateGPGKey(req.Name, req.Email, req.Passphrase).wire())
 }
 
 // gpgKeyIDPattern matches a hex GPG key id or fingerprint (16–40 hex chars,
@@ -1645,52 +1495,17 @@ func (w *Wizard) handleGPGExport(rw http.ResponseWriter, r *http.Request) {
 		http.Error(rw, "Method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
-
-	gpg := gpgBinary()
-	if gpg == "" {
-		json.NewEncoder(rw).Encode(map[string]any{"success": false, "error": "gpg is not installed"})
+	if gpgBinary() == "" {
+		json.NewEncoder(rw).Encode(KeyResult{Error: "gpg is not installed"}.wire())
 		return
 	}
 
 	var req gpgExportRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		json.NewEncoder(rw).Encode(map[string]any{"success": false, "error": "Invalid request: " + err.Error()})
+		json.NewEncoder(rw).Encode(KeyResult{Error: "Invalid request: " + err.Error()}.wire())
 		return
 	}
-
-	keyID := strings.TrimSpace(req.KeyID)
-	if keyID == "" {
-		if defs, err := LoadGlobalDefaults(); err == nil {
-			keyID = defs.Signing.Linux.GPGKeyID
-		}
-	}
-	if keyID == "" {
-		json.NewEncoder(rw).Encode(map[string]any{"success": false, "error": "No GPG key id configured to export"})
-		return
-	}
-
-	keyPath, err := exportGPGSecretKey(gpg, keyID, req.Passphrase)
-	if err != nil {
-		// The most common cause of a non-interactive export failure is a
-		// passphrase-protected key with no passphrase supplied.
-		resp := map[string]any{"success": false, "error": cleanToolError("", err)}
-		if req.Passphrase == "" {
-			resp["needsPassphrase"] = true
-		}
-		json.NewEncoder(rw).Encode(resp)
-		return
-	}
-
-	if defs, err := LoadGlobalDefaults(); err == nil {
-		defs.Signing.Linux.GPGKeyID = keyID
-		defs.Signing.Linux.GPGKeyPath = keyPath
-		if err := SaveGlobalDefaults(defs); err != nil {
-			json.NewEncoder(rw).Encode(map[string]any{"success": false, "error": "Key exported but failed to save config: " + err.Error()})
-			return
-		}
-	}
-
-	json.NewEncoder(rw).Encode(map[string]any{"success": true, "keyID": keyID, "keyPath": keyPath})
+	json.NewEncoder(rw).Encode(w.ExportGPGKey(req.KeyID, req.Passphrase).wire())
 }
 
 type windowsCertCreateRequest struct {
@@ -1705,85 +1520,17 @@ func (w *Wizard) handleWindowsCertCreate(rw http.ResponseWriter, r *http.Request
 		http.Error(rw, "Method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
-
 	if !toolAvailable("openssl") {
-		json.NewEncoder(rw).Encode(map[string]any{"success": false, "error": "openssl is not installed"})
+		json.NewEncoder(rw).Encode(CertResult{Error: "openssl is not installed"}.wire())
 		return
 	}
 
 	var req windowsCertCreateRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		json.NewEncoder(rw).Encode(map[string]any{"success": false, "error": "Invalid request: " + err.Error()})
+		json.NewEncoder(rw).Encode(CertResult{Error: "Invalid request: " + err.Error()}.wire())
 		return
 	}
-
-	// CN is passed to openssl -subj. Strip the characters that would let it add
-	// extra subject fields or break the arg. Args go via exec (no shell).
-	cn := strings.TrimSpace(req.CommonName)
-	cn = strings.Map(func(r rune) rune {
-		if r == '/' || r == '\n' || r == '\r' || r == '=' {
-			return -1
-		}
-		return r
-	}, cn)
-	if cn == "" {
-		json.NewEncoder(rw).Encode(map[string]any{"success": false, "error": "A certificate name is required"})
-		return
-	}
-	if req.Password == "" {
-		json.NewEncoder(rw).Encode(map[string]any{"success": false, "error": "A password is required to protect the .pfx"})
-		return
-	}
-
-	outDir, err := signingOutputDir()
-	if err != nil {
-		json.NewEncoder(rw).Encode(map[string]any{"success": false, "error": err.Error()})
-		return
-	}
-
-	tmpDir, err := os.MkdirTemp("", "wails-wincert-*")
-	if err != nil {
-		json.NewEncoder(rw).Encode(map[string]any{"success": false, "error": "Failed to create temp dir: " + err.Error()})
-		return
-	}
-	defer os.RemoveAll(tmpDir)
-
-	keyPEM := filepath.Join(tmpDir, "key.pem")
-	certPEM := filepath.Join(tmpDir, "cert.pem")
-	pfxPath := filepath.Join(outDir, "wails-codesign-selfsigned.pfx")
-
-	// 1) Self-signed cert + key with the codeSigning EKU.
-	reqCmd := exec.Command("openssl", "req", "-x509", "-newkey", "rsa:4096",
-		"-keyout", keyPEM, "-out", certPEM, "-days", "3650", "-nodes",
-		"-subj", "/CN="+cn, "-addext", "extendedKeyUsage=codeSigning")
-	if out, err := reqCmd.CombinedOutput(); err != nil {
-		json.NewEncoder(rw).Encode(map[string]any{"success": false, "error": cleanToolError(string(out), err)})
-		return
-	}
-
-	// 2) Bundle into a password-protected .pfx. Password is passed via env, not
-	// argv, so it does not appear in the process list.
-	pfxCmd := exec.Command("openssl", "pkcs12", "-export", "-out", pfxPath,
-		"-inkey", keyPEM, "-in", certPEM, "-name", cn, "-passout", "env:WAILS_PFX_PASS")
-	pfxCmd.Env = append(os.Environ(), "WAILS_PFX_PASS="+req.Password)
-	if out, err := pfxCmd.CombinedOutput(); err != nil {
-		json.NewEncoder(rw).Encode(map[string]any{"success": false, "error": cleanToolError(string(out), err)})
-		return
-	}
-
-	if defs, err := LoadGlobalDefaults(); err == nil {
-		defs.Signing.Windows.CertificatePath = pfxPath
-		if err := SaveGlobalDefaults(defs); err != nil {
-			json.NewEncoder(rw).Encode(map[string]any{"success": false, "error": "Certificate created but failed to save config: " + err.Error()})
-			return
-		}
-	}
-
-	json.NewEncoder(rw).Encode(map[string]any{
-		"success":  true,
-		"path":     pfxPath,
-		"selfSign": true,
-	})
+	json.NewEncoder(rw).Encode(w.CreateWindowsCert(req.CommonName, req.Password).wire())
 }
 
 // signingOutputDir returns a stable directory for generated signing artifacts.
@@ -1816,56 +1563,50 @@ func cleanToolError(output string, err error) string {
 	return strings.TrimSpace(lines[len(lines)-1])
 }
 
-type signingStatusResponse struct {
+type SigningStatus struct {
 	Host        string               `json:"host"`
-	Darwin      darwinSigningStatus  `json:"darwin"`
-	Windows     windowsSigningStatus `json:"windows"`
-	Linux       linuxSigningStatus   `json:"linux"`
+	Darwin      DarwinSigningStatus  `json:"darwin"`
+	Windows     WindowsSigningStatus `json:"windows"`
+	Linux       LinuxSigningStatus   `json:"linux"`
 	ConfigError string               `json:"configError,omitempty"`
 }
 
-type darwinSigningStatus struct {
+type DarwinSigningStatus struct {
 	HasIdentity     bool     `json:"hasIdentity"`
 	Identity        string   `json:"identity,omitempty"`
 	Identities      []string `json:"identities,omitempty"`
 	HasNotarization bool     `json:"hasNotarization"`
 	TeamID          string   `json:"teamID,omitempty"`
 	ConfigSource    string   `json:"configSource,omitempty"`
-	// RcodesignAvailable reports whether the `rcodesign` tool is installed —
-	// the way to sign macOS apps from a non-macOS host.
-	RcodesignAvailable bool `json:"rcodesignAvailable"`
 }
 
-type windowsSigningStatus struct {
+type WindowsSigningStatus struct {
 	HasCertificate  bool   `json:"hasCertificate"`
 	CertificateType string `json:"certificateType,omitempty"`
 	HasSignTool     bool   `json:"hasSignTool"`
 	TimestampServer string `json:"timestampServer,omitempty"`
 	ConfigSource    string `json:"configSource,omitempty"`
-	// OsslsigncodeAvailable reports whether `osslsigncode` is installed — the
-	// cross-platform way to Authenticode-sign Windows binaries from macOS/Linux.
-	OsslsigncodeAvailable bool `json:"osslsigncodeAvailable"`
 	// OpensslAvailable gates the "generate self-signed certificate" option.
 	OpensslAvailable bool `json:"opensslAvailable"`
 }
 
-type linuxSigningStatus struct {
+type LinuxSigningStatus struct {
 	HasGPGKey    bool         `json:"hasGpgKey"`
 	GPGKeyID     string       `json:"gpgKeyID,omitempty"`
 	GPGAvailable bool         `json:"gpgAvailable"`
-	GPGKeys      []gpgKeyInfo `json:"gpgKeys,omitempty"`
+	GPGKeys      []GPGKeyInfo `json:"gpgKeys,omitempty"`
 	ConfigSource string       `json:"configSource,omitempty"`
 }
 
-type gpgKeyInfo struct {
+type GPGKeyInfo struct {
 	KeyID string `json:"keyID"`
 	UID   string `json:"uid"`
 }
 
-func checkSigningStatus() signingStatusResponse {
+func checkSigningStatus() SigningStatus {
 	globalDefaults, err := LoadGlobalDefaults()
 
-	resp := signingStatusResponse{
+	resp := SigningStatus{
 		Host:    runtime.GOOS,
 		Darwin:  checkDarwinSigningStatus(globalDefaults),
 		Windows: checkWindowsSigningStatus(globalDefaults),
@@ -1879,10 +1620,15 @@ func checkSigningStatus() signingStatusResponse {
 	return resp
 }
 
-func checkDarwinSigningStatus(cfg GlobalDefaults) darwinSigningStatus {
-	status := darwinSigningStatus{}
+func checkDarwinSigningStatus(cfg GlobalDefaults) DarwinSigningStatus {
+	status := DarwinSigningStatus{}
 
-	if cfg.Signing.Darwin.Identity != "" {
+	if cfg.Signing.Darwin.P12Path != "" {
+		status.HasIdentity = true
+		status.Identity = "Exported PKCS#12 certificate"
+		status.TeamID = cfg.Signing.Darwin.TeamID
+		status.ConfigSource = "defaults.yaml"
+	} else if cfg.Signing.Darwin.Identity != "" {
 		status.HasIdentity = true
 		status.Identity = cfg.Signing.Darwin.Identity
 		status.TeamID = cfg.Signing.Darwin.TeamID
@@ -1903,13 +1649,11 @@ func checkDarwinSigningStatus(cfg GlobalDefaults) darwinSigningStatus {
 		}
 	}
 
-	status.RcodesignAvailable = toolAvailable("rcodesign")
-
 	return status
 }
 
-func checkWindowsSigningStatus(cfg GlobalDefaults) windowsSigningStatus {
-	status := windowsSigningStatus{}
+func checkWindowsSigningStatus(cfg GlobalDefaults) WindowsSigningStatus {
+	status := WindowsSigningStatus{}
 
 	if cfg.Signing.Windows.CertificatePath != "" {
 		status.HasCertificate = true
@@ -1935,14 +1679,13 @@ func checkWindowsSigningStatus(cfg GlobalDefaults) windowsSigningStatus {
 		status.HasSignTool = err == nil
 	}
 
-	status.OsslsigncodeAvailable = toolAvailable("osslsigncode")
 	status.OpensslAvailable = toolAvailable("openssl")
 
 	return status
 }
 
-func checkLinuxSigningStatus(cfg GlobalDefaults) linuxSigningStatus {
-	status := linuxSigningStatus{}
+func checkLinuxSigningStatus(cfg GlobalDefaults) LinuxSigningStatus {
+	status := LinuxSigningStatus{}
 
 	status.GPGAvailable = gpgBinary() != ""
 	status.GPGKeys = listGPGSecretKeys()
@@ -1982,7 +1725,7 @@ func gpgBinary() string {
 
 // listGPGSecretKeys returns the secret keys available to gpg, parsed from the
 // stable --with-colons machine format (works identically on macOS/Linux/Windows).
-func listGPGSecretKeys() []gpgKeyInfo {
+func listGPGSecretKeys() []GPGKeyInfo {
 	gpg := gpgBinary()
 	if gpg == "" {
 		return nil
@@ -1998,9 +1741,9 @@ func listGPGSecretKeys() []gpgKeyInfo {
 
 // parseGPGSecretKeys parses `gpg --list-secret-keys --with-colons` output. Split
 // out as a pure function so it can be tested without gpg installed.
-func parseGPGSecretKeys(output []byte) []gpgKeyInfo {
-	var keys []gpgKeyInfo
-	var current *gpgKeyInfo
+func parseGPGSecretKeys(output []byte) []GPGKeyInfo {
+	var keys []GPGKeyInfo
+	var current *GPGKeyInfo
 	for _, line := range strings.Split(string(output), "\n") {
 		fields := strings.Split(line, ":")
 		if len(fields) == 0 {
@@ -2011,7 +1754,7 @@ func parseGPGSecretKeys(output []byte) []gpgKeyInfo {
 			// Field 5 (index 4) is the long key ID. Start a new key; its UID
 			// arrives on the following uid record.
 			if len(fields) > 4 && fields[4] != "" {
-				keys = append(keys, gpgKeyInfo{KeyID: fields[4]})
+				keys = append(keys, GPGKeyInfo{KeyID: fields[4]})
 				current = &keys[len(keys)-1]
 			}
 		case "uid":

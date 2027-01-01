@@ -1,0 +1,38 @@
+{
+  "borderSizes": {
+    "Left": 0,
+    "Right": 0,
+    "Top": 0,
+    "Bottom": 0
+  },
+  "bounds": {
+    "X": 0,
+    "Y": 0,
+    "Width": 0,
+    "Height": 0
+  },
+  "height": 0,
+  "isFocused": false,
+  "isFullscreen": false,
+  "isIgnoreMouseEvents": false,
+  "isMaximised": false,
+  "isMinimised": false,
+  "isNormal": true,
+  "isVisible": false,
+  "nativeWindowIsNil": true,
+  "physicalBounds": {
+    "X": 0,
+    "Y": 0,
+    "Width": 0,
+    "Height": 0
+  },
+  "position": "0 0",
+  "print": "print not available in server mode",
+  "relativePosition": "0 0",
+  "screen": "<nil> screens not available in server mode",
+  "size": "0 0",
+  "startDrag": "drag not available in server mode",
+  "startResize": "resize not available in server mode",
+  "width": 0,
+  "zoom": 1
+}

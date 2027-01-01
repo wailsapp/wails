@@ -78,6 +78,19 @@ type updaterWindowHandle struct {
 
 func (h *updaterWindowHandle) Show()  { h.win.Show() }
 func (h *updaterWindowHandle) Close() { h.win.Close() }
+
+// BringToFront puts the window in front of the others, and returns false if it has been
+// closed. The user can close it at any time, so both happen on the thread that does it.
+func (h *updaterWindowHandle) BringToFront() (open bool) {
+	InvokeSync(func() {
+		if open = !h.win.isDestroyed(); open {
+			h.win.UnMinimise()
+			h.win.Show()
+			h.win.Focus()
+		}
+	})
+	return open
+}
 func (h *updaterWindowHandle) EmitEvent(name string, data ...any) bool {
 	return h.win.EmitEvent(name, data...)
 }
