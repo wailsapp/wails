@@ -299,6 +299,16 @@ func machineForArch(arch string) elf.Machine {
 	return elf.EM_X86_64
 }
 
+// ToolCacheDir is where downloaded AppImage tools are kept, shared by every project
+// of the user. Without a user cache directory it is fallback.
+func ToolCacheDir(fallback string) string {
+	cache, err := os.UserCacheDir()
+	if err != nil || cache == "" {
+		return fallback
+	}
+	return filepath.Join(cache, "wails", "tools", "appimage")
+}
+
 // PrepareTools resolves and downloads the external tools before action identity is calculated.
 func (options Options) PrepareTools(ctx context.Context) (Tools, error) {
 	tools := options.Tools
