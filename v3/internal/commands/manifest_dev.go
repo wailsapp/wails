@@ -545,6 +545,9 @@ func endsWithAngularServer(script string) bool {
 	script = strings.NewReplacer(">&", ">_", "&>", "_>").Replace(script)
 	fields := strings.Fields(script[strings.LastIndexAny(script, "&|;")+1:])
 	for i, field := range fields {
+		if strings.Contains(field, "=") {
+			continue // an environment setting, or an option with a value
+		}
 		name := scriptCommandName(field)
 		if name == "ng" || name == "ng.cmd" || name == "ng.js" {
 			return i+1 < len(fields) && containsString([]string{"serve", "dev", "s"}, strings.Trim(fields[i+1], `"'`))
@@ -553,7 +556,7 @@ func endsWithAngularServer(script string) bool {
 		if name == "npm" && !containsString(fields[i:], "--") {
 			return false // npm exec takes the flags itself without a --
 		}
-		if !strings.Contains(field, "=") && !strings.HasPrefix(field, "-") && !containsString(angularLaunchers, name) {
+		if !strings.HasPrefix(field, "-") && !containsString(angularLaunchers, name) {
 			return false
 		}
 	}
@@ -562,7 +565,7 @@ func endsWithAngularServer(script string) bool {
 
 var (
 	quotedText       = regexp.MustCompile(`"[^"]*"|'[^']*'`)
-	angularLaunchers = []string{"cross-env", "node", "npm", "npx", "pnpm", "yarn", "bun", "bunx", "exec", "dlx", "x"}
+	angularLaunchers = []string{"cross-env", "node", "npm", "npx", "pnpm", "yarn", "bun", "bunx", "exec", "dlx", "run", "x"}
 )
 
 func scriptCommandName(field string) string {
