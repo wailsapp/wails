@@ -198,6 +198,11 @@ func generateAppImage(options *GenerateAppImageOptions) error {
 
 	// Run linuxdeploy to bundle the application
 	s.CD(options.BuildDir)
+	// linuxdeploy discovers plugins beside its binary or on PATH, not in cwd,
+	// and it is kept in the tool cache, away from the plugin.
+	previousPath := os.Getenv("PATH")
+	s.SETENV("PATH", options.BuildDir+string(os.PathListSeparator)+previousPath)
+	defer os.Setenv("PATH", previousPath)
 
 	// Quote the executable and --appdir args so `s.EXEC`'s shlex split
 	// keeps them as single tokens when the user-supplied paths contain
