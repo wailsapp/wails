@@ -1,13 +1,8 @@
----
-title: "WebAssembly Build"
-description: "Run Wails applications in a web page without a server"
-slug: "guides/wasm-build"
-sourcePath: "guides/wasm-build.md"
----
+# WebAssembly build
 
 Compiled with `GOOS=js GOARCH=wasm`, a Wails application runs inside a web page. The Go code, its services and events work as on the desktop, and any static web host can serve the result. This is experimental.
 
-To run Go on a server and open the application in browsers, see [Server Build](/guides/server-build/).
+To run Go on a server and open the application in browsers, see [Server Build](https://v3.wails.io/guides/server-build/).
 
 ## Build
 
@@ -47,7 +42,7 @@ The frontend can call Go right away. Calls wait until the application has starte
 
 Events wait until the scripts of the page have loaded. Listeners that are added later miss earlier events. That includes those that a module adds after a top-level `await`, so add listeners first.
 
-`v3/examples/wasm` is a complete application for the desktop and the web.
+The [example](README.md) in this directory is a complete application for the desktop and the web.
 
 ## Code for one platform
 

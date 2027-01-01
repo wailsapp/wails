@@ -14,3 +14,5 @@ makes a smaller module.
 
 `store.go` shows how to replace a module that a browser does not have: the application
 uses an interface, and `store_js.go` and `store_native.go` implement it.
+
+[GUIDE.md](GUIDE.md) explains how to build your own application for the web, and the limits.
