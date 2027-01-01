@@ -1061,6 +1061,30 @@ void clipboard_free_text(char *text) {
 // Window position (X11 only)
 // ============================================================================
 
+#ifdef GDK_WINDOWING_X11
+// root_cardinals reads a CARDINAL list from the X11 root window. The caller frees
+// what it returns with XFree; NULL means the property is missing or malformed.
+static long *root_cardinals(Display *display, const char *name, unsigned long *count) {
+    Atom property = wails_XInternAtom(display, name, True);
+    if (property == None) return NULL;
+
+    Atom type = None;
+    int format = 0;
+    unsigned long after = 0;
+    unsigned char *data = NULL;
+    if (wails_XGetWindowProperty(display, DefaultRootWindow(display), property,
+                                 0, 4096, False, XA_CARDINAL,
+                                 &type, &format, count, &after, &data) != Success || data == NULL) {
+        return NULL;
+    }
+    if (type != XA_CARDINAL || format != 32 || *count == 0) {
+        wails_XFree(data);
+        return NULL;
+    }
+    return (long *)data;
+}
+#endif
+
 // screen_work_area reports the desktop area left free by panels and docks.
 // GTK4 removed gdk_monitor_get_workarea and Wayland has no protocol for it, so
 // Screen.WorkArea is the whole monitor on this backend and anything positioning
@@ -1071,10 +1095,13 @@ void clipboard_free_text(char *text) {
 // — including from a Wayland app, whose process already has libX11 mapped
 // because GTK links both backends. Returns FALSE when there is no X display at
 // all, leaving the caller on the full monitor as before.
-gboolean screen_work_area(int *x, int *y, int *width, int *height) {
+//
+// The area is in X11 pixels. root_width is the width of the root window in the
+// same pixels, or 0 if GTK itself is on X11, where the monitor's scale applies.
+gboolean screen_work_area(int *x, int *y, int *width, int *height, int *root_width) {
 #ifdef GDK_WINDOWING_X11
     resolve_x11_funcs();
-    if (wails_XOpenDisplay == NULL || wails_XGetWindowProperty == NULL ||
+    if (wails_XOpenDisplay == NULL || wails_XGetWindowProperty == NULL || wails_XFree == NULL ||
         wails_XInternAtom == NULL || wails_XCloseDisplay == NULL) {
         return FALSE;
     }
@@ -1083,34 +1110,31 @@ gboolean screen_work_area(int *x, int *y, int *width, int *height) {
     if (display == NULL) return FALSE;
 
     gboolean ok = FALSE;
-    Atom property = wails_XInternAtom(display, "_NET_WORKAREA", True);
-    if (property != None) {
-        Atom type = None;
-        int format = 0;
-        unsigned long items = 0, after = 0;
-        unsigned char *data = NULL;
-
-        // Only the first desktop's rectangle is read: a per-desktop work area
-        // is a concept no other platform here has.
-        if (wails_XGetWindowProperty(display, DefaultRootWindow(display), property,
-                                     0, 4, False, XA_CARDINAL,
-                                     &type, &format, &items, &after, &data) == Success) {
-            if (data != NULL && items >= 4 && format == 32) {
-                long *area = (long *)data;
-                *x = (int)area[0];
-                *y = (int)area[1];
-                *width = (int)area[2];
-                *height = (int)area[3];
-                ok = *width > 0 && *height > 0;
-            }
-            if (data != NULL && wails_XFree != NULL) wails_XFree(data);
+    unsigned long count = 0;
+    long *areas = root_cardinals(display, "_NET_WORKAREA", &count);
+    if (areas != NULL) {
+        // There is one rectangle for each virtual desktop.
+        unsigned long first = 0, desktops = 0;
+        long *desktop = root_cardinals(display, "_NET_CURRENT_DESKTOP", &desktops);
+        if (desktop != NULL) {
+            if (desktop[0] >= 0 && (unsigned long)desktop[0] < count / 4) first = desktop[0] * 4;
+            wails_XFree(desktop);
         }
+        if (count >= 4) {
+            *x = (int)areas[first];
+            *y = (int)areas[first + 1];
+            *width = (int)areas[first + 2];
+            *height = (int)areas[first + 3];
+            *root_width = GDK_IS_X11_DISPLAY(gdk_display_get_default()) ? 0 : DisplayWidth(display, DefaultScreen(display));
+            ok = *width > 0 && *height > 0;
+        }
+        wails_XFree(areas);
     }
 
     wails_XCloseDisplay(display);
     return ok;
 #else
-    (void)x; (void)y; (void)width; (void)height;
+    (void)x; (void)y; (void)width; (void)height; (void)root_width;
     return FALSE;
 #endif
 }

@@ -134,13 +134,16 @@ func windowX11Frame(window pointer) (width, height, frameWidth, frameHeight int,
 	return width, height, frameWidth, frameHeight, workArea, true
 }
 
-// screenWorkArea returns the area panels and docks leave free, and whether it could be
-// determined at all. It is the port of screen_work_area in linux_cgo.c, which says why
-// the X11 root window is asked, also from a Wayland app.
-func screenWorkArea() (x, y, width, height int, ok bool) {
+// screenWorkArea returns the area panels and docks leave free, in X11 pixels, and
+// whether it could be determined at all. rootWidth is the width of the X11 root window,
+// or 0 if the scale of the monitor applies.
+//
+// It is the port of screen_work_area in linux_cgo.c, which says why the X11 root window
+// is asked, also from a Wayland app.
+func screenWorkArea() (area Rect, rootWidth int, ok bool) {
 	resolveX11Funcs()
-	if xOpenDisplay == nil || xCloseDisplay == nil || xDefaultRootWindow == nil ||
-		xInternAtom == nil || xGetWindowProperty == nil || xFree == nil {
+	if xOpenDisplay == nil || xCloseDisplay == nil || xDefaultRootWindow == nil || xDefaultScreen == nil ||
+		xDisplayWidth == nil || xInternAtom == nil || xGetWindowProperty == nil || xFree == nil {
 		return
 	}
 	xdisplay := xOpenDisplay(0)
@@ -148,24 +151,41 @@ func screenWorkArea() (x, y, width, height int, ok bool) {
 		return
 	}
 	defer xCloseDisplay(xdisplay)
-	property := xInternAtom(xdisplay, "_NET_WORKAREA", 1)
-	if property == 0 {
+
+	areas := rootCardinals(xdisplay, "_NET_WORKAREA")
+	if len(areas) < 4 {
 		return
+	}
+	// There is one rectangle for each virtual desktop.
+	if desktop := rootCardinals(xdisplay, "_NET_CURRENT_DESKTOP"); len(desktop) > 0 && desktop[0] >= 0 && desktop[0] < int64(len(areas)/4) {
+		areas = areas[desktop[0]*4:]
+	}
+	if !isX11Display(gdk_display_get_default()) {
+		rootWidth = int(xDisplayWidth(xdisplay, xDefaultScreen(xdisplay)))
+	}
+	area = Rect{X: int(areas[0]), Y: int(areas[1]), Width: int(areas[2]), Height: int(areas[3])}
+	return area, rootWidth, area.Width > 0 && area.Height > 0
+}
+
+// rootCardinals reads a CARDINAL list from the X11 root window. It is empty if the
+// property is missing or malformed.
+func rootCardinals(xdisplay uintptr, name string) []int64 {
+	property := xInternAtom(xdisplay, name, 1)
+	if property == 0 {
+		return nil
 	}
 	var kind, data uintptr
 	var format int32
 	var count, remaining uint64
-	if xGetWindowProperty(xdisplay, xDefaultRootWindow(xdisplay), property, 0, 4, 0, xaCardinal, &kind, &format, &count, &remaining, &data) != 0 || data == 0 {
-		return
+	if xGetWindowProperty(xdisplay, xDefaultRootWindow(xdisplay), property, 0, 4096, 0, xaCardinal, &kind, &format, &count, &remaining, &data) != 0 || data == 0 {
+		return nil
 	}
 	defer xFree(data)
-	if format != 32 || count < 4 {
-		return
+	if kind != xaCardinal || format != 32 {
+		return nil
 	}
-	// Xlib gives a 32-bit property as longs. Only the first desktop's are read.
-	area := unsafe.Slice((*int64)(*(*unsafe.Pointer)(unsafe.Pointer(&data))), 4)
-	x, y, width, height = int(area[0]), int(area[1]), int(area[2]), int(area[3])
-	return x, y, width, height, width > 0 && height > 0
+	// Xlib gives a 32-bit property as longs.
+	return append([]int64(nil), unsafe.Slice((*int64)(*(*unsafe.Pointer)(unsafe.Pointer(&data))), int(count))...)
 }
 
 // A window manager frames a window a moment after GDK calls it mapped, and GDK has no

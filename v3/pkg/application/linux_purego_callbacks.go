@@ -1620,6 +1620,8 @@ var (
 	xDefaultRootWindow    func(uintptr) uintptr
 	xOpenDisplay          func(uintptr) uintptr
 	xCloseDisplay         func(uintptr) int32
+	xDefaultScreen        func(uintptr) int32
+	xDisplayWidth         func(uintptr, int32) int32
 	gdkX11DisplayType     uint64
 )
 
@@ -1639,6 +1641,8 @@ func resolveX11Funcs() {
 		reg(&xDefaultRootWindow, "XDefaultRootWindow")
 		reg(&xOpenDisplay, "XOpenDisplay")
 		reg(&xCloseDisplay, "XCloseDisplay")
+		reg(&xDefaultScreen, "XDefaultScreen")
+		reg(&xDisplayWidth, "XDisplayWidth")
 		reg(&xGetWindowProperty, "XGetWindowProperty")
 		reg(&xFree, "XFree")
 	})
