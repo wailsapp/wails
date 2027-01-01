@@ -111,9 +111,12 @@ wails3 build -tags server
 
 # Multiple tags
 wails3 build -tags gtk3,customtag
+
+# Experimental CGO-free macOS/Linux backend
+wails3 build -tags purego
 ```
 
-Les balises sont transmises au Taskfile sous la forme `EXTRA_TAGS`.
+Les tags sont transmis au Taskfile sous-jacent sous la forme `EXTRA_TAGS`. Définir `WAILS_PUREGO=1` ajoute le tag `purego` à `build`, `package` et `dev` sans indicateur ; consultez [les builds sans CGO](/experimental/purego/).
 
 @note{type="info"}
 Cela revient à exécuter `wails3 task build`, qui lance la tâche `build` du Taskfile principal du projet. Toutes les variables de la CLI transmises à `build` sont transférées à la tâche sous-jacente. Vous pouvez personnaliser le processus de compilation en modifiant le fichier `Taskfile.yml`.
@@ -132,6 +135,14 @@ Les tâches de création de paquets standard acceptent `ARCH` pour sélectionner
 
 ```bash
 wails3 package ARCH=amd64
+```
+
+| Option | Description | Valeur par défaut |
+|------|-------------|---------|
+| `-tags` | Balises de compilation Go supplémentaires (séparées par des virgules), transmises sous la forme `EXTRA_TAGS` |  |
+
+```bash
+wails3 package -tags purego
 ```
 
 `VERSION` et `OUTPUT` n’ont d’effet que sur un Taskfile personnalisé qui lit explicitement ces variables ; ils ne remplacent ni la version ni le nom de fichier du paquet standard.
@@ -308,13 +319,13 @@ wails3 generate build-assets [flags]
 | --- | --- | --- |
 | `-name` | Nom du projet |  |
 | `-dir` | Répertoire de sortie | `build` |
-| `-silent` | Masquer la sortie | `false` |
+| `-silent` | Supprimer la sortie | `false` |
 | `-company` | Nom de l’entreprise |  |
 | `-productname` | Nom du produit |  |
 | `-description` | Description du produit |  |
 | `-version` | Version du produit |  |
 | `-identifier` | Identifiant du produit | `com.wails.[name]` |
-| `-copyright` | Mention de copyright |  |
+| `-copyright` | Mention de droits d’auteur |  |
 | `-comments` | Commentaires du fichier |  |
 
 ### `generate icons`
@@ -332,10 +343,12 @@ wails3 generate icons [flags]
 | `-input` | Fichier PNG d’entrée | Obligatoire |
 | `-windowsfilename` | Nom du fichier de sortie Windows |  |
 | `-macfilename` | Nom du fichier de sortie macOS |  |
-| `-sizes` | Tailles d’icône (séparées par des virgules) | `256,128,64,48,32,16` |
+| `-sizes` | Tailles d’icône de 1 à 256 pixels (séparées par des virgules ; les zéros sont ignorés) | `256,128,64,48,32,16` |
 | `-example` | Générer une icône d’exemple | `false` |
 | `-iconcomposerinput` | Fichier Icon Composer d’entrée (`.icon`) |  |
 | `-macassetdir` | Répertoire de sortie des ressources Mac (Assets.car + icns) |  |
+
+Au moins une taille non nulle est requise.
 
 #### Icon Composer (macOS)
 
@@ -401,10 +414,11 @@ wails3 generate .desktop [flags]
 
 ### `generate runtime`
 
-Génère la version précompilée du runtime.
+Exporte le runtime précompilé intégré à la CLI sous la forme `runtime.js` (production) et `runtime-debug.js` (débogage). Cette commande fonctionne depuis une CLI installée sans accès à l’arborescence des sources de Wails, y compris pour les compilations effectuées avec `-trimpath`.
 
 ```bash
 wails3 generate runtime
+wails3 generate runtime -d ./runtime-assets
 ```
 
 ### `generate constants`
@@ -482,7 +496,8 @@ Les commandes d’outils fournissent des utilitaires de développement et de dé
 
 ### `tool checkport`
 
-Vérifie si un port est ouvert. Utile pour vérifier si vite est en cours d’exécution.
+Vérifie si un port TCP est ouvert. Utile pour vérifier si Vite est en cours d’exécution.
+Les URL HTTP et HTTPS utilisent les ports 80 et 443, sauf si un port est indiqué explicitement.
 
 ```bash
 wails3 tool checkport [flags]
@@ -492,8 +507,9 @@ wails3 tool checkport [flags]
 
 | Option | Description | Valeur par défaut |
 | --- | --- | --- |
-| `-port` | Port à vérifier | `9245` |
-| `-host` | Hôte à vérifier | `localhost` |
+| `-u` | URL à vérifier |  |
+| `-h` | Hôte à vérifier | `localhost` |
+| `-p` | Port à vérifier (obligatoire sans `-u`) |  |
 
 ### `tool watcher`
 
@@ -513,10 +529,10 @@ wails3 tool watcher [flags]
 
 ### `tool cp`
 
-Copie des fichiers.
+Copie un fichier source vers un fichier de destination. Les fichiers existants sont écrasés et conservent leurs autorisations actuelles. Les nouveaux fichiers utilisent les autorisations du fichier source, sous réserve de l’umask du système sous Unix. Les répertoires parents doivent déjà exister.
 
 ```bash
-wails3 tool cp
+wails3 tool cp SOURCE DESTINATION
 ```
 
 ### `tool buildinfo`
@@ -647,7 +663,23 @@ wails3 tool has-cc
 
 ## Commandes de mise à jour
 
-Les commandes de mise à jour permettent de gérer et d’actualiser les ressources du projet. Toutes utilisent la commande de base : `wails3 update <command>`.
+Les commandes de mise à jour gèrent l’installation de la CLI et les ressources du projet.
+
+### `update`
+
+Met à jour la CLI en cours d’exécution sur place, y compris lorsqu’elle est installée en dehors du répertoire par défaut des binaires Go.
+
+```bash
+wails3 update          # Stay on the installed stable/nightly channel
+wails3 update -nightly # Switch to nightly
+wails3 update -stable  # Switch to stable
+```
+
+Les versions stables utilisent par défaut les mises à jour stables. Les versions comportant un suffixe de préversion (notamment les versions bêta, RC et de développement) utilisent par défaut les mises à jour nightly, qui emploient la dernière étiquette `vX.Y.0-nightly.DATE`. Les deux options de canal ne peuvent pas être combinées. Un changement explicite de canal peut installer une version antérieure ; les mises à jour automatiques ne rétrogradent jamais la version. Si un canal n’est pas disponible, une erreur est renvoyée sans modifier la CLI installée.
+
+Cette commande nécessite Go et un accès en écriture au répertoire d’installation de la CLI. Elle compile un exécutable de remplacement dans un répertoire temporaire situé à côté de l’exécutable, conserve les autorisations, puis remplace l’original. Si elle est lancée par l’intermédiaire d’un lien symbolique, elle met à jour la cible de celui-ci. En cas d’échec de la compilation, l’exécutable d’origine reste intact. Sous Windows, le remplacement commence par renommer l’image en cours d’exécution et restaure celle-ci si l’installation du nouveau binaire échoue ; une sauvegarde verrouillée est supprimée lors d’une mise à jour ultérieure.
+
+Cette opération met à jour l’installation de la CLI. Mettez à jour séparément la dépendance Wails de votre projet lorsque cela est nécessaire. Les sous-commandes `update cli` et `update build-assets` restent disponibles.
 
 ### `update cli`
 
@@ -687,13 +719,13 @@ wails3 update build-assets [flags]
 | --- | --- | --- |
 | `-config` | Chemin du fichier de configuration |  |
 | `-dir` | Répertoire de sortie | `build` |
-| `-silent` | Supprimer la sortie | `false` |
+| `-silent` | Masquer la sortie | `false` |
 | `-company` | Nom de l’entreprise |  |
 | `-productname` | Nom du produit |  |
 | `-description` | Description du produit |  |
 | `-version` | Version du produit |  |
 | `-identifier` | Identifiant du produit |  |
-| `-copyright` | Mention de droits d’auteur |  |
+| `-copyright` | Mention de copyright |  |
 | `-comments` | Commentaires du fichier |  |
 
 ## Commandes utilitaires
@@ -702,7 +734,7 @@ Les commandes utilitaires fournissent des raccourcis pratiques pour les tâches 
 
 ### `docs`
 
-Ouvre la documentation de Wails dans votre navigateur par défaut.
+Ouvre le site de documentation dans votre navigateur par défaut. Cette commande n’accepte aucune option et n’héberge pas la documentation sur votre ordinateur.
 
 ```bash
 wails3 docs

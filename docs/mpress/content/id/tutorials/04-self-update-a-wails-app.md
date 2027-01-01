@@ -17,7 +17,7 @@ Kita akan menggunakan **GitHub Releases** sebagai sumber pemutakhiran karena gra
 
 @note{type="tip" title="Prasyarat"}
 - Go 1.26 atau yang lebih baru
-- CLI `wails3` telah terinstal (`go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0`)
+- CLI `wails3` telah terinstal (`go install github.com/wailsapp/wails/v3/cmd/wails3@latest`)
 - Repositori GitHub tempat Anda dapat mengunggah rilis
 - Pemahaman tentang [tutorial Layanan Kode QR](/tutorials/01-creating-a-service/) akan membantu, tetapi tidak diwajibkan
 
@@ -365,7 +365,7 @@ Kini Anda memiliki aplikasi Wails yang:
 ## Langkah berikutnya
 
 - [Panduan Updater](/guides/updater/) berisi referensi API lengkap, seluruh event, semua opsi konfigurasi, dan mekanisme penggantian dalam mode helper.
-- Lihat [`v3/examples/updater`](https://github.com/wailsapp/wails/tree/v3.0.0/v3/examples/updater) untuk contoh lengkap yang berfungsi dan dapat Anda klona.
+- Lihat [`v3/examples/updater`](https://github.com/wailsapp/wails/tree/v3.0.0/v3/examples/updater) untuk contoh lengkap yang berfungsi dan dapat Anda kloning.
 - Repositori target pengujian [`wailsapp/updater-demo`](https://github.com/wailsapp/updater-demo) menunjukkan tata letak aset rilis yang direkomendasikan.
 
 ## Hal-hal yang perlu diperhatikan dalam produksi

@@ -1,0 +1,11 @@
+size mismatch: invalid MSIX block map entry "a/b"
+unknown file: invalid MSIX block map entry "zz"
+stored with size: stored MSIX block has a compressed size for "a/b"
+bad base64: illegal base64 data at input byte 0
+wrong hash: MSIX payload hash mismatch for "a/b"
+wrong file hash: MSIX whole-file hash mismatch for "a/b"
+zero compressed block: invalid MSIX compressed block size for "c"
+oversized compressed block: invalid MSIX compressed block size for "c"
+short compressed blocks: MSIX compressed blocks do not cover "c"
+omits file: MSIX block map omits "c"
+not sync flushed: <nil>

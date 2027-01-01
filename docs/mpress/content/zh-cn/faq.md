@@ -18,7 +18,7 @@ Wails 是一个使用 Go 和 Web 技术构建桌面应用程序的框架。应�
 | Windows | AMD64 和 ARM64。使用 [WebView2 运行时](https://developer.microsoft.com/microsoft-edge/webview2/)。 |
 | macOS | Intel 需要 10.15 或更高版本（应用程序可以 10.13 或更高版本为目标），Apple Silicon 需要 11.0 或更高版本。支持通用二进制文件。 |
 | Linux | AMD64 和 ARM64。默认技术栈为 GTK4 和 WebKitGTK 6.0（Ubuntu 24.04+、Debian 13+、Fedora 40+ 及类似发行版）。仅提供 WebKit2GTK 4.1 的发行版（例如 Ubuntu 22.04、Debian 12 和 RHEL 9）可通过旧版 `-tags gtk3` 构建获得支持（支持截至 v3.1）。仅提供 WebKit2GTK 4.0 的发行版不受支持。请参阅 [Linux 构建指南](/guides/build/linux/)。 |
-| iOS 和 Android | 实验性支持。请参阅[移动端指南](/guides/mobile/)。 |
+| iOS 和 Android | 自v3.2.0起受支持。请参阅[移动端指南](/guides/mobile/)。 |
 
 还可以使用[服务器构建](/guides/server-build/)，将应用程序作为普通 Web 应用提供。
 
@@ -34,7 +34,7 @@ Wails 是一个使用 Go 和 Web 技术构建桌面应用程序的框架。应�
 
 ### Wails v3 是否已可用于生产环境？
 
-Wails v3.0.0 是面向 Windows、macOS 和 Linux 桌面应用程序的稳定版本。Android 和 iOS 支持仍处于实验阶段，不在稳定桌面版兼容性约定的范围内。请参阅[项目状态页面](/status/)。
+Wails v3.0.0是面向 Windows、macOS 和 Linux 桌面应用的稳定版本。自v3.2.0起支持 Android 和 iOS。请参阅[项目状态页面](/status/)。
 
 ## 开发
 
@@ -187,7 +187,7 @@ wails3 doctor
 
 1. `go mod tidy`
 2. `cd frontend && npm install`（最常见的原因是缺少 `node_modules`）
-3. 更新 CLI：`go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0`
+3. 更新 CLI：`go install github.com/wailsapp/wails/v3/cmd/wails3@latest`
 4. 在 Linux 上，检查 `wails3 doctor` 是否报告缺少 GTK/WebKit 软件包
 
 ### 我的绑定缺失或已过期
@@ -230,11 +230,11 @@ v3带来了多窗口支持、更简洁的基于服务的 API、内置更新程�
 
 ### 如何参与贡献？
 
-请参阅[贡献指南](/contributing/)。随时欢迎提交 bug 修复；新增功能和公共行为变更需通过[WEP（Wails Enhancement Proposal）](https://github.com/wailsapp/wails/blob/v3.0.0/v3/wep/README.md)草案 PR 提出。你可以选择在 Discord 或 GitHub Discussions 上进行非正式讨论。
+请参阅[贡献指南](/contributing/)。随时欢迎提交错误修复；新增功能和公共行为变更需通过 [WEP（Wails 增强提案）](https://github.com/wailsapp/wails/blob/v3.0.0/v3/wep/README.md)草案 PR 提交。在 Discord 或 GitHub Discussions 上进行非正式讨论是可选的。
 
 ### 在哪里可以找到示例？
 
-仓库附带超过60个可运行示例，涵盖窗口、对话框、事件、系统托盘、服务等内容：[v3/examples](https://github.com/wailsapp/wails/tree/v3.0.0/v3/examples)。
+该仓库提供了超过 60 个可运行示例，涵盖窗口、对话框、事件、系统托盘、服务等内容：[v3/examples](https://github.com/wailsapp/wails/tree/v3.0.0/v3/examples)。
 
 ## 还有其他问题？
 

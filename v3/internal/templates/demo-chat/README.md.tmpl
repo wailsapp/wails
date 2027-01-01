@@ -1,0 +1,44 @@
+# {{.ProjectName}}
+
+A chat that answers from a local data source: a bird guide in one JSON file, with no
+account and no network. Ask what a kingfisher eats, which birds live by rivers, or choose
+a bird on the left. Wails draws it with the GPU, with no web frontend.
+
+![The application](docs/preview.png)
+
+## What to look at
+
+- `views/guide.go` is everything that answers. `Answer` is a keyword search over
+  `views/assets/birds.json`. To use a real model, change that method and nothing else.
+- `ask` in `views/chat.go` shows how a slow reply stays out of the way: the action
+  returns, a goroutine does the waiting, and each word is one `Set` on a property the
+  message is bound to.
+- `Conversation` is a `go-element` holding a `ui.MessageScroller`, because messages are
+  different heights and a list's rows are not. The canvas shows a stand-in there.
+- `Post` in `main.go` comes from the view. It runs a function on the UI thread, which
+  is where a widget may be added.
+- `bubble` in `views/chat.go` is a `ui.Card` holding a `ui.Text`: text wraps at the
+  width it is given, so a long message wraps inside the bubble's 78%.
+- `Looking it up` shows and hides through its `motion` key, and each message comes in
+  with a `ui.MotionSpec`.
+- `views/guide_test.go` tests the answers with no window.
+
+## Commands
+
+```sh
+wails3 dev          # run, with a change to views/ shown straight away
+wails3 constructor  # edit the interface
+wails3 build        # the application, in bin/
+wails3 package      # what you hand to someone, in bin/
+```
+
+`AGENTS.md` explains the project to AI agents.
+
+## Editors and plain go commands
+
+`wails3 build` and `wails3 dev` build this project with cgo on macOS and Linux, as a plain
+`go build` does: on Linux that needs a C compiler and the GTK 4 and WebKitGTK 6.0
+development packages, which `wails3 doctor` lists. To build without cgo, set
+`CGO_ENABLED: "0"` on each macOS and Linux target under `targets:` in `wails.yaml`, since phones build with cgo. The settings in `.vscode/`
+and `.zed/` give gopls the experimental `fluidui` tag, so the editor works without those
+packages too. For another editor, give gopls `buildFlags` of `-tags=fluidui`.

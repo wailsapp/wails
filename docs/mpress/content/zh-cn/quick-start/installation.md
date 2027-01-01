@@ -10,7 +10,7 @@ sourcePath: "quick-start/installation.md"
 @note{type="tip" title="简要说明 — 面向有经验的开发者"}
 ```bash
 # Install Go 1.26+, then:
-go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0
+go install github.com/wailsapp/wails/v3/cmd/wails3@latest
 wails3 setup   # Interactive setup wizard (experimental)
 ```
 
@@ -197,7 +197,7 @@ buildInputs = with pkgs; [ webkitgtk_6_0 gtk4 pkg-config gcc ];
 
 ### 安装 Wails CLI
 ```bash
-go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0
+go install github.com/wailsapp/wails/v3/cmd/wails3@latest
 ```
 
 此操作会将`wails3`命令安装到`~/go/bin`（Windows 上则安装到`%USERPROFILE%\go\bin`）。

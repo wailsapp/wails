@@ -17,7 +17,7 @@ Wir verwenden **GitHub Releases** als Updatequelle, da der Dienst kostenlos ist 
 
 @note{type="tip" title="Voraussetzungen"}
 - Go 1.26 oder neuer
-- Installierte `wails3`-CLI (`go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0`)
+- `wails3`-CLI installiert (`go install github.com/wailsapp/wails/v3/cmd/wails3@latest`)
 - Ein GitHub-Repository, in das Sie Releases übertragen können
 - Kenntnisse aus dem Tutorial zum [QR-Code-Dienst](/tutorials/01-creating-a-service/) sind hilfreich, aber nicht erforderlich
 
@@ -365,7 +365,7 @@ Sie haben jetzt eine Wails-App, die:
 ## Nächste Schritte
 
 - Der [Updater-Leitfaden](/guides/updater/) enthält die vollständige API-Referenz, sämtliche Ereignisse und Konfigurationsoptionen sowie die Austauschmechanik des Hilfsmodus.
-- Ein vollständiges, funktionsfähiges Beispiel zum Klonen finden Sie unter [`v3/examples/updater`](https://github.com/wailsapp/wails/tree/v3.0.0/v3/examples/updater).
+- Ein vollständiges, funktionsfähiges Beispiel zum Klonen findest du unter [`v3/examples/updater`](https://github.com/wailsapp/wails/tree/v3.0.0/v3/examples/updater).
 - Das Test-Zielrepository [`wailsapp/updater-demo`](https://github.com/wailsapp/updater-demo) zeigt die empfohlene Struktur der Release-Assets.
 
 ## Wichtige Punkte für den Produktivbetrieb

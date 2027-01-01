@@ -1,0 +1,12 @@
+{
+  "calls": [
+    "app.hide()"
+  ],
+  "reports": [
+    "warning: WebviewWindow #999 not found",
+    "warning: WebviewWindow #999 not found",
+    "warning: WebviewWindow #999 not found",
+    "warning: w 1",
+    "error: e 2"
+  ]
+}

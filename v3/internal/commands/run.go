@@ -85,6 +85,9 @@ func RunApplication(options *RunOptions, args []string) (resultErr error) {
 		if options.Target != "" && options.Target != runtime.GOOS+"/"+runtime.GOARCH {
 			return fmt.Errorf("go run fallback only supports the host target")
 		}
+		if err := refuseGTK3(options.Tags, defaultProjectConfig); err != nil {
+			return err
+		}
 		goArgs := []string{"run"}
 		if options.Tags != "" {
 			goArgs = append(goArgs, "-tags", options.Tags)

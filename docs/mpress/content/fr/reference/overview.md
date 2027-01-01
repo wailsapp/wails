@@ -19,7 +19,7 @@ Utilisez cette section pour consulter les types, méthodes, options et commandes
 - [Runtime frontend](/reference/frontend-runtime/) — API du runtime frontend
 - [Vue d’ensemble des commandes CLI](/reference/cli/) — Commandes regroupées par objectif ; les [options et exemples](/guides/cli/) détaillent chaque commande
 - [Protocole du manifeste de mise à jour](/reference/update-manifest/) — Métadonnées de mise à jour et champs de vérification
-- [API mobile](/guides/mobile/mobile-api/) — API mobiles expérimentales
+- [API mobile](/guides/mobile/mobile-api/) - API mobiles
 
 ## Conventions de l’API
 
@@ -267,7 +267,7 @@ Les API expérimentales sont signalées dans la documentation.
 ### Questions sur les API
 
 1. **Consultez cette référence** — Documentation complète des API
-2. **Consultez les exemples** — [Exemples sur GitHub](https://github.com/wailsapp/wails/tree/v3.0.0/v3/examples)
+2. **Consultez les exemples** - [Exemples GitHub](https://github.com/wailsapp/wails/tree/v3.0.0/v3/examples)
 3. **Effectuez une recherche sur Discord** — [Serveur Discord](https://discord.gg/JDdSxwjhGf)
 4. **Interrogez la communauté** — Canal Discord #help
 
@@ -284,7 +284,7 @@ Vous avez trouvé un bogue ou une incohérence ?
 - [Tutoriels](/tutorials/overview/) — Apprenez en créant de véritables applications
 - [Guides](/guides/architecture/) — Guides axés sur les tâches pour les scénarios courants
 - [Fonctionnalités](/features/windows/basics/) — Documentation détaillée par fonctionnalité
-- [Exemples](https://github.com/wailsapp/wails/tree/v3.0.0/v3/examples) — Exemples de code fonctionnels sur GitHub
+- [Exemples](https://github.com/wailsapp/wails/tree/v3.0.0/v3/examples) - Exemples de code fonctionnel sur GitHub
 
 ---
 

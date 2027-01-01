@@ -44,8 +44,8 @@ func TestSemanticVersion_IsGreaterThan(t *testing.T) {
 
 func TestReleaseShapes(t *testing.T) {
 	cases := []struct {
-		v                       string
-		weekly, hotfix, nightly bool
+		v                            string
+		fortnightly, hotfix, nightly bool
 	}{
 		{"v3.0.0", true, false, false},
 		{"v3.1.0", true, false, false},
@@ -60,15 +60,15 @@ func TestReleaseShapes(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if s.IsWeekly() != c.weekly || s.IsHotfix() != c.hotfix || s.IsNightly() != c.nightly {
-			t.Errorf("%s: weekly=%v hotfix=%v nightly=%v", c.v, s.IsWeekly(), s.IsHotfix(), s.IsNightly())
+		if s.IsFortnightly() != c.fortnightly || s.IsHotfix() != c.hotfix || s.IsNightly() != c.nightly {
+			t.Errorf("%s: fortnightly=%v hotfix=%v nightly=%v", c.v, s.IsFortnightly(), s.IsHotfix(), s.IsNightly())
 		}
 	}
 	// Go @latest simulation: the newest release must beat every nightly of itself and earlier.
 	w, _ := NewSemanticVersion("v3.1.0")
 	n, _ := NewSemanticVersion("v3.1.0-nightly.20261031")
 	if ok, _ := w.IsGreaterThan(n); !ok {
-		t.Error("weekly must sort above its nightlies")
+		t.Error("fortnightly must sort above its nightlies")
 	}
 }
 

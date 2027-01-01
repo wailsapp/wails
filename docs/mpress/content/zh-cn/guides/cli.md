@@ -111,9 +111,12 @@ wails3 build -tags server
 
 # Multiple tags
 wails3 build -tags gtk3,customtag
+
+# Experimental CGO-free macOS/Linux backend
+wails3 build -tags purego
 ```
 
-标签会以`EXTRA_TAGS`的形式转发给底层 Taskfile。
+标签会作为`EXTRA_TAGS`转发到底层 Taskfile。设置`WAILS_PUREGO=1`后，无需使用标志即可将`purego`标签添加到`build`、`package`和`dev`；请参阅[无 CGO 构建](/experimental/purego/)。
 
 @note{type="info"}
 这等同于运行`wails3 task build`，后者会执行项目主 Taskfile 中的`build`任务。传给`build`的所有 CLI 变量都会转发给底层任务。你可以编辑`Taskfile.yml`文件来自定义构建流程。
@@ -132,6 +135,14 @@ wails3 package [CLI variables...]
 
 ```bash
 wails3 package ARCH=amd64
+```
+
+| 标志 | 说明 | 默认值 |
+|------|-------------|---------|
+| `-tags` | 其他 Go 构建标签（以逗号分隔），以`EXTRA_TAGS`的形式传递 |  |
+
+```bash
+wails3 package -tags purego
 ```
 
 `VERSION`和`OUTPUT`仅对显式读取这些变量的自定义 Taskfile 生效；它们不会覆盖标准软件包的版本或文件名。
@@ -332,10 +343,12 @@ wails3 generate icons [flags]
 | `-input` | 输入 PNG 文件 | 必填 |
 | `-windowsfilename` | Windows 输出文件名 |  |
 | `-macfilename` | macOS 输出文件名 |  |
-| `-sizes` | 图标尺寸（以逗号分隔） | `256,128,64,48,32,16` |
+| `-sizes` | 图标尺寸范围为1到256像素（以逗号分隔；忽略零值） | `256,128,64,48,32,16` |
 | `-example` | 生成示例图标 | `false` |
 | `-iconcomposerinput` | 输入 Icon Composer 文件（`.icon`） |  |
 | `-macassetdir` | Mac 资源的输出目录（Assets.car + icns） |  |
+
+至少需要一个非零尺寸。
 
 #### Icon Composer（macOS）
 
@@ -401,10 +414,11 @@ wails3 generate .desktop [flags]
 
 ### `generate runtime`
 
-生成预构建版本的运行时。
+将嵌入 CLI 的预构建运行时导出为`runtime.js`（生产版）和`runtime-debug.js`（调试版）。即使无法访问 Wails 源代码树，也可通过已安装的 CLI 使用此功能，包括使用`-trimpath`生成的构建。
 
 ```bash
 wails3 generate runtime
+wails3 generate runtime -d ./runtime-assets
 ```
 
 ### `generate constants`
@@ -482,7 +496,8 @@ wails3 service init [flags]
 
 ### `tool checkport`
 
-检查端口是否开放。可用于测试 vite 是否正在运行。
+检查 TCP 端口是否开放。可用于测试 Vite 是否正在运行。
+HTTP 和 HTTPS URL 分别使用端口 80 和 443，除非显式指定了端口。
 
 ```bash
 wails3 tool checkport [flags]
@@ -492,8 +507,9 @@ wails3 tool checkport [flags]
 
 | 标志 | 说明 | 默认值 |
 | --- | --- | --- |
-| `-port` | 要检查的端口 | `9245` |
-| `-host` | 要检查的主机 | `localhost` |
+| `-u` | 要检查的 URL |  |
+| `-h` | 要检查的主机 | `localhost` |
+| `-p` | 要检查的端口（未指定`-u`时必填） |  |
 
 ### `tool watcher`
 
@@ -513,10 +529,10 @@ wails3 tool watcher [flags]
 
 ### `tool cp`
 
-复制文件。
+将一个源文件复制到一个目标文件。现有文件会被覆盖并保留其当前权限。新文件使用源文件的权限，但在 Unix 上受系统 umask 限制。父目录必须已存在。
 
 ```bash
-wails3 tool cp
+wails3 tool cp SOURCE DESTINATION
 ```
 
 ### `tool buildinfo`
@@ -647,7 +663,23 @@ wails3 tool has-cc
 
 ## 更新命令
 
-更新命令用于管理和更新项目资源。所有更新命令都使用基础命令：`wails3 update <command>`。
+更新命令用于管理 CLI 安装和项目资源。
+
+### `update`
+
+原地更新当前运行的 CLI，包括安装在默认 Go 二进制文件目录之外的 CLI。
+
+```bash
+wails3 update          # Stay on the installed stable/nightly channel
+wails3 update -nightly # Switch to nightly
+wails3 update -stable  # Switch to stable
+```
+
+稳定版本默认使用稳定通道更新。带有预发布后缀的版本（包括 beta、RC 和 dev 构建）默认使用每日构建通道更新，该通道采用最新的`vX.Y.0-nightly.DATE`标签。不能同时使用这两个通道标志。显式切换通道可能会安装较低版本；自动更新绝不会降级。若所选通道不可用，则会报错，且不会更改已安装的 CLI。
+
+此命令需要 Go，并且需要对 CLI 安装目录具有写入权限。它会在可执行文件旁边的临时目录中构建替代文件，保留原有权限，然后替换原文件。通过符号链接启动时，会更新其目标文件。构建失败不会影响原有可执行文件。在 Windows 上，替换时会先将正在运行的映像重命名并移到一旁；如果新二进制文件安装失败，则会回滚。被锁定的备份会在后续更新时清理。
+
+此操作会更新 CLI 安装。需要时，请另行更新项目的 Wails 依赖项。`update cli`和`update build-assets`子命令仍然可用。
 
 ### `update cli`
 
@@ -702,7 +734,7 @@ wails3 update build-assets [flags]
 
 ### `docs`
 
-在默认浏览器中打开 Wails 文档。
+在默认浏览器中打开文档网站。此命令不接受任何标志，也不会在你的计算机上托管文档。
 
 ```bash
 wails3 docs

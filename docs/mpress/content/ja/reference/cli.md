@@ -32,7 +32,7 @@ wails3 <command> --help
 | `wails3 doctor-ng` | `doctor` の新しい TUI 版です。 |
 | `wails3 version` | CLI のバージョンを出力します。 |
 | `wails3 releasenotes` | 最近のリリースノートを出力します。 |
-| `wails3 docs` | ブラウザーでドキュメントサイトを開きます。 |
+| `wails3 docs` | ブラウザーでドキュメント Web サイトを開きます。 |
 | `wails3 sponsor` | スポンサーページを開きます。 |
 
 ## 生成
@@ -44,7 +44,7 @@ wails3 <command> --help
 | `generate bindings` | Go からフロントエンドへのバインディングを生成します。フラグ: `-d`（出力ディレクトリ）、`-models`、`-index`、`-ts`、`-i`（インターフェイス）、`-b`（バンドル）、`-names`（`Call.ByName` を出力）、`-noevents`、`-noindex`、`-dry`、`-silent`、`-v`、`-clean`（デフォルトは `true`）、`-f`、`-obfuscated`（Garble ビルド用の安定したバインディング ID を含む `wails_obfuscated.gen.go` を生成。[難読化ビルド](/guides/build/obfuscation/)を参照）、`-obfuscated-output`（生成ファイルの配置先ディレクトリ。デフォルトは main パッケージのディレクトリ）。パッケージパターン（例: `./...`）を指定できます。何も指定しない場合は、現在のディレクトリを使用します。 |
 | `generate icons` | ソース PNG を各プラットフォームのアイコン形式に変換します。フラグ: `-input`、`-windowsfilename`、`-macfilename`、`-iconcomposerinput`、`-macassetdir`。 |
 | `generate build-assets` | `build/config.yml` から `build/` ディレクトリの内容（Taskfile スニペット、NSIS ファイル、`Info.plist`、`.desktop` テンプレートなど）を生成します。 |
-| `generate runtime` | webview に配布されるビルド済みの `/wails/runtime.js` を再生成します。 |
+| `generate runtime` | CLI に組み込まれた本番用／デバッグ用の JavaScript バンドルをエクスポートします（`-d` で出力先を指定します）。 |
 | `generate syso` | Windows の `.syso` リソースファイル（アイコン、マニフェスト、バージョン情報）を生成します。 |
 | `generate webview2bootstrapper` | Windows 用の WebView2 ブートストラップインストーラーを生成します。 |
 | `generate constants` | Go のイベント型から JS のイベント名定数を生成します。 |
@@ -54,7 +54,17 @@ wails3 <command> --help
 
 ## 更新
 
-`wails3 update <subcommand>`:
+`wails3 update` は、実行中の CLI をその場で更新します。安定版をインストールしている場合は安定版リリースを維持し、プレリリース版または開発版をインストールしている場合は nightly チャンネルを維持します。Go ツールチェーンと、インストールディレクトリへの書き込み権限が必要です。
+
+| コマンド | 説明 |
+| --- | --- |
+| `update` | 現在の安定版/nightly チャンネルの最新バージョンをインストールします。 |
+| `update -nightly` | 最新の nightly バージョンに切り替えます。 |
+| `update -stable` | 最新の安定版に切り替えます。 |
+
+チャンネル切り替えオプションは相互に排他的です。チャンネルを切り替えると、より古いバージョンがインストールされる場合があります。指定したチャンネルにリリースがない場合、コマンドはエラーを報告します。更新時はシンボリックリンクをたどり、実行権限を維持し、ビルドが成功した場合にのみバイナリを置き換えます。Windows では、置き換え中に実行中のイメージを別の名前に変更します。バックアップは、その後の更新で削除できるようになるまで残る場合があります。
+
+その他の update サブコマンド:
 
 | サブコマンド | 説明 |
 | --- | --- |
@@ -118,4 +128,4 @@ wails3 <command> --help
 
 ---
 
-**ご質問がありますか？** [Discord](https://discord.gg/JDdSxwjhGf) で質問するか、[使用例](https://github.com/wailsapp/wails/tree/v3.0.0/v3/examples)を確認してください。
+**ご質問がありますか？** [Discord](https://discord.gg/JDdSxwjhGf) で質問するか、[サンプル](https://github.com/wailsapp/wails/tree/v3.0.0/v3/examples)を確認してください。

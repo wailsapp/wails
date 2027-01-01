@@ -1,0 +1,38 @@
+
+# System
+
+┌─────────────────┐
+| Name         |  |
+| Version      |  |
+| ID           |  |
+| Branding     |  |
+| Platform     |  |
+| Architecture |  |
+└─────────────────┘
+
+# Build Environment
+
+┌───────────────┐
+| Wails CLI  |  |
+| Go Version |  |
+└───────────────┘
+
+# Dependencies
+
+ INFO  No dependencies found
+
+# Signing
+
+┌────────────────────────────────────────┐
+| macOS Signing   | Not configured       |
+| Windows Signing | Not configured       |
+| Linux Signing   | Not configured (GPG) |
+└────────────────────────────────────────┘
+
+# Checking for issues
+
+ SUCCESS  No issues found
+
+# Diagnosis
+
+ SUCCESS  Your system is ready for Wails development!

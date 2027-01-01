@@ -115,16 +115,16 @@
       "updatedAt": "2026-10-25T21:46:27Z"
     },
     "b0010-cell-01": {
-      "sourceHash": "ee453293ba2b0158fe84d7cea2d0da443a72bf89371269f81d65d8431e1e3aa0",
-      "targetHash": "9521d5330db8620ab80815976d2d3372617419a565e53a0109a86a5deb8000de",
-      "machineHash": "9521d5330db8620ab80815976d2d3372617419a565e53a0109a86a5deb8000de",
-      "machineText": "automatique, quotidienne, uniquement lorsque `UNRELEASED_CHANGELOG.md` contient des éléments",
-      "status": "reviewed",
-      "sourcePreview": "automated, daily, only when `UNRELEASED_CHANGELOG.md` has content",
+      "sourceHash": "7e167ef239e8e3743ebd7e49c732171e2e5d5ccdd5f29b0faf380de15ef8d86e",
+      "targetHash": "8d1b9256b85b8790fe9ae9853e526382e9dd8d3dcedfb3fbb0756c386a71c9e8",
+      "machineHash": "8d1b9256b85b8790fe9ae9853e526382e9dd8d3dcedfb3fbb0756c386a71c9e8",
+      "machineText": "automatisée, quotidienne, uniquement lorsque les PR fusionnées dans la plage de publication testée produisent des notes visibles par les utilisateurs",
+      "status": "machine-translated",
+      "sourcePreview": "automated, daily, only when merged PRs in the tested release range produce user-visible notes",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-11-02T23:47:19Z"
     },
     "b0011-cell-01": {
       "sourceHash": "3ebf4c66f5f26704350b6ea1f1510b59d3f48f2f4323af34a77ff9c7f53c0176",
@@ -151,16 +151,16 @@
       "updatedAt": "2026-10-25T21:46:27Z"
     },
     "b0013-cell-01": {
-      "sourceHash": "2975132481a7a6957cfa95055d04e706f21f1a613f448d0a17463f2eacca4636",
-      "targetHash": "8d6fa011bf641888d180c94e76f9a3569c5cf952ce7f872bd6d40ed9bd6098bc",
-      "machineHash": "8d6fa011bf641888d180c94e76f9a3569c5cf952ce7f872bd6d40ed9bd6098bc",
-      "machineText": "Hebdomadaire",
-      "status": "reviewed",
-      "sourcePreview": "Weekly",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+      "sourceHash": "765265de53adabf84f823bb54f60953cb498b35399ab319ffd6c7c297acd982c",
+      "targetHash": "3f8d956dc16ac92fb19fbd81d27b3ea09cb04cb7fb15f49a907ff4d65c571e67",
+      "machineHash": "3f8d956dc16ac92fb19fbd81d27b3ea09cb04cb7fb15f49a907ff4d65c571e67",
+      "machineText": "Bimensuelle",
+      "status": "machine-translated",
+      "sourcePreview": "Fortnightly",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-12-01T22:47:36Z"
     },
     "b0014-cell-01": {
       "sourceHash": "71b3d6d0a7683ee682a0803c3737a6a1788b8380fc07843712aef318fba085f3",
@@ -170,16 +170,16 @@
       "updatedAt": "2026-10-25T21:46:27Z"
     },
     "b0015-cell-01": {
-      "sourceHash": "ff06af97f18dee33eea7c3551dd1334706c6ba2c6ef7dbf3b81c81e3c9936c44",
-      "targetHash": "de272c8b286cc2e50aee1baacad5c44e03325cb25c01b27204b4cc37644b5289",
-      "machineHash": "de272c8b286cc2e50aee1baacad5c44e03325cb25c01b27204b4cc37644b5289",
-      "machineText": "automatique, le dimanche 20:00, heure d’Australia/Sydney **(jour non confirmé)**",
-      "status": "reviewed",
-      "sourcePreview": "automated, Sunday 20:00 Australia/Sydney **(day unconfirmed)**",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+      "sourceHash": "448b6c4b611c5bd908c58a59eced7bea3c4b5c673f846d6b170adb6d3fab2344",
+      "targetHash": "99fdbd4c8e761468f4263775620a52d738392fc5c9007aab6f6bc132e1fa3c8a",
+      "machineHash": "99fdbd4c8e761468f4263775620a52d738392fc5c9007aab6f6bc132e1fa3c8a",
+      "machineText": "automatisée, un dimanche sur deux, 20:00 Australia/Sydney **(jour non confirmé)**",
+      "status": "machine-translated",
+      "sourcePreview": "automated, every second Sunday 20:00 Australia/Sydney **(day unconfirmed)**",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-12-01T22:47:36Z"
     },
     "b0016-cell-01": {
       "sourceHash": "d8465ac7d30bc22a351f600542f65320f855894be2fb0d8e3b6d93edb620f033",
@@ -311,28 +311,28 @@
       "updatedAt": "2026-10-25T21:46:27Z"
     },
     "b0028-text-01": {
-      "sourceHash": "633595e15fb30bd3179485f3c244260e99a5b22d8c0f2858596f94f2898a2e0e",
-      "targetHash": "257de6e333248b0fbb1be1e055c59665272a8d590fbbffe4220bb007041dabaa",
-      "machineHash": "257de6e333248b0fbb1be1e055c59665272a8d590fbbffe4220bb007041dabaa",
-      "machineText": "`\u003cnext\u003e` correspond à la version mineure qui suit la plus élevée des versions **publiées** v3. Une version nightly est un aperçu de la **prochaine version hebdomadaire** ; sa base est donc le tag de version le plus élevé (les préversions sont ignorées) : après un correctif `v3.1.1`, la version nightly suivante reste `v3.2.0-nightly.*`. Elle doit porter un numéro de version supérieur, car une préversion est classée avant la version finale correspondante : `v3.0.0-nightly.\u003cdate\u003e` serait classée avant `v3.0.0`.",
+      "sourceHash": "184b2b71a6bcc20123e16ae1c2f86ac4af927bd0d3db669292fbc99dd4c43cba",
+      "targetHash": "dfae0b8a1a1881fe1fb22004f1a1ef78656f74e9f818e690cbc97c09b2797ba0",
+      "machineHash": "dfae0b8a1a1881fe1fb22004f1a1ef78656f74e9f818e690cbc97c09b2797ba0",
+      "machineText": "`\u003cnext\u003e` correspond à la version mineure v3 **publiée** la plus élevée, plus un. Une nightly est un aperçu de la **prochaine publication bimensuelle**. C'est pourquoi sa base est le tag de publication le plus élevé (les préversions sont ignorées) : après un correctif `v3.1.1`, la nightly suivante reste `v3.2.0-nightly.*`. Elle doit indiquer une version supérieure, car une préversion est classée avant sa propre version finale : `v3.0.0-nightly.\u003cdate\u003e` serait classée avant `v3.0.0`.",
       "status": "machine-translated",
-      "sourcePreview": "`\u003cnext\u003e` is the highest **released** v3 minor plus one. A nightly is a preview of the **next weekly*…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+      "sourcePreview": "`\u003cnext\u003e` is the highest **released** v3 minor plus one. A nightly is a preview of the **next fortnig…",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-26T09:27:52Z"
+      "updatedAt": "2026-12-01T22:47:36Z"
     },
     "b0029-text-01": {
-      "sourceHash": "41f4f54ec668aee646ae1540f2f9e1fc8bbfc81cd60ec867dba4d9385b2eb01b",
-      "targetHash": "74ac75e8c1834f00c3ec50a4395e02972fa8f8e9501c00f13d835b2a0b8aa62a",
-      "machineHash": "74ac75e8c1834f00c3ec50a4395e02972fa8f8e9501c00f13d835b2a0b8aa62a",
-      "machineText": "**L’incrémentation du numéro mineur ne constitue pas un jalon fonctionnel.** `v3.4.0` désigne « la publication hebdomadaire qui suit `v3.3.0` ». Consultez les notes de publication, et non le numéro de version, pour connaître les changements.",
-      "status": "reviewed",
-      "sourcePreview": "**A minor bump is not a feature milestone.** `v3.4.0` is \"the weekly release after `v3.3.0`\". Read t…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+      "sourceHash": "93256455753f3741fb11c5149397b75c30958424394ec96f854be454493616ed",
+      "targetHash": "6dcb5b75f9e82fdb382cc39afc383576a0f47fe0e2c94b24b4d21141605cdc49",
+      "machineHash": "6dcb5b75f9e82fdb382cc39afc383576a0f47fe0e2c94b24b4d21141605cdc49",
+      "machineText": "**Un incrément de version mineure n'est pas un jalon fonctionnel.** `v3.4.0` signifie « la publication bimensuelle qui suit `v3.3.0` ». Pour savoir ce qui a changé, lisez les notes de version, et non le numéro de version.",
+      "status": "machine-translated",
+      "sourcePreview": "**A minor bump is not a feature milestone.** `v3.4.0` is \"the fortnightly release after `v3.3.0`\". R…",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-12-01T22:47:36Z"
     },
     "b0030-text-01": {
       "sourceHash": "99fd0ac1235433e63f092980436300781484826ae192c704d0ea3c51a5bf7716",
@@ -519,16 +519,16 @@
       "updatedAt": "2026-10-25T21:46:27Z"
     },
     "b0047-cell-01": {
-      "sourceHash": "8850eced986ec360f9b350835a621bcfaf8d5ce779db0110f7b824f05036a705",
-      "targetHash": "4d263fd7d83a3a106aeb3bfea4c5c8bba70a2be919a7e4c499180fbcd914b026",
-      "machineHash": "4d263fd7d83a3a106aeb3bfea4c5c8bba70a2be919a7e4c499180fbcd914b026",
-      "machineText": "publication hebdomadaire",
-      "status": "reviewed",
-      "sourcePreview": "weekly",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+      "sourceHash": "8862a78b141633fca10c06c2f12f941b5f339faa00cb46193bb68e3ef9423783",
+      "targetHash": "ac5db2307c22353a83e92774a3286ac6053a6bb1db68ba5308754aaebcdc7fce",
+      "machineHash": "ac5db2307c22353a83e92774a3286ac6053a6bb1db68ba5308754aaebcdc7fce",
+      "machineText": "version mineure",
+      "status": "machine-translated",
+      "sourcePreview": "minor release",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-12-02T12:45:44Z"
     },
     "b0048-cell-01": {
       "sourceHash": "892d231a0fe6054bcd67607a97ac7ad7178abbaa89a3a916ccac43ef9f23ef4c",
@@ -557,16 +557,16 @@
       "updatedAt": "2026-10-25T21:46:27Z"
     },
     "b0051-cell-01": {
-      "sourceHash": "90854be5f599770183d931827a81e89146bb5f00027674fb420c5bb6c7f5c6aa",
-      "targetHash": "e84f8c7dcc7e8e3f0a1998cd3e24e5dd87fb7fa539fb452b7ff3139d1c1f15b5",
-      "machineHash": "e84f8c7dcc7e8e3f0a1998cd3e24e5dd87fb7fa539fb452b7ff3139d1c1f15b5",
-      "machineText": "version nocturne (aperçu de la prochaine publication hebdomadaire)",
-      "status": "reviewed",
-      "sourcePreview": "nightly (previews the next weekly)",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+      "sourceHash": "5d1e1ee79685d2b5e273934b994611204809c82ebe90dde10ddeaaf2d6425e5a",
+      "targetHash": "e76daeb1ca1289ae84293620ca13addd665d290c8c41c2f3a80bedbee8ff7bcc",
+      "machineHash": "e76daeb1ca1289ae84293620ca13addd665d290c8c41c2f3a80bedbee8ff7bcc",
+      "machineText": "nightly (aperçu de la prochaine publication bimensuelle)",
+      "status": "machine-translated",
+      "sourcePreview": "nightly (previews the next fortnightly release)",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-12-01T22:47:36Z"
     },
     "b0052-cell-01": {
       "sourceHash": "ffa7bdef04b4cb39be1bb7ed9ef73de7cf45741fb678bf1b97e995e32e9d2485",
@@ -621,28 +621,28 @@
       "updatedAt": "2026-10-25T21:46:27Z"
     },
     "b0058-cell-01": {
-      "sourceHash": "8f8e562c998c45d70765b1f94d73e8a8a82e0ed89fadc44ae4599e48a2c84ec7",
-      "targetHash": "c930626a320a15b770f0465b8d4a2e296795420fded953ff98a3b5f5dab1eb77",
-      "machineHash": "c930626a320a15b770f0465b8d4a2e296795420fded953ff98a3b5f5dab1eb77",
-      "machineText": "Dim. 8 nov.",
-      "status": "reviewed",
-      "sourcePreview": "Sun 8 Nov",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+      "sourceHash": "c40a46e00ea8e15d3cc2f257a91c6953531179233abf4b67a31a9be1a6361104",
+      "targetHash": "f735d49083f4459f7e81b58848e324e942c306f83652831ab0db5800876fc6a4",
+      "machineHash": "f735d49083f4459f7e81b58848e324e942c306f83652831ab0db5800876fc6a4",
+      "machineText": "Dim. 6 déc. 20:00, heure de Sydney",
+      "status": "machine-translated",
+      "sourcePreview": "Sun 6 Dec 20:00 Sydney",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-12-02T12:45:44Z"
     },
     "b0059-cell-01": {
-      "sourceHash": "8850eced986ec360f9b350835a621bcfaf8d5ce779db0110f7b824f05036a705",
-      "targetHash": "4d263fd7d83a3a106aeb3bfea4c5c8bba70a2be919a7e4c499180fbcd914b026",
-      "machineHash": "4d263fd7d83a3a106aeb3bfea4c5c8bba70a2be919a7e4c499180fbcd914b026",
-      "machineText": "publication hebdomadaire",
-      "status": "reviewed",
-      "sourcePreview": "weekly",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+      "sourceHash": "f42ad9ed48c3655c8067aea96f67334d32605a6280540f65f3644f7d75338d2f",
+      "targetHash": "bf74eeff068ebdaf5be7dd61f36cdff819885c4599d666faafa0bdfc314a6bc5",
+      "machineHash": "bf74eeff068ebdaf5be7dd61f36cdff819885c4599d666faafa0bdfc314a6bc5",
+      "machineText": "toutes les deux semaines (la première le `FORTNIGHTLY_ANCHOR_SYDNEY`)",
+      "status": "machine-translated",
+      "sourcePreview": "fortnightly (the first, on `FORTNIGHTLY_ANCHOR_SYDNEY`)",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-12-02T12:45:44Z"
     },
     "b0060-cell-01": {
       "sourceHash": "24f192d76682460f62e7c4785e062ba2a5224bfadc19976b60c9c6f53021e091",
@@ -658,19 +658,85 @@
       "sourcePreview": "`v3.2.0`",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0062-text-01": {
-      "sourceHash": "01760152e7fd0401ce2c8bb87bb25e5e87c0bb8ba0ee375aeb15a3c6d6f5b35f",
-      "targetHash": "2c5653b697574a5eb09bf1c9468e306db958396497bd73d98aa9909b751c7674",
-      "machineHash": "2c5653b697574a5eb09bf1c9468e306db958396497bd73d98aa9909b751c7674",
-      "machineText": "Une version hebdomadaire est toujours classée au-dessus de toutes les versions nocturnes portant son propre numéro, et une version nocturne ne devient jamais `@latest`.",
-      "status": "reviewed",
-      "sourcePreview": "A weekly always sorts above every nightly of its own number, and a nightly never becomes `@latest`.",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+    "b0062-cell-01": {
+      "sourceHash": "cc071de4a97a665e0ea1f891411a2567a06a762572f90dd0c9d765a98d494c8a",
+      "targetHash": "1dcc39c37ee77b7f7ff7bb37a9e4c7b7f7697b725a535e8240d0c95068dc9d2f",
+      "machineHash": "1dcc39c37ee77b7f7ff7bb37a9e4c7b7f7697b725a535e8240d0c95068dc9d2f",
+      "machineText": "Dim. 13 déc.",
+      "status": "machine-translated",
+      "sourcePreview": "Sun 13 Dec",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-12-02T12:45:44Z"
     },
-    "b0063-heading-01": {
+    "b0063-cell-01": {
+      "sourceHash": "08c115971bb6683cb0126af0343227ad882a41ab35e826945bd0c6baf02c0b5f",
+      "targetHash": "f9a3f079a5d2f8f6fadcb3af1943d2214d878e858a0bd8c247b6d34daa23a8f7",
+      "machineHash": "f9a3f079a5d2f8f6fadcb3af1943d2214d878e858a0bd8c247b6d34daa23a8f7",
+      "machineText": "semaine intermédiaire : pas de version bimensuelle, les versions nightly continuent",
+      "status": "machine-translated",
+      "sourcePreview": "off-week: no fortnightly release, nightlies continue",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-02T17:09:18Z"
+    },
+    "b0064-cell-01": {
+      "sourceHash": "24f192d76682460f62e7c4785e062ba2a5224bfadc19976b60c9c6f53021e091",
+      "targetHash": "24f192d76682460f62e7c4785e062ba2a5224bfadc19976b60c9c6f53021e091",
+      "status": "protected",
+      "sourcePreview": "`v3.2.0`"
+    },
+    "b0065-cell-01": {
+      "sourceHash": "1cc4e2a22200dd2115b6ea5957847468493fd3eb1fd76bbc908fa203220ab141",
+      "targetHash": "cdd3b9f3c5cf2a4dd551fad8ab3e714a70730f967a37d5955ff9ff530fff1493",
+      "machineHash": "cdd3b9f3c5cf2a4dd551fad8ab3e714a70730f967a37d5955ff9ff530fff1493",
+      "machineText": "Dim. 20 déc. 20:00, heure de Sydney",
+      "status": "machine-translated",
+      "sourcePreview": "Sun 20 Dec 20:00 Sydney",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-02T12:45:44Z"
+    },
+    "b0066-cell-01": {
+      "sourceHash": "6d3f6f278fe972bd2b2e4c2bd5b52c5446fb1466afd81b20665ecf8ae828c9d4",
+      "targetHash": "f59a0970607709d280326af60abf2aa801e95ee426c13af9f04bd00f54eff23d",
+      "machineHash": "f59a0970607709d280326af60abf2aa801e95ee426c13af9f04bd00f54eff23d",
+      "machineText": "bimensuelle",
+      "status": "machine-translated",
+      "sourcePreview": "fortnightly",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-01T22:47:36Z"
+    },
+    "b0067-cell-01": {
+      "sourceHash": "a7924f432de44afca993c121752eb3bdcbec52bf46a7ddfd86d3535a6757936d",
+      "targetHash": "a7924f432de44afca993c121752eb3bdcbec52bf46a7ddfd86d3535a6757936d",
+      "status": "protected",
+      "sourcePreview": "`v3.3.0`"
+    },
+    "b0068-cell-01": {
+      "sourceHash": "a7924f432de44afca993c121752eb3bdcbec52bf46a7ddfd86d3535a6757936d",
+      "targetHash": "a7924f432de44afca993c121752eb3bdcbec52bf46a7ddfd86d3535a6757936d",
+      "status": "protected",
+      "sourcePreview": "`v3.3.0`"
+    },
+    "b0069-text-01": {
+      "sourceHash": "de7695092e736533b26d81dea9371c74c7bdc9653934f4021392859dc83c5be3",
+      "targetHash": "5604bff57ab536afd78fae8da7fb55f1193897483c9ee529302b977edd723b62",
+      "machineHash": "5604bff57ab536afd78fae8da7fb55f1193897483c9ee529302b977edd723b62",
+      "machineText": "Une publication bimensuelle est toujours classée au-dessus de toutes les nightlies portant son numéro, et une nightly ne devient jamais `@latest`.",
+      "status": "machine-translated",
+      "sourcePreview": "A fortnightly release always sorts above every nightly of its own number, and a nightly never become…",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-01T22:47:36Z"
+    },
+    "b0070-heading-01": {
       "sourceHash": "33d28fdf8daae86d5be57acff8a11b0ee477655191daeed86b99528c60f4f7a9",
       "targetHash": "5d091d31c73fd4182cf50c4cca57ee75b90114d69af60ae2825c3b518d5f25ad",
       "machineHash": "5d091d31c73fd4182cf50c4cca57ee75b90114d69af60ae2825c3b518d5f25ad",
@@ -682,7 +748,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0064-cell-01": {
+    "b0071-cell-01": {
       "sourceHash": "cdbf6975e8a35b0d03558be6822dfae166482c24fb86b0433f60e8167f5c91e4",
       "targetHash": "7d9201525b56eb4cd5559ae71601b56f2d0da677667a312b7108a315fce950b2",
       "machineHash": "7d9201525b56eb4cd5559ae71601b56f2d0da677667a312b7108a315fce950b2",
@@ -694,7 +760,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0065-cell-01": {
+    "b0072-cell-01": {
       "sourceHash": "713166971d730f81fcf8b757f2ea239d1a0360d9f74e8f5afe60fba97105879c",
       "targetHash": "1dbc65cced5fabd781da377f611e1f9c4e0db9aca727d70906121447bb010a4a",
       "machineHash": "1dbc65cced5fabd781da377f611e1f9c4e0db9aca727d70906121447bb010a4a",
@@ -706,19 +772,19 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0066-cell-01": {
-      "sourceHash": "f5f63609ba0dfff5eeb9999e4a99d115dccd9b1116ad87f436a32dc4260f7513",
-      "targetHash": "90bc02e95a6a76082e178bbe006cc4c5d8b3434ae8540af7f1ebdee4bb530328",
-      "machineHash": "90bc02e95a6a76082e178bbe006cc4c5d8b3434ae8540af7f1ebdee4bb530328",
-      "machineText": "Publication la plus récente (hebdomadaire ou correctif urgent)",
-      "status": "reviewed",
-      "sourcePreview": "Newest release (weekly or hotfix)",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+    "b0073-cell-01": {
+      "sourceHash": "47441c16f095d289dc285366428b5516b5250c83fec3ca1587a5d996543e9895",
+      "targetHash": "1f8f2d0efd8afffa094ffcc853d32a890af8524e940899ee166f1896d19e85f4",
+      "machineHash": "1f8f2d0efd8afffa094ffcc853d32a890af8524e940899ee166f1896d19e85f4",
+      "machineText": "Publication la plus récente (bimensuelle ou correctif)",
+      "status": "machine-translated",
+      "sourcePreview": "Newest release (fortnightly or hotfix)",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-12-01T22:47:36Z"
     },
-    "b0067-cell-01": {
+    "b0074-cell-01": {
       "sourceHash": "f60eb37c73fc3ebea4b7c7b8c28b701e42759d08ca4f8a6daa3a6a15123cb0a3",
       "targetHash": "60d3707cbac7469d8f81d1aed725f65598b327d6704e79ee2f18dcf5af94f329",
       "machineHash": "60d3707cbac7469d8f81d1aed725f65598b327d6704e79ee2f18dcf5af94f329",
@@ -730,7 +796,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0068-cell-01": {
+    "b0075-cell-01": {
       "sourceHash": "2e965f91452c6e9812fec7354e6d017a49d1c0ecfe16249bbcffb880e13f4584",
       "targetHash": "684f6c6941c1228e0e09658ec5f6a4405f8c3aa6ab2d533b94dc43afe9238577",
       "machineHash": "684f6c6941c1228e0e09658ec5f6a4405f8c3aa6ab2d533b94dc43afe9238577",
@@ -742,7 +808,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0069-cell-01": {
+    "b0076-cell-01": {
       "sourceHash": "ac9bfa055c2150b9d4a4c92407a44fbc208bd7c1a231589ad98a9615a6ac7f81",
       "targetHash": "fcd8e4595c14b0dee545e3021d710894123a032a29a91b1482c27e8836122ea5",
       "machineHash": "4a75240ccec21ab32ab8d1c2f14c61b8e77a8af07079faabadf7b507465e7e6a",
@@ -754,7 +820,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0070-cell-01": {
+    "b0077-cell-01": {
       "sourceHash": "800283e09c8f94824a82d12216a3d2e382e85e531ea4d4f4423c0c68ff0d6efa",
       "targetHash": "e7b308c1ebccb4891fa199854a4fccb91165a677ebd4a93d37900d204b01ac5e",
       "machineHash": "e7b308c1ebccb4891fa199854a4fccb91165a677ebd4a93d37900d204b01ac5e",
@@ -766,7 +832,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0071-cell-01": {
+    "b0078-cell-01": {
       "sourceHash": "2135610476297c84fae3c23b7d53fa0fb152883069e2dff8b79a7cad814e4564",
       "targetHash": "369bd7090e3db1be42b80f1fab077edaab54cf56776b734f3f6f96ff12fd48c2",
       "machineHash": "fcd69659ba1bab14bffcb8a3083725694954f9995b3b84873eaebb5f6f7aed83",
@@ -778,7 +844,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0072-cell-01": {
+    "b0079-cell-01": {
       "sourceHash": "c968f9894c46eb3cf631c109187129f24dd257a1ade296883938c16e1e5e1d37",
       "targetHash": "3d3478058a47c12f3148de468ada1abb40a9eacaa07b5b50d22e31f4adf2aee0",
       "machineHash": "3d3478058a47c12f3148de468ada1abb40a9eacaa07b5b50d22e31f4adf2aee0",
@@ -790,14 +856,14 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0073-cell-01": {
+    "b0080-cell-01": {
       "sourceHash": "b6cb51e89f1d8bc5ff7f76248a3c77913b3f460532845a0b8ef6b810ca63930f",
       "targetHash": "b6cb51e89f1d8bc5ff7f76248a3c77913b3f460532845a0b8ef6b810ca63930f",
       "status": "protected",
       "sourcePreview": "`wails3 update cli -pre`",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0074-cell-01": {
+    "b0081-cell-01": {
       "sourceHash": "67288acc221a41a51956776f39ad4f70f48229a7fedcb7c0ae90f8652d654eb5",
       "targetHash": "7df0f22e0696b7059a907ab588d8787a74418e18d969619d5801968da2007899",
       "machineHash": "7df0f22e0696b7059a907ab588d8787a74418e18d969619d5801968da2007899",
@@ -809,19 +875,19 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0075-cell-01": {
-      "sourceHash": "87c500d31c23a3f5ba530d53d3e23e551ceb799838e0858c23748594f5b3c270",
-      "targetHash": "fd73bfc9e4b84311d07716cb26a7b3973c35723931d0e729b7e0d1147dfb842a",
-      "machineHash": "c8b66574aeeb7e7ff62be759f7527b15fbfc52d6e0ac3c4c35aadbcee68a9643",
-      "machineText": "`@wailsio/runtime` (`latest` = hebdomadaire/correctif urgent, `next` = nocturne)",
-      "status": "reviewed",
-      "sourcePreview": "`@wailsio/runtime` (`latest` = weekly/hotfix, `nightly` = nightly)",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+    "b0082-cell-01": {
+      "sourceHash": "c405df1510f70ace993614f4ff9f086f789760c8ba807c6aa7babff41f8dc93d",
+      "targetHash": "a0c0f512dfc836a2543cea84f08be013fe34544b5b2c56fb537a2dcc66bf67ad",
+      "machineHash": "a0c0f512dfc836a2543cea84f08be013fe34544b5b2c56fb537a2dcc66bf67ad",
+      "machineText": "`@wailsio/runtime` (`latest` = bimensuelle/correctif, `nightly` = nightly)",
+      "status": "machine-translated",
+      "sourcePreview": "`@wailsio/runtime` (`latest` = fortnightly/hotfix, `nightly` = nightly)",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-12-01T22:47:36Z"
     },
-    "b0076-text-01": {
+    "b0083-text-01": {
       "sourceHash": "925546272eccb7dbf3b6918405a66bd7080ea543127084e8e8ee20352cd91ff8",
       "targetHash": "978d01a6b336ae407402e73259eea15620ea183642bdb57e16b7323f7e15c008",
       "machineHash": "978d01a6b336ae407402e73259eea15620ea183642bdb57e16b7323f7e15c008",
@@ -833,7 +899,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0077-heading-01": {
+    "b0084-heading-01": {
       "sourceHash": "2eee037c67fbe81b5c419d833bd1dde6f59246b189cb1f54ca80e1d1ecb51dc5",
       "targetHash": "2eee037c67fbe81b5c419d833bd1dde6f59246b189cb1f54ca80e1d1ecb51dc5",
       "machineHash": "2eee037c67fbe81b5c419d833bd1dde6f59246b189cb1f54ca80e1d1ecb51dc5",
@@ -845,7 +911,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0078-cell-01": {
+    "b0085-cell-01": {
       "sourceHash": "52656e8104eef3fddd3d4546903fa0de93c0625abf47b3dd8130f7705d6a513e",
       "targetHash": "39acf19f1dff905d1e8bf8b8eef994ebed0c885c42657145787e07123418cc02",
       "machineHash": "39acf19f1dff905d1e8bf8b8eef994ebed0c885c42657145787e07123418cc02",
@@ -857,7 +923,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0079-cell-01": {
+    "b0086-cell-01": {
       "sourceHash": "d4e8830a71c73edffe0115b8abad16b0b5cb2e121047c64cd01995203cfad062",
       "targetHash": "7d9201525b56eb4cd5559ae71601b56f2d0da677667a312b7108a315fce950b2",
       "machineHash": "7d9201525b56eb4cd5559ae71601b56f2d0da677667a312b7108a315fce950b2",
@@ -869,14 +935,14 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0080-cell-01": {
+    "b0087-cell-01": {
       "sourceHash": "f178524f8e7154c0d7d53c52ae1e527671936d8d14b65bdb557f859f9e27175d",
       "targetHash": "f178524f8e7154c0d7d53c52ae1e527671936d8d14b65bdb557f859f9e27175d",
       "status": "protected",
       "sourcePreview": "`master`",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0081-cell-01": {
+    "b0088-cell-01": {
       "sourceHash": "b0fe384c97cf0038eb693c9ce6e0dcf149d985f96f7ef38e6671a9664b7b02a3",
       "targetHash": "e1d5a928378d548b229fde037d84409b7d0e20a67c90da3611f338ab12ef59d5",
       "machineHash": "e1d5a928378d548b229fde037d84409b7d0e20a67c90da3611f338ab12ef59d5",
@@ -888,14 +954,14 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0082-cell-01": {
+    "b0089-cell-01": {
       "sourceHash": "0bb4bb9f7fa2036cb11a248130d9ca4c3d3884db7a3dc02d248ce3f234ff111a",
       "targetHash": "0bb4bb9f7fa2036cb11a248130d9ca4c3d3884db7a3dc02d248ce3f234ff111a",
       "status": "protected",
       "sourcePreview": "`releases/**`",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0083-cell-01": {
+    "b0090-cell-01": {
       "sourceHash": "f9356e6cbd737c5be1e9b2f7b5c9e491bc508821359f2dff8fb9a1128c0f6dae",
       "targetHash": "e113487dbca4167a28de2a78c66fd81ca069f8210c154f3cead11fd014a6928f",
       "machineHash": "e113487dbca4167a28de2a78c66fd81ca069f8210c154f3cead11fd014a6928f",
@@ -907,19 +973,19 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0084-text-01": {
-      "sourceHash": "6dfc1cf261621d7776c9c7c4b1aded52deb66289750df3908790e5c54b7922ba",
-      "targetHash": "3ab91733fee0f6dfdad6199ca9e53aa4626ac735073dc284cdffd6a3a80674a0",
-      "machineHash": "3ab91733fee0f6dfdad6199ca9e53aa4626ac735073dc284cdffd6a3a80674a0",
-      "machineText": "Les versions hebdomadaires sont créées depuis `master`, mais **pas depuis son commit de tête** : le workflow sélectionne le commit le plus récent depuis la précédente publication hebdomadaire pour lequel tous les contrôles obligatoires (`v3 Build Results`, `Run Go Tests`, `Bundled runtime matches source`) ont réussi, puis applique le tag exactement à ce commit. Si aucun commit n’est au vert, aucune publication n’a lieu. Les versions nocturnes sont créées depuis `master` et ne produisent qu’un avertissement lorsque HEAD n’est pas au vert.",
-      "status": "reviewed",
-      "sourcePreview": "Weeklies are cut from `master`, but **not from its tip**: the workflow picks the newest commit since…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+    "b0091-text-01": {
+      "sourceHash": "82bdbc3e39b7f20079c0448f20b0facbb7d92ccb965fdbd86d6d7c43d4410505",
+      "targetHash": "8633c822b9c188951ad8d7e5ffe37729c0330e58d3264de7cf1df27736cbb57e",
+      "machineHash": "8633c822b9c188951ad8d7e5ffe37729c0330e58d3264de7cf1df27736cbb57e",
+      "machineText": "Les publications bimensuelles sont produites à partir de `master`, mais **pas à partir de son dernier commit** : le workflow choisit, depuis la publication bimensuelle précédente, le commit le plus récent dont toutes les vérifications requises (`v3 Build Results`, `Run Go Tests`, `Bundled runtime matches source`) ont réussi, et applique un tag exactement à ce commit. Si aucun n'est au vert, rien n'est publié. Les nightlies sont produites à partir de `master` et se contentent d'émettre un avertissement lorsque HEAD n'est pas au vert.",
+      "status": "machine-translated",
+      "sourcePreview": "Fortnightly releases are cut from `master`, but **not from its tip**: the workflow picks the newest …",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-12-01T22:47:36Z"
     },
-    "b0085-heading-01": {
+    "b0092-heading-01": {
       "sourceHash": "148f77a8fdd075079f23737c988d86d23ccbc5bc86340aea8405ae52a85fa8b4",
       "targetHash": "d9dd0ce4e1c5797e049cc07d85c057876c013bd7b6b67784a10e4f45159622b7",
       "machineHash": "d9dd0ce4e1c5797e049cc07d85c057876c013bd7b6b67784a10e4f45159622b7",
@@ -931,31 +997,31 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0086-text-01": {
-      "sourceHash": "e838c68cc47aed2cda32c3e583cef2b42153a393acee17582af7a064526922d3",
-      "targetHash": "bdb783fbf89e127b28c79b3b9a3a1e0ed0716918bccdbb0e5b20d1d92276f8a8",
-      "machineHash": "bdb783fbf89e127b28c79b3b9a3a1e0ed0716918bccdbb0e5b20d1d92276f8a8",
-      "machineText": "Les droits de publication sont réservés au responsable du projet (consultez le document de gouvernance). Les contributeurs ne créent jamais de tag et ne publient jamais ; ils ajoutent des entrées à `v3/UNRELEASED_CHANGELOG.md`.",
-      "status": "reviewed",
+    "b0093-text-01": {
+      "sourceHash": "f63de58a409ea5859195d79ddf41b6c86bb98b4d7d9c46effc39873d6987e12a",
+      "targetHash": "8485566c1096bf18cad6fd6cd5b619d3272899e60d6ec885e51eee5945fe8cc5",
+      "machineHash": "8485566c1096bf18cad6fd6cd5b619d3272899e60d6ec885e51eee5945fe8cc5",
+      "machineText": "Les droits de publication sont réservés au responsable du projet (voir le document de gouvernance). Les contributeurs ne créent jamais de tag et ne publient jamais de version ; ils décrivent les changements visibles par les utilisateurs dans les titres des PR ou dans une section de description `## Release notes`. L’automatisation des publications génère les notes à partir des PR fusionnées dans la plage exacte de commits testée ; `v3/UNRELEASED_CHANGELOG.md` a été supprimé.",
+      "status": "machine-translated",
       "sourcePreview": "Release rights are limited to the project Lead (see the governance document). Contributors never tag…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-11-02T23:47:19Z"
     },
-    "b0087-text-01": {
-      "sourceHash": "387dc819de83611dded717da09e75e41de0e4e00cdc75d3bde2721a7f4c7237e",
-      "targetHash": "2abe0f004966b7a395670d07b0184cd1401ea6fe793f34f399a2cd9cab862a36",
-      "machineHash": "2abe0f004966b7a395670d07b0184cd1401ea6fe793f34f399a2cd9cab862a36",
-      "machineText": "Toutes les opérations s’effectuent depuis **Nightly + Weekly Release v3** (`.github/workflows/nightly-release-v3.yml`) :",
-      "status": "reviewed",
-      "sourcePreview": "Everything runs from **Nightly + Weekly Release v3** (`.github/workflows/nightly-release-v3.yml`):",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+    "b0094-text-01": {
+      "sourceHash": "84d72f1fbad5203cece1217dbdf73c1246dd1fa596ef584c67674094b26d869b",
+      "targetHash": "9df7d78c31baf9849991d30c317919800775e80fa024658969b814c46ec34783",
+      "machineHash": "9df7d78c31baf9849991d30c317919800775e80fa024658969b814c46ec34783",
+      "machineText": "Tout s’exécute depuis **Nightly + Fortnightly Release v3** (`.github/workflows/nightly-release-v3.yml`) :",
+      "status": "machine-translated",
+      "sourcePreview": "Everything runs from **Nightly + Fortnightly Release v3** (`.github/workflows/nightly-release-v3.yml…",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-12-02T10:01:33Z"
     },
-    "b0088-text-01": {
+    "b0095-text-01": {
       "sourceHash": "3fa6c624dfc1ba759d4330a945f1ad00cd96fcce8c0baaf739050304ec274aac",
       "targetHash": "9adf216c88eeddff24e9a89b1868114e982c9ce5dd5ccffb41159d347192e1a0",
       "machineHash": "9adf216c88eeddff24e9a89b1868114e982c9ce5dd5ccffb41159d347192e1a0",
@@ -967,19 +1033,19 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0089-text-01": {
-      "sourceHash": "04248103da4e1c4567affc4460d2f2c5d05cf5678e13b06c6381815f83a3bc67",
-      "targetHash": "e734d56d69af638c08e85697267516ebabed65b59d02e5d5edc557fa0a2ca4e3",
-      "machineHash": "e734d56d69af638c08e85697267516ebabed65b59d02e5d5edc557fa0a2ca4e3",
-      "machineText": "**Version hebdomadaire (automatique)** à 20:00, heure de Sydney. Les tâches cron de GitHub ne prennent en charge que l'heure UTC ; deux tâches cron (09:00 et 10:00 UTC) sont donc planifiées, et une tâche de garde ne poursuit l'exécution que lorsqu'il est 20:00 à Sydney (en tenant compte de l'heure d'été). La version hebdomadaire franchit la porte de validation de la publication, sélectionne le commit réussi le plus récent, incrémente la version mineure, attribue un tag à ce commit sans modifier le journal des modifications, puis met à jour uniquement les champs de version sur `master` (`version.txt` et les versions des packages du runtime), afin de conserver les mises à jour des dépendances et des fichiers de verrouillage fusionnées après le commit sélectionné. npm publie à partir du tag, et non de `master`.",
+    "b0096-text-01": {
+      "sourceHash": "65b3cc43410088a1f71ca5d32cb0227a7f2f8dc2cd3067f08fc35615be700d81",
+      "targetHash": "2db63fc9cfd29fa03b8b8f0adb27c17780fbfb3e06ca82afa13b1b07b364dc70",
+      "machineHash": "2db63fc9cfd29fa03b8b8f0adb27c17780fbfb3e06ca82afa13b1b07b364dc70",
+      "machineText": "**Toutes les deux semaines (automatique)** à 20:00, heure de Sydney, un dimanche sur deux. Le cron de GitHub fonctionne uniquement en UTC et ne peut pas exprimer « une semaine sur deux ». Deux crons (09:00 et 10:00 UTC) s'exécutent donc chaque dimanche, et une tâche de garde ne poursuit que s'il est 20:00 à Sydney (heure d'été prise en compte), un dimanche situé à un nombre entier de quinzaines après le `FORTNIGHTLY_ANCHOR_SYDNEY` (6 décembre 2026). La publication bimensuelle franchit le contrôle de publication, sélectionne le commit vert le plus récent, incrémente la version mineure et pose un tag sur ce commit sans modifier le journal des modifications. Elle met ensuite à jour uniquement les champs de version sur `master` (`version.txt` et les versions des paquets du runtime). Les mises à jour des dépendances et des fichiers de verrouillage fusionnées après le commit sélectionné sont ainsi conservées. npm publie à partir du tag, et non à partir de `master`.",
       "status": "machine-translated",
-      "sourcePreview": "**Weekly (automatic)** at 20:00 Sydney time. GitHub cron is UTC-only, so two crons (09:00 and 10:00 …",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+      "sourcePreview": "**Fortnightly (automatic)** at 20:00 Sydney time, every second Sunday. GitHub cron is UTC-only and c…",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-26T09:27:52Z"
+      "updatedAt": "2026-12-02T09:39:05Z"
     },
-    "b0090-text-01": {
+    "b0097-text-01": {
       "sourceHash": "452d3f1c4b07778fd8cc42a0fe1268c383640b206675adc4fb41e29a04db4c21",
       "targetHash": "863e927f7a6d938a1d73e4fa5fbd16254a68917e4107e22ed14094b3e55b5842",
       "machineHash": "863e927f7a6d938a1d73e4fa5fbd16254a68917e4107e22ed14094b3e55b5842",
@@ -991,7 +1057,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0091-text-01": {
+    "b0098-text-01": {
       "sourceHash": "9ff7a3e081c12666d52ec296f67c3fc916399ecc32f5e95316dd73c91a38145b",
       "targetHash": "980268de88a889225ca4c19bb7a8aacfd3c365431a0543190dfe1ad0d3f266bc",
       "machineHash": "980268de88a889225ca4c19bb7a8aacfd3c365431a0543190dfe1ad0d3f266bc",
@@ -1003,19 +1069,19 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-26T09:27:52Z"
     },
-    "b0092-text-01": {
-      "sourceHash": "bd5629d573c0e5a37ced864179813be4012c065a38275aa72aa106ead15391f9",
-      "targetHash": "1a39adfa9b8f47a5149cd0411b8f239256d1eb91dd0dfb68a3d247dc1eeb1126",
-      "machineHash": "1a39adfa9b8f47a5149cd0411b8f239256d1eb91dd0dfb68a3d247dc1eeb1126",
-      "machineText": "Simulation locale : `cd v3/tasks/release \u0026\u0026 go run release.go --dry-run --channel weekly` ; `go run release.go --print-policy v3.2.0-nightly.20261102` affiche les indicateurs calculés.",
-      "status": "reviewed",
-      "sourcePreview": "Local dry run: `cd v3/tasks/release \u0026\u0026 go run release.go --dry-run --channel weekly`; `go run releas…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+    "b0099-text-01": {
+      "sourceHash": "259eac0761fd65a154fc01137326a296f336613483f6fcb112c03a1433f0926b",
+      "targetHash": "f5e54b15af595b1ce66a8dc5d38b59c1556c3eed6d37af2ea502ddd1d2ac008d",
+      "machineHash": "f5e54b15af595b1ce66a8dc5d38b59c1556c3eed6d37af2ea502ddd1d2ac008d",
+      "machineText": "Exécution à blanc en local : `cd v3/tasks/release \u0026\u0026 go run release.go --dry-run --channel fortnightly` ; `go run release.go --print-policy v3.2.0-nightly.20261102` affiche les options dérivées.",
+      "status": "machine-translated",
+      "sourcePreview": "Local dry run: `cd v3/tasks/release \u0026\u0026 go run release.go --dry-run --channel fortnightly`; `go run r…",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-12-02T10:01:33Z"
     },
-    "b0093-heading-01": {
+    "b0100-heading-01": {
       "sourceHash": "b24f004a8c43c5995a0c37f28d3be26f0dde452c41e0726aee325c5d2535a6c7",
       "targetHash": "0c696365755c700f29370df9c8f754be35c349740975ab195aa4a18ecfaa0967",
       "machineHash": "0c696365755c700f29370df9c8f754be35c349740975ab195aa4a18ecfaa0967",
@@ -1027,7 +1093,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0094-text-01": {
+    "b0101-text-01": {
       "sourceHash": "46cd787deae3d3cb2fb6700efe592d73f3b530a811204fb70a746ae9691c6c35",
       "targetHash": "982ee083455a892a21c02c81a9ee9348f0c9d034bc6166953d53ce0b7364db37",
       "machineHash": "982ee083455a892a21c02c81a9ee9348f0c9d034bc6166953d53ce0b7364db37",
@@ -1039,7 +1105,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0095-text-01": {
+    "b0102-text-01": {
       "sourceHash": "b433b6538f65bd9e6024a7f44c1dd52ef9ae7c9b6b3b3f6a940630236357fed8",
       "targetHash": "897cdfd2cbed9a145f06a55e170e175ae0ddf8ec78b2a9dd30afcdf2f02533db",
       "machineHash": "897cdfd2cbed9a145f06a55e170e175ae0ddf8ec78b2a9dd30afcdf2f02533db",
@@ -1051,7 +1117,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0096-text-01": {
+    "b0103-text-01": {
       "sourceHash": "566fc02588ae918d4e7e3642d45c3a4774e9a90ca851b16b4fc29d63f764a253",
       "targetHash": "030a68946515fb2fa50f3f3a7f00fd2f1e8bb794d83ea6340a3464559a28f27c",
       "machineHash": "030a68946515fb2fa50f3f3a7f00fd2f1e8bb794d83ea6340a3464559a28f27c",
@@ -1063,7 +1129,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0097-heading-01": {
+    "b0104-heading-01": {
       "sourceHash": "7e023a5ff750309e3acf0b318e974eae0f335f79ff6c8d68bbbf62bb884011de",
       "targetHash": "312bb670856155ab46220571216a21b3113566c6a1f822590550d22a9628b946",
       "machineHash": "312bb670856155ab46220571216a21b3113566c6a1f822590550d22a9628b946",
@@ -1075,19 +1141,19 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0098-text-01": {
-      "sourceHash": "3b31d650215218d3313034808ef464f49cafe8a6b0302f2304edb245ec0ae5ce",
-      "targetHash": "317cb1ff8b65d7a2949756e00472441a357d0802e3649b7c963c4371c7b6634b",
-      "machineHash": "317cb1ff8b65d7a2949756e00472441a357d0802e3649b7c963c4371c7b6634b",
-      "machineText": "La publication **hebdomadaire**, jamais la nightly, refuse de créer une balise tant que l’un des éléments suivants existe :",
-      "status": "reviewed",
-      "sourcePreview": "The **weekly** (never the nightly) refuses to tag while any of these exist:",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+    "b0105-text-01": {
+      "sourceHash": "ef4501f629fd4ca3e13ee4af56174b41cfcabff1e20caa292a986ae8d6889912",
+      "targetHash": "04b4d2e122d3e182138ff0a3eeda518b26baebd2648b138619bb68685f4e1d56",
+      "machineHash": "04b4d2e122d3e182138ff0a3eeda518b26baebd2648b138619bb68685f4e1d56",
+      "machineText": "La **publication bimensuelle** (jamais la nightly) refuse d'appliquer un tag tant que l'un des éléments suivants existe :",
+      "status": "machine-translated",
+      "sourcePreview": "The **fortnightly release** (never the nightly) refuses to tag while any of these exist:",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-12-01T22:47:36Z"
     },
-    "b0099-text-01": {
+    "b0106-text-01": {
       "sourceHash": "8f4b33ede29bbcf3adbad39b32938a2a3a4dea86f772a98e6311d2ad56fde43c",
       "targetHash": "298b4ec011568133ea902ad4732abaa18d36f40222bd0737f78c1e46c21b29ed",
       "machineHash": "298b4ec011568133ea902ad4732abaa18d36f40222bd0737f78c1e46c21b29ed",
@@ -1099,31 +1165,31 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0100-text-01": {
-      "sourceHash": "2d51c9acea8818785f62f2da33120781f2ddc1fa52d8c89965315c3ce13331d2",
-      "targetHash": "a335422355423f2d814bb5ac9a3224f93987c811f1fe33180b590b5074edfef9",
-      "machineHash": "a335422355423f2d814bb5ac9a3224f93987c811f1fe33180b590b5074edfef9",
-      "machineText": "des issues ouvertes portant le libellé `regression` et créées depuis la dernière publication hebdomadaire ;",
-      "status": "reviewed",
-      "sourcePreview": "open issues labelled `regression` created since the last weekly;",
+    "b0107-text-01": {
+      "sourceHash": "20fa8abb96feeac33ceab8762c0b328b292a88fca3eda7adab10c0fbbb70af75",
+      "targetHash": "1c3d007e3f08794031d1c021a77c26b882b7c1d3291690566895c9c7f9fd2507",
+      "machineHash": "1c3d007e3f08794031d1c021a77c26b882b7c1d3291690566895c9c7f9fd2507",
+      "machineText": "des tickets ouverts portant le label `regression` et créés depuis la dernière publication bimensuelle ;",
+      "status": "machine-translated",
+      "sourcePreview": "open issues labelled `regression` created since the last fortnightly release;",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-01T22:47:36Z"
+    },
+    "b0108-text-01": {
+      "sourceHash": "62b47b4238afd8b1b2292b0de411636878afd323b81131dd746f989356984979",
+      "targetHash": "9d68e4e085805d7f1c19eff43dc7d7c9d5cabb5494315c2d3a66080610bcf94b",
+      "machineHash": "9d68e4e085805d7f1c19eff43dc7d7c9d5cabb5494315c2d3a66080610bcf94b",
+      "machineText": "les alertes Dependabot ouvertes de gravité critique ou élevée, les alertes d’analyse de code ouvertes de gravité critique ou élevée et toute alerte ouverte d’analyse des secrets, **uniquement pour le code distribué**. Les alertes situées exclusivement sous `v2/internal/staticanalysis/test/` (jeux de données de test pour l’analyse statique), `v3/examples/`, `v2/examples/`, `website/`, `docs/`, `.github/` ou dans tout répertoire `examples/` sont ignorées (`SHIPPED_ALERT_IGNORE` dans `v3/tasks/releasegate/main.go`, **à examiner par le propriétaire**) ;",
+      "status": "machine-translated",
+      "sourcePreview": "open Dependabot alerts of severity critical or high, open code-scanning alerts of critical or high s…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-11-02T23:47:19Z"
     },
-    "b0101-text-01": {
-      "sourceHash": "75197c10b52ce49da77047b51d02252b9af1df684f06c1876a3ce806a7065ff6",
-      "targetHash": "bca260a51af1f3b89b7adf335c7c3e6e5427b8b5ab622e190d047ac97b5c9a7a",
-      "machineHash": "4c9357fedc424256f6844c1e2f7e9497a5cd71c0e1758de66bc5e92e6475e688",
-      "machineText": "des alertes Dependabot ouvertes de gravité critique ou élevée, des alertes d’analyse du code ouvertes de gravité critique ou élevée, ainsi que toute alerte ouverte d’analyse des secrets, **uniquement pour le code distribué**. Les alertes situées exclusivement sous `v3/examples/`, `v2/examples/`, `website/`, `docs/`, `.github/` ou dans tout répertoire `examples/` sont ignorées (`SHIPPED_ALERT_IGNORE` dans `.github/scripts/check-release-blockers.sh`, **à examiner par le responsable**) ;",
-      "status": "reviewed",
-      "sourcePreview": "open Dependabot alerts of severity critical or high, open code-scanning alerts of critical or hig",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
-    },
-    "b0102-text-01": {
+    "b0109-text-01": {
       "sourceHash": "1b385bd81a0263a3996e77d7af193864863b8545051d9ba54afb80eb1eeb1660",
       "targetHash": "65894bc6a4dbce87fddbd018c805d2f3d27cb0bbaeb57bccb5bf6f83e9206c07",
       "machineHash": "65894bc6a4dbce87fddbd018c805d2f3d27cb0bbaeb57bccb5bf6f83e9206c07",
@@ -1135,7 +1201,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0103-text-01": {
+    "b0110-text-01": {
       "sourceHash": "04f729654c2f200141012d7a1d1928866c1f70790a4adc1f6f4d085b42df617a",
       "targetHash": "3a5d85a549b8bb9803f6ff73784d3337ee702c9e4c86edbda6d56186d0ec12b3",
       "machineHash": "3a5d85a549b8bb9803f6ff73784d3337ee702c9e4c86edbda6d56186d0ec12b3",
@@ -1147,31 +1213,31 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-26T09:27:52Z"
     },
-    "b0104-text-01": {
-      "sourceHash": "98e18c6802ce71f96c0c3290fc7948bc857a7be6f5b6fbf481b9782c5cf1d21a",
-      "targetHash": "ab3480674b590bd792a3591ec32cdeaebcd58d535e637911f4c8ca7a10278d7f",
-      "machineHash": "ab3480674b590bd792a3591ec32cdeaebcd58d535e637911f4c8ca7a10278d7f",
-      "machineText": "**Comportement en cas d’échec.** Le point de contrôle échoue en mode **fermé** : si une API d’alertes ou la liste d’autorisation ne peut pas être lue, la publication hebdomadaire s’arrête. En cas d’échec, il ne crée aucune balise, inscrit la liste, liens compris, dans le résumé de la tâche et met à jour un commentaire dans l’unique issue « État de la publication hebdomadaire » lorsque la variable de dépôt `WEEKLY_STATUS_ISSUE` est définie.",
-      "status": "reviewed",
+    "b0111-text-01": {
+      "sourceHash": "1dfb01f94d51229a58d1d5e50d6ddde818011f5ba33778432df7f4e59a2e89ed",
+      "targetHash": "ad9ee674d8e0665440831ed191b722adf04dc6473b551a1b2cd2fa62e65bce32",
+      "machineHash": "ad9ee674d8e0665440831ed191b722adf04dc6473b551a1b2cd2fa62e65bce32",
+      "machineText": "**Comportement en cas d’échec.** Le contrôle de publication échoue en mode **fermé** : si une API d’alertes ou la liste d’autorisation ne peut pas être lue, la publication bimensuelle s’arrête. En cas d’échec, il n’applique aucun tag, écrit la liste (avec les liens) dans le résumé du job et met à jour un commentaire sur l’unique issue « Fortnightly release status » lorsque la variable de dépôt `FORTNIGHTLY_STATUS_ISSUE` est définie.",
+      "status": "machine-translated",
       "sourcePreview": "**Failure behaviour.** The gate fails **closed**: if an alert API or the allowlist cannot be read, t…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-12-02T10:01:33Z"
     },
-    "b0105-text-01": {
-      "sourceHash": "16b367f2cd65e36d1178408f557617c3ada81ee93b0693928d523e9f2745309a",
-      "targetHash": "f13acffe2d00614655e4f16c9a3dbe669dcaabdf156b7deebecae0a799fc485c",
-      "machineHash": "f13acffe2d00614655e4f16c9a3dbe669dcaabdf156b7deebecae0a799fc485c",
-      "machineText": "**Configuration que le responsable doit effectuer sur GitHub** (rien n’est créé automatiquement) : créez les libellés `P0`, `release-blocker` et `regression` ; créez l’issue « État de la publication hebdomadaire » et définissez `WEEKLY_STATUS_ISSUE` sur son numéro ; accordez à `WAILS_REPO_TOKEN` un accès en lecture aux issues, aux pull requests, à l’administration (autorisation des collaborateurs), aux alertes Dependabot, aux alertes d’analyse du code, aux alertes d’analyse des secrets, aux avis de sécurité du dépôt et aux membres de l’organisation, ainsi qu’un accès en écriture aux issues pour le commentaire d’état. La valeur `GITHUB_TOKEN` par défaut ne peut pas lire ces éléments.",
-      "status": "reviewed",
+    "b0112-text-01": {
+      "sourceHash": "411530ac788dfdae656a080cf75098deeee71f193adf5e2932801813bc1e433f",
+      "targetHash": "a6222ff08a046b16a0534f734e7969c49f91bd2911dc08057c0f10def6e84fa3",
+      "machineHash": "a6222ff08a046b16a0534f734e7969c49f91bd2911dc08057c0f10def6e84fa3",
+      "machineText": "**Configuration que le propriétaire doit effectuer sur GitHub** (rien n’est créé automatiquement) : créez les labels `P0`, `release-blocker` et `regression` ; créez l’issue « Fortnightly release status » et définissez `FORTNIGHTLY_STATUS_ISSUE` sur son numéro ; accordez à `WAILS_REPO_TOKEN` l’accès en lecture à Issues, Pull requests, Administration (permission de collaborateur), Dependabot alerts, Code scanning alerts, Secret scanning alerts, Repository security advisories et Members de l’organisation, ainsi que l’accès en écriture à Issues pour le commentaire de statut. Le `GITHUB_TOKEN` par défaut ne peut pas lire ces éléments.",
+      "status": "machine-translated",
       "sourcePreview": "**Setup the owner must do on GitHub** (nothing is created automatically): create the labels `P0`, `r…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-12-02T10:01:33Z"
     },
-    "b0106-text-01": {
+    "b0113-text-01": {
       "sourceHash": "878980c08b1458a91c372c599934d8aa086abf99f4938cb3f22eff846932cc70",
       "targetHash": "d24010dc06ec96950f36d0b0e706aa3ea1097899ca145c98fdd5bebcd83a2a0a",
       "machineHash": "d24010dc06ec96950f36d0b0e706aa3ea1097899ca145c98fdd5bebcd83a2a0a",
@@ -1183,7 +1249,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0107-heading-01": {
+    "b0114-heading-01": {
       "sourceHash": "45ca56d179d4788c55ba9f7653b376d62e7faa738e92259e3d4f6f5c1b554f28",
       "targetHash": "dd7e4032b5cc5469c3d31bbfa56f0cced3e1f97c2d567d2e7e0542f8e8b2cccf",
       "machineHash": "dd7e4032b5cc5469c3d31bbfa56f0cced3e1f97c2d567d2e7e0542f8e8b2cccf",
@@ -1195,7 +1261,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0108-text-01": {
+    "b0115-text-01": {
       "sourceHash": "239d095e3eab3d3240f005d8aea6a63d24238069b666ebe030dcc76354dab0a3",
       "targetHash": "2a385715f96b46b5330d93eeace4fdbfebb92d515e0ae613b959292f8c0bc88c",
       "machineHash": "2a385715f96b46b5330d93eeace4fdbfebb92d515e0ae613b959292f8c0bc88c",
@@ -1207,7 +1273,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0109-text-01": {
+    "b0116-text-01": {
       "sourceHash": "7efc45d3526a6ee61cf87af02f9928a976368c3834994b19febbbe85da3d4d0b",
       "targetHash": "82cd88269857a58ec6d9f44a0c5020d9a17302923827c4a92001db43cf0b4dbb",
       "machineHash": "82cd88269857a58ec6d9f44a0c5020d9a17302923827c4a92001db43cf0b4dbb",
@@ -1220,16 +1286,16 @@
       "updatedAt": "2026-10-25T21:46:27Z"
     },
     "fm-description": {
-      "sourceHash": "25af264441ae167467c3ed6b1843aaa00cd1b70b07ace277837365c080ae0b44",
-      "targetHash": "5621bc6838ecac2b512e6df55b4e6f814124e6d48e013b31c2706a34b8979f50",
-      "machineHash": "5621bc6838ecac2b512e6df55b4e6f814124e6d48e013b31c2706a34b8979f50",
-      "machineText": "Comment Wails v3 versionne ses publications nocturnes et hebdomadaires, comment les responsables les préparent et pourquoi les utilisateurs doivent épingler les versions.",
-      "status": "reviewed",
-      "sourcePreview": "How Wails v3 versions its nightly and weekly releases, how maintainers cut them, and why users shoul…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+      "sourceHash": "5cd801894da216d89384b0ab0c3ff7449a6dac7a2e4d393c470447efadb86256",
+      "targetHash": "2f99931a3d606282f43a07a5bef4b4cab905c42105294ecb4d646a1674849f02",
+      "machineHash": "2f99931a3d606282f43a07a5bef4b4cab905c42105294ecb4d646a1674849f02",
+      "machineText": "Comment Wails v3 numérote ses publications nightly et bimensuelles, comment les mainteneurs les produisent, et pourquoi les utilisateurs devraient épingler les versions.",
+      "status": "machine-translated",
+      "sourcePreview": "How Wails v3 versions its nightly and fortnightly releases, how maintainers cut them, and why users …",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-12-01T22:47:36Z"
     },
     "fm-title": {
       "sourceHash": "ba5dbb45f3a3c74da07e5a493cd1d37b3f7eb17bf1921a9c968540e6fa32d6cd",

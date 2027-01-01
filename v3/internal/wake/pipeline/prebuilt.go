@@ -25,7 +25,7 @@ func planPrebuilt(plan Plan, config manifest.Config, request Request, multiTarge
 		source := filepath.Join(directory, name)
 		if request.TargetOS == "darwin" && name == config.Project.BinaryName && config.Project.Kind != "cli" && config.Project.Kind != "server" {
 			if _, err := os.Lstat(filepath.Join(config.Root, source)); os.IsNotExist(err) {
-				source = filepath.Join(directory, name+".app", "Contents", "MacOS", name)
+				source = filepath.Join(directory, config.Project.BundleName()+".app", "Contents", "MacOS", name)
 			}
 		}
 		source = filepath.ToSlash(source)

@@ -1,0 +1,54 @@
+{
+  "calls": [
+    "dialog:open.show(\"open\", false, [{\"DisplayName\":\"All\",\"Pattern\":\"*\"}])",
+    "dialog:open.show(\"open\", true, [{\"DisplayName\":\"All\",\"Pattern\":\"*\"}])",
+    "dialog:save.show(\"\", \"out\", null)",
+    "dialog:open.show(\"open\", false, [{\"DisplayName\":\"All\",\"Pattern\":\"*\"}])",
+    "dialog:open.show(\"open\", true, [{\"DisplayName\":\"All\",\"Pattern\":\"*\"}])",
+    "dialog:save.show(\"\", \"out\", null)",
+    "dialog:open.show(\"open\", false, [{\"DisplayName\":\"All\",\"Pattern\":\"*\"}])",
+    "dialog:open.show(\"open\", true, [{\"DisplayName\":\"All\",\"Pattern\":\"*\"}])",
+    "dialog:save.show(\"\", \"out\", null)"
+  ],
+  "results": {
+    "openMultiple": {
+      "error": "",
+      "value": [
+        "/a",
+        "/b"
+      ]
+    },
+    "openMultipleCancelled": {
+      "error": "",
+      "value": null
+    },
+    "openMultipleError": {
+      "error": "boom",
+      "value": null
+    },
+    "openSingle": {
+      "error": "",
+      "value": "/a"
+    },
+    "openSingleCancelled": {
+      "error": "",
+      "value": ""
+    },
+    "openSingleError": {
+      "error": "boom",
+      "value": ""
+    },
+    "save": {
+      "error": "",
+      "value": "/a"
+    },
+    "saveCancelled": {
+      "error": "",
+      "value": ""
+    },
+    "saveError": {
+      "error": "boom",
+      "value": ""
+    }
+  }
+}

@@ -218,6 +218,7 @@ func TestManifestHookRejectsSpecialFilesInCachedOutputs(t *testing.T) {
 }
 
 func TestManifestHookContextCannotEscapeThroughWailsSymlink(t *testing.T) {
+	needSymlinks(t)
 	root := t.TempDir()
 	outside := t.TempDir()
 	require.NoError(t, os.Symlink(outside, filepath.Join(root, ".wails")))

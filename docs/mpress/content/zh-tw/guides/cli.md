@@ -111,9 +111,12 @@ wails3 build -tags server
 
 # Multiple tags
 wails3 build -tags gtk3,customtag
+
+# Experimental CGO-free macOS/Linux backend
+wails3 build -tags purego
 ```
 
-標籤會以`EXTRA_TAGS`形式轉送至底層 Taskfile。
+標籤會以`EXTRA_TAGS`的形式轉送至底層 Taskfile。設定`WAILS_PUREGO=1`後，無須使用旗標即可將`purego`標籤新增至`build`、`package`和`dev`；請參閱[無需 CGO 的建置](/experimental/purego/)。
 
 @note{type="info"}
 這相當於執行`wails3 task build`，而該命令會執行專案主要 Taskfile 中的`build`工作。傳給`build`的任何 CLI 變數都會轉送至底層工作。您可以編輯`Taskfile.yml`檔案來自訂建置流程。
@@ -132,6 +135,14 @@ wails3 package [CLI variables...]
 
 ```bash
 wails3 package ARCH=amd64
+```
+
+| 旗標 | 說明 | 預設值 |
+|------|-------------|---------|
+| `-tags` | 其他 Go 建置標籤（以逗號分隔），以`EXTRA_TAGS`轉送 |  |
+
+```bash
+wails3 package -tags purego
 ```
 
 `VERSION`和`OUTPUT`只會影響明確讀取這些變數的自訂 Taskfile；它們不會覆寫內建封裝的版本或檔案名稱。
@@ -332,10 +343,12 @@ wails3 generate icons [flags]
 | `-input` | 輸入 PNG 檔案 | 必填 |
 | `-windowsfilename` | Windows 輸出檔案名稱 |  |
 | `-macfilename` | macOS 輸出檔案名稱 |  |
-| `-sizes` | 圖示尺寸（以逗號分隔） | `256,128,64,48,32,16` |
+| `-sizes` | 圖示大小，從1到256像素（以逗號分隔；忽略零值） | `256,128,64,48,32,16` |
 | `-example` | 產生範例圖示 | `false` |
 | `-iconcomposerinput` | 輸入 Icon Composer 檔案（`.icon`） |  |
 | `-macassetdir` | Mac 資產的輸出目錄（Assets.car + icns） |  |
+
+至少需要一個非零的大小。
 
 #### Icon Composer（macOS）
 
@@ -401,10 +414,11 @@ wails3 generate .desktop [flags]
 
 ### `generate runtime`
 
-產生預先建置的執行階段版本。
+將內嵌於 CLI 的預先建置執行階段匯出為`runtime.js`（正式版）和`runtime-debug.js`（偵錯版）。即使無法存取 Wails 原始碼樹，也能從已安裝的 CLI 使用此功能，包括以`-trimpath`建立的建置。
 
 ```bash
 wails3 generate runtime
+wails3 generate runtime -d ./runtime-assets
 ```
 
 ### `generate constants`
@@ -482,7 +496,8 @@ wails3 service init [flags]
 
 ### `tool checkport`
 
-檢查連接埠是否開放。適合用來測試 vite 是否正在執行。
+檢查 TCP 連接埠是否開放。適合用來測試 Vite 是否正在執行。
+HTTP 和 HTTPS URL 分別使用連接埠 80 和 443，除非明確指定了連接埠。
 
 ```bash
 wails3 tool checkport [flags]
@@ -492,8 +507,9 @@ wails3 tool checkport [flags]
 
 | 旗標 | 說明 | 預設值 |
 | --- | --- | --- |
-| `-port` | 要檢查的連接埠 | `9245` |
-| `-host` | 要檢查的主機 | `localhost` |
+| `-u` | 要檢查的 URL |  |
+| `-h` | 要檢查的主機 | `localhost` |
+| `-p` | 要檢查的連接埠（未使用`-u`時為必填） |  |
 
 ### `tool watcher`
 
@@ -513,10 +529,10 @@ wails3 tool watcher [flags]
 
 ### `tool cp`
 
-複製檔案。
+將一個來源檔案複製到一個目的檔案。現有檔案會被覆寫，並保留其目前的權限。新檔案會使用來源檔案的權限，但在 Unix 上會受系統 umask 限制。上層目錄必須已存在。
 
 ```bash
-wails3 tool cp
+wails3 tool cp SOURCE DESTINATION
 ```
 
 ### `tool buildinfo`
@@ -647,7 +663,23 @@ wails3 tool has-cc
 
 ## 更新命令
 
-更新命令可協助管理及更新專案資產。所有更新命令都使用基礎命令：`wails3 update <command>`。
+更新命令用於管理 CLI 安裝和專案資產。
+
+### `update`
+
+就地更新目前執行的 CLI，包括安裝在預設 Go 二進位檔目錄之外的 CLI。
+
+```bash
+wails3 update          # Stay on the installed stable/nightly channel
+wails3 update -nightly # Switch to nightly
+wails3 update -stable  # Switch to stable
+```
+
+穩定版本預設採用穩定版更新。帶有預發行後綴的版本（包括 beta、RC 和 dev 組建）預設採用 nightly 更新，並使用最新的`vX.Y.0-nightly.DATE`標籤。兩個頻道旗標不能同時使用。明確切換頻道可能會安裝較低版本；自動更新絕不會降級。若指定的頻道無法使用，系統會回報錯誤，且不會變更已安裝的 CLI。
+
+此命令需要 Go，並須具備 CLI 安裝目錄的寫入權限。它會在執行檔旁的暫存目錄中組建替代檔案、保留權限，然後取代原始檔案。若透過符號連結啟動，則會更新其目標。組建失敗時，原始執行檔會保持不變。在 Windows 上，取代程序會先將執行中的映像重新命名並移到一旁；若新二進位檔安裝失敗，則會回復原狀。遭鎖定的備份會由後續更新清除。
+
+這會更新 CLI 安裝。需要時，請另行更新專案的 Wails 相依套件。`update cli`和`update build-assets`子命令仍可使用。
 
 ### `update cli`
 
@@ -702,7 +734,7 @@ wails3 update build-assets [flags]
 
 ### `docs`
 
-在預設瀏覽器中開啟 Wails 文件。
+在預設瀏覽器中開啟文件網站。此命令不接受任何旗標，也不會在您的電腦上提供文件服務。
 
 ```bash
 wails3 docs
@@ -718,7 +750,7 @@ wails3 releasenotes [flags]
 
 #### 旗標
 
-| 旗標 | 說明 | 預設值 |
+| 旗標 | 旗標 | 預設值 |
 | --- | --- | --- |
 | `-v` | 要顯示版本資訊的版本 |  |
 | `-n` | 停用彩色輸出 | `false` |

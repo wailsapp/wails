@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "c9f6632b6ac02c805aa7",
+  "sourceFile": "experimental/constructor/views.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "ja",
+  "segments": {
+    "a0001-alt-01": {
+      "sourceHash": "3a9efa62c2a1f9c91974f8676855835c2b4128433dd48e8e0d162520fcf751e2",
+      "targetHash": "df49615e2157d9746066bff745fb4f0bedc93c706d847cfe4d26b9c31210040b",
+      "machineHash": "df49615e2157d9746066bff745fb4f0bedc93c706d847cfe4d26b9c31210040b",
+      "machineText": "Constructor の Code ステージで開いた preferences.view.json。ビューの JSON と、その横に表示されたプロジェクトのファイル",
+      "status": "machine-translated",
+      "sourcePreview": "preferences.view.json open in Constructor's Code stage: the view's JSON, with the project's files be…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:38:29Z"
+    },
+    "b0001-text-01": {
+      "sourceHash": "91145d93b1d2b98b1751c2a4901483b324c14dc9f4a689b39da7f09303d83d50",
+      "targetHash": "dd7bc252e581998aab80ef3018f6ba110d4e4ea6c687182140871bf14e84fd8d",
+      "machineHash": "dd7bc252e581998aab80ef3018f6ba110d4e4ea6c687182140871bf14e84fd8d",
+      "machineText": "ビューは画面を記述するプレーンファイルです。Go コードと同じウィジェットにコンパイルされ、実行中のアプリケーションは、コンパイルすることなく、保存時にビューを再描画します。このセクションでは、Constructor で作成したプロジェクトを使用します。",
+      "status": "machine-translated",
+      "sourcePreview": "A view is a plain file that describes a screen. It compiles to the same widgets as your Go, and the …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:38:29Z"
+    },
+    "b0002-heading-01": {
+      "sourceHash": "4ba0797e80a7cf918bd2b51d3fb4f27f60fb52781933b0dd1e2683c0dc853a53",
+      "targetHash": "4c43a5a2b717137978226e77462f44980f59538f1205413fb2499b74bc6265d6",
+      "machineHash": "4c43a5a2b717137978226e77462f44980f59538f1205413fb2499b74bc6265d6",
+      "machineText": "プロジェクト内のファイル",
+      "status": "machine-translated",
+      "sourcePreview": "The files in a project",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:38:29Z"
+    },
+    "b0003-text-01": {
+      "sourceHash": "96bac971c87402619ab6aa55ccb82bd97e49f42a043930b648c4eef4a0c2b931",
+      "targetHash": "8fd36dd529d726e67d5328a6d72ffffefa60f3ae841bb0ae5287ea311b1f8eea",
+      "machineHash": "8fd36dd529d726e67d5328a6d72ffffefa60f3ae841bb0ae5287ea311b1f8eea",
+      "machineText": "プロジェクトの中を見てみましょう。作業するファイルは次のとおりです。",
+      "status": "machine-translated",
+      "sourcePreview": "Have a look around the project. These are the files you will work with:",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:38:29Z"
+    },
+    "b0004-cell-01": {
+      "sourceHash": "50009ce1da4d15e1c4a04024df691eed5f0d598e2c4c67092f205366d0adf99e",
+      "targetHash": "2b39ec3da17eef3982b84bc544c1ee0010438b9f7480914d7382fad80c8504d1",
+      "machineHash": "2b39ec3da17eef3982b84bc544c1ee0010438b9f7480914d7382fad80c8504d1",
+      "machineText": "ファイル",
+      "status": "machine-translated",
+      "sourcePreview": "File",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:38:29Z"
+    },
+    "b0005-cell-01": {
+      "sourceHash": "1f36becc3aa7c8a8893bc0688d52b8bef91dae5528528706003bc4f45e409f96",
+      "targetHash": "58bf2c953caf947d6223e1258b963e5f9f64697aa571bdbbe2bbc2bf2a8e9c82",
+      "machineHash": "58bf2c953caf947d6223e1258b963e5f9f64697aa571bdbbe2bbc2bf2a8e9c82",
+      "machineText": "役割",
+      "status": "machine-translated",
+      "sourcePreview": "What it is",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:38:29Z"
+    },
+    "b0006-cell-01": {
+      "sourceHash": "c63c94799cb13e3ff1c988ab479a712f663cd8b8ea6d071b0d67978fe0983223",
+      "targetHash": "c63c94799cb13e3ff1c988ab479a712f663cd8b8ea6d071b0d67978fe0983223",
+      "status": "protected",
+      "sourcePreview": "`views/preferences.view.json`"
+    },
+    "b0007-cell-01": {
+      "sourceHash": "8a92b2601fb0c3adbcfff3279211f9004a0b62010b822d589da71d3eaf4b89ac",
+      "targetHash": "7aebfc816616e69905263e62b16ef4d6228eaf2785017c52895dcc2d5c2d1606",
+      "machineHash": "7aebfc816616e69905263e62b16ef4d6228eaf2785017c52895dcc2d5c2d1606",
+      "machineText": "ユーザーインターフェース",
+      "status": "machine-translated",
+      "sourcePreview": "The interface",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:38:29Z"
+    },
+    "b0008-cell-01": {
+      "sourceHash": "a8a66fcfdd98371adf409d2f325c1e9dfd42d2730399168acd6b3a704e9f55eb",
+      "targetHash": "a8a66fcfdd98371adf409d2f325c1e9dfd42d2730399168acd6b3a704e9f55eb",
+      "status": "protected",
+      "sourcePreview": "`views/preferences.go`"
+    },
+    "b0009-cell-01": {
+      "sourceHash": "288d8f2f42e65862dbf45bb1b15a03b096f2b3a82ab047df696b8991e99627be",
+      "targetHash": "2d40e0a11b0a9aca2d0ecaa799bbc1fabd722ad80e5491d2fe49421f0ed9cd69",
+      "machineHash": "2d40e0a11b0a9aca2d0ecaa799bbc1fabd722ad80e5491d2fe49421f0ed9cd69",
+      "machineText": "ユーザーインターフェースを支える状態とアクション",
+      "status": "machine-translated",
+      "sourcePreview": "The state and actions behind it",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:38:29Z"
+    },
+    "b0010-cell-01": {
+      "sourceHash": "9c1a2970d7b3b3fb26d9ea3bf0c73fd1bf4276d03be42aa8a4c785904b268e62",
+      "targetHash": "9c1a2970d7b3b3fb26d9ea3bf0c73fd1bf4276d03be42aa8a4c785904b268e62",
+      "status": "protected",
+      "sourcePreview": "`main.go`"
+    },
+    "b0011-cell-01": {
+      "sourceHash": "276d63bf4a7b7a727c03e4f321f6d3a9ac84b884399d594f65af106d78f9f66b",
+      "targetHash": "0e917cb4629443ae9747164a9c8ab3173712a221553defaf66d715718733777f",
+      "machineHash": "0e917cb4629443ae9747164a9c8ab3173712a221553defaf66d715718733777f",
+      "machineText": "アプリケーションを起動してウィンドウを開く",
+      "status": "machine-translated",
+      "sourcePreview": "Starts the application and opens the window",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:38:29Z"
+    },
+    "b0012-cell-01": {
+      "sourceHash": "72a31fcc6e032214471df410a401eae8d81ced65bb1689ba636d76706026d0e6",
+      "targetHash": "72a31fcc6e032214471df410a401eae8d81ced65bb1689ba636d76706026d0e6",
+      "status": "protected",
+      "sourcePreview": "`AGENTS.md`"
+    },
+    "b0013-cell-01": {
+      "sourceHash": "8fbc4a04607c7b40ee5f593604cae8685c4cccfd59e6782b867162529203ba2f",
+      "targetHash": "fffc3dd76f13e604bf13f6fa9ab6d546fb06700dda693c6b1d523ad99a7158a4",
+      "machineHash": "fffc3dd76f13e604bf13f6fa9ab6d546fb06700dda693c6b1d523ad99a7158a4",
+      "machineText": "プロジェクトで作業する AI エージェント向けの手順",
+      "status": "machine-translated",
+      "sourcePreview": "Instructions for AI agents working on the project",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:38:29Z"
+    },
+    "b0014-text-01": {
+      "sourceHash": "eb6afdba4deea9b52fd4466e03611ec86bc338787537c2a3f4a361b821c98285",
+      "targetHash": "5327ae1647a4107c28f514d4c7f8d5f3a3bb9b676dd7f6a8e876e35130cbdbd2",
+      "machineHash": "5327ae1647a4107c28f514d4c7f8d5f3a3bb9b676dd7f6a8e876e35130cbdbd2",
+      "machineText": "`views/` 内のほかのファイルはすべて生成されたものです。",
+      "status": "machine-translated",
+      "sourcePreview": "Everything else in `views/` is generated.",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:38:29Z"
+    },
+    "b0015-heading-01": {
+      "sourceHash": "f79d106a72f264b48ead21a58f38071528436212a5ad241f17aa3b943c9486d6",
+      "targetHash": "2dae3eee743d71745f4d9ba9c1218ec0ae8f58497d14e7bec1ce0eef58008d9d",
+      "machineHash": "2dae3eee743d71745f4d9ba9c1218ec0ae8f58497d14e7bec1ce0eef58008d9d",
+      "machineText": "実行中に変更する",
+      "status": "machine-translated",
+      "sourcePreview": "Change it while it runs",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:38:29Z"
+    },
+    "b0016-text-01": {
+      "sourceHash": "31a5a0c2af46380530db67e01cdb5978e810d714ee954bf628a87fcd9694ec7e",
+      "targetHash": "8c1484a155e01ffe588992a8f31377c662f2a74cae0108d7333cef4ff50ff71a",
+      "machineHash": "8c1484a155e01ffe588992a8f31377c662f2a74cae0108d7333cef4ff50ff71a",
+      "machineText": "アプリケーションは実行したままにします。エディターで `views/preferences.view.json` を開き、見出しを見つけて、そのテキストを変更します。",
+      "status": "machine-translated",
+      "sourcePreview": "Leave the application running. Open `views/preferences.view.json` in your editor, find the heading a…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:38:29Z"
+    },
+    "b0017-text-01": {
+      "sourceHash": "a072a3342e8d46784ec100500cb16529d30a4f447e706d0aab093ddf07a893e0",
+      "targetHash": "57fe837ecb045655af4bc20c9a85318d4ccb91297dbf8287aef74a0c9b1fc212",
+      "machineHash": "57fe837ecb045655af4bc20c9a85318d4ccb91297dbf8287aef74a0c9b1fc212",
+      "machineText": "保存します。コンパイルすることなくウィンドウがすぐに更新され、フォームに入力した内容もそのまま残ります。状態は Go 側にあり、ビューだけが再描画されたためです。Go コードを変更するとアプリケーションが再起動し、保持されていた内容の大半が復元されます。詳しくは、[再ビルド後も状態を維持する](/experimental/fluidui/rebuild-state/)を参照してください。",
+      "status": "machine-translated",
+      "sourcePreview": "Save. The window updates straight away, with no compile, and what you typed into the form stays ther…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:38:29Z"
+    },
+    "b0018-heading-01": {
+      "sourceHash": "104ee10b8c620dd1ffab3b2af7bc99c370fa86543c91fd769a99ddc1a10bc1d5",
+      "targetHash": "ac658c7ee01cc07c6f61714b860d1a3f595f71f5801651d21c08cb3df5450811",
+      "machineHash": "ac658c7ee01cc07c6f61714b860d1a3f595f71f5801651d21c08cb3df5450811",
+      "machineText": "間違えてみる",
+      "status": "machine-translated",
+      "sourcePreview": "Make a mistake",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:38:29Z"
+    },
+    "b0019-text-01": {
+      "sourceHash": "f77adeb83b6657a772ae8f4f5f5016621da614bbc96ab9ed0fd21809f2cec17a",
+      "targetHash": "f083aa0324a8110e75026c9dec72847cd5bbf952e4d08592b8fa0b9d6e1d28a0",
+      "machineHash": "f083aa0324a8110e75026c9dec72847cd5bbf952e4d08592b8fa0b9d6e1d28a0",
+      "machineText": "今度は意図的に間違えてみましょう。`\"heading\"` を `\"headng\"` に変更して保存します。ウィンドウには最後に正常だったバージョンが表示されたままになり、問題の内容も表示されます。修正して、もう一度保存します。",
+      "status": "machine-translated",
+      "sourcePreview": "Now make a mistake: change `\"heading\"` to `\"headng\"` and save. The window keeps the last good versio…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:38:29Z"
+    },
+    "b0020-text-01": {
+      "sourceHash": "a0d7468fb585f61ea12e6ff37d04248c4744c02c8180c2b2c256f25ded48e745",
+      "targetHash": "98807f2897b2f70a32fd7052f0779b6b08c85d6acf376d26ce1e75a610c3deec",
+      "machineHash": "98807f2897b2f70a32fd7052f0779b6b08c85d6acf376d26ce1e75a610c3deec",
+      "machineText": "次へ：[ビューを Go に接続する](/experimental/constructor/go/)",
+      "status": "machine-translated",
+      "sourcePreview": "Next: [Connect views to Go](/experimental/constructor/go/).",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:38:29Z"
+    },
+    "fm-description": {
+      "sourceHash": "94e7e27fa9a42145cbb9cdb4ed0ea2f500e68e987f292d033190aa470a5c26d0",
+      "targetHash": "ff62e00e719f9b9ddef62e2a808eed0a47e11db115181ed4f50e434b3104b7b9",
+      "machineHash": "ff62e00e719f9b9ddef62e2a808eed0a47e11db115181ed4f50e434b3104b7b9",
+      "machineText": "ビューはプレーンな JSON ファイルで記述する画面です。Go の FluidUI と同じウィジェットで構成され、アプリケーションの実行中にも変更できます。",
+      "status": "machine-translated",
+      "sourcePreview": "Views are screens described in plain JSON files, made of the same widgets as FluidUI in Go, and chan…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:38:29Z"
+    },
+    "fm-title": {
+      "sourceHash": "d0984c675df9b32305f7832c830f3a9b3de0abdb32c2af05835d20103faf3605",
+      "targetHash": "2a43b0fc2eeac3ae9898f3eb0fc26863b914ccf4da9a0a07c1067a9466b6e3e0",
+      "machineHash": "2a43b0fc2eeac3ae9898f3eb0fc26863b914ccf4da9a0a07c1067a9466b6e3e0",
+      "machineText": "ビューファイル",
+      "status": "machine-translated",
+      "sourcePreview": "View files",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T21:38:29Z"
+    }
+  }
+}

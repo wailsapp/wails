@@ -1,0 +1,80 @@
+{
+  "bad window id": {
+    "status": 422,
+    "contentType": "text/plain",
+    "body": "Invalid runtime call: error decoding windowId value: strconv.ParseUint: parsing \"x\": invalid syntax"
+  },
+  "empty body": {
+    "status": 422,
+    "contentType": "text/plain",
+    "body": "Invalid runtime call: missing object value"
+  },
+  "missing method": {
+    "status": 422,
+    "contentType": "text/plain",
+    "body": "Invalid runtime call: missing method value"
+  },
+  "missing object": {
+    "status": 422,
+    "contentType": "text/plain",
+    "body": "Invalid runtime call: missing object value"
+  },
+  "not json": {
+    "status": 422,
+    "contentType": "text/plain",
+    "body": "Invalid runtime call: Unable to parse request body as JSON: <json error>"
+  },
+  "null object": {
+    "status": 422,
+    "contentType": "text/plain",
+    "body": "Invalid runtime call: missing object value"
+  },
+  "other path": {
+    "status": 404,
+    "contentType": "text/plain; charset=utf-8",
+    "body": "404 page not found\n"
+  },
+  "query": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {},
+    "calls": [
+      "clipboard.setText(\"q\")"
+    ]
+  },
+  "query bad args": {
+    "status": 422,
+    "contentType": "text/plain",
+    "body": "Invalid clipboard call: missing argument 'text'"
+  },
+  "query bad method": {
+    "status": 422,
+    "contentType": "text/plain",
+    "body": "Invalid runtime call: missing method value"
+  },
+  "query bad numbers": {
+    "status": 422,
+    "contentType": "text/plain",
+    "body": "Invalid runtime call: missing object value"
+  },
+  "read error": {
+    "status": 422,
+    "contentType": "text/plain",
+    "body": "Invalid runtime call: Unable to read request body: broken pipe"
+  },
+  "string object": {
+    "status": 422,
+    "contentType": "text/plain",
+    "body": "Invalid runtime call: Unable to parse request body as JSON: <json error>"
+  },
+  "too large": {
+    "status": 413,
+    "contentType": "text/plain; charset=utf-8",
+    "body": "runtime request body exceeds 64 MiB\n"
+  },
+  "window id too big": {
+    "status": 422,
+    "contentType": "text/plain",
+    "body": "Invalid runtime call: error decoding windowId value: strconv.ParseUint: parsing \"4294967296\": value out of range"
+  }
+}

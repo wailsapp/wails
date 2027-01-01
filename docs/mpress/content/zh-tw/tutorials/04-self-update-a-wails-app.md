@@ -17,7 +17,7 @@ sourcePath: "tutorials/04-self-update-a-wails-app.md"
 
 @note{type="tip" title="必要條件"}
 - Go 1.26或更新版本
-- 已安裝`wails3` CLI（`go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0`）
+- 已安裝`wails3` CLI（`go install github.com/wailsapp/wails/v3/cmd/wails3@latest`）
 - 一個你可以推送版本的 GitHub 儲存庫
 - 熟悉[QR Code Service 教學](/tutorials/01-creating-a-service/)會有幫助，但不是必要條件
 
@@ -365,7 +365,7 @@ app.Updater.Init(updater.Config{
 ## 後續步驟
 
 - [更新程式指南](/guides/updater/)包含完整的 API 參考、所有事件與設定選項，以及輔助程式模式的替換機制。
-- 請參閱[`v3/examples/updater`](https://github.com/wailsapp/wails/tree/v3.0.0/v3/examples/updater)，其中提供可供複製的完整運作範例。
+- 請參閱[`v3/examples/updater`](https://github.com/wailsapp/wails/tree/v3.0.0/v3/examples/updater)，其中提供可供複製的完整可運作範例。
 - 測試目標儲存庫[`wailsapp/updater-demo`](https://github.com/wailsapp/updater-demo)展示了建議的發佈資產配置。
 
 ## 正式環境中的注意事項

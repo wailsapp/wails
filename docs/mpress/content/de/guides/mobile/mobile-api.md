@@ -5,11 +5,6 @@ slug: "guides/mobile/mobile-api"
 sourcePath: "guides/mobile/mobile-api.md"
 ---
 
-@note{type="caution" title="Experimentelle Funktion"}
-Die Unterstützung für Mobilgeräte ist experimentell und kann sich in zukünftigen Versionen ändern.
-
-@end
-
 Native mobile Funktionen werden auf zwei Arten bereitgestellt:
 
 - **Plattformspezifische Manager** – `application.IOS` (in `//go:build ios`-Dateien) und `application.Android` (in `//go:build android`-Dateien). Verwende diese für alle plattformspezifischen Funktionen. Die vollständigen plattformspezifischen APIs findest du in den Referenzen zu [iOS](/guides/mobile/ios/) und [Android](/guides/mobile/android/).

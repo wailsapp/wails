@@ -111,9 +111,12 @@ wails3 build -tags server
 
 # Multiple tags
 wails3 build -tags gtk3,customtag
+
+# Experimental CGO-free macOS/Linux backend
+wails3 build -tags purego
 ```
 
-태그는 기본 Taskfile에 `EXTRA_TAGS` 형식으로 전달됩니다.
+태그는 기본 Taskfile에 `EXTRA_TAGS`로 전달됩니다. `WAILS_PUREGO=1`을 설정하면 별도의 플래그 없이 `build`, `package` 및 `dev`에 `purego` 태그가 추가됩니다. 자세한 내용은 [CGO를 사용하지 않는 빌드](/experimental/purego/)를 참조하세요.
 
 @note{type="info"}
 이는 `build` 태스크를 프로젝트의 기본 Taskfile에서 실행하는 `wails3 task build` 명령과 동일합니다. `build`에 전달한 모든 CLI 변수는 기본 태스크로 전달됩니다. `Taskfile.yml` 파일을 편집하여 빌드 프로세스를 사용자 지정할 수 있습니다.
@@ -132,6 +135,14 @@ wails3 package [CLI variables...]
 
 ```bash
 wails3 package ARCH=amd64
+```
+
+| 플래그 | 설명 | 기본값 |
+|------|-------------|---------|
+| `-tags` | 추가 Go 빌드 태그(쉼표로 구분). `EXTRA_TAGS`로 전달됨 |  |
+
+```bash
+wails3 package -tags purego
 ```
 
 `VERSION`과 `OUTPUT`은 해당 변수를 명시적으로 읽는 사용자 지정 Taskfile에만 영향을 미치며, 기본 패키지 버전이나 파일 이름을 재정의하지 않습니다.
@@ -308,7 +319,7 @@ wails3 generate build-assets [flags]
 | --- | --- | --- |
 | `-name` | 프로젝트 이름 |  |
 | `-dir` | 출력 디렉터리 | `build` |
-| `-silent` | 출력 억제 | `false` |
+| `-silent` | 출력 표시 안 함 | `false` |
 | `-company` | 회사 이름 |  |
 | `-productname` | 제품 이름 |  |
 | `-description` | 제품 설명 |  |
@@ -332,10 +343,12 @@ wails3 generate icons [flags]
 | `-input` | 입력 PNG 파일 | 필수 |
 | `-windowsfilename` | Windows 출력 파일 이름 |  |
 | `-macfilename` | macOS 출력 파일 이름 |  |
-| `-sizes` | 아이콘 크기(쉼표로 구분) | `256,128,64,48,32,16` |
+| `-sizes` | 1~256픽셀의 아이콘 크기(쉼표로 구분, 0은 무시) | `256,128,64,48,32,16` |
 | `-example` | 예제 아이콘 생성 | `false` |
 | `-iconcomposerinput` | 입력 Icon Composer 파일(`.icon`) |  |
 | `-macassetdir` | Mac 자산의 출력 디렉터리(Assets.car + icns) |  |
+
+0이 아닌 크기를 하나 이상 지정해야 합니다.
 
 #### Icon Composer(macOS)
 
@@ -401,10 +414,11 @@ wails3 generate .desktop [flags]
 
 ### `generate runtime`
 
-미리 빌드된 런타임을 생성합니다.
+CLI에 포함된 사전 빌드 런타임을 `runtime.js`(프로덕션) 및 `runtime-debug.js`(디버그)로 내보냅니다. `-trimpath`로 생성한 빌드를 포함하여, Wails 소스 트리에 접근하지 않고도 설치된 CLI에서 사용할 수 있습니다.
 
 ```bash
 wails3 generate runtime
+wails3 generate runtime -d ./runtime-assets
 ```
 
 ### `generate constants`
@@ -482,7 +496,8 @@ wails3 service init [flags]
 
 ### `tool checkport`
 
-포트가 열려 있는지 확인합니다. vite가 실행 중인지 테스트할 때 유용합니다.
+TCP 포트가 열려 있는지 확인합니다. Vite가 실행 중인지 테스트할 때 유용합니다.
+포트를 명시하지 않으면 HTTP 및 HTTPS URL은 각각 포트 80과 443을 사용합니다.
 
 ```bash
 wails3 tool checkport [flags]
@@ -492,8 +507,9 @@ wails3 tool checkport [flags]
 
 | 플래그 | 설명 | 기본값 |
 | --- | --- | --- |
-| `-port` | 확인할 포트 | `9245` |
-| `-host` | 확인할 호스트 | `localhost` |
+| `-u` | 확인할 URL |  |
+| `-h` | 확인할 호스트 | `localhost` |
+| `-p` | 확인할 포트(`-u`을 지정하지 않은 경우 필수) |  |
 
 ### `tool watcher`
 
@@ -513,10 +529,12 @@ wails3 tool watcher [flags]
 
 ### `tool cp`
 
-파일을 복사합니다.
+하나의 소스 파일을 하나의 대상 파일로 복사합니다. 기존 파일은 덮어쓰되
+현재 권한을 유지합니다. 새 파일에는 소스 파일의 권한이 적용되며, Unix에서는
+시스템 umask의 영향을 받습니다. 상위 디렉터리는 이미 존재해야 합니다.
 
 ```bash
-wails3 tool cp
+wails3 tool cp SOURCE DESTINATION
 ```
 
 ### `tool buildinfo`
@@ -647,7 +665,23 @@ wails3 tool has-cc
 
 ## 업데이트 명령
 
-업데이트 명령은 프로젝트 자산을 관리하고 업데이트하는 데 사용됩니다. 모든 업데이트 명령은 기본 명령 `wails3 update <command>`을 사용합니다.
+업데이트 명령은 CLI 설치와 프로젝트 자산을 관리합니다.
+
+### `update`
+
+기본 Go 바이너리 디렉터리 외부의 설치를 포함하여 현재 실행 중인 CLI를 그 자리에서 업데이트합니다.
+
+```bash
+wails3 update          # Stay on the installed stable/nightly channel
+wails3 update -nightly # Switch to nightly
+wails3 update -stable  # Switch to stable
+```
+
+안정 버전은 기본적으로 안정 업데이트를 사용합니다. 시험판 접미사가 있는 버전(베타, RC 및 개발 빌드 포함)은 기본적으로 최신 `vX.Y.0-nightly.DATE` 태그를 사용하는 나이틀리 업데이트를 사용합니다. 두 채널 플래그는 함께 사용할 수 없습니다. 채널을 명시적으로 전환하면 더 낮은 버전이 설치될 수 있지만, 자동 업데이트는 절대로 다운그레이드하지 않습니다. 사용할 수 없는 채널을 지정하면 설치된 CLI를 변경하지 않고 오류가 발생합니다.
+
+이 명령을 사용하려면 Go가 설치되어 있어야 하며 CLI 설치 디렉터리에 대한 쓰기 권한이 필요합니다. 실행 파일 옆의 임시 디렉터리에서 대체 파일을 빌드하고 권한을 보존한 다음 원본을 교체합니다. 심볼릭 링크를 통해 실행하면 해당 링크의 대상을 업데이트합니다. 빌드에 실패해도 원본 실행 파일은 그대로 유지됩니다. Windows에서는 실행 중인 이미지를 다른 이름으로 변경한 후 교체하며, 새 바이너리 설치에 실패하면 롤백합니다. 잠겨 있는 백업은 이후 업데이트에서 정리됩니다.
+
+이 명령은 CLI 설치를 업데이트합니다. 필요한 경우 프로젝트의 Wails 종속성은 별도로 업데이트하세요. `update cli` 및 `update build-assets` 하위 명령은 계속 사용할 수 있습니다.
 
 ### `update cli`
 
@@ -687,7 +721,7 @@ wails3 update build-assets [flags]
 | --- | --- | --- |
 | `-config` | 구성 파일 경로 |  |
 | `-dir` | 출력 디렉터리 | `build` |
-| `-silent` | 출력 표시 안 함 | `false` |
+| `-silent` | 출력 억제 | `false` |
 | `-company` | 회사 이름 |  |
 | `-productname` | 제품 이름 |  |
 | `-description` | 제품 설명 |  |
@@ -702,7 +736,7 @@ wails3 update build-assets [flags]
 
 ### `docs`
 
-기본 브라우저에서 Wails 문서를 엽니다.
+기본 브라우저에서 문서 웹사이트를 엽니다. 이 명령은 플래그를 받지 않으며 컴퓨터에서 문서를 제공하지 않습니다.
 
 ```bash
 wails3 docs

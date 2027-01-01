@@ -9,7 +9,7 @@ sourcePath: "status.md"
 
 Den aktuellen Stand finden Sie im [Changelog](/changelog/).
 
-Diese Dokumentation behandelt Wails v3.0.0. Nach v3.0.0 werden Fehlerbehebungen und Verbesserungen in wöchentlichen Releases veröffentlicht, dazwischen gibt es datierte Nightly-Vorabversionen und bei dringenden Problemen Hotfixes. Weitere Informationen finden Sie in der [Release-Richtlinie](/contributing/release-policy/).
+Diese Dokumentation behandelt Wails v3.0.0. Nach v3.0.0 werden Fehlerbehebungen und Verbesserungen in zweiwöchentlichen Releases ausgeliefert. Dazwischen erscheinen datierte Nightly-Vorschauversionen sowie Hotfixes für dringende Probleme. Details enthält die [Release-Richtlinie](/contributing/release-policy/).
 
 ## Desktop-Kompatibilität
 
@@ -21,7 +21,7 @@ Der Kompatibilitätsvertrag für v3.0.0 gilt für Desktop-Anwendungen:
 | macOS | Intel und Apple Silicon | Die in der Installationsanleitung dokumentierten Versionen von macOS und WebKit |
 | Linux | amd64 und arm64 | Standardmäßig GTK4 + WebKitGTK 6.0; GTK3 + WebKit2GTK 4.1 bleibt bis einschließlich v3.0.x eine `-tags gtk3` Legacy-Option und wird in v3.1 entfernt |
 
-Für die Entwicklung auf allen Zielsystemen ist Go 1.26 oder neuer erforderlich. Die Unterstützung für Android und iOS bleibt experimentell und ist nicht Bestandteil des stabilen Kompatibilitätsvertrags für Desktop-Anwendungen.
+Für die Entwicklung auf allen Zielplattformen ist Go 1.26 oder neuer erforderlich. Android und iOS werden ab v3.2.0 unterstützt.
 
 ## So können Sie mitwirken
 
@@ -34,4 +34,4 @@ Beiträge aus der Community sind willkommen. Wenn Sie an diesen Zielen mitwirken
 
 ## Feedback und Aktualisierungen
 
-Diese Roadmap kann sich aufgrund von Community-Feedback und Projektprioritäten ändern. Wir aktualisieren sie regelmäßig, um Fortschritte und Kursänderungen abzubilden. Melden Sie reproduzierbare Probleme als Issues; schlagen Sie neue Funktionen über einen [WEP-PR (Wails Enhancement Proposal)](https://github.com/wailsapp/wails/blob/v3.0.0/v3/wep/README.md) vor.
+Diese Roadmap kann sich aufgrund von Rückmeldungen aus der Community und geänderten Projektprioritäten ändern. Wir aktualisieren sie regelmäßig, um Fortschritte und Kursänderungen abzubilden. Melden Sie reproduzierbare Probleme als Issues; schlagen Sie neue Funktionen über einen PR für einen [WEP (Wails Enhancement Proposal)](https://github.com/wailsapp/wails/blob/v3.0.0/v3/wep/README.md) vor.

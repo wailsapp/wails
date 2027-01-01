@@ -48,15 +48,15 @@ if args[:2] == ["check", "external"]:
                 args.extend(["--external-audit", str(report)])
             result = subprocess.run(args, env=env, capture_output=True, text=True)
             calls = [json.loads(line) for line in log.read_text().splitlines()]
-            self.assertEqual(calls[:2], [["build", "--strict", "--no-purge-css"], ["check"]])
+            self.assertEqual(calls[0], ["build", "--strict", "--no-purge-css"])
             if audit:
-                self.assertEqual(calls[2], ["check", "external", "--host", "github.com",
+                self.assertEqual(calls[1], ["check", "external", "--host", "github.com",
                     "--url-prefix", "https://github.com/wailsapp/wails/tree/",
                     "--url-prefix", "https://github.com/wailsapp/wails/blob/", "--json"])
                 self.assertEqual(json.loads(report.read_text())["links"][0]["pages"],
                                  ["index.html", "ko/index.html"])
             else:
-                self.assertEqual(len(calls), 2)
+                self.assertEqual(len(calls), 1)
                 self.assertFalse(report.exists())
             self.assertEqual(result.returncode, status, result.stderr)
 

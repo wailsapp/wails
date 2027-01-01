@@ -115,16 +115,16 @@
       "updatedAt": "2026-10-25T21:46:27Z"
     },
     "b0010-cell-01": {
-      "sourceHash": "ee453293ba2b0158fe84d7cea2d0da443a72bf89371269f81d65d8431e1e3aa0",
-      "targetHash": "83f05eda82c3fa80cdb3cdbb3428a4666ffcb438f938e4a5fb20078ca10f1a52",
-      "machineHash": "83f05eda82c3fa80cdb3cdbb3428a4666ffcb438f938e4a5fb20078ca10f1a52",
-      "machineText": "자동으로 매일 실행하며, `UNRELEASED_CHANGELOG.md`에 내용이 있을 때만 릴리스",
-      "status": "reviewed",
-      "sourcePreview": "automated, daily, only when `UNRELEASED_CHANGELOG.md` has content",
+      "sourceHash": "7e167ef239e8e3743ebd7e49c732171e2e5d5ccdd5f29b0faf380de15ef8d86e",
+      "targetHash": "1dfe07b2319afdbcfe2c5e3571f096240e1bdb1c5b8000123c000769b42dabef",
+      "machineHash": "1dfe07b2319afdbcfe2c5e3571f096240e1bdb1c5b8000123c000769b42dabef",
+      "machineText": "자동화 방식으로 매일 실행되며, 테스트한 릴리스 범위에 병합된 PR이 사용자에게 표시되는 릴리스 노트를 생성하는 경우에만 해당",
+      "status": "machine-translated",
+      "sourcePreview": "automated, daily, only when merged PRs in the tested release range produce user-visible notes",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-11-02T23:47:13Z"
     },
     "b0011-cell-01": {
       "sourceHash": "3ebf4c66f5f26704350b6ea1f1510b59d3f48f2f4323af34a77ff9c7f53c0176",
@@ -151,16 +151,16 @@
       "updatedAt": "2026-10-25T21:46:27Z"
     },
     "b0013-cell-01": {
-      "sourceHash": "2975132481a7a6957cfa95055d04e706f21f1a613f448d0a17463f2eacca4636",
-      "targetHash": "893c60027e982b98624fa15d35c09067ec7c5e127eccb513184e8be81e46dcf1",
-      "machineHash": "893c60027e982b98624fa15d35c09067ec7c5e127eccb513184e8be81e46dcf1",
-      "machineText": "위클리",
-      "status": "reviewed",
-      "sourcePreview": "Weekly",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+      "sourceHash": "765265de53adabf84f823bb54f60953cb498b35399ab319ffd6c7c297acd982c",
+      "targetHash": "7f0636f69ab393bef45cc8713fa0a88fa8b6da4a56fc363e98c79b3700c43111",
+      "machineHash": "7f0636f69ab393bef45cc8713fa0a88fa8b6da4a56fc363e98c79b3700c43111",
+      "machineText": "격주",
+      "status": "machine-translated",
+      "sourcePreview": "Fortnightly",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-12-01T22:48:54Z"
     },
     "b0014-cell-01": {
       "sourceHash": "71b3d6d0a7683ee682a0803c3737a6a1788b8380fc07843712aef318fba085f3",
@@ -170,16 +170,16 @@
       "updatedAt": "2026-10-25T21:46:27Z"
     },
     "b0015-cell-01": {
-      "sourceHash": "ff06af97f18dee33eea7c3551dd1334706c6ba2c6ef7dbf3b81c81e3c9936c44",
-      "targetHash": "1a0772a2069794707db8759c87d17108f5049589484feb486b8b5cda3664dfa4",
-      "machineHash": "1a0772a2069794707db8759c87d17108f5049589484feb486b8b5cda3664dfa4",
-      "machineText": "자동으로 일요일 20:00 Australia/Sydney에 실행 **(요일 미확정)**",
-      "status": "reviewed",
-      "sourcePreview": "automated, Sunday 20:00 Australia/Sydney **(day unconfirmed)**",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+      "sourceHash": "448b6c4b611c5bd908c58a59eced7bea3c4b5c673f846d6b170adb6d3fab2344",
+      "targetHash": "5fcee21956109e702965bd4d6bbd572ac8c4d940f32e26a27630b8b7d14ea034",
+      "machineHash": "5fcee21956109e702965bd4d6bbd572ac8c4d940f32e26a27630b8b7d14ea034",
+      "machineText": "자동, 격주 일요일 20:00 Australia/Sydney **(요일 미확정)**",
+      "status": "machine-translated",
+      "sourcePreview": "automated, every second Sunday 20:00 Australia/Sydney **(day unconfirmed)**",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-12-01T22:48:54Z"
     },
     "b0016-cell-01": {
       "sourceHash": "d8465ac7d30bc22a351f600542f65320f855894be2fb0d8e3b6d93edb620f033",
@@ -311,28 +311,28 @@
       "updatedAt": "2026-10-25T21:46:27Z"
     },
     "b0028-text-01": {
-      "sourceHash": "633595e15fb30bd3179485f3c244260e99a5b22d8c0f2858596f94f2898a2e0e",
-      "targetHash": "b03b30fcf9516a63e25df14d6dfe5e1fd1a41749dd818e3897dcb352a5772212",
-      "machineHash": "b03b30fcf9516a63e25df14d6dfe5e1fd1a41749dd818e3897dcb352a5772212",
-      "machineText": "`\u003cnext\u003e`은 릴리스된 **최고** v3 마이너 버전에 1을 더한 버전입니다. 나이틀리는 **다음 주간 릴리스**의 프리뷰이므로, 가장 높은 릴리스 태그를 기준으로 합니다(프리릴리스는 무시함). 따라서 핫픽스 `v3.1.1` 이후에도 다음 나이틀리는 여전히 `v3.2.0-nightly.*`입니다. 프리릴리스는 해당 정식 릴리스보다 낮게 정렬되므로 더 높은 버전으로 지정해야 합니다. `v3.0.0-nightly.\u003cdate\u003e`은 `v3.0.0`보다 앞에 정렬됩니다.",
+      "sourceHash": "184b2b71a6bcc20123e16ae1c2f86ac4af927bd0d3db669292fbc99dd4c43cba",
+      "targetHash": "bdfdcabb8cb0644db057f605abfade3043716a289ee230c952e6127478777daa",
+      "machineHash": "bdfdcabb8cb0644db057f605abfade3043716a289ee230c952e6127478777daa",
+      "machineText": "`\u003cnext\u003e`은(는) 가장 높은 **릴리스된** v3 마이너 버전에 1을 더한 값입니다. 나이틀리는 **다음 격주 릴리스**의 미리보기이므로 가장 높은 릴리스 태그를 기준으로 합니다(프리릴리스는 무시됨). 따라서 핫픽스 `v3.1.1` 이후에도 다음 나이틀리는 여전히 `v3.2.0-nightly.*`입니다. 프리릴리스는 자신의 릴리스보다 낮게 정렬되므로 나이틀리는 더 높은 버전을 지정해야 합니다. 그렇지 않으면 `v3.0.0-nightly.\u003cdate\u003e`이(가) `v3.0.0`보다 앞에 정렬됩니다.",
       "status": "machine-translated",
-      "sourcePreview": "`\u003cnext\u003e` is the highest **released** v3 minor plus one. A nightly is a preview of the **next weekly*…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+      "sourcePreview": "`\u003cnext\u003e` is the highest **released** v3 minor plus one. A nightly is a preview of the **next fortnig…",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-26T09:26:52Z"
+      "updatedAt": "2026-12-01T22:48:54Z"
     },
     "b0029-text-01": {
-      "sourceHash": "41f4f54ec668aee646ae1540f2f9e1fc8bbfc81cd60ec867dba4d9385b2eb01b",
-      "targetHash": "f9d5be0e2b1b2fd5bcba6309b88ca3b51022ac7ee517261331e1505a33fe3a05",
-      "machineHash": "f9d5be0e2b1b2fd5bcba6309b88ca3b51022ac7ee517261331e1505a33fe3a05",
-      "machineText": "**마이너 버전 증가는 기능 마일스톤이 아닙니다.** `v3.4.0`은 \"`v3.3.0` 다음의 위클리 릴리스\"를 뜻합니다. 변경 사항을 확인하려면 버전 번호가 아니라 릴리스 노트를 읽으십시오.",
-      "status": "reviewed",
-      "sourcePreview": "**A minor bump is not a feature milestone.** `v3.4.0` is \"the weekly release after `v3.3.0`\". Read t…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+      "sourceHash": "93256455753f3741fb11c5149397b75c30958424394ec96f854be454493616ed",
+      "targetHash": "dc5d2cdff5bf2e0dc22f72004466f885165c5ade986c7c8168bc1da9f3b971a0",
+      "machineHash": "dc5d2cdff5bf2e0dc22f72004466f885165c5ade986c7c8168bc1da9f3b971a0",
+      "machineText": "**마이너 버전 증가는 기능 마일스톤이 아닙니다.** `v3.4.0`은(는) \"`v3.3.0` 다음의 격주 릴리스\"를 의미합니다. 무엇이 변경되었는지는 버전 번호가 아니라 릴리스 노트를 읽어 확인하세요.",
+      "status": "machine-translated",
+      "sourcePreview": "**A minor bump is not a feature milestone.** `v3.4.0` is \"the fortnightly release after `v3.3.0`\". R…",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-12-01T22:48:54Z"
     },
     "b0030-text-01": {
       "sourceHash": "99fd0ac1235433e63f092980436300781484826ae192c704d0ea3c51a5bf7716",
@@ -519,16 +519,16 @@
       "updatedAt": "2026-10-25T21:46:27Z"
     },
     "b0047-cell-01": {
-      "sourceHash": "8850eced986ec360f9b350835a621bcfaf8d5ce779db0110f7b824f05036a705",
-      "targetHash": "893c60027e982b98624fa15d35c09067ec7c5e127eccb513184e8be81e46dcf1",
-      "machineHash": "893c60027e982b98624fa15d35c09067ec7c5e127eccb513184e8be81e46dcf1",
-      "machineText": "위클리",
-      "status": "reviewed",
-      "sourcePreview": "weekly",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+      "sourceHash": "8862a78b141633fca10c06c2f12f941b5f339faa00cb46193bb68e3ef9423783",
+      "targetHash": "3c044997d38dbc3b92a31dafed0dbf8139f217d0eb44eb8db552fc7ed0924b68",
+      "machineHash": "3c044997d38dbc3b92a31dafed0dbf8139f217d0eb44eb8db552fc7ed0924b68",
+      "machineText": "마이너 릴리스",
+      "status": "machine-translated",
+      "sourcePreview": "minor release",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-12-02T12:45:44Z"
     },
     "b0048-cell-01": {
       "sourceHash": "892d231a0fe6054bcd67607a97ac7ad7178abbaa89a3a916ccac43ef9f23ef4c",
@@ -557,16 +557,16 @@
       "updatedAt": "2026-10-25T21:46:27Z"
     },
     "b0051-cell-01": {
-      "sourceHash": "90854be5f599770183d931827a81e89146bb5f00027674fb420c5bb6c7f5c6aa",
-      "targetHash": "6e8b142cea637587a9bea289562ae9662463235000abd05c099767bd824258f4",
-      "machineHash": "6e8b142cea637587a9bea289562ae9662463235000abd05c099767bd824258f4",
-      "machineText": "나이틀리(다음 위클리의 미리보기)",
-      "status": "reviewed",
-      "sourcePreview": "nightly (previews the next weekly)",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+      "sourceHash": "5d1e1ee79685d2b5e273934b994611204809c82ebe90dde10ddeaaf2d6425e5a",
+      "targetHash": "e6377aabe744213922a6e2de485c39aedc994b7500bd031ed08c4a3a93c2bbcf",
+      "machineHash": "e6377aabe744213922a6e2de485c39aedc994b7500bd031ed08c4a3a93c2bbcf",
+      "machineText": "나이틀리(다음 격주 릴리스의 미리보기)",
+      "status": "machine-translated",
+      "sourcePreview": "nightly (previews the next fortnightly release)",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-12-01T22:48:54Z"
     },
     "b0052-cell-01": {
       "sourceHash": "ffa7bdef04b4cb39be1bb7ed9ef73de7cf45741fb678bf1b97e995e32e9d2485",
@@ -621,28 +621,28 @@
       "updatedAt": "2026-10-25T21:46:27Z"
     },
     "b0058-cell-01": {
-      "sourceHash": "8f8e562c998c45d70765b1f94d73e8a8a82e0ed89fadc44ae4599e48a2c84ec7",
-      "targetHash": "c18935434a8c4be4f1bfe4cfec86c0b7e6125b43c817c0e9cc9ec4235c85e8ff",
-      "machineHash": "c18935434a8c4be4f1bfe4cfec86c0b7e6125b43c817c0e9cc9ec4235c85e8ff",
-      "machineText": "11월 8 일요일",
-      "status": "reviewed",
-      "sourcePreview": "Sun 8 Nov",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+      "sourceHash": "c40a46e00ea8e15d3cc2f257a91c6953531179233abf4b67a31a9be1a6361104",
+      "targetHash": "d1bf90e3e67a72530d078cf36955bfa6b0b337d9d511133b765d804e30c1c4b8",
+      "machineHash": "d1bf90e3e67a72530d078cf36955bfa6b0b337d9d511133b765d804e30c1c4b8",
+      "machineText": "12월 6일(일) 시드니 시간 20:00",
+      "status": "machine-translated",
+      "sourcePreview": "Sun 6 Dec 20:00 Sydney",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-12-02T12:45:44Z"
     },
     "b0059-cell-01": {
-      "sourceHash": "8850eced986ec360f9b350835a621bcfaf8d5ce779db0110f7b824f05036a705",
-      "targetHash": "893c60027e982b98624fa15d35c09067ec7c5e127eccb513184e8be81e46dcf1",
-      "machineHash": "893c60027e982b98624fa15d35c09067ec7c5e127eccb513184e8be81e46dcf1",
-      "machineText": "위클리",
-      "status": "reviewed",
-      "sourcePreview": "weekly",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+      "sourceHash": "f42ad9ed48c3655c8067aea96f67334d32605a6280540f65f3644f7d75338d2f",
+      "targetHash": "4044495dd4fd9b0d13aaffaec556cdfb6b832e09ae8dc72757c0f996f89da376",
+      "machineHash": "4044495dd4fd9b0d13aaffaec556cdfb6b832e09ae8dc72757c0f996f89da376",
+      "machineText": "격주(첫 릴리스는 `FORTNIGHTLY_ANCHOR_SYDNEY`)",
+      "status": "machine-translated",
+      "sourcePreview": "fortnightly (the first, on `FORTNIGHTLY_ANCHOR_SYDNEY`)",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-12-02T12:45:44Z"
     },
     "b0060-cell-01": {
       "sourceHash": "24f192d76682460f62e7c4785e062ba2a5224bfadc19976b60c9c6f53021e091",
@@ -658,19 +658,85 @@
       "sourcePreview": "`v3.2.0`",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0062-text-01": {
-      "sourceHash": "01760152e7fd0401ce2c8bb87bb25e5e87c0bb8ba0ee375aeb15a3c6d6f5b35f",
-      "targetHash": "1ccdb522954dc6b527b8e466c473c03f6d641015134f917545786888650f1124",
-      "machineHash": "1ccdb522954dc6b527b8e466c473c03f6d641015134f917545786888650f1124",
-      "machineText": "위클리는 항상 같은 버전 번호의 모든 나이틀리보다 높은 순서로 정렬되며, 나이틀리는 절대로 `@latest`이 되지 않습니다.",
-      "status": "reviewed",
-      "sourcePreview": "A weekly always sorts above every nightly of its own number, and a nightly never becomes `@latest`.",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+    "b0062-cell-01": {
+      "sourceHash": "cc071de4a97a665e0ea1f891411a2567a06a762572f90dd0c9d765a98d494c8a",
+      "targetHash": "923ae2b3d394e88eb4f0398573e67c1b57d17b521ddde97eb666882c8f44adb5",
+      "machineHash": "923ae2b3d394e88eb4f0398573e67c1b57d17b521ddde97eb666882c8f44adb5",
+      "machineText": "12월 13일(일)",
+      "status": "machine-translated",
+      "sourcePreview": "Sun 13 Dec",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-12-02T12:45:44Z"
     },
-    "b0063-heading-01": {
+    "b0063-cell-01": {
+      "sourceHash": "08c115971bb6683cb0126af0343227ad882a41ab35e826945bd0c6baf02c0b5f",
+      "targetHash": "de51de768da6270c2a92adf9f7b28271ff30d12d26d7adfe49dd154e62610e79",
+      "machineHash": "de51de768da6270c2a92adf9f7b28271ff30d12d26d7adfe49dd154e62610e79",
+      "machineText": "휴식 주간: 격주 릴리스는 없으며 나이틀리 빌드는 계속됩니다",
+      "status": "machine-translated",
+      "sourcePreview": "off-week: no fortnightly release, nightlies continue",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-02T17:09:15Z"
+    },
+    "b0064-cell-01": {
+      "sourceHash": "24f192d76682460f62e7c4785e062ba2a5224bfadc19976b60c9c6f53021e091",
+      "targetHash": "24f192d76682460f62e7c4785e062ba2a5224bfadc19976b60c9c6f53021e091",
+      "status": "protected",
+      "sourcePreview": "`v3.2.0`"
+    },
+    "b0065-cell-01": {
+      "sourceHash": "1cc4e2a22200dd2115b6ea5957847468493fd3eb1fd76bbc908fa203220ab141",
+      "targetHash": "3c62d953a5536b95129d6dc23c687bd511ba1536a90b664797652abe83e3d896",
+      "machineHash": "3c62d953a5536b95129d6dc23c687bd511ba1536a90b664797652abe83e3d896",
+      "machineText": "12월 20일(일) 시드니 시간 20:00",
+      "status": "machine-translated",
+      "sourcePreview": "Sun 20 Dec 20:00 Sydney",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-02T12:45:44Z"
+    },
+    "b0066-cell-01": {
+      "sourceHash": "6d3f6f278fe972bd2b2e4c2bd5b52c5446fb1466afd81b20665ecf8ae828c9d4",
+      "targetHash": "7f0636f69ab393bef45cc8713fa0a88fa8b6da4a56fc363e98c79b3700c43111",
+      "machineHash": "7f0636f69ab393bef45cc8713fa0a88fa8b6da4a56fc363e98c79b3700c43111",
+      "machineText": "격주",
+      "status": "machine-translated",
+      "sourcePreview": "fortnightly",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-01T22:48:54Z"
+    },
+    "b0067-cell-01": {
+      "sourceHash": "a7924f432de44afca993c121752eb3bdcbec52bf46a7ddfd86d3535a6757936d",
+      "targetHash": "a7924f432de44afca993c121752eb3bdcbec52bf46a7ddfd86d3535a6757936d",
+      "status": "protected",
+      "sourcePreview": "`v3.3.0`"
+    },
+    "b0068-cell-01": {
+      "sourceHash": "a7924f432de44afca993c121752eb3bdcbec52bf46a7ddfd86d3535a6757936d",
+      "targetHash": "a7924f432de44afca993c121752eb3bdcbec52bf46a7ddfd86d3535a6757936d",
+      "status": "protected",
+      "sourcePreview": "`v3.3.0`"
+    },
+    "b0069-text-01": {
+      "sourceHash": "de7695092e736533b26d81dea9371c74c7bdc9653934f4021392859dc83c5be3",
+      "targetHash": "2110cba9fc54358a506958d09b50f782eea0cab888a7adac6132674ed2e52127",
+      "machineHash": "2110cba9fc54358a506958d09b50f782eea0cab888a7adac6132674ed2e52127",
+      "machineText": "격주 릴리스는 항상 같은 번호의 모든 나이틀리보다 높게 정렬되며, 나이틀리는 절대 `@latest`이(가) 되지 않습니다.",
+      "status": "machine-translated",
+      "sourcePreview": "A fortnightly release always sorts above every nightly of its own number, and a nightly never become…",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-01T22:48:54Z"
+    },
+    "b0070-heading-01": {
       "sourceHash": "33d28fdf8daae86d5be57acff8a11b0ee477655191daeed86b99528c60f4f7a9",
       "targetHash": "d5212e2c2c0e09d4e1d1a67c59dc7595808daed1f5f43c6f5a9eac7499767462",
       "machineHash": "d5212e2c2c0e09d4e1d1a67c59dc7595808daed1f5f43c6f5a9eac7499767462",
@@ -682,7 +748,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0064-cell-01": {
+    "b0071-cell-01": {
       "sourceHash": "cdbf6975e8a35b0d03558be6822dfae166482c24fb86b0433f60e8167f5c91e4",
       "targetHash": "3182dd7d3d31e49a00b946d7651b21a13beed68948e0a1a40c2444718d98503c",
       "machineHash": "3182dd7d3d31e49a00b946d7651b21a13beed68948e0a1a40c2444718d98503c",
@@ -694,7 +760,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0065-cell-01": {
+    "b0072-cell-01": {
       "sourceHash": "713166971d730f81fcf8b757f2ea239d1a0360d9f74e8f5afe60fba97105879c",
       "targetHash": "1f12b8e23dfddbba4682526c4aa0daf9bb341d6ed3c861170d58309902511e57",
       "machineHash": "1f12b8e23dfddbba4682526c4aa0daf9bb341d6ed3c861170d58309902511e57",
@@ -706,19 +772,19 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0066-cell-01": {
-      "sourceHash": "f5f63609ba0dfff5eeb9999e4a99d115dccd9b1116ad87f436a32dc4260f7513",
-      "targetHash": "c36a0ce96f25bb8742904029a5fe19fb245fce575e583fb83e91629ba675940a",
-      "machineHash": "c36a0ce96f25bb8742904029a5fe19fb245fce575e583fb83e91629ba675940a",
-      "machineText": "최신 릴리스(위클리 또는 핫픽스)",
-      "status": "reviewed",
-      "sourcePreview": "Newest release (weekly or hotfix)",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+    "b0073-cell-01": {
+      "sourceHash": "47441c16f095d289dc285366428b5516b5250c83fec3ca1587a5d996543e9895",
+      "targetHash": "50f9eac7131029cd75cfc7e80f3347fa4a600b0fbb7d3457484514c808c07120",
+      "machineHash": "50f9eac7131029cd75cfc7e80f3347fa4a600b0fbb7d3457484514c808c07120",
+      "machineText": "최신 릴리스(격주 또는 핫픽스)",
+      "status": "machine-translated",
+      "sourcePreview": "Newest release (fortnightly or hotfix)",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-12-01T22:48:54Z"
     },
-    "b0067-cell-01": {
+    "b0074-cell-01": {
       "sourceHash": "f60eb37c73fc3ebea4b7c7b8c28b701e42759d08ca4f8a6daa3a6a15123cb0a3",
       "targetHash": "703d7d1b64da8030c96478fd34d08894338526737f3213f971946425b4ed7ad7",
       "machineHash": "703d7d1b64da8030c96478fd34d08894338526737f3213f971946425b4ed7ad7",
@@ -730,7 +796,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0068-cell-01": {
+    "b0075-cell-01": {
       "sourceHash": "2e965f91452c6e9812fec7354e6d017a49d1c0ecfe16249bbcffb880e13f4584",
       "targetHash": "76cc3af5640e3614ca34e774153e1febc20b6f213381bca55c65e3bffced1ded",
       "machineHash": "76cc3af5640e3614ca34e774153e1febc20b6f213381bca55c65e3bffced1ded",
@@ -742,7 +808,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0069-cell-01": {
+    "b0076-cell-01": {
       "sourceHash": "ac9bfa055c2150b9d4a4c92407a44fbc208bd7c1a231589ad98a9615a6ac7f81",
       "targetHash": "e6677917bebe89446e0efa37f5750d17fc6f363b1b97d4cf429d9dc0b56ae094",
       "machineHash": "61b860c2f1a789745d5008f92e594f12ce60d98d495f874a2481b802756a48a8",
@@ -754,7 +820,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0070-cell-01": {
+    "b0077-cell-01": {
       "sourceHash": "800283e09c8f94824a82d12216a3d2e382e85e531ea4d4f4423c0c68ff0d6efa",
       "targetHash": "a1e202feb1cd675a7c6c576db07d6142f71bb5f1df8e936188d931833616d2f5",
       "machineHash": "a1e202feb1cd675a7c6c576db07d6142f71bb5f1df8e936188d931833616d2f5",
@@ -766,7 +832,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0071-cell-01": {
+    "b0078-cell-01": {
       "sourceHash": "2135610476297c84fae3c23b7d53fa0fb152883069e2dff8b79a7cad814e4564",
       "targetHash": "a1486110c09a3c9dbea2c7454f397b8e3afe8726b19a1b0445ac81f2b492be7e",
       "machineHash": "c4c98007b3f0aeb1f8f22e8456d16e3ad87d32ee993a15be0368a26c492a101d",
@@ -778,7 +844,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0072-cell-01": {
+    "b0079-cell-01": {
       "sourceHash": "c968f9894c46eb3cf631c109187129f24dd257a1ade296883938c16e1e5e1d37",
       "targetHash": "c7539dfec90ec9d90158bc8b55e3323ce74f237b07c9b8579875f4fee605c4fb",
       "machineHash": "c7539dfec90ec9d90158bc8b55e3323ce74f237b07c9b8579875f4fee605c4fb",
@@ -790,14 +856,14 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0073-cell-01": {
+    "b0080-cell-01": {
       "sourceHash": "b6cb51e89f1d8bc5ff7f76248a3c77913b3f460532845a0b8ef6b810ca63930f",
       "targetHash": "b6cb51e89f1d8bc5ff7f76248a3c77913b3f460532845a0b8ef6b810ca63930f",
       "status": "protected",
       "sourcePreview": "`wails3 update cli -pre`",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0074-cell-01": {
+    "b0081-cell-01": {
       "sourceHash": "67288acc221a41a51956776f39ad4f70f48229a7fedcb7c0ae90f8652d654eb5",
       "targetHash": "c3d17e0955095cb979b5db0ae9d4b981447a069d216da5f4fc0bd805257045a9",
       "machineHash": "c3d17e0955095cb979b5db0ae9d4b981447a069d216da5f4fc0bd805257045a9",
@@ -809,19 +875,19 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0075-cell-01": {
-      "sourceHash": "87c500d31c23a3f5ba530d53d3e23e551ceb799838e0858c23748594f5b3c270",
-      "targetHash": "cffb3b1edcb6e3fdf204ff87988eea5f08eadc1a1072f7687e0ea2d6ed6de998",
-      "machineHash": "4d6ebb6d9b945790c0c03f8318f6cf78e701f999f899236a78d5bba34f6776d9",
-      "machineText": "`@wailsio/runtime`(`latest` = 위클리/핫픽스, `next` = 나이틀리)",
-      "status": "reviewed",
-      "sourcePreview": "`@wailsio/runtime` (`latest` = weekly/hotfix, `nightly` = nightly)",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+    "b0082-cell-01": {
+      "sourceHash": "c405df1510f70ace993614f4ff9f086f789760c8ba807c6aa7babff41f8dc93d",
+      "targetHash": "4d80001b34dc8145cf50bfa34677536ba05b8054a69832d0029e864741273f2a",
+      "machineHash": "4d80001b34dc8145cf50bfa34677536ba05b8054a69832d0029e864741273f2a",
+      "machineText": "`@wailsio/runtime` (`latest` = 격주/핫픽스, `nightly` = 나이틀리)",
+      "status": "machine-translated",
+      "sourcePreview": "`@wailsio/runtime` (`latest` = fortnightly/hotfix, `nightly` = nightly)",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-12-01T22:48:54Z"
     },
-    "b0076-text-01": {
+    "b0083-text-01": {
       "sourceHash": "925546272eccb7dbf3b6918405a66bd7080ea543127084e8e8ee20352cd91ff8",
       "targetHash": "f1fbfc6c9425b79be1ff84550ab374b1631e96980863fc8af641e50a09f7a8d7",
       "machineHash": "f1fbfc6c9425b79be1ff84550ab374b1631e96980863fc8af641e50a09f7a8d7",
@@ -833,7 +899,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0077-heading-01": {
+    "b0084-heading-01": {
       "sourceHash": "2eee037c67fbe81b5c419d833bd1dde6f59246b189cb1f54ca80e1d1ecb51dc5",
       "targetHash": "4cf7027a18893d8bcbf991e866a9c8a53fbe2466b507ebc68aa18d21085b7acd",
       "machineHash": "4cf7027a18893d8bcbf991e866a9c8a53fbe2466b507ebc68aa18d21085b7acd",
@@ -845,7 +911,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0078-cell-01": {
+    "b0085-cell-01": {
       "sourceHash": "52656e8104eef3fddd3d4546903fa0de93c0625abf47b3dd8130f7705d6a513e",
       "targetHash": "4cf7027a18893d8bcbf991e866a9c8a53fbe2466b507ebc68aa18d21085b7acd",
       "machineHash": "4cf7027a18893d8bcbf991e866a9c8a53fbe2466b507ebc68aa18d21085b7acd",
@@ -857,7 +923,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0079-cell-01": {
+    "b0086-cell-01": {
       "sourceHash": "d4e8830a71c73edffe0115b8abad16b0b5cb2e121047c64cd01995203cfad062",
       "targetHash": "dfa401cd0e8a723cfd38ff4ae39af0ea0efcd86d0767a5a435a57a3fdaf70882",
       "machineHash": "dfa401cd0e8a723cfd38ff4ae39af0ea0efcd86d0767a5a435a57a3fdaf70882",
@@ -869,14 +935,14 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0080-cell-01": {
+    "b0087-cell-01": {
       "sourceHash": "f178524f8e7154c0d7d53c52ae1e527671936d8d14b65bdb557f859f9e27175d",
       "targetHash": "f178524f8e7154c0d7d53c52ae1e527671936d8d14b65bdb557f859f9e27175d",
       "status": "protected",
       "sourcePreview": "`master`",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0081-cell-01": {
+    "b0088-cell-01": {
       "sourceHash": "b0fe384c97cf0038eb693c9ce6e0dcf149d985f96f7ef38e6671a9664b7b02a3",
       "targetHash": "e79fd165a4162f8187c72d06be6ebd380452d50ed845da02175a9bd49410a94d",
       "machineHash": "e79fd165a4162f8187c72d06be6ebd380452d50ed845da02175a9bd49410a94d",
@@ -888,14 +954,14 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0082-cell-01": {
+    "b0089-cell-01": {
       "sourceHash": "0bb4bb9f7fa2036cb11a248130d9ca4c3d3884db7a3dc02d248ce3f234ff111a",
       "targetHash": "0bb4bb9f7fa2036cb11a248130d9ca4c3d3884db7a3dc02d248ce3f234ff111a",
       "status": "protected",
       "sourcePreview": "`releases/**`",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0083-cell-01": {
+    "b0090-cell-01": {
       "sourceHash": "f9356e6cbd737c5be1e9b2f7b5c9e491bc508821359f2dff8fb9a1128c0f6dae",
       "targetHash": "74f277b18f362f7d1b10640327e79ba8d0bb81affe74c351d7c1f04449f3150c",
       "machineHash": "74f277b18f362f7d1b10640327e79ba8d0bb81affe74c351d7c1f04449f3150c",
@@ -907,19 +973,19 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0084-text-01": {
-      "sourceHash": "6dfc1cf261621d7776c9c7c4b1aded52deb66289750df3908790e5c54b7922ba",
-      "targetHash": "3b7cb7451ea93203c6fdfc70f637f8bd5d96e1547bb7d1fa938b89c9fb0eb537",
-      "machineHash": "3b7cb7451ea93203c6fdfc70f637f8bd5d96e1547bb7d1fa938b89c9fb0eb537",
-      "machineText": "위클리는 `master`에서 만들지만 **그 브랜치의 최신 커밋에서 만들지는 않습니다**. 워크플로는 이전 위클리 이후의 커밋 중 필수 검사(`v3 Build Results`, `Run Go Tests`, `Bundled runtime matches source`)를 모두 통과한 가장 최신 커밋을 선택하고 정확히 그 커밋에 태그를 지정합니다. 통과한 커밋이 하나도 없으면 아무것도 릴리스하지 않습니다. 나이틀리는 `master`에서 만들며, HEAD가 검사를 통과하지 않았을 때도 경고만 표시합니다.",
-      "status": "reviewed",
-      "sourcePreview": "Weeklies are cut from `master`, but **not from its tip**: the workflow picks the newest commit since…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+    "b0091-text-01": {
+      "sourceHash": "82bdbc3e39b7f20079c0448f20b0facbb7d92ccb965fdbd86d6d7c43d4410505",
+      "targetHash": "f6d6b6252d9c89ef641de1bf64930ca6329134a2d4f377962ebae0bce1b5ebe8",
+      "machineHash": "f6d6b6252d9c89ef641de1bf64930ca6329134a2d4f377962ebae0bce1b5ebe8",
+      "machineText": "격주 릴리스는 `master`에서 생성되지만 **최신 커밋(tip)에서 생성되지는 않습니다**. 워크플로는 이전 격주 릴리스 이후의 커밋 중 필수 검사(`v3 Build Results`, `Run Go Tests`, `Bundled runtime matches source`)를 모두 통과한 가장 최신 커밋을 선택하고, 정확히 그 커밋에 태그를 지정합니다. 통과한 커밋이 없으면 아무것도 릴리스되지 않습니다. 나이틀리는 `master`에서 생성되며, HEAD가 통과 상태가 아니면 경고만 표시합니다.",
+      "status": "machine-translated",
+      "sourcePreview": "Fortnightly releases are cut from `master`, but **not from its tip**: the workflow picks the newest …",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-12-01T22:48:54Z"
     },
-    "b0085-heading-01": {
+    "b0092-heading-01": {
       "sourceHash": "148f77a8fdd075079f23737c988d86d23ccbc5bc86340aea8405ae52a85fa8b4",
       "targetHash": "53e4b5936be3262ab1fc33847e054d288dad4c84516931cb5a55e4ddea86251a",
       "machineHash": "53e4b5936be3262ab1fc33847e054d288dad4c84516931cb5a55e4ddea86251a",
@@ -931,31 +997,31 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0086-text-01": {
-      "sourceHash": "e838c68cc47aed2cda32c3e583cef2b42153a393acee17582af7a064526922d3",
-      "targetHash": "90d6c12183ac5c2115394a739e78bcc873e74c088d9bb4ebbb0014548df37cd7",
-      "machineHash": "90d6c12183ac5c2115394a739e78bcc873e74c088d9bb4ebbb0014548df37cd7",
-      "machineText": "릴리스 권한은 프로젝트 Lead에게만 있습니다(거버넌스 문서 참조). 기여자는 태그를 지정하거나 게시하지 않으며, `v3/UNRELEASED_CHANGELOG.md`에 항목을 추가합니다.",
-      "status": "reviewed",
+    "b0093-text-01": {
+      "sourceHash": "f63de58a409ea5859195d79ddf41b6c86bb98b4d7d9c46effc39873d6987e12a",
+      "targetHash": "f1a9476f8d47d6f9145c60b612d4ccb74abee279367cca9210edd5ad3548adf8",
+      "machineHash": "f1a9476f8d47d6f9145c60b612d4ccb74abee279367cca9210edd5ad3548adf8",
+      "machineText": "릴리스 권한은 프로젝트 리드로 제한됩니다(거버넌스 문서 참조). 기여자는 태그를 지정하거나 게시하지 않으며, PR 제목이나 `## Release notes` 설명 섹션에 사용자에게 표시되는 변경 사항을 기술합니다. 릴리스 자동화는 정확히 테스트한 커밋 범위에 병합된 PR을 바탕으로 릴리스 노트를 생성합니다. `v3/UNRELEASED_CHANGELOG.md`은(는) 제거되었습니다.",
+      "status": "machine-translated",
       "sourcePreview": "Release rights are limited to the project Lead (see the governance document). Contributors never tag…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-11-02T23:47:13Z"
     },
-    "b0087-text-01": {
-      "sourceHash": "387dc819de83611dded717da09e75e41de0e4e00cdc75d3bde2721a7f4c7237e",
-      "targetHash": "13fd202ebcbc2f43bbb294c172f3e281db920f96ed60c86e4bacc0b5b5cc622f",
-      "machineHash": "13fd202ebcbc2f43bbb294c172f3e281db920f96ed60c86e4bacc0b5b5cc622f",
-      "machineText": "모든 작업은 **Nightly + Weekly Release v3**(`.github/workflows/nightly-release-v3.yml`)에서 실행됩니다.",
-      "status": "reviewed",
-      "sourcePreview": "Everything runs from **Nightly + Weekly Release v3** (`.github/workflows/nightly-release-v3.yml`):",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+    "b0094-text-01": {
+      "sourceHash": "84d72f1fbad5203cece1217dbdf73c1246dd1fa596ef584c67674094b26d869b",
+      "targetHash": "472f9ff4f3526e7e8e32334ec8b639851aad2dad15f5163cdf5592d8d8fde263",
+      "machineHash": "472f9ff4f3526e7e8e32334ec8b639851aad2dad15f5163cdf5592d8d8fde263",
+      "machineText": "모든 작업은 **Nightly + Fortnightly Release v3**(`.github/workflows/nightly-release-v3.yml`)에서 실행됩니다:",
+      "status": "machine-translated",
+      "sourcePreview": "Everything runs from **Nightly + Fortnightly Release v3** (`.github/workflows/nightly-release-v3.yml…",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-12-02T10:02:01Z"
     },
-    "b0088-text-01": {
+    "b0095-text-01": {
       "sourceHash": "3fa6c624dfc1ba759d4330a945f1ad00cd96fcce8c0baaf739050304ec274aac",
       "targetHash": "65b0e2c16fadaf875f4b6059b0f342ac1ce190355371dda2f0687e9c92133295",
       "machineHash": "65b0e2c16fadaf875f4b6059b0f342ac1ce190355371dda2f0687e9c92133295",
@@ -967,19 +1033,19 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0089-text-01": {
-      "sourceHash": "04248103da4e1c4567affc4460d2f2c5d05cf5678e13b06c6381815f83a3bc67",
-      "targetHash": "d8f7972ba379647cb81765f9f31f115ec5fa23dcd4cc7389c58201f858d293a8",
-      "machineHash": "d8f7972ba379647cb81765f9f31f115ec5fa23dcd4cc7389c58201f858d293a8",
-      "machineText": "\u003cstrong\u003e주간 릴리스(자동)\u003c/strong\u003e는 시드니 시간 20:00에 실행됩니다. GitHub cron은 UTC만 지원하므로 두 개의 cron(UTC 09:00 및 10:00)을 예약하며, 가드 작업은 시드니에서 20:00일 때만 진행합니다(DST 반영). 주간 릴리스는 릴리스 게이트를 통과한 뒤 성공 상태인 최신 커밋을 선택하고, 마이너 버전을 올린 다음, 변경 로그를 건드리지 않고 해당 커밋에 태그를 지정합니다. 이후 `master`에서 버전 필드(`version.txt` 및 런타임 패키지 버전)만 업데이트하므로 선택된 커밋 이후에 병합된 종속성과 잠금 파일 업데이트가 유지됩니다. npm은 `master`가 아니라 태그에서 게시합니다.",
+    "b0096-text-01": {
+      "sourceHash": "65b3cc43410088a1f71ca5d32cb0227a7f2f8dc2cd3067f08fc35615be700d81",
+      "targetHash": "2d4eeae9e966b8f2f39bb254d49372241185f84a2c739f289ede6ace1eef942e",
+      "machineHash": "2d4eeae9e966b8f2f39bb254d49372241185f84a2c739f289ede6ace1eef942e",
+      "machineText": "**격주(자동)**: 격주 일요일 시드니 시간 20:00에 실행됩니다. GitHub cron은 UTC만 지원하며 \"격주\"를 표현할 수 없습니다. 그래서 두 개의 cron(UTC 09:00 및 10:00)이 매주 일요일에 실행되고, 가드 작업은 시드니 시간(일광 절약 시간 반영)으로 20:00이면서 `FORTNIGHTLY_ANCHOR_SYDNEY`(2026년 12월 6일)로부터 2주의 정수배만큼 지난 일요일인 경우에만 진행됩니다. 격주 릴리스는 릴리스 게이트를 통과한 뒤 CI를 통과한 가장 최신 커밋을 선택하고 마이너 버전을 올립니다. 이어서 변경 로그를 건드리지 않고 해당 커밋에 태그를 지정한 다음, `master`에서 버전 필드(`version.txt` 및 런타임 패키지 버전)만 업데이트합니다. 따라서 선택된 커밋 이후에 병합된 의존성 및 lockfile 업데이트는 그대로 유지됩니다. npm 패키지는 `master`이 아니라 태그에서 게시됩니다.",
       "status": "machine-translated",
-      "sourcePreview": "**Weekly (automatic)** at 20:00 Sydney time. GitHub cron is UTC-only, so two crons (09:00 and 10:00 …",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+      "sourcePreview": "**Fortnightly (automatic)** at 20:00 Sydney time, every second Sunday. GitHub cron is UTC-only and c…",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-26T09:26:52Z"
+      "updatedAt": "2026-12-02T09:39:20Z"
     },
-    "b0090-text-01": {
+    "b0097-text-01": {
       "sourceHash": "452d3f1c4b07778fd8cc42a0fe1268c383640b206675adc4fb41e29a04db4c21",
       "targetHash": "1e28b6898087750f7d16d643f93d595e20e580fad1b8cdcfcd2e977e51172b95",
       "machineHash": "1e28b6898087750f7d16d643f93d595e20e580fad1b8cdcfcd2e977e51172b95",
@@ -991,7 +1057,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0091-text-01": {
+    "b0098-text-01": {
       "sourceHash": "9ff7a3e081c12666d52ec296f67c3fc916399ecc32f5e95316dd73c91a38145b",
       "targetHash": "a5c46217b0f6dfe9257fcbd89d20a572cd084cf807992c20c542593070aa31a4",
       "machineHash": "a5c46217b0f6dfe9257fcbd89d20a572cd084cf807992c20c542593070aa31a4",
@@ -1003,19 +1069,19 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-26T09:26:52Z"
     },
-    "b0092-text-01": {
-      "sourceHash": "bd5629d573c0e5a37ced864179813be4012c065a38275aa72aa106ead15391f9",
-      "targetHash": "b2dadcb6c8bf257f6e83c2c4d991b095f137c0d115529ca8b6f8e68d1a4a215c",
-      "machineHash": "b2dadcb6c8bf257f6e83c2c4d991b095f137c0d115529ca8b6f8e68d1a4a215c",
-      "machineText": "로컬 드라이런: `cd v3/tasks/release \u0026\u0026 go run release.go --dry-run --channel weekly`. 파생된 플래그는 `go run release.go --print-policy v3.2.0-nightly.20261102`에서 확인할 수 있습니다.",
-      "status": "reviewed",
-      "sourcePreview": "Local dry run: `cd v3/tasks/release \u0026\u0026 go run release.go --dry-run --channel weekly`; `go run releas…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+    "b0099-text-01": {
+      "sourceHash": "259eac0761fd65a154fc01137326a296f336613483f6fcb112c03a1433f0926b",
+      "targetHash": "f5ffb0775b5e57e703e9ce0236e537668b667095359958f54fa43caac72f3758",
+      "machineHash": "f5ffb0775b5e57e703e9ce0236e537668b667095359958f54fa43caac72f3758",
+      "machineText": "로컬 드라이 런: `cd v3/tasks/release \u0026\u0026 go run release.go --dry-run --channel fortnightly`. `go run release.go --print-policy v3.2.0-nightly.20261102` 명령은 도출된 플래그를 표시합니다.",
+      "status": "machine-translated",
+      "sourcePreview": "Local dry run: `cd v3/tasks/release \u0026\u0026 go run release.go --dry-run --channel fortnightly`; `go run r…",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-12-02T10:02:01Z"
     },
-    "b0093-heading-01": {
+    "b0100-heading-01": {
       "sourceHash": "b24f004a8c43c5995a0c37f28d3be26f0dde452c41e0726aee325c5d2535a6c7",
       "targetHash": "e7eb348309826d89c86f0a9101a1d911256a48ee44c8d38cea23e420b4bdde00",
       "machineHash": "e7eb348309826d89c86f0a9101a1d911256a48ee44c8d38cea23e420b4bdde00",
@@ -1027,7 +1093,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0094-text-01": {
+    "b0101-text-01": {
       "sourceHash": "46cd787deae3d3cb2fb6700efe592d73f3b530a811204fb70a746ae9691c6c35",
       "targetHash": "01e195650db3ae75e5ba5ddb85de87e6d9302b8bafb576c6a7421dbc9118f8e1",
       "machineHash": "01e195650db3ae75e5ba5ddb85de87e6d9302b8bafb576c6a7421dbc9118f8e1",
@@ -1039,7 +1105,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0095-text-01": {
+    "b0102-text-01": {
       "sourceHash": "b433b6538f65bd9e6024a7f44c1dd52ef9ae7c9b6b3b3f6a940630236357fed8",
       "targetHash": "d796bc3c28cee3cca0c1f070523ab3c2600c6c7f3be6644ea4c7a07648427c4f",
       "machineHash": "d796bc3c28cee3cca0c1f070523ab3c2600c6c7f3be6644ea4c7a07648427c4f",
@@ -1051,7 +1117,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0096-text-01": {
+    "b0103-text-01": {
       "sourceHash": "566fc02588ae918d4e7e3642d45c3a4774e9a90ca851b16b4fc29d63f764a253",
       "targetHash": "027015a786dc8a82502abcf3da522d4712732e041d03686480a95926523d6496",
       "machineHash": "027015a786dc8a82502abcf3da522d4712732e041d03686480a95926523d6496",
@@ -1063,7 +1129,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0097-heading-01": {
+    "b0104-heading-01": {
       "sourceHash": "7e023a5ff750309e3acf0b318e974eae0f335f79ff6c8d68bbbf62bb884011de",
       "targetHash": "b16ce27219321675f34ccad58000e2ebfd0f5f5357eb3ca9162acbdc974d77db",
       "machineHash": "b16ce27219321675f34ccad58000e2ebfd0f5f5357eb3ca9162acbdc974d77db",
@@ -1075,19 +1141,19 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0098-text-01": {
-      "sourceHash": "3b31d650215218d3313034808ef464f49cafe8a6b0302f2304edb245ec0ae5ce",
-      "targetHash": "416086be27cac929202afa4eea5d55169ddfc5a1d3bac36c930a5256249f20de",
-      "machineHash": "416086be27cac929202afa4eea5d55169ddfc5a1d3bac36c930a5256249f20de",
-      "machineText": "다음 항목 중 하나라도 있으면 **주간** 릴리스는 태그 생성을 거부합니다. 나이틀리 릴리스에는 절대 적용되지 않습니다.",
-      "status": "reviewed",
-      "sourcePreview": "The **weekly** (never the nightly) refuses to tag while any of these exist:",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+    "b0105-text-01": {
+      "sourceHash": "ef4501f629fd4ca3e13ee4af56174b41cfcabff1e20caa292a986ae8d6889912",
+      "targetHash": "b705744a9522f4032f8fa2b500026e24bd227e12a031813595d40346a98fc0e1",
+      "machineHash": "b705744a9522f4032f8fa2b500026e24bd227e12a031813595d40346a98fc0e1",
+      "machineText": "**격주 릴리스**(나이틀리는 해당하지 않음)는 다음 항목이 하나라도 존재하면 태그 지정을 거부합니다.",
+      "status": "machine-translated",
+      "sourcePreview": "The **fortnightly release** (never the nightly) refuses to tag while any of these exist:",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-12-01T22:48:54Z"
     },
-    "b0099-text-01": {
+    "b0106-text-01": {
       "sourceHash": "8f4b33ede29bbcf3adbad39b32938a2a3a4dea86f772a98e6311d2ad56fde43c",
       "targetHash": "729adccec97377a48461607d3469b6bd633bd88d7b8905a5e5af79daeb7414d2",
       "machineHash": "729adccec97377a48461607d3469b6bd633bd88d7b8905a5e5af79daeb7414d2",
@@ -1099,31 +1165,31 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0100-text-01": {
-      "sourceHash": "2d51c9acea8818785f62f2da33120781f2ddc1fa52d8c89965315c3ce13331d2",
-      "targetHash": "2ca6ec96e864f8f910b0510b17cc59bee3f6a8c16fdf861797ef1df6ba3181e3",
-      "machineHash": "2ca6ec96e864f8f910b0510b17cc59bee3f6a8c16fdf861797ef1df6ba3181e3",
-      "machineText": "지난 주간 릴리스 이후 생성되었으며 `regression` 레이블이 지정된 열린 이슈;",
-      "status": "reviewed",
-      "sourcePreview": "open issues labelled `regression` created since the last weekly;",
+    "b0107-text-01": {
+      "sourceHash": "20fa8abb96feeac33ceab8762c0b328b292a88fca3eda7adab10c0fbbb70af75",
+      "targetHash": "4efa8998cba989a6c228e40b272a8ce6fd8693414ad492ff2c284a5dd952dd9c",
+      "machineHash": "4efa8998cba989a6c228e40b272a8ce6fd8693414ad492ff2c284a5dd952dd9c",
+      "machineText": "마지막 격주 릴리스 이후 생성되었으며 `regression` 레이블이 지정된 열린 이슈",
+      "status": "machine-translated",
+      "sourcePreview": "open issues labelled `regression` created since the last fortnightly release;",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-01T22:48:54Z"
+    },
+    "b0108-text-01": {
+      "sourceHash": "62b47b4238afd8b1b2292b0de411636878afd323b81131dd746f989356984979",
+      "targetHash": "4204282d0974fcd8f8b91516c3989e7b2ad2f20b7f8bfd72e2d5ccf0341e0720",
+      "machineHash": "4204282d0974fcd8f8b91516c3989e7b2ad2f20b7f8bfd72e2d5ccf0341e0720",
+      "machineText": "심각도가 critical 또는 high인 미해결 Dependabot 알림, 심각도가 critical 또는 high인 미해결 코드 스캔 알림, 그리고 모든 미해결 비밀 스캔 알림(**배포되는 코드에만 해당**). `v2/internal/staticanalysis/test/`(정적 분석 픽스처), `v3/examples/`, `v2/examples/`, `website/`, `docs/`, `.github/` 또는 임의의 `examples/` 디렉터리에만 있는 알림은 무시됩니다(`v3/tasks/releasegate/main.go`의 `SHIPPED_ALERT_IGNORE`, **소유자가 검토**).",
+      "status": "machine-translated",
+      "sourcePreview": "open Dependabot alerts of severity critical or high, open code-scanning alerts of critical or high s…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-11-02T23:47:13Z"
     },
-    "b0101-text-01": {
-      "sourceHash": "75197c10b52ce49da77047b51d02252b9af1df684f06c1876a3ce806a7065ff6",
-      "targetHash": "d77e9b827804c25c8df78a4adb2cebca7d36b3116eacbbf8352afec37d3e4cc6",
-      "machineHash": "dac5544316ab5def308cebb357d4e09cfd93c920d8ca97e87af80afdbc640458",
-      "machineText": "출시되는 코드에만 해당하는\u003cstrong\u003e\u003c/strong\u003e 열린 심각도 치명적 또는 높음의 Dependabot 알림, 열린 심각도 치명적 또는 높음의 코드 스캔 알림, 열린 모든 비밀 스캔 알림. `v3/examples/`, `v2/examples/`, `website/`, `docs/`, `.github/` 또는 `examples/` 디렉터리에만 있는 알림은 무시합니다(`.github/scripts/check-release-blockers.sh`의 `SHIPPED_ALERT_IGNORE`, \u003cstrong\u003e소유자가 검토\u003c/strong\u003e);",
-      "status": "reviewed",
-      "sourcePreview": "open Dependabot alerts of severity critical or high, open code-scanning alerts of critical or hig",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
-      "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
-    },
-    "b0102-text-01": {
+    "b0109-text-01": {
       "sourceHash": "1b385bd81a0263a3996e77d7af193864863b8545051d9ba54afb80eb1eeb1660",
       "targetHash": "f48ef3806dc6f9a2b476c663c2cd93128ccfcb193e179e1d2483c6b027d88a80",
       "machineHash": "f48ef3806dc6f9a2b476c663c2cd93128ccfcb193e179e1d2483c6b027d88a80",
@@ -1135,7 +1201,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0103-text-01": {
+    "b0110-text-01": {
       "sourceHash": "04f729654c2f200141012d7a1d1928866c1f70790a4adc1f6f4d085b42df617a",
       "targetHash": "9e0207839451e05be7c915bb5cc4055ed49cc4abcf4bd4fbf2b7796af1e3cb77",
       "machineHash": "9e0207839451e05be7c915bb5cc4055ed49cc4abcf4bd4fbf2b7796af1e3cb77",
@@ -1147,31 +1213,31 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-26T09:26:52Z"
     },
-    "b0104-text-01": {
-      "sourceHash": "98e18c6802ce71f96c0c3290fc7948bc857a7be6f5b6fbf481b9782c5cf1d21a",
-      "targetHash": "0c97f870fb2455781e7f284c02abdb68a5071f7b72a5be39e9b9fa81d0f667da",
-      "machineHash": "0c97f870fb2455781e7f284c02abdb68a5071f7b72a5be39e9b9fa81d0f667da",
-      "machineText": "**실패 시 동작.** 게이트는 **실패 시 차단**합니다. 알림 API나 허용 목록을 읽을 수 없으면 주간 릴리스가 중단됩니다. 실패하면 태그를 전혀 생성하지 않고 목록을 링크와 함께 작업 요약에 기록하며, 저장소 변수 `WEEKLY_STATUS_ISSUE`가 설정되어 있으면 단일 \"주간 릴리스 상태\" 이슈의 댓글을 업데이트합니다.",
-      "status": "reviewed",
+    "b0111-text-01": {
+      "sourceHash": "1dfb01f94d51229a58d1d5e50d6ddde818011f5ba33778432df7f4e59a2e89ed",
+      "targetHash": "a66caf3c30c456dd9da96cd89f1fd685a429389ae09858ab4565e96c4e7ed375",
+      "machineHash": "a66caf3c30c456dd9da96cd89f1fd685a429389ae09858ab4565e96c4e7ed375",
+      "machineText": "**실패 시 동작.** 게이트는 실패 시 **차단** 방식으로 동작합니다. 알림 API나 허용 목록을 읽을 수 없으면 격주 릴리스가 중단됩니다. 실패하면 아무것도 태그하지 않고, 목록을 링크와 함께 작업 요약에 기록하며, `FORTNIGHTLY_STATUS_ISSUE` 저장소 변수가 설정되어 있으면 단일 \"Fortnightly release status\" 이슈의 댓글을 업데이트합니다.",
+      "status": "machine-translated",
       "sourcePreview": "**Failure behaviour.** The gate fails **closed**: if an alert API or the allowlist cannot be read, t…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-12-02T10:02:01Z"
     },
-    "b0105-text-01": {
-      "sourceHash": "16b367f2cd65e36d1178408f557617c3ada81ee93b0693928d523e9f2745309a",
-      "targetHash": "20a43b7e5196f5d78234f43ef5431bd496571867950e8cfc29acb494f196dfff",
-      "machineHash": "20a43b7e5196f5d78234f43ef5431bd496571867950e8cfc29acb494f196dfff",
-      "machineText": "**GitHub에서 소유자가 수행해야 하는 설정**(자동으로 생성되는 항목은 없음): `P0`, `release-blocker`, `regression` 레이블을 생성합니다. \"주간 릴리스 상태\" 이슈를 생성하고 `WEEKLY_STATUS_ISSUE`를 해당 이슈 번호로 설정합니다. `WAILS_REPO_TOKEN`에 Issues, Pull requests, Administration(협업자 권한), Dependabot alerts, Code scanning alerts, Secret scanning alerts, Repository security advisories 및 조직 Members에 대한 읽기 권한과 상태 댓글 작성을 위한 Issues 쓰기 권한을 부여합니다. 기본 `GITHUB_TOKEN`는 이러한 항목을 읽을 수 없습니다.",
-      "status": "reviewed",
+    "b0112-text-01": {
+      "sourceHash": "411530ac788dfdae656a080cf75098deeee71f193adf5e2932801813bc1e433f",
+      "targetHash": "71256e6158fc8da7f50b492fba218870893f85a7f589966d733f2e508d90c408",
+      "machineHash": "71256e6158fc8da7f50b492fba218870893f85a7f589966d733f2e508d90c408",
+      "machineText": "**소유자가 GitHub에서 직접 해야 하는 설정**(자동으로 생성되는 항목은 없습니다): `P0`, `release-blocker`, `regression` 레이블을 만듭니다. \"Fortnightly release status\" 이슈를 만들고 `FORTNIGHTLY_STATUS_ISSUE` 값을 해당 이슈 번호로 설정합니다. `WAILS_REPO_TOKEN`에 Issues, Pull requests, Administration(협업자 권한), Dependabot alerts, Code scanning alerts, Secret scanning alerts, Repository security advisories 및 조직 Members에 대한 읽기 권한을 부여하고, 상태 댓글 작성을 위해 Issues 쓰기 권한도 부여합니다. 기본 `GITHUB_TOKEN`은(는) 이 항목들을 읽을 수 없습니다.",
+      "status": "machine-translated",
       "sourcePreview": "**Setup the owner must do on GitHub** (nothing is created automatically): create the labels `P0`, `r…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-12-02T10:02:01Z"
     },
-    "b0106-text-01": {
+    "b0113-text-01": {
       "sourceHash": "878980c08b1458a91c372c599934d8aa086abf99f4938cb3f22eff846932cc70",
       "targetHash": "f64a469b9d3dda80e92d730e97b9d4e1b9ab7714da7c0db0af8651a6b2f5c4e5",
       "machineHash": "f64a469b9d3dda80e92d730e97b9d4e1b9ab7714da7c0db0af8651a6b2f5c4e5",
@@ -1183,7 +1249,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0107-heading-01": {
+    "b0114-heading-01": {
       "sourceHash": "45ca56d179d4788c55ba9f7653b376d62e7faa738e92259e3d4f6f5c1b554f28",
       "targetHash": "85506b4d0a46b44e55039a8efc199ca6a764ec5221f5645afb5661d9de00cc92",
       "machineHash": "85506b4d0a46b44e55039a8efc199ca6a764ec5221f5645afb5661d9de00cc92",
@@ -1195,7 +1261,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0108-text-01": {
+    "b0115-text-01": {
       "sourceHash": "239d095e3eab3d3240f005d8aea6a63d24238069b666ebe030dcc76354dab0a3",
       "targetHash": "cd3b8f91d06dadb7404d4a04447b7ee295390215ce5809ccf48c6bcbafe6d365",
       "machineHash": "cd3b8f91d06dadb7404d4a04447b7ee295390215ce5809ccf48c6bcbafe6d365",
@@ -1207,7 +1273,7 @@
       "promptVersion": "mpress-translation-v2",
       "updatedAt": "2026-10-25T21:46:27Z"
     },
-    "b0109-text-01": {
+    "b0116-text-01": {
       "sourceHash": "7efc45d3526a6ee61cf87af02f9928a976368c3834994b19febbbe85da3d4d0b",
       "targetHash": "f63ff98a531330ccdc7fd65c205404b46da6ac5a1ccacef186999e856eb77feb",
       "machineHash": "f63ff98a531330ccdc7fd65c205404b46da6ac5a1ccacef186999e856eb77feb",
@@ -1220,16 +1286,16 @@
       "updatedAt": "2026-10-25T21:46:27Z"
     },
     "fm-description": {
-      "sourceHash": "25af264441ae167467c3ed6b1843aaa00cd1b70b07ace277837365c080ae0b44",
-      "targetHash": "3a3db6ee4111533407806ced2c6b88dfd2db42cfabd3c20a919d2cd93f689a5f",
-      "machineHash": "3a3db6ee4111533407806ced2c6b88dfd2db42cfabd3c20a919d2cd93f689a5f",
-      "machineText": "Wails v3의 나이틀리 및 위클리 릴리스 버전 관리 방식, 관리자가 릴리스하는 방법, 사용자가 버전을 고정해야 하는 이유를 설명합니다.",
-      "status": "reviewed",
-      "sourcePreview": "How Wails v3 versions its nightly and weekly releases, how maintainers cut them, and why users shoul…",
-      "provider": "codex",
-      "model": "gpt-5.6-sol",
+      "sourceHash": "5cd801894da216d89384b0ab0c3ff7449a6dac7a2e4d393c470447efadb86256",
+      "targetHash": "23e5ac54bb74759661b17bb3379c16537948d655c27691c06314780d8512d5ec",
+      "machineHash": "23e5ac54bb74759661b17bb3379c16537948d655c27691c06314780d8512d5ec",
+      "machineText": "Wails v3의 나이틀리 릴리스와 격주 릴리스의 버전 관리 방식, 메인테이너가 릴리스를 생성하는 방법, 그리고 사용자가 버전을 고정해야 하는 이유를 설명합니다.",
+      "status": "machine-translated",
+      "sourcePreview": "How Wails v3 versions its nightly and fortnightly releases, how maintainers cut them, and why users …",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T21:46:27Z"
+      "updatedAt": "2026-12-01T22:48:54Z"
     },
     "fm-title": {
       "sourceHash": "ba5dbb45f3a3c74da07e5a493cd1d37b3f7eb17bf1921a9c968540e6fa32d6cd",

@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "name": "Home",
+  "requires": [
+    "wails.native-views/1"
+  ],
+  "theme": {
+    "family": "borealis",
+    "mode": "system"
+  },
+  "windows": [
+    {
+      "id": "main",
+      "name": "Home",
+      "title": "Home",
+      "width": 560,
+      "height": 360,
+      "root": {
+        "id": "content",
+        "type": "page",
+        "props": {
+          "gap": "16px",
+          "padding": "32px"
+        },
+        "children": [
+          {
+            "id": "title",
+            "type": "heading",
+            "props": {
+              "level": 2,
+              "text": "Hello"
+            }
+          },
+          {
+            "id": "message",
+            "type": "text",
+            "props": {
+              "text": "Press the button to hear from Go."
+            },
+            "bindings": {
+              "text": {
+                "source": "home.message",
+                "mode": "oneWay"
+              }
+            }
+          },
+          {
+            "id": "greet",
+            "type": "button",
+            "props": {
+              "label": "Say hello"
+            },
+            "events": {
+              "click": "home.greet"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

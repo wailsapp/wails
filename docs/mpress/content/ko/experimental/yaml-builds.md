@@ -1,11 +1,8 @@
 ---
-title: "YAML 빌드"
+title: "wails.yaml로 빌드 구성"
 description: "하나의 wails.yaml 파일로 실험적인 Wails v3 네이티브 빌드 시스템을 구성하고 실행합니다."
-sidebar:
-  order: 2
-  badge:
-    text: "실험적 기능"
-    variant: caution
+slug: "experimental/yaml-builds"
+sourcePath: "experimental/yaml-builds.md"
 ---
 
 @note{type="caution" title="실험적 미리 보기"}
@@ -30,6 +27,8 @@ $env:WAILS_EXP_USE_WAKE = '1'
 ```
 
 이 변수는 존재 여부를 기준으로 참여를 활성화합니다. 따라서 값이 비어 있거나 `false`인 경우에도 활성화됩니다. 실험을 비활성화하려면 변수를 설정 해제합니다(Bash/Zsh에서는 `unset WAILS_EXP_USE_WAKE`, PowerShell에서는 `Remove-Item Env:WAILS_EXP_USE_WAKE`). `wails.yaml`이 활성화된 후에는 명령을 실행할 때 Wake를 다시 활성화해야 하며, Taskfile로 대체 실행되지 않습니다. 이 변수가 없으면 YAML 빌드/개발 라우팅과 YAML 프로젝트 생성이 비활성화되고 `migrate`, `config` 및 `eject` 명령을 사용할 수 없습니다. 마이그레이션하지 않은 프로젝트는 별도의 내장 Task 런타임을 계속 사용합니다.
+
+[FluidUI](/experimental/fluidui/) 프로젝트는 `wails.yaml`에 `native: true`이 있으면 자체적으로 기능을 활성화하므로 환경 변수가 필요하지 않습니다. 기본 Windows 설치 프로그램은 Go로 빌드되므로 `makensis`도 필요하지 않습니다. 자체 설치 프로그램 스크립트나 NSIS 정의를 사용하거나 영어 이외의 설치 프로그램 언어가 필요한 경우에만 NSIS가 필요합니다.
 
 ## 프로젝트 구성
 
@@ -99,6 +98,9 @@ wails3 build --targets darwin/universal --formats dmg
 
 두 번째 명령은 두 macOS 아키텍처를 결합하고 Go를 사용하여 서명되지 않은 DMG를 생성합니다. 지원되는 모든 데스크톱 호스트에서 실행할 수 있습니다.
 
+iOS와 Android는 항상 cgo를 사용하여 빌드되므로, 휴대폰용으로도 빌드하는 프로젝트에서는 대신 `targets:` 아래 각 데스크톱 대상의 `environment`에 `CGO_ENABLED: "0"`을 설정합니다. 예: `targets: { linux/amd64: { environment: { CGO_ENABLED: "0" } } }`.
+대상에 설정된 환경은 빌드 환경을 대체합니다.
+
 확정 모드는 실행 파일마다 독립적으로 선택됩니다. 선언된 `build.environment.CGO_ENABLED`, 대상 환경 또는 바이너리 환경은 명령을 호출한 터미널의 값을 재정의합니다. 그렇지 않으면 명시적으로 선택한 `purego` 태그, CLI/서버 프로그램 또는 Windows 대상에는 기본적으로 `0`이 사용되고, macOS 및 Linux GUI 프로그램에는 기본적으로 `1`이 사용됩니다. `--plan --json`은 각 실행 파일에 대해 확정된 컴파일러, CGo 모드 및 태그를 보고합니다. 교차 컴파일은 대상 파일을 생성하지만, 호환되지 않는 데스크톱 대상을 실행하려면 여전히 적절한 호스트가 필요합니다.
 
 `CGO_ENABLED=1`을 사용하면 Wake는 먼저 호환되는 네이티브 도구 체인 또는 구성된 `CC` 교차 컴파일러를 사용하고, 그다음 사용 가능한 경우 Windows 교차 빌드에 Zig를 사용한 후, 지원되는 환경에서는 기존 Docker/Podman 대체 수단을 사용합니다. 명시적인 `CC`은 대상 컴파일러, 라이브러리 및 sysroot를 제공해야 합니다. Zig만으로는 Linux GTK/WebKit sysroot가 제공되지 않습니다. 아래 설명과 같이 패키징 및 서명에는 추가 도구가 필요할 수 있습니다. 모바일 대상에는 CGo와 해당 플랫폼 SDK가 필요합니다.
@@ -164,13 +166,13 @@ Wake는 파일 형식과 대상 아키텍처를 검증하고, 실행 파일을 �
 
 서명되지 않은 패키지를 생성할 때의 호스트/도구 요구 사항은 서명할 때와 다릅니다:
 
-IPA 페이로드와 macOS 공증용 ZIP은 번들 경로, 실행 권한 및 상대 심볼릭 링크를 유지하면서 Go로 작성됩니다. 어느 작업에도 외부 `zip` 또는 `ditto` 실행 파일이 필요하지 않습니다. 이러한 아카이브에는 Finder 메타데이터나 리소스 포크가 아닌 애플리케이션 파일이 포함됩니다. 해당 메타데이터는 서명된 번들을 무효화하므로 macOS 서명 과정에서 이미 제거됩니다.
+IPA 페이로드와 macOS 공증용 ZIP은 Go로 작성되며, 번들 경로, 실행 권한 및 상대 심볼릭 링크를 유지합니다. 두 작업 모두 외부 `zip` 또는 `ditto` 실행 파일이 필요하지 않습니다. 이러한 아카이브에는 Finder 메타데이터나 리소스 포크가 아닌 애플리케이션 파일이 포함됩니다. macOS 서명 과정에서는 해당 메타데이터가 서명된 번들을 무효화하므로 이미 제거합니다.
 
 | 출력 | 생성 호스트 및 도구 | 서명 |
 | --- | --- | --- |
 | Windows MSIX | Windows, macOS 또는 Linux. Go 작성기를 사용하며 Windows SDK는 필요하지 않습니다. | 지원되는 모든 데스크톱 호스트에서 내보낸 RSA PFX를 사용하여 Go로 서명합니다. 인증서 저장소/공급자 ID에는 Windows SignTool이 필요합니다. |
 | Windows NSIS 설치 프로그램 | Windows, macOS 또는 Linux. 호스트 네이티브 `makensis`이 필요합니다. | 지원되는 모든 데스크톱 호스트에서 내보낸 RSA PFX를 사용하여 Go로 PE에 서명합니다. 인증서 저장소/공급자 ID에는 Windows SignTool이 필요합니다. |
-| macOS 앱 및 DMG | Windows, macOS 또는 Linux. Go 기반 조립, 유니버설 바이너리 병합 및 이식 가능한 DMG 작성기를 사용합니다. | 내보낸 RSA PKCS#12 ID를 사용한 Go 서명 또는 임시 서명을 지원합니다. 키체인 ID에는 계속 macOS 도구를 사용합니다. API 키 공증과 티켓 스테이플링은 Go에서 실행됩니다. |
+| macOS 앱 및 DMG | Windows, macOS 또는 Linux. Go 기반 조립, 유니버설 바이너리 병합 및 이식 가능한 DMG 작성기를 사용합니다. | 내보낸 RSA PKCS#12 ID를 사용한 Go 서명 또는 임시 서명을 지원합니다. 키체인 ID에는 계속 macOS 도구가 필요합니다. API 키를 사용한 공증과 티켓 스테이플링은 Go에서 실행됩니다. |
 | Linux DEB, RPM, Arch 및 Void | Windows, macOS 또는 Linux. 네이티브 Go 패키지 작성기를 사용합니다. | 내보낸 OpenPGP 키에는 네이티브 DEB/RPM/Arch 서명기를 사용합니다. 레거시 DEB/RPM 키 ID에는 외부 도구가 필요합니다. Void 출력은 서명되지 않습니다. |
 | Linux AppImage | Windows, macOS 또는 Linux를 지원합니다. Go 배포 도구와 SquashFS 작성기 및 대상 AppImage 런타임을 사용합니다. GUI 교차 패키징에는 제공된 Linux 런타임 트리가 필요합니다. | AppImage 서명을 위한 기본 제공 흐름은 없습니다. |
 
@@ -178,7 +180,7 @@ IPA 페이로드와 macOS 공증용 ZIP은 번들 경로, 실행 권한 및 상�
 
 이식 가능한 Apple 서명을 사용하려면 임시 서명용으로 `darwin.signing.identity: "-"`을 설정하거나, 내보낸 RSA PKCS#12 ID용으로 `darwin.signing.certificate`을 사용하세요. `darwin.signing.credential`에는 암호가 저장된 환경 변수의 이름을 지정합니다. 인증서 서명에는 공유 Go PFX/CMS 구현을 사용하며, 키체인에서 개인 키를 자동으로 내보내지 않습니다. 생성된 테스트 ID를 사용한 검증에서 씬 실행 파일과 유니버설 실행 파일, 중첩된 앱 번들, 프레임워크 및 DMG가 변조 거부를 포함한 Apple의 엄격한 네이티브 서명 검사를 통과했습니다.
 
-공증하려면 내보낸 Developer ID ID에 호환되는 RFC 3161 `darwin.signing.timestamp_server`도 필요합니다. 공유 검증기는 지원되는 SHA-2 타임스탬프 프로필을 허용하고 지원되지 않는 레거시 알고리즘은 거부합니다. 임시 서명은 공증할 수 없습니다. 네이티브 인증서 형식 검증은 실제 Developer ID 신뢰 및 Apple의 제출 승인과 별개입니다.
+공증하려면 내보낸 Developer ID ID에 호환되는 RFC 3161 `darwin.signing.timestamp_server`도 필요합니다. 공용 검증기는 지원되는 SHA-2 타임스탬프 프로필을 허용하고 지원되지 않는 레거시 알고리즘을 거부합니다. 임시 서명은 공증할 수 없습니다. 네이티브 인증서 형식 검증은 실제 Developer ID 신뢰 및 Apple의 제출 승인 여부와는 별개입니다.
 
 Go 스테이플러는 비공개 복사본에 티켓을 첨부하기 전에 Apple의 티켓 서명을 인증하고 티켓이 모든 아키텍처를 포괄하는지 확인합니다. 이 도구는 Apple이 지원 API로 공개하지 않은, 관찰을 통해 파악된 티켓 전달 프로토콜을 사용합니다. Gatekeeper의 현재 해지 검사를 대체하지는 않습니다. 앱 및 서명된 DMG 출력은 네이티브 `stapler validate` 검사와 엄격한 서명 검사를 통과했습니다.
 
@@ -195,11 +197,11 @@ zsync 파일을 요청하려면 `packages.appimage.update_info`을 설정하고,
 
 Arch 패키지는 시험판 정보를 네이티브 패키지 메타데이터에 보존합니다. 예를 들어 `1.2.3-beta.2`은 `1.2.3beta.2-1`이 되며, 최종 릴리스보다 앞에 정렬됩니다. Void 종속성에는 `gtk4` 같은 단순 패키지 이름을 사용할 수 있으며, 이는 `gtk4>=0`으로 정규화됩니다. 명시적인 버전 비교와 완전한 `name-version_revision` 값은 그대로 보존됩니다. 라이브러리 파일 이름이 아닌 Void 패키지 이름을 사용하십시오.
 
-지원되는 모든 데스크톱 호스트에서 GnuPG, `dpkg-sig` 또는 `rpmsign` 없이도 내보낸 ASCII-armored 또는 바이너리 OpenPGP 개인 키를 사용하여 DEB, RPM 및 Arch 패키지에 서명할 수 있습니다. `linux.signing.certificate`에는 키 파일을 설정하고 `credential`에는 해당 암호가 저장된 환경 변수의 이름을 설정하세요. DEB와 RPM에는 서명이 내장되며, Arch는 분리된 서명을 게시합니다. 개인 키는 서명 단계에서만 읽으며 패키지 자산이나 재사용 가능한 캐시 아티팩트에 복사되지 않습니다.
+지원되는 모든 데스크톱 호스트에서 내보낸 ASCII 아머 형식 또는 바이너리 OpenPGP 비공개 키를 사용해 DEB, RPM 및 Arch에 서명할 수 있으며, GnuPG, `dpkg-sig` 또는 `rpmsign`은 필요하지 않습니다. `linux.signing.certificate`에는 키 파일을, `credential`에는 키 암호를 담은 환경 변수의 이름을 설정합니다. DEB와 RPM에는 서명이 포함되며, Arch는 분리 서명을 게시합니다. 비공개 키는 서명 단계에서만 읽으며 패키지 자산이나 재사용 가능한 캐시 아티팩트에 복사하지 않습니다.
 
 GnuPG 키 식별자만 포함된 기존 DEB/RPM 구성에서는 계속 외부 서명기를 사용합니다. 이 종속성을 제거하려면 비밀 키를 내보내고 해당 경로를 대신 구성하세요. `./signing/release.asc` 같은 경로를 사용하세요. 키 파일이 없거나 읽을 수 없거나 유효하지 않으면 키링으로 대체하지 않고 실패합니다. DEB 서명은 `dpkg-sig` 패키지 서명 형식을 유지합니다. 이는 apt 저장소의 릴리스 메타데이터 서명을 대체하지 않습니다.
 
-Arch 패키지와 분리 서명을 만들려면 내보낸 ASCII-armored PGP 개인 키 파일을 사용하고, 선택적으로 암호 환경 변수의 이름을 지정하십시오.
+Arch 패키지와 분리 서명을 만들려면 내보낸 ASCII 아머 형식의 PGP 비공개 키 파일을 사용하고, 필요에 따라 키 암호를 담은 환경 변수의 이름을 지정합니다:
 
 ```yaml
 version: 3
@@ -225,7 +227,7 @@ profiles:
 
 로컬 환경이나 CI 비밀 저장소에서 지정된 환경 변수를 설정한 후 `wails3 build release`을 실행하십시오. 암호화되지 않은 키에는 `credential`을 생략하십시오. Go 서명기는 지원되는 모든 데스크톱 호스트에서 실행되며 GPG가 필요하지 않습니다. 원본 `.pkg.tar.zst`과 같은 디렉터리의 `.pkg.tar.zst.sig`을 게시하며, 두 파일은 아티팩트 영수증에 각각 기록됩니다. 키 내용은 빌드 캐시에 스테이징되거나 저장되지 않습니다. 서명과 해당 게시 결과는 캐시에서 절대 재사용되지 않습니다. 서명에 실패하면 이전에 게시된 파일 쌍이 보존되며, 어느 한 파일의 설치에 실패하면 게시 과정에서 두 파일을 모두 롤백합니다. 그렇다고 해서 동시 읽기 작업에 대해 두 파일 시스템 이름 변경이 원자적으로 처리되는 것은 아닙니다.
 
-macOS 앱 번들에는 보조 프로그램이 포함됩니다. 사용 목적 설명을 추가하고, 사용자 지정 엔타이틀먼트 파일을 제공하지 않은 경우 오디오 입력 엔타이틀먼트도 추가하려면 `darwin.microphone_usage_description`을 설정하세요. 사용자 지정 plist 및 엔타이틀먼트 소스는 변경되지 않습니다. 내보낸 RSA PKCS#12 ID는 지원되는 모든 데스크톱 호스트에서 Go 서명을 사용하며, `identity: "-"`은 이식 가능한 임시 서명을 선택합니다. 키체인 ID는 계속 macOS에서 `codesign`을 사용합니다. 티켓 스테이플링은 Go에서 실행됩니다. 공증 제출에는 기존 macOS 공증 키체인 프로필이나 App Store Connect 팀 API 자격 증명을 사용할 수 있습니다.
+macOS 앱 번들에는 보조 프로그램이 포함됩니다. `darwin.microphone_usage_description`을 설정하면 사용 목적 설명이 추가되며, 사용자 지정 권한 파일을 제공하지 않은 경우 오디오 입력 권한도 추가됩니다. 사용자 지정 plist 및 권한 소스는 변경되지 않습니다. 내보낸 RSA PKCS#12 ID는 모든 데스크톱 호스트에서 Go 서명을 사용하며, `identity: "-"`는 이식 가능한 임시 서명을 선택합니다. 키체인 ID는 macOS에서 계속 `codesign`을 사용합니다. 티켓 스테이플링은 Go에서 실행됩니다. 공증 제출에는 기존 macOS 공증 키체인 프로필이나 App Store Connect 팀 API 자격 증명을 사용할 수 있습니다:
 
 ```yaml
 version: 3
@@ -247,7 +249,7 @@ darwin:
 
 API 모드는 `notarytool` 없이 Go에서 제출, 업로드 및 폴링을 수행합니다. 세 필드를 모두 설정하고 `credential`은 생략하세요. 개인 키는 버전 관리에 포함하지 마세요. 키는 서명 시에만 읽으며 생성된 자산에 복사하거나 캐시하지 않습니다. 이 모드는 팀 API 키와 최대 5 GiB의 아카이브를 지원합니다. 멀티파트 업로드와 개별 API 키는 구현되어 있지 않습니다. 거부된 경우 제출 ID를 유지하고 Apple의 진단 로그를 비공개 임시 파일에 저장하며, 오류에 해당 파일 경로가 표시됩니다. 취소되거나 거부된 제출은 이전에 게시된 출력을 대체하지 않습니다. 승인되면 Wake가 Apple의 티켓을 가져와 검증한 뒤 Go에서 스테이플링합니다. 내보낸 ID와 팀 API 자격 증명을 사용하면 Linux, Windows 또는 macOS에서 서명, 제출 및 스테이플링을 실행할 수 있습니다. 키체인 프로필에는 여전히 macOS와 `notarytool`이 필요합니다.
 
-이식 가능한 인증서 서명은 AES/PBKDF2 또는 레거시 3DES PKCS#12 파일의 RSA ID를 지원합니다. RC2로 암호화해 내보낸 파일은 지원되는 암호화 방식으로 다시 내보내야 합니다. 공증된 이식 가능 서명에는 명시적인 SHA-2 RFC 3161 타임스탬프 서비스가 필요합니다. Go 검증기는 레거시 SHA-1 타임스탬프 서명을 거부합니다. 티켓 서비스는 관찰을 통해 파악된 Apple 프로토콜을 따르며 Apple Root G3를 고정하여 사용합니다. 배포 신뢰 및 해지에 대한 최종 판단 권한은 Gatekeeper에 있습니다.
+이식 가능한 인증서 서명은 AES/PBKDF2 또는 레거시 3DES PKCS#12 파일의 RSA ID를 지원합니다. RC2로 암호화된 내보내기 파일은 지원되는 암호화 알고리즘으로 다시 내보내야 합니다. 공증된 이식 가능한 서명에는 명시적인 SHA-2 RFC 3161 타임스탬프 서비스가 필요하며, Go 검증기는 레거시 SHA-1 타임스탬프 서명을 거부합니다. 티켓 서비스는 관찰된 Apple 프로토콜을 따르고 Apple Root G3를 고정합니다. 배포 신뢰 및 인증서 폐기에 대한 최종 판단은 Gatekeeper가 담당합니다.
 
 서명된 출력 파일은 플랫폼별 확장자를 그대로 유지합니다. 예를 들면
 `notes.signed.app` 및 `notes.signed.dmg`입니다.
@@ -259,6 +261,7 @@ API 모드는 `notarytool` 없이 Go에서 제출, 업로드 및 폴링을 수�
 | 명령 | 동작 |
 | --- | --- |
 | `r` | 변경되지 않은 백엔드를 포함해 강제로 다시 빌드하고 재시작합니다. |
+| `n` | 애플리케이션 상태를 전혀 유지하지 않고 다시 빌드한 후 재시작합니다. 데스크톱을 대상으로 하는 FluidUI 프로젝트에 사용합니다. |
 | `b` | 바인딩을 다시 생성하고 다시 빌드합니다. |
 | `f` | 프런트엔드를 재시작합니다. |
 | `c` | 터미널을 지웁니다. |
@@ -410,7 +413,7 @@ wails3 eject
 
 ## 호환성 기간
 
-`wails3 package`과 `wails3 sign`은 동일한 플래너를 가리키는 사용 중단 예정 별칭입니다. 새 자동화에서는 프로필 또는 형식과 함께 `wails3 build`을 사용해야 합니다. 도입은 릴리스별로 단계적으로 제한됩니다. 첫 번째 릴리스에서는 YAML을 새 프로젝트 경로로 사용하고, 다음 릴리스에서는 레거시 Taskfile 라우팅에 대해 경고하며, 그다음 릴리스에서는 별칭과 함께 Taskfile 실행을 제거합니다. 각 전환을 진행하려면 해당 릴리스의 네이티브 호스트 인수 테스트 매트릭스를 모두 통과해야 합니다.
+`wails3 package`과 `wails3 sign`은 동일한 플래너를 가리키는 더 이상 사용되지 않는 별칭입니다. 새로운 자동화에서는 프로필 또는 형식과 함께 `wails3 build`을 사용해야 합니다. 단, [FluidUI](/experimental/fluidui/) 프로젝트는 예외입니다. 이 프로젝트에서는 `wails3 package`이 이 컴퓨터에 대해 `wails.yaml`에 나열된 형식을 만들고, `wails3 sign`이 해당 형식에 서명합니다. 적용은 릴리스 단계별로 제한됩니다. 첫 번째 릴리스에서는 YAML을 새 프로젝트의 기본 경로로 지정하고, 그다음 릴리스에서는 기존 Taskfile 라우팅에 대해 경고하며, 그다음 릴리스에서는 별칭과 함께 Taskfile 실행을 제거합니다. 각 전환 단계에서는 해당 릴리스의 네이티브 호스트 승인 매트릭스가 모두 통과해야 합니다.
 
 모든 필드, 형식, 기본값 및 적용 규칙은 생성된 [`wails.yaml` 필드 참조](/reference/wails-yaml-fields/)에서 확인하세요.
 

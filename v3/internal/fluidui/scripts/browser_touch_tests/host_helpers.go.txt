@@ -1,0 +1,13 @@
+package gpu
+
+import (
+	"github.com/wailsapp/wails/v3/internal/fluidui/gpu/internal/hosttouch"
+	"github.com/wailsapp/wails/v3/internal/fluidui/gpu/internal/ui"
+)
+
+func TouchAuditBegin() uint64 { return hosttouch.BeginGesture() }
+func TouchAuditRevoke()       { hosttouch.RevokeGesture() }
+
+func TouchAuditPush(e TouchEvent) { hosttouch.Push(e) }
+
+func AuditInvokeTouchEnd() { ui.Get().AuditInvokeTouchEnd() }

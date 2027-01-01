@@ -1,0 +1,23 @@
+=== darwin
+version: '3'
+vars:
+  KEEP: me
+tasks:
+  custom:
+    cmds: ['echo keep']
+=== windows
+version: '3'
+vars:
+  KEEP: me
+tasks:
+  custom:
+    cmds: ['echo keep']
+=== linux
+version: '3'
+vars:
+  KEEP: me
+  PGP_KEY: "signing-key.asc"
+  SIGN_ROLE: "origin"
+tasks:
+  custom:
+    cmds: ['echo keep']

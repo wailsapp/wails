@@ -1,0 +1,5 @@
+{
+  "description": "An application written using Wails",
+  "name": "My Wails Application",
+  "wndClass": "WailsWebviewWindow"
+}

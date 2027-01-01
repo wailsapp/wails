@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "8a123241f9f0a9113bda",
+  "sourceFile": "experimental/fluidui/reference/components/spinner.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "zh-cn",
+  "segments": {
+    "b0001-heading-01": {
+      "sourceHash": "d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd",
+      "targetHash": "0d53f08678d8101b0c7e5053b30224fc671c55051770ba18207435ead7ad37bd",
+      "machineHash": "0d53f08678d8101b0c7e5053b30224fc671c55051770ba18207435ead7ad37bd",
+      "machineText": "示例",
+      "status": "machine-translated",
+      "sourcePreview": "Example",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:21:23Z"
+    },
+    "b0002-text-01": {
+      "sourceHash": "3c55306a6cc1815f23ce388976c422e5d8bc20ba488e767885c33df24ba03493",
+      "targetHash": "9b356ae5cd40f5fd51b9df9bd66f5874e155ee7d526ffafe00e9b4ae2e0b50c4",
+      "machineHash": "9b356ae5cd40f5fd51b9df9bd66f5874e155ee7d526ffafe00e9b4ae2e0b50c4",
+      "machineText": "这是绘制上图的代码。它返回一个`Element`，可放在窗口树中任何接受该对象的位置。",
+      "status": "machine-translated",
+      "sourcePreview": "This is the code that drew the picture above. It returns an `Element`, which you can put anywhere a …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:21:23Z"
+    },
+    "b0003-heading-01": {
+      "sourceHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "targetHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineHash": "c8e5998f6a3955c21d858936fe05c69621724d7f825c6e17793002a0fa798bf9",
+      "machineText": "API",
+      "status": "machine-translated",
+      "sourcePreview": "API",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:21:23Z"
+    },
+    "b0004-heading-01": {
+      "sourceHash": "82028805536b6a5cd22d26d094918e9a5ef9c7a07f76980770ad652d605d5aa3",
+      "targetHash": "82028805536b6a5cd22d26d094918e9a5ef9c7a07f76980770ad652d605d5aa3",
+      "machineHash": "82028805536b6a5cd22d26d094918e9a5ef9c7a07f76980770ad652d605d5aa3",
+      "machineText": "NewSpinner",
+      "status": "machine-translated",
+      "sourcePreview": "NewSpinner",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:21:23Z"
+    },
+    "b0005-text-01": {
+      "sourceHash": "c7d936e5e9b9d6ff47c2d2c8f6ee56cbd58b507dd5bfbb0786f73d2c9fed3b60",
+      "targetHash": "1fbf53b1997f53f2cd1af555d51ef3969a401b28598cfabe80a2a65c29bc66d6",
+      "machineHash": "1fbf53b1997f53f2cd1af555d51ef3969a401b28598cfabe80a2a65c29bc66d6",
+      "machineText": "要在终端中查看此 API，请使用上面的任意名称运行`go doc github.com/wailsapp/wails/v3/pkg/fluidui NewSpinner`。",
+      "status": "machine-translated",
+      "sourcePreview": "To read this API in a terminal, run `go doc github.com/wailsapp/wails/v3/pkg/fluidui NewSpinner`, wi…",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:21:23Z"
+    },
+    "fm-description": {
+      "sourceHash": "c1b0ac255783569f89f3aeb508e604476172abfbf797180f5dd841654a3d08bf",
+      "targetHash": "179627a03ec90f11b59f4f126f24a1d6f0671756bd169530c94ac2b739c97ffc",
+      "machineHash": "179627a03ec90f11b59f4f126f24a1d6f0671756bd169530c94ac2b739c97ffc",
+      "machineText": "旋转指示器是一段转动的圆弧，在无法确定进度时表示某项操作正在进行。对于已知进度，请使用进度条。",
+      "status": "machine-translated",
+      "sourcePreview": "A spinner is a turning arc that shows something is working when you cannot say how far along it is. …",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:21:23Z"
+    },
+    "fm-title": {
+      "sourceHash": "fd1172cfe3d279b894b52b76cd13a3e47850a6e1b007c319bdaf46be5466d446",
+      "targetHash": "be30fabffc3ba3ab6c64d8b5e0fe28458a3b656ddd56ad1603c8cce30818cce4",
+      "machineHash": "be30fabffc3ba3ab6c64d8b5e0fe28458a3b656ddd56ad1603c8cce30818cce4",
+      "machineText": "旋转指示器",
+      "status": "machine-translated",
+      "sourcePreview": "Spinner",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:21:23Z"
+    },
+    "h0001-text-001": {
+      "sourceHash": "11608c28951f02e30e85fd70797c0c9734690371dc00ef4b003712c1191836c3",
+      "targetHash": "fa023f0322ff66b1588ad779664e4f40e0384b07fc03ccbbe9e526c6266e0f18",
+      "machineHash": "fa023f0322ff66b1588ad779664e4f40e0384b07fc03ccbbe9e526c6266e0f18",
+      "machineText": "文本“正在同步你的资料库”旁的小型旋转指示器",
+      "status": "machine-translated",
+      "sourcePreview": "A small spinner beside the text Syncing your library",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:21:23Z"
+    },
+    "h0001-text-002": {
+      "sourceHash": "11608c28951f02e30e85fd70797c0c9734690371dc00ef4b003712c1191836c3",
+      "targetHash": "fa023f0322ff66b1588ad779664e4f40e0384b07fc03ccbbe9e526c6266e0f18",
+      "machineHash": "fa023f0322ff66b1588ad779664e4f40e0384b07fc03ccbbe9e526c6266e0f18",
+      "machineText": "文本“正在同步你的资料库”旁的小型旋转指示器",
+      "status": "machine-translated",
+      "sourcePreview": "A small spinner beside the text Syncing your library",
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "mpress-translation-v2",
+      "updatedAt": "2026-12-21T22:21:23Z"
+    }
+  }
+}

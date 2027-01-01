@@ -13,13 +13,15 @@ sourcePath: "getting-started/setup.md"
 
 ```bash
 # 1. Install the Wails CLI
-go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0
+go install github.com/wailsapp/wails/v3/cmd/wails3@latest
 
 # 2. Run the setup wizard
 wails3 setup
 ```
 
-마법사가 브라우저에서 열리고 종속성 확인, 전역 프로젝트 기본값, 선택적 크로스 플랫폼 도구 및 서명 자격 증명 설정을 안내합니다. 이러한 기본 설정은 여러 프로젝트에서 재사용할 수 있습니다.
+마법사는 종속성 검사, 전역 프로젝트 기본값, 선택적 크로스 플랫폼 도구 및 서명 자격 증명의 설정 과정을 안내합니다. 이러한 기본 설정은 여러 프로젝트에서 재사용할 수 있습니다.
+
+마법사는 [FluidUI 툴킷](/experimental/fluidui/)으로 그려진 별도의 창에서 열립니다. 이 창을 사용하려면 [FluidUI 실험 기능](/experimental/fluidui/#turn-it-on)(`WAILS_EXP_FLUIDUI=1`)을 명시적으로 활성화해야 하며, 처음에는 컴파일에 약 1분이 걸립니다. 이 기능을 활성화하지 않으면 `wails3`이 브라우저에서 동일한 마법사를 엽니다. GPU나 데스크톱 세션이 없거나 macOS에서 Apple의 Command Line Tools가 설치되어 있지 않은 경우처럼 창을 열 수 없을 때도 동일하게 브라우저에서 엽니다. 브라우저를 직접 선택하려면 `wails3 setup --browser`을 실행하세요.
 
 이제 첫 번째 프로젝트를 시작할 준비가 되었습니다:
 

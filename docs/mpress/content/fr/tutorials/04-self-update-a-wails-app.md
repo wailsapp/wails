@@ -17,7 +17,7 @@ Nous utiliserons **GitHub Releases** comme source de mise à jour, car ce servic
 
 @note{type="tip" title="Prérequis"}
 - Go 1.26 ou une version ultérieure
-- Interface en ligne de commande `wails3` installée (`go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0`)
+- CLI `wails3` installée (`go install github.com/wailsapp/wails/v3/cmd/wails3@latest`)
 - Un dépôt GitHub sur lequel vous pouvez publier des versions
 - Une connaissance du [tutoriel sur le service de codes QR](/tutorials/01-creating-a-service/) est utile, mais pas obligatoire
 
@@ -365,7 +365,7 @@ Vous disposez maintenant d’une application Wails qui :
 ## Étapes suivantes
 
 - Le [guide du programme de mise à jour](/guides/updater/) contient la référence complète de l’API, tous les événements, toutes les options de configuration et le fonctionnement du remplacement en mode auxiliaire.
-- Consultez [`v3/examples/updater`](https://github.com/wailsapp/wails/tree/v3.0.0/v3/examples/updater) pour obtenir un exemple fonctionnel complet que vous pouvez cloner.
+- Consultez [`v3/examples/updater`](https://github.com/wailsapp/wails/tree/v3.0.0/v3/examples/updater) pour découvrir un exemple fonctionnel complet que vous pouvez cloner.
 - Le dépôt cible de test [`wailsapp/updater-demo`](https://github.com/wailsapp/updater-demo) présente l’organisation recommandée des artefacts de version.
 
 ## Points à surveiller en production

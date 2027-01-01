@@ -25,7 +25,7 @@ func (h *manifestHandler) packageDMG(ctx context.Context, s pipeline.PackageSpec
 	if err != nil {
 		return pipeline.RunResult{}, fmt.Errorf("DMG application bundle: %w", err)
 	}
-	stagedApp := filepath.Join(outputDirectory, s.Project.BinaryName+".app")
+	stagedApp := filepath.Join(outputDirectory, s.Project.BundleName()+".app")
 	if err := copyManifestPath(appBundle, stagedApp); err != nil {
 		return pipeline.RunResult{}, fmt.Errorf("stage DMG application bundle: %w", err)
 	}
@@ -47,5 +47,5 @@ func (h *manifestHandler) packageDMG(ctx context.Context, s pipeline.PackageSpec
 	if err := manifestToolPackage(options); err != nil {
 		return pipeline.RunResult{}, err
 	}
-	return pipeline.RunResult{}, findAndMovePackage(outputDirectory, s.Project.BinaryName, "dmg", filepath.Join(h.root, s.Output))
+	return pipeline.RunResult{}, findAndMovePackage(outputDirectory, s.Project.BundleName(), "dmg", filepath.Join(h.root, s.Output))
 }

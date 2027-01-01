@@ -32,7 +32,7 @@ wails3 <command> --help
 | `wails3 doctor-ng` | Varian TUI yang lebih baru dari `doctor`. |
 | `wails3 version` | Cetak versi CLI. |
 | `wails3 releasenotes` | Cetak catatan rilis terbaru. |
-| `wails3 docs` | Buka situs dokumentasi di peramban Anda. |
+| `wails3 docs` | Buka situs web dokumentasi di browser Anda. |
 | `wails3 sponsor` | Buka halaman sponsor. |
 
 ## Pembuatan
@@ -44,7 +44,7 @@ wails3 <command> --help
 | `generate bindings` | Buat binding dari Go ke frontend. Flag: `-d` (direktori keluaran), `-models`, `-index`, `-ts`, `-i` (antarmuka), `-b` (bundel), `-names` (hasilkan `Call.ByName`), `-noevents`, `-noindex`, `-dry`, `-silent`, `-v`, `-clean` (nilai default `true`), `-f`, `-obfuscated` (buat `wails_obfuscated.gen.go` dengan ID binding stabil untuk build Garble; lihat [Build yang Diobfusikasi](/guides/build/obfuscation/)), `-obfuscated-output` (direktori untuk berkas yang dibuat; nilai default-nya adalah direktori paket utama). Menerima pola paket (misalnya `./...`); jika tidak ada yang diberikan, gunakan direktori saat ini. |
 | `generate icons` | Konversikan PNG sumber menjadi format ikon platform. Flag: `-input`, `-windowsfilename`, `-macfilename`, `-iconcomposerinput`, `-macassetdir`. |
 | `generate build-assets` | Buat isi direktori `build/` (cuplikan Taskfile, berkas NSIS, `Info.plist`, templat `.desktop`, dan sebagainya) dari `build/config.yml`. |
-| `generate runtime` | Buat ulang `/wails/runtime.js` siap pakai yang disertakan untuk webview. |
+| `generate runtime` | Ekspor bundel JavaScript produksi/debug yang disematkan dalam CLI (`-d` menentukan tujuan). |
 | `generate syso` | Buat berkas sumber daya Windows `.syso` (ikon + manifes + informasi versi). |
 | `generate webview2bootstrapper` | Buat penginstal bootstrap WebView2 untuk Windows. |
 | `generate constants` | Buat konstanta nama peristiwa JS dari tipe peristiwa Go. |
@@ -54,7 +54,17 @@ wails3 <command> --help
 
 ## Pembaruan
 
-`wails3 update <subcommand>`:
+`wails3 update` memperbarui CLI yang sedang berjalan secara langsung. Perintah ini mempertahankan instalasi stabil pada rilis stabil dan instalasi prarilis/dev pada kanal nightly. Go toolchain dan akses tulis ke direktori instalasi diperlukan.
+
+| Perintah | Deskripsi |
+| --- | --- |
+| `update` | Instal versi terbaru pada kanal stabil/nightly saat ini. |
+| `update -nightly` | Beralih ke versi nightly terbaru. |
+| `update -stable` | Beralih ke versi stabil terbaru. |
+
+Opsi peralihan kanal tidak dapat digunakan secara bersamaan. Beralih kanal dapat menginstal versi yang lebih rendah. Jika kanal yang diminta tidak memiliki rilis, perintah akan melaporkan kesalahan. Proses pembaruan mengikuti symlink, mempertahankan izin eksekusi, dan hanya mengganti berkas biner setelah build berhasil. Di Windows, image yang sedang berjalan diganti namanya dan disisihkan selama proses penggantian; cadangan mungkin tetap ada hingga pembaruan berikutnya dapat menghapusnya.
+
+Subperintah pembaruan tambahan:
 
 | Subperintah | Deskripsi |
 | --- | --- |

@@ -58,6 +58,10 @@ homepage: https://example.com
 license: MIT
 ```
 
+On Ubuntu 24.04, WebKitGTK can only start its sandbox in programs that have an AppArmor profile. Without one, an app ends when it opens a web window. So a DEB that depends on WebKitGTK installs a profile for your program in `/etc/apparmor.d/`, and removes it with the package. The profile restricts nothing: it lets the program, and the programs it starts, create user namespaces, as every program could before Ubuntu 23.10. Any other profile that somebody makes for the program takes precedence over it. Where none is needed, as on Ubuntu 26.04, the package adds none. If your package brings its own file for `/etc/apparmor.d/`, only that one is used.
+
+An AppImage or a copied program cannot do this. There, users have to add a profile themselves; Wails prints one when the sandbox cannot start.
+
 ### AppImage
 
 AppImage configuration is in `build/linux/appimage/`. The app icon comes from `build/appicon.png`.
@@ -236,3 +240,36 @@ Wails automatically detects this situation by checking system GTK libraries befo
 - This is handled automatically—no action required
 
 If you need smaller AppImages on modern systems, you can install a newer `strip` binary and configure `linuxdeploy` to use it instead of its bundled version.
+
+**Audio or video won't play**
+
+WebKitGTK releases before 2.54.5 can't play `<audio>` or `<video>` from your app's assets. The player stays empty, or the log shows `No URI handler implemented for "wails"`. This is [WebKit bug 146351](https://bugs.webkit.org/show_bug.cgi?id=146351), fixed upstream in 2.54.5, so users on a distribution with that version or later need no changes.
+
+For older versions, fetch the file and give the player a blob URL:
+
+```js
+async function setMediaSource(player, url) {
+  player.dataset.wanted = url;
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`${url}: ${response.status}`);
+  const blob = await response.blob();
+  if (player.dataset.wanted !== url) return; // a newer call replaced this one
+  if (player.src.startsWith("blob:")) URL.revokeObjectURL(player.src);
+  player.src = URL.createObjectURL(blob);
+}
+
+setMediaSource(document.querySelector("video"), "/intro.mp4");
+```
+
+Before removing a player from the page, free its clip:
+
+```js
+function clearMediaSource(player) {
+  delete player.dataset.wanted; // a download still in progress is then ignored
+  if (player.src.startsWith("blob:")) URL.revokeObjectURL(player.src);
+  player.removeAttribute("src");
+  player.load();
+}
+```
+
+Set the URL from JavaScript only: remove any `src` attribute or `<source>` child from the element. The whole file is held in memory, so this suits short clips.

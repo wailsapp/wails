@@ -62,11 +62,11 @@ type downloadBody struct {
 func (b *downloadBody) Close() error { b.closed = true; return nil }
 
 func TestDownloadClosesResponseBody(t *testing.T) {
-	previous := http.DefaultClient
-	t.Cleanup(func() { http.DefaultClient = previous })
+	previous := httpClient
+	t.Cleanup(func() { httpClient = previous })
 	for _, status := range []int{http.StatusOK, http.StatusServiceUnavailable} {
 		body := &downloadBody{Reader: bytes.NewReader([]byte("payload"))}
-		http.DefaultClient = &http.Client{Transport: downloadRoundTrip(func(r *http.Request) (*http.Response, error) {
+		httpClient = &http.Client{Transport: downloadRoundTrip(func(r *http.Request) (*http.Response, error) {
 			return &http.Response{StatusCode: status, Status: http.StatusText(status), Body: body, Header: make(http.Header)}, nil
 		})}
 		downloadBytes("https://example.invalid")
@@ -84,16 +84,16 @@ func TestDownloadIDLAndCache(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := entry.Write([]byte("fixture IDL")); err != nil {
+	if _, err := entry.Write([]byte(fixtureIDL)); err != nil {
 		t.Fatal(err)
 	}
 	if err := writer.Close(); err != nil {
 		t.Fatal(err)
 	}
-	previous := http.DefaultClient
-	t.Cleanup(func() { http.DefaultClient = previous })
+	previous := httpClient
+	t.Cleanup(func() { httpClient = previous })
 	requests := 0
-	http.DefaultClient = &http.Client{Transport: downloadRoundTrip(func(r *http.Request) (*http.Response, error) {
+	httpClient = &http.Client{Transport: downloadRoundTrip(func(r *http.Request) (*http.Response, error) {
 		requests++
 		if r.URL.String() != "https://www.nuget.org/api/v2/package/Microsoft.Web.WebView2/1.2.3" {
 			t.Errorf("unexpected URL %s", r.URL)
@@ -102,12 +102,12 @@ func TestDownloadIDLAndCache(t *testing.T) {
 	})}
 	for range 2 {
 		data, err := DownloadIDL("1.2.3")
-		if err != nil || string(data) != "fixture IDL" {
+		if err != nil || string(data) != fixtureIDL {
 			t.Fatalf("IDL = %q, %v", data, err)
 		}
 	}
 	data, err := os.ReadFile("WebView2.1.2.3.idl")
-	if err != nil || string(data) != "fixture IDL" || requests != 1 {
+	if err != nil || string(data) != fixtureIDL || requests != 1 {
 		t.Fatalf("cache = %q, %v, requests=%d", data, err, requests)
 	}
 }
@@ -127,3 +127,5 @@ func BenchmarkDownloadBytes(b *testing.B) {
 		}
 	}
 }
+
+const fixtureIDL = "[uuid(26d34152-879f-4065-bea2-3daa2cfadfb8), version(1.0)]\nlibrary WebView2 {\n}\n"

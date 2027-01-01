@@ -3,6 +3,7 @@
 package commands
 
 import (
+	"context"
 	"errors"
 	"os"
 	"os/exec"
@@ -41,7 +42,7 @@ func TestWatcherStopsProcessesOnSIGHUP(t *testing.T) {
 	require.NoError(t, err)
 
 	done := make(chan error, 1)
-	go func() { done <- runWatcherEngine(watcherEngine, false) }()
+	go func() { done <- runWatcherEngine(context.Background(), watcherEngine, false) }()
 
 	var pid, child int
 	require.Eventually(t, func() bool {

@@ -1,0 +1,11 @@
+name: Settings and themes
+shortname: demo-settings
+title: Settings and themes
+author: Wails
+description: A settings window with a validated form, switches and a slider, where skin, light or dark and accent colour change the whole window as you choose them. Shows forms, theme files and saving to disk.
+helpurl: https://v3.wails.io/experimental/fluidui/
+version: v0.0.1
+wailsVersion: 3
+native: true
+example: true
+preview: views/settings.view.json

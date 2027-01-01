@@ -17,7 +17,7 @@ sourcePath: "tutorials/04-self-update-a-wails-app.md"
 
 @note{type="tip" title="Предварительные требования"}
 - Go 1.26 или новее
-- Установленный CLI `wails3` (`go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0`)
+- Установленный CLI `wails3` (`go install github.com/wailsapp/wails/v3/cmd/wails3@latest`)
 - Репозиторий GitHub, в котором вы можете публиковать выпуски
 - Знакомство с [руководством по сервису QR-кодов](/tutorials/01-creating-a-service/) будет полезно, но не обязательно
 
@@ -365,7 +365,7 @@ app.Updater.Init(updater.Config{
 ## Дальнейшие действия
 
 - В [руководстве по средству обновления](/guides/updater/) приведены полный справочник API, все события, все параметры конфигурации и описание механизма замены в режиме вспомогательного процесса.
-- Полный рабочий пример, который можно клонировать, находится в [`v3/examples/updater`](https://github.com/wailsapp/wails/tree/v3.0.0/v3/examples/updater).
+- Полный рабочий пример, который можно клонировать, приведён в [`v3/examples/updater`](https://github.com/wailsapp/wails/tree/v3.0.0/v3/examples/updater).
 - Рекомендуемая структура артефактов выпуска показана в целевом тестовом репозитории [`wailsapp/updater-demo`](https://github.com/wailsapp/updater-demo).
 
 ## На что обратить внимание при использовании в рабочей среде

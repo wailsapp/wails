@@ -163,16 +163,16 @@
       "updatedAt": "2026-10-25T22:07:48Z"
     },
     "b0009-text-01": {
-      "sourceHash": "7de462ad569f5f7241c76f0d147c6b1832d4956ec74d8bdf14ef3676b9570e23",
-      "targetHash": "a7fd9b4365514c412ad3f02570346713afb61431e6a40ad0f1cb2b9ce4716b09",
-      "machineHash": "a7fd9b4365514c412ad3f02570346713afb61431e6a40ad0f1cb2b9ce4716b09",
-      "machineText": "已安裝`wails3` CLI（`go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0`）",
+      "sourceHash": "65478d8961cf4bdd13b013442fe5732afb6c2e82513cda7e0c305c1ebe3c9b39",
+      "targetHash": "983b049b4d0cf7a9c1e42608d1520b38b970ef2da6162847828488b9d1e471d8",
+      "machineHash": "983b049b4d0cf7a9c1e42608d1520b38b970ef2da6162847828488b9d1e471d8",
+      "machineText": "已安裝`wails3` CLI（`go install github.com/wailsapp/wails/v3/cmd/wails3@latest`）",
       "status": "machine-translated",
-      "sourcePreview": "`wails3` CLI installed (`go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0`)",
+      "sourcePreview": "`wails3` CLI installed (`go install github.com/wailsapp/wails/v3/cmd/wails3@latest`)",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T22:07:48Z"
+      "updatedAt": "2026-12-22T09:27:44Z"
     },
     "b0010-text-01": {
       "sourceHash": "4ac14b1e0ef793f9473d33b1d7fe1ea8dc72bba1eec52b92d4ce5d2a245fb7d2",
@@ -443,7 +443,7 @@
       "targetHash": "7a6d6e0e211dc9aa32cb25ac2d058594b23520eadad70fc778fee39b543afb21",
       "machineHash": "7a6d6e0e211dc9aa32cb25ac2d058594b23520eadad70fc778fee39b543afb21",
       "machineText": "`404 Not Found`",
-      "status": "machine-translated",
+      "status": "protected",
       "sourcePreview": "`404 Not Found`",
       "provider": "codex",
       "model": "gpt-5.6-sol",
@@ -467,7 +467,7 @@
       "targetHash": "6995f63e7935733af1faa2ce48025315ee44d67370662fc42d58cc238ab23eba",
       "machineHash": "6995f63e7935733af1faa2ce48025315ee44d67370662fc42d58cc238ab23eba",
       "machineText": "`403 rate-limited`",
-      "status": "machine-translated",
+      "status": "protected",
       "sourcePreview": "`403 rate-limited`",
       "provider": "codex",
       "model": "gpt-5.6-sol",
@@ -1087,16 +1087,16 @@
       "updatedAt": "2026-10-25T22:07:48Z"
     },
     "b0086-text-01": {
-      "sourceHash": "95f493fe6d0b969e195d171baf06d24142ffb05b9c961f3ee4d1353ab3d86abd",
-      "targetHash": "eff678ac77e212462dfe09c378805765af23c947e062a81dc189ca1c9ccdbdc5",
-      "machineHash": "eff678ac77e212462dfe09c378805765af23c947e062a81dc189ca1c9ccdbdc5",
-      "machineText": "請參閱[`v3/examples/updater`](https://github.com/wailsapp/wails/tree/releases/v3.0.0/v3/examples/updater)，其中提供可供複製的完整運作範例。",
+      "sourceHash": "a816fe7d2ed9dd2e3be443b37d2d4eff6b856440a3e0e44d57820d974a7431e3",
+      "targetHash": "fef7cf5d409fce0dd65946b80ad15dec19a9ea8b9e6e78124bdda7044db69193",
+      "machineHash": "fef7cf5d409fce0dd65946b80ad15dec19a9ea8b9e6e78124bdda7044db69193",
+      "machineText": "請參閱[`v3/examples/updater`](https://github.com/wailsapp/wails/tree/v3.0.0/v3/examples/updater)，其中提供可供複製的完整可運作範例。",
       "status": "machine-translated",
-      "sourcePreview": "Look at [`v3/examples/updater`](https://github.com/wailsapp/wails/tree/releases/v3.0.0/v3/examples/u…",
+      "sourcePreview": "Look at [`v3/examples/updater`](https://github.com/wailsapp/wails/tree/v3.0.0/v3/examples/updater) f…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T22:07:48Z"
+      "updatedAt": "2026-11-06T02:15:19Z"
     },
     "b0087-text-01": {
       "sourceHash": "a369438742b43ac4d9b5da157c8a174ad49d1749dacf6cc5fd792c8cf64fd1a1",

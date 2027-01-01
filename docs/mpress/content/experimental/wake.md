@@ -1,5 +1,5 @@
 ---
-title: "Wake"
+title: "Get started with Wake"
 description: "Create your first Wake project, follow the project creation wizard, build and run it, and migrate an existing Taskfile project."
 slug: "experimental/wake"
 sourcePath: "experimental/wake.md"
@@ -50,19 +50,18 @@ You need Go, Node.js with npm for the starter frontend, and the
 for your computer. Start from a directory where you want the new project folder
 to be created. You also need a browser for the wizard.
 
-Use a CLI and framework revision that include this preview. Installing the
-stable `v3.0.0` CLI does not add the Wake project creation screens described here. The
-following commands pin the preview from [PR #6531](https://github.com/wailsapp/wails/pull/6531):
+The Wake project creation screens described here are in the latest release of the
+CLI. Install it:
 
 ```sh
-go install github.com/wailsapp/wails/v3/cmd/wails3@b1daf95f3
+go install github.com/wailsapp/wails/v3/cmd/wails3@latest
 wails3 version
 ```
 
 Make sure the Go executable directory is on `PATH`; the
 [installation guide](/getting-started/installation/) explains this. Later in
-the tutorial, you will pin the application's Go dependency to the same revision.
-When testing a newer preview, update both revision arguments together.
+the tutorial, you will point the application's Go dependency at the same release.
+For reproducible builds, use the same version for the CLI and framework.
 
 ### Enable Wake in your terminal
 
@@ -138,8 +137,8 @@ Target names combine an operating system and CPU architecture: for example,
 `darwin` means macOS. Selecting another target requests an executable for that
 machine; it does not make that executable runnable on your current computer.
 
-Leave additional architectures, macOS universal builds and experimental mobile
-targets for later. You can add them to `wails.yaml` after the first local build.
+Leave additional architectures, macOS universal builds and mobile targets for
+later. You can add them to `wails.yaml` after the first local build.
 
 ### Packages — Choose release outputs
 
@@ -204,7 +203,7 @@ return to the terminal. Wait for project creation to finish, then run:
 
 ```sh
 cd wake-demo
-go get github.com/wailsapp/wails/v3@b1daf95f3
+go get github.com/wailsapp/wails/v3@latest
 ```
 
 You should now have `main.go`, a Go module, a `frontend` directory and a native
@@ -269,8 +268,8 @@ Use the
 requirements. GUI applications still need the destination's system libraries;
 Pure Go does not turn them into completely static applications.
 
-iOS and Android remain experimental, need their platform SDKs and CGo, and are
-outside this first desktop lesson. The wizard does not make mobile builds
+iOS and Android need their platform SDKs and CGo, and are outside this first
+desktop lesson. The wizard does not make mobile builds
 portable across arbitrary hosts.
 
 ## Migrate an existing project

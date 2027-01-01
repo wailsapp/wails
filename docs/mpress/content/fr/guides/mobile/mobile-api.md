@@ -5,11 +5,6 @@ slug: "guides/mobile/mobile-api"
 sourcePath: "guides/mobile/mobile-api.md"
 ---
 
-@note{type="caution" title="Fonctionnalité expérimentale"}
-La prise en charge des appareils mobiles est expérimentale et peut évoluer dans de futures versions.
-
-@end
-
 Les fonctionnalités mobiles natives sont exposées de deux manières :
 
 - **Gestionnaires propres à chaque plateforme** — `application.IOS` (dans les fichiers `//go:build ios`) et `application.Android` (dans les fichiers `//go:build android`). Utilisez-les pour tout ce qui est propre à une plateforme. Consultez les références [iOS](/guides/mobile/ios/) et [Android](/guides/mobile/android/) pour connaître l’ensemble de l’API propre à chaque plateforme.

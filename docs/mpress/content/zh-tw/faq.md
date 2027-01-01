@@ -18,7 +18,7 @@ Wails 是一套使用 Go 與 Web 技術建置桌面應用程式的框架。應�
 | Windows | AMD64 與 ARM64。使用 [WebView2 執行階段](https://developer.microsoft.com/microsoft-edge/webview2/)。 |
 | macOS | Intel 需為 10.15 以上版本（應用程式可將 10.13 以上版本設為目標），Apple Silicon 需為 11.0 以上版本。支援通用二進位檔。 |
 | Linux | AMD64 與 ARM64。預設技術堆疊為 GTK4 搭配 WebKitGTK 6.0（Ubuntu 24.04 以上、Debian 13 以上、Fedora 40 以上及類似版本）。僅提供 WebKit2GTK 4.1 的發行版，例如 Ubuntu 22.04、Debian 12 和 RHEL 9，可透過舊版 `-tags gtk3` 建置獲得支援（提供至 v3.1）。不支援僅提供 WebKit2GTK 4.0 的發行版。請參閱 [Linux 建置指南](/guides/build/linux/)。 |
-| iOS 與 Android | 實驗性支援。請參閱[行動平台指南](/guides/mobile/)。 |
+| iOS 與 Android | 自v3.2.0起支援。請參閱[行動平台指南](/guides/mobile/)。 |
 
 您也可以使用[伺服器建置](/guides/server-build/)，將應用程式作為一般 Web 應用程式提供。
 
@@ -34,7 +34,7 @@ Wails 是一套使用 Go 與 Web 技術建置桌面應用程式的框架。應�
 
 ### Wails v3已可用於正式環境嗎？
 
-Wails v3.0.0是適用於 Windows、macOS 和 Linux 桌面應用程式的穩定版本。Android 與 iOS 支援仍處於實驗階段，不在穩定版桌面相容性契約的範圍內。請參閱[專案狀態頁面](/status/)。
+Wails v3.0.0是適用於 Windows、macOS 和 Linux 桌面應用程式的穩定版本。自v3.2.0起支援 Android 和 iOS。請參閱[專案狀態頁面](/status/)。
 
 ## 開發
 
@@ -187,7 +187,7 @@ wails3 doctor
 
 1. `go mod tidy`
 2. `cd frontend && npm install`（最常見的原因是缺少 `node_modules`）
-3. 更新 CLI：`go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0`
+3. 更新 CLI：`go install github.com/wailsapp/wails/v3/cmd/wails3@latest`
 4. 在 Linux 上，檢查 `wails3 doctor` 是否列出缺少的 GTK/WebKit 套件
 
 ### 我的繫結遺失或未更新
@@ -230,11 +230,11 @@ v3帶來多視窗支援、更簡潔的服務型 API、內建更新程式、彈�
 
 ### 如何貢獻？
 
-請參閱[貢獻指南](/contributing/)。隨時歡迎提交錯誤修正；新增功能及公開行為的變更須透過[WEP（Wails 增強提案）](https://github.com/wailsapp/wails/blob/v3.0.0/v3/wep/README.md)草案 PR 提交。您可選擇在 Discord 或 GitHub Discussions 上進行非正式討論，但並非必要。
+請參閱[貢獻指南](/contributing/)。隨時歡迎提交錯誤修正；新增功能及公開行為的變更須透過[WEP（Wails Enhancement Proposal）](https://github.com/wailsapp/wails/blob/v3.0.0/v3/wep/README.md)草案 PR 提出。您可以選擇是否先在 Discord 或 GitHub Discussions 進行非正式討論。
 
 ### 可以在哪裡找到範例？
 
-此儲存庫隨附超過60個可執行的範例，涵蓋視窗、對話方塊、事件、系統匣、服務等內容：[v3/examples](https://github.com/wailsapp/wails/tree/v3.0.0/v3/examples)。
+此儲存庫隨附超過60個可執行範例，涵蓋視窗、對話方塊、事件、系統匣、服務等內容：[v3/examples](https://github.com/wailsapp/wails/tree/v3.0.0/v3/examples)。
 
 ## 還有其他問題嗎？
 

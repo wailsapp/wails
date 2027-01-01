@@ -32,7 +32,7 @@ wails3 <command> --help
 | `wails3 doctor-ng` | `doctor`의 최신 TUI 변형입니다. |
 | `wails3 version` | CLI 버전을 출력합니다. |
 | `wails3 releasenotes` | 최근 릴리스 정보를 출력합니다. |
-| `wails3 docs` | 브라우저에서 문서 사이트를 엽니다. |
+| `wails3 docs` | 브라우저에서 문서 웹사이트를 여세요. |
 | `wails3 sponsor` | 후원 페이지를 엽니다. |
 
 ## 생성
@@ -44,7 +44,7 @@ wails3 <command> --help
 | `generate bindings` | Go와 프런트엔드 간 바인딩을 생성합니다. 플래그: `-d`(출력 디렉터리), `-models`, `-index`, `-ts`, `-i`(인터페이스), `-b`(번들), `-names`(`Call.ByName` 출력), `-noevents`, `-noindex`, `-dry`, `-silent`, `-v`, `-clean`(기본값 `true`), `-f`, `-obfuscated`(Garble 빌드를 위한 안정적인 바인딩 ID가 포함된 `wails_obfuscated.gen.go` 생성. [난독화 빌드](/guides/build/obfuscation/) 참조), `-obfuscated-output`(생성된 파일을 저장할 디렉터리. 기본값은 main 패키지 디렉터리). 패키지 패턴(예: `./...`)을 인수로 받을 수 있으며, 지정하지 않으면 현재 디렉터리를 사용합니다. |
 | `generate icons` | 원본 PNG를 플랫폼 아이콘 형식으로 변환합니다. 플래그: `-input`, `-windowsfilename`, `-macfilename`, `-iconcomposerinput`, `-macassetdir`. |
 | `generate build-assets` | `build/config.yml`에서 `build/` 디렉터리의 콘텐츠(Taskfile 조각, NSIS 파일, `Info.plist`, `.desktop` 템플릿 등)를 생성합니다. |
-| `generate runtime` | 웹뷰에 제공되는 사전 빌드된 `/wails/runtime.js`을 다시 생성합니다. |
+| `generate runtime` | CLI에 내장된 프로덕션/디버그 JavaScript 번들을 내보냅니다(`-d`에서 대상 위치를 선택합니다). |
 | `generate syso` | Windows용 `.syso` 리소스 파일(아이콘 + 매니페스트 + 버전 정보)을 생성합니다. |
 | `generate webview2bootstrapper` | Windows용 WebView2 부트스트랩 설치 프로그램을 생성합니다. |
 | `generate constants` | Go 이벤트 형식에서 JS 이벤트 이름 상수를 생성합니다. |
@@ -54,7 +54,17 @@ wails3 <command> --help
 
 ## 업데이트
 
-`wails3 update <subcommand>`:
+`wails3 update`은 실행 중인 CLI를 현재 위치에서 업데이트합니다. 안정 버전 설치는 안정 릴리스로 유지하고, 프리릴리스/개발 버전 설치는 nightly 채널로 유지합니다. Go 툴체인과 설치 디렉터리에 대한 쓰기 권한이 필요합니다.
+
+| 명령 | 설명 |
+| --- | --- |
+| `update` | 현재 stable/nightly 채널의 최신 버전을 설치합니다. |
+| `update -nightly` | 최신 nightly 버전으로 전환합니다. |
+| `update -stable` | 최신 stable 버전으로 전환합니다. |
+
+채널 전환 옵션은 동시에 사용할 수 없습니다. 채널을 전환하면 더 낮은 버전이 설치될 수 있습니다. 요청한 채널에 릴리스가 없으면 명령이 오류를 보고합니다. 업데이트 시 심볼릭 링크를 따라가고 실행 파일 권한을 유지하며, 빌드에 성공한 후에만 바이너리를 교체합니다. Windows에서는 교체 중 실행 중인 이미지를 다른 이름으로 변경합니다. 백업은 이후 업데이트에서 제거할 수 있을 때까지 남아 있을 수 있습니다.
+
+추가 업데이트 하위 명령:
 
 | 하위 명령 | 설명 |
 | --- | --- |
@@ -118,4 +128,4 @@ wails3 <command> --help
 
 ---
 
-**궁금한 점이 있나요?** [Discord](https://discord.gg/JDdSxwjhGf)에서 질문하거나 [예제](https://github.com/wailsapp/wails/tree/v3.0.0/v3/examples)를 확인하세요.
+**궁금한 점이 있으신가요?** [Discord](https://discord.gg/JDdSxwjhGf)에서 질문하거나 [예제](https://github.com/wailsapp/wails/tree/v3.0.0/v3/examples)를 확인하세요.

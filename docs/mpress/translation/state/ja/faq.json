@@ -163,16 +163,16 @@
       "updatedAt": "2026-10-25T22:04:59Z"
     },
     "b0014-cell-01": {
-      "sourceHash": "75cb35ac7f6353f78bcd908315f406c55da54454f46bcca032c71b49cc1ce596",
-      "targetHash": "0874e95bc7f91c9cf921ff2beb27d4aeb73d091a171f3fcb94f7771be906a8ab",
-      "machineHash": "0874e95bc7f91c9cf921ff2beb27d4aeb73d091a171f3fcb94f7771be906a8ab",
-      "machineText": "試験的サポートです。[モバイルガイド](/guides/mobile/)を参照してください。",
+      "sourceHash": "3e7c1d7a7e842ec001e13be094a1cbfb084adaf6cbcc3339ed9233e21a2c7d3a",
+      "targetHash": "66875a952b48ed1e3797884170b08f231fe200c9b2c103356ed69e14d4f86611",
+      "machineHash": "66875a952b48ed1e3797884170b08f231fe200c9b2c103356ed69e14d4f86611",
+      "machineText": "v3.2.0 以降でサポートされています。[モバイルガイド](/guides/mobile/)を参照してください。",
       "status": "machine-translated",
-      "sourcePreview": "Experimental. See the [mobile guides](/guides/mobile/).",
+      "sourcePreview": "Supported from v3.2.0. See the [mobile guides](/guides/mobile/).",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T22:04:59Z"
+      "updatedAt": "2026-12-22T09:01:55Z"
     },
     "b0015-text-01": {
       "sourceHash": "309ca21f747d8b2918af56300837b59450f2438dc8bb70327d4bff651ff3acda",
@@ -271,16 +271,16 @@
       "updatedAt": "2026-10-25T22:04:59Z"
     },
     "b0023-text-01": {
-      "sourceHash": "a6ec9929e7bdb7ba6ee4e6d5e8b2caa8491edd1818d09e2560f172e8213b8246",
-      "targetHash": "c13fc5485b6d2cd8f204ff853ea219c3c16d5277ad1a17623a2674860d84fd8a",
-      "machineHash": "c13fc5485b6d2cd8f204ff853ea219c3c16d5277ad1a17623a2674860d84fd8a",
-      "machineText": "Wails v3.0.0 は、Windows、macOS、Linux 向けデスクトップアプリケーションの安定版リリースです。Android と iOS のサポートは引き続き試験的であり、安定版デスクトップの互換性保証の対象外です。[プロジェクトステータスページ](/status/)を参照してください。",
+      "sourceHash": "b220b4aad3e2233fb86485afa9e92786d8289c501fc7f16893b6bc362c8da1d7",
+      "targetHash": "183db5dff73d7c1ecc2da6f2376f09c44a07eed5f00a747552adc650a1a4de5c",
+      "machineHash": "183db5dff73d7c1ecc2da6f2376f09c44a07eed5f00a747552adc650a1a4de5c",
+      "machineText": "Wails v3.0.0 は、Windows、macOS、Linux 向けデスクトップアプリケーションの安定版です。Android と iOS は v3.2.0 以降でサポートされています。[プロジェクトのステータスページ](/status/)を参照してください。",
       "status": "machine-translated",
       "sourcePreview": "Wails v3.0.0 is the stable release for desktop applications on Windows, macOS and Linux. Android and…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T22:04:59Z"
+      "updatedAt": "2026-12-22T09:01:55Z"
     },
     "b0024-heading-01": {
       "sourceHash": "21b6a798321a49f75b9c3827fa3cfdb7efe2c4e05c3d13aefe1c825b9774a158",
@@ -779,7 +779,7 @@
       "targetHash": "37f0471856524b7c6295ff2fdc07c4a80e9dbeddeae2467a25c4c409af4cce8c",
       "machineHash": "37f0471856524b7c6295ff2fdc07c4a80e9dbeddeae2467a25c4c409af4cce8c",
       "machineText": "`go mod tidy`",
-      "status": "machine-translated",
+      "status": "protected",
       "sourcePreview": "`go mod tidy`",
       "provider": "codex",
       "model": "gpt-5.6-sol",
@@ -799,16 +799,16 @@
       "updatedAt": "2026-10-25T22:04:59Z"
     },
     "b0067-text-01": {
-      "sourceHash": "b3344baebf4648a337aebde7ecf30fc1e9cc5892d256c45c0f3257d900a50af7",
-      "targetHash": "43984e7b1d01eb60041b50f0ad39051619f4d61f5a0b8445f731c13dac684eec",
-      "machineHash": "43984e7b1d01eb60041b50f0ad39051619f4d61f5a0b8445f731c13dac684eec",
-      "machineText": "CLI を更新します：`go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0`",
+      "sourceHash": "50769bcc318ce6c0e47a318283a2bbb5bf9e404cf856c622ac042e8efb4244e9",
+      "targetHash": "51b0e51b71033c30f112e7804138eb35cf6c7d75801d190795ba710d7769bfcb",
+      "machineHash": "51b0e51b71033c30f112e7804138eb35cf6c7d75801d190795ba710d7769bfcb",
+      "machineText": "CLI を更新します：`go install github.com/wailsapp/wails/v3/cmd/wails3@latest`",
       "status": "machine-translated",
-      "sourcePreview": "Update the CLI: `go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0`",
+      "sourcePreview": "Update the CLI: `go install github.com/wailsapp/wails/v3/cmd/wails3@latest`",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T22:04:59Z"
+      "updatedAt": "2026-12-22T09:27:38Z"
     },
     "b0068-text-01": {
       "sourceHash": "eb05e48d3f5df632a17f7186a4ed13ff8905bc836216e14c72aefbb15d3d7a78",
@@ -1051,16 +1051,16 @@
       "updatedAt": "2026-10-25T22:04:59Z"
     },
     "b0088-text-01": {
-      "sourceHash": "0adfe95f25e892a970034a17f2d2c492945b537465f6639af458698d4c5b7617",
-      "targetHash": "88e8549a07a53ca95e68a347dea85d3b84d1cb5daed7b6c57b55584fc80bf3ae",
-      "machineHash": "88e8549a07a53ca95e68a347dea85d3b84d1cb5daed7b6c57b55584fc80bf3ae",
-      "machineText": "[コントリビューションガイド](/contributing/)を参照してください。バグ修正はいつでも歓迎します。新機能や公開されている動作の変更には、[WEP（Wails Enhancement Proposal）](https://github.com/wailsapp/wails/blob/releases/v3.0.0/v3/wep/README.md)のドラフト PR を使用します。Discord または GitHub Discussions での非公式な議論は任意です。",
+      "sourceHash": "dbc91faa99559044beeb575090d964b499953fa5097f2583fe9938661cff9ca3",
+      "targetHash": "0264cdba268717e27b9dfb8425f9b0a67a1b32305b9336083137d934a747628f",
+      "machineHash": "0264cdba268717e27b9dfb8425f9b0a67a1b32305b9336083137d934a747628f",
+      "machineText": "[コントリビューションガイド](/contributing/)を参照してください。バグ修正は随時歓迎します。新機能および公開動作の変更には、[WEP（Wails Enhancement Proposal）](https://github.com/wailsapp/wails/blob/v3.0.0/v3/wep/README.md)のドラフト PR を使用します。Discord または GitHub Discussions での非公式な議論は任意です。",
       "status": "machine-translated",
       "sourcePreview": "See the [Contributing Guide](/contributing/). Bug fixes are welcome any time; new functionality and …",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T22:04:59Z"
+      "updatedAt": "2026-11-06T02:12:48Z"
     },
     "b0089-heading-01": {
       "sourceHash": "7e04a9455d286c2de3b3944df1d30d007e59e48825508a4bad741fc86269efe6",
@@ -1075,16 +1075,16 @@
       "updatedAt": "2026-10-25T22:04:59Z"
     },
     "b0090-text-01": {
-      "sourceHash": "9c100d1cc1faf3d456340abd86482a5bd369c340ce40ae89a471130f70055964",
-      "targetHash": "5c2da7c4a7ecbe0df0419e5905d5edcff51a7c77823d1c8678622541c83aeb2a",
-      "machineHash": "5c2da7c4a7ecbe0df0419e5905d5edcff51a7c77823d1c8678622541c83aeb2a",
-      "machineText": "リポジトリには、ウィンドウ、ダイアログ、イベント、システムトレイ、サービスなどを扱う、実行可能なサンプルが60以上含まれています：[v3/examples](https://github.com/wailsapp/wails/tree/releases/v3.0.0/v3/examples)。",
+      "sourceHash": "e3ebf0a5b08193f5cab48344e4b0503e5c5ae6471811fac7ed978d559797914b",
+      "targetHash": "6dbd8c362c8ca6d506db091f5357c7bae2e964143255c57fefafcb17ca311519",
+      "machineHash": "6dbd8c362c8ca6d506db091f5357c7bae2e964143255c57fefafcb17ca311519",
+      "machineText": "リポジトリには、ウィンドウ、ダイアログ、イベント、システムトレイ、サービスなどを扱う、実行可能なサンプルが 60 件以上含まれています：[v3/examples](https://github.com/wailsapp/wails/tree/v3.0.0/v3/examples)。",
       "status": "machine-translated",
       "sourcePreview": "The repository ships over 60 runnable examples covering windows, dialogs, events, the system tray, s…",
       "provider": "codex",
       "model": "gpt-5.6-sol",
       "promptVersion": "mpress-translation-v2",
-      "updatedAt": "2026-10-25T22:04:59Z"
+      "updatedAt": "2026-11-06T02:12:48Z"
     },
     "b0091-heading-01": {
       "sourceHash": "307af8007863f2e25ee83f46955f0654cecfcccef91413536486640af31e3282",

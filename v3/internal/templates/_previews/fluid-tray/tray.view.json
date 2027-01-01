@@ -1,0 +1,168 @@
+{
+  "version": 1,
+  "name": "Tray application",
+  "requires": [
+    "wails.native-views/1"
+  ],
+  "theme": {
+    "family": "borealis",
+    "mode": "system"
+  },
+  "windows": [
+    {
+      "id": "main",
+      "name": "Tray application",
+      "title": "Tray application",
+      "width": 300,
+      "height": 210,
+      "root": {
+        "id": "panel",
+        "type": "page",
+        "props": {
+          "gap": "12px",
+          "padding": "16px",
+          "scroll": false
+        },
+        "children": [
+          {
+            "id": "head",
+            "type": "row",
+            "props": {
+              "align": "center"
+            },
+            "children": [
+              {
+                "id": "titles",
+                "type": "column",
+                "props": {
+                  "gap": "2px"
+                },
+                "children": [
+                  {
+                    "id": "title",
+                    "type": "text",
+                    "props": {
+                      "text": "Tray",
+                      "weight": "semibold"
+                    }
+                  },
+                  {
+                    "id": "status",
+                    "type": "text",
+                    "props": {
+                      "muted": true,
+                      "size": "sm",
+                      "text": "Running since 09:41"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "gap",
+                "type": "spacer",
+                "props": {
+                  "grow": true
+                }
+              },
+              {
+                "id": "live",
+                "type": "badge",
+                "props": {
+                  "text": "Running",
+                  "variant": "primary"
+                }
+              }
+            ]
+          },
+          {
+            "id": "rule",
+            "type": "divider"
+          },
+          {
+            "id": "run-row",
+            "type": "row",
+            "props": {
+              "align": "center"
+            },
+            "children": [
+              {
+                "id": "run-label",
+                "type": "text",
+                "props": {
+                  "text": "Running"
+                }
+              },
+              {
+                "id": "s1",
+                "type": "spacer",
+                "props": {
+                  "grow": true
+                }
+              },
+              {
+                "id": "run",
+                "type": "switch",
+                "props": {
+                  "checked": true,
+                  "label": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "notify-row",
+            "type": "row",
+            "props": {
+              "align": "center"
+            },
+            "children": [
+              {
+                "id": "notify-label",
+                "type": "text",
+                "props": {
+                  "text": "Notifications"
+                }
+              },
+              {
+                "id": "s2",
+                "type": "spacer",
+                "props": {
+                  "grow": true
+                }
+              },
+              {
+                "id": "notify",
+                "type": "switch",
+                "props": {
+                  "checked": true,
+                  "label": ""
+                }
+              }
+            ]
+          },
+          {
+            "id": "rule2",
+            "type": "divider"
+          },
+          {
+            "id": "actions",
+            "type": "row",
+            "props": {
+              "justify": "end"
+            },
+            "children": [
+              {
+                "id": "quit",
+                "type": "button",
+                "props": {
+                  "label": "Quit",
+                  "variant": "ghost"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

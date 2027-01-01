@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Select the newest commit on origin/<branch> whose required CI checks all passed.
 #
-#   find-green-commit.sh            print the newest green SHA since the last weekly tag
+#   find-green-commit.sh            print the newest green SHA since the last fortnightly tag
 #   find-green-commit.sh --check S  exit 0 if commit S is green, 1 otherwise (prints why)
 #
 # Release-bookkeeping commits (the auto-changelog entry pushed after every merge,
 # version bumps, runtime publishes) never run CI themselves. --check therefore
-# judges the newest real change at or before S, and the weekly scan skips them.
+# judges the newest real change at or before S, and the fortnightly scan skips them.
 #
 # master does not run the PR workflows on push, so a merged commit usually has no
 # check-runs of its own. For each candidate we therefore look at the commit's own
@@ -80,10 +80,10 @@ if [ "${1:-}" = "--check" ]; then
   exit $?
 fi
 
-# Lower bound: the last weekly tag (vX.Y.0, X.Y > 3.0 or GA). Nothing older qualifies.
-last_weekly="$(git tag --list 'v3.*.0' --sort=-version:refname | grep -E '^v3\.[0-9]+\.0$' | head -1 || true)"
+# Lower bound: the last fortnightly tag (vX.Y.0, X.Y > 3.0 or GA). Nothing older qualifies.
+last_fortnightly="$(git tag --list 'v3.*.0' --sort=-version:refname | grep -E '^v3\.[0-9]+\.0$' | head -1 || true)"
 range="origin/$BRANCH"
-[ -n "$last_weekly" ] && range="$last_weekly..origin/$BRANCH"
+[ -n "$last_fortnightly" ] && range="$last_fortnightly..origin/$BRANCH"
 echo "Scanning first-parent commits in $range (max $MAX_SCAN)" >&2
 
 n=0
@@ -99,5 +99,5 @@ for sha in $(git rev-list --first-parent "$range"); do
   fi
 done
 
-echo "::error::No commit with green required checks on $BRANCH since ${last_weekly:-the beginning}; refusing to cut a weekly release." >&2
+echo "::error::No commit with green required checks on $BRANCH since ${last_fortnightly:-the beginning}; refusing to cut a fortnightly release." >&2
 exit 1

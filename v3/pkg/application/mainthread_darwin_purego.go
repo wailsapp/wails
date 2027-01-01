@@ -7,6 +7,7 @@ import (
 
 	"github.com/ebitengine/purego"
 	"github.com/ebitengine/purego/objc"
+	"github.com/wailsapp/wails/v3/internal/objcblock"
 )
 
 // CoreFoundation run loop bindings. As in the cgo backend, callbacks are not
@@ -55,7 +56,7 @@ func init() {
 // performOnMainRunLoop schedules fn on the main run loop in the common modes
 // and wakes it, so fn also runs inside nested (modal, menu tracking) loops.
 func performOnMainRunLoop(fn func()) {
-	block := objc.NewBlock(func(objc.Block) { fn() })
+	block := objcblock.New(func(objc.Block) { fn() })
 	mainLoop := cfRunLoopGetMain()
 	cfRunLoopPerformBlock(mainLoop, cfRunLoopCommonModes, block)
 	cfRunLoopWakeUp(mainLoop)

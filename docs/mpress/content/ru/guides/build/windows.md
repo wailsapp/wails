@@ -36,6 +36,39 @@ wails3 package GOOS=windows FORMAT=msix
 
 @end
 
+## Параметры установщика
+
+Проект Wake задаёт параметры установщика в `wails.yaml` или на этапе Deploy в Constructor:
+
+```yaml
+packages:
+  nsis:
+    install_scope: user        # machine or user
+    language: Welsh            # one of NSIS's language files
+    license: build/eula.txt    # a .txt or .rtf that has to be accepted
+    install_directory: Acme\Notes # under Program Files, or the user's Programs folder
+    shortcuts: start_menu      # both, start_menu, desktop or none
+    compression: lzma          # zlib, bzip2 or lzma
+    webview2: skip             # install or skip
+```
+
+## Значения по умолчанию для всех проектов
+
+Если проект не задаёт значение, оно берётся из `~/.config/wails/defaults.yaml`; если же проект задаёт его, используется заданное значение, даже если оно пустое. Раздел `targets` этого файла содержит отдельный блок для каждого формата, а `linux` — общие параметры всех пакетов Linux:
+
+```yaml
+targets:
+  nsis:
+    install_scope: user
+    language: Welsh
+  dmg:
+    window_width: 640
+  linux:
+    maintainer: Ada <ada@example.com>
+```
+
+`wails3 build --plan --json` показывает источник каждого значения: поле `origins` операции содержит имя файла значений по умолчанию, если значение взято из него. Путь в файле значений по умолчанию должен быть полным. Секреты здесь не хранятся. Пароли для подписи остаются в связке ключей или переменных окружения.
+
 ## Настройка установщика
 
 Конфигурация NSIS находится в файле `build/windows/nsis/project.nsi`. Измените этот файл, чтобы настроить:
@@ -117,7 +150,7 @@ winget install NSIS.NSIS
 
 ### Предупреждение SmartScreen
 
-Ваш исполняемый файл не подписан. См. раздел [«Подписание кода»](#--1) выше.
+Ваш исполняемый файл не подписан. См. раздел [«Подписание кода»](#--2) выше.
 
 ### Компонент WebView2 отсутствует
 

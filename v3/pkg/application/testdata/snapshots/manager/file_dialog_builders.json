@@ -1,0 +1,154 @@
+{
+  "openBuilt": {
+    "allowsMultipleSelection": false,
+    "allowsOtherFileTypes": true,
+    "buttonText": "ok",
+    "canChooseDirectories": true,
+    "canChooseFiles": false,
+    "canCreateDirectories": false,
+    "canSelectHiddenExtension": true,
+    "directory": "/dir",
+    "filters": [
+      {
+        "DisplayName": "Images",
+        "Pattern": "*.png;*.jpg"
+      }
+    ],
+    "hideExtension": true,
+    "message": "message",
+    "resolvesAliases": true,
+    "showHiddenFiles": true,
+    "title": "title",
+    "treatsFilePackagesAsDirectories": true,
+    "window": "main"
+  },
+  "openDefault": {
+    "allowsMultipleSelection": false,
+    "allowsOtherFileTypes": false,
+    "buttonText": "",
+    "canChooseDirectories": false,
+    "canChooseFiles": true,
+    "canCreateDirectories": true,
+    "canSelectHiddenExtension": false,
+    "directory": "",
+    "filters": null,
+    "hideExtension": false,
+    "message": "",
+    "resolvesAliases": false,
+    "showHiddenFiles": false,
+    "title": "",
+    "treatsFilePackagesAsDirectories": false,
+    "window": ""
+  },
+  "openEmptyOptions": {
+    "allowsMultipleSelection": false,
+    "allowsOtherFileTypes": false,
+    "buttonText": "",
+    "canChooseDirectories": false,
+    "canChooseFiles": true,
+    "canCreateDirectories": false,
+    "canSelectHiddenExtension": false,
+    "directory": "",
+    "filters": null,
+    "hideExtension": false,
+    "message": "",
+    "resolvesAliases": false,
+    "showHiddenFiles": false,
+    "title": "",
+    "treatsFilePackagesAsDirectories": false,
+    "window": ""
+  },
+  "openOptions": {
+    "allowsMultipleSelection": true,
+    "allowsOtherFileTypes": true,
+    "buttonText": "b",
+    "canChooseDirectories": true,
+    "canChooseFiles": false,
+    "canCreateDirectories": true,
+    "canSelectHiddenExtension": true,
+    "directory": "d",
+    "filters": [
+      {
+        "DisplayName": "A",
+        "Pattern": "*.a"
+      }
+    ],
+    "hideExtension": true,
+    "message": "m",
+    "resolvesAliases": true,
+    "showHiddenFiles": true,
+    "title": "t",
+    "treatsFilePackagesAsDirectories": true,
+    "window": "main"
+  },
+  "saveBuilt": {
+    "allowOtherFileTypes": true,
+    "buttonText": "ok",
+    "canCreateDirectories": false,
+    "canSelectHiddenExtension": true,
+    "directory": "/dir",
+    "filename": "a.txt",
+    "filters": [
+      {
+        "DisplayName": "Text",
+        "Pattern": "*.txt"
+      }
+    ],
+    "hideExtension": true,
+    "message": "message",
+    "showHiddenFiles": true,
+    "title": "",
+    "treatsFilePackagesAsDirectories": true,
+    "window": "main"
+  },
+  "saveDefault": {
+    "allowOtherFileTypes": false,
+    "buttonText": "",
+    "canCreateDirectories": true,
+    "canSelectHiddenExtension": false,
+    "directory": "",
+    "filename": "",
+    "filters": null,
+    "hideExtension": false,
+    "message": "",
+    "showHiddenFiles": false,
+    "title": "",
+    "treatsFilePackagesAsDirectories": false,
+    "window": ""
+  },
+  "saveEmptyOptions": {
+    "allowOtherFileTypes": false,
+    "buttonText": "",
+    "canCreateDirectories": false,
+    "canSelectHiddenExtension": false,
+    "directory": "",
+    "filename": "",
+    "filters": null,
+    "hideExtension": false,
+    "message": "",
+    "showHiddenFiles": false,
+    "title": "",
+    "treatsFilePackagesAsDirectories": false,
+    "window": ""
+  },
+  "saveOptions": {
+    "allowOtherFileTypes": true,
+    "buttonText": "b",
+    "canCreateDirectories": true,
+    "canSelectHiddenExtension": true,
+    "directory": "d",
+    "filename": "f",
+    "filters": [
+      {
+        "DisplayName": "A",
+        "Pattern": "*.a"
+      }
+    ],
+    "hideExtension": true,
+    "message": "m",
+    "showHiddenFiles": true,
+    "title": "t",
+    "treatsFilePackagesAsDirectories": true,
+    "window": "main"
+  }
+}

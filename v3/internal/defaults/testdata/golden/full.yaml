@@ -1,0 +1,32 @@
+author:
+    name: A
+    company: C
+project:
+    productIdentifierPrefix: com.example
+    defaultTemplate: vanilla
+    framework: react
+    language: TypeScript
+    copyrightTemplate: © {year}, {company}
+    descriptionTemplate: A {name} application
+    defaultVersion: 0.1.0
+    useInterfaces: false
+signing:
+    darwin:
+        identity: identity
+        teamID: team
+        keychainProfile: profile
+        entitlements: entitlements
+        p12Path: p12
+        apiKeyPath: apikey
+        apiKeyID: keyid
+        apiIssuerID: issuer
+    windows:
+        certificatePath: certificate
+        thumbprint: thumbprint
+        timestampServer: timestamp
+        cloudProvider: provider
+        cloudKeyID: cloudkey
+    linux:
+        gpgKeyPath: gpgkey
+        gpgKeyID: gpgid
+        signRole: role
