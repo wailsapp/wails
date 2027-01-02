@@ -361,6 +361,7 @@ github.com/wailsapp/wails/v3/pkg/application: SingleInstanceOptions field OnSeco
 github.com/wailsapp/wails/v3/pkg/application: SingleInstanceOptions field UniqueID string
 github.com/wailsapp/wails/v3/pkg/application: Size field Height int `json:"Height"`
 github.com/wailsapp/wails/v3/pkg/application: Size field Width int `json:"Width"`
+github.com/wailsapp/wails/v3/pkg/application: StaticBoundService method WailsMethods() []*BoundMethod
 github.com/wailsapp/wails/v3/pkg/application: SystemTrayLabelPart field BgColor string
 github.com/wailsapp/wails/v3/pkg/application: SystemTrayLabelPart field FgColor string
 github.com/wailsapp/wails/v3/pkg/application: SystemTrayLabelPart field Text string
@@ -950,6 +951,7 @@ github.com/wailsapp/wails/v3/pkg/application: func NewServicesMenu() *MenuItem
 github.com/wailsapp/wails/v3/pkg/application: func NewShowAllMenuItem() *MenuItem
 github.com/wailsapp/wails/v3/pkg/application: func NewSpeechMenu() *MenuItem
 github.com/wailsapp/wails/v3/pkg/application: func NewStartSpeakingMenuItem() *MenuItem
+github.com/wailsapp/wails/v3/pkg/application: func NewStaticBoundMethod(string, string, uint32, func(ctx context.Context, args []json.RawMessage) (any, error)) *BoundMethod
 github.com/wailsapp/wails/v3/pkg/application: func NewStopSpeakingMenuItem() *MenuItem
 github.com/wailsapp/wails/v3/pkg/application: func NewSubMenuItem(string) *MenuItem
 github.com/wailsapp/wails/v3/pkg/application: func NewSubmenu(string, *Menu) *MenuItem
@@ -1495,6 +1497,7 @@ github.com/wailsapp/wails/v3/pkg/application: type ServiceShutdown interface
 github.com/wailsapp/wails/v3/pkg/application: type ServiceStartup interface
 github.com/wailsapp/wails/v3/pkg/application: type SingleInstanceOptions struct
 github.com/wailsapp/wails/v3/pkg/application: type Size struct
+github.com/wailsapp/wails/v3/pkg/application: type StaticBoundService interface
 github.com/wailsapp/wails/v3/pkg/application: type StreamConn struct
 github.com/wailsapp/wails/v3/pkg/application: type StreamHandler func(*StreamConn)
 github.com/wailsapp/wails/v3/pkg/application: type SystemTray struct
