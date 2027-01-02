@@ -32,25 +32,17 @@ func TestEventTablesSnapshot(t *testing.T) {
 		}
 	}
 	b.WriteString("-- eventToJS --\n")
-	var ids []uint
-	for id := range eventToJS {
-		ids = append(ids, id)
-	}
-	slices.Sort(ids)
-	for _, id := range ids {
-		fmt.Fprintf(&b, "%d %s\n", id, eventToJS[id])
+	for i, name := range eventToJS {
+		fmt.Fprintf(&b, "%d %s\n", eventToJSBase+uint(i), name)
 	}
 	b.WriteString("-- knownEvents --\n")
-	var known []string
-	for name := range knownEvents {
-		known = append(known, name)
-	}
+	known := slices.Clone(knownEvents[:])
 	slices.Sort(known)
 	b.WriteString(strings.Join(known, "\n") + "\n")
 
 	for _, platform := range []string{"darwin", "linux", "windows"} {
 		fmt.Fprintf(&b, "-- defaultWindowEventMapping %s --\n", platform)
-		mapping := defaultWindowEventMapping[platform]
+		mapping := defaultWindowEventMappingFor(platform)
 		var sources []WindowEventType
 		for source := range mapping {
 			sources = append(sources, source)
@@ -72,7 +64,7 @@ func TestEventTablesSnapshot(t *testing.T) {
 }
 
 func TestDefaultWindowEventMappingFollowsGOOS(t *testing.T) {
-	assert.Equal(t, defaultWindowEventMapping[runtime.GOOS], DefaultWindowEventMapping())
+	assert.Equal(t, defaultWindowEventMappingFor(runtime.GOOS), DefaultWindowEventMapping())
 }
 
 func TestEventLookups(t *testing.T) {
@@ -82,4 +74,5 @@ func TestEventLookups(t *testing.T) {
 	assert.False(t, IsKnownEvent(""))
 	assert.False(t, IsKnownEvent("custom:event"))
 	assert.Equal(t, "", JSEvent(0))
+	assert.Equal(t, "", JSEvent(^uint(0)))
 }
