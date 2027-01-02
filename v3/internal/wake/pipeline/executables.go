@@ -140,13 +140,13 @@ func planCompanions(plan *Plan, config manifest.Config, request Request, targets
 
 // windowSources is how each program of a Linux package that can open a window is compiled,
 // the application itself first.
-func windowSources(plan Plan, request Request, compiled []NodeKey) (sources []CompileSpec) {
+func windowSources(plan Plan, request Request, native bool, compiled []NodeKey) (sources []CompileSpec) {
 	if request.TargetOS != "linux" {
 		return nil
 	}
 	for _, key := range compiled {
 		if source, ok := plan.Nodes[key].Spec.(CompileSpec); ok && !source.Console {
-			source, _ = resolveCompileMode(source, request) // the build itself reports a mode that cannot be
+			source, _ = resolveCompileMode(source, request, native) // the build itself reports a mode that cannot be
 			sources = append(sources, source)
 		}
 	}
@@ -198,7 +198,7 @@ func finalizeTargetPlan(plan Plan, config manifest.Config, request Request, mult
 	if request.SkipBuild {
 		return planPrebuilt(plan, config, request, multiTarget)
 	}
-	if err := resolveCompileModes(&plan, request); err != nil {
+	if err := resolveCompileModes(&plan, request, config.Project.Native); err != nil {
 		return Plan{}, err
 	}
 	refineCompileInputs(&plan, config.Root)

@@ -1245,6 +1245,9 @@ func (h *manifestHandler) frontend(ctx context.Context, s pipeline.FrontendSpec)
 }
 
 func (h *manifestHandler) compile(ctx context.Context, s pipeline.CompileSpec) (pipeline.RunResult, error) {
+	if slices.Equal(s.Tags, []string{"fluidui"}) { // a development build that asked for no tags
+		s.Tags = append(goFlagsTags(ctx, h.root, declaredEnvironment(h.environment, s.Environment)), s.Tags...)
+	}
 	if s.Toolchain == "docker" && s.TargetOS != "android" && s.TargetOS != "ios" {
 		return h.compileDocker(ctx, s)
 	}

@@ -399,7 +399,7 @@ func planTarget(config manifest.Config, request Request, multiTarget bool) (Plan
 	}
 	buildDependencies = appendUniqueKeys(buildDependencies, companionRoots...)
 	applyPrimaryExecutable(&plan, config, compileTargets)
-	sources := windowSources(plan, request, appendUniqueKeys(compileRoots, companionRoots...))
+	sources := windowSources(plan, request, config.Project.Native, appendUniqueKeys(compileRoots, companionRoots...))
 
 	buildScopeOutput := plan.Nodes[lastBuild].Output
 	if len(buildDependencies) > 1 {

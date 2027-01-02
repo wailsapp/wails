@@ -7,10 +7,9 @@ import (
 
 // nativeEditorSettings are the files that let an editor's Go tooling work on a native
 // project on a computer without the GTK 4 and WebKitGTK development files. wails3 build,
-// dev and shot build with cgo on Linux, as plain go build, go vet and gopls do, so all of
-// them need those files; without them gopls stops with a pkg-config error. The
-// experimental fluidui tag selects the Go-only backend on Linux, which needs neither, and
-// does nothing on Windows or macOS.
+// dev and shot set the experimental fluidui tag on Linux, which has the program load GTK
+// and WebKitGTK rather than link them. Plain go build, go vet and gopls need it too:
+// without it they stop with a pkg-config error. It does nothing on Windows or macOS.
 //
 // Dotfiles cannot be embedded in a template, so they are written here.
 var nativeEditorSettings = map[string]string{

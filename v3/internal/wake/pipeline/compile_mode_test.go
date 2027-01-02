@@ -117,24 +117,27 @@ func TestWindowsCGoUsesZigWhenDefaultCompilerIsUnavailable(t *testing.T) {
 
 // A native project built for Linux uses cgo, as a webview project does: on Linux it
 // needs a C compiler, and from another system a container. CGO_ENABLED=0 chooses the
-// Go-only backend, which needs neither.
+// Go-only backend, which needs neither. Either way it is not linked with GTK and
+// WebKitGTK: the fluidui tag has it load them, and only a webview project needs both.
 func TestNativeLinuxBuildsWithCGoByDefault(t *testing.T) {
 	for _, test := range []struct {
-		name                 string
-		host                 string
-		native, noC          bool
-		cgo, declared        string
-		wantMode, wantChain  string
-		wantPurego, wantFail bool
+		name                string
+		host                string
+		native, noC         bool
+		cgo, declared       string
+		wantMode, wantChain string
+		wantBackend         string
+		wantFail            bool
 	}{
 		{name: "from a Mac", host: "darwin", native: true, wantFail: true},
 		{name: "from Windows", host: "windows", native: true, wantFail: true},
-		{name: "on Linux", host: "linux", native: true, wantMode: "1", wantChain: "native"},
+		{name: "on Linux", host: "linux", native: true, wantMode: "1", wantChain: "native", wantBackend: "fluidui"},
+		{name: "on Linux, the project says cgo", host: "linux", native: true, declared: "1", wantMode: "1", wantChain: "native", wantBackend: "fluidui"},
 		{name: "on Linux with no C compiler", host: "linux", native: true, noC: true, wantFail: true},
 		{name: "a webview project on Linux", host: "linux", native: false, wantMode: "1", wantChain: "native"},
-		{name: "on Linux told not to use cgo", host: "linux", native: true, cgo: "0", wantMode: "0", wantChain: "native", wantPurego: true},
-		{name: "on Linux with no C compiler, told not to use cgo", host: "linux", native: true, noC: true, cgo: "0", wantMode: "0", wantChain: "native", wantPurego: true},
-		{name: "from a Mac, the project says no cgo", host: "darwin", native: true, declared: "0", wantMode: "0", wantChain: "native", wantPurego: true},
+		{name: "on Linux told not to use cgo", host: "linux", native: true, cgo: "0", wantMode: "0", wantChain: "native", wantBackend: "purego"},
+		{name: "on Linux with no C compiler, told not to use cgo", host: "linux", native: true, noC: true, cgo: "0", wantMode: "0", wantChain: "native", wantBackend: "purego"},
+		{name: "from a Mac, the project says no cgo", host: "darwin", native: true, declared: "0", wantMode: "0", wantChain: "native", wantBackend: "purego"},
 		{name: "a webview project from a Mac", host: "darwin", native: false, wantFail: true},
 	} {
 		t.Run(test.name, func(t *testing.T) {
@@ -160,10 +163,48 @@ func TestNativeLinuxBuildsWithCGoByDefault(t *testing.T) {
 				t.Fatal(err)
 			}
 			spec := plan.Nodes[NodeKey("target:linux/amd64:compile")].Spec.(CompileSpec)
-			if spec.CGOEnabled != test.wantMode || spec.Toolchain != test.wantChain || slices.Contains(spec.Tags, "purego") != test.wantPurego {
+			if spec.CGOEnabled != test.wantMode || spec.Toolchain != test.wantChain || backendTag(spec.Tags) != test.wantBackend {
 				t.Fatalf("compiler: CGO_ENABLED=%s toolchain=%s tags=%v", spec.CGOEnabled, spec.Toolchain, spec.Tags)
 			}
 		})
+	}
+}
+
+// backendTag is the tag that chooses a window host, "" for the one linked with C.
+func backendTag(tags []string) string {
+	chosen := ""
+	for _, tag := range tags {
+		if tag == "purego" || tag == "fluidui" {
+			chosen += tag
+		}
+	}
+	return chosen
+}
+
+// The command line programs a native project ships beside it draw no windows, and a Mac
+// has what the cgo host links.
+func TestOnlyNativeLinuxWindowsLoadGTK(t *testing.T) {
+	for _, target := range []string{"linux", "darwin", "windows"} {
+		config := testConfig(t)
+		config.Frontend.Disabled = true
+		config.Project.Native = true
+		config.Binaries = []manifest.Binary{{Name: "helper", Package: "./cmd/helper", Kind: "cli"}, {Name: "panel", Package: "./cmd/panel", Kind: "gui"}}
+		host := NewHostCapabilities(target, "amd64", []string{"go", "gcc", "clang", "xcrun"}, nil)
+		plan, err := PlanBuildForHost(config, Request{Verb: "build", SkipBindings: true, TargetOS: target, TargetArch: "amd64"}, host)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, node := range plan.Nodes {
+			if spec, ok := node.Spec.(CompileSpec); ok && node.Kind == CompileApplication {
+				want := ""
+				if target == "linux" && !spec.Console {
+					want = "fluidui"
+				}
+				if got := backendTag(spec.Tags); got != want {
+					t.Errorf("%s %s: backend tag %q, want %q", target, spec.Package, got, want)
+				}
+			}
+		}
 	}
 }
 

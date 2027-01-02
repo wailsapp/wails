@@ -133,9 +133,11 @@ The resolved mode is selected independently for each executable. A declared
 `build.environment.CGO_ENABLED`, target environment or binary environment
 overrides the invoking terminal's value. Otherwise, an explicitly selected
 `purego` tag, a CLI/server program or a Windows target defaults to `0`; macOS
-and Linux GUI programs default to `1`. `--plan --json` reports each executable's
-resolved compiler, CGo mode and tags. Cross-compilation creates target files;
-running an incompatible desktop target still requires the appropriate host.
+and Linux GUI programs default to `1`. The Linux GUI programs of a native (FluidUI)
+project also get the `fluidui` tag, which has them load GTK and WebKitGTK rather than
+link them. `--plan --json` reports each executable's resolved compiler, CGo mode and
+tags. Cross-compilation creates target files; running an incompatible desktop target
+still requires the appropriate host.
 
 With `CGO_ENABLED=1`, Wake uses a compatible native toolchain or the configured
 `CC` cross-compiler first, then Zig for a Windows cross-build when available,

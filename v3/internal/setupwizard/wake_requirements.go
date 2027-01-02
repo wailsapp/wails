@@ -187,7 +187,7 @@ func wakeToolRequirements(plan pipeline.Plan, root, hostOS, hostArch string, loo
 						}
 					}
 					add(compiler, reason)
-					if spec.TargetOS == "linux" && !spec.Console {
+					if linksGTK(spec) {
 						add("pkg-config", reason+" and target GTK/WebKit development files")
 					}
 				}
@@ -298,6 +298,13 @@ func wakeSigningTools(spec pipeline.SignSpec) []string {
 	return nil
 }
 
+// linksGTK reports whether a program is linked with GTK and WebKitGTK, which takes their
+// development files. With either tag it loads them while it runs.
+func linksGTK(spec pipeline.CompileSpec) bool {
+	return spec.TargetOS == "linux" && !spec.Console && spec.CGOEnabled == "1" &&
+		!slices.Contains(spec.Tags, "fluidui") && !slices.Contains(spec.Tags, "purego")
+}
+
 func wakeLinuxSDKRequirements(ctx context.Context, plan pipeline.Plan) []DependencyStatus {
 	if runtime.GOOS != "linux" {
 		return nil
@@ -306,7 +313,7 @@ func wakeLinuxSDKRequirements(ctx context.Context, plan pipeline.Plan) []Depende
 	seen := map[string]bool{}
 	for _, node := range plan.Nodes {
 		spec, ok := node.Spec.(pipeline.CompileSpec)
-		if !ok || spec.Console || spec.TargetOS != "linux" || spec.TargetArch != runtime.GOARCH || spec.CGOEnabled != "1" || spec.Toolchain == "docker" || spec.Environment["CC"] != "" {
+		if !ok || !linksGTK(spec) || spec.TargetArch != runtime.GOARCH || spec.Toolchain == "docker" || spec.Environment["CC"] != "" {
 			continue
 		}
 		libraries := []string{"gtk4", "webkitgtk-6.0"}

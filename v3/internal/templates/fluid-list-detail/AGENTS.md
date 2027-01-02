@@ -35,13 +35,21 @@ In a virtual machine with no GPU, set `WAILS_FLUIDUI_SOFTWARE=1` for `wails3 dev
 ## Plain go commands and editors
 
 `wails3 build`, `wails3 dev` and `wails3 shot` build this project with cgo on macOS and
-Linux, as a plain `go build` does: on Linux that needs a C compiler and the GTK 4 and
-WebKitGTK 6.0 development packages, which `wails3 doctor` lists. To build without cgo, set
-`CGO_ENABLED: "0"` on each macOS and Linux target under `targets:` in `wails.yaml`, since phones build with cgo.
+Linux, so they need a C compiler. On Linux they set the experimental `fluidui` tag, which has
+the application load GTK 4 as it starts, and WebKitGTK only once it shows a web view. Give a
+plain go command that tag too:
 
-`.vscode/settings.json` and `.zed/settings.json` give gopls the experimental `fluidui` tag,
-so the editor works without those packages too. For another editor, set gopls's
-`buildFlags` to `-tags=fluidui`, or start it with `GOFLAGS=-tags=fluidui`.
+```sh
+go build -tags fluidui .
+go vet -tags fluidui ./...
+```
+
+Without it the application is linked with both, needs their development packages to build,
+and does not start where WebKitGTK is missing. To build without cgo, set `CGO_ENABLED: "0"`
+on each macOS and Linux target under `targets:` in `wails.yaml`, since phones build with cgo.
+
+`.vscode/settings.json` and `.zed/settings.json` give gopls the tag. For another editor, set
+gopls's `buildFlags` to `-tags=fluidui`, or start it with `GOFLAGS=-tags=fluidui`.
 
 ## Use the running application
 

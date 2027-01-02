@@ -7,12 +7,12 @@ import (
 
 // Resolve after primary selection and companion expansion: executables in the
 // same application may use different backends and CGo dependencies.
-func resolveCompileModes(plan *Plan, request Request) error {
+func resolveCompileModes(plan *Plan, request Request, native bool) error {
 	for key, node := range plan.Nodes {
 		if node.Kind != CompileApplication {
 			continue
 		}
-		spec, err := resolveCompileMode(node.Spec.(CompileSpec), request)
+		spec, err := resolveCompileMode(node.Spec.(CompileSpec), request, native)
 		if err != nil {
 			return fmt.Errorf("%s: %w", node.Label, err)
 		}
@@ -22,7 +22,7 @@ func resolveCompileModes(plan *Plan, request Request) error {
 	return nil
 }
 
-func resolveCompileMode(spec CompileSpec, request Request) (CompileSpec, error) {
+func resolveCompileMode(spec CompileSpec, request Request, native bool) (CompileSpec, error) {
 	mode, err := compileMode(spec, request.CGOEnabled)
 	if err != nil {
 		return spec, err
@@ -35,8 +35,15 @@ func resolveCompileMode(spec CompileSpec, request Request) (CompileSpec, error) 
 		spec.Environment["CC"] = request.CC
 	}
 	spec.CGOEnabled = mode
-	if mode == "0" && !spec.Console && (spec.TargetOS == "linux" || spec.TargetOS == "darwin") {
+	switch {
+	case spec.Console:
+	case mode == "0" && (spec.TargetOS == "linux" || spec.TargetOS == "darwin"):
 		spec.Tags = appendUnique(spec.Tags, "purego")
+	case native && spec.TargetOS == "linux":
+		// The window host then loads GTK as it starts, and WebKitGTK with the first
+		// web view. Linked with C it needs both, so an application that never shows
+		// a web view would not start where there is no WebKitGTK.
+		spec.Tags = appendUnique(spec.Tags, "fluidui")
 	}
 	return spec, nil
 }

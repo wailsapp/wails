@@ -58,6 +58,10 @@ func getNvidiaDriverInfo() string {
 	return versionStr + " (" + strings.TrimSpace(string(srcVersion)) + ")"
 }
 
+// onlyLinked is what a build needs only to link GTK and WebKitGTK. A native project loads
+// them while it runs.
+var onlyLinked = map[string]bool{"gtk4": true, "webkitgtk-6.0": true, "pkg-config": true}
+
 func checkPlatformDependencies(result map[string]string, ok *bool, native bool) {
 	info, _ := operatingsystem.Info()
 
@@ -74,9 +78,12 @@ func checkPlatformDependencies(result map[string]string, ok *bool, native bool) 
 
 		switch true {
 		case !dep.Installed:
-			if dep.Optional {
+			switch {
+			case dep.Optional:
 				status = "[Optional] "
-			} else {
+			case native && onlyLinked[dep.Name]:
+				status = notNeededNative
+			default:
 				*ok = false
 			}
 			status += "not installed."

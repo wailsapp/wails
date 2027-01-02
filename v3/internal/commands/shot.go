@@ -9,6 +9,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"regexp"
 	"runtime"
 	"slices"
 	"strings"
@@ -104,20 +105,42 @@ func goOnlyBackend(goos, cgo string, native bool) (flags, environment []string) 
 }
 
 // toolBackend is how a toolkit command builds the project in root on this computer:
-// as wails3 dev would, with the CGo mode and purego tag Wake's plan resolves, which
+// as wails3 dev would, with the CGo mode and backend tag Wake's plan resolves, which
 // takes in a CGO_ENABLED set in wails.yaml. A project Wake cannot plan, such as one
 // with a Taskfile, falls back to goOnlyBackend.
 func toolBackend(root string) (flags, environment []string) {
-	if mode, pureGo, ok := plannedBackend(root); ok {
-		return backendFlags(mode, pureGo)
+	if mode, backend, ok := plannedBackend(root); ok {
+		return backendFlags(root, mode, backend)
 	}
 	return goOnlyBackend(runtime.GOOS, os.Getenv("CGO_ENABLED"), manifest.NativeProject(root))
 }
 
+// goFlag is an entry of GOFLAGS, which may be in quotes.
+var goFlag = regexp.MustCompile(`"[^"]*"|'[^']*'|\S+`)
+
+// goFlagsTags is the build tags in GOFLAGS, from the environment or go env -w. Go drops
+// them when a command has its own -tags. A command that has those only to choose the
+// window host passes these on.
+func goFlagsTags(ctx context.Context, root string, environment []string) (tags []string) {
+	command := exec.CommandContext(ctx, "go", "env", "-json=false", "GOFLAGS") // GOFLAGS may ask for JSON
+	command.Dir, command.Env = root, mergeEnvironment(os.Environ(), environment)
+	output, err := command.Output()
+	if err != nil { // a build in a container needs no Go here
+		output = []byte(environmentValues(command.Env)["GOFLAGS"])
+	}
+	for _, flag := range goFlag.FindAllString(string(output), -1) {
+		name, value, _ := strings.Cut(strings.TrimLeft(flag, `"'`), "=")
+		if name == "-tags" || name == "--tags" {
+			tags = strings.FieldsFunc(value, func(r rune) bool { return strings.ContainsRune(`, "'`, r) })
+		}
+	}
+	return tags
+}
+
 // plannedBackend asks Wake how it would compile the project's main program here.
-func plannedBackend(root string) (mode string, pureGo, ok bool) {
+func plannedBackend(root string) (mode, backend string, ok bool) {
 	if _, _, err := manifest.Discover(root); err != nil {
-		return "", false, false
+		return "", "", false
 	}
 	_, _, plan, err := resolveManifestPlanWithOperations(manifestRunOptions{Verb: "build", Development: true, TargetOS: runtime.GOOS, TargetArch: runtime.GOARCH}, manifestPlanOperations{
 		getwd: func() (string, error) { return filepath.Abs(root) },
@@ -127,33 +150,44 @@ func plannedBackend(root string) (mode string, pureGo, ok bool) {
 		},
 	})
 	if err != nil {
-		return "", false, false
+		return "", "", false
 	}
 	return mainCompile(plan)
 }
 
-// mainCompile is the CGo mode and purego tag of a plan's main program: the one built
+// mainCompile is the CGo mode and backend tag of a plan's main program: the one built
 // from the project's own package, or the only one there is.
-func mainCompile(plan pipeline.Plan) (mode string, pureGo, ok bool) {
+func mainCompile(plan pipeline.Plan) (mode, backend string, ok bool) {
 	var found []pipeline.CompileSpec
 	for _, node := range plan.Nodes {
 		if spec, isCompile := node.Spec.(pipeline.CompileSpec); isCompile && node.Kind == pipeline.CompileApplication {
 			if executablePackage(spec.Package) == "." {
-				return spec.CGOEnabled, slices.Contains(spec.Tags, "purego"), true
+				return spec.CGOEnabled, backendTag(spec.Tags), true
 			}
 			found = append(found, spec)
 		}
 	}
 	if len(found) != 1 {
-		return "", false, false
+		return "", "", false
 	}
-	return found[0].CGOEnabled, slices.Contains(found[0].Tags, "purego"), true
+	return found[0].CGOEnabled, backendTag(found[0].Tags), true
 }
 
-// backendFlags is what a go command needs for a CGo mode and backend.
-func backendFlags(mode string, pureGo bool) (flags, environment []string) {
-	if pureGo {
-		flags = []string{"-tags", "purego"}
+// backendTag is the tag that chooses a window host other than the one linked with C:
+// purego, or the fluidui of a native project on Linux. It is "" without one.
+func backendTag(tags []string) string {
+	for _, tag := range []string{"purego", "fluidui"} {
+		if slices.Contains(tags, tag) {
+			return tag
+		}
+	}
+	return ""
+}
+
+// backendFlags is what a go command in root needs for a CGo mode and backend.
+func backendFlags(root, mode, backend string) (flags, environment []string) {
+	if backend != "" {
+		flags = []string{"-tags", strings.Join(append(goFlagsTags(context.Background(), root, nil), backend), ",")}
 	}
 	if mode != "" {
 		environment = []string{"CGO_ENABLED=" + mode}

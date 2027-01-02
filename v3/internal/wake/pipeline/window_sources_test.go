@@ -20,16 +20,19 @@ func TestLinuxPackagesKnowTheirSources(t *testing.T) {
 	}
 	for _, test := range []struct {
 		name, targetOS, format, cgo string
-		skipBuild                   bool
+		skipBuild, native           bool
 		want                        []string
 	}{
 		{name: "deb", targetOS: "linux", format: "deb", want: []string{config.Project.Package, "cmd/helper"}},
 		{name: "AppImage", targetOS: "linux", format: "appimage", want: []string{config.Project.Package, "cmd/helper"}},
 		{name: "without cgo", targetOS: "linux", format: "rpm", cgo: "0", want: []string{config.Project.Package, "cmd/helper"}},
 		{name: "built before", targetOS: "linux", format: "deb", cgo: "0", skipBuild: true, want: []string{config.Project.Package, "cmd/helper"}},
+		{name: "native", targetOS: "linux", format: "deb", native: true, want: []string{config.Project.Package, "cmd/helper"}},
+		{name: "native without cgo", targetOS: "linux", format: "deb", cgo: "0", native: true, want: []string{config.Project.Package, "cmd/helper"}},
 		{name: "Windows", targetOS: "windows", format: "nsis"},
 	} {
 		t.Run(test.name, func(t *testing.T) {
+			config.Project.Native = test.native
 			plan, err := PlanBuild(config, Request{Verb: "package", TargetOS: test.targetOS, TargetArch: "arm64", CGOEnabled: test.cgo, Formats: []string{test.format}, SkipBuild: test.skipBuild})
 			if err != nil {
 				t.Fatal(err)
@@ -54,6 +57,7 @@ func TestLinuxPackagesKnowTheirSources(t *testing.T) {
 					}
 					if source.TargetOS != "linux" || source.TargetArch != "arm64" || !slices.Contains(source.Tags, "custom") ||
 						slices.Contains(source.Tags, "extra") != (source.Package == "cmd/helper") ||
+						slices.Contains(source.Tags, "fluidui") != (test.native && test.cgo != "0") ||
 						slices.Contains(source.Tags, "purego") != (test.cgo == "0") {
 						t.Errorf("%s is compiled for %s/%s with %v", source.Package, source.TargetOS, source.TargetArch, source.Tags)
 					}
