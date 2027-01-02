@@ -6,7 +6,6 @@ import (
 	"github.com/wailsapp/wails/v3/pkg/updater"
 )
 
-type updaterField = *updater.Updater
 
 func handleUpdaterHelperMode() {
 	updater.HandleHelperMode()

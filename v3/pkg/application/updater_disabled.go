@@ -2,7 +2,6 @@
 
 package application
 
-type updaterField = struct{}
 
 func handleUpdaterHelperMode() {}
 
