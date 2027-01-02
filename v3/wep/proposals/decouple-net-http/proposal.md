@@ -142,7 +142,9 @@ A small internal package with zero dependency on `net/http` (only `bytes`, `cont
 - **`v3/internal/assetserver`**: Core types (`AssetServer`, `assetFileServer`, `BundledAssetServer`, `contentTypeSniffer`,
   `fallbackResponseWriter`, `mimecache`, `common`, `assetserver_webview`) run natively on `assethttp`.
 - **`v3/internal/assetserver/adapter_nethttp.go`** (`//go:build !wails_no_nethttp`): Bridges `http.Handler`, `Middleware`,
-  `AssetServer.ServeHTTP`, `AttachServiceHandler`, `NewAssetFileServer`, and `NewBundledAssetFileServer`.
+  `AssetServer.ServeHTTP`, `AttachServiceHandler`, `NewAssetFileServer`, `NewBundledAssetFileServer`, and
+  `http.ServeContent` (so `assethttp.ServeContent` runs *only* under `wails_no_nethttp` and default builds preserve
+  exact stdlib `http.ServeContent` behavior, including multi-range `206 multipart/byteranges`).
   - Preserves `*http.Request` protocol state (`TLS`, `Form`, `PostForm`, `MultipartForm`, `PathValue`, `Proto*`,
     `Trailer`, `GetBody`, `Pattern`) by carrying the original `*http.Request` in an opaque field on `assethttp.Request`
     and shallow-copying it with updated fields on the way back.
@@ -266,11 +268,10 @@ and `idna`).
 
 ## Backwards Compatibility
 
-- **Default builds (`!wails_no_nethttp`)**: Backwards compatible for existing public APIs, middleware, server mode, `Hijack`,
-  `SetWriteDeadline`, `http.CloseNotifier` (e.g. Gin), `r.TLS`, `r.Form`, `r.PathValue`, and custom transports
-  embedding `*HTTPTransport`. `AssetOptions.FS` is purely additive; `Handler` takes precedence if both are set. The one
-  minor behavioral difference in `AssetFileServerFS` is that multi-range byte requests return a full `200 OK` response
-  instead of `206 multipart/byteranges`.
+- **Default builds (`!wails_no_nethttp`)**: Fully backwards compatible for existing public APIs, middleware, server mode,
+  `http.ServeContent` (including multi-range `206 multipart/byteranges`), `Hijack`, `SetWriteDeadline`,
+  `http.CloseNotifier` (e.g. Gin), `r.TLS`, `r.Form`, `r.PathValue`, and custom transports embedding `*HTTPTransport`.
+  `AssetOptions.FS` is purely additive; `Handler` takes precedence if both are set.
 - **Opt-in `wails_no_nethttp` builds**: Applications passing `-tags production,wails_no_nethttp` must use `AssetOptions.FS` and
   cannot reference `AssetOptions.Handler`, `AssetOptions.Middleware`, `-tags server`, `-tags mcp`, or non-`production`
   builds; invalid tag combinations fail at compile time with a single error from `internal/buildguard`. Declaring a
