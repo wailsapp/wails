@@ -239,8 +239,9 @@ Supported algorithms (`Release.Verification.SignatureAlgo`):
 | `ed25519` | The SHA-256 digest of the artifact | Used by Sparkle EdDSA |
 | `ed25519ph` | The full artifact via Ed25519ph's pre-hash (SHA-512 internally) | Used by keygen.sh |
 | `ecdsa-p256` | The SHA-256 digest of the artifact | Both raw `r∥s` and DER signatures accepted |
+| `ecdsa-p384` | The SHA-384 digest of the artifact | Both raw `r∥s` and DER signatures accepted; `DigestAlgo` must be `sha384` |
 
-Plus digest-only (`DigestAlgo`: `sha256` / `sha512`) when a release ships a hash but no signature.
+Plus digest-only (`DigestAlgo`: `sha256` / `sha384` / `sha512`) when a release ships a hash but no signature.
 
 `Config.PublicKey` is the ONLY trust anchor for signature verification — the release source has no way to substitute its own key. Releases that carry a `Signature` without a configured `Config.PublicKey` fail closed. The verifier computes the digest in a streaming pass during download, so even on multi-GB updates verification adds no extra disk pass.
 

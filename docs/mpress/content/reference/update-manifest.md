@@ -113,8 +113,8 @@ Clients ignore unknown fields, so servers may add their own without breaking any
 | `filename` | string | no | Defaults to the last path segment of `url`. |
 | `filetype` | string | no | Defaults to the filename extension. |
 | `size` | int | no | Bytes, used for download progress. |
-| `digestAlgo` / `digest` | string / base64 | no | `sha256` or `sha512`. |
-| `signatureAlgo` / `signature` | string / base64 | no | `ed25519`, `ed25519ph`, or `ecdsa-p256`. `signatureAlgo` is required whenever `signature` is present. See the [updater guide](/guides/updater/#cryptographic-verification) for what each algorithm signs. |
+| `digestAlgo` / `digest` | string / base64 | no | `sha256`, `sha384`, or `sha512`. |
+| `signatureAlgo` / `signature` | string / base64 | no | `ed25519`, `ed25519ph`, `ecdsa-p256`, or `ecdsa-p384`. `signatureAlgo` is required whenever `signature` is present. See the [updater guide](/guides/updater/#cryptographic-verification) for what each algorithm signs. |
 
 The client selects the **first** artifact whose `platform` and `arch` match the running system. Base64 values are accepted with or without padding.
 

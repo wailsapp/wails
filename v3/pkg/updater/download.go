@@ -65,9 +65,13 @@ func (u *Updater) download(ctx context.Context, p Provider, rel *Release) (path,
 	var hasher hash.Hash
 	if rel.Verification != nil {
 		algo := rel.Verification.DigestAlgo
-		// Ed25519ph requires SHA-512 regardless of what DigestAlgo says.
-		if rel.Verification.SignatureAlgo == "ed25519ph" {
+		// Ed25519ph and ecdsa-p384 fix their digest regardless of what
+		// DigestAlgo says.
+		switch rel.Verification.SignatureAlgo {
+		case "ed25519ph":
 			algo = "sha512"
+		case "ecdsa-p384":
+			algo = "sha384"
 		}
 		hasher, err = digestHasher(algo)
 		if err != nil {

@@ -37,6 +37,8 @@ func digestHasher(algo string) (hash.Hash, error) {
 	switch algo {
 	case "", "sha256":
 		return sha256.New(), nil
+	case "sha384":
+		return sha512.New384(), nil
 	case "sha512":
 		return sha512.New(), nil
 	}
@@ -59,6 +61,7 @@ var verifierRegistry = map[string]verifier{
 	"ed25519":    ed25519Verifier{},
 	"ed25519ph":  ed25519phVerifier{},
 	"ecdsa-p256": ecdsaP256Verifier{},
+	"ecdsa-p384": ecdsaP384Verifier{},
 }
 
 // runVerification is the single entry point used by the Updater. It enforces
@@ -201,6 +204,33 @@ func (ecdsaP256Verifier) verify(digest []byte, v *Verification, publicKey []byte
 	return nil
 }
 
+// --- ecdsa P-384 over SHA-384 ---
+
+type ecdsaP384Verifier struct{}
+
+func (ecdsaP384Verifier) verify(digest []byte, v *Verification, publicKey []byte) error {
+	pub, err := parseECDSAPublic(publicKey)
+	if err != nil {
+		return err
+	}
+	if pub.Curve != elliptic.P384() {
+		return fmt.Errorf("updater: ecdsa-p384 requires P-384 key, got %s", pub.Curve.Params().Name)
+	}
+	// The Updater always streams SHA-384 when this algo is configured.
+	if len(digest) != sha512.Size384 {
+		return fmt.Errorf("updater: ecdsa-p384 requires sha384 digest, got %d bytes", len(digest))
+	}
+	// Accept either raw r||s (96 bytes for P-384) or ASN.1 DER.
+	r, s, err := splitECDSASigSized(v.Signature, 48)
+	if err != nil {
+		return err
+	}
+	if !ecdsa.Verify(pub, digest, r, s) {
+		return errors.New("updater: ecdsa-p384 signature did not verify")
+	}
+	return nil
+}
+
 func parseECDSAPublic(raw []byte) (*ecdsa.PublicKey, error) {
 	if block, _ := pem.Decode(raw); block != nil {
 		raw = block.Bytes
@@ -217,10 +247,15 @@ func parseECDSAPublic(raw []byte) (*ecdsa.PublicKey, error) {
 }
 
 func splitECDSASig(sig []byte) (r, s *big.Int, err error) {
-	// Raw r||s, 64 bytes for P-256.
-	if len(sig) == 64 {
-		r = new(big.Int).SetBytes(sig[:32])
-		s = new(big.Int).SetBytes(sig[32:])
+	return splitECDSASigSized(sig, 32)
+}
+
+// splitECDSASigSized parses raw r||s, where each half is scalarLen bytes (32
+// for P-256, 48 for P-384), or ASN.1 DER.
+func splitECDSASigSized(sig []byte, scalarLen int) (r, s *big.Int, err error) {
+	if len(sig) == 2*scalarLen {
+		r = new(big.Int).SetBytes(sig[:scalarLen])
+		s = new(big.Int).SetBytes(sig[scalarLen:])
 		return r, s, nil
 	}
 	// ASN.1 DER fallback. Reject signatures with trailing data — accepting
