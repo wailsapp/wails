@@ -52,6 +52,11 @@ type RunTaskOptions struct {
 }
 
 func RunTask(options *RunTaskOptions, otherArgs []string) error {
+	// A JSON task list is for programs to read, so nothing may follow it on stdout
+	// (#6780).
+	if options.ListJSON {
+		DisableFooter = true
+	}
 
 	if options.Version {
 		ver := BuildSettings["mod.github.com/wailsapp/task/v3"]
