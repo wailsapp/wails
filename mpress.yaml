@@ -56,7 +56,7 @@ deploy:
     cloudflare:
       provider: cloudflare-pages
       accountID: c9e2228ddc647134653521013b0ea7dc
-      project: wails-v3-site
+      project: wails-v3
       productionBranch: master
 
 translation:
