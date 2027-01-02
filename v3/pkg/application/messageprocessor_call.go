@@ -124,14 +124,14 @@ func (m *MessageProcessor) processCallMethod(ctx context.Context, req *RuntimeRe
 			}
 		}
 
-		jsonArgs, _ := json.Marshal(options.Args)
 		var result any
 		defer func() {
-			// Encoding the result is only for the log, so skip it when the
-			// message would be dropped.
+			// Encoding args and result is only for the debug log, so skip both
+			// when the message would be dropped.
 			if !m.logger.Enabled(ctx, slog.LevelDebug) {
 				return
 			}
+			jsonArgs, _ := json.Marshal(options.Args)
 			jsonResult, _ := marshalJSON(result)
 			m.Debug("Binding call complete:", "id", *callID, "method", boundMethod, "args", string(jsonArgs), "result", string(jsonResult))
 		}()
