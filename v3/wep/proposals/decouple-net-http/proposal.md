@@ -14,8 +14,8 @@
 
 Decouple Wails v3's internal WebView asset-serving and IPC pipeline (`v3/internal/assetserver`, its five platform
 `webview` backends, and `v3/pkg/application`) from Go's `net/http` standard library package, and introduce an opt-in
-`no_nethttp` build tag alongside `AssetOptions.FS` for offline production builds. Default builds keep full `http.Handler`
-compatibility; builds with `-tags production,no_nethttp` drop `net/http` and 33 transitive networking/TLS packages from
+`wails_no_nethttp` build tag alongside `AssetOptions.FS` for offline production builds. Default builds keep full `http.Handler`
+compatibility; builds with `-tags production,wails_no_nethttp` drop `net/http` and 33 transitive networking/TLS packages from
 the binary, cutting stripped production binary sizes by **0.9–1.5 MiB** (and unstripped sizes by ~3 MiB).
 
 ## Motivation
@@ -47,23 +47,23 @@ This also enables a future binary size reduction for the WebAssembly target prop
 ## Detailed Design
 
 The change has two layers: an internal zero-`net/http` vocabulary used by the WebView pipeline in all builds, and a
-build-tagged `net/http` compatibility bridge that stays enabled by default and is excluded under `-tags production,no_nethttp`.
+build-tagged `net/http` compatibility bridge that stays enabled by default and is excluded under `-tags production,wails_no_nethttp`.
 
 ### Where it fits
 
 ```mermaid
 flowchart TB
-    app["<b>Wails application</b><br/>AssetOptions.FS (all builds)<br/>AssetOptions.Handler / Middleware (!no_nethttp)"]
+    app["<b>Wails application</b><br/>AssetOptions.FS (all builds)<br/>AssetOptions.Handler / Middleware (!wails_no_nethttp)"]
     core["<b>pkg/application</b><br/>runtime.js, /wails/runtime, /wails/stream,<br/>event payloads, Android asset bridge"]
-    adapter["<b>net/http bridge (!no_nethttp)</b><br/>adapter_nethttp.go, transport_nethttp.go,<br/>server mode, dev proxy, MCP"]
+    adapter["<b>net/http bridge (!wails_no_nethttp)</b><br/>adapter_nethttp.go, transport_nethttp.go,<br/>server mode, dev proxy, MCP"]
     as["<b>internal/assetserver</b><br/>AssetServer, assetFileServer,<br/>contentTypeSniffer, fallbackResponseWriter"]
     ah["<b>internal/assetserver/assethttp (new)</b><br/>Header, Request, ResponseWriter, Flusher,<br/>Handler, ServeContent, DetectContentType"]
     wv["<b>internal/assetserver/webview</b><br/>Windows, macOS (cgo + purego),<br/>Linux (gtk3 + gtk4 + purego), iOS, Android"]
-    guard["<b>internal/buildguard (new)</b><br/>rejects no_nethttp with !production,<br/>server, or mcp"]
+    guard["<b>internal/buildguard (new)</b><br/>rejects wails_no_nethttp with !production,<br/>server, or mcp"]
 
     app --> core
     core <-->|"assethttp"| as
-    core -.->|"only when !no_nethttp"| adapter
+    core -.->|"only when !wails_no_nethttp"| adapter
     adapter <-->|"zero-copy Header cast"| as
     as --> ah
     wv --> ah
@@ -93,15 +93,15 @@ flowchart LR
 
     subgraph default["go build -tags production"]
         direction TB
-        d1["Default build (!no_nethttp)"]
+        d1["Default build (!wails_no_nethttp)"]
         d2["http.Handler, Middleware, server, dev proxy available"]
         d3["238 packages (includes net/http + crypto/tls)"]
         d1 --> d2 --> d3
     end
 
-    subgraph minimal["go build -tags production,no_nethttp"]
+    subgraph minimal["go build -tags production,wails_no_nethttp"]
         direction TB
-        m1["Minimal offline build (no_nethttp)"]
+        m1["Minimal offline build (wails_no_nethttp)"]
         m2["Static fs.FS + /wails/runtime + /wails/stream"]
         m3["204 packages (zero net/http, zero crypto/tls)"]
         m1 --> m2 --> m3
@@ -117,7 +117,7 @@ A small internal package with zero dependency on `net/http` (only `bytes`, `cont
 `fmt`, `io`, `maps`, `net/url`, `slices`, `strconv`, `strings`, `time`):
 
 - **`Header`** (`map[string][]string`) with `Get`, `Set`, `Add`, `Del`, `Values`, `Clone`, and `CanonicalHeaderKey`
-  matching `net/textproto.CanonicalMIMEHeaderKey`. Because the underlying type matches `http.Header`, the `!no_nethttp`
+  matching `net/textproto.CanonicalMIMEHeaderKey`. Because the underlying type matches `http.Header`, the `!wails_no_nethttp`
   bridge converts between `assethttp.Header` and `http.Header` with zero copies.
 - **`Request`** (`Method`, `URL`, `Header`, `Body`, `ContentLength`, `Host`, `RequestURI`, `RemoteAddr`, `Context()`,
   `WithContext()`) and `NewRequestWithContext` (including HTTP method token validation).
@@ -141,7 +141,7 @@ A small internal package with zero dependency on `net/http` (only `bytes`, `cont
   `http.StatusText`, removing the last `net/http` import from the Windows WebView2 package.
 - **`v3/internal/assetserver`**: Core types (`AssetServer`, `assetFileServer`, `BundledAssetServer`, `contentTypeSniffer`,
   `fallbackResponseWriter`, `mimecache`, `common`, `assetserver_webview`) run natively on `assethttp`.
-- **`v3/internal/assetserver/adapter_nethttp.go`** (`//go:build !no_nethttp`): Bridges `http.Handler`, `Middleware`,
+- **`v3/internal/assetserver/adapter_nethttp.go`** (`//go:build !wails_no_nethttp`): Bridges `http.Handler`, `Middleware`,
   `AssetServer.ServeHTTP`, `AttachServiceHandler`, `NewAssetFileServer`, and `NewBundledAssetFileServer`.
   - Preserves `*http.Request` protocol state (`TLS`, `Form`, `PostForm`, `MultipartForm`, `PathValue`, `Proto*`,
     `Trailer`, `GetBody`, `Pattern`) by carrying the original `*http.Request` in an opaque field on `assethttp.Request`
@@ -161,19 +161,19 @@ A small internal package with zero dependency on `net/http` (only `bytes`, `cont
   via `assetserver.NewAssetFileServerHandler(opts.FS)`.
 - Public `net/http`-typed symbols (`AssetOptions.Handler`, `AssetOptions.Middleware`, `Middleware`, `ChainMiddleware`,
   `AssetFileServerFS`, `BundledAssetFileServer`, `AssetServerTransport`, `TransportHTTPHandler`, `HTTPTransport.Handler`)
-  move into `*_nethttp.go` files guarded by `//go:build !no_nethttp`, with minimal `no_nethttp` counterparts in
-  `application_options_no_nethttp.go`.
-- `v3/internal/buildguard/guard_no_nethttp.go` (`//go:build no_nethttp && (server || mcp || !production)`) turns
+  move into `*_nethttp.go` files guarded by `//go:build !wails_no_nethttp`, with minimal `wails_no_nethttp` counterparts in
+  `application_options_wails_no_nethttp.go`.
+- `v3/internal/buildguard/guard_wails_no_nethttp.go` (`//go:build wails_no_nethttp && (server || mcp || !production)`) turns
   incompatible tag combinations into one clear compile-time error, matching the existing `purego` build guard.
 
 ### Implementation steps
 
 1. Add `v3/internal/assetserver/assethttp` with unit tests verifying parity with `net/http`.
 2. Migrate `v3/internal/assetserver/webview` (all 5 platforms) and `v3/internal/webview2/pkg/edge`.
-3. Migrate `v3/internal/assetserver` core and add `adapter_nethttp.go` (`!no_nethttp`).
+3. Migrate `v3/internal/assetserver` core and add `adapter_nethttp.go` (`!wails_no_nethttp`).
 4. Migrate `v3/pkg/application` internal handlers, add `AssetOptions.FS`, split `net/http` public API behind
-   `!no_nethttp`, and add `v3/internal/buildguard/guard_no_nethttp.go`.
-5. Add CI verification asserting `go list -tags "production,no_nethttp" -deps ./pkg/application` contains neither
+   `!wails_no_nethttp`, and add `v3/internal/buildguard/guard_wails_no_nethttp.go`.
+5. Add CI verification asserting `go list -tags "production,wails_no_nethttp" -deps ./pkg/application` contains neither
    `net/http` nor `crypto/tls`.
 
 ## Non-Goals
@@ -206,7 +206,7 @@ All five Wails v3 platforms are supported and gain zero-`net/http` production bu
 Measured on a minimal offline Wails v3 app (`AssetOptions{FS: assets}`, single window) built with Go 1.26 and
 `-ldflags "-s -w"`:
 
-| Target | `-tags production` | `-tags production,no_nethttp` | Delta |
+| Target | `-tags production` | `-tags production,wails_no_nethttp` | Delta |
 |---|---:|---:|---:|
 | `linux/amd64` (gtk3, CGo) | 9.38 MiB | 8.45 MiB | **-0.93 MiB (-9.9%)** |
 | `linux/amd64` (purego, gtk3) | 9.18 MiB | 8.27 MiB | **-0.92 MiB (-10.0%)** |
@@ -217,10 +217,21 @@ Transitive package count for `v3/pkg/application` on `linux/amd64` drops from **
 eliminating `net/http`, `crypto/tls`, `crypto/mlkem`, `crypto/hpke`, `mime/multipart`, `net/textproto`, `http2/hpack`,
 and `idna`).
 
-**Caveats**:
-- The size reduction only applies when the application itself and its dependencies do not import `net/http` (for
-  example, all four built-in `pkg/updater` providers import `net/http` when used).
-- `crypto/x509` remains in the transitive dependency graph via `pkg/updater`.
+**Footprint & stacking**:
+- `assethttp` itself compiles to only **22.9 KiB** in the binary, and `internal/assetserver` drops `net` as well.
+- The standalone savings (0.93–1.45 MiB stripped; 1.29–2.04 MiB unstripped) are smaller than the full ~3.5 MiB
+  cost of `net/http` because `http.Server` / `http.Transport` are already dead-code-eliminated in `-tags production`,
+  and `pkg/updater` still keeps `crypto/x509`, `nistec`, `edwards25519`, `math/big`, and `encoding/xml` live.
+- The tag name `wails_no_nethttp` matches the companion opt-in perf tags in
+  [#6958](https://github.com/wailsapp/wails/pull/6958) (`wails_no_updater`) and
+  [#6960](https://github.com/wailsapp/wails/pull/6960) (`wails_no_reflect`), and pairs with
+  [#6957](https://github.com/wailsapp/wails/pull/6957) (drop `regexp`),
+  [#6959](https://github.com/wailsapp/wails/pull/6959) (drop `net/http` from `webview2/pkg/edge`), and
+  [#6962](https://github.com/wailsapp/wails/pull/6962) (lazy `AlphaAssets`). Combined
+  (`-tags production,wails_no_nethttp,wails_no_updater,wails_no_reflect`), the shared crypto/reflect layers collapse
+  together.
+- Savings disappear if the application itself or a dependency imports `net/http` (for example, any of the four
+  built-in `pkg/updater` providers).
 
 ## Pros/Cons
 
@@ -238,7 +249,7 @@ and `idna`).
 - Touches ~80 files across `internal/assetserver`, all 5 `webview` backends, and `pkg/application`.
 - Adds an internal `assethttp` package (~1,150 lines of implementation across `header.go`, `status.go`, `http.go`,
   `sniff.go`, and `servecontent.go`) that Wails maintains instead of delegating to `net/http`.
-- Introduces one more build tag (`no_nethttp`) to keep green in CI.
+- Introduces one more build tag (`wails_no_nethttp`) to keep green in CI.
 - Default builds with custom `http.Handler`s go through a thin wrapper adapter (headers are zero-copy type conversions).
 
 ## Alternatives Considered
@@ -255,15 +266,15 @@ and `idna`).
 
 ## Backwards Compatibility
 
-- **Default builds (`!no_nethttp`)**: Backwards compatible for existing public APIs, middleware, server mode, `Hijack`,
+- **Default builds (`!wails_no_nethttp`)**: Backwards compatible for existing public APIs, middleware, server mode, `Hijack`,
   `SetWriteDeadline`, `http.CloseNotifier` (e.g. Gin), `r.TLS`, `r.Form`, `r.PathValue`, and custom transports
   embedding `*HTTPTransport`. `AssetOptions.FS` is purely additive; `Handler` takes precedence if both are set. The one
   minor behavioral difference in `AssetFileServerFS` is that multi-range byte requests return a full `200 OK` response
   instead of `206 multipart/byteranges`.
-- **Opt-in `no_nethttp` builds**: Applications passing `-tags production,no_nethttp` must use `AssetOptions.FS` and
+- **Opt-in `wails_no_nethttp` builds**: Applications passing `-tags production,wails_no_nethttp` must use `AssetOptions.FS` and
   cannot reference `AssetOptions.Handler`, `AssetOptions.Middleware`, `-tags server`, `-tags mcp`, or non-`production`
   builds; invalid tag combinations fail at compile time with a single error from `internal/buildguard`. Declaring a
-  service `Route` under `no_nethttp` fails fast at service startup with an explicit error.
+  service `Route` under `wails_no_nethttp` fails fast at service startup with an explicit error.
 
 ## Security and Privacy
 
@@ -272,7 +283,7 @@ and `idna`).
 - **Method & header validation**: `assethttp.NewRequestWithContext` rejects invalid HTTP method tokens, and
   `assethttp.CanonicalHeaderKey` matches `net/textproto.CanonicalMIMEHeaderKey` so case-insensitive lookups for
   `x-wails-window-id`, `x-wails-chunk-*`, `Origin`, and `Sec-Fetch-Site` behave identically.
-- **Smaller attack surface**: Offline binaries built with `no_nethttp` no longer link `net/http` or `crypto/tls`.
+- **Smaller attack surface**: Offline binaries built with `wails_no_nethttp` no longer link `net/http` or `crypto/tls`.
 
 ## Test Plan
 
@@ -287,9 +298,9 @@ and `idna`).
   `*HTTPTransport` with overridden `Handler()`.
 - Existing `v3/internal/assetserver/...` (including golden characterization snapshots) and `v3/pkg/application` test
   suites pass under `-tags gtk3`, `-tags gtk3,server`, and `CGO_ENABLED=0 -tags purego,gtk3`.
-- Build guard checks verify compile-time rejection of `-tags no_nethttp` (without `production`),
-  `-tags production,no_nethttp,server`, and `-tags production,no_nethttp,mcp`.
-- CI dependency check asserts `go list -tags "production,no_nethttp" -deps ./pkg/application` contains neither
+- Build guard checks verify compile-time rejection of `-tags wails_no_nethttp` (without `production`),
+  `-tags production,wails_no_nethttp,server`, and `-tags production,wails_no_nethttp,mcp`.
+- CI dependency check asserts `go list -tags "production,wails_no_nethttp" -deps ./pkg/application` contains neither
   `net/http` nor `crypto/tls` across Linux, Windows, and macOS.
 
 ## Reference Implementation
@@ -302,12 +313,12 @@ be added once the proposal direction is agreed upon.
 ## Maintenance Plan
 
 `v3/internal/assetserver/assethttp` is small, self-contained, and covered by parity tests against `net/http`. A single
-`go list -tags "production,no_nethttp" -deps` check in CI prevents accidental `net/http` imports from creeping back into
+`go list -tags "production,wails_no_nethttp" -deps` check in CI prevents accidental `net/http` imports from creeping back into
 the decoupled path. The author will maintain the implementation and update it to match any changes requested during WEP
 review.
 
 ## Conclusion
 
-Decoupling `net/http` internally via `assethttp` and exposing an opt-in `-tags production,no_nethttp` build mode with
+Decoupling `net/http` internally via `assethttp` and exposing an opt-in `-tags production,wails_no_nethttp` build mode with
 `AssetOptions.FS` saves 0.9–1.5 MiB on stripped offline binaries and removes 34 unused networking/TLS packages, while
 keeping default Wails v3 builds 100% compatible with Go's `net/http` ecosystem.
