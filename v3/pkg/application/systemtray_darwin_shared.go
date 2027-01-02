@@ -46,6 +46,17 @@ func hasANSICodes(s string) bool {
 	return strings.Contains(s, "\033[")
 }
 
+// setTrayWindowLevel sets the level of a window the tray is about to show: the
+// one the app chose in MacWindow.WindowLevel, or else the pop-up menu level, so
+// that the window appears above other windows.
+func setTrayWindowLevel(window Window, nativeWindow unsafe.Pointer) {
+	level := MacWindowLevelPopUpMenu
+	if w, ok := window.(*WebviewWindow); ok && w.options.Mac.WindowLevel != "" {
+		level = w.options.Mac.WindowLevel
+	}
+	(&macosWebviewWindow{nsWindow: nativeWindow}).setWindowLevel(level)
+}
+
 func newSystemTrayImpl(s *SystemTray) systemTrayImpl {
 	result := &macosSystemTray{
 		parent:         s,

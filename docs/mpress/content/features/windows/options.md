@@ -904,6 +904,8 @@ Mac: application.MacWindow{
 
 An explicit `WindowLevel` takes precedence over `AlwaysOnTop` and `PanelPreferences.FloatingPanel`. Without an explicit level, `AlwaysOnTop` or a floating panel resolves to `MacWindowLevelFloating`; otherwise the level is `MacWindowLevelNormal`. Calling `SetAlwaysOnTop` later remains an explicit runtime change.
 
+Each time a system tray shows its attached window, the window gets its explicit `WindowLevel`, or `MacWindowLevelPopUpMenu` if none is set. This also replaces a level set by `SetAlwaysOnTop`.
+
 **CollectionBehavior** (`MacWindowCollectionBehavior`)
 
 Controls how the window behaves across macOS Spaces and fullscreen. These are bitmask values that can be combined using bitwise OR (`|`).

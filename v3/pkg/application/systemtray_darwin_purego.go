@@ -56,8 +56,6 @@ const (
 	// (systemtray_darwin.m).
 	kRightMouseButtonBit = 1 << 1
 
-	nsPopUpMenuWindowLevel = 101 // NSPopUpMenuWindowLevel
-
 	// NSAttributedString attribute-name string values. These are the literal
 	// NSString values of NSForegroundColorAttributeName /
 	// NSBackgroundColorAttributeName, stable across macOS releases.
@@ -491,7 +489,7 @@ func (s *macosSystemTray) positionWindow(window Window, offset int) error {
 	windowFrame.Origin.X = windowX
 	windowFrame.Origin.Y = windowY
 	win.send("setFrame:display:animate:", windowFrame, true, false)
-	win.send("setLevel:", int(nsPopUpMenuWindowLevel))
+	setTrayWindowLevel(window, nativeWindow)
 	win.send("orderFrontRegardless")
 
 	return nil

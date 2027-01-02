@@ -36,5 +36,41 @@ func checkPlatform(app *application.App, window *application.WebviewWindow) erro
 	if eventually(hasShadow(plain)) {
 		return fmt.Errorf("DisableShadow window has a shadow after Show")
 	}
+	return checkWindowLevels(app)
+}
+
+// checkWindowLevels checks that windows shown by a system tray keep their level
+// while the page loads and the window becomes key (#6749).
+func checkWindowLevels(app *application.App) error {
+	tray := app.SystemTray.New()
+	defer tray.Destroy()
+	for _, test := range []struct {
+		name   string
+		hidden bool
+		level  application.MacWindowLevel
+		want   int
+	}{
+		{name: "no level", hidden: true, want: 101},                               // NSPopUpMenuWindowLevel
+		{name: "status level", level: application.MacWindowLevelStatus, want: 25}, // NSStatusWindowLevel
+		{name: "status level, created hidden", hidden: true, level: application.MacWindowLevelStatus, want: 25},
+	} {
+		window := app.Window.NewWithOptions(application.WebviewWindowOptions{
+			Title: test.name, Width: 200, Height: 120, Hidden: test.hidden, HTML: "<p>" + test.name,
+			Mac: application.MacWindow{WindowLevel: test.level},
+		})
+		var got int
+		tray.AttachWindow(window)
+		tray.ShowWindow()
+		changed := eventually(func() bool {
+			application.InvokeSync(func() {
+				got = objc.Send[int](objc.ID(window.NativeWindow()), objc.RegisterName("level"))
+			})
+			return got != test.want
+		})
+		window.Close()
+		if changed {
+			return fmt.Errorf("tray window, %s: level %d, want %d", test.name, got, test.want)
+		}
+	}
 	return nil
 }
