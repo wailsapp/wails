@@ -4,10 +4,34 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strings"
 	"testing"
 )
 
+var pixbufLoaders = filepath.Join("gdk-pixbuf-2.0", "2.10.0", "loaders")
+
 func TestGTKPluginWithoutGTK4ModuleDirectory(t *testing.T) {
+	_, hook := runGTKPlugin(t, pixbufLoaders)
+	if !strings.Contains(hook, "GDK_PIXBUF_MODULE_FILE") {
+		t.Errorf("the AppRun hook does not set GDK_PIXBUF_MODULE_FILE:\n%s", hook)
+	}
+}
+
+func TestGTKPluginWithoutGDKPixbufLoaders(t *testing.T) {
+	output, hook := runGTKPlugin(t)
+	if !strings.Contains(output, "skipping GDK PixBuf loaders") {
+		t.Errorf("no warning about the missing loader directory:\n%s", output)
+	}
+	if strings.Contains(hook, "GDK_PIXBUF_MODULE_FILE") {
+		t.Errorf("the AppRun hook points at a loader cache that was not bundled:\n%s", hook)
+	}
+}
+
+// runGTKPlugin runs the embedded plugin for GTK 4 with stubbed tools, against a
+// library directory that holds only the given subdirectories and no gtk-4.0.
+// It returns the plugin's output and the AppRun hook it wrote.
+func runGTKPlugin(t *testing.T, libDirs ...string) (string, string) {
+	t.Helper()
 	if _, err := exec.LookPath("bash"); err != nil {
 		t.Skip("bash not found")
 	}
@@ -15,12 +39,12 @@ func TestGTKPluginWithoutGTK4ModuleDirectory(t *testing.T) {
 	lib := filepath.Join(root, "lib")
 	bin := filepath.Join(root, "bin")
 	appDir := filepath.Join(root, "AppDir")
-	for _, dir := range []string{
-		bin,
-		filepath.Join(root, "share", "glib-2.0", "schemas"),
-		filepath.Join(lib, "girepository-1.0"),
-		filepath.Join(lib, "gdk-pixbuf-2.0", "2.10.0", "loaders"),
-	} {
+	dirs := []string{bin, filepath.Join(root, "share", "glib-2.0", "schemas"),
+		filepath.Join(lib, "girepository-1.0")}
+	for _, dir := range libDirs {
+		dirs = append(dirs, filepath.Join(lib, dir))
+	}
+	for _, dir := range dirs {
 		if err := os.MkdirAll(dir, 0o755); err != nil {
 			t.Fatal(err)
 		}
@@ -53,7 +77,13 @@ esac`,
 		"LD_GTK_LIBRARY_PATH="+lib,
 		"LINUXDEPLOY="+filepath.Join(bin, "linuxdeploy"),
 	)
-	if output, err := cmd.CombinedOutput(); err != nil {
+	output, err := cmd.CombinedOutput()
+	if err != nil {
 		t.Fatalf("plugin failed: %v\n%s", err, output)
 	}
+	hook, err := os.ReadFile(filepath.Join(appDir, "apprun-hooks", "linuxdeploy-plugin-gtk.sh"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	return string(output), string(hook)
 }
