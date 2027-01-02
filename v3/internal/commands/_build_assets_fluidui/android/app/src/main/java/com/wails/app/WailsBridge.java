@@ -165,9 +165,12 @@ public class WailsBridge {
         }
     }
 
-    /**
-     * Shutdown the native Go library
-     */
+    // Called only by explicit App.Quit after Go shutdown hooks have completed.
+    public void finishApplication() {
+        mainHandler.post(activity::finishAndRemoveTask);
+    }
+
+    /** Release this Activity's bridge without quitting the application. */
     public void shutdown() {
         if (!initialized) {
             return;
