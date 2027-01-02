@@ -96,9 +96,9 @@ func (m *MessageProcessor) HandleRuntimeCallWithIDs(ctx context.Context, req *Ru
 	}()
 	targetWindow, nameOrID := m.getTargetWindow(req)
 
-	var windowNotRequiredRequests = []int{callRequest, eventsRequest, applicationRequest, systemRequest}
+	var windowNotRequiredRequests = []int{callRequest, eventsRequest, applicationRequest, systemRequest, cancelCallRequest}
 
-	// Some operations (calls, events, application) don't require a window
+	// Some operations (calls and cancelling them, events, application) don't require a window
 	// This is useful for browser-based deployments with custom transports
 	windowRequired := !slices.Contains(windowNotRequiredRequests, req.Object)
 	if windowRequired && targetWindow == nil {

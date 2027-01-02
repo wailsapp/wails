@@ -226,6 +226,26 @@ func TestHeadlessIPCCancellation(t *testing.T) {
 	c.h.snapshot("ipc/cancellation", replies)
 }
 
+// A call can start without a window, so it can be cancelled without one too.
+func TestHeadlessIPCCancellationWithoutWindows(t *testing.T) {
+	h := newHarness(t)
+	h.app.wailsEventListeners = nil
+	c := ipcClientFor(t, h)
+	s := ipcAddService(t, h, ServiceOptions{})
+
+	done := make(chan ipcReply, 1)
+	go func() { done <- c.do(ipcRequest(ipcBody(callRequest, CallBinding, ipcCallArgs("a", "Block")))) }()
+	ipcWait(t, s.started)
+
+	if reply := c.do(ipcRequest(ipcBody(cancelCallRequest, 0, `{"call-id":"a"}`))); reply.Status != http.StatusOK {
+		t.Fatalf("cancel: %+v", reply)
+	}
+	if err := ipcWait(t, s.stopped); !errors.Is(err, context.Canceled) {
+		t.Errorf("the bound method stopped with %v", err)
+	}
+	ipcWait(t, done)
+}
+
 func TestHeadlessIPCBindingRegistration(t *testing.T) {
 	h := newHarness(t)
 	s := &ipcService{}
