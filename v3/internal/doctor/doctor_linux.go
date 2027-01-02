@@ -66,9 +66,14 @@ func checkPlatformDependencies(result map[string]string, ok *bool, native bool) 
 	for _, dep := range deps {
 		var status string
 
-		// A native project has no web frontend: checkCommonDependencies looks for
-		// the npm command itself, and says so when it is not needed.
-		if native && dep.Name == "npm" {
+		// checkCommonDependencies decides npm by running it, so npm from nvm, Volta,
+		// Homebrew or a Node.js download counts (#6779). The package manager only
+		// gives the install command, kept for when npm is missing. A native project
+		// has no web frontend, and checkCommonDependencies says it is not needed.
+		if dep.Name == "npm" {
+			if !native && !dep.Installed && dep.InstallCommand != "" {
+				result[dep.Name] = "not installed. Install with: " + dep.InstallCommand
+			}
 			continue
 		}
 

@@ -136,6 +136,41 @@ func TestRunWithFakeAptGolden(t *testing.T) {
 	}
 }
 
+// npm is decided by running it: npm on PATH counts though apt does not have it, as
+// with nvm, Volta, Homebrew or a Node.js download, and without it npm is missing (#6779).
+func TestNpmIsDecidedByRunningIt(t *testing.T) {
+	for _, c := range []struct {
+		name    string
+		onPath  bool
+		status  Status
+		version string
+	}{
+		{"on PATH, not from apt", true, StatusOK, "10.0.0"},
+		{"not on PATH", false, StatusMissing, ""},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			bin := newPath(t)
+			stub(t, bin, "apt", aptStub)
+			if c.onPath {
+				stub(t, bin, "npm", "echo 10.0.0")
+			}
+			report, err := New().Run()
+			if err != nil {
+				t.Fatal(err)
+			}
+			for _, d := range report.Dependencies {
+				if d.Name == "npm" {
+					if d.Status != c.status || d.Version != c.version || d.InstallCommand != "sudo apt install npm" {
+						t.Errorf("npm = %s %q, install %q", d.Status, d.Version, d.InstallCommand)
+					}
+					return
+				}
+			}
+			t.Error("npm is not in the report")
+		})
+	}
+}
+
 func TestRunWithoutPackageManager(t *testing.T) {
 	newPath(t)
 	report, err := New().Run()
