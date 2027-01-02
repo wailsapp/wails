@@ -179,6 +179,8 @@ type View struct {
 	events   []wiredEvent
 	warnings []Diagnostic
 	onError  func(error)
+	// fallbackFonts are what Content was given with FallbackFonts.
+	fallbackFonts [][]byte
 
 	// embedded is the widget holding the view inside a tree built in Go. See Element.
 	embedded string
@@ -934,7 +936,7 @@ func (v *View) mount() (*window.View, error) {
 	theme := v.themeFor(v.appearance)
 	view := fluidui.NewUI()
 	scope := reactive.New()
-	native := &window.View{UI: view, Theme: theme, OnThemeFrame: v.recolorRoot}
+	native := &window.View{UI: view, Theme: theme, OnThemeFrame: v.recolorRoot, FallbackFontData: v.fallbackFonts}
 	v.native, v.scope = native, scope
 	view.OnEvent = func(event fluidui.Event) {
 		// Parts of a node are named after it, and its controls can be several.

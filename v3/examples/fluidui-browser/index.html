@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>fluidui-browser</title>
+<style>
+  #status { position: fixed; inset: 0; display: grid; place-content: center; padding: 24px; font: 16px system-ui, sans-serif; background: Canvas; color: CanvasText; }
+  #status[hidden] { display: none; }
+</style>
+<script src="wasm_exec.js"></script>
+</head>
+<body>
+<div id="status" role="status">Loading…</div>
+<script>
+  const status = document.getElementById("status");
+  const say = (text) => { status.textContent = text; status.hidden = false; };
+
+  // The application's window sends this once its first frame is drawn.
+  addEventListener("wails:ready", () => { status.hidden = true; });
+
+  (async () => {
+    try {
+      const go = new Go();
+      let code = 0;
+      const exit = go.exit;
+      go.exit = (value) => { code = value; exit(value); };
+      const { instance } = await WebAssembly.instantiateStreaming(fetch("app.wasm"), go.importObject);
+      await go.run(instance); // until the application quits
+      say(code === 0 ? "The application has closed. Reload the page to start it again." : "The application stopped. The console says why.");
+    } catch (error) {
+      say(`The application could not start: ${error.message || error}`);
+    }
+  })();
+</script>
+</body>
+</html>

@@ -387,6 +387,19 @@ jobs:
           CGO_ENABLED: "0"
         run: go build -o /dev/null ./internal/fluidui/cmd/fluidui-web
 
+      - name: Build a FluidUI application for the browser (js/wasm)
+        if: matrix.shard == 'rest'
+        working-directory: v3
+        env:
+          GOOS: js
+          GOARCH: wasm
+          CGO_ENABLED: "0"
+        # The platform's tests run in Node, which has no page to draw on.
+        run: |
+          go vet ./pkg/application ./pkg/fluidui/window ./pkg/fluidui/view
+          go build -tags production -o /dev/null ./examples/fluidui-browser
+          go test -exec "$(go env GOROOT)/lib/wasm/go_js_wasm_exec" -run 'TestAnApplicationInAPage|TestAwait' ./pkg/application
+
       - name: Run FluidUI tests (Xvfb, Mesa llvmpipe)
         working-directory: v3
         env:

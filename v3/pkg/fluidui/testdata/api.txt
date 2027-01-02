@@ -8379,6 +8379,7 @@ pkg/fluidui/view func BindStruct[T any](b *Bindings, name string, property *flui
 pkg/fluidui/view func Bind[T fluidui.Value](b *Bindings, name string, property *fluidui.Property[T])
 pkg/fluidui/view func Capture(_ uihost.Key, frameLimit int, path string) Option
 pkg/fluidui/view func Content(view *View, options ...Option) application.Content
+pkg/fluidui/view func FallbackFonts(files ...[]byte) Option
 pkg/fluidui/view func LoadView(fsys fs.FS, name string, bindings *Bindings) (*View, error)
 pkg/fluidui/view func ManifestBindings(data []byte) (*Bindings, error)
 pkg/fluidui/view func NewBindings() *Bindings
@@ -8421,6 +8422,7 @@ pkg/fluidui/window DragDrop.Over func(token string, x, y float64) bool
 pkg/fluidui/window DragDrop.Prepare func(x, y float64) string
 pkg/fluidui/window View.Close func()
 pkg/fluidui/window View.DragDrop *DragDrop
+pkg/fluidui/window View.FallbackFontData [][]byte
 pkg/fluidui/window View.FontData []byte
 pkg/fluidui/window View.FontSmoothing fluidui.FontSmoothing
 pkg/fluidui/window View.Layout func(width, height int) error
