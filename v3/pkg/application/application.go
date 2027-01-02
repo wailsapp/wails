@@ -31,9 +31,23 @@ var alphaAssets embed.FS
 
 var globalApplication *App
 
+var (
+	alphaAssetsOnce    sync.Once
+	alphaAssetsDefault http.Handler
+)
+
+type alphaAssetsHandler struct{}
+
+func (alphaAssetsHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+	alphaAssetsOnce.Do(func() {
+		alphaAssetsDefault = BundledAssetFileServer(alphaAssets)
+	})
+	alphaAssetsDefault.ServeHTTP(w, r)
+}
+
 // AlphaAssets is the default assets for the alpha application
 var AlphaAssets = AssetOptions{
-	Handler: BundledAssetFileServer(alphaAssets),
+	Handler: alphaAssetsHandler{},
 }
 
 type EventListener struct {
