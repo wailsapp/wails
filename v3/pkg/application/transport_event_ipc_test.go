@@ -61,3 +61,84 @@ func TestDispatchWailsEventReleasesLockBeforePerWindowDispatch(t *testing.T) {
 		t.Fatal("windowsLock should be released after DispatchWailsEvent completes")
 	}
 }
+
+// recordingWindow counts the events delivered to it by EventIPCTransport.
+type recordingWindow struct {
+	Window
+	id       uint
+	received []string
+}
+
+func (w *recordingWindow) ID() uint { return w.id }
+
+func (w *recordingWindow) DispatchWailsEvent(event *CustomEvent) {
+	w.received = append(w.received, event.Name)
+}
+
+func newRecordingApp(windows ...*recordingWindow) *App {
+	app := &App{windows: make(map[uint]Window)}
+	for _, w := range windows {
+		app.windows[w.id] = w
+	}
+	return app
+}
+
+func TestDispatchWailsEventBroadcastsUntargetedEvents(t *testing.T) {
+	first := &recordingWindow{id: 1}
+	second := &recordingWindow{id: 2}
+	transport := &EventIPCTransport{app: newRecordingApp(first, second)}
+
+	transport.DispatchWailsEvent(&CustomEvent{Name: "broadcast"})
+
+	if len(first.received) != 1 || len(second.received) != 1 {
+		t.Fatalf("untargeted event: first got %v, second got %v; want both to receive it",
+			first.received, second.received)
+	}
+}
+
+// TestDispatchWailsEventDeliversTargetedEventOnlyToTarget is the regression
+// test for window.EmitEvent reaching every window instead of only its own.
+func TestDispatchWailsEventDeliversTargetedEventOnlyToTarget(t *testing.T) {
+	first := &recordingWindow{id: 1}
+	second := &recordingWindow{id: 2}
+	transport := &EventIPCTransport{app: newRecordingApp(first, second)}
+
+	transport.DispatchWailsEvent(&CustomEvent{Name: "targeted", target: second})
+
+	if len(first.received) != 0 {
+		t.Fatalf("non-target window received %v", first.received)
+	}
+	if len(second.received) != 1 {
+		t.Fatalf("target window received %v, want exactly one event", second.received)
+	}
+}
+
+func TestDispatchWailsEventDropsEventForUnregisteredTarget(t *testing.T) {
+	registered := &recordingWindow{id: 1}
+	closed := &recordingWindow{id: 2}
+	transport := &EventIPCTransport{app: newRecordingApp(registered)}
+
+	transport.DispatchWailsEvent(&CustomEvent{Name: "closed", target: closed})
+
+	if len(registered.received) != 0 || len(closed.received) != 0 {
+		t.Fatalf("event for an unregistered target was delivered: registered=%v closed=%v",
+			registered.received, closed.received)
+	}
+}
+
+// TestDispatchWailsEventMatchesTargetByID pins down that the target is
+// resolved by window ID: any Window value carrying a registered ID addresses
+// the registered window with that ID.
+func TestDispatchWailsEventMatchesTargetByID(t *testing.T) {
+	registered := &recordingWindow{id: 1}
+	other := &recordingWindow{id: 2}
+	handle := &recordingWindow{id: 1}
+	transport := &EventIPCTransport{app: newRecordingApp(registered, other)}
+
+	transport.DispatchWailsEvent(&CustomEvent{Name: "byID", target: handle})
+
+	if len(registered.received) != 1 || len(other.received) != 0 || len(handle.received) != 0 {
+		t.Fatalf("registered=%v other=%v handle=%v; want only the registered window with ID 1 to receive it",
+			registered.received, other.received, handle.received)
+	}
+}
