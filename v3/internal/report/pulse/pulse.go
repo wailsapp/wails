@@ -451,7 +451,11 @@ func (r *Reporter) finishLocked(id StepID, status report.Status, dur time.Durati
 		return
 	}
 	completed := r.renderCompletedLine(done, status, dur)
-	r.region.promote([]string{completed}, r.buildPinnedLocked())
+	promoted := []string{completed}
+	if status == report.StatusSkipped && done.detail != "" {
+		promoted = append(promoted, r.renderSkippedReasonLine(done.detail))
+	}
+	r.region.promote(promoted, r.buildPinnedLocked())
 }
 
 // finishSlotLocked is the skeleton-mode finish path: update the slot's
@@ -466,7 +470,9 @@ func (r *Reporter) finishSlotLocked(id StepID, status report.Status, dur time.Du
 		dur = time.Since(slot.startedAt)
 	}
 	slot.duration = dur
-	slot.detail = ""
+	if status != report.StatusSkipped {
+		slot.detail = ""
+	}
 	switch status {
 	case report.StatusCached:
 		slot.status = stepCached
