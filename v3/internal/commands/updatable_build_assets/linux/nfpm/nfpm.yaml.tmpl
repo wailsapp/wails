@@ -19,7 +19,7 @@ release: "1"
 
 contents:
   - src: "./bin/{{.BinaryName}}"
-    dst: "/usr/local/bin/{{.BinaryName}}"
+    dst: "/usr/bin/{{.BinaryName}}"
 {{if .LinuxHicolorIcons}}
   - src: "./build/linux/icons/16x16.png"
     dst: "/usr/share/icons/hicolor/16x16/apps/{{.BinaryName}}.png"

@@ -335,7 +335,7 @@ Version=1.0
 Name=Char Product
 Comment=A characterised app
 # The Exec line includes %u to pass the URL to the application
-Exec=/usr/local/bin/char-app %u
+Exec=/usr/bin/char-app %u
 Terminal=false
 Type=Application
 Icon=char-app
@@ -366,7 +366,7 @@ release: "1"
 
 contents:
   - src: "./bin/char-app"
-    dst: "/usr/local/bin/char-app"
+    dst: "/usr/bin/char-app"
 
   - src: "./build/linux/icons/16x16.png"
     dst: "/usr/share/icons/hicolor/16x16/apps/char-app.png"

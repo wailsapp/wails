@@ -11,12 +11,20 @@ import (
 	"github.com/wailsapp/wails/v3/internal/dmgdesign"
 	"github.com/wailsapp/wails/v3/internal/flags"
 	"github.com/wailsapp/wails/v3/internal/packager"
+	"github.com/wailsapp/wails/v3/internal/term"
 )
 
 // ToolPackage generates a package in the specified format
 func ToolPackage(options *flags.ToolPackage) error {
 	DisableFooter = true
-	return toolPackage(options)
+	notices := packageProgramPathNotices(options)
+	if err := toolPackage(options); err != nil {
+		return err
+	}
+	for _, notice := range notices {
+		term.Warning(notice)
+	}
+	return nil
 }
 
 func toolPackage(options *flags.ToolPackage) error {

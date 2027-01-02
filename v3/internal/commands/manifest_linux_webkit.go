@@ -133,7 +133,7 @@ func (h *manifestHandler) Remark(ctx context.Context, node pipeline.Node) string
 		return ""
 	}
 	have, lack := h.webKitNotices(ctx, spec)
-	return strings.Join(append(have, lack...), " ")
+	return strings.Join(slices.Concat(have, lack, h.oldProgramPathNotices(spec)), " ")
 }
 
 // ownDependencies is what the project itself says that a Linux package depends on, and where.
