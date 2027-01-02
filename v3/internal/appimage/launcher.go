@@ -16,6 +16,9 @@ func Launcher(binary string) []byte {
 // WEBKIT_INJECTED_BUNDLE_PATH, which release builds honour, points WebKit at the
 // bundled injected bundle: the path compiled into the library is the build
 // machine's, missing on other distros and a different WebKit build on the same one.
+// GTK_PATH, GDK_PIXBUF_MODULE_FILE and GTK_IM_MODULE_FILE point GTK at the bundled
+// modules and loaders instead of the host's, which may need newer libraries than
+// the bundled ones.
 const launcher = `#!/bin/sh
 set -e
 
@@ -32,6 +35,15 @@ for bundle in "$usr"/lib*/webkit*gtk-*/injected-bundle/*.so "$usr"/lib*/*/webkit
 		export WEBKIT_INJECTED_BUNDLE_PATH="${bundle%%/*}/"
 		break
 	fi
+done
+for gtk in "$usr"/lib/gtk-*.0; do
+	if [ -d "$gtk" ]; then export GTK_PATH="$gtk"; break; fi
+done
+for cache in "$usr"/lib/gdk-pixbuf-2.0/*/loaders.cache; do
+	if [ -f "$cache" ]; then export GDK_PIXBUF_MODULE_FILE="$cache"; break; fi
+done
+for cache in "$usr"/lib/gtk-3.0/*/immodules.cache; do
+	if [ -f "$cache" ]; then export GTK_IM_MODULE_FILE="$cache"; break; fi
 done
 cd "$usr/lib"
 exec "$usr/bin/"%s "$@"
