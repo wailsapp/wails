@@ -29,9 +29,9 @@ func TestMacOSLaunchPolicyDoesNotPinWindowInWorkerAutoreleasePool(t *testing.T) 
 		t.Skip("AppKit is not available")
 	}
 
-	ctx, cancel := context.WithTimeout(t.Context(), 40*time.Second)
+	ctx, cancel := context.WithTimeout(t.Context(), 70*time.Second)
 	defer cancel()
-	cmd := exec.CommandContext(ctx, os.Args[0], "-test.run=^"+t.Name()+"$", "-test.v", "-test.timeout=30s")
+	cmd := exec.CommandContext(ctx, os.Args[0], "-test.run=^"+t.Name()+"$", "-test.v", "-test.timeout=60s")
 	cmd.Env = append(os.Environ(), child+"=1")
 	out, err := cmd.CombinedOutput()
 	if err != nil {
@@ -137,7 +137,9 @@ func checkLaunchWindowRelease(t *testing.T, launch *macosWebviewWindow, launchRe
 			return
 		}
 		if time.Since(start) >= 10*time.Second {
-			t.Fatalf("still alive 10s after close: launch=%v control=%v", startup, control)
+			t.Errorf("still alive 10s after close: launch=%v control=%v", startup, control)
+			diagnoseLaunchTimeout(t, launchRefs, controlRefs)
+			return
 		}
 		time.Sleep(50 * time.Millisecond)
 	}

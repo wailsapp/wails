@@ -9,12 +9,18 @@ package mainthreadharness
 #import <Cocoa/Cocoa.h>
 #import <objc/runtime.h>
 #include <stdatomic.h>
+#include <pthread.h>
 
 enum { termination = 1, policy = 2, activation = 4 };
 static atomic_uint observed, offMain;
 
 static void recordCall(unsigned call) {
-	if (![NSThread isMainThread]) atomic_fetch_or(&offMain, call);
+	if (![NSThread isMainThread]) {
+		// The snapshot's thread IDs can differ from the live process's.
+		// Label the actual activation thread in this disposable test process.
+		if (call == activation) pthread_setname_np("Wails activation worker");
+		atomic_fetch_or(&offMain, call);
+	}
 	atomic_fetch_or(&observed, call);
 }
 
@@ -61,7 +67,7 @@ static void* watchWindow(void* ptr) {
 	return [refs retain];
 }
 
-static bool alive(void* refs, int i) { return [(NSPointerArray*)refs pointerAtIndex:i] != NULL; }
+static uintptr_t address(void* refs, int i) { return (uintptr_t)[(NSPointerArray*)refs pointerAtIndex:i]; }
 static void freeRefs(void* refs) { [(NSPointerArray*)refs release]; }
 
 // A quiet VM may receive no user input. Wake AppKit so it can finish the
@@ -107,15 +113,29 @@ type WindowRefs struct{ refs unsafe.Pointer }
 // WatchWindow captures zeroing weak references before the window closes.
 func WatchWindow(window unsafe.Pointer) WindowRefs { return WindowRefs{C.watchWindow(window)} }
 
+var windowObjectNames = [...]string{"NSWindow", "WKWebView", "WebviewWindowDelegate"}
+
 // Alive lists the objects that have not been released yet.
 func (w WindowRefs) Alive() []string {
 	var alive []string
-	for i, name := range []string{"NSWindow", "WKWebView", "WebviewWindowDelegate"} {
-		if C.alive(w.refs, C.int(i)) {
+	for i, name := range windowObjectNames {
+		if C.address(w.refs, C.int(i)) != 0 {
 			alive = append(alive, name)
 		}
 	}
 	return alive
+}
+
+// Addresses captures only the numeric identity of each surviving object.
+// Call on the main thread. The objects may disappear before the memory scan.
+func (w WindowRefs) Addresses() map[string]uintptr {
+	live := make(map[string]uintptr)
+	for i, name := range windowObjectNames {
+		if addr := uintptr(C.address(w.refs, C.int(i))); addr != 0 {
+			live[name] = addr
+		}
+	}
+	return live
 }
 
 // Free releases the weak reference table.
