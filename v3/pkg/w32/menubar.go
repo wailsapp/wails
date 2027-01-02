@@ -17,7 +17,7 @@ const (
 
 var (
 	menuTheme       HTHEME
-	procSetMenuInfo = moduser32.NewProc("SetMenuInfo")
+	procSetMenuInfo = lazyProc{dll: &moduser32, name: "SetMenuInfo"}
 )
 
 type DTTOPTS struct {
@@ -67,9 +67,9 @@ const (
 )
 
 var (
-	procGetMenuItemInfo  = moduser32.NewProc("GetMenuItemInfoW")
-	procGetMenuItemCount = moduser32.NewProc("GetMenuItemCount")
-	procGetMenuItemRect  = moduser32.NewProc("GetMenuItemRect")
+	procGetMenuItemInfo  = lazyProc{dll: &moduser32, name: "GetMenuItemInfoW"}
+	procGetMenuItemCount = lazyProc{dll: &moduser32, name: "GetMenuItemCount"}
+	procGetMenuItemRect  = lazyProc{dll: &moduser32, name: "GetMenuItemRect"}
 )
 
 func GetMenuItemInfo(hmenu HMENU, item uint32, fByPosition bool, lpmii *MENUITEMINFO) bool {

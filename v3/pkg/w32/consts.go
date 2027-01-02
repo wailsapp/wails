@@ -7,33 +7,35 @@ import (
 	"golang.org/x/sys/windows"
 	"golang.org/x/sys/windows/registry"
 	"strconv"
-	"syscall"
 	"unsafe"
 )
 
 var (
-	modwingdi            = syscall.NewLazyDLL("gdi32.dll")
-	procCreateSolidBrush = modwingdi.NewProc("CreateSolidBrush")
+	modwingdi            = lazyDLL{name: "gdi32.dll"}
+	procCreateSolidBrush = lazyProc{dll: &modwingdi, name: "CreateSolidBrush"}
 )
 var (
-	kernel32           = syscall.NewLazyDLL("kernel32")
-	kernelGlobalAlloc  = kernel32.NewProc("GlobalAlloc")
-	kernelGlobalFree   = kernel32.NewProc("GlobalFree")
-	kernelGlobalLock   = kernel32.NewProc("GlobalLock")
-	kernelGlobalUnlock = kernel32.NewProc("GlobalUnlock")
-	kernelLstrcpy      = kernel32.NewProc("lstrcpyW")
+	kernel32           = lazyDLL{name: "kernel32"}
+	kernelGlobalAlloc  = lazyProc{dll: &kernel32, name: "GlobalAlloc"}
+	kernelGlobalFree   = lazyProc{dll: &kernel32, name: "GlobalFree"}
+	kernelGlobalLock   = lazyProc{dll: &kernel32, name: "GlobalLock"}
+	kernelGlobalUnlock = lazyProc{dll: &kernel32, name: "GlobalUnlock"}
+	kernelLstrcpy      = lazyProc{dll: &kernel32, name: "lstrcpyW"}
 )
 var (
-	modBranding          = syscall.NewLazyDLL("winbrand.dll")
-	brandingFormatString = modBranding.NewProc("BrandingFormatString")
+	modBranding          = lazyDLL{name: "winbrand.dll"}
+	brandingFormatString = lazyProc{dll: &modBranding, name: "BrandingFormatString"}
 )
-
-var windowsVersion, _ = GetWindowsVersionInfo()
 
 func IsWindowsVersionAtLeast(major, minor, buildNumber int) bool {
-	return windowsVersion.Major >= major &&
-		windowsVersion.Minor >= minor &&
-		windowsVersion.Build >= buildNumber
+	maj, min, build := windows.RtlGetNtVersionNumbers()
+	if int(maj) != major {
+		return int(maj) > major
+	}
+	if int(min) != minor {
+		return int(min) > minor
+	}
+	return int(build) >= buildNumber
 }
 
 type WindowsVersionInfo struct {
@@ -64,6 +66,7 @@ func GetWindowsVersionInfo() (*WindowsVersionInfo, error) {
 	if err != nil {
 		return nil, err
 	}
+	defer key.Close()
 
 	return &WindowsVersionInfo{
 		Major:          regDWORDKeyAsInt(key, "CurrentMajorVersionNumber"),

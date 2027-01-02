@@ -12,13 +12,13 @@ import (
 )
 
 var (
-	user32         = syscall.NewLazyDLL("user32.dll")
-	getSystemMenu  = user32.NewProc("GetSystemMenu")
-	getMenuProc    = user32.NewProc("GetMenu")
-	enableMenuItem = user32.NewProc("EnableMenuItem")
-	findWindow     = user32.NewProc("FindWindowW")
-	sendMessage    = user32.NewProc("SendMessageW")
-	vkKeyScan      = user32.NewProc("VkKeyScanW") // Use W version for Unicode
+	user32         = lazyDLL{name: "user32.dll"}
+	getSystemMenu  = lazyProc{dll: &user32, name: "GetSystemMenu"}
+	getMenuProc    = lazyProc{dll: &user32, name: "GetMenu"}
+	enableMenuItem = lazyProc{dll: &user32, name: "EnableMenuItem"}
+	findWindow     = lazyProc{dll: &user32, name: "FindWindowW"}
+	sendMessage    = lazyProc{dll: &user32, name: "SendMessageW"}
+	vkKeyScan      = lazyProc{dll: &user32, name: "VkKeyScanW"} // Use W version for Unicode
 )
 
 func VkKeyScan(ch uint16) uint16 {

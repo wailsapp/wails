@@ -3,14 +3,13 @@
 package w32
 
 import (
-	"syscall"
 	"unsafe"
 )
 
 var (
-	modshlwapi = syscall.NewLazyDLL("shlwapi.dll")
+	modshlwapi = lazyDLL{name: "shlwapi.dll"}
 
-	procSHCreateMemStream = modshlwapi.NewProc("SHCreateMemStream")
+	procSHCreateMemStream = lazyProc{dll: &modshlwapi, name: "SHCreateMemStream"}
 )
 
 func SHCreateMemStream(data []byte) (uintptr, error) {

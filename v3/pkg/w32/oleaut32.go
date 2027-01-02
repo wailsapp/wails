@@ -12,14 +12,14 @@ import (
 )
 
 var (
-	modoleaut32 = syscall.NewLazyDLL("oleaut32")
+	modoleaut32 = lazyDLL{name: "oleaut32"}
 
-	procVariantInit        = modoleaut32.NewProc("VariantInit")
-	procSysAllocString     = modoleaut32.NewProc("SysAllocString")
-	procSysFreeString      = modoleaut32.NewProc("SysFreeString")
-	procSysStringLen       = modoleaut32.NewProc("SysStringLen")
-	procCreateDispTypeInfo = modoleaut32.NewProc("CreateDispTypeInfo")
-	procCreateStdDispatch  = modoleaut32.NewProc("CreateStdDispatch")
+	procVariantInit        = lazyProc{dll: &modoleaut32, name: "VariantInit"}
+	procSysAllocString     = lazyProc{dll: &modoleaut32, name: "SysAllocString"}
+	procSysFreeString      = lazyProc{dll: &modoleaut32, name: "SysFreeString"}
+	procSysStringLen       = lazyProc{dll: &modoleaut32, name: "SysStringLen"}
+	procCreateDispTypeInfo = lazyProc{dll: &modoleaut32, name: "CreateDispTypeInfo"}
+	procCreateStdDispatch  = lazyProc{dll: &modoleaut32, name: "CreateStdDispatch"}
 )
 
 func VariantInit(v *VARIANT) {

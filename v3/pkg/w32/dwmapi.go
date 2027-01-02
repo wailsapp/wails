@@ -8,12 +8,12 @@ import (
 )
 
 var (
-	moddwmapi = syscall.NewLazyDLL("dwmapi.dll")
+	moddwmapi = lazyDLL{name: "dwmapi.dll"}
 
-	procDwmSetWindowAttribute        = moddwmapi.NewProc("DwmSetWindowAttribute")
-	procDwmGetWindowAttribute        = moddwmapi.NewProc("DwmGetWindowAttribute")
-	procDwmExtendFrameIntoClientArea = moddwmapi.NewProc("DwmExtendFrameIntoClientArea")
-	procDwmDefWindowProc             = moddwmapi.NewProc("DwmDefWindowProc")
+	procDwmSetWindowAttribute        = lazyProc{dll: &moddwmapi, name: "DwmSetWindowAttribute"}
+	procDwmGetWindowAttribute        = lazyProc{dll: &moddwmapi, name: "DwmGetWindowAttribute"}
+	procDwmExtendFrameIntoClientArea = lazyProc{dll: &moddwmapi, name: "DwmExtendFrameIntoClientArea"}
+	procDwmDefWindowProc             = lazyProc{dll: &moddwmapi, name: "DwmDefWindowProc"}
 )
 
 func DwmSetWindowAttribute(hwnd HWND, dwAttribute DWMWINDOWATTRIBUTE, pvAttribute unsafe.Pointer, cbAttribute uintptr) HRESULT {

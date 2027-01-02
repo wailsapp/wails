@@ -7,16 +7,15 @@
 package w32
 
 import (
-	"syscall"
 	"unsafe"
 )
 
 var (
-	modcomdlg32 = syscall.NewLazyDLL("comdlg32.dll")
+	modcomdlg32 = lazyDLL{name: "comdlg32.dll"}
 
-	procGetSaveFileName      = modcomdlg32.NewProc("GetSaveFileNameW")
-	procGetOpenFileName      = modcomdlg32.NewProc("GetOpenFileNameW")
-	procCommDlgExtendedError = modcomdlg32.NewProc("CommDlgExtendedError")
+	procGetSaveFileName      = lazyProc{dll: &modcomdlg32, name: "GetSaveFileNameW"}
+	procGetOpenFileName      = lazyProc{dll: &modcomdlg32, name: "GetOpenFileNameW"}
+	procCommDlgExtendedError = lazyProc{dll: &modcomdlg32, name: "CommDlgExtendedError"}
 )
 
 func GetOpenFileName(ofn *OPENFILENAME) bool {

@@ -91,16 +91,16 @@ func GetGpStatus(s int32) string {
 var (
 	token uintptr
 
-	modgdiplus = syscall.NewLazyDLL("gdiplus.dll")
+	modgdiplus = lazyDLL{name: "gdiplus.dll"}
 
-	procGdipCreateBitmapFromFile     = modgdiplus.NewProc("GdipCreateBitmapFromFile")
-	procGdipCreateBitmapFromHBITMAP  = modgdiplus.NewProc("GdipCreateBitmapFromHBITMAP")
-	procGdipCreateHBITMAPFromBitmap  = modgdiplus.NewProc("GdipCreateHBITMAPFromBitmap")
-	procGdipCreateBitmapFromResource = modgdiplus.NewProc("GdipCreateBitmapFromResource")
-	procGdipCreateBitmapFromStream   = modgdiplus.NewProc("GdipCreateBitmapFromStream")
-	procGdipDisposeImage             = modgdiplus.NewProc("GdipDisposeImage")
-	procGdiplusShutdown              = modgdiplus.NewProc("GdiplusShutdown")
-	procGdiplusStartup               = modgdiplus.NewProc("GdiplusStartup")
+	procGdipCreateBitmapFromFile     = lazyProc{dll: &modgdiplus, name: "GdipCreateBitmapFromFile"}
+	procGdipCreateBitmapFromHBITMAP  = lazyProc{dll: &modgdiplus, name: "GdipCreateBitmapFromHBITMAP"}
+	procGdipCreateHBITMAPFromBitmap  = lazyProc{dll: &modgdiplus, name: "GdipCreateHBITMAPFromBitmap"}
+	procGdipCreateBitmapFromResource = lazyProc{dll: &modgdiplus, name: "GdipCreateBitmapFromResource"}
+	procGdipCreateBitmapFromStream   = lazyProc{dll: &modgdiplus, name: "GdipCreateBitmapFromStream"}
+	procGdipDisposeImage             = lazyProc{dll: &modgdiplus, name: "GdipDisposeImage"}
+	procGdiplusShutdown              = lazyProc{dll: &modgdiplus, name: "GdiplusShutdown"}
+	procGdiplusStartup               = lazyProc{dll: &modgdiplus, name: "GdiplusStartup"}
 )
 
 func GdipCreateBitmapFromFile(filename string) (*uintptr, error) {

@@ -14,16 +14,16 @@ import (
 )
 
 var (
-	modole32 = syscall.NewLazyDLL("ole32.dll")
+	modole32 = lazyDLL{name: "ole32.dll"}
 
-	procCoInitializeEx        = modole32.NewProc("CoInitializeEx")
-	procCoInitialize          = modole32.NewProc("CoInitialize")
-	procOleInitialize         = modole32.NewProc("OleInitialize")
-	procCoUninitialize        = modole32.NewProc("CoUninitialize")
-	procCoCreateInstance      = modole32.NewProc("CoCreateInstance")
-	procCreateStreamOnHGlobal = modole32.NewProc("CreateStreamOnHGlobal")
-	procRegisterDragDrop      = modole32.NewProc("RegisterDragDrop")
-	procRevokeDragDrop        = modole32.NewProc("RevokeDragDrop")
+	procCoInitializeEx        = lazyProc{dll: &modole32, name: "CoInitializeEx"}
+	procCoInitialize          = lazyProc{dll: &modole32, name: "CoInitialize"}
+	procOleInitialize         = lazyProc{dll: &modole32, name: "OleInitialize"}
+	procCoUninitialize        = lazyProc{dll: &modole32, name: "CoUninitialize"}
+	procCoCreateInstance      = lazyProc{dll: &modole32, name: "CoCreateInstance"}
+	procCreateStreamOnHGlobal = lazyProc{dll: &modole32, name: "CreateStreamOnHGlobal"}
+	procRegisterDragDrop      = lazyProc{dll: &modole32, name: "RegisterDragDrop"}
+	procRevokeDragDrop        = lazyProc{dll: &modole32, name: "RevokeDragDrop"}
 )
 
 func CoInitializeEx(coInit uintptr) HRESULT {
