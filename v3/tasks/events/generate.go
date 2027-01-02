@@ -75,7 +75,7 @@ $$ANDROIDEVENTSVALUES	}
 const eventToJSBase = 1024
 
 func JSEvent(event uint) string {
-	if event < eventToJSBase || int(event-eventToJSBase) >= len(eventToJS) {
+	if event < eventToJSBase || event-eventToJSBase >= uint(len(eventToJS)) {
 		return ""
 	}
 	return eventToJS[event-eventToJSBase]
@@ -252,7 +252,7 @@ func main() {
 			linuxEventsDecl.WriteString("\t" + eventTitle + " " + eventType + "\n")
 			linuxEventsValues.WriteString("\t\t" + event + ": " + strconv.Itoa(id) + ",\n")
 			linuxTSEvents.WriteString("\t\t" + event + ": \"linux:" + event + "\",\n")
-			eventToJS.WriteString("\t\"linux:" + event + "\",\n")
+			eventToJS.WriteString("\t" + strconv.Itoa(id-1024) + ": \"linux:" + event + "\",\n")
 			maxLinuxEvents = id
 			linuxCHeaderEvents.WriteString("#define Event" + eventTitle + " " + strconv.Itoa(id) + "\n")
 		case "mac":
@@ -267,7 +267,7 @@ func main() {
 			macEventsValues.WriteString("\t\t" + event + ": " + strconv.Itoa(id) + ",\n")
 			macTSEvents.WriteString("\t\t" + event + ": \"mac:" + event + "\",\n")
 			macCHeaderEvents.WriteString("#define Event" + eventTitle + " " + strconv.Itoa(id) + "\n")
-			eventToJS.WriteString("\t\"mac:" + event + "\",\n")
+			eventToJS.WriteString("\t" + strconv.Itoa(id-1024) + ": \"mac:" + event + "\",\n")
 			maxMacEvents = id
 			if ignoreEvent {
 				continue
@@ -314,7 +314,7 @@ func main() {
 			androidEventsDecl.WriteString("\t" + eventTitle + " " + eventType + "\n")
 			androidEventsValues.WriteString("\t\t" + event + ": " + strconv.Itoa(id) + ",\n")
 			androidTSEvents.WriteString("\t\t" + event + ": \"android:" + event + "\",\n")
-			eventToJS.WriteString("\t\"android:" + event + "\",\n")
+			eventToJS.WriteString("\t" + strconv.Itoa(id-1024) + ": \"android:" + event + "\",\n")
 			// Android events are emitted from Go (JNI exports), so no C
 			// header defines or native delegate code are generated.
 		case "common":
@@ -328,7 +328,7 @@ func main() {
 			commonEventsDecl.WriteString("\t" + eventTitle + " " + eventType + "\n")
 			commonEventsValues.WriteString("\t\t" + event + ": " + strconv.Itoa(id) + ",\n")
 			commonTSEvents.WriteString("\t\t" + event + ": \"common:" + event + "\",\n")
-			eventToJS.WriteString("\t\"common:" + event + "\",\n")
+			eventToJS.WriteString("\t" + strconv.Itoa(id-1024) + ": \"common:" + event + "\",\n")
 		case "windows":
 			eventType := "ApplicationEventType"
 			if strings.HasPrefix(event, "Window") {
@@ -340,7 +340,7 @@ func main() {
 			windowsEventsDecl.WriteString("\t" + eventTitle + " " + eventType + "\n")
 			windowsEventsValues.WriteString("\t\t" + event + ": " + strconv.Itoa(id) + ",\n")
 			windowsTSEvents.WriteString("\t\t" + event + ": \"windows:" + event + "\",\n")
-			eventToJS.WriteString("\t\"windows:" + event + "\",\n")
+			eventToJS.WriteString("\t" + strconv.Itoa(id-1024) + ": \"windows:" + event + "\",\n")
 		case "ios":
 			eventType := "ApplicationEventType"
 			if strings.HasPrefix(event, "Window") {
@@ -353,7 +353,7 @@ func main() {
 			iosEventsValues.WriteString("\t\t" + event + ": " + strconv.Itoa(id) + ",\n")
 			iosTSEvents.WriteString("\t\t" + event + ": \"ios:" + event + "\",\n")
 			iosCHeaderEvents.WriteString("#define Event" + eventTitle + " " + strconv.Itoa(id) + "\n")
-			eventToJS.WriteString("\t\"ios:" + event + "\",\n")
+			eventToJS.WriteString("\t" + strconv.Itoa(id-1024) + ": \"ios:" + event + "\",\n")
 			maxIOSEvents = id
 			// Note: iOS Window and Touch events are not auto-generated as delegate methods
 			// because they need to be integrated into existing UIViewController lifecycle methods

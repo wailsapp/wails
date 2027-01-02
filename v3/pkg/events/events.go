@@ -602,7 +602,7 @@ func newAndroidEvents() androidEvents {
 const eventToJSBase = 1024
 
 func JSEvent(event uint) string {
-	if event < eventToJSBase || int(event-eventToJSBase) >= len(eventToJS) {
+	if event < eventToJSBase || event-eventToJSBase >= uint(len(eventToJS)) {
 		return ""
 	}
 	return eventToJS[event-eventToJSBase]

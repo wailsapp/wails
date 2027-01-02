@@ -74,4 +74,5 @@ func TestEventLookups(t *testing.T) {
 	assert.False(t, IsKnownEvent(""))
 	assert.False(t, IsKnownEvent("custom:event"))
 	assert.Equal(t, "", JSEvent(0))
+	assert.Equal(t, "", JSEvent(^uint(0)))
 }
