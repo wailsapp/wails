@@ -13,7 +13,7 @@ Read the [repository-wide agent instructions](../AGENTS.md) first. This file sco
 - Use the `Taskfile.yaml` tasks for the touched subsystem and consult CI workflows for platform-specific expectations.
 - Changes under `internal/runtime/desktop/@wailsio/runtime/src/` require both runtime outputs to be rebuilt: `task runtime:build:assets` and `task runtime:build:package`. The webview asset bundle and npm package are consumed independently; commit both generated outputs when sources change.
 - Generated templates, API bindings, event definitions, and bundled assets must be updated through their source generators/tasks, not by hand where a generator owns them.
-- Android and iOS support is experimental; do not describe it as part of the stable desktop compatibility contract.
+- Android and iOS are supported from v3.2.0 for applications with a web frontend; do not describe them as experimental. FluidUI is experimental on every platform, phones included.
 - For subsystem-specific agent notes, follow the nearest `AGENTS.md` (for example, `internal/wake/AGENTS.md`).
 
 ## Release and issue scope
