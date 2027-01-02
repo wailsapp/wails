@@ -12,41 +12,41 @@ import (
 )
 
 var (
-	modkernel32 = syscall.NewLazyDLL("kernel32.dll")
+	modkernel32 = lazyDLL{name: "kernel32.dll"}
 
-	procGetModuleHandle            = modkernel32.NewProc("GetModuleHandleW")
-	procMulDiv                     = modkernel32.NewProc("MulDiv")
-	procGetConsoleWindow           = modkernel32.NewProc("GetConsoleWindow")
-	procGetCurrentThread           = modkernel32.NewProc("GetCurrentThread")
-	procGetCurrentThreadId         = modkernel32.NewProc("GetCurrentThreadId")
-	procGetLogicalDrives           = modkernel32.NewProc("GetLogicalDrives")
-	procGetLogicalDriveStrings     = modkernel32.NewProc("GetLogicalDriveStringsW")
-	procGetUserDefaultLCID         = modkernel32.NewProc("GetUserDefaultLCID")
-	procLstrlen                    = modkernel32.NewProc("lstrlenW")
-	procLstrcpy                    = modkernel32.NewProc("lstrcpyW")
-	procGlobalAlloc                = modkernel32.NewProc("GlobalAlloc")
-	procGlobalFree                 = modkernel32.NewProc("GlobalFree")
-	procGlobalLock                 = modkernel32.NewProc("GlobalLock")
-	procGlobalUnlock               = modkernel32.NewProc("GlobalUnlock")
-	procMoveMemory                 = modkernel32.NewProc("RtlMoveMemory")
-	procFindResource               = modkernel32.NewProc("FindResourceW")
-	procSizeofResource             = modkernel32.NewProc("SizeofResource")
-	procLockResource               = modkernel32.NewProc("LockResource")
-	procLoadResource               = modkernel32.NewProc("LoadResource")
-	procGetLastError               = modkernel32.NewProc("GetLastError")
-	procOpenProcess                = modkernel32.NewProc("OpenProcess")
-	procTerminateProcess           = modkernel32.NewProc("TerminateProcess")
-	procCloseHandle                = modkernel32.NewProc("CloseHandle")
-	procCreateToolhelp32Snapshot   = modkernel32.NewProc("CreateToolhelp32Snapshot")
-	procModule32First              = modkernel32.NewProc("Module32FirstW")
-	procModule32Next               = modkernel32.NewProc("Module32NextW")
-	procGetSystemTimes             = modkernel32.NewProc("GetSystemTimes")
-	procGetConsoleScreenBufferInfo = modkernel32.NewProc("GetConsoleScreenBufferInfo")
-	procSetConsoleTextAttribute    = modkernel32.NewProc("SetConsoleTextAttribute")
-	procGetDiskFreeSpaceEx         = modkernel32.NewProc("GetDiskFreeSpaceExW")
-	procGetProcessTimes            = modkernel32.NewProc("GetProcessTimes")
-	procSetSystemTime              = modkernel32.NewProc("SetSystemTime")
-	procGetSystemTime              = modkernel32.NewProc("GetSystemTime")
+	procGetModuleHandle            = lazyProc{dll: &modkernel32, name: "GetModuleHandleW"}
+	procMulDiv                     = lazyProc{dll: &modkernel32, name: "MulDiv"}
+	procGetConsoleWindow           = lazyProc{dll: &modkernel32, name: "GetConsoleWindow"}
+	procGetCurrentThread           = lazyProc{dll: &modkernel32, name: "GetCurrentThread"}
+	procGetCurrentThreadId         = lazyProc{dll: &modkernel32, name: "GetCurrentThreadId"}
+	procGetLogicalDrives           = lazyProc{dll: &modkernel32, name: "GetLogicalDrives"}
+	procGetLogicalDriveStrings     = lazyProc{dll: &modkernel32, name: "GetLogicalDriveStringsW"}
+	procGetUserDefaultLCID         = lazyProc{dll: &modkernel32, name: "GetUserDefaultLCID"}
+	procLstrlen                    = lazyProc{dll: &modkernel32, name: "lstrlenW"}
+	procLstrcpy                    = lazyProc{dll: &modkernel32, name: "lstrcpyW"}
+	procGlobalAlloc                = lazyProc{dll: &modkernel32, name: "GlobalAlloc"}
+	procGlobalFree                 = lazyProc{dll: &modkernel32, name: "GlobalFree"}
+	procGlobalLock                 = lazyProc{dll: &modkernel32, name: "GlobalLock"}
+	procGlobalUnlock               = lazyProc{dll: &modkernel32, name: "GlobalUnlock"}
+	procMoveMemory                 = lazyProc{dll: &modkernel32, name: "RtlMoveMemory"}
+	procFindResource               = lazyProc{dll: &modkernel32, name: "FindResourceW"}
+	procSizeofResource             = lazyProc{dll: &modkernel32, name: "SizeofResource"}
+	procLockResource               = lazyProc{dll: &modkernel32, name: "LockResource"}
+	procLoadResource               = lazyProc{dll: &modkernel32, name: "LoadResource"}
+	procGetLastError               = lazyProc{dll: &modkernel32, name: "GetLastError"}
+	procOpenProcess                = lazyProc{dll: &modkernel32, name: "OpenProcess"}
+	procTerminateProcess           = lazyProc{dll: &modkernel32, name: "TerminateProcess"}
+	procCloseHandle                = lazyProc{dll: &modkernel32, name: "CloseHandle"}
+	procCreateToolhelp32Snapshot   = lazyProc{dll: &modkernel32, name: "CreateToolhelp32Snapshot"}
+	procModule32First              = lazyProc{dll: &modkernel32, name: "Module32FirstW"}
+	procModule32Next               = lazyProc{dll: &modkernel32, name: "Module32NextW"}
+	procGetSystemTimes             = lazyProc{dll: &modkernel32, name: "GetSystemTimes"}
+	procGetConsoleScreenBufferInfo = lazyProc{dll: &modkernel32, name: "GetConsoleScreenBufferInfo"}
+	procSetConsoleTextAttribute    = lazyProc{dll: &modkernel32, name: "SetConsoleTextAttribute"}
+	procGetDiskFreeSpaceEx         = lazyProc{dll: &modkernel32, name: "GetDiskFreeSpaceExW"}
+	procGetProcessTimes            = lazyProc{dll: &modkernel32, name: "GetProcessTimes"}
+	procSetSystemTime              = lazyProc{dll: &modkernel32, name: "SetSystemTime"}
+	procGetSystemTime              = lazyProc{dll: &modkernel32, name: "GetSystemTime"}
 )
 
 func GetModuleHandle(modulename string) HINSTANCE {

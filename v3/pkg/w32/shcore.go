@@ -4,16 +4,15 @@ package w32
 
 import (
 	"fmt"
-	"syscall"
 	"unsafe"
 )
 
 var (
-	modshcore = syscall.NewLazyDLL("shcore.dll")
+	modshcore = lazyDLL{name: "shcore.dll"}
 
-	procGetDpiForMonitor       = modshcore.NewProc("GetDpiForMonitor")
-	procGetProcessDpiAwareness = modshcore.NewProc("GetProcessDpiAwareness")
-	procSetProcessDpiAwareness = modshcore.NewProc("SetProcessDpiAwareness")
+	procGetDpiForMonitor       = lazyProc{dll: &modshcore, name: "GetDpiForMonitor"}
+	procGetProcessDpiAwareness = lazyProc{dll: &modshcore, name: "GetProcessDpiAwareness"}
+	procSetProcessDpiAwareness = lazyProc{dll: &modshcore, name: "SetProcessDpiAwareness"}
 )
 
 func HasGetProcessDpiAwarenessFunc() bool {

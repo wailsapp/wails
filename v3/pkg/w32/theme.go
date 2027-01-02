@@ -68,13 +68,13 @@ type WINDOWCOMPOSITIONATTRIBDATA struct {
 }
 
 var (
-	uxtheme                         = syscall.NewLazyDLL("uxtheme.dll")
-	procSetWindowTheme              = uxtheme.NewProc("SetWindowTheme")
-	procOpenThemeData               = uxtheme.NewProc("OpenThemeData")
-	procCloseThemeData              = uxtheme.NewProc("CloseThemeData")
-	procDrawThemeBackground         = uxtheme.NewProc("DrawThemeBackground")
-	procAllowDarkModeForApplication = uxtheme.NewProc("AllowDarkModeForApp")
-	procDrawThemeTextEx             = uxtheme.NewProc("DrawThemeTextEx")
+	uxtheme                         = lazyDLL{name: "uxtheme.dll"}
+	procSetWindowTheme              = lazyProc{dll: &uxtheme, name: "SetWindowTheme"}
+	procOpenThemeData               = lazyProc{dll: &uxtheme, name: "OpenThemeData"}
+	procCloseThemeData              = lazyProc{dll: &uxtheme, name: "CloseThemeData"}
+	procDrawThemeBackground         = lazyProc{dll: &uxtheme, name: "DrawThemeBackground"}
+	procAllowDarkModeForApplication = lazyProc{dll: &uxtheme, name: "AllowDarkModeForApp"}
+	procDrawThemeTextEx             = lazyProc{dll: &uxtheme, name: "DrawThemeTextEx"}
 )
 
 type PreferredAppMode = int32

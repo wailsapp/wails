@@ -8,22 +8,21 @@
 package w32
 
 import (
-	"syscall"
 	"unsafe"
 )
 
 var (
-	modcomctl32 = syscall.NewLazyDLL("comctl32.dll")
+	modcomctl32 = lazyDLL{name: "comctl32.dll"}
 
-	procInitCommonControlsEx    = modcomctl32.NewProc("InitCommonControlsEx")
-	procImageList_Create        = modcomctl32.NewProc("ImageList_Create")
-	procImageList_Destroy       = modcomctl32.NewProc("ImageList_Destroy")
-	procImageList_GetImageCount = modcomctl32.NewProc("ImageList_GetImageCount")
-	procImageList_SetImageCount = modcomctl32.NewProc("ImageList_SetImageCount")
-	procImageList_Add           = modcomctl32.NewProc("ImageList_Add")
-	procImageList_ReplaceIcon   = modcomctl32.NewProc("ImageList_ReplaceIcon")
-	procImageList_Remove        = modcomctl32.NewProc("ImageList_Remove")
-	procTrackMouseEvent         = modcomctl32.NewProc("_TrackMouseEvent")
+	procInitCommonControlsEx    = lazyProc{dll: &modcomctl32, name: "InitCommonControlsEx"}
+	procImageList_Create        = lazyProc{dll: &modcomctl32, name: "ImageList_Create"}
+	procImageList_Destroy       = lazyProc{dll: &modcomctl32, name: "ImageList_Destroy"}
+	procImageList_GetImageCount = lazyProc{dll: &modcomctl32, name: "ImageList_GetImageCount"}
+	procImageList_SetImageCount = lazyProc{dll: &modcomctl32, name: "ImageList_SetImageCount"}
+	procImageList_Add           = lazyProc{dll: &modcomctl32, name: "ImageList_Add"}
+	procImageList_ReplaceIcon   = lazyProc{dll: &modcomctl32, name: "ImageList_ReplaceIcon"}
+	procImageList_Remove        = lazyProc{dll: &modcomctl32, name: "ImageList_Remove"}
+	procTrackMouseEvent         = lazyProc{dll: &modcomctl32, name: "_TrackMouseEvent"}
 )
 
 func InitCommonControlsEx(lpInitCtrls *INITCOMMONCONTROLSEX) bool {

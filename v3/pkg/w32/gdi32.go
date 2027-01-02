@@ -7,70 +7,69 @@
 package w32
 
 import (
-	"syscall"
 	"unsafe"
 )
 
 var (
-	modgdi32 = syscall.NewLazyDLL("gdi32.dll")
+	modgdi32 = lazyDLL{name: "gdi32.dll"}
 
-	procGetDeviceCaps             = modgdi32.NewProc("GetDeviceCaps")
-	procDeleteObject              = modgdi32.NewProc("DeleteObject")
-	procCreateRectRgn             = modgdi32.NewProc("CreateRectRgn")
-	procCombineRgn                = modgdi32.NewProc("CombineRgn")
-	procCreateFontIndirect        = modgdi32.NewProc("CreateFontIndirectW")
-	procAbortDoc                  = modgdi32.NewProc("AbortDoc")
-	procBitBlt                    = modgdi32.NewProc("BitBlt")
-	procPatBlt                    = modgdi32.NewProc("PatBlt")
-	procCloseEnhMetaFile          = modgdi32.NewProc("CloseEnhMetaFile")
-	procCopyEnhMetaFile           = modgdi32.NewProc("CopyEnhMetaFileW")
-	procCreateBrushIndirect       = modgdi32.NewProc("CreateBrushIndirect")
-	procCreateCompatibleDC        = modgdi32.NewProc("CreateCompatibleDC")
-	procCreateDC                  = modgdi32.NewProc("CreateDCW")
-	procCreateDIBSection          = modgdi32.NewProc("CreateDIBSection")
-	procCreateEnhMetaFile         = modgdi32.NewProc("CreateEnhMetaFileW")
-	procCreateIC                  = modgdi32.NewProc("CreateICW")
-	procDeleteDC                  = modgdi32.NewProc("DeleteDC")
-	procDeleteEnhMetaFile         = modgdi32.NewProc("DeleteEnhMetaFile")
-	procEllipse                   = modgdi32.NewProc("Ellipse")
-	procEndDoc                    = modgdi32.NewProc("EndDoc")
-	procEndPage                   = modgdi32.NewProc("EndPage")
-	procExtCreatePen              = modgdi32.NewProc("ExtCreatePen")
-	procGetEnhMetaFile            = modgdi32.NewProc("GetEnhMetaFileW")
-	procGetEnhMetaFileHeader      = modgdi32.NewProc("GetEnhMetaFileHeader")
-	procGetObject                 = modgdi32.NewProc("GetObjectW")
-	procGetStockObject            = modgdi32.NewProc("GetStockObject")
-	procGetTextExtentExPoint      = modgdi32.NewProc("GetTextExtentExPointW")
-	procGetTextExtentPoint32      = modgdi32.NewProc("GetTextExtentPoint32W")
-	procGetTextMetrics            = modgdi32.NewProc("GetTextMetricsW")
-	procLineTo                    = modgdi32.NewProc("LineTo")
-	procMoveToEx                  = modgdi32.NewProc("MoveToEx")
-	procPlayEnhMetaFile           = modgdi32.NewProc("PlayEnhMetaFile")
-	procRectangle                 = modgdi32.NewProc("Rectangle")
-	procResetDC                   = modgdi32.NewProc("ResetDCW")
-	procSelectObject              = modgdi32.NewProc("SelectObject")
-	procSetBkMode                 = modgdi32.NewProc("SetBkMode")
-	procSetBrushOrgEx             = modgdi32.NewProc("SetBrushOrgEx")
-	procSetStretchBltMode         = modgdi32.NewProc("SetStretchBltMode")
-	procSetTextColor              = modgdi32.NewProc("SetTextColor")
-	procGetTextColor              = modgdi32.NewProc("GetTextColor")
-	procGetObjectType             = modgdi32.NewProc("GetObjectType")
-	procSetBkColor                = modgdi32.NewProc("SetBkColor")
-	procStartDoc                  = modgdi32.NewProc("StartDocW")
-	procStartPage                 = modgdi32.NewProc("StartPage")
-	procStretchBlt                = modgdi32.NewProc("StretchBlt")
-	procSetDIBitsToDevice         = modgdi32.NewProc("SetDIBitsToDevice")
-	procChoosePixelFormat         = modgdi32.NewProc("ChoosePixelFormat")
-	procDescribePixelFormat       = modgdi32.NewProc("DescribePixelFormat")
-	procGetEnhMetaFilePixelFormat = modgdi32.NewProc("GetEnhMetaFilePixelFormat")
-	procGetPixelFormat            = modgdi32.NewProc("GetPixelFormat")
-	procSetPixelFormat            = modgdi32.NewProc("SetPixelFormat")
-	procSwapBuffers               = modgdi32.NewProc("SwapBuffers")
-	procSaveDC                    = modgdi32.NewProc("SaveDC")
-	procRestoreDC                 = modgdi32.NewProc("RestoreDC")
-	procSelectClipRgn             = modgdi32.NewProc("SelectClipRgn")
-	procExcludeClipRect           = modgdi32.NewProc("ExcludeClipRect")
-	procExtTextOut                = modgdi32.NewProc("ExtTextOutW")
+	procGetDeviceCaps             = lazyProc{dll: &modgdi32, name: "GetDeviceCaps"}
+	procDeleteObject              = lazyProc{dll: &modgdi32, name: "DeleteObject"}
+	procCreateRectRgn             = lazyProc{dll: &modgdi32, name: "CreateRectRgn"}
+	procCombineRgn                = lazyProc{dll: &modgdi32, name: "CombineRgn"}
+	procCreateFontIndirect        = lazyProc{dll: &modgdi32, name: "CreateFontIndirectW"}
+	procAbortDoc                  = lazyProc{dll: &modgdi32, name: "AbortDoc"}
+	procBitBlt                    = lazyProc{dll: &modgdi32, name: "BitBlt"}
+	procPatBlt                    = lazyProc{dll: &modgdi32, name: "PatBlt"}
+	procCloseEnhMetaFile          = lazyProc{dll: &modgdi32, name: "CloseEnhMetaFile"}
+	procCopyEnhMetaFile           = lazyProc{dll: &modgdi32, name: "CopyEnhMetaFileW"}
+	procCreateBrushIndirect       = lazyProc{dll: &modgdi32, name: "CreateBrushIndirect"}
+	procCreateCompatibleDC        = lazyProc{dll: &modgdi32, name: "CreateCompatibleDC"}
+	procCreateDC                  = lazyProc{dll: &modgdi32, name: "CreateDCW"}
+	procCreateDIBSection          = lazyProc{dll: &modgdi32, name: "CreateDIBSection"}
+	procCreateEnhMetaFile         = lazyProc{dll: &modgdi32, name: "CreateEnhMetaFileW"}
+	procCreateIC                  = lazyProc{dll: &modgdi32, name: "CreateICW"}
+	procDeleteDC                  = lazyProc{dll: &modgdi32, name: "DeleteDC"}
+	procDeleteEnhMetaFile         = lazyProc{dll: &modgdi32, name: "DeleteEnhMetaFile"}
+	procEllipse                   = lazyProc{dll: &modgdi32, name: "Ellipse"}
+	procEndDoc                    = lazyProc{dll: &modgdi32, name: "EndDoc"}
+	procEndPage                   = lazyProc{dll: &modgdi32, name: "EndPage"}
+	procExtCreatePen              = lazyProc{dll: &modgdi32, name: "ExtCreatePen"}
+	procGetEnhMetaFile            = lazyProc{dll: &modgdi32, name: "GetEnhMetaFileW"}
+	procGetEnhMetaFileHeader      = lazyProc{dll: &modgdi32, name: "GetEnhMetaFileHeader"}
+	procGetObject                 = lazyProc{dll: &modgdi32, name: "GetObjectW"}
+	procGetStockObject            = lazyProc{dll: &modgdi32, name: "GetStockObject"}
+	procGetTextExtentExPoint      = lazyProc{dll: &modgdi32, name: "GetTextExtentExPointW"}
+	procGetTextExtentPoint32      = lazyProc{dll: &modgdi32, name: "GetTextExtentPoint32W"}
+	procGetTextMetrics            = lazyProc{dll: &modgdi32, name: "GetTextMetricsW"}
+	procLineTo                    = lazyProc{dll: &modgdi32, name: "LineTo"}
+	procMoveToEx                  = lazyProc{dll: &modgdi32, name: "MoveToEx"}
+	procPlayEnhMetaFile           = lazyProc{dll: &modgdi32, name: "PlayEnhMetaFile"}
+	procRectangle                 = lazyProc{dll: &modgdi32, name: "Rectangle"}
+	procResetDC                   = lazyProc{dll: &modgdi32, name: "ResetDCW"}
+	procSelectObject              = lazyProc{dll: &modgdi32, name: "SelectObject"}
+	procSetBkMode                 = lazyProc{dll: &modgdi32, name: "SetBkMode"}
+	procSetBrushOrgEx             = lazyProc{dll: &modgdi32, name: "SetBrushOrgEx"}
+	procSetStretchBltMode         = lazyProc{dll: &modgdi32, name: "SetStretchBltMode"}
+	procSetTextColor              = lazyProc{dll: &modgdi32, name: "SetTextColor"}
+	procGetTextColor              = lazyProc{dll: &modgdi32, name: "GetTextColor"}
+	procGetObjectType             = lazyProc{dll: &modgdi32, name: "GetObjectType"}
+	procSetBkColor                = lazyProc{dll: &modgdi32, name: "SetBkColor"}
+	procStartDoc                  = lazyProc{dll: &modgdi32, name: "StartDocW"}
+	procStartPage                 = lazyProc{dll: &modgdi32, name: "StartPage"}
+	procStretchBlt                = lazyProc{dll: &modgdi32, name: "StretchBlt"}
+	procSetDIBitsToDevice         = lazyProc{dll: &modgdi32, name: "SetDIBitsToDevice"}
+	procChoosePixelFormat         = lazyProc{dll: &modgdi32, name: "ChoosePixelFormat"}
+	procDescribePixelFormat       = lazyProc{dll: &modgdi32, name: "DescribePixelFormat"}
+	procGetEnhMetaFilePixelFormat = lazyProc{dll: &modgdi32, name: "GetEnhMetaFilePixelFormat"}
+	procGetPixelFormat            = lazyProc{dll: &modgdi32, name: "GetPixelFormat"}
+	procSetPixelFormat            = lazyProc{dll: &modgdi32, name: "SetPixelFormat"}
+	procSwapBuffers               = lazyProc{dll: &modgdi32, name: "SwapBuffers"}
+	procSaveDC                    = lazyProc{dll: &modgdi32, name: "SaveDC"}
+	procRestoreDC                 = lazyProc{dll: &modgdi32, name: "RestoreDC"}
+	procSelectClipRgn             = lazyProc{dll: &modgdi32, name: "SelectClipRgn"}
+	procExcludeClipRect           = lazyProc{dll: &modgdi32, name: "ExcludeClipRect"}
+	procExtTextOut                = lazyProc{dll: &modgdi32, name: "ExtTextOutW"}
 )
 
 func GetDeviceCaps(hdc HDC, index int) int {

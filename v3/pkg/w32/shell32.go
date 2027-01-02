@@ -201,21 +201,21 @@ var (
 )
 
 var (
-	modshell32 = syscall.NewLazyDLL("shell32.dll")
+	modshell32 = lazyDLL{name: "shell32.dll"}
 
-	procSHBrowseForFolder      = modshell32.NewProc("SHBrowseForFolderW")
-	procSHGetPathFromIDList    = modshell32.NewProc("SHGetPathFromIDListW")
-	procDragAcceptFiles        = modshell32.NewProc("DragAcceptFiles")
-	procDragQueryFile          = modshell32.NewProc("DragQueryFileW")
-	procDragQueryPoint         = modshell32.NewProc("DragQueryPoint")
-	procDragFinish             = modshell32.NewProc("DragFinish")
-	procShellExecute           = modshell32.NewProc("ShellExecuteW")
-	procExtractIcon            = modshell32.NewProc("ExtractIconW")
-	procGetSpecialFolderPath   = modshell32.NewProc("SHGetSpecialFolderPathW")
-	procShellNotifyIcon        = modshell32.NewProc("Shell_NotifyIconW")
-	procShellNotifyIconGetRect = modshell32.NewProc("Shell_NotifyIconGetRect")
-	procSHGetKnownFolderPath   = modshell32.NewProc("SHGetKnownFolderPath")
-	procSHAppBarMessage        = modshell32.NewProc("SHAppBarMessage")
+	procSHBrowseForFolder      = lazyProc{dll: &modshell32, name: "SHBrowseForFolderW"}
+	procSHGetPathFromIDList    = lazyProc{dll: &modshell32, name: "SHGetPathFromIDListW"}
+	procDragAcceptFiles        = lazyProc{dll: &modshell32, name: "DragAcceptFiles"}
+	procDragQueryFile          = lazyProc{dll: &modshell32, name: "DragQueryFileW"}
+	procDragQueryPoint         = lazyProc{dll: &modshell32, name: "DragQueryPoint"}
+	procDragFinish             = lazyProc{dll: &modshell32, name: "DragFinish"}
+	procShellExecute           = lazyProc{dll: &modshell32, name: "ShellExecuteW"}
+	procExtractIcon            = lazyProc{dll: &modshell32, name: "ExtractIconW"}
+	procGetSpecialFolderPath   = lazyProc{dll: &modshell32, name: "SHGetSpecialFolderPathW"}
+	procShellNotifyIcon        = lazyProc{dll: &modshell32, name: "Shell_NotifyIconW"}
+	procShellNotifyIconGetRect = lazyProc{dll: &modshell32, name: "Shell_NotifyIconGetRect"}
+	procSHGetKnownFolderPath   = lazyProc{dll: &modshell32, name: "SHGetKnownFolderPath"}
+	procSHAppBarMessage        = lazyProc{dll: &modshell32, name: "SHAppBarMessage"}
 )
 
 type APPBARDATA struct {
