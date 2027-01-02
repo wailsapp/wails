@@ -159,14 +159,27 @@ func (b *Bindings) Add(service Service) error {
 
 	marshalError := wrapErrorMarshaler(service.options.MarshalError, defaultMarshalError)
 
-	// Validate and log methods.
+	// Validate and log methods (including duplicates within the same service).
+	seenFQN := make(map[string]struct{}, len(methods))
+	seenID := make(map[uint32]string, len(methods))
 	for _, method := range methods {
+		if method == nil {
+			return errors.New("bound method descriptor must not be nil")
+		}
 		if _, ok := b.boundMethods[method.FQN]; ok {
 			return fmt.Errorf("bound method '%s' is already registered. Please note that you can register at most one service of each type; additional instances must be wrapped in dedicated structs", method.FQN)
+		}
+		if _, dup := seenFQN[method.FQN]; dup {
+			return fmt.Errorf("bound method '%s' is duplicated in service registration", method.FQN)
 		}
 		if boundMethod, ok := b.boundByID[method.ID]; ok {
 			return fmt.Errorf("oh wow, we're sorry about this! Amazingly, a hash collision was detected for method '%s' (it generates the same hash as '%s'). To use this method, please rename it. Sorry :(", method.FQN, boundMethod.FQN)
 		}
+		if prevFQN, dup := seenID[method.ID]; dup {
+			return fmt.Errorf("oh wow, we're sorry about this! Amazingly, a hash collision was detected for method '%s' (it generates the same hash as '%s'). To use this method, please rename it. Sorry :(", method.FQN, prevFQN)
+		}
+		seenFQN[method.FQN] = struct{}{}
+		seenID[method.ID] = method.FQN
 
 		// Log
 		attrs := []any{"fqn", method.FQN, "id", method.ID}
@@ -255,6 +268,9 @@ func (b *BoundMethod) Call(ctx context.Context, args []json.RawMessage) (result 
 		if callErr != nil {
 			var ce *CallError
 			if errors.As(callErr, &ce) {
+				if ce == nil {
+					return res, nil
+				}
 				return nil, ce
 			}
 			marshalErr := b.marshalError

@@ -76,4 +76,48 @@ func TestStaticBoundService(t *testing.T) {
 	if !errors.As(err, &ce) || ce.Kind != RuntimeError || !strings.Contains(ce.Message, "kaboom") {
 		t.Fatalf("expected panic CallError containing 'kaboom', got %v", err)
 	}
+
+	// Typed-nil *CallError treated as success (must not panic)
+	typedNilM := NewStaticBoundMethod("test/pkg.staticTestService.TypedNil", "TypedNil", 44, func(_ context.Context, _ []json.RawMessage) (any, error) {
+		var cerr *CallError
+		return "ok", cerr
+	})
+	res, err = typedNilM.Call(context.Background(), nil)
+	if err != nil || res != "ok" {
+		t.Fatalf("expected (ok, nil) for typed-nil *CallError, got (%v, %v)", res, err)
+	}
+}
+
+type dupIDStaticService struct{}
+
+func (s *dupIDStaticService) WailsMethods() []*BoundMethod {
+	return []*BoundMethod{
+		NewStaticBoundMethod("test/pkg.dup.A", "A", 10, func(context.Context, []json.RawMessage) (any, error) { return nil, nil }),
+		NewStaticBoundMethod("test/pkg.dup.B", "B", 10, func(context.Context, []json.RawMessage) (any, error) { return nil, nil }),
+	}
+}
+
+type dupFQNStaticService struct{}
+
+func (s *dupFQNStaticService) WailsMethods() []*BoundMethod {
+	return []*BoundMethod{
+		NewStaticBoundMethod("test/pkg.dup.Same", "Same", 11, func(context.Context, []json.RawMessage) (any, error) { return nil, nil }),
+		NewStaticBoundMethod("test/pkg.dup.Same", "Same", 12, func(context.Context, []json.RawMessage) (any, error) { return nil, nil }),
+	}
+}
+
+func TestStaticBoundService_RejectsIntraServiceDuplicates(t *testing.T) {
+	b := NewBindings(nil, nil)
+	if err := b.Add(NewService(&dupIDStaticService{})); err == nil {
+		t.Fatal("expected error for duplicate IDs within one service")
+	}
+	if b.GetByID(10) != nil {
+		t.Fatal("expected failed Add to leave bindings clean")
+	}
+	if err := b.Add(NewService(&dupFQNStaticService{})); err == nil {
+		t.Fatal("expected error for duplicate FQNs within one service")
+	}
+	if b.GetByID(11) != nil || b.GetByID(12) != nil {
+		t.Fatal("expected failed Add to leave bindings clean")
+	}
 }
