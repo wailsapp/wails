@@ -35,4 +35,4 @@ tp: type="T" quoted="(T | string)" create=true
 ch: type="any" quoted="any" default="null" qdefault="null" create=false
 fn: type="any" quoted="any" default="null" qdefault="null" create=false
 st0: type="{}" quoted="{}" default="{}" qdefault="{}" create=false
-st: type="{\"a\"?: number, \"B\": $models.Str | null, \"C\": `${number}`}" quoted="{\"a\"?: number, \"B\": $models.Str | null, \"C\": `${number}`}" default="{, \"B\": null, \"C\": \"0\"}" qdefault="{, \"B\": null, \"C\": \"0\"}" create=false
+st: type="{\"a\"?: number, \"B\": $models.Str | null, \"C\": `${number}`}" quoted="{\"a\"?: number, \"B\": $models.Str | null, \"C\": `${number}`}" default="{\"B\": null, \"C\": \"0\"}" qdefault="{\"B\": null, \"C\": \"0\"}" create=false

@@ -174,12 +174,12 @@ func (m *module) renderStructDefault(typ *types.Struct) string {
 	var builder strings.Builder
 
 	builder.WriteRune('{')
-	for i, field := range info.Fields {
+	for _, field := range info.Fields {
 		if field.Optional {
 			continue
 		}
 
-		if i > 0 {
+		if builder.Len() > 1 {
 			builder.WriteString(", ")
 		}
 
