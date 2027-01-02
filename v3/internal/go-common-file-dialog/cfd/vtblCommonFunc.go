@@ -26,7 +26,7 @@ func (vtbl *iModalWindowVtbl) show(objPtr unsafe.Pointer, hwnd uintptr) error {
 
 func (vtbl *iFileDialogVtbl) setFileTypes(objPtr unsafe.Pointer, filters []FileFilter) error {
 	cFileTypes := len(filters)
-	if cFileTypes < 0 {
+	if cFileTypes == 0 {
 		return fmt.Errorf("must specify at least one filter")
 	}
 	comDlgFilterSpecs := make([]comDlgFilterSpec, cFileTypes)
@@ -141,9 +141,10 @@ func (vtbl *iFileDialogVtbl) setTitle(objPtr unsafe.Pointer, title string) error
 	return hresultToError(ret)
 }
 
-func (vtbl *iFileDialogVtbl) close(objPtr unsafe.Pointer) error {
+func (vtbl *iFileDialogVtbl) close(objPtr unsafe.Pointer, hr uintptr) error {
 	ret, _, _ := syscall.SyscallN(vtbl.Close,
-		uintptr(objPtr))
+		uintptr(objPtr),
+		hr)
 	return hresultToError(ret)
 }
 
