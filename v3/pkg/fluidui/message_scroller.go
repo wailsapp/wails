@@ -53,10 +53,14 @@ type MessageScroller struct {
 	target, anchor string
 	anchorY        float64
 	savedOffset    ScrollOffset
-	threshold      float64
-	unseen         int
-	onChange       func(MessageScrollerState)
-	lastState      MessageScrollerState
+	// before and beforeAxis are the vertical offset and motion ahead of the layout, which
+	// clamps them.
+	before     float64
+	beforeAxis scrollAxis
+	threshold  float64
+	unseen     int
+	onChange   func(MessageScrollerState)
+	lastState  MessageScrollerState
 }
 
 func (ui *UI) AddMessageScroller(options MessageScrollerOptions) (*MessageScroller, error) {
@@ -225,6 +229,10 @@ func (s *MessageScroller) beforeLayout() {
 	// Ignore clamping Scroll events from the enclosing layout pass. A viewport
 	// resize must not be mistaken for the reader explicitly returning to tail.
 	s.inLayout = true
+	s.before, s.beforeAxis = s.viewport.ScrollY, scrollAxis{}
+	if m := s.viewport.scrollMotion; m != nil {
+		s.beforeAxis = m.y
+	}
 	if !s.pending {
 		s.captureAnchor()
 	}
@@ -241,7 +249,8 @@ func (s *MessageScroller) afterLayout() {
 		y = s.maximum()
 	case s.anchor != "":
 		if w := s.ui.byID[s.anchor]; w != nil && s.ui.visible(w) {
-			y = s.contentY(w) - s.anchorY
+			s.keepPlace(s.contentY(w) - s.anchorY)
+			x, y = s.viewport.ScrollX, s.viewport.ScrollY
 		}
 	}
 	s.scrollTo(x, y)
@@ -281,6 +290,40 @@ func (s *MessageScroller) scrollTo(x, y float64) {
 	s.programmatic = true
 	defer func() { s.programmatic = false }()
 	_ = s.ui.ScrollTo(s.viewport.ID, x, y)
+}
+
+// keepPlace moves the viewport along with content that changed above the reader, to y. The
+// destination of a scroll in progress moves by the same amount, so that its gesture and
+// velocity go on, as in restoreResizeScrollAnchors. A pull past an edge that new content
+// moved away becomes a part of the scroll, or the pull would take all that follows.
+func (s *MessageScroller) keepPlace(y float64) {
+	w, limits := s.viewport, s.ui.scrollLimits(s.viewport)
+	previous := ScrollOffset{w.ScrollX, w.ScrollY}
+	from, axis := s.before, s.beforeAxis
+	m := w.scrollMotion
+	// Layout has clamped both to the new content already. If that does not explain where
+	// they are, a layout callback scrolled.
+	if w.ScrollY != clamp(from, 0, limits.Y) || m != nil && m.y.target != clamp(axis.target, 0, limits.Y) {
+		from = w.ScrollY
+		if m != nil {
+			axis = m.y
+		}
+	}
+	if y = clamp(y, 0, limits.Y); math.Abs(y-from) < 0.5 {
+		y = clamp(from, 0, limits.Y)
+	}
+	w.ScrollY = y
+	if m != nil {
+		axis.target += y - from
+		if axis.over < 0 && axis.target >= 0.5 || axis.over > 0 && axis.target <= limits.Y-0.5 {
+			w.ScrollY = clamp(y+axis.over, 0, limits.Y)
+			axis = scrollAxis{target: axis.target + axis.over, velocity: axis.velocity}
+			m.refreshing = false
+		}
+		m.y = axis
+	}
+	s.ui.clampScroll(w)
+	s.ui.publishScroll(w, previous)
 }
 
 func (s *MessageScroller) scrolled() {
