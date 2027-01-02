@@ -8,7 +8,6 @@ package application
 // next run.
 
 import (
-	"sync"
 	"unsafe"
 
 	"github.com/ebitengine/purego"
@@ -116,13 +115,6 @@ func windowX11Frame(window pointer) (width, height, frameWidth, frameHeight int,
 	frameWidth, frameHeight = width, height
 
 	xdisplay, xwindow, found := x11WindowForGtkWindow(uintptr(window))
-	x11FrameOnce.Do(func() {
-		for name, function := range map[string]any{"XGetWindowProperty": &xGetWindowProperty, "XFree": &xFree} {
-			if symbol, err := purego.Dlsym(purego.RTLD_DEFAULT, name); err == nil && symbol != 0 {
-				purego.RegisterFunc(function, symbol)
-			}
-		}
-	})
 	if !found || xGetWindowProperty == nil || xInternAtom == nil || xFree == nil {
 		return width, height, frameWidth, frameHeight, workArea, true
 	}
@@ -140,6 +132,90 @@ func windowX11Frame(window pointer) (width, height, frameWidth, frameHeight int,
 		xFree(data)
 	}
 	return width, height, frameWidth, frameHeight, workArea, true
+}
+
+// screenWorkArea returns the area panels and docks leave free, in X11 pixels, and
+// whether it could be determined at all. right is the right edge of the rightmost monitor
+// in the same pixels, or 0 if the scale of the monitor applies.
+//
+// It is the port of screen_work_area in linux_cgo.c, which says why the X11 root window
+// is asked, also from a Wayland app.
+func screenWorkArea() (area Rect, right int, ok bool) {
+	resolveX11Funcs()
+	if xOpenDisplay == nil || xCloseDisplay == nil || xDefaultRootWindow == nil || xDefaultScreen == nil ||
+		xDisplayWidth == nil || xInternAtom == nil || xGetWindowProperty == nil || xFree == nil {
+		return
+	}
+	xdisplay := xOpenDisplay(0)
+	if xdisplay == 0 {
+		return
+	}
+	defer xCloseDisplay(xdisplay)
+
+	areas := rootCardinals(xdisplay, "_NET_WORKAREA")
+	if len(areas) < 4 {
+		return
+	}
+	// There is one rectangle for each virtual desktop.
+	if desktop := rootCardinals(xdisplay, "_NET_CURRENT_DESKTOP"); len(desktop) > 0 && desktop[0] >= 0 && desktop[0] < int64(len(areas)/4) {
+		areas = areas[desktop[0]*4:]
+	}
+	if !isX11Display(gdk_display_get_default()) {
+		right = x11MonitorsRight(xdisplay)
+	}
+	area = Rect{X: int(areas[0]), Y: int(areas[1]), Width: int(areas[2]), Height: int(areas[3])}
+	return area, right, area.Width > 0 && area.Height > 0
+}
+
+// xrrMonitorInfo is XRRMonitorInfo.
+type xrrMonitorInfo struct {
+	name                                       uint64
+	primary, automatic, noutput                int32
+	x, y, width, height, widthInMM, heightInMM int32
+	outputs                                    uintptr
+}
+
+// x11MonitorsRight is the right edge of the rightmost monitor, in X11 pixels. The root
+// window is no substitute: Xwayland may make it larger than the monitors.
+func x11MonitorsRight(xdisplay uintptr) int {
+	var major, minor, count int32
+	var monitors uintptr
+	// A server older than RandR 1.5 answers the request with an error, and Xlib exits
+	// the process on one.
+	if xrrQueryVersion != nil && xrrGetMonitors != nil &&
+		xrrQueryVersion(xdisplay, &major, &minor) != 0 && (major > 1 || major == 1 && minor >= 5) {
+		monitors = xrrGetMonitors(xdisplay, xDefaultRootWindow(xdisplay), 1, &count)
+	}
+	if monitors == 0 {
+		return int(xDisplayWidth(xdisplay, xDefaultScreen(xdisplay)))
+	}
+	defer xFree(monitors)
+	right := 0
+	for _, monitor := range unsafe.Slice((*xrrMonitorInfo)(*(*unsafe.Pointer)(unsafe.Pointer(&monitors))), int(count)) {
+		right = max(right, int(monitor.x+monitor.width))
+	}
+	return right
+}
+
+// rootCardinals reads a CARDINAL list from the X11 root window. It is empty if the
+// property is missing or malformed.
+func rootCardinals(xdisplay uintptr, name string) []int64 {
+	property := xInternAtom(xdisplay, name, 1)
+	if property == 0 {
+		return nil
+	}
+	var kind, data uintptr
+	var format int32
+	var count, remaining uint64
+	if xGetWindowProperty(xdisplay, xDefaultRootWindow(xdisplay), property, 0, 4096, 0, xaCardinal, &kind, &format, &count, &remaining, &data) != 0 || data == 0 {
+		return nil
+	}
+	defer xFree(data)
+	if kind != xaCardinal || format != 32 {
+		return nil
+	}
+	// Xlib gives a 32-bit property as longs.
+	return append([]int64(nil), unsafe.Slice((*int64)(*(*unsafe.Pointer)(unsafe.Pointer(&data))), int(count))...)
 }
 
 // A window manager frames a window a moment after GDK calls it mapped, and GDK has no
@@ -163,8 +239,6 @@ var (
 	windowFrameWaits    = map[uintptr]*windowFrameWait{}
 	lastWindowFrameWait uintptr
 )
-
-var x11FrameOnce sync.Once
 
 var checkWindowFramePtr = purego.NewCallback(func(data uintptr) uintptr {
 	wait := windowFrameWaits[data]

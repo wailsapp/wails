@@ -15,6 +15,12 @@ func (w *linuxWebviewWindow) zoomOut() {
 // holding the item is destroyed (windowDetachMenuBar).
 func unregisterMenuItemAccelerator(_ uint) {}
 
+// screenWorkArea is not determined on GTK3, which leaves tray windows positioned
+// against the full monitor.
+func screenWorkArea() (area Rect, right int, ok bool) {
+	return Rect{}, 0, false
+}
+
 func setWindowMenuActions(window pointer, enabled bool) {
 	if enabled {
 		windowAddMenuAccelGroup(window)

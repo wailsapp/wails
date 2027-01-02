@@ -161,6 +161,7 @@ void beginWindowResize(GtkWindow *window, GdkSurfaceEdge edge, int button, doubl
 // Window position (X11 only)
 // ============================================================================
 
+gboolean screen_work_area(int *x, int *y, int *width, int *height, int *right);
 void window_show_inactive(GtkWindow *window);
 void window_clear_background(GtkWindow *window);
 void dispatchOnMainThreadAtDefaultPriority(void);

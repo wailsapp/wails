@@ -8,6 +8,7 @@ package application
 
 import (
 	"fmt"
+	"math"
 	"os"
 	"sync"
 	"sync/atomic"
@@ -293,16 +294,29 @@ func (s *linuxSystemTray) positionWindow(window Window, offset int) error {
 		return fmt.Errorf("unable to get screen information")
 	}
 
-	screenX := currentScreen.X
-	screenY := currentScreen.Y
-	screenWidth := currentScreen.Size.Width
-	screenHeight := currentScreen.Size.Height
+	// The area panels and docks leave free, so the window is not laid over the
+	// taskbar. currentScreen.WorkArea is the whole monitor here — GTK4 dropped
+	// the API it came from — so it is asked for separately.
+	bounds := Rect{X: currentScreen.X, Y: currentScreen.Y, Width: currentScreen.Size.Width, Height: currentScreen.Size.Height}
+	if area, right, ok := screenWorkArea(); ok {
+		scale := float64(currentScreen.ScaleFactor)
+		if right > 0 {
+			screens, err := getScreens(nilPointer)
+			if err != nil {
+				return err
+			}
+			scale = xwaylandScale(right, screens)
+		}
+		bounds = clipToWorkArea(bounds, area, scale)
+	}
+	screenX, screenY, screenWidth, screenHeight := bounds.X, bounds.Y, bounds.Width, bounds.Height
+
 	windowWidth := window.Width()
 	windowHeight := window.Height()
 
 	if isTilingWM() {
-		newX := screenX + (screenWidth-windowWidth)/2
-		newY := screenY + (screenHeight-windowHeight)/2
+		newX := clampSpan(screenX+(screenWidth-windowWidth)/2, windowWidth, screenX, screenWidth)
+		newY := clampSpan(screenY+(screenHeight-windowHeight)/2, windowHeight, screenY, screenHeight)
 		window.SetPosition(newX, newY)
 		return nil
 	}
@@ -317,13 +331,7 @@ func (s *linuxSystemTray) positionWindow(window Window, offset int) error {
 		}
 	}
 
-	newX := clickX - (windowWidth / 2)
-	if newX < screenX {
-		newX = screenX
-	}
-	if newX+windowWidth > screenX+screenWidth {
-		newX = screenX + screenWidth - windowWidth
-	}
+	newX := clampSpan(clickX-(windowWidth/2), windowWidth, screenX, screenWidth)
 
 	relativeY := clickY - screenY
 	topThreshold := screenHeight / 5
@@ -338,15 +346,51 @@ func (s *linuxSystemTray) positionWindow(window Window, offset int) error {
 		newY = clickY - (windowHeight / 2)
 	}
 
-	if newY < screenY {
-		newY = screenY
-	}
-	if newY+windowHeight > screenY+screenHeight {
-		newY = screenY + screenHeight - windowHeight
-	}
+	newY = clampSpan(newY, windowHeight, screenY, screenHeight)
 
 	window.SetPosition(newX, newY)
 	return nil
+}
+
+// clampSpan moves a span of the given size into the one that starts at start and is
+// length long. One that does not fit keeps its start visible.
+func clampSpan(position, size, start, length int) int {
+	return max(start, min(position, start+length-size))
+}
+
+// xwaylandScale returns how many X11 pixels a logical pixel of the Wayland desktop is.
+// That is the compositor's choice and not the scale of any monitor, so it is taken from
+// where the rightmost monitor ends in both. Both measure from the same origin, also if
+// there is a monitor to the left of it.
+func xwaylandScale(x11Right int, screens []*Screen) float64 {
+	right := 0
+	for _, screen := range screens {
+		if screen != nil {
+			right = max(right, screen.X+screen.Size.Width)
+		}
+	}
+	if right == 0 {
+		return 1
+	}
+	return float64(x11Right) / float64(right)
+}
+
+// clipToWorkArea returns the part of a monitor that is in the work area, which is in
+// pixels of the given scale and describes the whole desktop, not one monitor. Where the
+// two do not overlap they disagree, and the monitor wins.
+func clipToWorkArea(monitor, area Rect, scale float64) Rect {
+	if scale <= 0 {
+		scale = 1
+	}
+	logical := func(pixels int) int { return int(math.Round(float64(pixels) / scale)) }
+	left := max(monitor.X, logical(area.X))
+	top := max(monitor.Y, logical(area.Y))
+	right := min(monitor.X+monitor.Width, logical(area.X+area.Width))
+	bottom := min(monitor.Y+monitor.Height, logical(area.Y+area.Height))
+	if right <= left || bottom <= top {
+		return monitor
+	}
+	return Rect{X: left, Y: top, Width: right - left, Height: bottom - top}
 }
 
 func (s *linuxSystemTray) bounds() (*Rect, error) {

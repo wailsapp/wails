@@ -1298,6 +1298,17 @@ func (w *linuxWebviewWindow) setResizable(resizable bool) {
 	w.execJS(fmt.Sprintf("if(window._wails&&window._wails.setResizable)window._wails.setResizable(%v);", resizable))
 }
 
+// screenWorkArea returns the area panels and docks leave free, in X11 pixels, and
+// whether it could be determined at all. right is the right edge of the rightmost monitor
+// in the same pixels, or 0 if the scale of the monitor applies.
+func screenWorkArea() (area Rect, right int, ok bool) {
+	var x, y, width, height, edge C.int
+	if C.screen_work_area(&x, &y, &width, &height, &edge) == 0 {
+		return Rect{}, 0, false
+	}
+	return Rect{X: int(x), Y: int(y), Width: int(width), Height: int(height)}, int(edge), true
+}
+
 func (w *linuxWebviewWindow) move(x, y int) {
 	if w.window == nilPointer {
 		return

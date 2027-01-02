@@ -15,16 +15,33 @@ typedef int (*WailsXFlushFunc)(Display*);
 typedef Bool (*WailsXTranslateCoordinatesFunc)(Display*, Window, Window, int, int, int*, int*, Window*);
 typedef Status (*WailsXSendEventFunc)(Display*, Window, Bool, long, XEvent*);
 typedef Atom (*WailsXInternAtomFunc)(Display*, const char*, Bool);
+typedef Display* (*WailsXOpenDisplayFunc)(const char*);
+typedef int (*WailsXCloseDisplayFunc)(Display*);
 typedef int (*WailsXGetWindowPropertyFunc)(Display*, Window, Atom, long, long, Bool, Atom, Atom*, int*, unsigned long*, unsigned long*, unsigned char**);
 typedef int (*WailsXFreeFunc)(void*);
+
+// WailsXRRMonitorInfo is XRRMonitorInfo, declared here so that building does not need
+// the headers of libXrandr.
+typedef struct {
+    Atom name;
+    Bool primary, automatic;
+    int noutput, x, y, width, height, mwidth, mheight;
+    XID *outputs;
+} WailsXRRMonitorInfo;
+typedef Status (*WailsXRRQueryVersionFunc)(Display*, int*, int*);
+typedef WailsXRRMonitorInfo* (*WailsXRRGetMonitorsFunc)(Display*, Window, Bool, int*);
 
 static WailsXMoveWindowFunc wails_XMoveWindow = NULL;
 static WailsXFlushFunc wails_XFlush = NULL;
 static WailsXTranslateCoordinatesFunc wails_XTranslateCoordinates = NULL;
 static WailsXSendEventFunc wails_XSendEvent = NULL;
 static WailsXInternAtomFunc wails_XInternAtom = NULL;
+static WailsXOpenDisplayFunc wails_XOpenDisplay = NULL;
+static WailsXCloseDisplayFunc wails_XCloseDisplay = NULL;
 static WailsXGetWindowPropertyFunc wails_XGetWindowProperty = NULL;
 static WailsXFreeFunc wails_XFree = NULL;
+static WailsXRRQueryVersionFunc wails_XRRQueryVersion = NULL;
+static WailsXRRGetMonitorsFunc wails_XRRGetMonitors = NULL;
 static gboolean x11_funcs_resolved = FALSE;
 
 static void resolve_x11_funcs(void) {
@@ -35,8 +52,12 @@ static void resolve_x11_funcs(void) {
     wails_XTranslateCoordinates = (WailsXTranslateCoordinatesFunc)dlsym(RTLD_DEFAULT, "XTranslateCoordinates");
     wails_XSendEvent = (WailsXSendEventFunc)dlsym(RTLD_DEFAULT, "XSendEvent");
     wails_XInternAtom = (WailsXInternAtomFunc)dlsym(RTLD_DEFAULT, "XInternAtom");
+    wails_XOpenDisplay = (WailsXOpenDisplayFunc)dlsym(RTLD_DEFAULT, "XOpenDisplay");
+    wails_XCloseDisplay = (WailsXCloseDisplayFunc)dlsym(RTLD_DEFAULT, "XCloseDisplay");
     wails_XGetWindowProperty = (WailsXGetWindowPropertyFunc)dlsym(RTLD_DEFAULT, "XGetWindowProperty");
     wails_XFree = (WailsXFreeFunc)dlsym(RTLD_DEFAULT, "XFree");
+    wails_XRRQueryVersion = (WailsXRRQueryVersionFunc)dlsym(RTLD_DEFAULT, "XRRQueryVersion");
+    wails_XRRGetMonitors = (WailsXRRGetMonitorsFunc)dlsym(RTLD_DEFAULT, "XRRGetMonitors");
 }
 
 // GTK 4.18 deprecated its X11 calls, and X11 stays supported here for as long as GTK
@@ -1054,6 +1075,103 @@ void clipboard_free_text(char *text) {
 // ============================================================================
 // Window position (X11 only)
 // ============================================================================
+
+#ifdef GDK_WINDOWING_X11
+// root_cardinals reads a CARDINAL list from the X11 root window. The caller frees
+// what it returns with XFree; NULL means the property is missing or malformed.
+static long *root_cardinals(Display *display, const char *name, unsigned long *count) {
+    Atom property = wails_XInternAtom(display, name, True);
+    if (property == None) return NULL;
+
+    Atom type = None;
+    int format = 0;
+    unsigned long after = 0;
+    unsigned char *data = NULL;
+    if (wails_XGetWindowProperty(display, DefaultRootWindow(display), property,
+                                 0, 4096, False, XA_CARDINAL,
+                                 &type, &format, count, &after, &data) != Success || data == NULL) {
+        return NULL;
+    }
+    if (type != XA_CARDINAL || format != 32 || *count == 0) {
+        wails_XFree(data);
+        return NULL;
+    }
+    return (long *)data;
+}
+
+// monitors_right is the right edge of the rightmost monitor, in X11 pixels. The root
+// window is no substitute: Xwayland may make it larger than the monitors.
+static int monitors_right(Display *display) {
+    int major = 0, minor = 0, count = 0, right = 0;
+    WailsXRRMonitorInfo *monitors = NULL;
+    // A server older than RandR 1.5 answers the request with an error, and Xlib exits
+    // the process on one.
+    if (wails_XRRQueryVersion != NULL && wails_XRRGetMonitors != NULL &&
+        wails_XRRQueryVersion(display, &major, &minor) && (major > 1 || (major == 1 && minor >= 5))) {
+        monitors = wails_XRRGetMonitors(display, DefaultRootWindow(display), True, &count);
+    }
+    if (monitors == NULL) return DisplayWidth(display, DefaultScreen(display));
+    for (int i = 0; i < count; i++) {
+        right = MAX(right, monitors[i].x + monitors[i].width);
+    }
+    wails_XFree(monitors);
+    return right;
+}
+#endif
+
+// screen_work_area reports the desktop area left free by panels and docks.
+// GTK4 removed gdk_monitor_get_workarea and Wayland has no protocol for it, so
+// Screen.WorkArea is the whole monitor on this backend and anything positioning
+// itself lands under the taskbar.
+//
+// The window manager still publishes _NET_WORKAREA on the X11 root window, and
+// a Wayland session keeps it current through XWayland, so it is read from there
+// — including from a Wayland app, whose process already has libX11 mapped
+// because GTK links both backends. Returns FALSE when there is no X display at
+// all, leaving the caller on the full monitor as before.
+//
+// The area is in X11 pixels. right is the right edge of the rightmost monitor in
+// the same pixels, or 0 if GTK itself is on X11, where the monitor's scale applies.
+gboolean screen_work_area(int *x, int *y, int *width, int *height, int *right) {
+#ifdef GDK_WINDOWING_X11
+    resolve_x11_funcs();
+    if (wails_XOpenDisplay == NULL || wails_XGetWindowProperty == NULL || wails_XFree == NULL ||
+        wails_XInternAtom == NULL || wails_XCloseDisplay == NULL) {
+        return FALSE;
+    }
+
+    Display *display = wails_XOpenDisplay(NULL);
+    if (display == NULL) return FALSE;
+
+    gboolean ok = FALSE;
+    unsigned long count = 0;
+    long *areas = root_cardinals(display, "_NET_WORKAREA", &count);
+    if (areas != NULL) {
+        // There is one rectangle for each virtual desktop.
+        unsigned long first = 0, desktops = 0;
+        long *desktop = root_cardinals(display, "_NET_CURRENT_DESKTOP", &desktops);
+        if (desktop != NULL) {
+            if (desktop[0] >= 0 && (unsigned long)desktop[0] < count / 4) first = desktop[0] * 4;
+            wails_XFree(desktop);
+        }
+        if (count >= 4) {
+            *x = (int)areas[first];
+            *y = (int)areas[first + 1];
+            *width = (int)areas[first + 2];
+            *height = (int)areas[first + 3];
+            *right = GDK_IS_X11_DISPLAY(gdk_display_get_default()) ? 0 : monitors_right(display);
+            ok = *width > 0 && *height > 0;
+        }
+        wails_XFree(areas);
+    }
+
+    wails_XCloseDisplay(display);
+    return ok;
+#else
+    (void)x; (void)y; (void)width; (void)height; (void)right;
+    return FALSE;
+#endif
+}
 
 // window_show_inactive maps a window without asking for focus: a user time of zero
 // is how a client tells an X11 window manager not to give it any, and present would
