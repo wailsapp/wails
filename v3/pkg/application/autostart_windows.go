@@ -87,6 +87,21 @@ func (a *windowsAutostart) disable() error {
 	return nil
 }
 
+func (a *windowsAutostart) disableIdentifier(id string) error {
+	key, err := registry.OpenKey(registry.CURRENT_USER, a.registrySubKey, registry.SET_VALUE)
+	if err != nil {
+		if errors.Is(err, registry.ErrNotExist) {
+			return nil
+		}
+		return fmt.Errorf("autostart: open registry key: %w", err)
+	}
+	defer key.Close()
+	if err := key.DeleteValue(id); err != nil && !errors.Is(err, registry.ErrNotExist) {
+		return fmt.Errorf("autostart: delete registry value: %w", err)
+	}
+	return nil
+}
+
 func (a *windowsAutostart) status() (AutostartStatus, error) {
 	id, _, err := a.find()
 	if err != nil {

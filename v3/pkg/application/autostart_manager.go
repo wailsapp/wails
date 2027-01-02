@@ -46,6 +46,19 @@ func (am *AutostartManager) Disable() error {
 	return am.impl.disable()
 }
 
+// DisableWithOptions removes the registration with the exact Identifier in
+// opts, also when it points at a moved executable. If Identifier is empty, it
+// works like Disable. Returns nil if no such registration exists.
+func (am *AutostartManager) DisableWithOptions(opts AutostartOptions) error {
+	if err := validateAutostartIdentifier(opts.Identifier); err != nil {
+		return err
+	}
+	if d, ok := am.impl.(interface{ disableIdentifier(string) error }); ok && opts.Identifier != "" {
+		return d.disableIdentifier(opts.Identifier)
+	}
+	return am.impl.disable()
+}
+
 // IsEnabled reports whether the application is currently registered to launch
 // at login. It does not verify that the registered executable path still
 // points at the running binary; use Status for that.
