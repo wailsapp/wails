@@ -1,6 +1,7 @@
 package commands
 
 import (
+	"context"
 	_ "embed"
 	"errors"
 	"fmt"
@@ -113,12 +114,12 @@ func generateAppImage(options *GenerateAppImageOptions) error {
 	// Download linuxdeploy and make it executable
 	s.CD(options.BuildDir)
 
-	linuxdeployPath := filepath.Join(options.BuildDir, fmt.Sprintf("linuxdeploy-%s.AppImage", arch))
 	log(p, "Downloading AppImage tooling")
-	if !s.EXISTS(linuxdeployPath) {
-		s.DOWNLOAD(fmt.Sprintf("https://github.com/linuxdeploy/linuxdeploy/releases/download/continuous/linuxdeploy-%s.AppImage", arch), linuxdeployPath)
+	tools, err := appimage.Options{Arch: runtime.GOARCH, CacheDir: appimage.ToolCacheDir(options.BuildDir)}.PrepareTools(context.Background())
+	if err != nil {
+		return err
 	}
-	s.CHMOD(linuxdeployPath, 0755)
+	linuxdeployPath := tools.LinuxDeploy
 	if err := os.WriteFile(filepath.Join(appDir, "AppRun"), appimage.Launcher(filepath.Base(options.Binary)), 0755); err != nil {
 		return err
 	}
@@ -197,6 +198,11 @@ func generateAppImage(options *GenerateAppImageOptions) error {
 
 	// Run linuxdeploy to bundle the application
 	s.CD(options.BuildDir)
+	// linuxdeploy discovers plugins beside its binary or on PATH, not in cwd,
+	// and it is kept in the tool cache, away from the plugin.
+	previousPath := os.Getenv("PATH")
+	s.SETENV("PATH", options.BuildDir+string(os.PathListSeparator)+previousPath)
+	defer os.Setenv("PATH", previousPath)
 
 	// Quote the executable and --appdir args so `s.EXEC`'s shlex split
 	// keeps them as single tokens when the user-supplied paths contain

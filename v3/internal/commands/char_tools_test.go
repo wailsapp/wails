@@ -302,6 +302,12 @@ func TestCharAppImage(t *testing.T) {
 	}
 
 	t.Setenv("CHAR_HELPER_DIR", filepath.Join(libraries, "webkit"))
+	cache := t.TempDir()
+	t.Setenv("XDG_CACHE_HOME", cache)
+	userCache, cacheErr := os.UserCacheDir()
+	require.NoError(t, cacheErr)
+	tools := filepath.Join(userCache, "wails", "tools", "appimage", runtime.GOARCH)
+	require.NoError(t, os.MkdirAll(tools, 0o755))
 
 	run := func() (GenerateAppImageOptions, error) {
 		work := t.TempDir()
@@ -311,9 +317,10 @@ func TestCharAppImage(t *testing.T) {
 		charWrite(t, "app.desktop", "[Desktop Entry]")
 		require.NoError(t, os.MkdirAll("out", 0o755))
 		require.NoError(t, os.MkdirAll("build", 0o755))
-		// Present already, so nothing is downloaded.
-		charStub(t, "build", "linuxdeploy-"+arch+".AppImage", `case "$*" in
-  *"--plugin gtk"*) [ -z "$CHAR_PLUGIN_FAIL" ] || { echo plugin broke; exit 1; }
+		// Present in the user's tool cache already, so nothing is downloaded.
+		charStub(t, tools, "linuxdeploy.AppImage", `case "$*" in
+  *"--plugin gtk"*) command -v linuxdeploy-plugin-gtk.sh >/dev/null || { echo plugin not on PATH; exit 1; }
+    [ -z "$CHAR_PLUGIN_FAIL" ] || { echo plugin broke; exit 1; }
     mkdir -p "$3/usr/lib"; printf '\0%s\0' "$CHAR_HELPER_DIR" > "$3/usr/lib/libwebkitgtk-6.0.so";;
   *) [ -z "$CHAR_PACK_FAIL" ] || { echo pack broke; exit 1; }; : > "$OUTPUT";;
 esac`)
