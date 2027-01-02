@@ -10,7 +10,10 @@ var (
 // Preferences allows to set webkit preferences
 type Preferences struct {
 	// A Boolean value that indicates whether pressing the tab key changes the focus to links and form controls.
-	// Set to false by default.
+	// Set to true by default, so that Tab reaches buttons, checkboxes and radio
+	// buttons regardless of the macOS "Keyboard navigation" setting. Set to
+	// false to follow that setting: Tab then moves between text fields,
+	// pop-up menus and lists only, until Keyboard navigation is turned on.
 	TabFocusesLinks u.Bool
 	// A Boolean value that indicates whether to allow people to select or otherwise interact with text.
 	// Set to true by default.

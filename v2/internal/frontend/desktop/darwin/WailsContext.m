@@ -264,6 +264,11 @@ extern void didReceiveNotificationResponse(const char *jsonPayload, const char* 
     }
     [config setURLSchemeHandler:self forURLScheme:@"wails"];
 
+    // WebKit only moves Tab between text fields, pop-up menus and lists unless
+    // "Keyboard navigation" is on in System Settings. Focus links and form
+    // controls (buttons, checkboxes, radio buttons) by default instead.
+    // See: https://github.com/wailsapp/wails/issues/6249
+    config.preferences.tabFocusesLinks = YES;
     if (preferences.tabFocusesLinks != NULL) {
         config.preferences.tabFocusesLinks = *preferences.tabFocusesLinks;
     }
