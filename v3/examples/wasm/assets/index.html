@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WebAssembly</title>
+    <!-- Only the web build has these two files. The desktop application goes on without them. -->
+    <script src="wasm_exec.js"></script>
+    <script src="wails_wasm.js" data-app="app.wasm"></script>
+  </head>
+  <body>
+    <form id="form">
+      <input id="name" placeholder="Name" aria-label="Name" />
+      <button>Greet</button>
+    </form>
+    <p id="result"></p>
+    <p id="event"></p>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

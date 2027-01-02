@@ -667,6 +667,9 @@ func (a *App) error(message string, args ...any) {
 	a.handleError(fmt.Errorf(message, args...))
 }
 
+// runFailed is set by a platform that has to tell its user when the application cannot start.
+var runFailed func(a *App, err error)
+
 func (a *App) Run() error {
 	a.runLock.Lock()
 	// Prevent double invocations.
@@ -679,6 +682,17 @@ func (a *App) Run() error {
 	failure := a.gpuWindowFailure
 	a.runLock.Unlock()
 
+	err := a.runOnce(failure)
+	// By now the services have shut down. A panic does not get here and is reported as such.
+	if err != nil && runFailed != nil {
+		runFailed(a, err)
+	}
+	return err
+}
+
+// runOnce does the work of Run, which has made sure that this happens once. failure is that
+// of a GPU window that could not open.
+func (a *App) runOnce(failure error) error {
 	// Ensure application context is cancelled in case of failures.
 	defer a.cancel()
 

@@ -110,7 +110,7 @@ func autostartSlug(name string) string {
 }
 
 // ErrAutostartNotSupported is returned when autostart is not available on
-// the current platform (mobile, server builds).
+// the current platform (mobile, browser, server builds).
 var ErrAutostartNotSupported = errors.New("autostart is not supported on this platform")
 
 // AutostartOptions configures how the application is registered to launch at login.
