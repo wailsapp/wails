@@ -96,6 +96,11 @@ func activateLinux(data pointer) {
 	processApplicationEvent(C.uint(events.Linux.ApplicationStartup), data)
 }
 
+//export shutdownLinux
+func shutdownLinux(data pointer) {
+	getNativeApplication().mainLoopEnded()
+}
+
 //export processApplicationEvent
 func processApplicationEvent(eventID C.uint, data pointer) {
 	dispatchApplicationEvent(uint(eventID))
@@ -138,6 +143,9 @@ func appRun(app pointer) error {
 	signal := C.CString("activate")
 	defer C.free(unsafe.Pointer(signal))
 	C.signal_connect(unsafe.Pointer(application), signal, C.activateLinux, 0)
+	shutdownSignal := C.CString("shutdown")
+	defer C.free(unsafe.Pointer(shutdownSignal))
+	C.signal_connect(unsafe.Pointer(application), shutdownSignal, C.shutdownLinux, 0)
 	status := C.g_application_run(application, 0, nil)
 	// The GTK main loop has stopped. Tell the asset-server webview layer to stop
 	// marshalling WebKit calls onto it, so any request still being completed on a

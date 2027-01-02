@@ -77,6 +77,7 @@ static guint get_window_id(void *object)
 
 // exported below
 void activateLinux(gpointer data);
+void shutdownLinux(gpointer data);
 extern void emit(WindowEvent* data);
 extern gboolean handleConfigureEvent(GtkWidget*, GdkEventConfigure*, uintptr_t);
 extern gboolean handleDeleteEvent(GtkWidget*, GdkEvent*, uintptr_t);
@@ -552,6 +553,11 @@ func activateLinux(data pointer) {
 	processApplicationEvent(C.uint(events.Linux.ApplicationStartup), data)
 }
 
+//export shutdownLinux
+func shutdownLinux(data pointer) {
+	getNativeApplication().mainLoopEnded()
+}
+
 //export processApplicationEvent
 func processApplicationEvent(eventID C.uint, data pointer) {
 	event := newApplicationEvent(events.ApplicationEventType(eventID))
@@ -610,6 +616,9 @@ func appRun(app pointer) error {
 	signal := C.CString("activate")
 	defer C.free(unsafe.Pointer(signal))
 	C.signal_connect(unsafe.Pointer(application), signal, C.activateLinux, 0)
+	shutdownSignal := C.CString("shutdown")
+	defer C.free(unsafe.Pointer(shutdownSignal))
+	C.signal_connect(unsafe.Pointer(application), shutdownSignal, C.shutdownLinux, 0)
 	status := C.g_application_run(application, 0, nil)
 	// The GTK main loop has stopped. Tell the asset-server webview layer to stop
 	// marshalling WebKit calls onto it, so any request still being completed on a

@@ -77,8 +77,9 @@ extern void onDropLeave(uintptr_t);
 extern void onDropMotion(gint, gint, uintptr_t);
 extern void onDropFiles(char**, gint, gint, uintptr_t);
 
-// Forward declaration for activate callback
+// Forward declarations for the GApplication callbacks
 void activateLinux(gpointer data);
+void shutdownLinux(gpointer data);
 
 // Wrapper for the WEBKIT_IS_USER_MEDIA_PERMISSION_REQUEST macro
 int is_user_media_permission_request(WebKitPermissionRequest *request);
