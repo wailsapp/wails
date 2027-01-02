@@ -105,6 +105,31 @@ func TestTextWrapsInsideAMaxWidthCard(t *testing.T) {
 	}
 }
 
+// A set width gives way to a minimum and a maximum, so text wraps and pushes what follows
+// at the width the box ends up with, not the one it asked for.
+func TestTextWrapsAtASetWidthWithinItsLimits(t *testing.T) {
+	const text = "aaaa bbbb cccc dddd" // 133px on one line, and two lines at 100
+	for _, test := range []struct {
+		name string
+		box  Element
+	}{
+		{"row at most", idFlexRow("box", idFlexColumn("cell", idText("text", text)).Grow(1).Basis(Px(0))).Wrap().Width(Percent(100)).MaxWidth(Px(100))},
+		{"column at most", idFlexColumn("box", idText("text", text)).Width(Percent(100)).MaxWidth(Px(100))},
+		{"text at most", idText("box", text).Width(Percent(100)).MaxWidth(Px(100))},
+		{"column at least", idFlexColumn("box", idText("text", text)).Width(Px(40)).MinWidth(Px(100))},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			view, _ := wrapView(t, 400, 400, idFlexColumn("root", test.box, idText("below", "below")).Align(AlignStart))
+			if b := view.byID["box"].Bounds; b.W != 100 || b.H != 40 {
+				t.Errorf("box is %+v, want 100×40", b)
+			}
+			if y := view.byID["below"].Bounds.Y; y != 40 {
+				t.Errorf("what follows is at %v, want 40", y)
+			}
+		})
+	}
+}
+
 func TestTruncatedTextStaysOneLine(t *testing.T) {
 	view, gpu := wrapView(t, 100, 400, idFlexColumn("root",
 		idText("cut", "aaaa bbbb cccc dddd").Truncate(),
