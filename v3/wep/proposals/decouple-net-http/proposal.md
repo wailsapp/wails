@@ -40,8 +40,9 @@ and `http.DetectContentType`). Removing it requires design agreement because:
 3. All five platform `internal/assetserver/webview` backends (Windows, macOS CGo/purego, Linux GTK3/GTK4/purego, iOS,
    Android) plus `internal/webview2/pkg/edge` reference `net/http` types directly.
 
-This also directly benefits the WebAssembly target proposed in [#6836](https://github.com/wailsapp/wails/pull/6836),
-where `net/http` is the single largest avoidable contributor to `.wasm` module size.
+This also enables a future binary size reduction for the WebAssembly target proposed in
+[#6836](https://github.com/wailsapp/wails/pull/6836) once `internal/assetserver` compiles for `GOOS=js` (currently
+`baseURL` is undefined for `js`), where `net/http` is the single largest avoidable contributor to `.wasm` module size.
 
 ## Detailed Design
 
@@ -123,10 +124,12 @@ A small internal package with zero dependency on `net/http` (only `bytes`, `cont
 - **`ResponseWriter`**, optional **`Flusher`**, **`Handler`** (`ServeAsset`), **`HandlerFunc`**, **`NoBody`**,
   **`Error`**, **`NotFound`**, **`StripPrefix`**, **`MaxBytesReader`** / **`MaxBytesError`**.
 - **Status codes & `StatusText(code int) string`** covering standard IANA HTTP status codes.
-- **`DetectContentType([]byte) string`**: WHATWG MIME sniffing matching `http.DetectContentType` for HTML, XML, PDF,
-  images, audio/video, fonts, archives, WASM, and text/binary fallback.
-- **`ServeContent`**: `Last-Modified` / `If-Modified-Since` (`304 Not Modified`), `HEAD`, and single byte `Range`
-  requests (`206 Partial Content`, `416 Requested Range Not Satisfiable`) for media seeking in WebViews.
+- **`DetectContentType([]byte) string`**: WHATWG MIME sniffing matching `http.DetectContentType` (including HTML, XML,
+  PDF, images, audio/video, fonts, archives including RAR v5, WASM, and text/binary fallback).
+- **`ServeContent`**: RFC 9110 conditional requests (`If-Match`, `If-Unmodified-Since`, `If-None-Match`,
+  `If-Modified-Since`, `If-Range`), `HEAD`, single byte `Range` requests (`206 Partial Content`, `416 Requested Range
+  Not Satisfiable` with cache header stripping) for media seeking in WebViews. Multi-range requests fall back to a
+  full `200 OK` response.
 
 ### 2. Migrating `internal/assetserver`, `webview`, and `internal/webview2/pkg/edge`
 
@@ -139,9 +142,14 @@ A small internal package with zero dependency on `net/http` (only `bytes`, `cont
 - **`v3/internal/assetserver`**: Core types (`AssetServer`, `assetFileServer`, `BundledAssetServer`, `contentTypeSniffer`,
   `fallbackResponseWriter`, `mimecache`, `common`, `assetserver_webview`) run natively on `assethttp`.
 - **`v3/internal/assetserver/adapter_nethttp.go`** (`//go:build !no_nethttp`): Bridges `http.Handler`, `Middleware`,
-  `AssetServer.ServeHTTP`, `AttachServiceHandler`, `NewAssetFileServer`, and `NewBundledAssetFileServer`. The response
-  writer adapter returns a `http.Flusher`-implementing wrapper *only* when the underlying `assethttp.ResponseWriter`
-  implements `assethttp.Flusher`, preserving `http.ResponseController.Flush()` semantics on every platform.
+  `AssetServer.ServeHTTP`, `AttachServiceHandler`, `NewAssetFileServer`, and `NewBundledAssetFileServer`.
+  - Preserves `*http.Request` protocol state (`TLS`, `Form`, `PostForm`, `MultipartForm`, `PathValue`, `Proto*`,
+    `Trailer`, `GetBody`, `Pattern`) by carrying the original `*http.Request` in an opaque field on `assethttp.Request`
+    and shallow-copying it with updated fields on the way back.
+  - Preserves `Unwrap() http.ResponseWriter` (walking the `assethttp` wrapper chain to the original `http.ResponseWriter`
+    so `http.ResponseController` reaches `Hijack`, `SetWriteDeadline`, etc.), `http.CloseNotifier` (required by
+    frameworks such as Gin), and `http.Flusher` (exposed only when the wrapped `assethttp.ResponseWriter` implements
+    `assethttp.Flusher`).
 
 ### 3. Decoupling `v3/pkg/application`
 
@@ -183,7 +191,8 @@ A small internal package with zero dependency on `net/http` (only `bytes`, `cont
 All five Wails v3 platforms are supported and gain zero-`net/http` production builds:
 
 - **Windows**: WebView2 (`request_windows.go`, `responsewriter_windows.go`, `edge/ICoreWebView2WebResourceResponse.go`).
-  `responseWriter` continues to omit `Flusher` so `ResponseController.Flush` still returns `ErrNotSupported`.
+  The Windows `webview.ResponseWriter` continues to buffer until `Finish()` and omit `Flusher` (as on `master`,
+  `contentTypeSniffer` above it still implements `Flush`).
 - **macOS**: Both CGo (`*_darwin.go`) and purego (`*_darwin_purego.go`) `WKURLSchemeTask` paths migrate to `assethttp`
   and preserve `Flusher`.
 - **Linux**: GTK3 (`*_linux_gtk3.go`), GTK4 (`*_linux.go`), and purego (`*_linux_purego.go`) WebKitGTK paths migrate in
@@ -208,6 +217,11 @@ Transitive package count for `v3/pkg/application` on `linux/amd64` drops from **
 eliminating `net/http`, `crypto/tls`, `crypto/mlkem`, `crypto/hpke`, `mime/multipart`, `net/textproto`, `http2/hpack`,
 and `idna`).
 
+**Caveats**:
+- The size reduction only applies when the application itself and its dependencies do not import `net/http` (for
+  example, all four built-in `pkg/updater` providers import `net/http` when used).
+- `crypto/x509` remains in the transitive dependency graph via `pkg/updater`.
+
 ## Pros/Cons
 
 ### Pros
@@ -222,8 +236,8 @@ and `idna`).
 ### Cons
 
 - Touches ~80 files across `internal/assetserver`, all 5 `webview` backends, and `pkg/application`.
-- Adds a small internal `assethttp` package (~450 lines of implementation) that Wails maintains instead of delegating to
-  `net/http`.
+- Adds an internal `assethttp` package (~1,150 lines of implementation across `header.go`, `status.go`, `http.go`,
+  `sniff.go`, and `servecontent.go`) that Wails maintains instead of delegating to `net/http`.
 - Introduces one more build tag (`no_nethttp`) to keep green in CI.
 - Default builds with custom `http.Handler`s go through a thin wrapper adapter (headers are zero-copy type conversions).
 
@@ -241,12 +255,15 @@ and `idna`).
 
 ## Backwards Compatibility
 
-- **Default builds (`!no_nethttp`)**: 100% backwards compatible. No existing public API changes or breaks. `AssetOptions.FS`
-  is purely additive; `Handler` takes precedence if both are set.
+- **Default builds (`!no_nethttp`)**: Backwards compatible for existing public APIs, middleware, server mode, `Hijack`,
+  `SetWriteDeadline`, `http.CloseNotifier` (e.g. Gin), `r.TLS`, `r.Form`, `r.PathValue`, and custom transports
+  embedding `*HTTPTransport`. `AssetOptions.FS` is purely additive; `Handler` takes precedence if both are set. The one
+  minor behavioral difference in `AssetFileServerFS` is that multi-range byte requests return a full `200 OK` response
+  instead of `206 multipart/byteranges`.
 - **Opt-in `no_nethttp` builds**: Applications passing `-tags production,no_nethttp` must use `AssetOptions.FS` and
-  cannot reference `AssetOptions.Handler`, `AssetOptions.Middleware`, `http.Handler` service routes, `-tags server`,
-  `-tags mcp`, or non-`production` builds. Invalid combinations fail at compile time with a single descriptive error from
-  `internal/buildguard`.
+  cannot reference `AssetOptions.Handler`, `AssetOptions.Middleware`, `-tags server`, `-tags mcp`, or non-`production`
+  builds; invalid tag combinations fail at compile time with a single error from `internal/buildguard`. Declaring a
+  service `Route` under `no_nethttp` fails fast at service startup with an explicit error.
 
 ## Security and Privacy
 
@@ -260,11 +277,14 @@ and `idna`).
 ## Test Plan
 
 - Unit tests in `v3/internal/assetserver/assethttp` verify `Header` operations, `CanonicalHeaderKey`, `StatusText`,
-  `DetectContentType`, `MaxBytesReader`, and `ServeContent` (`GET`, `HEAD`, `If-Modified-Since` 304, `Range` 206/416)
-  against `net/http` parity.
+  `DetectContentType` (including RAR v5 and `0x7F`), `MaxBytesReader`, and `ServeContent` preconditions (`If-Range`,
+  `If-None-Match`, `If-Match`, `If-Unmodified-Since`, `If-Modified-Since`, `416` header stripping, `Range` +
+  `Content-Encoding`) directly against `net/http`.
 - Unit tests in `v3/internal/assetserver/adapter_nethttp_test.go` verify `FromHTTPHandler` / `ToHTTPHandler`,
-  `FromHTTPMiddleware`, and `http.ResponseController.Flush()` preservation for flushing vs non-flushing writers.
-- Unit test `TestAssetOptionsFS` in `v3/pkg/application` verifies `AssetOptions{FS: ...}` serving.
+  `FromHTTPMiddleware`, `Flusher` preservation, `http.CloseNotifier`, `Unwrap` (`Hijack` / `SetWriteDeadline`), and
+  `*http.Request` state (`TLS`, `FormValue`, `PathValue`).
+- Unit tests in `v3/pkg/application` verify `AssetOptions{FS: ...}` serving and custom transports embedding
+  `*HTTPTransport` with overridden `Handler()`.
 - Existing `v3/internal/assetserver/...` (including golden characterization snapshots) and `v3/pkg/application` test
   suites pass under `-tags gtk3`, `-tags gtk3,server`, and `CGO_ENABLED=0 -tags purego,gtk3`.
 - Build guard checks verify compile-time rejection of `-tags no_nethttp` (without `production`),
@@ -274,9 +294,10 @@ and `idna`).
 
 ## Reference Implementation
 
-[`feat/v3-decouple-net-http`](https://github.com/Xelus22/wails/tree/feat/v3-decouple-net-http) implements the full
-proposal across `v3/internal/assetserver/assethttp`, all five `webview` backends, `v3/internal/webview2/pkg/edge`,
-`v3/internal/assetserver`, `v3/internal/buildguard`, and `v3/pkg/application`.
+[`feat/v3-decouple-net-http`](https://github.com/Xelus22/wails/tree/feat/v3-decouple-net-http) implements steps 1–4
+across `v3/internal/assetserver/assethttp`, all five `webview` backends, `v3/internal/webview2/pkg/edge`,
+`v3/internal/assetserver`, `v3/internal/buildguard`, and `v3/pkg/application`. Step 5 (CI workflow integration) will
+be added once the proposal direction is agreed upon.
 
 ## Maintenance Plan
 
