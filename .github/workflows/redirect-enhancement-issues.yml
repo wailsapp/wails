@@ -1,4 +1,4 @@
-name: Redirect Enhancement Issues
+name: Request a WEP for Enhancements
 
 on:
   issues:
@@ -13,14 +13,21 @@ jobs:
     if: >-
       github.event.label.name == 'Enhancement' &&
       !contains(github.event.issue.labels.*.name, 'Bug') &&
-      !contains(github.event.issue.labels.*.name, 'Documentation')
+      !contains(github.event.issue.labels.*.name, 'Documentation') &&
+      !contains(github.event.issue.labels.*.name, 'WEP Required') &&
+      !contains(github.event.issue.labels.*.name, 'no WEP needed') &&
+      !contains(github.event.issue.assignees.*.login, 'leaanthony') &&
+      !contains(github.event.issue.assignees.*.login, 'atterpac')
     runs-on: ubuntu-latest
     steps:
-      - name: Redirect to a WEP
+      # The issue stays open: it is the parent, and the WEP arrives as a PR.
+      # The wording matches the housekeeping script, which covers older issues.
+      - name: Ask for a WEP
         env:
           GH_TOKEN: ${{ github.token }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
           REPOSITORY: ${{ github.repository }}
         run: |
-          gh issue close "$ISSUE_NUMBER" --repo "$REPOSITORY" --comment \
-            'Thanks for the suggestion. Wails uses a WEP (Wails Enhancement Proposal) pull request for proposed functionality and changes to public behaviour, rather than feature-request issues. Please follow https://github.com/wailsapp/wails/blob/master/v3/wep/README.md to open a draft WEP PR. You are welcome to discuss the idea informally first in GitHub Discussions.'
+          gh issue edit "$ISSUE_NUMBER" --repo "$REPOSITORY" --add-label 'WEP Required'
+          gh issue comment "$ISSUE_NUMBER" --repo "$REPOSITORY" --body "<!-- housekeeping -->
+          Thanks for the suggestion. New functionality and changes to public behaviour go through a Wails Enhancement Proposal (WEP). This issue stays open as the parent: the proposal itself is a draft pull request that links back here. See the [WEP guide](https://github.com/$REPOSITORY/blob/master/v3/wep/README.md). Anyone can write it, and you are welcome to discuss the idea here first."

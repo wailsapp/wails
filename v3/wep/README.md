@@ -16,7 +16,8 @@ Following this structured approach ensures transparency, community involvement, 
 Use GitHub Issues for reproducible bugs and documentation problems. Use GitHub
 Discussions for questions or an informal first conversation. A Discussion does
 not approve an enhancement: a WEP PR is required before maintainers make a
-decision on one.
+decision on one. A feature-request issue stays open, labelled `WEP Required`, as
+the parent of the WEP PR, which links back to it.
 
 ## Do I Need a WEP?
 
@@ -30,7 +31,9 @@ Not every change needs a proposal. As a rule of thumb:
   experiment: mobile (iOS and Android), the CGO-free backend and the MCP server.
   Experiments are outside the stable compatibility contract (see Experimental
   Features). When an experiment becomes stable, its public API goes through a
-  WEP. Use the standard PR process.
+  WEP. Use the standard PR process. The same goes for developer tooling (CLI
+  output, dev-mode conveniences) that adds no public API and does not change built
+  apps. New commands, flags or config keys still need a WEP.
 
 If you are unsure, ask in the [Ideas](https://github.com/wailsapp/wails/discussions/categories/ideas) category on GitHub Discussions or on [Discord](https://discord.gg/JDdSxwjhGf).
 
