@@ -77,9 +77,15 @@ type cancellationCommand struct {
 	optional bool
 }
 
+// networkEnableParams turns off the response bodies the Network domain keeps for
+// Network.getResponseBody. With the defaults the renderer holds a copy of every
+// response body, up to about 200 MB per page, that garbage collection never
+// releases (wails#6688). Cancellation only needs the request lifecycle events.
+var networkEnableParams = map[string]int{"maxTotalBufferSize": 0, "maxResourceBufferSize": 0}
+
 func (c *windowsRequestCancellation) enableSession(session string, done func(error)) {
 	commands := []cancellationCommand{
-		{method: "Network.enable", params: struct{}{}},
+		{method: "Network.enable", params: networkEnableParams},
 		{method: "Runtime.enable", params: struct{}{}},
 		{method: "Runtime.addBinding", params: map[string]string{"name": keepaliveBinding}},
 	}
