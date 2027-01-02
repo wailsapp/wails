@@ -112,7 +112,7 @@ func (dn *darwinNotifier) RegisterNotificationCategory(category NotificationCate
 	cCategoryID := C.CString(category.ID)
 	defer C.free(unsafe.Pointer(cCategoryID))
 
-	actionsJSON, err := json.Marshal(category.Actions)
+	actionsJSON, err := marshalCategoryActions(category.Actions)
 	if err != nil {
 		return fmt.Errorf("failed to marshal notification category: %w", err)
 	}
@@ -266,4 +266,14 @@ func removeNotificationCategory(channelID int, categoryID string) {
 	cCategoryID := C.CString(categoryID)
 	defer C.free(unsafe.Pointer(cCategoryID))
 	C.removeNotificationCategory(C.int(channelID), cCategoryID)
+}
+
+// marshalCategoryActions encodes a category's actions for the native code,
+// which reads a JSON array: a nil slice (a category without buttons, such as
+// one with only a reply field) is encoded as [] rather than null.
+func marshalCategoryActions(actions []NotificationAction) ([]byte, error) {
+	if actions == nil {
+		actions = []NotificationAction{}
+	}
+	return json.Marshal(actions)
 }
