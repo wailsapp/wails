@@ -1,8 +1,19 @@
+//go:build !wails_no_updater
+
 package application
 
 import (
 	"github.com/wailsapp/wails/v3/pkg/updater"
 )
+
+
+func handleUpdaterHelperMode() {
+	updater.HandleHelperMode()
+}
+
+func (a *App) initUpdater() {
+	a.Updater = updater.New(newUpdaterHost(a))
+}
 
 // updaterHost adapts the application's EventManager and window factory to
 // the small interface the updater package needs. Defined here (and not in
