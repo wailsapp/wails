@@ -52,6 +52,7 @@ Consultez la section [Comment ajouter mon projet à la vitrine](#comment-ajouter
 <a class="mpress-showcase-card" href="/community/showcase/mqstudio/"><img src="/assets/showcase-images/mqstudio.webp" alt="Capture d’écran de MQ Studio" loading="lazy"><span>MQ Studio</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/larvyn/"><img src="/assets/showcase-images/larvyn-agents.webp" alt="Capture d’écran de Larvyn" loading="lazy"><span>Larvyn</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/wscreensavers/"><img src="/assets/showcase-images/wscreensavers.png" alt="Capture d’écran de WScreenSavers" loading="lazy"><span>WScreenSavers</span></a>
+<a class="mpress-showcase-card" href="/community/showcase/myna/"><img src="/assets/showcase-images/myna.webp" alt="Capture d’écran de Myna" loading="lazy"><span>Myna</span></a>
 </div>
 
 ## Comment ajouter mon projet à la vitrine

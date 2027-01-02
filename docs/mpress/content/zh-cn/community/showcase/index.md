@@ -52,6 +52,7 @@ sourcePath: "community/showcase/index.md"
 <a class="mpress-showcase-card" href="/community/showcase/mqstudio/"><img src="/assets/showcase-images/mqstudio.webp" alt="MQ Studio 截图" loading="lazy"><span>MQ Studio</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/larvyn/"><img src="/assets/showcase-images/larvyn-agents.webp" alt="Larvyn 截图" loading="lazy"><span>Larvyn</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/wscreensavers/"><img src="/assets/showcase-images/wscreensavers.png" alt="WScreenSavers 截图" loading="lazy"><span>WScreenSavers</span></a>
+<a class="mpress-showcase-card" href="/community/showcase/myna/"><img src="/assets/showcase-images/myna.webp" alt="Myna 截图" loading="lazy"><span>Myna</span></a>
 </div>
 
 ## 如何将我的项目添加到展示列表
