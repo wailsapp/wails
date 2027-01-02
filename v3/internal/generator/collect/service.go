@@ -189,6 +189,7 @@ var internalServiceMethods = map[string]bool{
 	"ServiceStartup":  true,
 	"ServiceShutdown": true,
 	"ServeHTTP":       true,
+	"WailsMethods":    true,
 }
 
 // typeError caches the type-checker type for the Go error interface.
