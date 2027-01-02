@@ -11,6 +11,7 @@ import (
 	"net/http"
 	"testing"
 
+	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 	"github.com/wailsapp/wails/v3/internal/assetserver/webview"
 )
 
@@ -68,10 +69,10 @@ func keepaliveState(t *testing.T, c *windowsRequestCancellation, id, state strin
 
 type cancellationTestRequest struct {
 	webview.Request
-	header http.Header
+	header assethttp.Header
 }
 
-func (r *cancellationTestRequest) Header() (http.Header, error) { return r.header, nil }
+func (r *cancellationTestRequest) Header() (assethttp.Header, error) { return r.header, nil }
 func (r *cancellationTestRequest) Close() error                 { return nil }
 func pauseCancellation(t *testing.T, c *windowsRequestCancellation, f *cancellationTestCDP, id string, extra map[string]string) webview.Request {
 	t.Helper()
@@ -86,7 +87,7 @@ func pauseCancellation(t *testing.T, c *windowsRequestCancellation, f *cancellat
 	if err := json.Unmarshal([]byte(f.calls[len(f.calls)-1].params), &continued); err != nil {
 		t.Fatal(err)
 	}
-	header := make(http.Header)
+	header := make(assethttp.Header)
 	for _, h := range continued.Headers {
 		header.Add(h.Name, h.Value)
 	}

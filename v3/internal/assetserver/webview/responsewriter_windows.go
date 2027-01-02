@@ -6,16 +6,16 @@ import (
 	"bytes"
 	"errors"
 	"fmt"
-	"net/http"
+	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 	"strings"
 )
 
-var _ http.ResponseWriter = &responseWriter{}
+var _ assethttp.ResponseWriter = &responseWriter{}
 
 type responseWriter struct {
 	req *request
 
-	header      http.Header
+	header      assethttp.Header
 	wroteHeader bool
 	code        int
 	body        *bytes.Buffer
@@ -23,9 +23,9 @@ type responseWriter struct {
 	finished bool
 }
 
-func (rw *responseWriter) Header() http.Header {
+func (rw *responseWriter) Header() assethttp.Header {
 	if rw.header == nil {
-		rw.header = http.Header{}
+		rw.header = assethttp.Header{}
 	}
 	return rw.header
 }
@@ -46,7 +46,7 @@ func (rw *responseWriter) Write(buf []byte) (int, error) {
 		return 0, errResponseFinished
 	}
 
-	rw.WriteHeader(http.StatusOK)
+	rw.WriteHeader(assethttp.StatusOK)
 
 	return rw.body.Write(buf)
 }
@@ -66,7 +66,7 @@ func (rw *responseWriter) WriteHeader(code int) {
 
 func (rw *responseWriter) Finish() error {
 	if !rw.wroteHeader {
-		rw.WriteHeader(http.StatusNotImplemented)
+		rw.WriteHeader(assethttp.StatusNotImplemented)
 	}
 
 	if rw.finished {
@@ -77,11 +77,11 @@ func (rw *responseWriter) Finish() error {
 	var errs []error
 
 	code := rw.code
-	if code == http.StatusNotModified {
+	if code == assethttp.StatusNotModified {
 		// WebView2 has problems when a request returns a 304 status code and the WebView2 is going to hang for other
 		// requests including IPC calls.
 		errs = append(errs, errors.New("AssetServer returned 304 - StatusNotModified which are going to hang WebView2, changed code to 505 - StatusInternalServerError"))
-		code = http.StatusInternalServerError
+		code = assethttp.StatusInternalServerError
 	}
 
 	rw.req.invokeSync(func() {

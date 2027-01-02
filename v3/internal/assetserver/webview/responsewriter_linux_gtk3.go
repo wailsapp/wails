@@ -22,7 +22,7 @@ import "C"
 import (
 	"fmt"
 	"io"
-	"net/http"
+	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 	"os"
 	"strconv"
 	"syscall"
@@ -32,7 +32,7 @@ import (
 type responseWriter struct {
 	req *C.WebKitURISchemeRequest
 
-	header      http.Header
+	header      assethttp.Header
 	wroteHeader bool
 	finished    bool
 	code        int
@@ -59,7 +59,7 @@ func (rw *responseWriter) WriteHeader(code int) {
 	// read FD is given to the InputStream and will be closed there.
 	rFD, w, err := pipe()
 	if err != nil {
-		rw.finishWithError(http.StatusInternalServerError, fmt.Errorf("unable to open pipe: %s", err))
+		rw.finishWithError(assethttp.StatusInternalServerError, fmt.Errorf("unable to open pipe: %s", err))
 		return
 	}
 	rw.w = w
@@ -68,7 +68,7 @@ func (rw *responseWriter) WriteHeader(code int) {
 	// GUnixInputStream and completes the request on the GTK main thread; the
 	// stream is created and released there too. See webkit_linux_gtk3.go and #5631.
 	if err := webkit_uri_scheme_request_finish(rw.req, code, rw.Header(), rFD, contentLength); err != nil {
-		rw.finishWithError(http.StatusInternalServerError, fmt.Errorf("unable to finish request: %s", err))
+		rw.finishWithError(assethttp.StatusInternalServerError, fmt.Errorf("unable to finish request: %s", err))
 		return
 	}
 }

@@ -175,7 +175,7 @@ func TestStreamSendRejectsChunkedBatch(t *testing.T) {
 	req.Header.Set(streamHeaderChunkID, "chunked-batch")
 	rw := httptest.NewRecorder()
 
-	(&App{}).serveStreamSend(rw, req)
+	(&App{}).serveStreamSend(testAssetRW(rw), testAssetReq(req))
 
 	if rw.Code != http.StatusBadRequest {
 		t.Fatalf("status = %d, want %d", rw.Code, http.StatusBadRequest)
@@ -194,7 +194,7 @@ func TestStreamSendRejectsInvalidFramesBeforeRetainingBodies(t *testing.T) {
 		req.Header.Set(streamHeaderKind, strconv.Itoa(int(frameError)))
 		rw := httptest.NewRecorder()
 
-		a.serveStreamSend(rw, req)
+		a.serveStreamSend(testAssetRW(rw), testAssetReq(req))
 
 		if rw.Code != http.StatusBadRequest {
 			t.Fatalf("unsupported kind status = %d, want 400", rw.Code)
@@ -220,7 +220,7 @@ func TestStreamSendRejectsInvalidFramesBeforeRetainingBodies(t *testing.T) {
 		req.Header.Set(streamHeaderChunkTotal, "2")
 		rw := httptest.NewRecorder()
 
-		a.serveStreamSend(rw, req)
+		a.serveStreamSend(testAssetRW(rw), testAssetReq(req))
 
 		if rw.Code != http.StatusGone {
 			t.Fatalf("unknown connection status = %d, want 410", rw.Code)
@@ -263,7 +263,7 @@ func TestStreamSendRejectsInvalidFramesBeforeRetainingBodies(t *testing.T) {
 			}
 			rw := httptest.NewRecorder()
 
-			a.serveStreamSend(rw, req)
+			a.serveStreamSend(testAssetRW(rw), testAssetReq(req))
 
 			if rw.Code != http.StatusBadRequest {
 				t.Fatalf("control frame status = %d, want 400", rw.Code)
@@ -289,7 +289,7 @@ func TestStreamOpenRejectsOversizedNameBeforeSessionAdmission(t *testing.T) {
 	req.Header.Set(streamHeaderName, strings.Repeat("n", streamMaxNameLen+1))
 	rw := httptest.NewRecorder()
 
-	a.serveStreamSend(rw, req)
+	a.serveStreamSend(testAssetRW(rw), testAssetReq(req))
 
 	if rw.Code != http.StatusBadRequest {
 		t.Fatalf("oversized name status = %d, want 400", rw.Code)
@@ -336,7 +336,7 @@ func TestStreamMissingGenerationStopsStaleRuntime(t *testing.T) {
 	req.Header.Set(streamHeaderSession, "old-runtime")
 	rw := httptest.NewRecorder()
 
-	if got := a.sessionFor(rw, req, true, true); got != nil {
+	if got := a.sessionFor(testAssetRW(rw), testAssetReq(req), true, true); got != nil {
 		t.Fatal("request without a page generation created a session")
 	}
 	if rw.Code != http.StatusGone {
@@ -628,7 +628,7 @@ func TestStreamHeadPollDoesNotDrainFrames(t *testing.T) {
 	a := &App{streams: mgr}
 	req := httptest.NewRequest(http.MethodHead, streamPathPoll, nil)
 	rw := httptest.NewRecorder()
-	a.serveStreamPoll(rw, req)
+	a.serveStreamPoll(testAssetRW(rw), testAssetReq(req))
 	if rw.Code != http.StatusMethodNotAllowed {
 		t.Fatalf("HEAD status = %d, want 405", rw.Code)
 	}
@@ -957,7 +957,7 @@ func TestStreamSessionAdmissionBoundAtHTTPBoundary(t *testing.T) {
 
 		generation := uint64(streamMaxSessionsPerWindow + 1)
 		rw := httptest.NewRecorder()
-		if got := a.sessionFor(rw, request(http.MethodPost, "current", 7, generation), true, false); got != nil {
+		if got := a.sessionFor(testAssetRW(rw), testAssetReq(request(http.MethodPost, "current", 7, generation)), true, false); got != nil {
 			t.Fatal("open request bypassed the per-window admission bound")
 		}
 		if rw.Code != http.StatusTooManyRequests || rw.Header().Get("Retry-After") == "" {
@@ -965,13 +965,13 @@ func TestStreamSessionAdmissionBoundAtHTTPBoundary(t *testing.T) {
 		}
 
 		pollResponse := httptest.NewRecorder()
-		current := a.sessionFor(pollResponse, request(http.MethodGet, "current", 7, generation), true, true)
+		current := a.sessionFor(testAssetRW(pollResponse), testAssetReq(request(http.MethodGet, "current", 7, generation)), true, true)
 		if current == nil {
 			t.Fatalf("current poll could not replace stale pages: status %d body %q", pollResponse.Code, pollResponse.Body.String())
 		}
 
 		retryResponse := httptest.NewRecorder()
-		if got := a.sessionFor(retryResponse, request(http.MethodPost, "current", 7, generation), true, false); got != current {
+		if got := a.sessionFor(testAssetRW(retryResponse), testAssetReq(request(http.MethodPost, "current", 7, generation)), true, false); got != current {
 			t.Fatalf("retried open did not resolve replacement session: status %d", retryResponse.Code)
 		}
 		if mgr.existingSession("other-window") != other {
@@ -990,7 +990,7 @@ func TestStreamSessionAdmissionBoundAtHTTPBoundary(t *testing.T) {
 		}
 
 		rw := httptest.NewRecorder()
-		if got := a.sessionFor(rw, request(http.MethodPost, "one-too-many", 0, streamMaxSessions+1), true, false); got != nil {
+		if got := a.sessionFor(testAssetRW(rw), testAssetReq(request(http.MethodPost, "one-too-many", 0, streamMaxSessions+1)), true, false); got != nil {
 			t.Fatal("windowless request bypassed the global admission bound")
 		}
 		if rw.Code != http.StatusTooManyRequests || rw.Header().Get("Retry-After") == "" {
@@ -1095,7 +1095,7 @@ func TestStreamChunkRetryAfterBackpressureKeepsAssembledFrame(t *testing.T) {
 		req.Header.Set(streamHeaderChunkIndex, strconv.Itoa(index))
 		req.Header.Set(streamHeaderChunkTotal, "2")
 		rw := httptest.NewRecorder()
-		a.serveStreamSend(rw, req)
+		a.serveStreamSend(testAssetRW(rw), testAssetReq(req))
 		return rw
 	}
 
@@ -1342,7 +1342,7 @@ func TestStreamOpenBackpressureIsRetryableAtHTTPBoundary(t *testing.T) {
 		req.Header.Set(streamHeaderKind, strconv.Itoa(int(frameOpen)))
 		req.Header.Set(streamHeaderName, "held")
 		rw := httptest.NewRecorder()
-		a.serveStreamSend(rw, req)
+		a.serveStreamSend(testAssetRW(rw), testAssetReq(req))
 		return rw
 	}
 
@@ -1570,7 +1570,7 @@ func TestStreamChunkRejectionsReturnBadRequestAndReleaseAccounting(t *testing.T)
 		req.Header.Set(streamHeaderChunkIndex, strconv.Itoa(index))
 		req.Header.Set(streamHeaderChunkTotal, strconv.Itoa(total))
 		rw := httptest.NewRecorder()
-		a.serveStreamSend(rw, req)
+		a.serveStreamSend(testAssetRW(rw), testAssetReq(req))
 		return rw
 	}
 
@@ -1950,7 +1950,7 @@ func TestStreamChunkCapacityReturnsRetryableHTTPStatus(t *testing.T) {
 		req.Header.Set(streamHeaderChunkIndex, "0")
 		req.Header.Set(streamHeaderChunkTotal, "2")
 		rw := httptest.NewRecorder()
-		a.serveStreamSend(rw, req)
+		a.serveStreamSend(testAssetRW(rw), testAssetReq(req))
 		return rw
 	}
 
@@ -2027,7 +2027,7 @@ func TestStreamRejectsOversizedChunkIdentifier(t *testing.T) {
 	req.Header.Set(streamHeaderChunkIndex, "0")
 	req.Header.Set(streamHeaderChunkTotal, "2")
 	rw := httptest.NewRecorder()
-	(&App{streams: mgr}).serveStreamSend(rw, req)
+	(&App{streams: mgr}).serveStreamSend(testAssetRW(rw), testAssetReq(req))
 	if rw.Code != http.StatusBadRequest {
 		t.Fatalf("oversized chunk id status = %d, want 400", rw.Code)
 	}

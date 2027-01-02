@@ -15,7 +15,7 @@ import "C"
 import (
 	"fmt"
 	"io"
-	"net/http"
+	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 	"strings"
 	"unsafe"
 )
@@ -33,8 +33,8 @@ func webkit_uri_scheme_request_get_http_method(req *C.WebKitURISchemeRequest) st
 	return strings.ToUpper(method)
 }
 
-func webkit_uri_scheme_request_get_http_headers(req *C.WebKitURISchemeRequest) http.Header {
-	h := http.Header{}
+func webkit_uri_scheme_request_get_http_headers(req *C.WebKitURISchemeRequest) assethttp.Header {
+	h := assethttp.Header{}
 	// Reading and iterating the request's libsoup headers touches WebKit-owned
 	// state on the GTK main loop; this runs on a worker goroutine, so it must hop
 	// to the main thread. See mainthread_linux.go and issue #5631.
@@ -54,7 +54,7 @@ func webkit_uri_scheme_request_get_http_headers(req *C.WebKitURISchemeRequest) h
 	return h
 }
 
-func webkit_uri_scheme_request_finish(req *C.WebKitURISchemeRequest, code int, header http.Header, rFD int, streamLength int64) error {
+func webkit_uri_scheme_request_finish(req *C.WebKitURISchemeRequest, code int, header assethttp.Header, rFD int, streamLength int64) error {
 	// Completing the request touches WebKit/libsoup objects owned by the GTK
 	// main loop, but this runs on an asset-server worker goroutine. WebKit2GTK
 	// is not thread-safe, so the whole sequence must hop to the main thread.
@@ -72,7 +72,7 @@ func webkit_uri_scheme_request_finish(req *C.WebKitURISchemeRequest, code int, h
 		resp := C.webkit_uri_scheme_response_new(stream, C.gint64(streamLength))
 		defer C.g_object_unref(C.gpointer(resp))
 
-		cReason := C.CString(http.StatusText(code))
+		cReason := C.CString(assethttp.StatusText(code))
 		C.webkit_uri_scheme_response_set_status(resp, C.guint(code), cReason)
 		C.free(unsafe.Pointer(cReason))
 
@@ -111,7 +111,7 @@ func webkit_uri_scheme_request_get_http_body(req *C.WebKitURISchemeRequest) io.R
 		stream = C.webkit_uri_scheme_request_get_http_body(req)
 	})
 	if stream == nil {
-		return http.NoBody
+		return assethttp.NoBody
 	}
 	return &webkitRequestBody{stream: stream}
 }

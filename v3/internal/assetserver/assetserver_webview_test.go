@@ -10,6 +10,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 	"github.com/wailsapp/wails/v3/internal/assetserver/webview"
 )
 
@@ -85,13 +86,13 @@ type contextWebViewRequest struct {
 func (r *contextWebViewRequest) Context() context.Context         { return r.ctx }
 func (*contextWebViewRequest) URL() (string, error)               { return "wails://localhost/slow", nil }
 func (*contextWebViewRequest) Method() (string, error)            { return http.MethodGet, nil }
-func (*contextWebViewRequest) Header() (http.Header, error)       { return http.Header{}, nil }
-func (*contextWebViewRequest) Body() (io.ReadCloser, error)       { return http.NoBody, nil }
+func (*contextWebViewRequest) Header() (assethttp.Header, error)  { return assethttp.Header{}, nil }
+func (*contextWebViewRequest) Body() (io.ReadCloser, error)       { return assethttp.NoBody, nil }
 func (r *contextWebViewRequest) Response() webview.ResponseWriter { return r.rw }
 func (r *contextWebViewRequest) Close() error                     { r.closeCount.Add(1); return nil }
 
 type contextWebViewResponse struct {
-	header           http.Header
+	header           assethttp.Header
 	body             bytes.Buffer
 	code             int
 	writeHeaderCount atomic.Int32
@@ -99,9 +100,9 @@ type contextWebViewResponse struct {
 	finishCount      atomic.Int32
 }
 
-func (r *contextWebViewResponse) Header() http.Header {
+func (r *contextWebViewResponse) Header() assethttp.Header {
 	if r.header == nil {
-		r.header = make(http.Header)
+		r.header = make(assethttp.Header)
 	}
 	return r.header
 }

@@ -18,6 +18,7 @@ import (
 	"testing/synctest"
 	"time"
 
+	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 	"github.com/wailsapp/wails/v3/internal/assetserver/webview"
 )
 
@@ -161,21 +162,21 @@ func TestHeadlessIPCTransportResponses(t *testing.T) {
 	var log bytes.Buffer
 	transport = NewHTTPTransport(HTTPTransportWithLogger(slog.New(slog.NewTextHandler(&log, nil))))
 
-	record := func(write func(http.ResponseWriter)) ipcReply {
+	record := func(write func(assethttp.ResponseWriter)) ipcReply {
 		rw := httptest.NewRecorder()
-		write(rw)
+		write(testAssetRW(rw))
 		return ipcDecode(rw)
 	}
 	assertSnapshot(t, "ipc/transport_responses", map[string]ipcReply{
-		"nil":                record(func(w http.ResponseWriter) { transport.json(w, nil) }),
-		"unmarshalable":      record(func(w http.ResponseWriter) { transport.json(w, make(chan int)) }),
-		"plain error":        record(func(w http.ResponseWriter) { transport.httpError(w, errors.New("plain")) }),
-		"call error":         record(func(w http.ResponseWriter) { transport.httpError(w, &CallError{Message: "m", Kind: RuntimeError}) }),
-		"unmarshalable call": record(func(w http.ResponseWriter) { transport.httpError(w, &CallError{Message: "m", Cause: make(chan int)}) }),
+		"nil":                record(func(w assethttp.ResponseWriter) { transport.json(w, nil) }),
+		"unmarshalable":      record(func(w assethttp.ResponseWriter) { transport.json(w, make(chan int)) }),
+		"plain error":        record(func(w assethttp.ResponseWriter) { transport.httpError(w, errors.New("plain")) }),
+		"call error":         record(func(w assethttp.ResponseWriter) { transport.httpError(w, &CallError{Message: "m", Kind: RuntimeError}) }),
+		"unmarshalable call": record(func(w assethttp.ResponseWriter) { transport.httpError(w, &CallError{Message: "m", Cause: make(chan int)}) }),
 	})
 
 	log.Reset()
-	failing := ipcFailingWriter{http.Header{}}
+	failing := testAssetRW(ipcFailingWriter{http.Header{}})
 	transport.text(failing, "x")
 	transport.json(failing, 1)
 	transport.httpError(failing, errors.New("e"))
@@ -270,11 +271,11 @@ type ipcAssetRequest struct {
 
 func (r *ipcAssetRequest) URL() (string, error)    { return r.url, nil }
 func (r *ipcAssetRequest) Method() (string, error) { return r.method, nil }
-func (r *ipcAssetRequest) Header() (http.Header, error) {
+func (r *ipcAssetRequest) Header() (assethttp.Header, error) {
 	if r.headerErr != nil {
 		return nil, r.headerErr
 	}
-	return http.Header{"X-Test": {"1"}}, nil
+	return assethttp.Header{"X-Test": {"1"}}, nil
 }
 func (r *ipcAssetRequest) Body() (io.ReadCloser, error) {
 	return io.NopCloser(strings.NewReader(r.body)), nil
@@ -282,10 +283,13 @@ func (r *ipcAssetRequest) Body() (io.ReadCloser, error) {
 func (r *ipcAssetRequest) Response() webview.ResponseWriter { return r.response }
 func (r *ipcAssetRequest) Close() error                     { close(r.closed); return nil }
 
-type ipcResponseWriter struct{ *httptest.ResponseRecorder }
+type ipcResponseWriter struct {
+	*testRecorderWebViewResponse
+}
 
-func (ipcResponseWriter) Finish() error { return nil }
-func (w ipcResponseWriter) Code() int   { return w.ResponseRecorder.Code }
+func newIPCResponseWriter() *ipcResponseWriter {
+	return &ipcResponseWriter{newTestRecorderWebViewResponse()}
+}
 
 func TestHeadlessIPCWebViewRequest(t *testing.T) {
 	h := newHarness(t, func(o *Options) { o.Transport = nil })
@@ -296,7 +300,7 @@ func TestHeadlessIPCWebViewRequest(t *testing.T) {
 	request := &ipcAssetRequest{
 		url: "wails://localhost/wails/runtime", method: http.MethodPost,
 		body:     ipcBody(windowRequest, WindowName, ""),
-		response: &ipcResponseWriter{httptest.NewRecorder()},
+		response: newIPCResponseWriter(),
 		closed:   make(chan struct{}),
 	}
 	wrapped := &webViewAssetRequest{Request: request, windowId: second.ID(), windowName: "second"}
@@ -318,8 +322,8 @@ func TestHeadlessIPCWebViewRequest(t *testing.T) {
 
 	h.app.handleWebViewRequest(wrapped)
 	ipcWait(t, request.closed)
-	if got := request.response.Body.String(); got != "second" {
-		t.Errorf("routed to %q (status %d)", got, request.response.ResponseRecorder.Code)
+	if got := request.response.rec.Body.String(); got != "second" {
+		t.Errorf("routed to %q (status %d)", got, request.response.rec.Code)
 	}
 
 	unnamed := &webViewAssetRequest{Request: request, windowId: 3}
@@ -407,7 +411,7 @@ func TestHeadlessIPCEventDelivery(t *testing.T) {
 	get("head consumed it", http.MethodGet, path)
 
 	rw := httptest.NewRecorder()
-	(&App{}).serveEventPayload(rw, httptest.NewRequest(http.MethodGet, path, nil))
+	(&App{}).serveEventPayload(testAssetRW(rw), testAssetReq(httptest.NewRequest(http.MethodGet, path, nil)))
 	statuses["no store"] = rw.Code
 	h.snapshot("ipc/event_payload_http", statuses)
 

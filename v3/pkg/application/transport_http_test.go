@@ -75,7 +75,7 @@ func TestHTTPTransportRuntimeBodyLimit(t *testing.T) {
 				}
 				rec := httptest.NewRecorder()
 				transport := NewHTTPTransport()
-				transport.handleRuntimeRequest(rec, req)
+				transport.handleRuntimeRequest(testAssetRW(rec), testAssetReq(req))
 				want := http.StatusUnprocessableEntity
 				if size > maxRuntimeBodyBytes {
 					want = http.StatusRequestEntityTooLarge
@@ -106,7 +106,7 @@ func TestHTTPTransportRuntimeBodyStopsReadingAtLimit(t *testing.T) {
 	padding := &runtimeBodyPadding{remaining: 2 * maxRuntimeBodyBytes}
 	req := httptest.NewRequest(http.MethodPost, "/wails/runtime", padding)
 	rec := httptest.NewRecorder()
-	NewHTTPTransport().handleRuntimeRequest(rec, req)
+	NewHTTPTransport().handleRuntimeRequest(testAssetRW(rec), testAssetReq(req))
 	if rec.Code != http.StatusRequestEntityTooLarge {
 		t.Fatalf("status = %d, want 413", rec.Code)
 	}

@@ -16,7 +16,7 @@ func TestHTTPTransportRuntimeRequestOutsideServerMode(t *testing.T) {
 	req := httptest.NewRequest(http.MethodGet, "/wails/runtime?object=2", strings.NewReader(""))
 	req.Header.Set("Origin", "wails://wails")
 	rec := httptest.NewRecorder()
-	NewHTTPTransport().handleRuntimeRequest(rec, req)
+	NewHTTPTransport().handleRuntimeRequest(testAssetRW(rec), testAssetReq(req))
 
 	if rec.Code != http.StatusUnprocessableEntity || !strings.Contains(rec.Body.String(), "missing method value") {
 		t.Fatalf("status = %d, body = %q; want the query fallback to reach method validation", rec.Code, rec.Body.String())

@@ -15,7 +15,7 @@ package webview
 import (
 	"errors"
 	"io"
-	"net/http"
+	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 	"strings"
 	"sync"
 	"unsafe"
@@ -154,8 +154,8 @@ func webkitURISchemeRequestGetHTTPMethod(req uintptr) string {
 	return strings.ToUpper(method)
 }
 
-func webkitURISchemeRequestGetHTTPHeaders(req uintptr) http.Header {
-	h := http.Header{}
+func webkitURISchemeRequestGetHTTPHeaders(req uintptr) assethttp.Header {
+	h := assethttp.Header{}
 	// Reading and iterating the request's libsoup headers touches WebKit-owned
 	// state on the GTK main loop; this runs on a worker goroutine, so it must hop
 	// to the main thread. See mainthread_linux_purego.go and issue #5631.
@@ -175,7 +175,7 @@ func webkitURISchemeRequestGetHTTPHeaders(req uintptr) http.Header {
 	return h
 }
 
-func webkitURISchemeRequestFinish(req uintptr, code int, header http.Header, rFD int, streamLength int64) error {
+func webkitURISchemeRequestFinish(req uintptr, code int, header assethttp.Header, rFD int, streamLength int64) error {
 	// Completing the request touches WebKit/libsoup objects owned by the GTK
 	// main loop, but this runs on an asset-server worker goroutine. WebKit2GTK
 	// is not thread-safe, so the whole sequence must hop to the main thread.
@@ -193,7 +193,7 @@ func webkitURISchemeRequestFinish(req uintptr, code int, header http.Header, rFD
 		resp := webkit_uri_scheme_response_new(stream, streamLength)
 		defer g_object_unref(resp)
 
-		webkit_uri_scheme_response_set_status(resp, uint32(code), http.StatusText(code))
+		webkit_uri_scheme_response_set_status(resp, uint32(code), assethttp.StatusText(code))
 
 		webkit_uri_scheme_response_set_content_type(resp, header.Get(HeaderContentType))
 
@@ -224,7 +224,7 @@ func webkitURISchemeRequestGetHTTPBody(req uintptr) io.ReadCloser {
 		stream = webkit_uri_scheme_request_get_http_body(req)
 	})
 	if stream == 0 {
-		return http.NoBody
+		return assethttp.NoBody
 	}
 	return &webkitRequestBody{stream: stream}
 }

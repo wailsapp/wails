@@ -13,7 +13,7 @@ func BenchmarkServeFile(b *testing.B) {
 			b.ReportAllocs()
 			b.ResetTimer()
 			for b.Loop() {
-				response := httptest.NewRecorder()
+				response := wrapHTTPResponseWriter(httptest.NewRecorder())
 				if err := ServeFile(response, "asset.js", blob); err != nil {
 					b.Fatal(err)
 				}

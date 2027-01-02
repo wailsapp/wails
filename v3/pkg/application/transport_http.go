@@ -7,13 +7,14 @@ import (
 	"fmt"
 	"io"
 	"log/slog"
-	"net/http"
 	"strconv"
 	"sync"
 	"time"
 
 	"encoding/json"
 
+	"github.com/wailsapp/wails/v3/internal/assetserver"
+	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 	"github.com/wailsapp/wails/v3/pkg/errs"
 )
 
@@ -154,21 +155,21 @@ type request struct {
 	Args   json.RawMessage `json:"args"`
 }
 
-func (t *HTTPTransport) Handler() func(next http.Handler) http.Handler {
-	return func(next http.Handler) http.Handler {
-		return http.HandlerFunc(func(rw http.ResponseWriter, req *http.Request) {
+func (t *HTTPTransport) assetHandler() assetserver.AssetMiddleware {
+	return func(next assethttp.Handler) assethttp.Handler {
+		return assethttp.HandlerFunc(func(rw assethttp.ResponseWriter, req *assethttp.Request) {
 			path := req.URL.Path
 			switch path {
 			case "/wails/runtime":
 				t.handleRuntimeRequest(rw, req)
 			default:
-				next.ServeHTTP(rw, req)
+				next.ServeAsset(rw, req)
 			}
 		})
 	}
 }
 
-func (t *HTTPTransport) handleRuntimeRequest(rw http.ResponseWriter, r *http.Request) {
+func (t *HTTPTransport) handleRuntimeRequest(rw assethttp.ResponseWriter, r *assethttp.Request) {
 	if !checkRuntimeRequest(rw, r) {
 		return
 	}
@@ -188,11 +189,11 @@ func (t *HTTPTransport) handleRuntimeRequest(rw http.ResponseWriter, r *http.Req
 		}
 	}()
 
-	r.Body = http.MaxBytesReader(rw, r.Body, int64(maxRuntimeBodyBytes))
+	r.Body = assethttp.MaxBytesReader(r.Body, int64(maxRuntimeBodyBytes))
 	if _, err := io.Copy(buf, r.Body); err != nil {
-		var sizeErr *http.MaxBytesError
+		var sizeErr *assethttp.MaxBytesError
 		if errors.As(err, &sizeErr) {
-			http.Error(rw, "runtime request body exceeds "+strconv.FormatInt(sizeErr.Limit/(1024*1024), 10)+" MiB", http.StatusRequestEntityTooLarge)
+			assethttp.Error(rw, "runtime request body exceeds "+strconv.FormatInt(sizeErr.Limit/(1024*1024), 10)+" MiB", assethttp.StatusRequestEntityTooLarge)
 			return
 		}
 		t.httpError(rw, errs.WrapInvalidRuntimeCallErrorf(err, "Unable to read request body"))
@@ -204,7 +205,7 @@ func (t *HTTPTransport) handleRuntimeRequest(rw http.ResponseWriter, r *http.Req
 
 // handleChunkedRequest stores an incoming chunk and, once all chunks are
 // received, assembles them and delegates to processBody.
-func (t *HTTPTransport) handleChunkedRequest(rw http.ResponseWriter, r *http.Request, chunkID string) {
+func (t *HTTPTransport) handleChunkedRequest(rw assethttp.ResponseWriter, r *assethttp.Request, chunkID string) {
 	indexStr := r.Header.Get(chunkIndexHeader)
 	totalStr := r.Header.Get(chunkTotalHeader)
 
@@ -220,7 +221,7 @@ func (t *HTTPTransport) handleChunkedRequest(rw http.ResponseWriter, r *http.Req
 		return
 	}
 
-	r.Body = http.MaxBytesReader(rw, r.Body, int64(maxChunkBodyBytes))
+	r.Body = assethttp.MaxBytesReader(r.Body, int64(maxChunkBodyBytes))
 
 	buf := bufferPool.Get().(*bytes.Buffer)
 	buf.Reset()
@@ -264,7 +265,7 @@ func (t *HTTPTransport) handleChunkedRequest(rw http.ResponseWriter, r *http.Req
 	pc.mu.Unlock()
 
 	if received < total {
-		rw.WriteHeader(http.StatusOK)
+		rw.WriteHeader(assethttp.StatusOK)
 		return
 	}
 
@@ -281,7 +282,7 @@ func (t *HTTPTransport) handleChunkedRequest(rw http.ResponseWriter, r *http.Req
 	t.processBody(rw, r, assembled)
 }
 
-func (t *HTTPTransport) processBody(rw http.ResponseWriter, r *http.Request, bodyBytes []byte) {
+func (t *HTTPTransport) processBody(rw assethttp.ResponseWriter, r *assethttp.Request, bodyBytes []byte) {
 	var body request
 	var err error
 
@@ -358,9 +359,9 @@ func (t *HTTPTransport) processBody(rw http.ResponseWriter, r *http.Request, bod
 	t.json(rw, resp)
 }
 
-func (t *HTTPTransport) text(rw http.ResponseWriter, data string) {
+func (t *HTTPTransport) text(rw assethttp.ResponseWriter, data string) {
 	rw.Header().Set("Content-Type", "text/plain")
-	rw.WriteHeader(http.StatusOK)
+	rw.WriteHeader(assethttp.StatusOK)
 	_, err := rw.Write([]byte(data))
 	if err != nil {
 		t.error("Unable to write json payload. Please report this to the Wails team!", "error", err)
@@ -368,7 +369,7 @@ func (t *HTTPTransport) text(rw http.ResponseWriter, data string) {
 	}
 }
 
-func (t *HTTPTransport) json(rw http.ResponseWriter, data any) {
+func (t *HTTPTransport) json(rw assethttp.ResponseWriter, data any) {
 	// Encode before writing the status, so that a failure can still be sent as
 	// an error and reject the call.
 	var jsonPayload = []byte("{}")
@@ -383,7 +384,7 @@ func (t *HTTPTransport) json(rw http.ResponseWriter, data any) {
 		}
 	}
 	rw.Header().Set("Content-Type", "application/json")
-	rw.WriteHeader(http.StatusOK)
+	rw.WriteHeader(assethttp.StatusOK)
 	_, err = rw.Write(jsonPayload)
 	if err != nil {
 		t.error("Unable to write json payload. Please report this to the Wails team!", "error", err)
@@ -391,7 +392,7 @@ func (t *HTTPTransport) json(rw http.ResponseWriter, data any) {
 	}
 }
 
-func (t *HTTPTransport) httpError(rw http.ResponseWriter, err error) {
+func (t *HTTPTransport) httpError(rw assethttp.ResponseWriter, err error) {
 	t.error(err.Error())
 	// return JSON error if it's a CallError
 	var bytes []byte
@@ -407,7 +408,7 @@ func (t *HTTPTransport) httpError(rw http.ResponseWriter, err error) {
 		rw.Header().Set("Content-Type", "text/plain")
 		bytes = []byte(err.Error())
 	}
-	rw.WriteHeader(http.StatusUnprocessableEntity)
+	rw.WriteHeader(assethttp.StatusUnprocessableEntity)
 
 	_, err = rw.Write(bytes)
 	if err != nil {

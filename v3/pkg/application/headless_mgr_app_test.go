@@ -18,6 +18,7 @@ import (
 	"syscall"
 	"testing"
 
+	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 	"github.com/wailsapp/wails/v3/internal/assetserver/webview"
 	"github.com/wailsapp/wails/v3/pkg/events"
 )
@@ -149,7 +150,7 @@ func TestHeadlessMgrEventPayload(t *testing.T) {
 		rw := httptest.NewRecorder()
 		req := httptest.NewRequest("GET", eventPayloadPath+id, nil)
 		req.Header.Set(webViewRequestHeaderWindowId, window)
-		h.app.serveEventPayload(rw, req)
+		h.app.serveEventPayload(testAssetRW(rw), testAssetReq(req))
 		return rw
 	}
 	if rw := get("8"); rw.Code != 404 {
@@ -163,7 +164,7 @@ func TestHeadlessMgrEventPayload(t *testing.T) {
 		t.Errorf("payload served twice: %d", rw.Code)
 	}
 	rw = httptest.NewRecorder()
-	(&App{}).serveEventPayload(rw, httptest.NewRequest("GET", eventPayloadPath+id, nil))
+	(&App{}).serveEventPayload(testAssetRW(rw), testAssetReq(httptest.NewRequest("GET", eventPayloadPath+id, nil)))
 	if rw.Code != 404 {
 		t.Errorf("no store: %d", rw.Code)
 	}
@@ -493,10 +494,10 @@ type mgrRequest struct {
 
 func (r *mgrRequest) URL() (string, error)         { return "http://wails.localhost/wails/custom.js", nil }
 func (r *mgrRequest) Method() (string, error)      { return "GET", nil }
-func (r *mgrRequest) Header() (http.Header, error) { return http.Header{"X-In": {"1"}}, nil }
-func (r *mgrRequest) Body() (io.ReadCloser, error) { return http.NoBody, nil }
+func (r *mgrRequest) Header() (assethttp.Header, error) { return assethttp.Header{"X-In": {"1"}}, nil }
+func (r *mgrRequest) Body() (io.ReadCloser, error)      { return assethttp.NoBody, nil }
 func (r *mgrRequest) Response() webview.ResponseWriter {
-	return mgrResponse{httptest.NewRecorder()}
+	return newTestRecorderWebViewResponse()
 }
 func (r *mgrRequest) Close() error {
 	close(r.closed)
@@ -518,7 +519,7 @@ func TestHeadlessMgrAssetRequestWrapper(t *testing.T) {
 		t.Fatal(err)
 	}
 	body, _ := r.Body()
-	if url == "" || method != "GET" || body != http.NoBody || r.Response() == nil || r.Context() != nil {
+	if url == "" || method != "GET" || body != assethttp.NoBody || r.Response() == nil || r.Context() != nil {
 		t.Error("wrapper no longer forwards")
 	}
 	if header.Get(webViewRequestHeaderWindowId) != "3" || header.Get(webViewRequestHeaderWindowName) != "main" || header.Get("X-In") != "1" {

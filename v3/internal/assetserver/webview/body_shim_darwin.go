@@ -5,7 +5,7 @@ package webview
 import (
 	"encoding/base64"
 	"io"
-	"net/http"
+	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 )
 
 // WKWebView hands a wails:// scheme handler no body at all (neither HTTPBody
@@ -21,7 +21,7 @@ const (
 
 // unshimHeader restores the original headers of a shimmed request in place and
 // reports whether its body is base64 encoded.
-func unshimHeader(h http.Header) bool {
+func unshimHeader(h assethttp.Header) bool {
 	if h.Get(bodyEncodingHeader) != "base64" {
 		return false
 	}
@@ -43,7 +43,7 @@ type decodedBody struct {
 
 // unshimBody decodes a shimmed body.
 func unshimBody(body io.ReadCloser) io.ReadCloser {
-	if body == nil || body == http.NoBody {
+	if body == nil || body == assethttp.NoBody {
 		return body
 	}
 	return decodedBody{Reader: base64.NewDecoder(base64.StdEncoding, body), Closer: body}

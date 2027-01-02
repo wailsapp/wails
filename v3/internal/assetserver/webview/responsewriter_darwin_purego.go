@@ -23,7 +23,7 @@ package webview
 // errRequestStopped, matching the cgo behaviour.
 
 import (
-	"net/http"
+	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 	"sync"
 	"unsafe"
 
@@ -35,7 +35,7 @@ var _ ResponseWriter = &responseWriter{}
 type responseWriter struct {
 	r *request
 
-	header      http.Header
+	header      assethttp.Header
 	wroteHeader bool
 	code        int
 

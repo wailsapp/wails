@@ -4,10 +4,11 @@ package application
 
 import (
 	"errors"
-	"net/http"
 	"net/url"
 	"path"
 	"strings"
+
+	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 )
 
 // checkRuntimeRequest guards /wails/runtime in server mode, where the
@@ -17,10 +18,10 @@ import (
 // policy applied to the server's WebSocket endpoints. Requests carrying
 // neither Origin nor Sec-Fetch-Site come from non-browser clients and are
 // allowed.
-func checkRuntimeRequest(rw http.ResponseWriter, r *http.Request) bool {
-	if r.Method != http.MethodPost {
-		rw.Header().Set("Allow", http.MethodPost)
-		http.Error(rw, http.StatusText(http.StatusMethodNotAllowed), http.StatusMethodNotAllowed)
+func checkRuntimeRequest(rw assethttp.ResponseWriter, r *assethttp.Request) bool {
+	if r.Method != assethttp.MethodPost {
+		rw.Header().Set("Allow", assethttp.MethodPost)
+		assethttp.Error(rw, assethttp.StatusText(assethttp.StatusMethodNotAllowed), assethttp.StatusMethodNotAllowed)
 		return false
 	}
 
@@ -33,7 +34,7 @@ func checkRuntimeRequest(rw http.ResponseWriter, r *http.Request) bool {
 	}
 
 	if err := authorizeRuntimeOrigin(r, server.WebSocketOriginPatterns); err != nil {
-		http.Error(rw, http.StatusText(http.StatusForbidden), http.StatusForbidden)
+		assethttp.Error(rw, assethttp.StatusText(assethttp.StatusForbidden), assethttp.StatusForbidden)
 		return false
 	}
 	return true
@@ -42,7 +43,7 @@ func checkRuntimeRequest(rw http.ResponseWriter, r *http.Request) bool {
 // authorizeRuntimeOrigin applies the same origin matching as coder/websocket:
 // the request host is always permitted, and patterns follow path.Match syntax,
 // matching scheme and host when the pattern includes a scheme.
-func authorizeRuntimeOrigin(r *http.Request, patterns []string) error {
+func authorizeRuntimeOrigin(r *assethttp.Request, patterns []string) error {
 	origin := r.Header.Get("Origin")
 	if origin == "" {
 		// Browsers send Origin on every cross-origin POST; Sec-Fetch-Site

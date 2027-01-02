@@ -2,7 +2,8 @@ package assetserver
 
 import (
 	"maps"
-	"net/http"
+
+	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 )
 
 // fallbackResponseWriter wraps a [http.ResponseWriter].
@@ -10,21 +11,21 @@ import (
 // its response is discarded
 // and the request is forwarded to the fallback handler.
 type fallbackResponseWriter struct {
-	rw       http.ResponseWriter
-	req      *http.Request
-	fallback http.Handler
+	rw       assethttp.ResponseWriter
+	req      *assethttp.Request
+	fallback assethttp.Handler
 
-	header        http.Header
+	header        assethttp.Header
 	headerWritten bool
 	complete      bool
 }
 
-// Unwrap returns the wrapped [http.ResponseWriter] for use with [http.ResponseController].
-func (fw *fallbackResponseWriter) Unwrap() http.ResponseWriter {
+// Unwrap returns the wrapped [assethttp.ResponseWriter].
+func (fw *fallbackResponseWriter) Unwrap() assethttp.ResponseWriter {
 	return fw.rw
 }
 
-func (fw *fallbackResponseWriter) Header() http.Header {
+func (fw *fallbackResponseWriter) Header() assethttp.Header {
 	if fw.header == nil {
 		// Preserve original header in case we get a 404 response.
 		fw.header = fw.rw.Header().Clone()
@@ -39,7 +40,7 @@ func (fw *fallbackResponseWriter) Write(chunk []byte) (int, error) {
 	}
 
 	if !fw.headerWritten {
-		fw.WriteHeader(http.StatusOK)
+		fw.WriteHeader(assethttp.StatusOK)
 	}
 
 	return fw.rw.Write(chunk)
@@ -51,7 +52,7 @@ func (fw *fallbackResponseWriter) WriteHeader(statusCode int) {
 	}
 	fw.headerWritten = true
 
-	if statusCode == http.StatusNotFound {
+	if statusCode == assethttp.StatusNotFound {
 		// Protect fallback header from external modifications.
 		if fw.header == nil {
 			fw.header = fw.rw.Header().Clone()
@@ -59,7 +60,7 @@ func (fw *fallbackResponseWriter) WriteHeader(statusCode int) {
 
 		// Invoke fallback handler.
 		fw.complete = true
-		fw.fallback.ServeHTTP(fw.rw, fw.req)
+		fw.fallback.ServeAsset(fw.rw, fw.req)
 		return
 	}
 
@@ -76,8 +77,8 @@ func (fw *fallbackResponseWriter) WriteHeader(statusCode int) {
 
 // Flush implements the http.Flusher interface.
 func (rw *fallbackResponseWriter) Flush() {
-	rw.WriteHeader(http.StatusOK)
-	if f, ok := rw.rw.(http.Flusher); ok {
+	rw.WriteHeader(assethttp.StatusOK)
+	if f, ok := rw.rw.(assethttp.Flusher); ok {
 		f.Flush()
 	}
 }

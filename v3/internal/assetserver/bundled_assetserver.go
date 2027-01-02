@@ -1,38 +1,39 @@
 package assetserver
 
 import (
-	"github.com/wailsapp/wails/v3/internal/assetserver/bundledassets"
 	"io/fs"
-	"net/http"
 	"strconv"
 	"strings"
+
+	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
+	"github.com/wailsapp/wails/v3/internal/assetserver/bundledassets"
 )
 
 type BundledAssetServer struct {
-	handler http.Handler
+	handler assethttp.Handler
 }
 
-func NewBundledAssetFileServer(fs fs.FS) *BundledAssetServer {
+func NewBundledAssetFileServerHandler(fs fs.FS) *BundledAssetServer {
 	return &BundledAssetServer{
-		handler: NewAssetFileServer(fs),
+		handler: NewAssetFileServerHandler(fs),
 	}
 }
 
-func (b *BundledAssetServer) ServeHTTP(rw http.ResponseWriter, req *http.Request) {
+func (b *BundledAssetServer) ServeAsset(rw assethttp.ResponseWriter, req *assethttp.Request) {
 	if strings.HasPrefix(req.URL.Path, "/wails/") {
 		switch req.URL.Path {
 		case "/wails/runtime.js":
 			rw.Header().Set("Content-Type", "application/javascript")
 			rw.Header().Set(HeaderContentLength, strconv.Itoa(len(bundledassets.RuntimeJS)))
-			if req.Method == http.MethodHead {
-				rw.WriteHeader(http.StatusOK)
+			if req.Method == assethttp.MethodHead {
+				rw.WriteHeader(assethttp.StatusOK)
 				return
 			}
 			rw.Write([]byte(bundledassets.RuntimeJS))
 			return
 		}
-		http.NotFound(rw, req)
+		assethttp.NotFound(rw, req)
 		return
 	}
-	b.handler.ServeHTTP(rw, req)
+	b.handler.ServeAsset(rw, req)
 }

@@ -5,7 +5,7 @@ package webview
 import (
 	"bytes"
 	"io"
-	"net/http"
+	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 )
 
 // Request interface for Android asset requests
@@ -15,7 +15,7 @@ import (
 type androidRequest struct {
 	url     string
 	method  string
-	headers http.Header
+	headers assethttp.Header
 	body    io.ReadCloser
 	rw      *androidResponseWriter
 }
@@ -25,8 +25,8 @@ func NewRequestFromJNI(url string, method string, headersJSON string) Request {
 	return &androidRequest{
 		url:     url,
 		method:  method,
-		headers: http.Header{},
-		body:    http.NoBody,
+		headers: assethttp.Header{},
+		body:    assethttp.NoBody,
 	}
 }
 
@@ -38,7 +38,7 @@ func (r *androidRequest) Method() (string, error) {
 	return r.method, nil
 }
 
-func (r *androidRequest) Header() (http.Header, error) {
+func (r *androidRequest) Header() (assethttp.Header, error) {
 	return r.headers, nil
 }
 
@@ -63,14 +63,14 @@ func (r *androidRequest) Close() error {
 // androidResponseWriter implements ResponseWriter for Android
 type androidResponseWriter struct {
 	statusCode int
-	headers    http.Header
+	headers    assethttp.Header
 	body       bytes.Buffer
 	finished   bool
 }
 
-func (w *androidResponseWriter) Header() http.Header {
+func (w *androidResponseWriter) Header() assethttp.Header {
 	if w.headers == nil {
-		w.headers = http.Header{}
+		w.headers = assethttp.Header{}
 	}
 	return w.headers
 }

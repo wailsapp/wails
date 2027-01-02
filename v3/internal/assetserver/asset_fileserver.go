@@ -7,12 +7,13 @@ import (
 	"fmt"
 	"io"
 	iofs "io/fs"
-	"net/http"
 	"os"
 	"path"
 	"strconv"
 	"strings"
 	"sync"
+
+	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 )
 
 const (
@@ -29,7 +30,7 @@ type assetFileServer struct {
 	err error
 }
 
-func newAssetFileServerFS(vfs iofs.FS) http.Handler {
+func newAssetFileServerFS(vfs iofs.FS) assethttp.Handler {
 	subDir, err := findPathToFile(vfs, indexHTML)
 	if err != nil {
 		if errors.Is(err, os.ErrNotExist) {
@@ -48,7 +49,7 @@ func newAssetFileServerFS(vfs iofs.FS) http.Handler {
 	return &assetFileServer{fs: vfs, err: err}
 }
 
-func (d *assetFileServer) ServeHTTP(rw http.ResponseWriter, req *http.Request) {
+func (d *assetFileServer) ServeAsset(rw assethttp.ResponseWriter, req *assethttp.Request) {
 	ctx := req.Context()
 	url := req.URL.Path
 
@@ -58,19 +59,19 @@ func (d *assetFileServer) ServeHTTP(rw http.ResponseWriter, req *http.Request) {
 		d.logInfo(ctx, "Handling request", "url", url, "file", filename)
 		err = d.serveFSFile(rw, req, filename)
 		if os.IsNotExist(err) {
-			rw.WriteHeader(http.StatusNotFound)
+			rw.WriteHeader(assethttp.StatusNotFound)
 			return
 		}
 	}
 
 	if err != nil {
 		d.logError(ctx, "Unable to handle request", "url", url, "err", err)
-		http.Error(rw, err.Error(), http.StatusInternalServerError)
+		assethttp.Error(rw, err.Error(), assethttp.StatusInternalServerError)
 	}
 }
 
 // serveFile will try to load the file from the fs.FS and write it to the response
-func (d *assetFileServer) serveFSFile(rw http.ResponseWriter, req *http.Request, filename string) error {
+func (d *assetFileServer) serveFSFile(rw assethttp.ResponseWriter, req *assethttp.Request, filename string) error {
 	if d.fs == nil {
 		return os.ErrNotExist
 	}
@@ -131,7 +132,7 @@ func (d *assetFileServer) serveFSFile(rw http.ResponseWriter, req *http.Request,
 				return err
 			}
 			prefix = prefix[:n]
-			contentType = http.DetectContentType(prefix)
+			contentType = assethttp.DetectContentType(prefix)
 		}
 		rw.Header().Set(HeaderContentType, contentType)
 	}
@@ -141,13 +142,13 @@ func (d *assetFileServer) serveFSFile(rw http.ResponseWriter, req *http.Request,
 			return fmt.Errorf("seeker can't seek")
 		}
 
-		http.ServeContent(rw, req, statInfo.Name(), statInfo.ModTime(), fileSeeker)
+		assethttp.ServeContent(rw, req, statInfo.Name(), statInfo.ModTime(), fileSeeker)
 		return nil
 	}
 
 	rw.Header().Set(HeaderContentLength, strconv.FormatInt(statInfo.Size(), 10))
-	if req.Method == http.MethodHead {
-		rw.WriteHeader(http.StatusOK)
+	if req.Method == assethttp.MethodHead {
+		rw.WriteHeader(assethttp.StatusOK)
 		return nil
 	}
 
@@ -167,7 +168,7 @@ func (d *assetFileServer) serveFSFile(rw http.ResponseWriter, req *http.Request,
 	defer assetFileCopyBuffers.Put(buffer)
 	_, err = io.CopyBuffer(rw, file, buffer[:])
 	if err == nil {
-		rw.WriteHeader(http.StatusOK)
+		rw.WriteHeader(assethttp.StatusOK)
 	}
 	return err
 }

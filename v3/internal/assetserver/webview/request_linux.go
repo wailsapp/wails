@@ -12,7 +12,7 @@ import "C"
 
 import (
 	"io"
-	"net/http"
+	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 	"unsafe"
 )
 
@@ -30,7 +30,7 @@ type request struct {
 	lifetime *requestLifetime
 	req      *C.WebKitURISchemeRequest
 
-	header http.Header
+	header assethttp.Header
 	body   io.ReadCloser
 	rw     *responseWriter
 }
@@ -50,7 +50,7 @@ func (r *request) Method() (string, error) {
 	return webkit_uri_scheme_request_get_http_method(r.req), nil
 }
 
-func (r *request) Header() (http.Header, error) {
+func (r *request) Header() (assethttp.Header, error) {
 	if r.header != nil {
 		return r.header, nil
 	}

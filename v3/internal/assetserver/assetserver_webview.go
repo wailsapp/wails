@@ -3,12 +3,12 @@ package assetserver
 import (
 	"context"
 	"fmt"
-	"net/http"
 	"net/url"
 	"strconv"
 	"strings"
 	"sync"
 
+	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 	"github.com/wailsapp/wails/v3/internal/assetserver/webview"
 )
 
@@ -41,7 +41,7 @@ func (rw *requestContextResponseWriter) Flush() {
 	if rw.ctx.Err() != nil {
 		return
 	}
-	if flusher, ok := rw.ResponseWriter.(http.Flusher); ok {
+	if flusher, ok := rw.ResponseWriter.(assethttp.Flusher); ok {
 		flusher.Flush()
 	}
 }
@@ -134,7 +134,7 @@ func (a *AssetServer) processWebViewRequestInternal(r webview.Request) {
 			a.options.Logger.Error("Error writing response data.", "uri", uri, "error", err)
 		}
 	}()
-	defer rw.WriteHeader(http.StatusNotImplemented) // This is a NOP when a handler has already written and set the status
+	defer rw.WriteHeader(assethttp.StatusNotImplemented) // This is a NOP when a handler has already written and set the status
 
 	uri, err = r.URL()
 	if err != nil {
@@ -161,11 +161,11 @@ func (a *AssetServer) processWebViewRequestInternal(r webview.Request) {
 	}
 
 	if body == nil {
-		body = http.NoBody
+		body = assethttp.NoBody
 	}
 	defer body.Close()
 
-	req, err := http.NewRequestWithContext(ctx, method, uri, body)
+	req, err := assethttp.NewRequestWithContext(ctx, method, uri, body)
 	if err != nil {
 		a.webviewRequestErrorHandler(uri, rw, fmt.Errorf("HTTP-Request: %w", err))
 		return
@@ -190,7 +190,7 @@ func (a *AssetServer) processWebViewRequestInternal(r webview.Request) {
 	if req.ContentLength == 0 {
 		if contentLength := req.Header.Get(HeaderContentLength); contentLength != "" {
 			req.ContentLength, _ = strconv.ParseInt(contentLength, 10, 64)
-		} else if body != http.NoBody {
+		} else if body != assethttp.NoBody {
 			// WebView2 doesn't send a Content-Length header, mark the length as unknown so the body isn't dropped
 			req.ContentLength = -1
 		}
@@ -209,17 +209,17 @@ func (a *AssetServer) processWebViewRequestInternal(r webview.Request) {
 		return
 	}
 
-	a.ServeHTTP(rw, req)
+	a.ServeAsset(rw, req)
 }
 
-func (a *AssetServer) webviewRequestErrorHandler(uri string, rw http.ResponseWriter, err error) {
+func (a *AssetServer) webviewRequestErrorHandler(uri string, rw assethttp.ResponseWriter, err error) {
 	logInfo := uri
 	if uri, err := url.ParseRequestURI(uri); err == nil {
 		logInfo = strings.Replace(logInfo, fmt.Sprintf("%s://%s", uri.Scheme, uri.Host), "", 1)
 	}
 
 	a.options.Logger.Error("Error processing request (HttpResponse=500)", "details", logInfo, "error", err)
-	http.Error(rw, err.Error(), http.StatusInternalServerError)
+	assethttp.Error(rw, err.Error(), assethttp.StatusInternalServerError)
 }
 
 func queueingDispatcher[T any](minQueueSize uint, inC <-chan T, outC chan<- T) {

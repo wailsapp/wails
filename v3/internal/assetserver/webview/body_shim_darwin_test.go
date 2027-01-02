@@ -4,7 +4,7 @@ package webview
 
 import (
 	"io"
-	"net/http"
+	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 	"strings"
 	"testing"
 )
@@ -24,7 +24,7 @@ func TestUnshimHeaderRestoresTheOriginalRequest(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			h := http.Header{}
+			h := assethttp.Header{}
 			for k, v := range tt.header {
 				h.Set(k, v)
 			}
@@ -54,7 +54,7 @@ func TestUnshimBodyDecodes(t *testing.T) {
 	if want := []byte{0, 1, 128, 255, 10}; string(got) != string(want) {
 		t.Fatalf("decoded %v, want %v", got, want)
 	}
-	if unshimBody(http.NoBody) != http.NoBody {
-		t.Error("an empty body must stay http.NoBody")
+	if unshimBody(assethttp.NoBody) != assethttp.NoBody {
+		t.Error("an empty body must stay assethttp.NoBody")
 	}
 }

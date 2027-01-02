@@ -6,7 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"net/http"
+	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 
 	"github.com/wailsapp/wails/v3/internal/webview2/pkg/edge"
 )
@@ -23,8 +23,8 @@ func NewRequest(env *edge.ICoreWebView2Environment, args *edge.ICoreWebView2WebR
 		invokeSync: invokeSync,
 	}
 
-	code := http.StatusInternalServerError
-	r.response, err = env.CreateWebResourceResponse(nil, code, http.StatusText(code), "")
+	code := assethttp.StatusInternalServerError
+	r.response, err = env.CreateWebResourceResponse(nil, code, assethttp.StatusText(code), "")
 	if err != nil {
 		return nil, fmt.Errorf("CreateWebResourceResponse failed: %s", err)
 	}
@@ -66,7 +66,7 @@ type request struct {
 	method    string
 	methodErr error
 
-	header    http.Header
+	header    assethttp.Header
 	headerErr error
 
 	body    io.ReadCloser
@@ -84,7 +84,7 @@ func (r *request) Method() (string, error) {
 	return r.method, r.methodErr
 }
 
-func (r *request) Header() (http.Header, error) {
+func (r *request) Header() (assethttp.Header, error) {
 	return r.header, r.headerErr
 }
 
@@ -156,8 +156,8 @@ func (i *iStreamReleaseCloser) Close() error {
 	return nil
 }
 
-func getHeaders(req *edge.ICoreWebView2WebResourceRequest) (http.Header, error) {
-	header := http.Header{}
+func getHeaders(req *edge.ICoreWebView2WebResourceRequest) (assethttp.Header, error) {
+	header := assethttp.Header{}
 	headers, err := req.GetHeaders()
 	if err != nil {
 		return nil, fmt.Errorf("GetHeaders Error: %s", err)

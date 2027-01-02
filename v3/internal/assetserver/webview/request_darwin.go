@@ -111,7 +111,7 @@ import (
 	"bytes"
 	"fmt"
 	"io"
-	"net/http"
+	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 	"unsafe"
 
 	"encoding/json"
@@ -128,7 +128,7 @@ var _ Request = &request{}
 type request struct {
 	task unsafe.Pointer
 
-	header http.Header
+	header assethttp.Header
 	body   io.ReadCloser
 	rw     *responseWriter
 
@@ -143,12 +143,12 @@ func (r *request) Method() (string, error) {
 	return C.GoString(C.URLSchemeTaskRequestMethod(r.task)), nil
 }
 
-func (r *request) Header() (http.Header, error) {
+func (r *request) Header() (assethttp.Header, error) {
 	if r.header != nil {
 		return r.header, nil
 	}
 
-	header := http.Header{}
+	header := assethttp.Header{}
 	if cHeaders := C.URLSchemeTaskRequestHeadersJSON(r.task); cHeaders != nil {
 		if headers := C.GoString(cHeaders); headers != "" {
 			var h map[string]string
@@ -181,7 +181,7 @@ func (r *request) Body() (io.ReadCloser, error) {
 		if body != nil && bodyLen > 0 {
 			r.body = io.NopCloser(bytes.NewReader(C.GoBytes(body, bodyLen)))
 		} else {
-			r.body = http.NoBody
+			r.body = assethttp.NoBody
 		}
 	} else if C.URLSchemeTaskRequestBodyStreamOpen(r.task) {
 		r.body = &requestBodyStreamReader{task: r.task}

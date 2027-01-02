@@ -299,11 +299,9 @@ static void executeJavaScriptOnBridge(const char* js) {
 import "C"
 
 import (
+	"bytes"
 	"context"
 	"fmt"
-	"io"
-	"net/http"
-	"net/http/httptest"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -312,6 +310,7 @@ import (
 
 	"encoding/json"
 
+	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 	"github.com/wailsapp/wails/v3/internal/runtime"
 	"github.com/wailsapp/wails/v3/pkg/events"
 )
@@ -972,6 +971,35 @@ func Java_com_wails_app_WailsBridge_nativeMainThreadCallback(env *C.JNIEnv, obj 
 // "wails:runtime:ready" has been injected (see serveAssetForAndroid).
 var androidRuntimeReadyWindows sync.Map
 
+type androidResponseRecorder struct {
+	header      assethttp.Header
+	body        bytes.Buffer
+	statusCode  int
+	wroteHeader bool
+}
+
+func (r *androidResponseRecorder) Header() assethttp.Header {
+	if r.header == nil {
+		r.header = make(assethttp.Header)
+	}
+	return r.header
+}
+
+func (r *androidResponseRecorder) WriteHeader(code int) {
+	if r.wroteHeader {
+		return
+	}
+	r.wroteHeader = true
+	r.statusCode = code
+}
+
+func (r *androidResponseRecorder) Write(p []byte) (int, error) {
+	if !r.wroteHeader {
+		r.WriteHeader(assethttp.StatusOK)
+	}
+	return r.body.Write(p)
+}
+
 func serveAssetForAndroid(app *App, method string, path string) ([]byte, error) {
 	// Runtime calls include a query string that must be preserved
 	isRuntimeCall := strings.HasPrefix(path, "/wails/runtime")
@@ -991,16 +1019,13 @@ func serveAssetForAndroid(app *App, method string, path string) ([]byte, error) 
 	}
 
 	if method == "" {
-		method = http.MethodGet
+		method = assethttp.MethodGet
 	}
 
-	req, err := http.NewRequest(method, "https://wails.localhost"+path, nil)
+	req, err := assethttp.NewRequest(method, "https://wails.localhost"+path, assethttp.NoBody)
 	if err != nil {
 		return nil, fmt.Errorf("failed to create request: %w", err)
 	}
-	// http.NewRequest leaves Body nil for client requests, but handlers
-	// reached via ServeHTTP expect the server guarantee of a non-nil Body
-	req.Body = http.NoBody
 
 	// Runtime calls need the window ID and name headers so the
 	// MessageProcessor can route the call to the right window.
@@ -1025,16 +1050,11 @@ func serveAssetForAndroid(app *App, method string, path string) ([]byte, error) 
 		}
 	}
 
-	recorder := httptest.NewRecorder()
-	app.assets.ServeHTTP(recorder, req)
+	recorder := &androidResponseRecorder{statusCode: assethttp.StatusOK}
+	app.assets.ServeAsset(recorder, req)
 
-	result := recorder.Result()
-	defer result.Body.Close()
-
-	body, err := io.ReadAll(result.Body)
-	if err != nil {
-		return nil, fmt.Errorf("failed to read response body: %w", err)
-	}
+	body := recorder.body.Bytes()
+	statusCode := recorder.statusCode
 
 	// For runtime calls, return the body even for error responses so the
 	// JavaScript side can see the error message. Error responses from the
@@ -1044,8 +1064,8 @@ func serveAssetForAndroid(app *App, method string, path string) ([]byte, error) 
 	// JavascriptInterface bridge (handleRuntimeCallForAndroid); otherwise the
 	// frontend throws a SyntaxError instead of surfacing the error.
 	if isRuntimeCall {
-		if result.StatusCode != http.StatusOK {
-			androidDebugLogf("[serveAsset] runtime call returned status %d: %s", result.StatusCode, string(body))
+		if statusCode != assethttp.StatusOK {
+			androidDebugLogf("[serveAsset] runtime call returned status %d: %s", statusCode, string(body))
 			envelope, err := json.Marshal(map[string]any{"ok": false, "error": strings.TrimSpace(string(body))})
 			if err != nil {
 				return body, nil
@@ -1055,12 +1075,12 @@ func serveAssetForAndroid(app *App, method string, path string) ([]byte, error) 
 		return body, nil
 	}
 
-	if result.StatusCode == http.StatusNotFound {
+	if statusCode == assethttp.StatusNotFound {
 		return nil, fmt.Errorf("asset not found: %s", path)
 	}
 
-	if result.StatusCode != http.StatusOK {
-		return nil, fmt.Errorf("asset server error: status %d for %s", result.StatusCode, path)
+	if statusCode != assethttp.StatusOK {
+		return nil, fmt.Errorf("asset server error: status %d for %s", statusCode, path)
 	}
 
 	return body, nil

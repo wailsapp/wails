@@ -1,9 +1,10 @@
 package assetserver
 
 import (
-	"net/http"
 	"path/filepath"
 	"strings"
+
+	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 )
 
 var (
@@ -96,7 +97,7 @@ func GetMimetype(filename string, data []byte) string {
 	}
 
 	// Content may change for the same filename; sniff without retaining names.
-	return http.DetectContentType(data)
+	return assethttp.DetectContentType(data)
 }
 
 func mimetypeByExtension(filename string) string {
