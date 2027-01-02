@@ -68,8 +68,9 @@ func TestMarkdownKeepsAWordOnOneLineInOneRun(t *testing.T) {
 
 func TestMarkdownCodeIsNotCutInsideAGrapheme(t *testing.T) {
 	source := "a🇬🇧e\u0301"
+	measure := func(text string) float64 { return tenPerRune(text, 13, 400, MonospaceFont) }
 	var got []string
-	for _, chunk := range wrapMarkdownCode(source, 20, tenPerRune) {
+	for _, chunk := range wrapMarkdownCode(source, measure(source), 20, measure) {
 		if !strings.HasPrefix(source[chunk.start:], chunk.text) {
 			t.Fatalf("chunk %q does not start at byte %d", chunk.text, chunk.start)
 		}

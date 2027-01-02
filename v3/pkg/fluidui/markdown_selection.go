@@ -35,18 +35,6 @@ func markdownSelectLineForRuns(runs []markdownRun, y, lineHeight float64, brk ma
 	return line
 }
 
-func markdownSelectLineForCode(text string, x, y, lineHeight float64, brk markdownLineBreak, measure func(string, float64, int, FontFamily) float64, srcStart, srcEnd int, srcOK bool) markdownSelectLine {
-	line := markdownSelectLine{y: y, h: lineHeight, text: text, breakKind: brk, srcStart: srcStart, srcEnd: srcEnd, srcOK: srcOK}
-	line.boundaries = make([]float64, 0, utf8.RuneCountInString(text)+1)
-	line.boundaries = append(line.boundaries, x)
-	prefix := ""
-	for _, r := range text {
-		prefix += string(r)
-		line.boundaries = append(line.boundaries, x+measure(prefix, 13, 400, MonospaceFont))
-	}
-	return line
-}
-
 // Selection returns the anchor and active caret as rune offsets into the
 // flattened plain text of the document.
 func (v *MarkdownView) Selection() (anchor, caret int) {
@@ -193,12 +181,12 @@ func (v *MarkdownView) selectionAt(x, y float64) int {
 	for i := index + 1; i < len(lines); i++ {
 		best, line := &lines[index], &lines[i]
 		level := line.y == best.y || y >= line.y && y < line.y+line.h
-		if level && line.boundaries[0] <= x && line.boundaries[0] > best.boundaries[0] {
+		if start := v.boundaryX(line, 0); level && start <= x && start > v.boundaryX(best, 0) {
 			index = i
 		}
 	}
 	line := &lines[index]
-	return line.start + markdownNearestBoundary(line.boundaries, x)
+	return line.start + markdownNearestBoundary(v.lineBoundaries(line), x)
 }
 
 // onSelectLine reports whether y is on a line of text that can be selected,
@@ -221,7 +209,7 @@ func (v *MarkdownView) unitAt(x, y float64, paragraph bool) (start, end int) {
 	offset := v.selectionAt(x, y)
 	index, boundary := v.linePosition(offset)
 	line := v.layout.selectLines[index]
-	before := boundary > 0 && (boundary == utf8.RuneCountInString(line.text) || x < markdownBoundaryX(line, boundary))
+	before := boundary > 0 && (boundary == utf8.RuneCountInString(line.text) || x < v.boundaryX(&line, boundary))
 	// Only the paragraph under the pointer is divided into words.
 	text := []rune(v.layout.text)
 	first, last := textUnitAt(&textBoundaries{runes: text}, offset, false, true)
@@ -260,12 +248,43 @@ func markdownNearestBoundary(boundaries []float64, x float64) int {
 	return len(boundaries) - 1
 }
 
-func markdownBoundaryX(line markdownSelectLine, index int) float64 {
-	if len(line.boundaries) == 0 {
-		return 0
+// boundaryX is where a boundary of the line is.
+func (v *MarkdownView) boundaryX(line *markdownSelectLine, index int) float64 {
+	if line.boundaries != nil {
+		index = min(max(0, index), len(line.boundaries)-1)
+		return line.boundaries[index]
 	}
-	index = min(max(0, index), len(line.boundaries)-1)
-	return line.boundaries[index]
+	if index <= 0 {
+		return line.x
+	}
+	for end := range line.text {
+		if index == 0 {
+			return line.x + v.measureCode(line.text[:end])
+		}
+		index--
+	}
+	return line.x + line.w
+}
+
+// lineBoundaries are where all boundaries of the line are.
+func (v *MarkdownView) lineBoundaries(line *markdownSelectLine) []float64 {
+	if line.boundaries != nil {
+		return line.boundaries
+	}
+	boundaries := []float64{line.x}
+	for end := range line.text {
+		if end > 0 {
+			boundaries = append(boundaries, line.x+v.measureCode(line.text[:end]))
+		}
+	}
+	if line.text != "" {
+		boundaries = append(boundaries, line.x+line.w)
+	}
+	return boundaries
+}
+
+func (v *MarkdownView) measureCode(text string) float64 {
+	return markdownMeasurement(v.ui)(text, markdownCodeSize, markdownCodeWeight, MonospaceFont)
 }
 
 func (v *MarkdownView) linePosition(offset int) (index, boundary int) {
@@ -304,12 +323,12 @@ func (v *MarkdownView) moveCaretVertical(delta int, extend bool) {
 		v.selAnchor = v.selCaret
 	}
 	if !v.selHasGoal {
-		v.selGoalX = markdownBoundaryX(v.layout.selectLines[index], boundary)
+		v.selGoalX = v.boundaryX(&v.layout.selectLines[index], boundary)
 		v.selHasGoal = true
 	}
 	target := min(max(0, index+delta), len(v.layout.selectLines)-1)
 	line := v.layout.selectLines[target]
-	v.setCaret(line.start+markdownNearestBoundary(line.boundaries, v.selGoalX), extend)
+	v.setCaret(line.start+markdownNearestBoundary(v.lineBoundaries(&line), v.selGoalX), extend)
 }
 
 func (v *MarkdownView) key(ui *UI, w *Widget, key Key, mods Modifiers) bool {
@@ -421,7 +440,7 @@ func (v *MarkdownView) paintSelection(r *Renderer, origin Rect) {
 		}
 		a := max(start, lineStart) - lineStart
 		b := min(end, lineEnd) - lineStart
-		x1, x2 := markdownBoundaryX(line, a), markdownBoundaryX(line, b)
+		x1, x2 := v.boundaryX(&line, a), v.boundaryX(&line, b)
 		if x2 <= x1 {
 			continue
 		}
@@ -438,6 +457,6 @@ func (v *MarkdownView) paintCaret(r *Renderer, origin Rect) {
 		return
 	}
 	line := v.layout.selectLines[index]
-	x := markdownBoundaryX(line, boundary)
+	x := v.boundaryX(&line, boundary)
 	r.Fill(Rect{X: origin.X + x, Y: origin.Y + line.y + 2, W: 1, H: max(1, line.h-4)}, 0, r.Theme.Primary)
 }

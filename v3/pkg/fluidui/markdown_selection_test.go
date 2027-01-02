@@ -41,7 +41,7 @@ func markdownSelectIndex(t *testing.T, view *MarkdownView, substr string) int {
 func markdownSelectPoint(ui *UI, view *MarkdownView, index, boundary int) (float64, float64) {
 	origin := ui.worldBounds(view.content)
 	line := view.layout.selectLines[index]
-	return origin.X + markdownBoundaryX(line, boundary), origin.Y + line.y + line.h/2
+	return origin.X + view.boundaryX(&line, boundary), origin.Y + line.y + line.h/2
 }
 
 func TestMarkdownMouseSelectionAcrossParagraphsAndCode(t *testing.T) {

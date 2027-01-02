@@ -50,7 +50,8 @@ type MarkdownView struct {
 	document markdownDocument
 	dirty    bool
 	layout   *markdownLayout
-	previous *markdownLayout // the layout of the width measured before layout's
+	previous *markdownLayout       // the layout of the width measured before layout's
+	wraps    [2]*markdownCodeWraps // of the last two layouts, which SetText keeps
 	onLink   func(string)
 
 	linkWidgets []*Widget
@@ -729,9 +730,12 @@ const (
 )
 
 type markdownSelectLine struct {
-	y, h       float64
-	text       string
+	y, h float64
+	text string
+	// boundaries are where the characters start and the last one ends. A line of
+	// code has x and w instead: what lies between is measured once it is needed.
 	boundaries []float64
+	x, w       float64
 	start      int
 	breakKind  markdownLineBreak
 	srcStart   int
@@ -755,6 +759,7 @@ func (t markdownTableLayout) cellRect(row, column int) Rect {
 
 type markdownLayoutContext struct {
 	measure   func(string, float64, int, FontFamily) float64
+	wraps     []*markdownCodeWraps
 	layout    *markdownLayout
 	view      *MarkdownView
 	muted     bool
@@ -769,7 +774,7 @@ func (v *MarkdownView) buildLayout(ui *UI, width float64) *markdownLayout {
 	for i, link := range v.document.links {
 		layout.links[i] = markdownLink{url: link.url, label: link.label}
 	}
-	context := &markdownLayoutContext{layout: layout, measure: markdownMeasurement(ui), view: v}
+	context := &markdownLayoutContext{layout: layout, measure: markdownMeasurement(ui), wraps: v.codeWraps(ui), view: v}
 	p := v.padding
 	y := context.blocks(v.document.blocks, p.Left, p.Top, max(1, width-p.Left-p.Right))
 	layout.height = y + p.Bottom
@@ -1401,11 +1406,7 @@ func (c *markdownLayoutContext) codeBlock(block markdownBlock, x, y, width float
 	offset := 0
 	firstSelectLine := true
 	for _, source := range lines {
-		chunks := wrapMarkdownCode(source, inner, c.measure)
-		if len(chunks) == 0 {
-			chunks = []markdownCodeChunk{{}}
-		}
-		for ci, chunk := range chunks {
+		for ci, chunk := range c.codeLine(source, inner) {
 			codeLines = append(codeLines, markdownCodeLine{y: cursor, text: chunk.text, offset: offset + chunk.start})
 			brk := markdownBreakHard
 			switch {
@@ -1414,8 +1415,10 @@ func (c *markdownLayoutContext) codeBlock(block markdownBlock, x, y, width float
 			case ci > 0:
 				brk = markdownBreakJoin
 			}
-			c.layout.selectLines = append(c.layout.selectLines, markdownSelectLineForCode(
-				chunk.text, x+padding, cursor, line, brk, c.measure, c.srcStart, c.srcEnd, c.srcOK))
+			c.layout.selectLines = append(c.layout.selectLines, markdownSelectLine{
+				y: cursor, h: line, text: chunk.text, x: x + padding, w: chunk.w, breakKind: brk,
+				srcStart: c.srcStart, srcEnd: c.srcEnd, srcOK: c.srcOK,
+			})
 			cursor += line
 		}
 		offset += len(source) + 1
@@ -1432,32 +1435,8 @@ func (c *markdownLayoutContext) codeBlock(block markdownBlock, x, y, width float
 	return cursor
 }
 
-type markdownCodeChunk struct {
-	text  string
-	start int
-}
-
-func wrapMarkdownCode(source string, width float64, measure func(string, float64, int, FontFamily) float64) []markdownCodeChunk {
-	if source == "" {
-		return nil
-	}
-	boundaries := segmentText(source)
-	var chunks []markdownCodeChunk
-	byteStart := 0
-	for first := 0; first < len(boundaries.stops)-1; {
-		start := boundaries.stops[first]
-		// A chunk holds at least one grapheme, even one wider than the block.
-		last := first + 1
-		for last+1 < len(boundaries.stops) && measure(string(boundaries.runes[start:boundaries.stops[last+1]]), 13, 400, MonospaceFont) <= width {
-			last++
-		}
-		text := string(boundaries.runes[start:boundaries.stops[last]])
-		chunks = append(chunks, markdownCodeChunk{text: text, start: byteStart})
-		byteStart += len(text)
-		first = last
-	}
-	return chunks
-}
+// markdownCodeSize and markdownCodeWeight are the text of a code block.
+const markdownCodeSize, markdownCodeWeight = 13, 400
 
 func markdownSyntaxLanguage(language string) syntax.Language {
 	switch strings.ToLower(strings.TrimSpace(language)) {
@@ -1556,7 +1535,7 @@ func (v *MarkdownView) paintCode(r *Renderer, block markdownCodeBlock, origin Re
 			if line.text == "" {
 				continue
 			}
-			r.widgetSyntaxText(block.syntax, Rect{origin.X + block.x, origin.Y + line.y, block.w, 19}, line.text, line.offset, 13, 400, r.Theme.Foreground)
+			r.widgetSyntaxText(block.syntax, Rect{origin.X + block.x, origin.Y + line.y, block.w, 19}, line.text, line.offset, markdownCodeSize, markdownCodeWeight, r.Theme.Foreground)
 		}
 	})
 }
