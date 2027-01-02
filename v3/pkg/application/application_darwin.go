@@ -358,7 +358,13 @@ func (m *macosApp) run() error {
 			// Only a regular (UI) app comes to the foreground, and not when its
 			// windows asked to open behind: see activateAtLaunch.
 			if m.parent.activateAtLaunch() {
-				C.activateIgnoringOtherApps()
+				// This listener runs on a worker goroutine. Activating off the
+				// main thread leaves the startup NSWindow in that thread's
+				// autorelease pool, so Close() does not deallocate it or its
+				// WKWebView.
+				InvokeSync(func() {
+					C.activateIgnoringOtherApps()
+				})
 			}
 			if err := m.processAndCacheScreens(); err != nil {
 				m.parent.handleError(err)
