@@ -13,6 +13,8 @@ import (
 	"strings"
 	"testing"
 	"testing/fstest"
+
+	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 )
 
 func TestNonSeekingAssetPrefixWriteFailure(t *testing.T) {
@@ -23,8 +25,9 @@ func TestNonSeekingAssetPrefixWriteFailure(t *testing.T) {
 			server := &assetFileServer{fs: nonSeekingTestFS{
 				FS: fstest.MapFS{"asset.unknown": {Data: make([]byte, 1024)}}, bytesRead: &bytesRead,
 			}}
-			writer := &prefixFailureWriter{ResponseWriter: httptest.NewRecorder(), err: writeErr}
-			err := server.serveFSFile(writer, httptest.NewRequest(http.MethodGet, "/asset.unknown", nil), "asset.unknown")
+			writer := &prefixFailureWriter{ResponseWriter: wrapHTTPResponseWriter(httptest.NewRecorder()), err: writeErr}
+			req, _ := assethttp.NewRequest(assethttp.MethodGet, "/asset.unknown", nil)
+			err := server.serveFSFile(writer, req, "asset.unknown")
 			want := writeErr
 			if want == nil {
 				want = io.ErrShortWrite
@@ -40,7 +43,7 @@ func TestNonSeekingAssetPrefixWriteFailure(t *testing.T) {
 }
 
 type prefixFailureWriter struct {
-	http.ResponseWriter
+	assethttp.ResponseWriter
 	err    error
 	writes int
 }

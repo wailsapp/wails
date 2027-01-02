@@ -4,7 +4,7 @@ package edge
 
 import (
 	"fmt"
-	"net/http"
+	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 	"syscall"
 	"unsafe"
 
@@ -72,7 +72,7 @@ func (i *ICoreWebView2WebResourceResponse) PutStatusCode(statusCode int) error {
 	}
 
 	// Convert string 'reasonPhrase' to *uint16
-	_reasonPhrase, err := UTF16PtrFromString(http.StatusText(statusCode))
+	_reasonPhrase, err := UTF16PtrFromString(assethttp.StatusText(statusCode))
 	if err != nil {
 		return err
 	}

@@ -3,7 +3,7 @@
 package webview
 
 import (
-	"net/http"
+	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 	"unsafe"
 )
 
@@ -11,16 +11,16 @@ func (rw *responseWriter) Code() int {
 	return rw.code
 }
 
-func (rw *responseWriter) Header() http.Header {
+func (rw *responseWriter) Header() assethttp.Header {
 	if rw.header == nil {
-		rw.header = http.Header{}
+		rw.header = assethttp.Header{}
 	}
 	return rw.header
 }
 
 func (rw *responseWriter) Finish() error {
 	if !rw.wroteHeader {
-		rw.WriteHeader(http.StatusNotImplemented)
+		rw.WriteHeader(assethttp.StatusNotImplemented)
 	}
 
 	if rw.finished {
@@ -38,7 +38,7 @@ func (rw *responseWriter) Write(buf []byte) (int, error) {
 		return 0, errResponseFinished
 	}
 
-	rw.WriteHeader(http.StatusOK)
+	rw.WriteHeader(assethttp.StatusOK)
 
 	var content unsafe.Pointer
 	var contentLen int

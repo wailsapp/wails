@@ -68,7 +68,7 @@ static bool URLSchemeTaskDidReceiveResponse(void *wkUrlSchemeTask, int statusCod
 import "C"
 
 import (
-	"net/http"
+	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 	"unsafe"
 
 	"encoding/json"
@@ -79,7 +79,7 @@ var _ ResponseWriter = &responseWriter{}
 type responseWriter struct {
 	r *request
 
-	header      http.Header
+	header      assethttp.Header
 	wroteHeader bool
 	code        int
 

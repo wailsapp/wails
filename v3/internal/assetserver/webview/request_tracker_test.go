@@ -2,7 +2,7 @@ package webview
 
 import (
 	"context"
-	"net/http"
+	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 	"strconv"
 	"sync"
 	"testing"
@@ -10,12 +10,12 @@ import (
 
 type trackerTestRequest struct {
 	finalizerTestRequest
-	headers http.Header
+	headers assethttp.Header
 }
 
-func (r *trackerTestRequest) Header() (http.Header, error) { return r.headers, nil }
+func (r *trackerTestRequest) Header() (assethttp.Header, error) { return r.headers, nil }
 func trackedTestRequest(token string) *trackerTestRequest {
-	return &trackerTestRequest{headers: http.Header{RequestIDHeader: {token}, "Content-Type": {"application/json"}}}
+	return &trackerTestRequest{headers: assethttp.Header{RequestIDHeader: {token}, "Content-Type": {"application/json"}}}
 }
 
 func TestRequestTrackerIdenticalURLsAreIndependent(t *testing.T) {

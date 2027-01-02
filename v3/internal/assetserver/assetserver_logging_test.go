@@ -25,7 +25,7 @@ func TestAssetServerWithoutLogger(t *testing.T) {
 	if response.Code != http.StatusAccepted {
 		t.Errorf("status = %d, want 202", response.Code)
 	}
-	server.ServeHTTP(&failingWriter{ResponseWriter: httptest.NewRecorder(), failOn: 1},
+	server.ServeHTTP(wrapAssetResponseWriter(&failingWriter{ResponseWriter: wrapHTTPResponseWriter(httptest.NewRecorder()), failOn: 1}),
 		httptest.NewRequest(http.MethodGet, "/asset.txt", nil))
 	if options.Logger != nil {
 		t.Error("constructor modified the caller's options")
@@ -109,7 +109,7 @@ func TestAssetRequestLogsPreserveContext(t *testing.T) {
 			}
 			var response http.ResponseWriter = httptest.NewRecorder()
 			if writeFailure {
-				response = &failingWriter{ResponseWriter: response, failOn: 1}
+				response = wrapAssetResponseWriter(&failingWriter{ResponseWriter: wrapHTTPResponseWriter(response), failOn: 1})
 			}
 			request := httptest.NewRequest(http.MethodGet, "/asset.txt", nil)
 			request = request.WithContext(context.WithValue(request.Context(), requestLogContextKey{}, "trace-42"))

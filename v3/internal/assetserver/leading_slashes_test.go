@@ -8,10 +8,10 @@ import (
 )
 
 func TestAssetPathsWithLeadingSlashes(t *testing.T) {
-	server := newAssetFileServerFS(fstest.MapFS{
+	server := ToHTTPHandler(newAssetFileServerFS(fstest.MapFS{
 		"index.html": {Data: []byte("index page")},
 		"asset.txt":  {Data: []byte("asset content")},
-	})
+	}))
 	for _, prefix := range []string{"/", "//", "///"} {
 		for _, tt := range []struct {
 			path, body string

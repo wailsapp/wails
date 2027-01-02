@@ -1,19 +1,20 @@
 package assetserver
 
 import (
-	"net/http"
+	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 )
 
-// Middleware defines a HTTP middleware that can be applied to the AssetServer.
-// The handler passed as next is the next handler in the chain. One can decide to call the next handler
-// or implement a specialized handling.
-type Middleware func(next http.Handler) http.Handler
+// AssetMiddleware defines a middleware that can be applied to the AssetServer
+// without depending on net/http.
+type AssetMiddleware func(next assethttp.Handler) assethttp.Handler
 
-// ChainMiddleware allows chaining multiple middlewares to one middleware.
-func ChainMiddleware(middleware ...Middleware) Middleware {
-	return func(h http.Handler) http.Handler {
+// ChainAssetMiddleware allows chaining multiple asset middlewares into one.
+func ChainAssetMiddleware(middleware ...AssetMiddleware) AssetMiddleware {
+	return func(h assethttp.Handler) assethttp.Handler {
 		for i := len(middleware) - 1; i >= 0; i-- {
-			h = middleware[i](h)
+			if middleware[i] != nil {
+				h = middleware[i](h)
+			}
 		}
 		return h
 	}

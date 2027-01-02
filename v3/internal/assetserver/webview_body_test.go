@@ -10,17 +10,19 @@ import (
 	"strconv"
 	"strings"
 	"testing"
+
+	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 )
 
 type bodyWebViewRequest struct {
 	*contextWebViewRequest
 	body   io.ReadCloser
-	header http.Header
+	header assethttp.Header
 }
 
-func (*bodyWebViewRequest) Method() (string, error)        { return http.MethodPost, nil }
-func (r *bodyWebViewRequest) Body() (io.ReadCloser, error) { return r.body, nil }
-func (r *bodyWebViewRequest) Header() (http.Header, error) { return r.header, nil }
+func (*bodyWebViewRequest) Method() (string, error)             { return http.MethodPost, nil }
+func (r *bodyWebViewRequest) Body() (io.ReadCloser, error)      { return r.body, nil }
+func (r *bodyWebViewRequest) Header() (assethttp.Header, error) { return r.header, nil }
 
 func TestWebViewProxyPreservesRequestBodies(t *testing.T) {
 	backend := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -56,7 +58,7 @@ func TestWebViewProxyPreservesRequestBodies(t *testing.T) {
 			response := &contextWebViewResponse{}
 			request := &bodyWebViewRequest{
 				contextWebViewRequest: &contextWebViewRequest{ctx: context.Background(), rw: response},
-				header:                make(http.Header),
+				header:                make(assethttp.Header),
 			}
 			if tt.body != "" {
 				request.body = io.NopCloser(strings.NewReader(tt.body))

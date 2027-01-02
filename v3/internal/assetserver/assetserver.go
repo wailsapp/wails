@@ -3,12 +3,12 @@ package assetserver
 import (
 	"fmt"
 	"log/slog"
-	"net"
-	"net/http"
 	"net/url"
 	"strconv"
 	"strings"
 	"time"
+
+	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 )
 
 const (
@@ -18,17 +18,17 @@ const (
 )
 
 type RuntimeHandler interface {
-	HandleRuntimeCall(w http.ResponseWriter, r *http.Request)
+	HandleRuntimeCall(w assethttp.ResponseWriter, r *assethttp.Request)
 }
 
 type service struct {
 	Route   string
-	Handler http.Handler
+	Handler assethttp.Handler
 }
 
 type AssetServer struct {
 	options  *Options
-	handler  http.Handler
+	handler  assethttp.Handler
 	services []service
 
 	assetServerWebView
@@ -44,18 +44,15 @@ func NewAssetServer(options *Options) (*AssetServer, error) {
 		options: options,
 	}
 
-	userHandler := options.Handler
-	if userHandler == nil {
-		userHandler = http.NotFoundHandler()
-	}
+	userHandler := options.resolveUserHandler()
 
-	handler := http.Handler(
-		http.HandlerFunc(
-			func(w http.ResponseWriter, r *http.Request) {
-				result.serveHTTP(w, r, userHandler)
+	handler := assethttp.Handler(
+		assethttp.HandlerFunc(
+			func(w assethttp.ResponseWriter, r *assethttp.Request) {
+				result.serveAsset(w, r, userHandler)
 			}))
 
-	if middleware := options.Middleware; middleware != nil {
+	if middleware := options.resolveMiddleware(); middleware != nil {
 		handler = middleware(handler)
 	}
 
@@ -64,7 +61,7 @@ func NewAssetServer(options *Options) (*AssetServer, error) {
 	return result, nil
 }
 
-func (a *AssetServer) ServeHTTP(rw http.ResponseWriter, req *http.Request) {
+func (a *AssetServer) ServeAsset(rw assethttp.ResponseWriter, req *assethttp.Request) {
 	debugEnabled := a.options.Logger.Enabled(req.Context(), slog.LevelDebug)
 	var start time.Time
 	if debugEnabled {
@@ -78,7 +75,7 @@ func (a *AssetServer) ServeHTTP(rw http.ResponseWriter, req *http.Request) {
 	}()
 
 	req = req.WithContext(contextWithLogger(req.Context(), a.options.Logger))
-	a.handler.ServeHTTP(wrapped, req)
+	a.handler.ServeAsset(wrapped, req)
 
 	if debugEnabled {
 		a.options.Logger.DebugContext(req.Context(),
@@ -93,10 +90,10 @@ func (a *AssetServer) ServeHTTP(rw http.ResponseWriter, req *http.Request) {
 	}
 }
 
-func (a *AssetServer) serveHTTP(rw http.ResponseWriter, req *http.Request, userHandler http.Handler) {
+func (a *AssetServer) serveAsset(rw assethttp.ResponseWriter, req *assethttp.Request, userHandler assethttp.Handler) {
 	if isWebSocket(req) {
 		// WebSockets are not supported by the AssetServer
-		rw.WriteHeader(http.StatusNotImplemented)
+		rw.WriteHeader(assethttp.StatusNotImplemented)
 		return
 	}
 
@@ -119,49 +116,49 @@ func (a *AssetServer) serveHTTP(rw http.ResponseWriter, req *http.Request, userH
 		wrapped := &fallbackResponseWriter{
 			rw:  rw,
 			req: req,
-			fallback: http.HandlerFunc(func(rw http.ResponseWriter, req *http.Request) {
+			fallback: assethttp.HandlerFunc(func(rw assethttp.ResponseWriter, req *assethttp.Request) {
 				// Set content type for default index.html
 				header.Set(HeaderContentType, "text/html; charset=utf-8")
 				blob := defaultIndexHTML(acceptLanguage)
-				if req.Method == http.MethodHead {
+				if req.Method == assethttp.MethodHead {
 					header.Set(HeaderContentLength, strconv.Itoa(len(blob)))
-					rw.WriteHeader(http.StatusOK)
+					rw.WriteHeader(assethttp.StatusOK)
 					return
 				}
 				a.writeBlob(rw, indexHTML, blob)
 			}),
 		}
-		userHandler.ServeHTTP(wrapped, req)
+		userHandler.ServeAsset(wrapped, req)
 
 	default:
 		// Check if the path matches a service route
 		for _, svc := range a.services {
 			if strings.HasPrefix(reqPath, svc.Route) {
-				svc.Handler.ServeHTTP(rw, req)
+				svc.Handler.ServeAsset(rw, req)
 				return
 			}
 		}
 
 		// Forward to the user-provided handler
-		userHandler.ServeHTTP(rw, req)
+		userHandler.ServeAsset(rw, req)
 	}
 }
 
-func (a *AssetServer) AttachServiceHandler(route string, handler http.Handler) {
-	a.services = append(a.services, service{route, http.StripPrefix(route, handler)})
+func (a *AssetServer) AttachAssetServiceHandler(route string, handler assethttp.Handler) {
+	a.services = append(a.services, service{route, assethttp.StripPrefix(route, handler)})
 }
 
-func (a *AssetServer) writeBlob(rw http.ResponseWriter, filename string, blob []byte) {
+func (a *AssetServer) writeBlob(rw assethttp.ResponseWriter, filename string, blob []byte) {
 	err := ServeFile(rw, filename, blob)
 	if err != nil {
 		a.serveError(rw, err, "Error writing file content.", "filename", filename)
 	}
 }
 
-func (a *AssetServer) serveError(rw http.ResponseWriter, err error, msg string, args ...interface{}) {
+func (a *AssetServer) serveError(rw assethttp.ResponseWriter, err error, msg string, args ...interface{}) {
 	args = append(args, "error", err)
 	a.options.Logger.Error(msg, args...)
-	rw.WriteHeader(http.StatusInternalServerError)
+	rw.WriteHeader(assethttp.StatusInternalServerError)
 }
 
 func GetStartURL(userURL string) (string, error) {
@@ -176,7 +173,7 @@ func GetStartURL(userURL string) (string, error) {
 		}
 		port := parsedURL.Port()
 		if port != "" {
-			requestBaseURL.Host = net.JoinHostPort(requestBaseURL.Hostname(), port)
+			requestBaseURL.Host = joinHostPort(requestBaseURL.Hostname(), port)
 			startURL = requestBaseURL.String()
 		}
 	}
@@ -191,4 +188,11 @@ func GetStartURL(userURL string) (string, error) {
 	}
 
 	return startURL, nil
+}
+
+func joinHostPort(host, port string) string {
+	if strings.IndexByte(host, ':') >= 0 {
+		return "[" + host + "]:" + port
+	}
+	return host + ":" + port
 }

@@ -9,6 +9,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 	"github.com/wailsapp/wails/v3/internal/assetserver/webview"
 )
 
@@ -17,18 +18,21 @@ type cancellationRequest struct {
 	response *cancellationResponse
 }
 
-func (r *cancellationRequest) Context() context.Context         { return r.ctx }
-func (r *cancellationRequest) URL() (string, error)             { return "wails://localhost/slow", nil }
-func (r *cancellationRequest) Method() (string, error)          { return http.MethodGet, nil }
-func (r *cancellationRequest) Header() (http.Header, error)     { return http.Header{}, nil }
-func (r *cancellationRequest) Body() (io.ReadCloser, error)     { return http.NoBody, nil }
-func (r *cancellationRequest) Response() webview.ResponseWriter { return r.response }
-func (r *cancellationRequest) Close() error                     { return nil }
+func (r *cancellationRequest) Context() context.Context          { return r.ctx }
+func (r *cancellationRequest) URL() (string, error)              { return "wails://localhost/slow", nil }
+func (r *cancellationRequest) Method() (string, error)           { return http.MethodGet, nil }
+func (r *cancellationRequest) Header() (assethttp.Header, error) { return assethttp.Header{}, nil }
+func (r *cancellationRequest) Body() (io.ReadCloser, error)      { return assethttp.NoBody, nil }
+func (r *cancellationRequest) Response() webview.ResponseWriter  { return r.response }
+func (r *cancellationRequest) Close() error                      { return nil }
 
-type cancellationResponse struct{ *httptest.ResponseRecorder }
+type cancellationResponse struct {
+	assethttp.ResponseWriter
+	rec *httptest.ResponseRecorder
+}
 
 func (r *cancellationResponse) Finish() error { return nil }
-func (r *cancellationResponse) Code() int     { return r.ResponseRecorder.Code }
+func (r *cancellationResponse) Code() int     { return r.rec.Code }
 
 func TestNativeAbortCancelsRunningHandler(t *testing.T) {
 	ctx, abort := context.WithCancel(context.Background())
@@ -48,7 +52,8 @@ func TestNativeAbortCancelsRunningHandler(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	request := &cancellationRequest{ctx: ctx, response: &cancellationResponse{httptest.NewRecorder()}}
+	rec := httptest.NewRecorder()
+	request := &cancellationRequest{ctx: ctx, response: &cancellationResponse{ResponseWriter: wrapHTTPResponseWriter(rec), rec: rec}}
 	go func() { defer close(finished); srv.processWebViewRequest(request) }()
 	select {
 	case <-started:

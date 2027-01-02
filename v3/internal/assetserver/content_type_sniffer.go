@@ -1,19 +1,19 @@
 package assetserver
 
 import (
-	"net/http"
+	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 )
 
 // newContentTypeSniffer creates a contentTypeSniffer that wraps the provided http.ResponseWriter.
 // The returned sniffer does not allocate a close notification channel; it will be initialized lazily by CloseNotify.
-func newContentTypeSniffer(rw http.ResponseWriter) *contentTypeSniffer {
+func newContentTypeSniffer(rw assethttp.ResponseWriter) *contentTypeSniffer {
 	return &contentTypeSniffer{
 		rw: rw,
 	}
 }
 
 type contentTypeSniffer struct {
-	rw              http.ResponseWriter
+	rw              assethttp.ResponseWriter
 	prefix          []byte
 	closeChannel    chan bool // lazily allocated only if CloseNotify is called
 	status          int
@@ -28,11 +28,11 @@ type contentTypeSniffer struct {
 }
 
 // Unwrap returns the wrapped [http.ResponseWriter] for use with [http.ResponseController].
-func (rw *contentTypeSniffer) Unwrap() http.ResponseWriter {
+func (rw *contentTypeSniffer) Unwrap() assethttp.ResponseWriter {
 	return rw.rw
 }
 
-func (rw *contentTypeSniffer) Header() http.Header {
+func (rw *contentTypeSniffer) Header() assethttp.Header {
 	return rw.rw.Header()
 }
 
@@ -42,7 +42,7 @@ func (rw *contentTypeSniffer) Write(chunk []byte) (int, error) {
 	}
 
 	if !rw.headerCommitted {
-		rw.WriteHeader(http.StatusOK)
+		rw.WriteHeader(assethttp.StatusOK)
 	}
 
 	if rw.headerWritten {
@@ -105,7 +105,7 @@ func (rw *contentTypeSniffer) sniff() {
 
 	m := rw.Header()
 	if _, hasType := m[HeaderContentType]; !hasType {
-		m.Set(HeaderContentType, http.DetectContentType(rw.prefix))
+		m.Set(HeaderContentType, assethttp.DetectContentType(rw.prefix))
 	}
 
 	rw.rw.WriteHeader(rw.status)
@@ -179,13 +179,13 @@ func (rw *contentTypeSniffer) closeClient() {
 // instead of a full one. That is the right trade: an explicit flush is the
 // caller stating that what has been written so far should be sent now.
 func (rw *contentTypeSniffer) Flush() {
-	rw.WriteHeader(http.StatusOK)
+	rw.WriteHeader(assethttp.StatusOK)
 
-	// Errors are dropped deliberately: http.Flusher cannot report one, and the
+	// Errors are dropped deliberately: Flusher cannot report one, and the
 	// same write error will surface from the next Write or from complete.
 	_, _ = rw.complete()
 
-	if f, ok := rw.rw.(http.Flusher); ok {
+	if f, ok := rw.rw.(assethttp.Flusher); ok {
 		f.Flush()
 	}
 }

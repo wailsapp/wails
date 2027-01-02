@@ -68,7 +68,7 @@ func callForMarshalTest(t *testing.T, transport *HTTPTransport, method string) *
 		t.Fatal(err)
 	}
 	recorder := httptest.NewRecorder()
-	transport.processBody(recorder, httptest.NewRequest(http.MethodPost, "/wails/runtime", nil), body)
+	transport.processBody(testAssetRW(recorder), testAssetReq(httptest.NewRequest(http.MethodPost, "/wails/runtime", nil)), body)
 	return recorder
 }
 

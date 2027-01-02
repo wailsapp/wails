@@ -2,7 +2,7 @@
 
 package webview
 
-import "net/http"
+import "github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 
 func (nopCloser) Close() error { return nil }
 
@@ -12,7 +12,7 @@ func (rw *responseWriter) Code() int {
 
 func (rw *responseWriter) Finish() error {
 	if !rw.wroteHeader {
-		rw.WriteHeader(http.StatusNotImplemented)
+		rw.WriteHeader(assethttp.StatusNotImplemented)
 	}
 
 	if rw.finished {
@@ -32,9 +32,9 @@ func (rw *responseWriter) Finish() error {
 // nothing held back here.
 func (rw *responseWriter) Flush() {}
 
-func (rw *responseWriter) Header() http.Header {
+func (rw *responseWriter) Header() assethttp.Header {
 	if rw.header == nil {
-		rw.header = http.Header{}
+		rw.header = assethttp.Header{}
 	}
 	return rw.header
 }
@@ -44,7 +44,7 @@ func (rw *responseWriter) Write(buf []byte) (int, error) {
 		return 0, errResponseFinished
 	}
 
-	rw.WriteHeader(http.StatusOK)
+	rw.WriteHeader(assethttp.StatusOK)
 	if rw.wErr != nil {
 		return 0, rw.wErr
 	}

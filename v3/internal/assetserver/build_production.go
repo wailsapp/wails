@@ -1,13 +1,14 @@
-//go:build production
+//go:build production || wails_no_nethttp
 
 package assetserver
 
 import (
 	"io/fs"
-	"net/http"
+
+	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 )
 
-func NewAssetFileServer(vfs fs.FS) http.Handler {
+func NewAssetFileServerHandler(vfs fs.FS) assethttp.Handler {
 	return newAssetFileServerFS(vfs)
 }
 

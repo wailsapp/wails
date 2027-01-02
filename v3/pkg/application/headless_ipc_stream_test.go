@@ -353,12 +353,12 @@ func TestHeadlessIPCStreamRejections(t *testing.T) {
 	steps = append(steps, s.poll("after shutdown", streamHeaderSession, "page2", streamHeaderGeneration, "2"))
 
 	rw := httptest.NewRecorder()
-	(&App{}).serveStream(rw, req(http.MethodGet, streamPathPoll))
+	(&App{}).serveStream(testAssetRW(rw), testAssetReq(req(http.MethodGet, streamPathPoll)))
 	steps = append(steps, ipcStreamReply{Step: "no stream manager", Status: rw.Code, Body: rw.Body.String()})
 
 	h.snapshot("ipc/stream_rejections", steps)
 
-	if streamRequestWindow(ipcStreamHeaders(req(http.MethodGet, streamPathPoll), []string{webViewRequestHeaderWindowId, "junk"})) != 0 {
+	if streamRequestWindow(testAssetReq(ipcStreamHeaders(req(http.MethodGet, streamPathPoll), []string{webViewRequestHeaderWindowId, "junk"}))) != 0 {
 		t.Error("unparsable window id should be ignored")
 	}
 }

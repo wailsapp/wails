@@ -7,13 +7,15 @@ import (
 	"net/http/httptest"
 	"strings"
 	"testing"
+
+	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 )
 
 func TestContentTypeSnifferReleasesConsumedPrefix(t *testing.T) {
 	for _, size := range []int{16, 1 << 20} {
 		rec := httptest.NewRecorder()
 		rec.Body = nil
-		rw := newContentTypeSniffer(rec)
+		rw := newContentTypeSniffer(wrapHTTPResponseWriter(rec))
 		if _, err := rw.Write(make([]byte, size)); err != nil {
 			t.Fatal(err)
 		}
@@ -29,7 +31,7 @@ func TestContentTypeSnifferReleasesConsumedPrefix(t *testing.T) {
 // a short chunk and then waits delivers nothing while reporting success.
 func TestContentTypeSnifferFlushReleasesShortPrefix(t *testing.T) {
 	rec := httptest.NewRecorder()
-	rw := newContentTypeSniffer(rec)
+	rw := newContentTypeSniffer(wrapHTTPResponseWriter(rec))
 
 	rw.WriteHeader(http.StatusOK) // no Content-Type set, so sniffing applies
 	if _, err := io.WriteString(rw, "data: first\n\n"); err != nil {
@@ -57,7 +59,7 @@ func TestContentTypeSnifferFlushReleasesShortPrefix(t *testing.T) {
 // straight through rather than being collected into a new prefix.
 func TestContentTypeSnifferWritesPassThroughAfterFlush(t *testing.T) {
 	rec := httptest.NewRecorder()
-	rw := newContentTypeSniffer(rec)
+	rw := newContentTypeSniffer(wrapHTTPResponseWriter(rec))
 
 	rw.WriteHeader(http.StatusOK)
 	if _, err := io.WriteString(rw, "one"); err != nil {
@@ -76,7 +78,7 @@ func TestContentTypeSnifferWritesPassThroughAfterFlush(t *testing.T) {
 // Flushing before anything is written commits the response and ends buffering.
 func TestContentTypeSnifferFlushBeforeWrite(t *testing.T) {
 	rec := httptest.NewRecorder()
-	rw := newContentTypeSniffer(rec)
+	rw := newContentTypeSniffer(wrapHTTPResponseWriter(rec))
 
 	rw.Flush()
 
@@ -100,7 +102,7 @@ func TestContentTypeSnifferFlushBeforeWrite(t *testing.T) {
 
 func TestContentTypeSnifferFlushPreservesStatus(t *testing.T) {
 	rec := httptest.NewRecorder()
-	rw := newContentTypeSniffer(rec)
+	rw := newContentTypeSniffer(wrapHTTPResponseWriter(rec))
 	rw.WriteHeader(http.StatusAccepted)
 	rw.Flush()
 	if rec.Code != http.StatusAccepted {
@@ -112,7 +114,7 @@ func TestContentTypeSnifferFlushPreservesStatus(t *testing.T) {
 // the header or duplicate the body.
 func TestContentTypeSnifferFlushWithExplicitContentType(t *testing.T) {
 	rec := httptest.NewRecorder()
-	rw := newContentTypeSniffer(rec)
+	rw := newContentTypeSniffer(wrapHTTPResponseWriter(rec))
 
 	rw.Header().Set(HeaderContentType, "text/event-stream")
 	rw.WriteHeader(http.StatusOK)
@@ -133,7 +135,7 @@ func TestContentTypeSnifferFlushWithExplicitContentType(t *testing.T) {
 // have accumulated the sniffer completes on its own.
 func TestContentTypeSnifferFullPrefixStillCompletesWithoutFlush(t *testing.T) {
 	rec := httptest.NewRecorder()
-	rw := newContentTypeSniffer(rec)
+	rw := newContentTypeSniffer(wrapHTTPResponseWriter(rec))
 
 	body := strings.Repeat("a", 600)
 	rw.WriteHeader(http.StatusOK)
@@ -152,14 +154,14 @@ func TestContentTypeSnifferFullPrefixStillCompletesWithoutFlush(t *testing.T) {
 // http.ResponseController must find the sniffer's Flush and report success.
 func TestContentTypeSnifferSupportsResponseController(t *testing.T) {
 	rec := httptest.NewRecorder()
-	rw := newContentTypeSniffer(rec)
+	rw := newContentTypeSniffer(wrapHTTPResponseWriter(rec))
 
 	rw.WriteHeader(http.StatusOK)
 	if _, err := io.WriteString(rw, "chunk"); err != nil {
 		t.Fatalf("write: %v", err)
 	}
 
-	if err := http.NewResponseController(rw).Flush(); err != nil {
+	if err := http.NewResponseController(wrapAssetResponseWriter(rw)).Flush(); err != nil {
 		t.Fatalf("ResponseController.Flush: %v", err)
 	}
 	if got := rec.Body.String(); got != "chunk" {
@@ -170,7 +172,7 @@ func TestContentTypeSnifferSupportsResponseController(t *testing.T) {
 // failingWriter fails the nth write (1-based) and succeeds otherwise, so a
 // test can target exactly the write that Flush triggers.
 type failingWriter struct {
-	http.ResponseWriter
+	assethttp.ResponseWriter
 	failOn int
 	writes int
 }
@@ -189,7 +191,7 @@ func (w *failingWriter) Flush() {}
 // must be remembered and surfaced from the next Write. The unwritten prefix
 // must also survive rather than being silently dropped.
 func TestContentTypeSnifferFlushWriteFailureIsSurfacedLater(t *testing.T) {
-	fw := &failingWriter{ResponseWriter: httptest.NewRecorder(), failOn: 1}
+	fw := &failingWriter{ResponseWriter: wrapHTTPResponseWriter(httptest.NewRecorder()), failOn: 1}
 	rw := newContentTypeSniffer(fw)
 
 	rw.WriteHeader(http.StatusOK)
@@ -215,7 +217,7 @@ func TestContentTypeSnifferFlushWriteFailureIsSurfacedLater(t *testing.T) {
 // and the accompanying error must reach the caller afterwards.
 func TestContentTypeSnifferShortWriteKeepsRemainder(t *testing.T) {
 	rec := httptest.NewRecorder()
-	sw := &shortWriter{ResponseWriter: rec, limit: 3}
+	sw := &shortWriter{ResponseWriter: wrapHTTPResponseWriter(rec), limit: 3}
 	rw := newContentTypeSniffer(sw)
 
 	rw.WriteHeader(http.StatusOK)
@@ -239,7 +241,7 @@ func TestContentTypeSnifferShortWriteKeepsRemainder(t *testing.T) {
 // non-nil error whenever fewer bytes are accepted than were offered, so it
 // reports io.ErrShortWrite rather than a bare short count.
 type shortWriter struct {
-	http.ResponseWriter
+	assethttp.ResponseWriter
 	limit int
 }
 

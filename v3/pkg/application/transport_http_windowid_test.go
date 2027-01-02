@@ -16,7 +16,7 @@ func TestHTTPTransportRuntimeRejectsOutOfRangeWindowID(t *testing.T) {
 			req := httptest.NewRequest(http.MethodPost, "/wails/runtime", strings.NewReader(`{"object":0,"method":0}`))
 			req.Header.Set(webViewRequestHeaderWindowId, id)
 			rec := httptest.NewRecorder()
-			NewHTTPTransport().handleRuntimeRequest(rec, req)
+			NewHTTPTransport().handleRuntimeRequest(testAssetRW(rec), testAssetReq(req))
 			if rec.Code != http.StatusUnprocessableEntity {
 				t.Fatalf("status = %d, want 422: %s", rec.Code, rec.Body.String())
 			}

@@ -2,8 +2,8 @@ package webview
 
 import (
 	"context"
+	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 	"io"
-	"net/http"
 	"runtime"
 	"sync"
 	"sync/atomic"
@@ -128,24 +128,24 @@ func requestContext(r Request) context.Context {
 	return ctx
 }
 
-func (*finalizerTestRequest) URL() (string, error)         { return "wails://localhost/test", nil }
-func (*finalizerTestRequest) Method() (string, error)      { return http.MethodGet, nil }
-func (*finalizerTestRequest) Header() (http.Header, error) { return http.Header{}, nil }
-func (*finalizerTestRequest) Body() (io.ReadCloser, error) { return http.NoBody, nil }
-func (*finalizerTestRequest) Response() ResponseWriter     { return &finalizerTestResponse{} }
-func (r *finalizerTestRequest) Close() error               { r.closeCount.Add(1); return nil }
+func (*finalizerTestRequest) URL() (string, error)              { return "wails://localhost/test", nil }
+func (*finalizerTestRequest) Method() (string, error)           { return assethttp.MethodGet, nil }
+func (*finalizerTestRequest) Header() (assethttp.Header, error) { return assethttp.Header{}, nil }
+func (*finalizerTestRequest) Body() (io.ReadCloser, error)      { return assethttp.NoBody, nil }
+func (*finalizerTestRequest) Response() ResponseWriter          { return &finalizerTestResponse{} }
+func (r *finalizerTestRequest) Close() error                    { r.closeCount.Add(1); return nil }
 
 type finalizerTestResponse struct {
-	header http.Header
+	header assethttp.Header
 }
 
-func (r *finalizerTestResponse) Header() http.Header {
+func (r *finalizerTestResponse) Header() assethttp.Header {
 	if r.header == nil {
-		r.header = make(http.Header)
+		r.header = make(assethttp.Header)
 	}
 	return r.header
 }
 func (*finalizerTestResponse) Write(p []byte) (int, error) { return len(p), nil }
 func (*finalizerTestResponse) WriteHeader(int)             {}
 func (*finalizerTestResponse) Finish() error               { return nil }
-func (*finalizerTestResponse) Code() int                   { return http.StatusOK }
+func (*finalizerTestResponse) Code() int                   { return assethttp.StatusOK }

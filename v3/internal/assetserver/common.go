@@ -3,9 +3,10 @@ package assetserver
 import (
 	"context"
 	"log/slog"
-	"net/http"
 	"strconv"
 	"strings"
+
+	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 )
 
 const (
@@ -31,7 +32,7 @@ var assetServerLoggerKey assetServerLogger
 // MIME type from the filename and blob and sets the Content-Type header. It then writes
 // the 200 status and the blob body to the response, returning any error encountered while
 // writing the body.
-func ServeFile(rw http.ResponseWriter, filename string, blob []byte) error {
+func ServeFile(rw assethttp.ResponseWriter, filename string, blob []byte) error {
 	header := rw.Header()
 	header.Set(HeaderContentLength, strconv.Itoa(len(blob)))
 	if mimeType := header.Get(HeaderContentType); mimeType == "" {
@@ -39,12 +40,12 @@ func ServeFile(rw http.ResponseWriter, filename string, blob []byte) error {
 		header.Set(HeaderContentType, mimeType)
 	}
 
-	rw.WriteHeader(http.StatusOK)
+	rw.WriteHeader(assethttp.StatusOK)
 	_, err := rw.Write(blob)
 	return err
 }
 
-func isWebSocket(req *http.Request) bool {
+func isWebSocket(req *assethttp.Request) bool {
 	upgrade := req.Header.Get(HeaderUpgrade)
 	return strings.EqualFold(upgrade, "websocket")
 }

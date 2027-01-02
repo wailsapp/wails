@@ -1,4 +1,4 @@
-//go:build !production
+//go:build !production && !wails_no_nethttp
 
 package assetserver
 
@@ -12,6 +12,8 @@ import (
 	"os"
 	"strings"
 	"time"
+
+	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 )
 
 // devProxyMaxIdleConnsPerHost is the idle connection pool the dev proxy keeps to the frontend
@@ -105,7 +107,7 @@ func isConnectionError(err error) bool {
 		strings.Contains(errStr, "connectex")
 }
 
-func NewAssetFileServer(vfs fs.FS) http.Handler {
+func NewAssetFileServerHandler(vfs fs.FS) assethttp.Handler {
 	devServerURL := GetDevServerURL()
 	if devServerURL == "" {
 		return newAssetFileServerFS(vfs)
@@ -113,10 +115,10 @@ func NewAssetFileServer(vfs fs.FS) http.Handler {
 
 	parsedURL, err := url.Parse(devServerURL)
 	if err != nil {
-		return http.HandlerFunc(
-			func(rw http.ResponseWriter, req *http.Request) {
+		return assethttp.HandlerFunc(
+			func(rw assethttp.ResponseWriter, req *assethttp.Request) {
 				logError(req.Context(), "[ExternalAssetHandler] Invalid FRONTEND_DEVSERVER_URL. Should be valid URL", "error", err.Error())
-				http.Error(rw, err.Error(), http.StatusInternalServerError)
+				assethttp.Error(rw, err.Error(), assethttp.StatusInternalServerError)
 			})
 
 	}
@@ -154,7 +156,7 @@ func NewAssetFileServer(vfs fs.FS) http.Handler {
 		rw.WriteHeader(http.StatusBadGateway)
 	}
 
-	return proxy
+	return FromHTTPHandler(proxy)
 }
 
 func GetDevServerURL() string {

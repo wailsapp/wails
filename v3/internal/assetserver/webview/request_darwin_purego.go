@@ -25,8 +25,8 @@ package webview
 
 import (
 	"bytes"
+	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 	"io"
-	"net/http"
 	"runtime"
 	"sync"
 	"unsafe"
@@ -215,7 +215,7 @@ var _ Request = &request{}
 type request struct {
 	task unsafe.Pointer
 
-	header http.Header
+	header assethttp.Header
 	body   io.ReadCloser
 	rw     *responseWriter
 
@@ -265,12 +265,12 @@ func (r *request) Method() (string, error) {
 	return method, nil
 }
 
-func (r *request) Header() (http.Header, error) {
+func (r *request) Header() (assethttp.Header, error) {
 	if r.header != nil {
 		return r.header, nil
 	}
 
-	header := http.Header{}
+	header := assethttp.Header{}
 	withAutoreleasePool(func() {
 		req := r.nsurlRequest()
 		if req == 0 {
@@ -320,7 +320,7 @@ func (r *request) Body() (io.ReadCloser, error) {
 				copy(buf, unsafe.Slice((*byte)(unsafe.Pointer(ptr)), length))
 				r.body = io.NopCloser(bytes.NewReader(buf))
 			} else {
-				r.body = http.NoBody
+				r.body = assethttp.NoBody
 			}
 			return
 		}

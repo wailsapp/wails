@@ -4,15 +4,17 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"testing"
+
+	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 )
 
 func TestFallbackResponseWriterFlushCommitsHeaders(t *testing.T) {
 	recorder := httptest.NewRecorder()
 	fallbackCalled := false
 	writer := &fallbackResponseWriter{
-		rw:  recorder,
-		req: httptest.NewRequest(http.MethodGet, "/", nil),
-		fallback: http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		rw:  wrapHTTPResponseWriter(recorder),
+		req: fromHTTPRequest(httptest.NewRequest(http.MethodGet, "/", nil)),
+		fallback: assethttp.HandlerFunc(func(w assethttp.ResponseWriter, r *assethttp.Request) {
 			fallbackCalled = true
 		}),
 	}
@@ -31,11 +33,11 @@ func TestFallbackResponseWriterFlushCommitsHeaders(t *testing.T) {
 func TestFallbackResponseWriterFlushPreservesFallback(t *testing.T) {
 	recorder := httptest.NewRecorder()
 	writer := &fallbackResponseWriter{
-		rw:  recorder,
-		req: httptest.NewRequest(http.MethodGet, "/", nil),
-		fallback: http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		rw:  wrapHTTPResponseWriter(recorder),
+		req: fromHTTPRequest(httptest.NewRequest(http.MethodGet, "/", nil)),
+		fallback: assethttp.HandlerFunc(func(w assethttp.ResponseWriter, r *assethttp.Request) {
 			w.Header().Set("X-Source", "fallback")
-			w.WriteHeader(http.StatusAccepted)
+			w.WriteHeader(assethttp.StatusAccepted)
 		}),
 	}
 	writer.Header().Set("X-Source", "main")
@@ -55,11 +57,11 @@ func TestFallbackResponseWriterHeaderDeletions(t *testing.T) {
 			recorder.Header().Set("X-Keep", "preserved")
 			fallbackCalled := false
 			writer := &fallbackResponseWriter{
-				rw:  recorder,
-				req: httptest.NewRequest(http.MethodGet, "/", nil),
-				fallback: http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				rw:  wrapHTTPResponseWriter(recorder),
+				req: fromHTTPRequest(httptest.NewRequest(http.MethodGet, "/", nil)),
+				fallback: assethttp.HandlerFunc(func(w assethttp.ResponseWriter, r *assethttp.Request) {
 					fallbackCalled = true
-					w.WriteHeader(http.StatusOK)
+					w.WriteHeader(assethttp.StatusOK)
 				}),
 			}
 			writer.Header().Del("X-Remove")

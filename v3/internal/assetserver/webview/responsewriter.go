@@ -2,7 +2,7 @@ package webview
 
 import (
 	"errors"
-	"net/http"
+	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 )
 
 const (
@@ -18,7 +18,7 @@ var (
 // A ResponseWriter interface is used by an HTTP handler to
 // construct an HTTP response for the WebView.
 type ResponseWriter interface {
-	http.ResponseWriter
+	assethttp.ResponseWriter
 
 	// Finish the response and flush all data. A Finish after the request has already been finished has no effect.
 	Finish() error

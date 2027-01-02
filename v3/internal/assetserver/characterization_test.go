@@ -14,13 +14,14 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 	"github.com/wailsapp/wails/v3/internal/assetserver/webview"
 )
 
 // scriptedRequest is a webview.Request whose accessors can each be made to fail.
 type scriptedRequest struct {
 	uri, method string
-	header      http.Header
+	header      assethttp.Header
 	body        io.ReadCloser
 	fail        string
 	response    *scriptedResponse
@@ -28,12 +29,14 @@ type scriptedRequest struct {
 }
 
 type scriptedResponse struct {
-	*httptest.ResponseRecorder
+	assethttp.ResponseWriter
+	rec       *httptest.ResponseRecorder
 	finishErr error
 }
 
 func (r *scriptedResponse) Finish() error { return r.finishErr }
-func (r *scriptedResponse) Code() int     { return r.ResponseRecorder.Code }
+func (r *scriptedResponse) Code() int     { return r.rec.Code }
+func (r *scriptedResponse) Flush()        { r.rec.Flush() }
 
 func (r *scriptedRequest) err(name string) error {
 	if r.fail == name {
@@ -41,19 +44,20 @@ func (r *scriptedRequest) err(name string) error {
 	}
 	return nil
 }
-func (r *scriptedRequest) URL() (string, error)             { return r.uri, r.err("url") }
-func (r *scriptedRequest) Method() (string, error)          { return r.method, r.err("method") }
-func (r *scriptedRequest) Header() (http.Header, error)     { return r.header, r.err("header") }
-func (r *scriptedRequest) Body() (io.ReadCloser, error)     { return r.body, r.err("body") }
-func (r *scriptedRequest) Response() webview.ResponseWriter { return r.response }
+func (r *scriptedRequest) URL() (string, error)              { return r.uri, r.err("url") }
+func (r *scriptedRequest) Method() (string, error)           { return r.method, r.err("method") }
+func (r *scriptedRequest) Header() (assethttp.Header, error) { return r.header, r.err("header") }
+func (r *scriptedRequest) Body() (io.ReadCloser, error)      { return r.body, r.err("body") }
+func (r *scriptedRequest) Response() webview.ResponseWriter  { return r.response }
 func (r *scriptedRequest) Close() error {
 	defer close(r.closed)
 	return r.err("close")
 }
 
 func scripted(uri string) *scriptedRequest {
-	return &scriptedRequest{uri: uri, method: http.MethodGet, header: http.Header{}, closed: make(chan struct{}),
-		response: &scriptedResponse{ResponseRecorder: httptest.NewRecorder()}}
+	rec := httptest.NewRecorder()
+	return &scriptedRequest{uri: uri, method: http.MethodGet, header: assethttp.Header{}, closed: make(chan struct{}),
+		response: &scriptedResponse{ResponseWriter: wrapHTTPResponseWriter(rec), rec: rec}}
 }
 
 func TestWebViewRequestTranslationSnapshot(t *testing.T) {
@@ -106,7 +110,7 @@ func TestWebViewRequestTranslationSnapshot(t *testing.T) {
 		tc.alter(request)
 		server.processWebViewRequest(request)
 		<-request.closed
-		body := request.response.Body.String()
+		body := request.response.rec.Body.String()
 		if strings.Contains(body, "parse ") {
 			body = body[:strings.Index(body, "parse ")] + "parse ...\n"
 		}
@@ -145,21 +149,22 @@ func stableLog(log string) string {
 
 func TestCancelledResponseWriterDiscards(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())
-	response := &scriptedResponse{ResponseRecorder: httptest.NewRecorder(), finishErr: errors.New("x")}
+	rec := httptest.NewRecorder()
+	response := &scriptedResponse{ResponseWriter: wrapHTTPResponseWriter(rec), rec: rec, finishErr: errors.New("x")}
 	writer := &requestContextResponseWriter{ResponseWriter: response, ctx: ctx}
 	writer.Flush()
-	assert.True(t, response.Flushed)
+	assert.True(t, rec.Flushed)
 	assert.Error(t, writer.Finish())
 	cancel()
-	response.Flushed = false
+	rec.Flushed = false
 	writer.WriteHeader(418)
 	n, err := writer.Write([]byte("abc"))
 	writer.Flush()
 	assert.Equal(t, 3, n)
 	assert.NoError(t, err)
 	assert.NoError(t, writer.Finish())
-	assert.False(t, response.Flushed)
-	assert.Zero(t, response.Body.Len())
+	assert.False(t, rec.Flushed)
+	assert.Zero(t, rec.Body.Len())
 	assert.Equal(t, 200, response.Code())
 }
 
@@ -172,7 +177,7 @@ func TestFileServerSnapshot(t *testing.T) {
 		"dist/blob":           {Data: []byte("\x89PNG\r\n\x1a\n")},
 		"dist/unknown.zzz":    {Data: []byte("plain words")},
 	}
-	handler := newAssetFileServerFS(assets)
+	handler := ToHTTPHandler(newAssetFileServerFS(assets))
 	var out strings.Builder
 	for _, path := range []string{"/", "/index.html", "/page", "/page.html", "/sub/", "/sub", "/empty/", "/page.html/", "/blob", "/unknown.zzz", "/missing", "/missing.js"} {
 		for _, method := range []string{http.MethodGet, http.MethodHead} {
@@ -182,7 +187,7 @@ func TestFileServerSnapshot(t *testing.T) {
 		}
 	}
 	rec := httptest.NewRecorder()
-	newAssetFileServerFS(fstest.MapFS{}).ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/", nil))
+	ToHTTPHandler(newAssetFileServerFS(fstest.MapFS{})).ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/", nil))
 	fmt.Fprintf(&out, "no index => %d %q\n", rec.Code, rec.Body.String())
 	assertGolden(t, "file-server.txt", out.String())
 }

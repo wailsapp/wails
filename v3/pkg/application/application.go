@@ -7,7 +7,6 @@ import (
 	"fmt"
 	"io"
 	"log/slog"
-	"net/http"
 	"os"
 	"runtime"
 	"slices"
@@ -18,6 +17,7 @@ import (
 	"time"
 
 	"github.com/wailsapp/wails/v3/internal/assetserver"
+	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 	"github.com/wailsapp/wails/v3/internal/assetserver/webview"
 	"github.com/wailsapp/wails/v3/internal/capabilities"
 	"github.com/wailsapp/wails/v3/pkg/updater"
@@ -30,11 +30,6 @@ import (
 var alphaAssets embed.FS
 
 var globalApplication *App
-
-// AlphaAssets is the default assets for the alpha application
-var AlphaAssets = AssetOptions{
-	Handler: BundledAssetFileServer(alphaAssets),
-}
 
 type EventListener struct {
 	callback func(app *ApplicationEvent)
@@ -113,15 +108,15 @@ func New(appOptions Options) *App {
 		})
 	}
 
-	middlewares := []assetserver.Middleware{
-		func(next http.Handler) http.Handler {
-			if m := appOptions.Assets.Middleware; m != nil {
+	middlewares := []assetserver.AssetMiddleware{
+		func(next assethttp.Handler) assethttp.Handler {
+			if m := appOptions.Assets.resolveMiddleware(); m != nil {
 				return m(next)
 			}
 			return next
 		},
-		func(next http.Handler) http.Handler {
-			return http.HandlerFunc(func(rw http.ResponseWriter, req *http.Request) {
+		func(next assethttp.Handler) assethttp.Handler {
+			return assethttp.HandlerFunc(func(rw assethttp.ResponseWriter, req *assethttp.Request) {
 				path := req.URL.Path
 				// Oversized events are parked host-side and fetched here rather
 				// than being spliced into an evaluateJavaScript source string.
@@ -154,22 +149,22 @@ func New(appOptions Options) *App {
 				case "/wails/custom.js":
 					// custom.js is only served in server mode.
 					// Return 404 so the runtime's loadOptionalScript skips it.
-					http.NotFound(rw, req)
+					assethttp.NotFound(rw, req)
 				default:
-					next.ServeHTTP(rw, req)
+					next.ServeAsset(rw, req)
 				}
 			})
 		},
 	}
 
-	if handler, ok := transport.(TransportHTTPHandler); ok {
-		middlewares = append(middlewares, handler.Handler())
+	if mw := transportAssetMiddleware(transport); mw != nil {
+		middlewares = append(middlewares, mw)
 	}
 
 	opts := &assetserver.Options{
-		Handler:    appOptions.Assets.Handler,
-		Middleware: assetserver.ChainMiddleware(middlewares...),
-		Logger:     result.Logger,
+		AssetHandler:    appOptions.Assets.resolveHandler(),
+		AssetMiddleware: assetserver.ChainAssetMiddleware(middlewares...),
+		Logger:          result.Logger,
 	}
 
 	if appOptions.Assets.DisableLogging {
@@ -185,11 +180,9 @@ func New(appOptions Options) *App {
 	result.assets.LogDetails()
 
 	// If transport implements AssetServerTransport, configure it to serve assets
-	if assetTransport, ok := transport.(AssetServerTransport); ok {
-		err := assetTransport.ServeAssets(srv)
-		if err != nil {
-			result.fatal("failed to configure transport for serving assets: %w", err)
-		}
+	if configured, err := configureAssetServerTransport(transport, srv); err != nil {
+		result.fatal("failed to configure transport for serving assets: %w", err)
+	} else if configured {
 		result.debug("Transport configured to serve assets")
 	}
 
@@ -320,16 +313,16 @@ var _ webview.Request = &webViewAssetRequest{}
 // serveEventPayload delivers an oversized event body that was parked by
 // DispatchWailsEvent. Payloads are one-shot and bound to the window they were
 // dispatched to, so a stale or cross-window id simply 404s.
-func (a *App) serveEventPayload(rw http.ResponseWriter, req *http.Request) {
+func (a *App) serveEventPayload(rw assethttp.ResponseWriter, req *assethttp.Request) {
 	if a.eventPayloads == nil {
-		http.NotFound(rw, req)
+		assethttp.NotFound(rw, req)
 		return
 	}
 
 	// Read-only endpoint; anything else is not something we serve.
-	if req.Method != http.MethodGet && req.Method != http.MethodHead {
+	if req.Method != assethttp.MethodGet && req.Method != assethttp.MethodHead {
 		rw.Header().Set("Allow", "GET, HEAD")
-		http.Error(rw, "method not allowed", http.StatusMethodNotAllowed)
+		assethttp.Error(rw, "method not allowed", assethttp.StatusMethodNotAllowed)
 		return
 	}
 
@@ -337,7 +330,7 @@ func (a *App) serveEventPayload(rw http.ResponseWriter, req *http.Request) {
 	// junk requests from doing map work on arbitrarily long keys.
 	id := strings.TrimPrefix(req.URL.Path, eventPayloadPath)
 	if len(id) != eventPayloadIDLen || !isHexString(id) {
-		http.NotFound(rw, req)
+		assethttp.NotFound(rw, req)
 		return
 	}
 
@@ -352,7 +345,7 @@ func (a *App) serveEventPayload(rw http.ResponseWriter, req *http.Request) {
 
 	data, ok := a.eventPayloads.take(id, windowID)
 	if !ok {
-		http.NotFound(rw, req)
+		assethttp.NotFound(rw, req)
 		return
 	}
 
@@ -394,7 +387,7 @@ func (r *webViewAssetRequest) Context() context.Context {
 	return nil
 }
 
-func (r *webViewAssetRequest) Header() (http.Header, error) {
+func (r *webViewAssetRequest) Header() (assethttp.Header, error) {
 	h, err := r.Request.Header()
 	if err != nil {
 		return nil, err
@@ -851,20 +844,9 @@ func (a *App) startupService(service Service) error {
 	}
 
 	if service.options.Route != "" {
-		handler, ok := service.Instance().(http.Handler)
-		if !ok {
-			handler = http.HandlerFunc(func(rw http.ResponseWriter, req *http.Request) {
-				http.Error(
-					rw,
-					fmt.Sprintf(
-						"Service '%s' does not handle HTTP requests",
-						getServiceName(service),
-					),
-					http.StatusServiceUnavailable,
-				)
-			})
+		if err := attachServiceRouteHandler(a, service); err != nil {
+			return err
 		}
-		a.assets.AttachServiceHandler(service.options.Route, handler)
 	}
 
 	if s, ok := service.instance.(ServiceStartup); ok {

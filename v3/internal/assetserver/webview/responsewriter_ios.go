@@ -69,7 +69,7 @@ static bool URLSchemeTaskDidReceiveResponse(void *wkUrlSchemeTask, int statusCod
 import "C"
 
 import (
-	"net/http"
+	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 	"unsafe"
 
 	"encoding/json"
@@ -80,16 +80,16 @@ var _ ResponseWriter = &responseWriter{}
 type responseWriter struct {
 	r *request
 
-	header      http.Header
+	header      assethttp.Header
 	wroteHeader bool
 	code        int
 
 	finished bool
 }
 
-func (rw *responseWriter) Header() http.Header {
+func (rw *responseWriter) Header() assethttp.Header {
 	if rw.header == nil {
-		rw.header = http.Header{}
+		rw.header = assethttp.Header{}
 	}
 	return rw.header
 }
@@ -99,7 +99,7 @@ func (rw *responseWriter) Write(buf []byte) (int, error) {
 		return 0, errResponseFinished
 	}
 
-	rw.WriteHeader(http.StatusOK)
+	rw.WriteHeader(assethttp.StatusOK)
 
 	var content unsafe.Pointer
 	var contentLen int
@@ -149,7 +149,7 @@ func (rw *responseWriter) WriteHeader(code int) {
 
 func (rw *responseWriter) Finish() error {
 	if !rw.wroteHeader {
-		rw.WriteHeader(http.StatusNotImplemented)
+		rw.WriteHeader(assethttp.StatusNotImplemented)
 	}
 
 	if rw.finished {

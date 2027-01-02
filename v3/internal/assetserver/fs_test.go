@@ -55,7 +55,7 @@ func TestAssetFileServerIgnoresIndexLookalikes(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			recorder := httptest.NewRecorder()
-			newAssetFileServerFS(tt.assets).ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, "/", nil))
+			ToHTTPHandler(newAssetFileServerFS(tt.assets)).ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, "/", nil))
 			if recorder.Code != http.StatusOK || recorder.Body.String() != "real index" {
 				t.Errorf("response = %d %q, want 200 and real index", recorder.Code, recorder.Body.String())
 			}

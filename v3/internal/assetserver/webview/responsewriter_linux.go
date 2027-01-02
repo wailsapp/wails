@@ -21,8 +21,8 @@ static GQuark webview_asset_error_quark(void) {
 import "C"
 import (
 	"fmt"
+	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 	"io"
-	"net/http"
 	"os"
 	"strconv"
 	"syscall"
@@ -32,7 +32,7 @@ import (
 type responseWriter struct {
 	req *C.WebKitURISchemeRequest
 
-	header      http.Header
+	header      assethttp.Header
 	wroteHeader bool
 	finished    bool
 	code        int
@@ -57,7 +57,7 @@ func (rw *responseWriter) WriteHeader(code int) {
 
 	rFD, w, err := pipe()
 	if err != nil {
-		rw.finishWithError(http.StatusInternalServerError, fmt.Errorf("unable to open pipe: %s", err))
+		rw.finishWithError(assethttp.StatusInternalServerError, fmt.Errorf("unable to open pipe: %s", err))
 		return
 	}
 	rw.w = w
@@ -66,7 +66,7 @@ func (rw *responseWriter) WriteHeader(code int) {
 	// GUnixInputStream and completes the request on the GTK main thread; the
 	// stream is created and released there too. See webkit_linux.go and #5631.
 	if err := webkit_uri_scheme_request_finish(rw.req, code, rw.Header(), rFD, contentLength); err != nil {
-		rw.finishWithError(http.StatusInternalServerError, fmt.Errorf("unable to finish request: %s", err))
+		rw.finishWithError(assethttp.StatusInternalServerError, fmt.Errorf("unable to finish request: %s", err))
 		return
 	}
 }

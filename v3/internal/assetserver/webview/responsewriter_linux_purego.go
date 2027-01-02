@@ -6,8 +6,8 @@ package webview
 
 import (
 	"fmt"
+	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 	"io"
-	"net/http"
 	"os"
 	"strconv"
 	"sync"
@@ -35,7 +35,7 @@ func webviewAssetErrorQuark() uint32 {
 type responseWriter struct {
 	req uintptr
 
-	header      http.Header
+	header      assethttp.Header
 	wroteHeader bool
 	finished    bool
 	code        int
@@ -60,7 +60,7 @@ func (rw *responseWriter) WriteHeader(code int) {
 
 	rFD, w, err := pipe()
 	if err != nil {
-		rw.finishWithError(http.StatusInternalServerError, fmt.Errorf("unable to open pipe: %s", err))
+		rw.finishWithError(assethttp.StatusInternalServerError, fmt.Errorf("unable to open pipe: %s", err))
 		return
 	}
 	rw.w = w
@@ -70,7 +70,7 @@ func (rw *responseWriter) WriteHeader(code int) {
 	// stream is created and released there too. See webkit_linux_purego.go and
 	// #5631.
 	if err := webkitURISchemeRequestFinish(rw.req, code, rw.Header(), rFD, contentLength); err != nil {
-		rw.finishWithError(http.StatusInternalServerError, fmt.Errorf("unable to finish request: %s", err))
+		rw.finishWithError(assethttp.StatusInternalServerError, fmt.Errorf("unable to finish request: %s", err))
 		return
 	}
 }

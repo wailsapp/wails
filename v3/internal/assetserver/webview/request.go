@@ -1,14 +1,14 @@
 package webview
 
 import (
+	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 	"io"
-	"net/http"
 )
 
 type Request interface {
 	URL() (string, error)
 	Method() (string, error)
-	Header() (http.Header, error)
+	Header() (assethttp.Header, error)
 	Body() (io.ReadCloser, error)
 
 	Response() ResponseWriter

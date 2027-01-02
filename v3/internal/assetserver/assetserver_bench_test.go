@@ -163,7 +163,7 @@ func BenchmarkContentTypeSniffer(b *testing.B) {
 		data := []byte("Hello, World!")
 		for b.Loop() {
 			rr := httptest.NewRecorder()
-			sniffer := newContentTypeSniffer(rr)
+			sniffer := newContentTypeSniffer(wrapHTTPResponseWriter(rr))
 			_, _ = sniffer.Write(data)
 			_, _ = sniffer.complete()
 		}
@@ -173,7 +173,7 @@ func BenchmarkContentTypeSniffer(b *testing.B) {
 		data := []byte("<!DOCTYPE html><html><head><title>Test</title></head><body><h1>Hello</h1></body></html>")
 		for b.Loop() {
 			rr := httptest.NewRecorder()
-			sniffer := newContentTypeSniffer(rr)
+			sniffer := newContentTypeSniffer(wrapHTTPResponseWriter(rr))
 			_, _ = sniffer.Write(data)
 			_, _ = sniffer.complete()
 		}
@@ -186,7 +186,7 @@ func BenchmarkContentTypeSniffer(b *testing.B) {
 		}
 		for b.Loop() {
 			rr := httptest.NewRecorder()
-			sniffer := newContentTypeSniffer(rr)
+			sniffer := newContentTypeSniffer(wrapHTTPResponseWriter(rr))
 			_, _ = sniffer.Write(data)
 			_, _ = sniffer.complete()
 		}

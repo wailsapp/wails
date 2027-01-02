@@ -6,6 +6,7 @@ import (
 	"strconv"
 	"testing"
 
+	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 	"github.com/wailsapp/wails/v3/internal/assetserver/bundledassets"
 )
 
@@ -25,7 +26,7 @@ func TestBundledRuntimeHEAD(t *testing.T) {
 }
 
 func TestBundledAssetServerRoutes(t *testing.T) {
-	server := &BundledAssetServer{handler: http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+	server := &BundledAssetServer{handler: assethttp.HandlerFunc(func(w assethttp.ResponseWriter, r *assethttp.Request) {
 		_, _ = w.Write([]byte("application:" + r.URL.Path))
 	})}
 	for _, tt := range []struct {
