@@ -11,3 +11,4 @@ func (unsupportedAutostart) disable() error                 { return ErrAutostar
 func (unsupportedAutostart) status() (AutostartStatus, error) {
 	return AutostartStatus{}, ErrAutostartNotSupported
 }
+func (unsupportedAutostart) launchedAtLogin() bool { return false }

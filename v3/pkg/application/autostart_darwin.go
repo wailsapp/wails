@@ -9,24 +9,46 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"regexp"
 	"strconv"
 	"strings"
+	"sync"
 
+	"github.com/wailsapp/wails/v3/pkg/events"
 	"github.com/wailsapp/wails/v3/pkg/mac"
 )
 
 type darwinAutostart struct {
-	app *App
+	app             *App
+	fromLaunchAgent bool
 }
 
 func newAutostartImpl(app *App) autostartImpl {
-	return &darwinAutostart{app: app}
+	// Cleared so child processes don't inherit it.
+	a := &darwinAutostart{app: app, fromLaunchAgent: os.Getenv(launchedAtLoginEnv) == "1"}
+	_ = os.Unsetenv(launchedAtLoginEnv)
+	app.Event.OnApplicationEvent(events.Common.ApplicationStarted, func(*ApplicationEvent) { a.syncRelaunchOnLogin() })
+	return a
+}
+
+// launchedAtLoginEnv is set by the LaunchAgent plist so a launchd login launch
+// can be told apart from the user opening the app.
+const launchedAtLoginEnv = "WAILS_LAUNCHED_AT_LOGIN"
+
+func (a *darwinAutostart) launchedAtLogin() bool {
+	return a.fromLaunchAgent || launchedAsLoginItem()
 }
 
 // strategy picks SMAppService when running from a bundled .app on macOS 13+,
 // otherwise the LaunchAgent plist path. Both paths support unbundled binaries
 // (LaunchAgent path) so xbar-style scripts in development still work.
 func (a *darwinAutostart) strategy() AutostartStrategy {
+	return detectAutostartStrategy()
+}
+
+// detectAutostartStrategy, appSandboxed and the smAppService*Fn hooks are
+// variables so tests can exercise the SMAppService branches outside a bundle.
+var detectAutostartStrategy = func() AutostartStrategy {
 	if !runningFromAppBundle() {
 		return AutostartStrategyLaunchAgent
 	}
@@ -40,36 +62,91 @@ func (a *darwinAutostart) strategy() AutostartStrategy {
 	return AutostartStrategySMAppService
 }
 
+var appSandboxed = func() bool {
+	return os.Getenv("APP_SANDBOX_CONTAINER_ID") != ""
+}
+
+var (
+	smAppServiceRegisterFn   = smAppServiceRegister
+	smAppServiceUnregisterFn = smAppServiceUnregister
+)
+
 func (a *darwinAutostart) enable(opts AutostartOptions) error {
 	if err := validateAutostartIdentifier(opts.Identifier); err != nil {
 		return err
 	}
-	switch a.strategy() {
-	case AutostartStrategySMAppService:
-		if err := smAppServiceRegister(); err == nil {
-			return nil
-		} else if !errors.Is(err, errSMAppServiceUnavailable) {
-			return fmt.Errorf("SMAppService register: %w", err)
-		}
-		fallthrough
-	default:
+	defer a.syncRelaunchOnLogin()
+	if a.strategy() != AutostartStrategySMAppService {
 		return a.enableLaunchAgent(opts)
 	}
+	// SMAppService.mainAppService cannot pass arguments, so honour them with a
+	// LaunchAgent, which a sandboxed app cannot write.
+	if len(opts.Arguments) > 0 && !appSandboxed() {
+		// Unregister before the plist lands, so a failure leaves the previous plists intact.
+		path, err := a.writeLaunchAgent(opts, unregisterSMAppService)
+		if err != nil {
+			return err
+		}
+		return a.removeLaunchAgents(path, true)
+	}
+	if len(opts.Arguments) > 0 {
+		a.app.warning("autostart: Arguments are ignored under the App Sandbox; use Autostart.LaunchedAtLogin to detect a login launch")
+	}
+	err := smAppServiceRegisterFn()
+	if errors.Is(err, errSMAppServiceUnavailable) {
+		return a.enableLaunchAgent(opts)
+	}
+	if err != nil {
+		return fmt.Errorf("SMAppService register: %w", err)
+	}
+	// Drop a LaunchAgent left by an earlier Enable with Arguments, or the app would launch twice.
+	if err := a.removeLaunchAgents("", true); err != nil {
+		return errors.Join(err, unregisterSMAppService())
+	}
+	return nil
+}
+
+// unregisterSMAppService treats "unavailable" and "not registered" as success.
+func unregisterSMAppService() error {
+	err := smAppServiceUnregisterFn()
+	if err == nil || errors.Is(err, errSMAppServiceUnavailable) || errors.Is(err, errSMAppServiceNotRegistered) {
+		return nil
+	}
+	return fmt.Errorf("SMAppService unregister: %w", err)
 }
 
 func (a *darwinAutostart) disable() error {
+	defer a.syncRelaunchOnLogin()
 	// Try both paths and merge errors — a previous version may have used
 	// the other strategy.
 	var errs []error
 	if a.strategy() == AutostartStrategySMAppService {
-		if err := smAppServiceUnregister(); err != nil && !errors.Is(err, errSMAppServiceUnavailable) && !errors.Is(err, errSMAppServiceNotRegistered) {
-			errs = append(errs, fmt.Errorf("SMAppService unregister: %w", err))
+		if err := unregisterSMAppService(); err != nil {
+			errs = append(errs, err)
 		}
 	}
-	if err := a.disableLaunchAgent(); err != nil {
+	if err := a.removeLaunchAgents("", false); err != nil {
 		errs = append(errs, err)
 	}
 	return errors.Join(errs...)
+}
+
+// relaunchOnLoginDisabled is only read and written on the main thread.
+var relaunchOnLoginDisabled bool
+
+// syncRelaunchOnLogin stops "Reopen windows" restoring the app at login while autostart
+// is registered, so only the registration launches it and LaunchedAtLogin is set.
+func (a *darwinAutostart) syncRelaunchOnLogin() {
+	if !runningFromAppBundle() {
+		return
+	}
+	a.app.dispatchOnMainThread(func() {
+		st, err := a.status()
+		if err == nil && st.Enabled != relaunchOnLoginDisabled {
+			relaunchOnLoginDisabled = st.Enabled
+			setRelaunchOnLoginDisabled(st.Enabled)
+		}
+	})
 }
 
 func (a *darwinAutostart) status() (AutostartStatus, error) {
@@ -126,16 +203,25 @@ func (a *darwinAutostart) defaultLabel() string {
 }
 
 func (a *darwinAutostart) enableLaunchAgent(opts AutostartOptions) error {
-	exe, err := resolvedExecutable()
+	path, err := a.writeLaunchAgent(opts, nil)
 	if err != nil {
 		return err
+	}
+	// A plist left under an earlier Identifier would launch the app a second time.
+	return a.removeLaunchAgents(path, true)
+}
+
+func (a *darwinAutostart) writeLaunchAgent(opts AutostartOptions, beforeRename func() error) (string, error) {
+	exe, err := resolvedExecutable()
+	if err != nil {
+		return "", err
 	}
 	dir, err := a.launchAgentsDir()
 	if err != nil {
-		return err
+		return "", err
 	}
 	if err := os.MkdirAll(dir, 0755); err != nil {
-		return fmt.Errorf("autostart: create LaunchAgents dir: %w", err)
+		return "", fmt.Errorf("autostart: create LaunchAgents dir: %w", err)
 	}
 	label := opts.Identifier
 	if label == "" {
@@ -144,48 +230,79 @@ func (a *darwinAutostart) enableLaunchAgent(opts AutostartOptions) error {
 	path := filepath.Join(dir, label+".plist")
 	body, err := launchAgentPlist(label, exe, opts.Arguments)
 	if err != nil {
-		return err
+		return "", err
 	}
-	if err := writeFileAtomic(path, body, 0644); err != nil {
-		return fmt.Errorf("autostart: write plist: %w", err)
+	if err := writeFileAtomicAfter(path, body, 0644, beforeRename); err != nil {
+		return "", fmt.Errorf("autostart: write plist: %w", err)
 	}
-	// Best-effort: activate immediately for the current GUI session.
-	_ = launchctlBootstrap(path)
-	return nil
+	// Not bootstrapped: with RunAtLoad that would start a second instance now.
+	return path, nil
 }
 
-func (a *darwinAutostart) disableLaunchAgent() error {
-	path, ok, err := a.findLaunchAgent()
+// removeLaunchAgents removes the autostart LaunchAgents except keep. Without
+// autostartOnly it also falls back to an older registration (see registeredLaunchAgents).
+func (a *darwinAutostart) removeLaunchAgents(keep string, autostartOnly bool) error {
+	var paths []string
+	var err error
+	if autostartOnly {
+		paths, _, err = a.findLaunchAgents()
+	} else {
+		paths, err = a.registeredLaunchAgents()
+	}
 	if err != nil {
 		return err
 	}
-	if !ok {
-		return nil
+	var errs []error
+	for _, path := range paths {
+		if path == keep {
+			continue
+		}
+		// Not booted out: that would SIGTERM an instance the agent launched.
+		if err := os.Remove(path); err != nil && !os.IsNotExist(err) {
+			errs = append(errs, fmt.Errorf("autostart: remove plist: %w", err))
+		}
 	}
-	_ = launchctlBootout(path)
-	if err := os.Remove(path); err != nil && !os.IsNotExist(err) {
-		return fmt.Errorf("autostart: remove plist: %w", err)
-	}
-	return nil
+	return errors.Join(errs...)
 }
 
-// findLaunchAgent looks for a plist in ~/Library/LaunchAgents whose
-// ProgramArguments first element equals the current executable.
 func (a *darwinAutostart) findLaunchAgent() (string, bool, error) {
+	paths, err := a.registeredLaunchAgents()
+	if err != nil || len(paths) == 0 {
+		return "", false, err
+	}
+	return paths[0], true, nil
+}
+
+// registeredLaunchAgents returns autostart's own plists or, if there are none, the
+// first other RunAtLoad plist for this executable, as an older custom Identifier would be.
+func (a *darwinAutostart) registeredLaunchAgents() ([]string, error) {
+	own, other, err := a.findLaunchAgents()
+	if err != nil || len(own) > 0 || len(other) == 0 {
+		return own, err
+	}
+	return other[:1], nil
+}
+
+var runAtLoadTrue = regexp.MustCompile(`<key>RunAtLoad</key>\s*<true\s*/>`)
+
+// findLaunchAgents lists the plists in ~/Library/LaunchAgents that run the current
+// executable. own were written by autostart: they carry the launchedAtLoginEnv key or
+// use the default label. other are the remaining ones with RunAtLoad true.
+func (a *darwinAutostart) findLaunchAgents() (own, other []string, err error) {
 	dir, err := a.launchAgentsDir()
 	if err != nil {
-		return "", false, err
+		return nil, nil, err
 	}
 	exe, err := resolvedExecutable()
 	if err != nil {
-		return "", false, err
+		return nil, nil, err
 	}
 	entries, err := os.ReadDir(dir)
 	if err != nil {
 		if os.IsNotExist(err) {
-			return "", false, nil
+			return nil, nil, nil
 		}
-		return "", false, fmt.Errorf("autostart: read LaunchAgents dir: %w", err)
+		return nil, nil, fmt.Errorf("autostart: read LaunchAgents dir: %w", err)
 	}
 	for _, e := range entries {
 		if e.IsDir() || !strings.HasSuffix(e.Name(), ".plist") {
@@ -196,11 +313,17 @@ func (a *darwinAutostart) findLaunchAgent() (string, bool, error) {
 		if err != nil {
 			continue
 		}
-		if plistFirstProgramArg(data) == exe {
-			return full, true, nil
+		if plistFirstProgramArg(data) != exe {
+			continue
+		}
+		switch {
+		case strings.Contains(string(data), "<key>"+launchedAtLoginEnv+"</key>") || e.Name() == a.defaultLabel()+".plist":
+			own = append(own, full)
+		case runAtLoadTrue.Match(data):
+			other = append(other, full)
 		}
 	}
-	return "", false, nil
+	return own, other, nil
 }
 
 // runningFromAppBundle reports whether the current executable lives inside a
@@ -218,7 +341,8 @@ func runningFromAppBundle() bool {
 		strings.HasSuffix(appDir, ".app")
 }
 
-func darwinMajorVersion() (int, error) {
+// darwinMajorVersion is cached because status() runs at every startup.
+var darwinMajorVersion = sync.OnceValues(func() (int, error) {
 	out, err := exec.Command("sw_vers", "-productVersion").Output()
 	if err != nil {
 		return 0, err
@@ -228,23 +352,7 @@ func darwinMajorVersion() (int, error) {
 		ver = ver[:i]
 	}
 	return strconv.Atoi(ver)
-}
-
-// launchctlBootstrap loads a plist into the current GUI session. Best effort —
-// errors are ignored (the plist will still be picked up at next login).
-//
-// Indirected through a package-level variable so unit tests can replace it
-// with a no-op: a test plist with RunAtLoad=true that successfully bootstraps
-// would respawn the test binary recursively.
-var launchctlBootstrap = func(plistPath string) error {
-	target := fmt.Sprintf("gui/%d", os.Getuid())
-	return exec.Command("launchctl", "bootstrap", target, plistPath).Run()
-}
-
-var launchctlBootout = func(plistPath string) error {
-	target := fmt.Sprintf("gui/%d", os.Getuid())
-	return exec.Command("launchctl", "bootout", target, plistPath).Run()
-}
+})
 
 // --- plist marshalling ------------------------------------------------------
 
@@ -267,6 +375,11 @@ func launchAgentPlist(label, exe string, args []string) ([]byte, error) {
 	sb.WriteString("    <true/>\n")
 	sb.WriteString("    <key>KeepAlive</key>\n")
 	sb.WriteString("    <false/>\n")
+	sb.WriteString("    <key>EnvironmentVariables</key>\n")
+	sb.WriteString("    <dict>\n")
+	sb.WriteString("      <key>" + launchedAtLoginEnv + "</key>\n")
+	sb.WriteString("      <string>1</string>\n")
+	sb.WriteString("    </dict>\n")
 	sb.WriteString("  </dict>\n")
 	sb.WriteString("</plist>\n")
 	return []byte(sb.String()), nil

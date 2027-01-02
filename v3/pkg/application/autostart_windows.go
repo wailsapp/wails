@@ -197,3 +197,5 @@ func quoteWindowsArg(s string) string {
 	b.WriteByte('"')
 	return b.String()
 }
+
+func (a *windowsAutostart) launchedAtLogin() bool { return false }

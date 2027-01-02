@@ -8,8 +8,18 @@ package application
 
 #include <stdlib.h> // free
 #include <string.h> // strdup
-#import <Foundation/Foundation.h>
+#import <AppKit/AppKit.h>
 #import <ServiceManagement/ServiceManagement.h>
+
+extern bool wailsLaunchedAsLoginItem(void);
+
+static void setRelaunchOnLoginDisabled(bool disabled) {
+	if (disabled) {
+		[NSApp disableRelaunchOnLogin];
+	} else {
+		[NSApp enableRelaunchOnLogin];
+	}
+}
 
 // Return codes shared with the Go side.
 enum {
@@ -82,8 +92,8 @@ import (
 )
 
 var (
-	errSMAppServiceUnavailable    = errors.New("SMAppService unavailable on this macOS")
-	errSMAppServiceNotRegistered  = errors.New("SMAppService not registered")
+	errSMAppServiceUnavailable      = errors.New("SMAppService unavailable on this macOS")
+	errSMAppServiceNotRegistered    = errors.New("SMAppService not registered")
 	errSMAppServiceRequiresApproval = errors.New("SMAppService requires user approval in System Settings")
 )
 
@@ -138,4 +148,12 @@ func smAppServiceIsEnabled() (bool, error) {
 	default:
 		return false, nil
 	}
+}
+
+func launchedAsLoginItem() bool {
+	return bool(C.wailsLaunchedAsLoginItem())
+}
+
+func setRelaunchOnLoginDisabled(disabled bool) {
+	C.setRelaunchOnLoginDisabled(C.bool(disabled))
 }

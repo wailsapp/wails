@@ -761,9 +761,10 @@ func (g *mockGlobalShortcut) unregisterAll() error {
 }
 
 type mockAutostart struct {
-	rec    *recorder
-	Status AutostartStatus
-	Err    error
+	rec             *recorder
+	Status          AutostartStatus
+	Err             error
+	LaunchedAtLogin bool
 }
 
 var _ autostartImpl = (*mockAutostart)(nil)
@@ -781,4 +782,9 @@ func (a *mockAutostart) disable() error {
 func (a *mockAutostart) status() (AutostartStatus, error) {
 	a.rec.record("autostart", "status")
 	return a.Status, a.Err
+}
+
+func (a *mockAutostart) launchedAtLogin() bool {
+	a.rec.record("autostart", "launchedAtLogin")
+	return a.LaunchedAtLogin
 }

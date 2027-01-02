@@ -290,8 +290,12 @@ func main() {
 `)
 			}
 			if strings.HasPrefix(event, "Application") {
+				capture := ""
+				if eventTitle == "ApplicationDidFinishLaunching" {
+					capture = "    captureLaunchedAsLoginItem();\n"
+				}
 				applicationDelegateEvents.WriteString(`- (void)` + delegateEventFunction + `:(NSNotification *)notification {
-    if( hasListeners(Event` + eventTitle + `) ) {
+` + capture + `    if( hasListeners(Event` + eventTitle + `) ) {
         processApplicationEvent(Event` + eventTitle + `, NULL);
     }
 }

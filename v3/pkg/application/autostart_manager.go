@@ -9,8 +9,8 @@ package application
 //
 //   - macOS 13+ (bundled .app):  SMAppService.mainAppService — works for
 //     sandboxed and Mac-App-Store apps, no TCC automation prompt.
-//   - macOS (older or unbundled): a LaunchAgent plist is written to
-//     ~/Library/LaunchAgents/.
+//   - macOS (older, unbundled, or AutostartOptions.Arguments set): a
+//     LaunchAgent plist is written to ~/Library/LaunchAgents/.
 //   - Windows: a value is added under
 //     HKCU\Software\Microsoft\Windows\CurrentVersion\Run.
 //   - Linux: an .desktop file is written to $XDG_CONFIG_HOME/autostart/
@@ -61,4 +61,10 @@ func (am *AutostartManager) IsEnabled() (bool, error) {
 // on-disk artefact and the platform mechanism used.
 func (am *AutostartManager) Status() (AutostartStatus, error) {
 	return am.impl.status()
+}
+
+// LaunchedAtLogin reports whether autostart launched this process, from ApplicationStarted
+// onwards. macOS only; elsewhere pass a flag in AutostartOptions.Arguments.
+func (am *AutostartManager) LaunchedAtLogin() bool {
+	return am.impl.launchedAtLogin()
 }
