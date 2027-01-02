@@ -3,11 +3,20 @@
 package assetserver
 
 import (
+	"io"
 	"io/fs"
 	"net/http"
+	"time"
 
 	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 )
+
+// serveContent delegates to stdlib http.ServeContent in default builds so
+// AssetFileServerFS preserves exact net/http behavior (including multi-range
+// 206 multipart/byteranges).
+func serveContent(rw assethttp.ResponseWriter, req *assethttp.Request, name string, modtime time.Time, content io.ReadSeeker) {
+	http.ServeContent(wrapAssetResponseWriter(rw), toHTTPRequest(req), name, modtime, content)
+}
 
 // Middleware defines an HTTP middleware that can be applied to the AssetServer.
 type Middleware func(next http.Handler) http.Handler

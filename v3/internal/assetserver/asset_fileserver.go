@@ -142,7 +142,7 @@ func (d *assetFileServer) serveFSFile(rw assethttp.ResponseWriter, req *assethtt
 			return fmt.Errorf("seeker can't seek")
 		}
 
-		assethttp.ServeContent(rw, req, statInfo.Name(), statInfo.ModTime(), fileSeeker)
+		serveContent(rw, req, statInfo.Name(), statInfo.ModTime(), fileSeeker)
 		return nil
 	}
 

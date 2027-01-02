@@ -23,6 +23,7 @@ github.com/wailsapp/wails/v3/pkg/application: App field Updater *updater.Updater
 github.com/wailsapp/wails/v3/pkg/application: App field Window *WindowManager
 github.com/wailsapp/wails/v3/pkg/application: ApplicationEvent field Id uint
 github.com/wailsapp/wails/v3/pkg/application: AssetOptions field DisableLogging bool
+github.com/wailsapp/wails/v3/pkg/application: AssetOptions field FS fs.FS
 github.com/wailsapp/wails/v3/pkg/application: AssetOptions field Handler http.Handler
 github.com/wailsapp/wails/v3/pkg/application: AssetOptions field Middleware Middleware
 github.com/wailsapp/wails/v3/pkg/application: AssetServerTransport embeds Transport

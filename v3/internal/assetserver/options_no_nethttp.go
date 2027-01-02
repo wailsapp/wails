@@ -4,10 +4,16 @@ package assetserver
 
 import (
 	"errors"
+	"io"
 	"log/slog"
+	"time"
 
 	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 )
+
+func serveContent(rw assethttp.ResponseWriter, req *assethttp.Request, name string, modtime time.Time, content io.ReadSeeker) {
+	assethttp.ServeContent(rw, req, name, modtime, content)
+}
 
 // Options defines the configuration of the AssetServer in wails_no_nethttp builds.
 type Options struct {
