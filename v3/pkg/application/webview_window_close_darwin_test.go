@@ -15,7 +15,15 @@ import (
 	"github.com/ebitengine/purego/objc"
 )
 
-const testObjcAssociationRetainNonatomic uintptr = 1
+const (
+	testObjcAssociationRetainNonatomic uintptr = 1
+	testNSEventTypeApplicationDefined  uint    = 15
+)
+
+type testNSPoint struct {
+	X float64
+	Y float64
+}
 
 var (
 	deallocProbeOnce         sync.Once
@@ -84,6 +92,71 @@ func runOnMainSync(t *testing.T, fn func()) {
 	}
 }
 
+// pumpAppKitOnMain posts a no-op application-defined event and drains pending
+// AppKit events plus updateWindows inside a fresh autorelease pool. Because
+// mainthreadharness turns CFRunLoopRunInMode rather than [NSApp run], AppKit
+// can otherwise leave a closed NSWindow in the main thread's deferred teardown
+// state until an NSApplication event cycle runs (especially in headless VMs
+// with no interactive input events).
+func pumpAppKitOnMain(t *testing.T) {
+	t.Helper()
+	var (
+		selAlloc      = objc.RegisterName("alloc")
+		selInit       = objc.RegisterName("init")
+		selDrain      = objc.RegisterName("drain")
+		selSharedApp  = objc.RegisterName("sharedApplication")
+		selOtherEvent = objc.RegisterName("otherEventWithType:location:modifierFlags:timestamp:windowNumber:context:subtype:data1:data2:")
+		selPostEvent  = objc.RegisterName("postEvent:atStart:")
+		selDistant    = objc.RegisterName("distantPast")
+		selStrUTF8    = objc.RegisterName("stringWithUTF8String:")
+		selNextEvent  = objc.RegisterName("nextEventMatchingMask:untilDate:inMode:dequeue:")
+		selSendEvent  = objc.RegisterName("sendEvent:")
+		selUpdateWins = objc.RegisterName("updateWindows")
+	)
+	var created bool
+	var pumped int
+	runOnMainSync(t, func() {
+		pool := objc.ID(objc.GetClass("NSAutoreleasePool")).Send(selAlloc).Send(selInit)
+		defer pool.Send(selDrain)
+
+		nsApp := objc.ID(objc.GetClass("NSApplication")).Send(selSharedApp)
+		noop := objc.Send[objc.ID](
+			objc.ID(objc.GetClass("NSEvent")),
+			selOtherEvent,
+			testNSEventTypeApplicationDefined,
+			testNSPoint{},
+			uint(0),
+			float64(0),
+			int(0),
+			objc.ID(0),
+			int16(0),
+			int(0),
+			int(0),
+		)
+		if noop != 0 {
+			created = true
+			nsApp.Send(selPostEvent, noop, true)
+		}
+
+		distantPast := objc.ID(objc.GetClass("NSDate")).Send(selDistant)
+		defaultMode := objc.Send[objc.ID](objc.ID(objc.GetClass("NSString")), selStrUTF8, "kCFRunLoopDefaultMode")
+		for {
+			ev := objc.Send[objc.ID](nsApp, selNextEvent, ^uint64(0), distantPast, defaultMode, true)
+			if ev == 0 {
+				break
+			}
+			pumped++
+			nsApp.Send(selSendEvent, ev)
+		}
+		nsApp.Send(selUpdateWins)
+	})
+	if !created {
+		t.Errorf("failed to synthesize NSEventTypeApplicationDefined event")
+	} else if pumped == 0 {
+		t.Errorf("expected nextEventMatchingMask to dequeue at least the synthetic event")
+	}
+}
+
 // TestMacOSLaunchPolicyDoesNotPinWindowInWorkerAutoreleasePool reproduces a leak
 // in the macOS cgo backend: the ApplicationDidFinishLaunching listener runs on a
 // background Go worker goroutine (whose OS thread has no RunLoop to drain its
@@ -100,6 +173,7 @@ func TestMacOSLaunchPolicyDoesNotPinWindowInWorkerAutoreleasePool(t *testing.T) 
 	initDeallocProbe(t)
 
 	prevApp := globalApplication
+	globalApplication = nil
 	app := New(Options{
 		Name:      "LaunchPolicyLeakTest",
 		Logger:    slog.New(slog.NewTextHandler(io.Discard, nil)),
@@ -198,6 +272,7 @@ func TestMacOSLaunchPolicyDoesNotPinWindowInWorkerAutoreleasePool(t *testing.T) 
 
 	deadline := time.Now().Add(2 * time.Second)
 	for time.Now().Before(deadline) {
+		pumpAppKitOnMain(t)
 		if isDeallocated(winSentinel) && isDeallocated(webViewSentinel) && isDeallocated(delegateSentinel) {
 			break
 		}

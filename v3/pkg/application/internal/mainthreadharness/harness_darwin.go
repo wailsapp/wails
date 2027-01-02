@@ -26,11 +26,15 @@ static void wailsLoopFree(void* handle) { free(handle); }
 
 // Turns the run loop until the loop is stopped. Run in slices rather than with
 // CFRunLoopRun, which returns immediately when the loop has no sources of its
-// own.
+// own. Each slice runs inside an autorelease pool so objects autoreleased by
+// AppKit run-loop observers or deferred callbacks drain promptly instead of
+// accumulating on the main thread for the lifetime of the test binary.
 static void wailsLoopRun(void* handle) {
 	wails_loop_t* loop = (wails_loop_t*)handle;
 	while (atomic_load(&loop->running)) {
-		CFRunLoopRunInMode(kCFRunLoopDefaultMode, 0.05, false);
+		@autoreleasepool {
+			CFRunLoopRunInMode(kCFRunLoopDefaultMode, 0.05, false);
+		}
 	}
 }
 
