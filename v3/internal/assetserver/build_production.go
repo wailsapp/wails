@@ -1,4 +1,4 @@
-//go:build production || no_nethttp
+//go:build production || wails_no_nethttp
 
 package assetserver
 

@@ -1,4 +1,4 @@
-//go:build no_nethttp
+//go:build wails_no_nethttp
 
 package assetserver
 
@@ -9,7 +9,7 @@ import (
 	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 )
 
-// Options defines the configuration of the AssetServer in no_nethttp builds.
+// Options defines the configuration of the AssetServer in wails_no_nethttp builds.
 type Options struct {
 	// AssetHandler serves content to the WebView using the lightweight assethttp interface.
 	AssetHandler assethttp.Handler

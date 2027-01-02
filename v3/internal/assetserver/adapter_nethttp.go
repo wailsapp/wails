@@ -1,4 +1,4 @@
-//go:build !no_nethttp
+//go:build !wails_no_nethttp
 
 package assetserver
 
@@ -42,12 +42,12 @@ func NewBundledAssetFileServer(vfs fs.FS) http.Handler {
 	return ToHTTPHandler(NewBundledAssetFileServerHandler(vfs))
 }
 
-// ServeHTTP allows *assetFileServer to satisfy http.Handler in !no_nethttp builds.
+// ServeHTTP allows *assetFileServer to satisfy http.Handler in !wails_no_nethttp builds.
 func (d *assetFileServer) ServeHTTP(rw http.ResponseWriter, req *http.Request) {
 	ToHTTPHandler(d).ServeHTTP(rw, req)
 }
 
-// ServeHTTP allows *BundledAssetServer to satisfy http.Handler in !no_nethttp builds.
+// ServeHTTP allows *BundledAssetServer to satisfy http.Handler in !wails_no_nethttp builds.
 func (b *BundledAssetServer) ServeHTTP(rw http.ResponseWriter, req *http.Request) {
 	ToHTTPHandler(b).ServeHTTP(rw, req)
 }

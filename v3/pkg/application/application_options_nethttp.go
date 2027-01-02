@@ -1,4 +1,4 @@
-//go:build !no_nethttp
+//go:build !wails_no_nethttp
 
 package application
 
@@ -16,7 +16,7 @@ import (
 type AssetOptions struct {
 	// FS serves static assets directly from an fs.FS (e.g. embed.FS).
 	// If Handler is also set, Handler takes precedence.
-	// Using FS instead of Handler allows building offline apps with -tags production,no_nethttp.
+	// Using FS instead of Handler allows building offline apps with -tags production,wails_no_nethttp.
 	FS fs.FS
 
 	// Handler which serves all the content to the WebView.

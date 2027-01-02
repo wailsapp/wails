@@ -1,4 +1,4 @@
-//go:build no_nethttp
+//go:build wails_no_nethttp
 
 package application
 
@@ -11,7 +11,7 @@ import (
 	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
 )
 
-// AssetOptions defines the configuration of the AssetServer in no_nethttp builds.
+// AssetOptions defines the configuration of the AssetServer in wails_no_nethttp builds.
 type AssetOptions struct {
 	// FS serves static assets directly from an fs.FS (e.g. embed.FS) without
 	// importing net/http.
@@ -49,7 +49,7 @@ func configureAssetServerTransport(Transport, *assetserver.AssetServer) (bool, e
 }
 
 func attachServiceRouteHandler(_ *App, service Service) error {
-	return fmt.Errorf("service %q declares HTTP route %q, which is unsupported in no_nethttp builds", getServiceName(service), service.options.Route)
+	return fmt.Errorf("service %q declares HTTP route %q, which is unsupported in wails_no_nethttp builds", getServiceName(service), service.options.Route)
 }
 
 func isMaxBytesError(err error) (int64, bool) {

@@ -1,4 +1,4 @@
-//go:build !no_nethttp
+//go:build !wails_no_nethttp
 
 package application
 

@@ -3,7 +3,6 @@ package assetserver
 import (
 	"fmt"
 	"log/slog"
-	"net"
 	"net/url"
 	"strconv"
 	"strings"
@@ -174,7 +173,7 @@ func GetStartURL(userURL string) (string, error) {
 		}
 		port := parsedURL.Port()
 		if port != "" {
-			requestBaseURL.Host = net.JoinHostPort(requestBaseURL.Hostname(), port)
+			requestBaseURL.Host = joinHostPort(requestBaseURL.Hostname(), port)
 			startURL = requestBaseURL.String()
 		}
 	}
@@ -189,4 +188,11 @@ func GetStartURL(userURL string) (string, error) {
 	}
 
 	return startURL, nil
+}
+
+func joinHostPort(host, port string) string {
+	if strings.IndexByte(host, ':') >= 0 {
+		return "[" + host + "]:" + port
+	}
+	return host + ":" + port
 }
