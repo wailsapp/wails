@@ -61,6 +61,7 @@ var (
 	procIsWindowVisible               = moduser32.NewProc("IsWindowVisible")
 	procSetFocus                      = moduser32.NewProc("SetFocus")
 	procGetFocus                      = moduser32.NewProc("GetFocus")
+	procIsChild                       = moduser32.NewProc("IsChild")
 	procSetActiveWindow               = moduser32.NewProc("SetActiveWindow")
 	procSetForegroundWindow           = moduser32.NewProc("SetForegroundWindow")
 	procAllowSetForegroundWindow      = moduser32.NewProc("AllowSetForegroundWindow")
@@ -766,6 +767,11 @@ func SetForegroundWindow(hwnd HWND) HWND {
 func GetFocus() HWND {
 	ret, _, _ := procGetFocus.Call()
 	return HWND(ret)
+}
+
+func IsChild(parent, hwnd HWND) bool {
+	ret, _, _ := procIsChild.Call(uintptr(parent), uintptr(hwnd))
+	return ret != 0
 }
 
 func InvalidateRect(hwnd HWND, rect *RECT, erase bool) bool {
