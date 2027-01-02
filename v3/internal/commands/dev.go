@@ -111,7 +111,7 @@ func Dev(options *DevOptions, args ...string) error {
 }
 
 // claimNativeProject keeps a project to one run, so that a second does not stack
-// another window on the first. A web project's dev server port already does.
+// another window on the first.
 func claimNativeProject(config string) (*devrun.Claim, error) {
 	if !nativeProject(config) {
 		return nil, nil
@@ -165,7 +165,13 @@ func prepareDevEnvironment(options *DevOptions) error {
 	} else if p, err := strconv.Atoi(os.Getenv(wailsVitePort)); err == nil {
 		port = p
 	} else {
-		port = defaultVitePort
+		// Nobody asked for this port, so move past ones other projects are using.
+		for port = defaultVitePort; port < defaultVitePort+100; port++ {
+			if l, err := net.Listen("tcp", fmt.Sprintf("%s:%d", host, port)); err == nil {
+				_ = l.Close()
+				break
+			}
+		}
 	}
 
 	// check if port is already in use
