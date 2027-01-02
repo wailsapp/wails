@@ -49,6 +49,10 @@ v2.17.7 is the last release recorded here. Release notes for newer v2 releases a
 
 - Fixed `MessageDialog` not showing the application icon on Windows [#3684](https://github.com/wailsapp/wails/issues/3684) by @DangTAnh
 
+### Fixed
+
+- Linux and Windows: `WindowGetPosition` now returns the position relative to the monitor the window is on, matching `WindowSetPosition` and macOS. Previously it returned absolute desktop coordinates, so `WindowSetPosition(WindowGetPosition())` moved a window on a non-primary monitor by the monitor's offset. Fixes #4003
+
 ## v2.17.1 - 2026-11-01
 
 ### Security
