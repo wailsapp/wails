@@ -17,6 +17,7 @@ typedef Status (*WailsXSendEventFunc)(Display*, Window, Bool, long, XEvent*);
 typedef Atom (*WailsXInternAtomFunc)(Display*, const char*, Bool);
 typedef int (*WailsXGetWindowPropertyFunc)(Display*, Window, Atom, long, long, Bool, Atom, Atom*, int*, unsigned long*, unsigned long*, unsigned char**);
 typedef int (*WailsXFreeFunc)(void*);
+typedef Bool (*WailsXQueryPointerFunc)(Display*, Window, Window*, Window*, int*, int*, int*, int*, unsigned int*);
 
 static WailsXMoveWindowFunc wails_XMoveWindow = NULL;
 static WailsXFlushFunc wails_XFlush = NULL;
@@ -25,11 +26,14 @@ static WailsXSendEventFunc wails_XSendEvent = NULL;
 static WailsXInternAtomFunc wails_XInternAtom = NULL;
 static WailsXGetWindowPropertyFunc wails_XGetWindowProperty = NULL;
 static WailsXFreeFunc wails_XFree = NULL;
-static gboolean x11_funcs_resolved = FALSE;
+static WailsXQueryPointerFunc wails_XQueryPointer = NULL;
+static gsize x11_funcs_resolved = 0;
 
 static void resolve_x11_funcs(void) {
-    if (x11_funcs_resolved) return;
-    x11_funcs_resolved = TRUE;
+    // Called from the GTK main thread and from the tray's D-Bus worker, so
+    // resolve the pointers exactly once and publish them before any caller
+    // proceeds.
+    if (!g_once_init_enter(&x11_funcs_resolved)) return;
     wails_XMoveWindow = (WailsXMoveWindowFunc)dlsym(RTLD_DEFAULT, "XMoveWindow");
     wails_XFlush = (WailsXFlushFunc)dlsym(RTLD_DEFAULT, "XFlush");
     wails_XTranslateCoordinates = (WailsXTranslateCoordinatesFunc)dlsym(RTLD_DEFAULT, "XTranslateCoordinates");
@@ -37,6 +41,8 @@ static void resolve_x11_funcs(void) {
     wails_XInternAtom = (WailsXInternAtomFunc)dlsym(RTLD_DEFAULT, "XInternAtom");
     wails_XGetWindowProperty = (WailsXGetWindowPropertyFunc)dlsym(RTLD_DEFAULT, "XGetWindowProperty");
     wails_XFree = (WailsXFreeFunc)dlsym(RTLD_DEFAULT, "XFree");
+    wails_XQueryPointer = (WailsXQueryPointerFunc)dlsym(RTLD_DEFAULT, "XQueryPointer");
+    g_once_init_leave(&x11_funcs_resolved, 1);
 }
 
 // GTK 4.18 deprecated its X11 calls, and X11 stays supported here for as long as GTK
@@ -1102,6 +1108,38 @@ GdkMonitor *primary_monitor_x11(GdkDisplay *display) {
     }
 #endif
     return monitor;
+}
+
+// pointer_position_x11 reads the pointer position in root-window coordinates.
+// GTK4 has no portable global pointer query (Wayland does not expose one), so
+// this is X11-only. It returns FALSE when the display is not X11 or the
+// pointer cannot be read. It queries GDK's X connection, so callers must run
+// on the GTK main thread.
+gboolean pointer_position_x11(GdkDisplay *display, int *x, int *y) {
+#ifdef GDK_WINDOWING_X11
+    if (display == NULL || x == NULL || y == NULL || !GDK_IS_X11_DISPLAY(display)) return FALSE;
+
+    resolve_x11_funcs();
+    if (wails_XQueryPointer == NULL) return FALSE;
+
+    Display *xdisplay = x11_display(display);
+    if (xdisplay == NULL) return FALSE;
+
+    Window root = DefaultRootWindow(xdisplay);
+    Window root_return, child_return;
+    int root_x, root_y, win_x, win_y;
+    unsigned int mask;
+    if (!wails_XQueryPointer(xdisplay, root, &root_return, &child_return,
+                             &root_x, &root_y, &win_x, &win_y, &mask)) return FALSE;
+    *x = root_x;
+    *y = root_y;
+    return TRUE;
+#else
+    (void)display;
+    (void)x;
+    (void)y;
+    return 0;
+#endif
 }
 
 void window_move_x11(GtkWindow *window, int x, int y) {

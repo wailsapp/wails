@@ -166,6 +166,7 @@ void window_clear_background(GtkWindow *window);
 void dispatchOnMainThreadAtDefaultPriority(void);
 void window_move_x11(GtkWindow *window, int x, int y);
 GdkMonitor *primary_monitor_x11(GdkDisplay *display);
+gboolean pointer_position_x11(GdkDisplay *display, int *x, int *y);
 void window_get_position_x11(GtkWindow *window, int *x, int *y);
 gboolean window_x11_frame(GtkWindow *window, int *width, int *height, int *frame_width, int *frame_height, GdkRectangle *area);
 void window_notify_framed(GtkWindow *window, uintptr_t winID);

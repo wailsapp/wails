@@ -55,7 +55,13 @@ type linuxSystemTray struct {
 }
 
 func (s *linuxSystemTray) getScreen() (*Screen, error) {
-	_, _, result := getMousePosition()
+	var result *Screen
+	resolve := func() { _, _, result = getMousePosition() }
+	if isOnMainThread() {
+		resolve()
+	} else {
+		InvokeSync(resolve)
+	}
 	return result, nil
 }
 
@@ -288,8 +294,14 @@ func refreshSystemTrayMenus(menu *Menu) {
 }
 
 func (s *linuxSystemTray) positionWindow(window Window, offset int) error {
-	_, _, currentScreen := getMousePosition()
+	windowWidth := window.Width()
+	windowHeight := window.Height()
+
+	clickX, clickY, currentScreen, screenErr := s.resolveTrayPlacement()
 	if currentScreen == nil {
+		if screenErr != nil {
+			return fmt.Errorf("unable to get screen information: %w", screenErr)
+		}
 		return fmt.Errorf("unable to get screen information")
 	}
 
@@ -297,8 +309,6 @@ func (s *linuxSystemTray) positionWindow(window Window, offset int) error {
 	screenY := currentScreen.Y
 	screenWidth := currentScreen.Size.Width
 	screenHeight := currentScreen.Size.Height
-	windowWidth := window.Width()
-	windowHeight := window.Height()
 
 	if isTilingWM() {
 		newX := screenX + (screenWidth-windowWidth)/2
@@ -307,15 +317,67 @@ func (s *linuxSystemTray) positionWindow(window Window, offset int) error {
 		return nil
 	}
 
-	clickX, clickY := s.lastClickX, s.lastClickY
-	if clickX == 0 && clickY == 0 {
-		if cx, cy, ok := getCursorPositionFromCompositor(); ok {
-			clickX, clickY = cx, cy
-		} else {
-			clickX = screenX + screenWidth/2
-			clickY = screenY + screenHeight/2
+	newX, newY := trayWindowPosition(clickX, clickY, currentScreen, windowWidth, windowHeight, offset)
+	window.SetPosition(newX, newY)
+	return nil
+}
+
+// resolveTrayPlacement returns the click/cursor position and the screen for a
+// tray window. GDK is not thread-safe and a tray click callback can run on the
+// D-Bus worker goroutine, so resolve the screen on the GTK main thread.
+func (s *linuxSystemTray) resolveTrayPlacement() (clickX, clickY int, currentScreen *Screen, screenErr error) {
+	resolve := func() {
+		// A StatusNotifierItem host reports the click position in its Activate
+		// signal. Prefer the monitor containing that point: the first monitor
+		// GDK lists is not necessarily the one holding the tray icon. Hosts
+		// that do not report a position send (0, 0), which has always meant
+		// "no click coordinates" here and takes the fallbacks below.
+		clickX, clickY = s.lastClickX, s.lastClickY
+		// A monitor list can be unavailable during early startup (GTK3
+		// returns errScreenDisplayUnavailable); a nil list makes the lookups
+		// below fail and the pointer fallback supplies the screen.
+		var screens []*Screen
+		screens, screenErr = getAllScreens()
+		if clickX != 0 || clickY != 0 {
+			currentScreen = screenAtPoint(screens, clickX, clickY)
+		}
+
+		// Without usable click coordinates, use the compositor cursor where
+		// the platform exposes it (Hyprland/Sway).
+		if currentScreen == nil {
+			if cx, cy, ok := getCursorPositionFromCompositor(); ok {
+				if screen := screenAtPoint(screens, cx, cy); screen != nil {
+					clickX, clickY = cx, cy
+					currentScreen = screen
+				}
+			}
+		}
+
+		// Finally ask the backend for the pointer position. On GTK4 (X11 or
+		// Hyprland/Sway) this returns the monitor under the pointer; where no
+		// pointer position exists it returns the first monitor's centre, which
+		// still gives a consistent (centred) placement on that monitor.
+		if currentScreen == nil {
+			var pointerScreen *Screen
+			clickX, clickY, pointerScreen = getMousePosition()
+			currentScreen = pointerScreen
 		}
 	}
+	if isOnMainThread() {
+		resolve()
+	} else {
+		InvokeSync(resolve)
+	}
+	return clickX, clickY, currentScreen, screenErr
+}
+
+// trayWindowPosition places a tray window beside (clickX, clickY), clamped to
+// screen. The y position depends on which fifth of the screen the click is in.
+func trayWindowPosition(clickX, clickY int, screen *Screen, windowWidth, windowHeight, offset int) (int, int) {
+	screenX := screen.X
+	screenY := screen.Y
+	screenWidth := screen.Size.Width
+	screenHeight := screen.Size.Height
 
 	newX := clickX - (windowWidth / 2)
 	if newX < screenX {
@@ -326,6 +388,12 @@ func (s *linuxSystemTray) positionWindow(window Window, offset int) error {
 	}
 
 	relativeY := clickY - screenY
+	if relativeY < 0 {
+		relativeY = 0
+	}
+	if relativeY >= screenHeight {
+		relativeY = screenHeight - 1
+	}
 	topThreshold := screenHeight / 5
 	bottomThreshold := screenHeight * 4 / 5
 
@@ -345,8 +413,7 @@ func (s *linuxSystemTray) positionWindow(window Window, offset int) error {
 		newY = screenY + screenHeight - windowHeight
 	}
 
-	window.SetPosition(newX, newY)
-	return nil
+	return newX, newY
 }
 
 func (s *linuxSystemTray) bounds() (*Rect, error) {

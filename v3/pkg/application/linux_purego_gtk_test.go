@@ -631,9 +631,96 @@ func TestGTKScreens(t *testing.T) {
 		t.Fatal("getScreenByIndex past the end returned a screen")
 	}
 
-	cx, cy, centreScreen := getMousePosition()
-	if centreScreen == nil || cx != s.X+s.Size.Width/2 || cy != s.Y+s.Size.Height/2 {
-		t.Fatalf("getMousePosition = %d,%d (%+v), want the centre of %+v", cx, cy, centreScreen, s)
+	cx, cy, pointerScreen := getMousePosition()
+	if pointerScreen == nil {
+		t.Fatal("getMousePosition returned no screen")
+	}
+	if cx < pointerScreen.X || cx >= pointerScreen.X+pointerScreen.Size.Width ||
+		cy < pointerScreen.Y || cy >= pointerScreen.Y+pointerScreen.Size.Height {
+		t.Fatalf("getMousePosition = %d,%d is outside its screen %+v", cx, cy, pointerScreen)
+	}
+	if want := screenAtPoint(screens, cx, cy); want == nil || *want != *pointerScreen {
+		t.Fatalf("getMousePosition screen = %+v, want the monitor containing %d,%d", pointerScreen, cx, cy)
+	}
+}
+
+var (
+	testX11BindOnce sync.Once
+	tXWarpPointer   func(uintptr, uintptr, uintptr, int32, int32, uint32, uint32, int32, int32) int32
+	tXSync          func(uintptr, int32) int32
+)
+
+// bindTestX11 resolves the Xlib entry points the pointer test needs. GDK has
+// already loaded libX11 on an X11 display, so RTLD_DEFAULT finds them without
+// adding a link dependency, matching the backend's own X11 helpers.
+func bindTestX11() {
+	testX11BindOnce.Do(func() {
+		reg := func(fptr any, name string) {
+			sym, err := purego.Dlsym(purego.RTLD_DEFAULT, name)
+			if err == nil && sym != 0 {
+				purego.RegisterFunc(fptr, sym)
+			}
+		}
+		reg(&tXWarpPointer, "XWarpPointer")
+		reg(&tXSync, "XSync")
+	})
+}
+
+// getMousePosition used to return the centre of the first monitor. With the
+// pointer query it follows the actual pointer and reports the monitor under it;
+// on a multi-monitor X11 display the last monitor would be missed by the old
+// first-monitor behaviour.
+func TestGTKGetMousePositionFollowsPointerX11(t *testing.T) {
+	if !runGTKTestInChild(t) {
+		return
+	}
+	runtime.LockOSThread()
+	defer runtime.UnlockOSThread()
+	requireGTKDisplay(t)
+	display := gdk_display_get_default()
+	if !isX11Display(display) {
+		t.Skip("the global pointer position is only available on X11")
+	}
+	bindTestX11()
+	resolveX11Funcs()
+	if tXWarpPointer == nil || tXSync == nil || xDefaultRootWindow == nil || _native_gdk_x11_display_get_xdisplay == nil {
+		t.Skip("Xlib pointer entry points are unavailable")
+	}
+
+	screens, err := getScreens(0)
+	if err != nil || len(screens) == 0 {
+		t.Fatalf("getScreens = %v, %v", screens, err)
+	}
+	for _, screen := range screens {
+		if screen.ScaleFactor != 1 {
+			t.Skip("pointer coordinates are in X11 device pixels; this test assumes scale 1")
+		}
+	}
+	target := screens[len(screens)-1]
+	xdisplay := gdk_x11_display_get_xdisplay(display)
+	root := xDefaultRootWindow(xdisplay)
+	wantX := target.X + target.Size.Width/3
+	wantY := target.Y + target.Size.Height/2
+	if tXWarpPointer(xdisplay, 0, root, 0, 0, 0, 0, int32(wantX), int32(wantY)) == 0 {
+		t.Fatal("XWarpPointer failed")
+	}
+	tXSync(xdisplay, 0)
+	t.Cleanup(func() {
+		centre := screens[0]
+		tXWarpPointer(xdisplay, 0, root, 0, 0, 0, 0,
+			int32(centre.X+centre.Size.Width/2), int32(centre.Y+centre.Size.Height/2))
+		tXSync(xdisplay, 0)
+	})
+
+	gotX, gotY, gotScreen := getMousePosition()
+	if gotScreen == nil {
+		t.Fatal("getMousePosition returned no screen")
+	}
+	if gotX != wantX || gotY != wantY {
+		t.Fatalf("getMousePosition = %d,%d, want pointer position %d,%d", gotX, gotY, wantX, wantY)
+	}
+	if gotScreen.X != target.X || gotScreen.Y != target.Y || gotScreen.Size != target.Size {
+		t.Fatalf("getMousePosition screen = %+v, want %+v", gotScreen, target)
 	}
 }
 

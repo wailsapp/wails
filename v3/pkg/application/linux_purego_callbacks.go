@@ -1618,7 +1618,8 @@ var (
 	xSendEvent            func(uintptr, uintptr, int32, int64, uintptr) int32
 	xInternAtom           func(uintptr, string, int32) uintptr
 	xDefaultRootWindow    func(uintptr) uintptr
-	gdkX11DisplayType     uint64
+	xQueryPointer         func(uintptr, uintptr, uintptr, uintptr, uintptr, uintptr, uintptr, uintptr, uintptr) int32
+	gdkX11DisplayType     atomic.Uint64
 )
 
 func resolveX11Funcs() {
@@ -1635,6 +1636,7 @@ func resolveX11Funcs() {
 		reg(&xSendEvent, "XSendEvent")
 		reg(&xInternAtom, "XInternAtom")
 		reg(&xDefaultRootWindow, "XDefaultRootWindow")
+		reg(&xQueryPointer, "XQueryPointer")
 	})
 }
 
@@ -1642,10 +1644,65 @@ func resolveX11Funcs() {
 // equivalent of GDK_IS_X11_DISPLAY, checked via the GObject type system —
 // the GdkX11Display type only registers when the X11 backend is in use).
 func isX11Display(display uintptr) bool {
-	if gdkX11DisplayType == 0 {
-		gdkX11DisplayType = g_type_from_name("GdkX11Display")
+	// The X11 display type only exists once GDK's X11 backend has registered
+	// its types; retry until it does rather than caching a zero forever.
+	displayType := gdkX11DisplayType.Load()
+	if displayType == 0 {
+		displayType = g_type_from_name("GdkX11Display")
+		if displayType != 0 {
+			gdkX11DisplayType.Store(displayType)
+		}
 	}
-	return gdkX11DisplayType != 0 && gTypeInstanceIsA(display, gdkX11DisplayType)
+	return displayType != 0 && gTypeInstanceIsA(display, displayType)
+}
+
+// x11PointerPosition returns the pointer position in root-window coordinates
+// on X11. GTK4 has no portable global pointer query (Wayland does not expose
+// one), so this asks the X server directly. It returns ok=false on non-X11
+// displays or when Xlib cannot be resolved. It queries GDK's X connection, so
+// callers must run on the GTK main thread.
+func x11PointerPosition(display uintptr) (x, y int, ok bool) {
+	if !isX11Display(display) || _native_gdk_x11_display_get_xdisplay == nil {
+		return 0, 0, false
+	}
+	resolveX11Funcs()
+	if xQueryPointer == nil || xDefaultRootWindow == nil {
+		return 0, 0, false
+	}
+	xdisplay := gdk_x11_display_get_xdisplay(display)
+	if xdisplay == 0 {
+		return 0, 0, false
+	}
+	root := xDefaultRootWindow(xdisplay)
+	if root == 0 {
+		return 0, 0, false
+	}
+
+	var rootReturn, childReturn uintptr
+	var rootX, rootY, winX, winY int32
+	var mask uint32
+	// Pinned so that C writes to the heap: a stack move during the call would
+	// otherwise leave it with a stale address.
+	var pinner runtime.Pinner
+	pinner.Pin(&rootReturn)
+	pinner.Pin(&childReturn)
+	pinner.Pin(&rootX)
+	pinner.Pin(&rootY)
+	pinner.Pin(&winX)
+	pinner.Pin(&winY)
+	pinner.Pin(&mask)
+	defer pinner.Unpin()
+	if xQueryPointer(xdisplay, root,
+		uintptr(unsafe.Pointer(&rootReturn)),
+		uintptr(unsafe.Pointer(&childReturn)),
+		uintptr(unsafe.Pointer(&rootX)),
+		uintptr(unsafe.Pointer(&rootY)),
+		uintptr(unsafe.Pointer(&winX)),
+		uintptr(unsafe.Pointer(&winY)),
+		uintptr(unsafe.Pointer(&mask))) == 0 {
+		return 0, 0, false
+	}
+	return int(rootX), int(rootY), true
 }
 
 func x11WindowForGtkWindow(window uintptr) (xdisplay, xwindow uintptr, ok bool) {

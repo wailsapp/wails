@@ -575,6 +575,11 @@ func getScreens(app pointer) ([]*Screen, error) {
 	return screens, nil
 }
 
+// getAllScreens returns every monitor without needing an application pointer.
+func getAllScreens() ([]*Screen, error) {
+	return getScreens(0)
+}
+
 // widgets
 func (w *linuxWebviewWindow) setEnabled(enabled bool) {
 	gtk_widget_set_sensitive(uintptr(w.window), gbool(enabled))
@@ -671,6 +676,23 @@ func getMousePosition() (int, int, *Screen) {
 	n := g_list_model_get_n_items(monitors)
 	if n == 0 {
 		return 0, 0, nil
+	}
+
+	// Prefer the monitor under the pointer. GTK4 has no portable global
+	// pointer query: X11 exposes one through XQueryPointer, and Hyprland/Sway
+	// expose the cursor through their IPC. Only when neither is available do we
+	// fall back to the first monitor, as before. GTK4's getScreens has no error
+	// path today; an empty list leaves screenAtPoint returning nil below.
+	screens, _ := getScreens(0)
+	if pointerX, pointerY, ok := x11PointerPosition(display); ok {
+		if screen := screenAtPoint(screens, pointerX, pointerY); screen != nil {
+			return pointerX, pointerY, screen
+		}
+	}
+	if cursorX, cursorY, ok := getCursorPositionFromCompositor(); ok {
+		if screen := screenAtPoint(screens, cursorX, cursorY); screen != nil {
+			return cursorX, cursorY, screen
+		}
 	}
 
 	var primaryMonitor uintptr
