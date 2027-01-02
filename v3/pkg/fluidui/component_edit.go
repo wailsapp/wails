@@ -125,7 +125,10 @@ func (ui *UI) AddWidgets(widgets ...*Widget) error {
 // As with AddWidgets, definitions are copied. Removal does not emit UI events,
 // but detached components still release resources through their removal hooks.
 // A focused text field that comes back with the same ID and kind stays focused,
-// and keeps its caret and selection if its text is the same.
+// and keeps its caret and selection if its text is the same. A pressed control
+// that comes back enabled with the same ID and kind stays pressed, and the release
+// acts as it does without the replacement. A press on a text editor, a custom
+// component or a control that tracks its own parts, such as a calendar, ends.
 func (ui *UI) Replace(id string, widgets ...*Widget) error {
 	if id == "" || len(widgets) == 0 {
 		return fmt.Errorf("replacement requires a widget ID and root widget")
@@ -310,6 +313,7 @@ func (ui *UI) stageTreeEditRetained(removed map[string]bool, index int, prepared
 
 func (ui *UI) commitTreeEdit(staged *UI, removed map[string]bool, definitions, prepared []*Widget) {
 	typing := ui.fieldBeingEdited(removed)
+	press := ui.controlBeingPressed(removed)
 	ui.clearRemovedInteraction(removed)
 	old := ui.byID
 	oldWidgets := ui.widgets
@@ -348,6 +352,7 @@ func (ui *UI) commitTreeEdit(staged *UI, removed map[string]bool, definitions, p
 		// Under wails3 dev, a widget added to a window kept across a rebuild.
 		widgetAdded(ui, w)
 	}
+	ui.resumePress(press) // Before the removal hooks, which may cancel the pointer.
 	for _, w := range oldWidgets {
 		if removed[w.ID] && w.component != nil && w.component.removed != nil {
 			w.component.removed(ui, w)
@@ -377,6 +382,9 @@ func (ui *UI) commitTreeEdit(staged *UI, removed map[string]bool, definitions, p
 	}
 	if ui.Viewport.W > 0 && ui.Viewport.H > 0 {
 		_ = ui.Layout(ui.Viewport) // Configuration and constraints were validated above.
+	}
+	if press != nil && press.hovered && ui.captured == press.id && ui.hit(ui.pointerX, ui.pointerY) == ui.byID[press.id] {
+		ui.hover = press.id // Needs the final bounds.
 	}
 	notifyRemoved(observers)
 }
@@ -542,6 +550,58 @@ func (ui *UI) resumeEditing(field *editedField) {
 	}
 	w.cursor = min(field.caret, len([]rune(w.Text)))
 	w.selectionAnchor = w.cursor
+}
+
+// pressedControl is a control under a held pointer as a tree edit found it.
+type pressedControl struct {
+	id      string
+	kind    Kind
+	hovered bool
+	touch   *scrollTouch
+	drag    *dragSession // not started yet: a drag that has started holds no capture
+}
+
+// controlBeingPressed notes the pressed control an edit is about to remove. New data
+// can arrive between the press and the release of a click, and a tree rebuilt from it
+// must not lose the click.
+func (ui *UI) controlBeingPressed(removed map[string]bool) *pressedControl {
+	w := ui.byID[ui.captured]
+	if w == nil || !removed[w.ID] || !ui.pointerPressed || ui.resizing || !pressSurvivesReplace(w) {
+		return nil
+	}
+	if ui.carouselDrag != nil && ui.carouselDrag.childCapture == w {
+		return nil // The press may be the start of a swipe, which follows the old widget.
+	}
+	return &pressedControl{id: w.ID, kind: w.Kind, hovered: ui.hover == w.ID, touch: ui.scrollTouch, drag: ui.drag}
+}
+
+// pressSurvivesReplace reports whether the capture is all there is to a press on w.
+// The other widgets also keep what was pressed inside them, which goes with them.
+func pressSurvivesReplace(w *Widget) bool {
+	if w.custom != nil || isTextEditor(w) || w.component != nil && w.component.pointer != nil {
+		return false
+	}
+	switch w.Kind {
+	case CalendarKind, ChartKind, CommandKind, FlowKind, ForceGraphKind, MapKind, TimePickerKind, honeycombKind, resizableHandleKind:
+		return false
+	}
+	return true
+}
+
+// resumePress gives the press back, if the control returned as the same kind and can
+// still be used.
+func (ui *UI) resumePress(press *pressedControl) {
+	if press == nil {
+		return
+	}
+	w := ui.byID[press.id]
+	if w == nil || w.Kind != press.kind || !pressSurvivesReplace(w) || !ui.enabled(w) || press.drag != nil && !w.Draggable {
+		return
+	}
+	ui.captured, ui.pointerPressed, ui.scrollTouch = w.ID, true, press.touch
+	if press.drag != nil {
+		ui.prepareDrag(w, press.drag.startX, press.drag.startY)
+	}
 }
 
 func (ui *UI) clearRemovedInteraction(removed map[string]bool) {
