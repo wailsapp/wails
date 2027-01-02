@@ -110,17 +110,19 @@ static void init(void) {
 }
 
 static bool isDarkMode(void) {
-	NSUserDefaults* userDefaults = [NSUserDefaults standardUserDefaults];
-	if (userDefaults == nil) {
-		return false;
-	}
+	@autoreleasepool {
+		NSUserDefaults* userDefaults = [NSUserDefaults standardUserDefaults];
+		if (userDefaults == nil) {
+			return false;
+		}
 
-	NSString *interfaceStyle = [userDefaults stringForKey:@"AppleInterfaceStyle"];
-	if (interfaceStyle == nil) {
-		return false;
-	}
+		NSString *interfaceStyle = [userDefaults stringForKey:@"AppleInterfaceStyle"];
+		if (interfaceStyle == nil) {
+			return false;
+		}
 
-	return [interfaceStyle isEqualToString:@"Dark"];
+		return [interfaceStyle isEqualToString:@"Dark"];
+	}
 }
 
 static char* getAccentColor(void) {
@@ -197,11 +199,13 @@ static void setApplicationMenu(void *menu) {
 
 // Get the application name
 static char* getAppName(void) {
-	NSString *appName = [NSRunningApplication currentApplication].localizedName;
-	if( appName == nil ) {
-		appName = [[NSProcessInfo processInfo] processName];
+	@autoreleasepool {
+		NSString *appName = [NSRunningApplication currentApplication].localizedName;
+		if( appName == nil ) {
+			appName = [[NSProcessInfo processInfo] processName];
+		}
+		return strdup([appName UTF8String]);
 	}
-	return strdup([appName UTF8String]);
 }
 
 // get the current window ID
@@ -304,11 +308,15 @@ func (m *macosApp) getAccentColor() string {
 }
 
 func (m *macosApp) hide() {
-	C.hide()
+	InvokeSync(func() {
+		C.hide()
+	})
 }
 
 func (m *macosApp) show() {
-	C.show()
+	InvokeSync(func() {
+		C.show()
+	})
 }
 
 func (m *macosApp) on(eventID uint) {
@@ -341,6 +349,29 @@ func (m *macosApp) setApplicationMenu(menu *Menu) {
 	C.setApplicationMenu(m.applicationMenu)
 }
 
+func (m *macosApp) applyLaunchActivationPolicy() {
+	// Evaluate activateAtLaunch before entering the main-thread callback so
+	// we never acquire windowsLock while already holding the main thread.
+	shouldTerminate := m.parent.options.Mac.ApplicationShouldTerminateAfterLastWindowClosed
+	policy := m.parent.options.Mac.ActivationPolicy
+	shouldActivate := m.parent.activateAtLaunch()
+
+	// ApplicationDidFinishLaunching listeners run on a background goroutine;
+	// AppKit requires these calls on the main thread, and running them on a
+	// Go worker thread (which has no RunLoop to drain its implicit autorelease
+	// pool) pins launch-time NSWindows and their WKWebViews for the lifetime of
+	// the process.
+	InvokeSync(func() {
+		C.setApplicationShouldTerminateAfterLastWindowClosed(C.bool(shouldTerminate))
+		C.setActivationPolicy(C.int(policy))
+		// Only a regular (UI) app comes to the foreground, and not when its
+		// windows asked to open behind: see activateAtLaunch.
+		if shouldActivate {
+			C.activateIgnoringOtherApps()
+		}
+	})
+}
+
 func (m *macosApp) run() error {
 	if m.parent.options.SingleInstance != nil {
 		cUniqueID := C.CString(m.parent.options.SingleInstance.UniqueID)
@@ -351,15 +382,7 @@ func (m *macosApp) run() error {
 	m.parent.Event.OnApplicationEvent(
 		events.Mac.ApplicationDidFinishLaunching,
 		func(*ApplicationEvent) {
-			C.setApplicationShouldTerminateAfterLastWindowClosed(
-				C.bool(m.parent.options.Mac.ApplicationShouldTerminateAfterLastWindowClosed),
-			)
-			C.setActivationPolicy(C.int(m.parent.options.Mac.ActivationPolicy))
-			// Only a regular (UI) app comes to the foreground, and not when its
-			// windows asked to open behind: see activateAtLaunch.
-			if m.parent.activateAtLaunch() {
-				C.activateIgnoringOtherApps()
-			}
+			m.applyLaunchActivationPolicy()
 			if err := m.processAndCacheScreens(); err != nil {
 				m.parent.handleError(err)
 			}
