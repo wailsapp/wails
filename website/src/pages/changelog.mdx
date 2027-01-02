@@ -67,6 +67,10 @@ v2.17.7 is the last release recorded here. Release notes for newer v2 releases a
 
 - Replaced the `github.com/wailsapp/mimetype` fork with upstream `github.com/gabriel-vasile/mimetype` v1.4.16 for asset MIME type detection
 
+### Fixed
+
+- Fixed `wailsjs` file modes flipping between 0644 and 0755 depending on whether `wails init`, `wails generate module` or `wails build`/`wails dev` ran last [#6192](https://github.com/wailsapp/wails/issues/6192)
+
 ## v2.16.0 - 2026-09-14
 
 ### Fixed
