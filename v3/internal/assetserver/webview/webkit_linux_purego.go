@@ -14,8 +14,8 @@ package webview
 
 import (
 	"errors"
-	"io"
 	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
+	"io"
 	"strings"
 	"sync"
 	"unsafe"

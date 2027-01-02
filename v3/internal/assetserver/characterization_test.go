@@ -44,11 +44,11 @@ func (r *scriptedRequest) err(name string) error {
 	}
 	return nil
 }
-func (r *scriptedRequest) URL() (string, error)               { return r.uri, r.err("url") }
-func (r *scriptedRequest) Method() (string, error)            { return r.method, r.err("method") }
-func (r *scriptedRequest) Header() (assethttp.Header, error)  { return r.header, r.err("header") }
-func (r *scriptedRequest) Body() (io.ReadCloser, error)       { return r.body, r.err("body") }
-func (r *scriptedRequest) Response() webview.ResponseWriter   { return r.response }
+func (r *scriptedRequest) URL() (string, error)              { return r.uri, r.err("url") }
+func (r *scriptedRequest) Method() (string, error)           { return r.method, r.err("method") }
+func (r *scriptedRequest) Header() (assethttp.Header, error) { return r.header, r.err("header") }
+func (r *scriptedRequest) Body() (io.ReadCloser, error)      { return r.body, r.err("body") }
+func (r *scriptedRequest) Response() webview.ResponseWriter  { return r.response }
 func (r *scriptedRequest) Close() error {
 	defer close(r.closed)
 	return r.err("close")

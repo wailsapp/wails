@@ -2,8 +2,8 @@ package webview
 
 import (
 	"context"
-	"io"
 	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
+	"io"
 	"runtime"
 	"sync"
 	"sync/atomic"
@@ -128,12 +128,12 @@ func requestContext(r Request) context.Context {
 	return ctx
 }
 
-func (*finalizerTestRequest) URL() (string, error)         { return "wails://localhost/test", nil }
-func (*finalizerTestRequest) Method() (string, error)      { return assethttp.MethodGet, nil }
+func (*finalizerTestRequest) URL() (string, error)              { return "wails://localhost/test", nil }
+func (*finalizerTestRequest) Method() (string, error)           { return assethttp.MethodGet, nil }
 func (*finalizerTestRequest) Header() (assethttp.Header, error) { return assethttp.Header{}, nil }
-func (*finalizerTestRequest) Body() (io.ReadCloser, error) { return assethttp.NoBody, nil }
-func (*finalizerTestRequest) Response() ResponseWriter     { return &finalizerTestResponse{} }
-func (r *finalizerTestRequest) Close() error               { r.closeCount.Add(1); return nil }
+func (*finalizerTestRequest) Body() (io.ReadCloser, error)      { return assethttp.NoBody, nil }
+func (*finalizerTestRequest) Response() ResponseWriter          { return &finalizerTestResponse{} }
+func (r *finalizerTestRequest) Close() error                    { r.closeCount.Add(1); return nil }
 
 type finalizerTestResponse struct {
 	header assethttp.Header

@@ -30,7 +30,19 @@ type Request struct {
 	RequestURI    string
 	RemoteAddr    string
 
-	ctx context.Context
+	ctx  context.Context
+	orig any // opaque original request (e.g. *http.Request) preserved across adapters
+}
+
+// Original returns the opaque original request attached via WithOriginal, if any.
+func (r *Request) Original() any {
+	return r.orig
+}
+
+// SetOriginal attaches an opaque original request (such as *http.Request)
+// so adapters can preserve protocol-specific fields (TLS, Form, PathValue, etc.).
+func (r *Request) SetOriginal(orig any) {
+	r.orig = orig
 }
 
 func validMethod(method string) bool {

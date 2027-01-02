@@ -3,6 +3,7 @@
 package application
 
 import (
+	"errors"
 	"fmt"
 	"io/fs"
 
@@ -37,7 +38,7 @@ func (o AssetOptions) resolveMiddleware() assetserver.AssetMiddleware {
 }
 
 func transportAssetMiddleware(transport Transport) assetserver.AssetMiddleware {
-	if h, ok := transport.(transportAssetHandler); ok {
+	if h, ok := transport.(*HTTPTransport); ok {
 		return h.assetHandler()
 	}
 	return nil
@@ -47,15 +48,14 @@ func configureAssetServerTransport(Transport, *assetserver.AssetServer) (bool, e
 	return false, nil
 }
 
-func attachServiceRouteHandler(a *App, service Service) {
-	a.assets.AttachAssetServiceHandler(service.options.Route, assethttp.HandlerFunc(func(rw assethttp.ResponseWriter, req *assethttp.Request) {
-		assethttp.Error(
-			rw,
-			fmt.Sprintf(
-				"Service '%s' HTTP route is unavailable in no_nethttp builds",
-				getServiceName(service),
-			),
-			assethttp.StatusServiceUnavailable,
-		)
-	}))
+func attachServiceRouteHandler(_ *App, service Service) error {
+	return fmt.Errorf("service %q declares HTTP route %q, which is unsupported in no_nethttp builds", getServiceName(service), service.options.Route)
+}
+
+func isMaxBytesError(err error) (int64, bool) {
+	var assetSizeErr *assethttp.MaxBytesError
+	if errors.As(err, &assetSizeErr) {
+		return assetSizeErr.Limit, true
+	}
+	return 0, false
 }

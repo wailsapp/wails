@@ -138,6 +138,7 @@ var sniffSignatures = []sniffSig{
 	&exactSig{[]byte("\x1F\x8B\x08"), "application/x-gzip"},
 	&exactSig{[]byte("PK\x03\x04"), "application/zip"},
 	&exactSig{[]byte("Rar!\x1A\x07\x00"), "application/x-rar-compressed"},
+	&exactSig{[]byte("Rar!\x1A\x07\x01\x00"), "application/x-rar-compressed"},
 	&exactSig{[]byte("\x00asm"), "application/wasm"},
 
 	// Plain text fallback.
@@ -233,8 +234,7 @@ func (textSig) match(data []byte, _ int) string {
 		if b <= 0x08 ||
 			b == 0x0B ||
 			0x0E <= b && b <= 0x1A ||
-			0x1C <= b && b <= 0x1F ||
-			b == 0x7F {
+			0x1C <= b && b <= 0x1F {
 			return ""
 		}
 	}

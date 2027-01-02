@@ -8,7 +8,6 @@ import (
 	"errors"
 	"io"
 	"log/slog"
-	"net/http"
 	"testing"
 
 	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
@@ -73,7 +72,7 @@ type cancellationTestRequest struct {
 }
 
 func (r *cancellationTestRequest) Header() (assethttp.Header, error) { return r.header, nil }
-func (r *cancellationTestRequest) Close() error                 { return nil }
+func (r *cancellationTestRequest) Close() error                      { return nil }
 func pauseCancellation(t *testing.T, c *windowsRequestCancellation, f *cancellationTestCDP, id string, extra map[string]string) webview.Request {
 	t.Helper()
 	headers := map[string]string{"Accept": "application/json"}

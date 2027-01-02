@@ -18,9 +18,9 @@ type cancellationRequest struct {
 	response *cancellationResponse
 }
 
-func (r *cancellationRequest) Context() context.Context         { return r.ctx }
-func (r *cancellationRequest) URL() (string, error)             { return "wails://localhost/slow", nil }
-func (r *cancellationRequest) Method() (string, error)          { return http.MethodGet, nil }
+func (r *cancellationRequest) Context() context.Context          { return r.ctx }
+func (r *cancellationRequest) URL() (string, error)              { return "wails://localhost/slow", nil }
+func (r *cancellationRequest) Method() (string, error)           { return http.MethodGet, nil }
 func (r *cancellationRequest) Header() (assethttp.Header, error) { return assethttp.Header{}, nil }
 func (r *cancellationRequest) Body() (io.ReadCloser, error)      { return assethttp.NoBody, nil }
 func (r *cancellationRequest) Response() webview.ResponseWriter  { return r.response }

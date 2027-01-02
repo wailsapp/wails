@@ -1,10 +1,6 @@
 package application
 
-import (
-	"context"
-
-	"github.com/wailsapp/wails/v3/internal/assetserver"
-)
+import "context"
 
 // Transport defines the interface for custom IPC transport implementations.
 // Developers can provide their own transport (e.g., WebSocket, custom protocol)
@@ -26,10 +22,4 @@ type Transport interface {
 
 	// Stop gracefully shuts down the transport.
 	Stop() error
-}
-
-// transportAssetHandler is an internal interface implemented by HTTPTransport
-// so desktop/mobile builds can wire /wails/runtime without importing net/http.
-type transportAssetHandler interface {
-	assetHandler() assetserver.AssetMiddleware
 }

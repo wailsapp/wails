@@ -21,8 +21,8 @@ static GQuark webview_asset_error_quark(void) {
 import "C"
 import (
 	"fmt"
-	"io"
 	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
+	"io"
 	"os"
 	"strconv"
 	"syscall"

@@ -1,10 +1,5 @@
 package assethttp
 
-import (
-	"maps"
-	"slices"
-)
-
 // Header represents key-value pairs in an HTTP header.
 // Keys are stored in canonical form (see CanonicalHeaderKey).
 type Header map[string][]string
@@ -69,24 +64,6 @@ func (h Header) Clone() Header {
 		sv = sv[n:]
 	}
 	return h2
-}
-
-// CopyFrom replaces all entries in h with shallow copies from src.
-func (h Header) CopyFrom(src Header) {
-	clear(h)
-	maps.Copy(h, src)
-}
-
-// CopyTo copies all header values from h into dst map (e.g. for cloning slices).
-func (h Header) CopyValues() map[string][]string {
-	if h == nil {
-		return nil
-	}
-	out := make(map[string][]string, len(h))
-	for k, vv := range h {
-		out[k] = slices.Clone(vv)
-	}
-	return out
 }
 
 // CanonicalHeaderKey returns the canonical format of the MIME header key s,

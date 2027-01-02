@@ -492,8 +492,8 @@ type mgrRequest struct {
 	closed chan struct{}
 }
 
-func (r *mgrRequest) URL() (string, error)         { return "http://wails.localhost/wails/custom.js", nil }
-func (r *mgrRequest) Method() (string, error)      { return "GET", nil }
+func (r *mgrRequest) URL() (string, error)              { return "http://wails.localhost/wails/custom.js", nil }
+func (r *mgrRequest) Method() (string, error)           { return "GET", nil }
 func (r *mgrRequest) Header() (assethttp.Header, error) { return assethttp.Header{"X-In": {"1"}}, nil }
 func (r *mgrRequest) Body() (io.ReadCloser, error)      { return assethttp.NoBody, nil }
 func (r *mgrRequest) Response() webview.ResponseWriter {

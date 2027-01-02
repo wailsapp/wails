@@ -11,8 +11,8 @@ package webview
 import "C"
 
 import (
-	"io"
 	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
+	"io"
 	"unsafe"
 )
 

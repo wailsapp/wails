@@ -844,7 +844,9 @@ func (a *App) startupService(service Service) error {
 	}
 
 	if service.options.Route != "" {
-		attachServiceRouteHandler(a, service)
+		if err := attachServiceRouteHandler(a, service); err != nil {
+			return err
+		}
 	}
 
 	if s, ok := service.instance.(ServiceStartup); ok {

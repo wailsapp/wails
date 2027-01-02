@@ -109,7 +109,20 @@ func toHTTPRequest(r *assethttp.Request) *http.Request {
 	if body == nil || body == assethttp.NoBody {
 		body = http.NoBody
 	}
-	req := (&http.Request{
+	if orig, ok := r.Original().(*http.Request); ok && orig != nil {
+		clone := new(http.Request)
+		*clone = *orig
+		clone.Method = r.Method
+		clone.URL = r.URL
+		clone.Header = http.Header(r.Header)
+		clone.Body = body
+		clone.ContentLength = r.ContentLength
+		clone.Host = r.Host
+		clone.RemoteAddr = r.RemoteAddr
+		clone.RequestURI = r.RequestURI
+		return clone.WithContext(r.Context())
+	}
+	return (&http.Request{
 		Method:        r.Method,
 		URL:           r.URL,
 		Proto:         "HTTP/1.1",
@@ -122,7 +135,6 @@ func toHTTPRequest(r *assethttp.Request) *http.Request {
 		RemoteAddr:    r.RemoteAddr,
 		RequestURI:    r.RequestURI,
 	}).WithContext(r.Context())
-	return req
 }
 
 func fromHTTPRequest(r *http.Request) *assethttp.Request {
@@ -140,17 +152,87 @@ func fromHTTPRequest(r *http.Request) *assethttp.Request {
 		RemoteAddr:    r.RemoteAddr,
 		RequestURI:    r.RequestURI,
 	}).WithContext(r.Context())
+	req.SetOriginal(r)
 	return req
+}
+
+type assetUnwrapper interface {
+	Unwrap() assethttp.ResponseWriter
+}
+
+type assetCloseNotifier interface {
+	CloseNotify() <-chan bool
+}
+
+// unwrapUnderlyingHTTP walks an assethttp.ResponseWriter chain to find the
+// original http.ResponseWriter, if any. This lets http.ResponseController
+// reach Hijack, SetWriteDeadline, SetReadDeadline, etc. on the underlying
+// server ResponseWriter without bypassing outer Flush() hooks.
+func unwrapUnderlyingHTTP(rw assethttp.ResponseWriter) http.ResponseWriter {
+	cur := rw
+	for cur != nil {
+		switch w := cur.(type) {
+		case *httpRWAsAsset:
+			return w.rw
+		case *httpRWAsAssetFlusher:
+			return w.rw
+		}
+		u, ok := cur.(assetUnwrapper)
+		if !ok {
+			return nil
+		}
+		next := u.Unwrap()
+		if next == cur {
+			return nil
+		}
+		cur = next
+	}
+	return nil
+}
+
+// findCloseNotifier walks an assethttp.ResponseWriter chain for a CloseNotify
+// implementation (such as contentTypeSniffer or an underlying http.CloseNotifier).
+func findCloseNotifier(rw assethttp.ResponseWriter) assetCloseNotifier {
+	cur := rw
+	for cur != nil {
+		if cn, ok := cur.(assetCloseNotifier); ok {
+			return cn
+		}
+		switch w := cur.(type) {
+		case *httpRWAsAsset:
+			if cn, ok := w.rw.(assetCloseNotifier); ok {
+				return cn
+			}
+			return nil
+		case *httpRWAsAssetFlusher:
+			if cn, ok := w.rw.(assetCloseNotifier); ok {
+				return cn
+			}
+			return nil
+		}
+		u, ok := cur.(assetUnwrapper)
+		if !ok {
+			return nil
+		}
+		next := u.Unwrap()
+		if next == cur {
+			return nil
+		}
+		cur = next
+	}
+	return nil
 }
 
 // assetRWAsHTTP adapts an assethttp.ResponseWriter to http.ResponseWriter.
 type assetRWAsHTTP struct {
-	rw assethttp.ResponseWriter
+	rw         assethttp.ResponseWriter
+	underlying http.ResponseWriter
 }
 
 func (w *assetRWAsHTTP) Header() http.Header         { return http.Header(w.rw.Header()) }
 func (w *assetRWAsHTTP) Write(p []byte) (int, error) { return w.rw.Write(p) }
 func (w *assetRWAsHTTP) WriteHeader(code int)        { w.rw.WriteHeader(code) }
+func (w *assetRWAsHTTP) Unwrap() http.ResponseWriter { return w.underlying }
 
 type assetRWAsHTTPFlusher struct {
 	assetRWAsHTTP
@@ -159,6 +241,22 @@ type assetRWAsHTTPFlusher struct {
 
 func (w *assetRWAsHTTPFlusher) Flush() { w.f.Flush() }
 
+type assetRWAsHTTPCloseNotifier struct {
+	assetRWAsHTTP
+	cn assetCloseNotifier
+}
+
+func (w *assetRWAsHTTPCloseNotifier) CloseNotify() <-chan bool { return w.cn.CloseNotify() }
+
+type assetRWAsHTTPFlusherCloseNotifier struct {
+	assetRWAsHTTP
+	f  assethttp.Flusher
+	cn assetCloseNotifier
+}
+
+func (w *assetRWAsHTTPFlusherCloseNotifier) Flush()                   { w.f.Flush() }
+func (w *assetRWAsHTTPFlusherCloseNotifier) CloseNotify() <-chan bool { return w.cn.CloseNotify() }
+
 func wrapAssetResponseWriter(rw assethttp.ResponseWriter) http.ResponseWriter {
 	if wrapped, ok := rw.(*httpRWAsAsset); ok {
 		return wrapped.rw
@@ -166,11 +264,22 @@ func wrapAssetResponseWriter(rw assethttp.ResponseWriter) http.ResponseWriter {
 	if wrapped, ok := rw.(*httpRWAsAssetFlusher); ok {
 		return wrapped.rw
 	}
-	base := assetRWAsHTTP{rw: rw}
-	if f, ok := rw.(assethttp.Flusher); ok {
-		return &assetRWAsHTTPFlusher{assetRWAsHTTP: base, f: f}
+	base := assetRWAsHTTP{
+		rw:         rw,
+		underlying: unwrapUnderlyingHTTP(rw),
 	}
-	return &base
+	f, hasFlush := rw.(assethttp.Flusher)
+	cn := findCloseNotifier(rw)
+	switch {
+	case hasFlush && cn != nil:
+		return &assetRWAsHTTPFlusherCloseNotifier{assetRWAsHTTP: base, f: f, cn: cn}
+	case hasFlush:
+		return &assetRWAsHTTPFlusher{assetRWAsHTTP: base, f: f}
+	case cn != nil:
+		return &assetRWAsHTTPCloseNotifier{assetRWAsHTTP: base, cn: cn}
+	default:
+		return &base
+	}
 }
 
 // httpRWAsAsset adapts an http.ResponseWriter to assethttp.ResponseWriter.
@@ -190,10 +299,14 @@ type httpRWAsAssetFlusher struct {
 func (w *httpRWAsAssetFlusher) Flush() { w.f.Flush() }
 
 func wrapHTTPResponseWriter(rw http.ResponseWriter) assethttp.ResponseWriter {
-	if wrapped, ok := rw.(*assetRWAsHTTP); ok {
+	switch wrapped := rw.(type) {
+	case *assetRWAsHTTP:
 		return wrapped.rw
-	}
-	if wrapped, ok := rw.(*assetRWAsHTTPFlusher); ok {
+	case *assetRWAsHTTPFlusher:
+		return wrapped.rw
+	case *assetRWAsHTTPCloseNotifier:
+		return wrapped.rw
+	case *assetRWAsHTTPFlusherCloseNotifier:
 		return wrapped.rw
 	}
 	base := httpRWAsAsset{rw: rw}

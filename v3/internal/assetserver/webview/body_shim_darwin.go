@@ -4,8 +4,8 @@ package webview
 
 import (
 	"encoding/base64"
-	"io"
 	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
+	"io"
 )
 
 // WKWebView hands a wails:// scheme handler no body at all (neither HTTPBody

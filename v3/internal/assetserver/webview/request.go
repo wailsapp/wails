@@ -1,8 +1,8 @@
 package webview
 
 import (
-	"io"
 	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
+	"io"
 )
 
 type Request interface {

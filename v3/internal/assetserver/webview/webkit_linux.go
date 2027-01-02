@@ -14,8 +14,8 @@ import "C"
 
 import (
 	"fmt"
-	"io"
 	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
+	"io"
 	"strings"
 	"unsafe"
 )

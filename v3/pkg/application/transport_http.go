@@ -191,9 +191,8 @@ func (t *HTTPTransport) handleRuntimeRequest(rw assethttp.ResponseWriter, r *ass
 
 	r.Body = assethttp.MaxBytesReader(r.Body, int64(maxRuntimeBodyBytes))
 	if _, err := io.Copy(buf, r.Body); err != nil {
-		var sizeErr *assethttp.MaxBytesError
-		if errors.As(err, &sizeErr) {
-			assethttp.Error(rw, "runtime request body exceeds "+strconv.FormatInt(sizeErr.Limit/(1024*1024), 10)+" MiB", assethttp.StatusRequestEntityTooLarge)
+		if limit, ok := isMaxBytesError(err); ok {
+			assethttp.Error(rw, "runtime request body exceeds "+strconv.FormatInt(limit/(1024*1024), 10)+" MiB", assethttp.StatusRequestEntityTooLarge)
 			return
 		}
 		t.httpError(rw, errs.WrapInvalidRuntimeCallErrorf(err, "Unable to read request body"))

@@ -3,6 +3,7 @@
 package application
 
 import (
+	"errors"
 	"fmt"
 	"io/fs"
 	"net/http"
@@ -92,7 +93,9 @@ func (o AssetOptions) resolveMiddleware() assetserver.AssetMiddleware {
 }
 
 func transportAssetMiddleware(transport Transport) assetserver.AssetMiddleware {
-	if h, ok := transport.(transportAssetHandler); ok {
+	// Use the zero-adapter fast path only for *HTTPTransport itself so a custom
+	// transport embedding *HTTPTransport and overriding Handler() is respected.
+	if h, ok := transport.(*HTTPTransport); ok {
 		return h.assetHandler()
 	}
 	if h, ok := transport.(TransportHTTPHandler); ok {
@@ -108,7 +111,7 @@ func configureAssetServerTransport(transport Transport, srv *assetserver.AssetSe
 	return false, nil
 }
 
-func attachServiceRouteHandler(a *App, service Service) {
+func attachServiceRouteHandler(a *App, service Service) error {
 	handler, ok := service.Instance().(http.Handler)
 	if !ok {
 		a.assets.AttachAssetServiceHandler(service.options.Route, assethttp.HandlerFunc(func(rw assethttp.ResponseWriter, req *assethttp.Request) {
@@ -121,7 +124,20 @@ func attachServiceRouteHandler(a *App, service Service) {
 				assethttp.StatusServiceUnavailable,
 			)
 		}))
-		return
+		return nil
 	}
 	a.assets.AttachServiceHandler(service.options.Route, handler)
+	return nil
+}
+
+func isMaxBytesError(err error) (int64, bool) {
+	var assetSizeErr *assethttp.MaxBytesError
+	if errors.As(err, &assetSizeErr) {
+		return assetSizeErr.Limit, true
+	}
+	var httpSizeErr *http.MaxBytesError
+	if errors.As(err, &httpSizeErr) {
+		return httpSizeErr.Limit, true
+	}
+	return 0, false
 }

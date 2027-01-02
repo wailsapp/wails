@@ -168,11 +168,13 @@ func TestHeadlessIPCTransportResponses(t *testing.T) {
 		return ipcDecode(rw)
 	}
 	assertSnapshot(t, "ipc/transport_responses", map[string]ipcReply{
-		"nil":                record(func(w assethttp.ResponseWriter) { transport.json(w, nil) }),
-		"unmarshalable":      record(func(w assethttp.ResponseWriter) { transport.json(w, make(chan int)) }),
-		"plain error":        record(func(w assethttp.ResponseWriter) { transport.httpError(w, errors.New("plain")) }),
-		"call error":         record(func(w assethttp.ResponseWriter) { transport.httpError(w, &CallError{Message: "m", Kind: RuntimeError}) }),
-		"unmarshalable call": record(func(w assethttp.ResponseWriter) { transport.httpError(w, &CallError{Message: "m", Cause: make(chan int)}) }),
+		"nil":           record(func(w assethttp.ResponseWriter) { transport.json(w, nil) }),
+		"unmarshalable": record(func(w assethttp.ResponseWriter) { transport.json(w, make(chan int)) }),
+		"plain error":   record(func(w assethttp.ResponseWriter) { transport.httpError(w, errors.New("plain")) }),
+		"call error":    record(func(w assethttp.ResponseWriter) { transport.httpError(w, &CallError{Message: "m", Kind: RuntimeError}) }),
+		"unmarshalable call": record(func(w assethttp.ResponseWriter) {
+			transport.httpError(w, &CallError{Message: "m", Cause: make(chan int)})
+		}),
 	})
 
 	log.Reset()

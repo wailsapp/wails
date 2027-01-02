@@ -109,8 +109,8 @@ import (
 	"bytes"
 	"errors"
 	"fmt"
-	"io"
 	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
+	"io"
 	"unsafe"
 
 	"encoding/json"

@@ -6,6 +6,7 @@ import (
 	"errors"
 	"io"
 	"net/http"
+	"net/http/httptest"
 	"strings"
 	"testing"
 	"time"
@@ -95,6 +96,8 @@ func TestDetectContentTypeParity(t *testing.T) {
 		[]byte("\xff\xd8\xff\xe0rest"),
 		[]byte("GIF89arest"),
 		[]byte("\x00asm\x01\x00\x00\x00"),
+		[]byte("Rar!\x1A\x07\x01\x00rest"),
+		[]byte("hello\x7fworld"),
 		[]byte{0x00, 0x01, 0x02, 0x03, 0x04},
 		nil,
 	}
@@ -192,4 +195,98 @@ func TestServeContent(t *testing.T) {
 			t.Fatalf("code = %d, want 416", rw.code)
 		}
 	})
+}
+
+func TestServeContentPreconditionParity(t *testing.T) {
+	payload := []byte("0123456789abcdef")
+	mod := time.Date(2026, 5, 1, 12, 0, 0, 0, time.UTC)
+	etag := `"v1"`
+
+	cases := []struct {
+		name       string
+		method     string
+		reqHeaders map[string]string
+		resHeaders map[string]string
+	}{
+		{
+			name:       "If-Range matching ETag",
+			method:     MethodGet,
+			reqHeaders: map[string]string{"Range": "bytes=0-3", "If-Range": etag},
+			resHeaders: map[string]string{"Etag": etag},
+		},
+		{
+			name:       "If-Range mismatched ETag returns 200 full",
+			method:     MethodGet,
+			reqHeaders: map[string]string{"Range": "bytes=0-3", "If-Range": `"v0"`},
+			resHeaders: map[string]string{"Etag": etag},
+		},
+		{
+			name:       "If-None-Match matching returns 304",
+			method:     MethodGet,
+			reqHeaders: map[string]string{"If-None-Match": etag},
+			resHeaders: map[string]string{"Etag": etag},
+		},
+		{
+			name:       "If-None-Match differs overrides If-Modified-Since",
+			method:     MethodGet,
+			reqHeaders: map[string]string{"If-None-Match": `"v0"`, "If-Modified-Since": mod.Format(TimeFormat)},
+			resHeaders: map[string]string{"Etag": etag},
+		},
+		{
+			name:       "If-Match failing returns 412",
+			method:     MethodGet,
+			reqHeaders: map[string]string{"If-Match": `"v0"`},
+			resHeaders: map[string]string{"Etag": etag},
+		},
+		{
+			name:       "If-Unmodified-Since failing returns 412",
+			method:     MethodGet,
+			reqHeaders: map[string]string{"If-Unmodified-Since": mod.Add(-time.Hour).Format(TimeFormat)},
+		},
+		{
+			name:       "Range 416 strips cache headers",
+			method:     MethodGet,
+			reqHeaders: map[string]string{"Range": "bytes=100-200"},
+			resHeaders: map[string]string{"Cache-Control": "max-age=60", "Etag": etag},
+		},
+		{
+			name:       "Range with Content-Encoding sets Content-Length",
+			method:     MethodGet,
+			reqHeaders: map[string]string{"Range": "bytes=0-3"},
+			resHeaders: map[string]string{"Content-Encoding": "gzip"},
+		},
+	}
+
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			stdReq := httptest.NewRequest(tc.method, "/file.txt", nil)
+			ahReq, _ := NewRequest(tc.method, "/file.txt", nil)
+			for k, v := range tc.reqHeaders {
+				stdReq.Header.Set(k, v)
+				ahReq.Header.Set(k, v)
+			}
+
+			stdRec := httptest.NewRecorder()
+			ahRW := newTestResponseWriter()
+			for k, v := range tc.resHeaders {
+				stdRec.Header().Set(k, v)
+				ahRW.Header().Set(k, v)
+			}
+
+			http.ServeContent(stdRec, stdReq, "file.txt", mod, bytes.NewReader(payload))
+			ServeContent(ahRW, ahReq, "file.txt", mod, bytes.NewReader(payload))
+
+			if ahRW.code != stdRec.Code {
+				t.Errorf("status = %d, want %d", ahRW.code, stdRec.Code)
+			}
+			if ahRW.body.String() != stdRec.Body.String() {
+				t.Errorf("body = %q, want %q", ahRW.body.String(), stdRec.Body.String())
+			}
+			for _, h := range []string{"Content-Length", "Content-Range", "Cache-Control", "Etag", "Last-Modified"} {
+				if got, want := ahRW.Header().Get(h), stdRec.Header().Get(h); got != want {
+					t.Errorf("header %s = %q, want %q", h, got, want)
+				}
+			}
+		})
+	}
 }

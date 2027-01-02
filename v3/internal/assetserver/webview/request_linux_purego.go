@@ -5,8 +5,8 @@ package webview
 // CGO-free (purego) port of request_linux.go.
 
 import (
-	"io"
 	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
+	"io"
 	"unsafe"
 )
 

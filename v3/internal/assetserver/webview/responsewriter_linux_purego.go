@@ -6,8 +6,8 @@ package webview
 
 import (
 	"fmt"
-	"io"
 	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
+	"io"
 	"os"
 	"strconv"
 	"sync"

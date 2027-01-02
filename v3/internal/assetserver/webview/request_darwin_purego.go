@@ -25,8 +25,8 @@ package webview
 
 import (
 	"bytes"
-	"io"
 	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
+	"io"
 	"runtime"
 	"sync"
 	"unsafe"

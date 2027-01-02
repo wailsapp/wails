@@ -5,8 +5,8 @@ package webview
 import (
 	"errors"
 	"fmt"
-	"io"
 	"github.com/wailsapp/wails/v3/internal/assetserver/assethttp"
+	"io"
 
 	"github.com/wailsapp/wails/v3/internal/webview2/pkg/edge"
 )
