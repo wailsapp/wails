@@ -108,6 +108,61 @@ func TestCheck_PicksWindowsItem(t *testing.T) {
 	}
 }
 
+// Older Sparkle and WinSparkle feeds put the version on the <enclosure>.
+func TestCheck_VersionOnEnclosure(t *testing.T) {
+	tests := []struct {
+		name     string
+		elements string
+		attrs    string
+		want     string
+	}{
+		{"version", "", `sparkle:version="2.0.0"`, "2.0.0"},
+		{"build number and short version", "", `sparkle:version="145" sparkle:shortVersionString="2.0.0"`, "2.0.0"},
+		{"build number on item, short version on enclosure", "<sparkle:version>145</sparkle:version>", `sparkle:shortVersionString="2.0.0"`, "2.0.0"},
+		{"item wins over enclosure", "<sparkle:shortVersionString>2.0.0</sparkle:shortVersionString>", `sparkle:shortVersionString="3.0.0"`, "2.0.0"},
+		{"blank item version falls back to enclosure", "<sparkle:shortVersionString> </sparkle:shortVersionString>", `sparkle:shortVersionString="2.0.0"`, "2.0.0"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				fmt.Fprintf(w, `<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <item>
+      <title>Old</title>
+      <enclosure url="https://example.com/app-1.0.0.zip" sparkle:version="1.0.0" sparkle:shortVersionString="1.0.0"/>
+    </item>
+    <item>
+      <title>New</title>
+      %s
+      <enclosure url="https://example.com/app-new.zip" %s/>
+    </item>
+  </channel>
+</rss>`, tt.elements, tt.attrs)
+			}))
+			defer srv.Close()
+
+			p, err := appcast.New(appcast.Config{URL: srv.URL})
+			if err != nil {
+				t.Fatal(err)
+			}
+			rel, err := p.Check(context.Background(), updater.CheckRequest{CurrentVersion: "1.0.0", Platform: "windows", Arch: "amd64"})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if rel == nil {
+				t.Fatal("expected release")
+			}
+			if rel.Version != tt.want {
+				t.Errorf("version: got %q, want %q", rel.Version, tt.want)
+			}
+			if rel.Artifact.Filename != "app-new.zip" {
+				t.Errorf("filename: %q", rel.Artifact.Filename)
+			}
+		})
+	}
+}
+
 func TestCheck_UpToDate_NoNewerVersion(t *testing.T) {
 	var host string
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
