@@ -1,6 +1,10 @@
 package application
 
-import "github.com/wailsapp/wails/v3/internal/userpaths"
+import (
+	"sync"
+
+	"github.com/wailsapp/wails/v3/internal/userpaths"
+)
 
 type PathType int
 
@@ -68,23 +72,16 @@ const (
 	PathPublicShare
 )
 
-var resolvedPaths = userpaths.Resolve()
+var (
+	resolvedPathsOnce sync.Once
+	resolvedPathsVal  userpaths.Locations
+)
 
-var paths = map[PathType]string{
-	PathHome:        resolvedPaths.Home,
-	PathDataHome:    resolvedPaths.DataHome,
-	PathConfigHome:  resolvedPaths.ConfigHome,
-	PathStateHome:   resolvedPaths.StateHome,
-	PathCacheHome:   resolvedPaths.CacheHome,
-	PathRuntimeDir:  resolvedPaths.RuntimeDir,
-	PathDesktop:     resolvedPaths.Desktop,
-	PathDownload:    resolvedPaths.Download,
-	PathDocuments:   resolvedPaths.Documents,
-	PathMusic:       resolvedPaths.Music,
-	PathPictures:    resolvedPaths.Pictures,
-	PathVideos:      resolvedPaths.Videos,
-	PathTemplates:   resolvedPaths.Templates,
-	PathPublicShare: resolvedPaths.PublicShare,
+func resolvedPaths() userpaths.Locations {
+	resolvedPathsOnce.Do(func() {
+		resolvedPathsVal = userpaths.Resolve()
+	})
+	return resolvedPathsVal
 }
 
 type PathTypes int
@@ -117,19 +114,56 @@ const (
 	PathsApplicationDirs
 )
 
-var pathdirs = map[PathTypes][]string{
-	PathsDataDirs:        resolvedPaths.DataDirs,
-	PathsConfigDirs:      resolvedPaths.ConfigDirs,
-	PathsFontDirs:        resolvedPaths.FontDirs,
-	PathsApplicationDirs: resolvedPaths.ApplicationDirs,
-}
-
 // Path returns the path for the given selector
 func Path(selector PathType) string {
-	return paths[selector]
+	p := resolvedPaths()
+	switch selector {
+	case PathHome:
+		return p.Home
+	case PathDataHome:
+		return p.DataHome
+	case PathConfigHome:
+		return p.ConfigHome
+	case PathStateHome:
+		return p.StateHome
+	case PathCacheHome:
+		return p.CacheHome
+	case PathRuntimeDir:
+		return p.RuntimeDir
+	case PathDesktop:
+		return p.Desktop
+	case PathDownload:
+		return p.Download
+	case PathDocuments:
+		return p.Documents
+	case PathMusic:
+		return p.Music
+	case PathPictures:
+		return p.Pictures
+	case PathVideos:
+		return p.Videos
+	case PathTemplates:
+		return p.Templates
+	case PathPublicShare:
+		return p.PublicShare
+	default:
+		return ""
+	}
 }
 
 // Paths returns the paths for the given selector
 func Paths(selector PathTypes) []string {
-	return pathdirs[selector]
+	p := resolvedPaths()
+	switch selector {
+	case PathsDataDirs:
+		return p.DataDirs
+	case PathsConfigDirs:
+		return p.ConfigDirs
+	case PathsFontDirs:
+		return p.FontDirs
+	case PathsApplicationDirs:
+		return p.ApplicationDirs
+	default:
+		return nil
+	}
 }
