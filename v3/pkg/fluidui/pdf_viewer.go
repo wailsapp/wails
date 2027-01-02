@@ -85,6 +85,12 @@ type PDFViewer struct {
 	thumbSeq    int
 	railShown   bool
 
+	// ui is known once the viewer has been laid out. dragging is a press on the
+	// page surface that is scrolling it, last seen at dragX, dragY in the view.
+	ui           *UI
+	dragging     bool
+	dragX, dragY float64
+
 	// pixelScale is the display density pages are rendered for, and seenScale
 	// the one the page was last drawn at; a difference renders the page again.
 	pixelScale, seenScale float64
@@ -238,6 +244,11 @@ func NewPDFViewer(id string, props PDFViewerProps) *PDFViewer {
 
 	p.pageWidget = idNewCustom(id+"::page", p.paintPage).Widget
 	p.pageWidget.Accessibility = &AccessibilityOptions{Role: AccessibilityText, Label: label("Page surface")}
+	p.pageWidget.OnPointer = p.pagePointer
+	p.pageWidget.component = &componentHooks{afterLayout: func(ui *UI, _ *Widget) {
+		p.ui = ui
+		p.updateCursor()
+	}}
 	surface := idNewScrollArea(id+"::surface", ScrollAreaProps{}, Element{Widget: p.pageWidget})
 	p.surface = surface.Widget
 	p.surface.Flex = &FlexStyle{Grow: 1, Basis: Px(0), MinWidth: Px(0), MinHeight: Px(0)}
@@ -716,6 +727,55 @@ func (p *PDFViewer) railPointer(event PointerEvent) bool {
 	return true
 }
 
+// pagePointer scrolls the page surface by a drag on it, the page following the
+// pointer. A page that fits its view leaves the press alone.
+func (p *PDFViewer) pagePointer(event PointerEvent) bool {
+	// The event is relative to the page, which moves as it scrolls: take the
+	// offset off to have the pointer's place in the view.
+	x, y := event.X-p.surface.ScrollX, event.Y-p.surface.ScrollY
+	switch event.Phase {
+	case PointerPress:
+		if !p.scrollable() {
+			return false
+		}
+		p.dragging, p.dragX, p.dragY = true, x, y
+	case PointerMove:
+		if !p.dragging {
+			return false
+		}
+		// Only fails for a surface that has left the tree.
+		_ = p.ui.ScrollTo(p.surface.ID, p.surface.ScrollX-(x-p.dragX), p.surface.ScrollY-(y-p.dragY))
+		p.dragX, p.dragY = x, y
+	case PointerRelease, PointerCancel:
+		if !p.dragging {
+			return false
+		}
+		p.dragging = false
+	}
+	p.updateCursor()
+	return true
+}
+
+func (p *PDFViewer) scrollable() bool {
+	if p.ui == nil {
+		return false
+	}
+	limits := p.ui.scrollLimits(p.surface)
+	return limits.X > 0 || limits.Y > 0
+}
+
+// updateCursor offers a hand over a page that a drag can scroll.
+func (p *PDFViewer) updateCursor() {
+	cursor := CursorDefault
+	switch {
+	case p.dragging:
+		cursor = CursorGrabbing
+	case p.scrollable():
+		cursor = CursorGrab
+	}
+	p.pageWidget.CursorOverride = &cursor
+}
+
 // renderKey is the render a page needs at the current zoom and display density.
 func (p *PDFViewer) renderKey(page int) pdfRenderKey {
 	return pdfRenderKey{page: page, zoom: math.Round(p.zoom*1000) / 1000, scale: max(1, p.pixelScale)}
@@ -740,6 +800,7 @@ func (p *PDFViewer) updateSurface() {
 	p.pageWidget.Bounds = Rect{W: width + 2*pdfPagePadding, H: height + 2*pdfPagePadding}
 	p.surface.ContentWidth = p.pageWidget.Bounds.W
 	p.surface.ContentHeight = p.pageWidget.Bounds.H
+	p.updateCursor()
 }
 
 func (p *PDFViewer) updateRail() {
