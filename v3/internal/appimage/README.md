@@ -20,8 +20,10 @@ privileges. Archive modes are explicit Linux modes. `RuntimeIdentity` hashes the
 selected destination/source mappings, source modes and contents, launcher, target
 profile, and runtime artifact. Call it after binary inputs become available.
 
-The external AppImage type-2 runtime is downloaded by immutable release-asset ID
-and verified against pinned SHA256 values in `runtime_asset.go`. A local
+The external AppImage type-2 runtime is downloaded from the release download URL,
+which does not count against the GitHub REST API rate limit, with the pinned
+release-asset ID as a fallback. Either source is verified against pinned SHA256
+values in `runtime_asset.go`. A local
 `RuntimePath` override is target-validated and included in the content identity.
 This runtime remains an external dependency; the implementation is not wholly
 first-party. Runtime release:

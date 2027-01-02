@@ -10,7 +10,7 @@ import (
 	"time"
 )
 
-func ensureTool(ctx context.Context, client *http.Client, url, filename string, force bool) (err error) {
+func ensureTool(ctx context.Context, client *http.Client, url, filename string, force bool, checks ...func(string) error) (err error) {
 	if err = ctx.Err(); err != nil {
 		return err
 	}
@@ -55,6 +55,11 @@ func ensureTool(ctx context.Context, client *http.Client, url, filename string, 
 	}
 	if err = output.Close(); err != nil {
 		return err
+	}
+	for _, check := range checks {
+		if err = check(output.Name()); err != nil {
+			return err
+		}
 	}
 	if err = ctx.Err(); err != nil {
 		return err
