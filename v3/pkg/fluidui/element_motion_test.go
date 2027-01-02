@@ -295,6 +295,59 @@ func TestOnFrameStopsWhenHiddenOrReduced(t *testing.T) {
 	}
 }
 
+func TestOnFrameOutsideDialogContentArea(t *testing.T) {
+	run := func(scrolling bool) int {
+		t.Helper()
+		calls := 0
+		children := []Element{
+			idNewCustom("badge", func(*Renderer, Rect) {}).WithFlex(FlexStyle{
+				Width:  Px(10),
+				Height: Px(10),
+				Margin: Edges{Top: -80},
+			}).OnFrame(func(float64) bool {
+				calls++
+				return true
+			}),
+		}
+		if scrolling {
+			for i := range 20 {
+				children = append(children, idText("row-"+string(rune('a'+i)), "Row content").WithFlex(FlexStyle{
+					Height: Px(40),
+				}))
+			}
+		}
+		dialog := idDialog("dialog", children...).Title("Dialog")
+		view := NewUI()
+		r, err := newTestRenderer(600, 300, 1, NeutralLight())
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer r.Close()
+		view.MeasureWidget = r.MeasureWidget
+		if err := view.AddTree(idButton("trigger", "Open").Trigger("dialog"), dialog); err != nil {
+			t.Fatal(err)
+		}
+		if err := view.Layout(Rect{W: 600, H: 300}); err != nil {
+			t.Fatal(err)
+		}
+		if err := view.OpenOverlay("dialog"); err != nil {
+			t.Fatal(err)
+		}
+		if err := view.Layout(Rect{W: 600, H: 300}); err != nil {
+			t.Fatal(err)
+		}
+		view.Update(0)
+		return calls
+	}
+
+	if got := run(false); got != 1 {
+		t.Fatalf("still dialog should run OnFrame for element outside content area: got %d calls, want 1", got)
+	}
+	if got := run(true); got != 0 {
+		t.Fatalf("scrolling dialog should skip OnFrame for element outside content area: got %d calls, want 0", got)
+	}
+}
+
 func morphStatesUI(t *testing.T, look Ref[string]) *UI {
 	t.Helper()
 	return motionUI(t, idFlexColumn("root",

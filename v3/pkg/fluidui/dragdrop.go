@@ -533,7 +533,9 @@ func (ui *UI) dragAncestorClips(target *Widget, cornerRadius float64, clip func(
 		case CollapsibleContentKind:
 			clip(parent, ui.worldBounds(parent), 0)
 		case ScrollAreaKind:
-			clip(parent, ui.scrollViewport(parent), max(0, cornerRadius-scrollInset(parent)))
+			if !ui.dialogScrollStill(parent) {
+				clip(parent, ui.scrollViewport(parent), max(0, cornerRadius-scrollInset(parent)))
+			}
 		case CarouselKind:
 			if !ui.carouselControl(child) {
 				clip(parent, ui.worldBounds(parent), 0)
