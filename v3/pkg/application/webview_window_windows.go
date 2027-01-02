@@ -637,6 +637,47 @@ func (w *windowsWebviewWindow) run() {
 		w.fitContent(currentScreen, options.Width, options.Height)
 	}
 
+	// Show standard solid windows with their theme, icon, background brush, and
+	// position before setupChromium() so the native frame appears immediately
+	// (~30ms) while WebView2 initializes asynchronously inside it instead of
+	// keeping the window invisible until NavigationCompleted.
+	if options.NativeContent == nil &&
+		!options.Hidden &&
+		!options.Frameless &&
+		options.BackgroundType == BackgroundTypeSolid &&
+		options.StartState != WindowStateMinimised &&
+		options.StartState != WindowStateFullscreen {
+		if !options.Windows.DisableIcon {
+			if icon, err := NewIconFromResource(w32.GetModuleHandle(""), uint16(3)); err == nil && icon != 0 {
+				w.setIcon(icon)
+			}
+		}
+		if options.Windows.Theme == Dark || (options.Windows.Theme == SystemDefault && w32.IsCurrentlyDarkMode()) {
+			w.applyDarkMode()
+		}
+		w32.SetBackgroundColour(w.hwnd, options.BackgroundColour.Red, options.BackgroundColour.Green, options.BackgroundColour.Blue)
+		switch {
+		case options.Screen != nil && options.InitialPosition == WindowCentered:
+			w.centerOnScreen(options.Screen)
+		case options.Screen != nil:
+			workArea := options.Screen.WorkArea
+			w.setPosition(workArea.X+options.X, workArea.Y+options.Y)
+		case options.InitialPosition == WindowCentered:
+			w.center()
+		default:
+			w.setPosition(options.X, options.Y)
+		}
+		cmd := w32.SW_SHOW
+		if options.ShowInactive {
+			cmd = w32.SW_SHOWNOACTIVATE
+		} else if options.StartState == WindowStateMaximised {
+			cmd = w32.SW_SHOWMAXIMIZED
+		}
+		w32.ShowWindow(w.hwnd, cmd)
+		w32.UpdateWindow(w.hwnd)
+		w.windowShown = true
+	}
+
 	if options.NativeContent == nil && !w.setupChromium(false) {
 		if w.closedWhileStarting() {
 			// The window was closed, or the application quit, while WebView2 was
