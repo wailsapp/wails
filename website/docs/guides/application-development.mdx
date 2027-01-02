@@ -32,9 +32,9 @@ func (a *App) shutdown(ctx context.Context) {
 
 - The startup method is called as soon as Wails allocates the resources it needs and is a good place for creating resources,
   setting up event listeners and anything else the application needs at startup.
-  It is given a [`context.Context`](https://pkg.go.dev/context) which is usually saved in a struct field. This context is needed for calling the
-  [runtime](../reference/runtime/intro.mdx). If this method returns an error, the application will terminate.
-  In dev mode, the error will be output to the console.
+  The `OnStartup` hook receives a [`context.Context`](https://pkg.go.dev/context) and returns no value.
+  This context is usually saved in a struct field for later runtime calls.
+  To call runtime methods at startup, use [OnDomReady](../reference/runtime/intro.mdx).
 
 - The shutdown method will be called by Wails right at the end of the shutdown process. This is a good place to deallocate
   memory and perform any shutdown tasks.
