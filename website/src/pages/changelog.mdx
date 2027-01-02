@@ -49,6 +49,10 @@ v2.17.7 is the last release recorded here. Release notes for newer v2 releases a
 
 - Fixed `MessageDialog` not showing the application icon on Windows [#3684](https://github.com/wailsapp/wails/issues/3684) by @DangTAnh
 
+### Fixed
+
+- Fixed the `wails dev` reconnect overlay failing to mount with the bundled Svelte 5 runtime, which logged `TypeError: Cannot read properties of null (reading 'nodes')` on every page load [#6317](https://github.com/wailsapp/wails/issues/6317) by @DangTAnh
+
 ## v2.17.1 - 2026-11-01
 
 ### Security
