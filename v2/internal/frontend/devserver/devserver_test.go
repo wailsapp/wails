@@ -196,6 +196,37 @@ func TestIPCWebSocketGate(t *testing.T) {
 		}
 	})
 
+	// Each message is handled in its own goroutine, so half-close and read until
+	// the server hangs up rather than trusting the order of the replies.
+	t.Run("drag and runtime:ready are not dispatched", func(t *testing.T) {
+		h := withCookie()
+		h.Set("Origin", sameOriginHeader)
+		conn, resp, err := websocket.DefaultDialer.Dial(wsURL(ts), h)
+		if err != nil {
+			t.Fatalf("upgrade failed: %v (status %d)", err, statusOf(resp))
+		}
+		defer conn.Close()
+		for _, m := range []string{"drag", "runtime:ready", "ping"} {
+			if err := conn.WriteMessage(websocket.TextMessage, []byte(m)); err != nil {
+				t.Fatalf("write %q: %v", m, err)
+			}
+		}
+		if err := conn.NetConn().(*net.TCPConn).CloseWrite(); err != nil {
+			t.Fatalf("half-close: %v", err)
+		}
+		var got []string
+		for {
+			_, msg, err := conn.ReadMessage()
+			if err != nil {
+				break
+			}
+			got = append(got, string(msg))
+		}
+		if len(got) != 1 || got[0] != echoPrefix+"ping" {
+			t.Errorf("replies = %q, want only %q", got, echoPrefix+"ping")
+		}
+	})
+
 	// Browsers do not scope cookies by port, so another dev server's cookie may
 	// be sent along; it must not open this server's IPC.
 	t.Run("another port's cookie is rejected", func(t *testing.T) {
