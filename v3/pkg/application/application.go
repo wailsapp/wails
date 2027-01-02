@@ -637,7 +637,7 @@ func (a *App) GetPID() int {
 }
 
 func (a *App) info(message string, args ...any) {
-	if a.Logger != nil {
+	if a.Logger != nil && a.Logger.Enabled(context.Background(), slog.LevelInfo) {
 		go func() {
 			defer handlePanic()
 			a.Logger.Info(message, args...)
@@ -646,7 +646,7 @@ func (a *App) info(message string, args ...any) {
 }
 
 func (a *App) debug(message string, args ...any) {
-	if a.Logger != nil {
+	if a.Logger != nil && a.Logger.Enabled(context.Background(), slog.LevelDebug) {
 		go func() {
 			defer handlePanic()
 			a.Logger.Debug(message, args...)

@@ -70,14 +70,16 @@ func (a *AssetServer) ServeHTTP(rw http.ResponseWriter, req *http.Request) {
 	if debugEnabled {
 		start = time.Now()
 	}
-	wrapped := newContentTypeSniffer(rw)
-	defer func() {
-		if _, err := wrapped.complete(); err != nil {
-			a.options.Logger.ErrorContext(req.Context(), "Error writing response data.", "uri", req.RequestURI, "error", err)
-		}
-	}()
-
 	req = req.WithContext(contextWithLogger(req.Context(), a.options.Logger))
+	wrapped, alreadyWrapped := rw.(*contentTypeSniffer)
+	if !alreadyWrapped {
+		wrapped = newContentTypeSniffer(rw)
+		defer func() {
+			if _, err := wrapped.complete(); err != nil {
+				a.options.Logger.ErrorContext(req.Context(), "Error writing response data.", "uri", req.RequestURI, "error", err)
+			}
+		}()
+	}
 	a.handler.ServeHTTP(wrapped, req)
 
 	if debugEnabled {
