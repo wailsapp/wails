@@ -23,6 +23,7 @@ sourcePath: "community/showcase/index.md"
 <a class="mpress-showcase-card" href="/community/showcase/kira/"><img src="/assets/showcase-images/kira_screenshot_1.png" alt="Kira 截图" loading="lazy"><span>Kira</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/ltools/"><img src="/assets/showcase-images/ltools.webp" alt="LTools 截图" loading="lazy"><span>LTools</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/mchat/"><img src="/assets/showcase-images/mchat.png" alt="Mchat 截图" loading="lazy"><span>Mchat</span></a>
+<a class="mpress-showcase-card" href="/community/showcase/mendifold/"><img src="/assets/showcase-images/mendifold-inspection.png" alt="Mendifold 截图" loading="lazy"><span>Mendifold</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/minecraftupdater/"><img src="/assets/showcase-images/minecraft-mod-updater.webp" alt="Minecraft Updater 截图" loading="lazy"><span>Minecraft Updater</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/minesweeper-xp/"><img src="/assets/showcase-images/minesweeper-xp.webp" alt="Minesweeper XP 截图" loading="lazy"><span>Minesweeper XP</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/modalfilemanager/"><img src="/assets/showcase-images/modalfilemanager.webp" alt="Modal File Manager 截图" loading="lazy"><span>Modal File Manager</span></a>

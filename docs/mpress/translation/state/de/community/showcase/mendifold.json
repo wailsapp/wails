@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 2,
+  "extractor": "markdown-blocks-v2",
+  "pageKey": "b9c0d00255de092b9cc7",
+  "sourceFile": "community/showcase/mendifold.md",
+  "sourceLanguage": "en",
+  "targetLanguage": "de",
+  "segments": {
+    "b0001-text-01": {
+      "sourceHash": "8e2ce2500d22b3ae6c3f6c762e057c74fddb13617798ed50c292f048ee25dce5",
+      "targetHash": "b6eefbaace4a2cdfc96822e2b54dc699faef421bea67d199337f05d8d0387e8c",
+      "status": "adopted",
+      "sourcePreview": "![Mendifold highlighting non-manifold edges on a gear](/assets/showcase-images/mendifold-inspection.…",
+      "provider": "adopted",
+      "updatedAt": "2026-12-15T20:01:24Z",
+      "adoptedFrom": "cb8a8560e55b3f23e86ebef27c90e3836e3d9ac1"
+    },
+    "b0002-text-01": {
+      "sourceHash": "9ac0b9cd9f9fdcce99c3570c398529a1b72dae147fb65d7965aa16ad19dc1757",
+      "targetHash": "826f94b5383bcf27c307333dd61d4f2aea3f6b52bddd520e9ee27b1f90d1a9be",
+      "status": "adopted",
+      "sourcePreview": "Mendifold is a desktop app for inspecting and repairing STL meshes offline. Open an STL model to fin…",
+      "provider": "adopted",
+      "updatedAt": "2026-12-15T20:01:24Z",
+      "adoptedFrom": "cb8a8560e55b3f23e86ebef27c90e3836e3d9ac1"
+    },
+    "b0003-text-01": {
+      "sourceHash": "db3af30a4b61af23abc135baf72f7d7acb30cc112b49788a64c7346d331450c6",
+      "targetHash": "a6cc9fa6bdc1ad8ae9eb8c28e75e363a78e59fc44a91780e1497af915866d4ee",
+      "status": "adopted",
+      "sourcePreview": "Built with Wails v2.16.0, Go, React and TypeScript.",
+      "provider": "adopted",
+      "updatedAt": "2026-12-15T20:01:24Z",
+      "adoptedFrom": "cb8a8560e55b3f23e86ebef27c90e3836e3d9ac1"
+    },
+    "b0004-text-01": {
+      "sourceHash": "e19402a5e04cba1569faf6a403efd5a828784837303693824d9d1ef3fdff5784",
+      "targetHash": "2dc5c7418327aa7cd67db56836601117df9bdedba0fa63d268d8e3a2917d027b",
+      "status": "adopted",
+      "sourcePreview": "[View on GitHub](https://github.com/Fi5t/mendifold) | [Releases on GitHub](https://github.com/Fi5t/m…",
+      "provider": "adopted",
+      "updatedAt": "2026-12-15T20:01:24Z",
+      "adoptedFrom": "cb8a8560e55b3f23e86ebef27c90e3836e3d9ac1"
+    },
+    "fm-description": {
+      "sourceHash": "d52f0ae868af8450fd07286f8fd6eac34af72cd7a7d6644510e8a297a7eec655",
+      "targetHash": "93e4b9ce575db442f12dd3cd12dd477d400de13a2055d6ab15242aba9b905019",
+      "status": "adopted",
+      "sourcePreview": "Inspect and repair STL meshes offline",
+      "provider": "adopted",
+      "updatedAt": "2026-12-15T20:01:24Z",
+      "adoptedFrom": "cb8a8560e55b3f23e86ebef27c90e3836e3d9ac1"
+    },
+    "fm-title": {
+      "sourceHash": "8896bc6c208a50ca7364d77f70ffa8340bb3f02b12db85264bc7e93d52d5b0ee",
+      "targetHash": "8896bc6c208a50ca7364d77f70ffa8340bb3f02b12db85264bc7e93d52d5b0ee",
+      "status": "adopted",
+      "sourcePreview": "Mendifold",
+      "provider": "adopted",
+      "updatedAt": "2026-12-15T20:01:24Z",
+      "adoptedFrom": "cb8a8560e55b3f23e86ebef27c90e3836e3d9ac1"
+    }
+  }
+}

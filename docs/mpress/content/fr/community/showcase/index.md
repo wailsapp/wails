@@ -23,6 +23,7 @@ Consultez la section [Comment ajouter mon projet à la vitrine](#comment-ajouter
 <a class="mpress-showcase-card" href="/community/showcase/kira/"><img src="/assets/showcase-images/kira_screenshot_1.png" alt="Capture d’écran de Kira" loading="lazy"><span>Kira</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/ltools/"><img src="/assets/showcase-images/ltools.webp" alt="Capture d’écran de LTools" loading="lazy"><span>LTools</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/mchat/"><img src="/assets/showcase-images/mchat.png" alt="Capture d’écran de Mchat" loading="lazy"><span>Mchat</span></a>
+<a class="mpress-showcase-card" href="/community/showcase/mendifold/"><img src="/assets/showcase-images/mendifold-inspection.png" alt="Capture d’écran de Mendifold" loading="lazy"><span>Mendifold</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/minecraftupdater/"><img src="/assets/showcase-images/minecraft-mod-updater.webp" alt="Capture d’écran de Minecraft Updater" loading="lazy"><span>Minecraft Updater</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/minesweeper-xp/"><img src="/assets/showcase-images/minesweeper-xp.webp" alt="Capture d’écran de Minesweeper XP" loading="lazy"><span>Minesweeper XP</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/modalfilemanager/"><img src="/assets/showcase-images/modalfilemanager.webp" alt="Capture d’écran de Modal File Manager" loading="lazy"><span>Modal File Manager</span></a>
