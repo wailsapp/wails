@@ -2,6 +2,20 @@
 
 package graphics
 
+import "sync/atomic"
+
+var (
+	maxViewportWidth  atomic.Int64
+	maxViewportHeight atomic.Int64
+)
+
+// SetMaxViewportDims records the driver's GL_MAX_VIEWPORT_DIMS limit so the
+// shared viewport size and projection matrix never exceed what the driver allows.
+func SetMaxViewportDims(width, height int) {
+	maxViewportWidth.Store(int64(width))
+	maxViewportHeight.Store(int64(height))
+}
+
 // ViewportSize is the width or height of the viewport to draw to an internal image of
 // this size with, which OpenGL clips to the image.
 //
@@ -11,11 +25,23 @@ package graphics
 // a picture drawn again would not match the whole. Targets of up to 4096 pixels
 // therefore share one viewport, and larger ones have a power of two.
 func ViewportSize(internalSize int) int {
+	return viewportSizeWithLimit(internalSize, 0)
+}
+
+// ViewportSizeXY returns the viewport width and height for an off-screen internal
+// image, falling back to the target's own size along any axis where the rounded
+// shared viewport would exceed the recorded GL_MAX_VIEWPORT_DIMS limit.
+func ViewportSizeXY(internalWidth, internalHeight int) (int, int) {
+	return viewportSizeWithLimit(internalWidth, int(maxViewportWidth.Load())),
+		viewportSizeWithLimit(internalHeight, int(maxViewportHeight.Load()))
+}
+
+func viewportSizeWithLimit(internalSize, maxDim int) int {
 	r := 4096
 	for r < internalSize {
 		r <<= 1
 	}
-	if r > 16384 { // a driver may allow a viewport no larger than its largest texture
+	if r > 16384 || (maxDim > 0 && r > maxDim) {
 		return internalSize
 	}
 	return r

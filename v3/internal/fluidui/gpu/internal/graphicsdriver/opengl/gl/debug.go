@@ -371,6 +371,15 @@ func (d *DebugContext) GetInteger(arg0 uint32) int {
 	return out0
 }
 
+func (d *DebugContext) GetMaxViewportDims() (int, int) {
+	out0, out1 := d.Context.GetMaxViewportDims()
+	fmt.Fprintln(os.Stderr, "GetMaxViewportDims")
+	if e := d.Context.GetError(); e != NO_ERROR {
+		panic(fmt.Sprintf("gl: GetError() returned %d at GetMaxViewportDims", e))
+	}
+	return out0, out1
+}
+
 func (d *DebugContext) GetProgramInfoLog(arg0 uint32) string {
 	out0 := d.Context.GetProgramInfoLog(arg0)
 	fmt.Fprintln(os.Stderr, "GetProgramInfoLog")

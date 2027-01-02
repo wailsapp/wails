@@ -311,6 +311,12 @@ func (c *defaultContext) GetInteger(pname uint32) int {
 	return int(dst)
 }
 
+func (c *defaultContext) GetMaxViewportDims() (int, int) {
+	var dst [2]int32
+	purego.SyscallN(c.gpGetIntegerv, uintptr(MAX_VIEWPORT_DIMS), uintptr(unsafe.Pointer(&dst[0])))
+	return int(dst[0]), int(dst[1])
+}
+
 func (c *defaultContext) GetProgramInfoLog(program uint32) string {
 	bufSize := c.GetProgrami(program, INFO_LOG_LENGTH)
 	if bufSize == 0 {

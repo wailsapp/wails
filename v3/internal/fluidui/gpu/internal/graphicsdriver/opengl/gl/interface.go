@@ -67,6 +67,7 @@ type Context interface {
 	GetError() uint32
 	GetExtension(name string) any
 	GetInteger(pname uint32) int
+	GetMaxViewportDims() (int, int)
 	GetProgramInfoLog(program uint32) string
 	GetProgrami(program uint32, pname uint32) int
 	GetShaderInfoLog(shader uint32) string
