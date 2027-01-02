@@ -664,7 +664,11 @@ func (w *windowsWebviewWindow) run() {
 	w.setCloseButtonState(options.CloseButtonState)
 
 	// Register the window with the application
-	getNativeApplication().registerWindow(w)
+	nativeApp := getNativeApplication()
+	nativeApp.registerWindow(w)
+	// If a hidden window was shown while WebView2 was starting, its initial
+	// WM_ACTIVATE arrived before registerWindow and never reached WndProc.
+	nativeApp.syncActiveWindowIfForeground(w, w.isActive())
 
 	w.setResizable(!options.DisableResize)
 

@@ -406,6 +406,12 @@ func (m *windowsApp) registerWindow(result *windowsWebviewWindow) {
 	m.windowMapLock.Unlock()
 }
 
+func (m *windowsApp) syncActiveWindowIfForeground(w *windowsWebviewWindow, isActive bool) {
+	if w != nil && w.parent != nil && isActive {
+		m.currentWindowID = w.parent.id
+	}
+}
+
 func (m *windowsApp) registerSystemTray(result *windowsSystemTray) {
 	m.systrayMapLock.Lock()
 	defer m.systrayMapLock.Unlock()

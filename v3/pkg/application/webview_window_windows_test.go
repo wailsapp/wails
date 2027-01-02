@@ -153,3 +153,22 @@ func TestWindowsFullscreenConstraintRoundTrip(t *testing.T) {
 		})
 	}
 }
+
+func TestWindowsSyncActiveWindowIfForeground(t *testing.T) {
+	app := &windowsApp{currentWindowID: 7}
+	w := &windowsWebviewWindow{
+		parent: &WebviewWindow{id: 42},
+	}
+
+	// Inactive window must not overwrite an existing currentWindowID.
+	app.syncActiveWindowIfForeground(w, false)
+	if got := app.getCurrentWindowID(); got != 7 {
+		t.Fatalf("inactive window overwrote currentWindowID: got %d, want 7", got)
+	}
+
+	// Foreground window whose WM_ACTIVATE arrived before registerWindow must become current.
+	app.syncActiveWindowIfForeground(w, true)
+	if got := app.getCurrentWindowID(); got != 42 {
+		t.Fatalf("foreground window did not set currentWindowID: got %d, want 42", got)
+	}
+}
