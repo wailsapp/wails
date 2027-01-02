@@ -52,6 +52,7 @@ Lihat bagian [Cara menambahkan proyek saya ke etalase](#cara-menambahkan-proyek-
 <a class="mpress-showcase-card" href="/community/showcase/mqstudio/"><img src="/assets/showcase-images/mqstudio.webp" alt="Tangkapan layar MQ Studio" loading="lazy"><span>MQ Studio</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/larvyn/"><img src="/assets/showcase-images/larvyn-agents.webp" alt="Tangkapan layar Larvyn" loading="lazy"><span>Larvyn</span></a>
 <a class="mpress-showcase-card" href="/community/showcase/wscreensavers/"><img src="/assets/showcase-images/wscreensavers.png" alt="Tangkapan layar WScreenSavers" loading="lazy"><span>WScreenSavers</span></a>
+<a class="mpress-showcase-card" href="/community/showcase/numen/"><img src="/assets/showcase-images/numen.webp" alt="Tangkapan layar Numen" loading="lazy"><span>Numen</span></a>
 </div>
 
 ## Cara menambahkan proyek saya ke etalase
