@@ -226,8 +226,6 @@ func CenterWindow(hwnd HWND) {
 
 	info := GetMonitorInfoForWindow(hwnd)
 	workRect := info.RcWork
-	screenMiddleW := workRect.Left + (workRect.Right-workRect.Left)/2
-	screenMiddleH := workRect.Top + (workRect.Bottom-workRect.Top)/2
 	var winRect *RECT
 	if !frameless {
 		winRect = GetWindowRect(hwnd)
@@ -236,9 +234,16 @@ func CenterWindow(hwnd HWND) {
 	}
 	winWidth := winRect.Right - winRect.Left
 	winHeight := winRect.Bottom - winRect.Top
-	windowX := screenMiddleW - (winWidth / 2)
-	windowY := screenMiddleH - (winHeight / 2)
+	windowX, windowY := centeredWindowOrigin(workRect.Left, workRect.Top, workRect.Right, workRect.Bottom, winWidth, winHeight)
 	SetWindowPos(hwnd, HWND_TOP, int(windowX), int(windowY), int(winWidth), int(winHeight), SWP_NOSIZE|SWP_NOACTIVATE)
+}
+
+func centeredWindowOrigin(workLeft, workTop, workRight, workBottom, winWidth, winHeight int32) (int32, int32) {
+	screenMiddleW := workLeft + (workRight-workLeft)/2
+	screenMiddleH := workTop + (workBottom-workTop)/2
+	windowX := max(workLeft, screenMiddleW-(winWidth/2))
+	windowY := max(workTop, screenMiddleH-(winHeight/2))
+	return windowX, windowY
 }
 
 func getWindowInfo(hwnd HWND) *WINDOWINFO {
