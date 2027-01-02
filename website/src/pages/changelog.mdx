@@ -73,6 +73,10 @@ v2.17.7 is the last release recorded here. Release notes for newer v2 releases a
 
 - Fixed a memory leak in the macOS and Linux frontends where `Calloc` never freed the C strings it allocated for dialogs, menus and window setup by @4RH1T3CT0R7
 
+### Fixed
+
+- Fixed v2 `svelte` and `svelte-ts` templates scaffolding a blank page by migrating from the removed Svelte 4 `new App()` API to Svelte 5 `mount()` [#6001](https://github.com/wailsapp/wails/issues/6001) by @haoku123
+
 ## v2.15.0 - 2026-08-17
 
 ### Added
