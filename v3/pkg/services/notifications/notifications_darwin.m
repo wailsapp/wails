@@ -430,13 +430,17 @@ void registerNotificationCategory(int channelID, const char *categoryId, const c
     
     NSData *jsonData = [actionsJsonStr dataUsingEncoding:NSUTF8StringEncoding];
     NSError *error = nil;
-    NSArray *actionsArray = [NSJSONSerialization JSONObjectWithData:jsonData options:0 error:&error];
+    // Fragments allowed: a nil Actions slice reaches here as JSON null.
+    id parsedActions = [NSJSONSerialization JSONObjectWithData:jsonData options:NSJSONReadingFragmentsAllowed error:&error];
     
     if (error) {
         NSString *errorMsg = [NSString stringWithFormat:@"Error: %@", [error localizedDescription]];
         captureResult(channelID, false, [errorMsg UTF8String]);
         return;
     }
+    
+    // Anything but an array (null) means no actions.
+    NSArray *actionsArray = [parsedActions isKindOfClass:[NSArray class]] ? parsedActions : @[];
     
     NSMutableArray *actions = [NSMutableArray array];
     
