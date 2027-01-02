@@ -73,6 +73,10 @@ v2.17.7 is the last release recorded here. Release notes for newer v2 releases a
 
 - Fixed a memory leak in the macOS and Linux frontends where `Calloc` never freed the C strings it allocated for dialogs, menus and window setup by @4RH1T3CT0R7
 
+### Fixed
+
+- Fixed `wails doctor` reporting `libwebkit` as missing on Arch Linux, which has replaced the unversioned `webkit2gtk` package with `webkit2gtk-4.1`. Doctor now also notes when the detected WebKit package needs `-tags webkit2_41` [#5775](https://github.com/wailsapp/wails/issues/5775) by @4RH1T3CT0R7
+
 ## v2.15.0 - 2026-08-17
 
 ### Added
