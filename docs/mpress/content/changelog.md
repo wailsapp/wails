@@ -28,6 +28,26 @@ _/
 
 ## [Unreleased]
 
+## v3.3.0-nightly.20261231 - 2026-12-31
+
+## Fixed
+- FluidUI: much better screen reader support, Unicode line breaking, word and paragraph selection, more faithful Markdown reading and writing, clickable cards, rows and items, Space and single-key shortcuts on Linux, and faster UI building, layout and long chats. in [PR](https://github.com/wailsapp/wails/pull/6856) by @leaanthony
+
+## v3.3.0-nightly.20261230 - 2026-12-30
+
+## Fixed
+- FluidUI: less repeated work when measuring mixed-script text, and no needless reallocation after a busy frame. in [PR](https://github.com/wailsapp/wails/pull/6915) by @taliesin-ai
+- keep virtual file names inside the given path, and don't truncate feature numbers in [PR](https://github.com/wailsapp/wails/pull/6917) by @taliesin-ai
+- FluidUI PDF viewer: fixed replacement characters in place of punctuation, and wrong spacing between words and letters. in [PR](https://github.com/wailsapp/wails/pull/6924) by @taliesin-ai
+- FluidUI component gallery: fixed a crash when editing the Inline record example. in [PR](https://github.com/wailsapp/wails/pull/6925) by @taliesin-ai
+
+## v3.3.0-nightly.20261229 - 2026-12-29
+
+## Fixed
+- The updater no longer downloads an update twice when the app checks during a download, and asking for updates again shows the download that is under way. in [PR](https://github.com/wailsapp/wails/pull/6895) by @taliesin-ai
+- skip missing GTK4 module directory when packaging AppImage in [PR](https://github.com/wailsapp/wails/pull/6900) by @chiliec
+- Work that an app posts to a hidden or minimised FluidUI window no longer stops after eight batches. in [PR](https://github.com/wailsapp/wails/pull/6901) by @taliesin-ai
+
 ## v3.3.0-nightly.20261228 - 2026-12-28
 
 ## Breaking Changes
