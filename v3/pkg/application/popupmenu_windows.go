@@ -13,7 +13,57 @@ import (
 
 const (
 	MenuItemMsgID = w32.WM_APP + 1024
+
+	// lastMenuCommandID is the highest command ID: WM_COMMAND carries it in
+	// the low word of wParam.
+	lastMenuCommandID = 0xFFFF
 )
+
+// menuCommandID is the command ID handed out last to a Win32Menu row.
+var menuCommandID atomic.Uint32
+
+// reserveMenuCommandIDs takes count consecutive command IDs above
+// MenuItemMsgID in one step and returns the first. A block that would pass
+// lastMenuCommandID starts again at MenuItemMsgID+1 instead, so a build's IDs
+// never go round in the middle and builds running at once never interleave:
+// each radio group keeps the ascending run of IDs CheckMenuRadioItem needs.
+//
+// IDs are not reused per menu or per rebuild. A WM_COMMAND still queued from
+// a menu that was rebuilt, replaced or cleared, or one from a context menu,
+// misses every row of later builds until the counter has gone round and
+// handed its ID out again. A menu that stays alive that long, such as a
+// window's menu, can then share an ID with a newer context menu, which the
+// window procedure tries first: ruling that out would need the live IDs of
+// every menu, not a counter.
+func reserveMenuCommandIDs(count int) (int, error) {
+	const available = lastMenuCommandID - MenuItemMsgID
+	if count < 1 || count > available {
+		return 0, fmt.Errorf("a menu of %d rows does not fit in the %d command IDs", count, available)
+	}
+	for {
+		last := menuCommandID.Load()
+		first := last + 1
+		if first <= MenuItemMsgID || first+uint32(count)-1 > lastMenuCommandID {
+			first = MenuItemMsgID + 1
+		}
+		if menuCommandID.CompareAndSwap(last, first+uint32(count)-1) {
+			return int(first), nil
+		}
+	}
+}
+
+// countMenuRows counts the rows buildMenu gives a command ID: every item,
+// hidden ones and those of submenus included.
+func countMenuRows(menu *Menu) int {
+	count := 0
+	for _, item := range menu.items {
+		count++
+		if item.submenu != nil {
+			count += countMenuRows(item.submenu)
+		}
+	}
+	return count
+}
 
 type RadioGroupMember struct {
 	ID       int
@@ -52,7 +102,6 @@ type Win32Menu struct {
 	checkboxItems map[*MenuItem][]int
 	radioGroups   map[*MenuItem][]*RadioGroup
 	menuData      *Menu
-	currentMenuID int
 	onMenuClose   func()
 	onMenuOpen    func()
 	isShowing     atomic.Bool // guards against concurrent TrackPopupMenuEx calls
@@ -65,6 +114,10 @@ type Win32Menu struct {
 	// See requestUpdate.
 	updatePending atomic.Bool
 	destroyed     bool
+
+	// nextID is the next command ID of the block reserved for the build in
+	// progress. See reserveMenuCommandIDs.
+	nextID int
 
 	// bitmaps tracks HBITMAP handles allocated by SetMenuIcons during
 	// buildMenu so they can be released when the menu is rebuilt or
@@ -134,8 +187,8 @@ func (p *Win32Menu) newMenu() w32.HMENU {
 func (p *Win32Menu) buildMenu(parentMenu w32.HMENU, inputMenu *Menu) error {
 	currentRadioGroup := RadioGroup{}
 	for _, item := range inputMenu.items {
-		p.currentMenuID++
-		itemID := p.currentMenuID
+		itemID := p.nextID
+		p.nextID++
 		p.menuMapping[itemID] = item
 
 		menuItemImpl := newMenuItemImpl(item, parentMenu, itemID)
@@ -250,6 +303,18 @@ func (p *Win32Menu) buildMenu(parentMenu w32.HMENU, inputMenu *Menu) error {
 }
 
 func (p *Win32Menu) Update() {
+	// Take the command IDs of the whole build in one block, so that no radio
+	// group's IDs go round in the middle or mix with another build's.
+	firstID := 0
+	if rows := countMenuRows(p.menuData); rows > 0 {
+		var err error
+		if firstID, err = reserveMenuCommandIDs(rows); err != nil {
+			globalApplication.error("menu rebuild failed, keeping previous menu: %v", err)
+			return
+		}
+	}
+	p.nextID = firstID
+
 	// Stage the rebuild into a fresh HMENU and fresh maps, only swapping the
 	// old state out once buildMenu returns successfully. On failure, the
 	// previous menu (if any) stays displayed and usable. Note: buildMenu
@@ -280,7 +345,6 @@ func (p *Win32Menu) Update() {
 	p.menuMapping = make(map[int]*MenuItem)
 	p.checkboxItems = make(map[*MenuItem][]int)
 	p.radioGroups = make(map[*MenuItem][]*RadioGroup)
-	p.currentMenuID = MenuItemMsgID
 	p.bitmaps = nil
 	p.detachedSubmenus = make(detachedSubmenuSet)
 
