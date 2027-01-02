@@ -1,6 +1,7 @@
 package stage
 
 import (
+	"github.com/wailsapp/wails/v3/internal/fluidui/uihost"
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
 	"image"
 	"testing"
@@ -189,5 +190,36 @@ func TestNativeCompositionDismissalPreservesCallbackFocus(t *testing.T) {
 	n.endByUser()
 	if g.UI.Focused() != "" {
 		t.Fatal("IME dismissal did not blur its own field")
+	}
+}
+
+func TestHostKeyDownReportsOnKeyConsumption(t *testing.T) {
+	app := fluidui.NewUI()
+	input := &fluidui.Widget{ID: "edit", Kind: fluidui.InputKind}
+	if err := app.Add(input); err != nil {
+		t.Fatal(err)
+	}
+	if err := app.Focus(input.ID); err != nil {
+		t.Fatal(err)
+	}
+
+	// Plain key into text field with no OnKey handler is not consumed by OnKey.
+	consumed, err := app.HostKeyDown(uihost.Key{}, fluidui.Key("a"), fluidui.Modifiers{})
+	if err != nil || consumed {
+		t.Fatalf("unhandled plain key: consumed=%v err=%v, want false, nil", consumed, err)
+	}
+
+	// UI.OnKey returning true reports consumed=true so Stage drops accompanying text.
+	app.OnKey = func(k fluidui.Key, _ fluidui.Modifiers) bool { return k == fluidui.Key("s") }
+	consumed, err = app.HostKeyDown(uihost.Key{}, fluidui.Key("s"), fluidui.Modifiers{})
+	if err != nil || !consumed {
+		t.Fatalf("UI.OnKey handled key: consumed=%v err=%v, want true, nil", consumed, err)
+	}
+
+	// Widget.OnKey returning true also reports consumed=true.
+	input.OnKey = func(k fluidui.Key, _ fluidui.Modifiers) bool { return k == fluidui.Key("w") }
+	consumed, err = app.HostKeyDown(uihost.Key{}, fluidui.Key("w"), fluidui.Modifiers{})
+	if err != nil || !consumed {
+		t.Fatalf("Widget.OnKey handled key: consumed=%v err=%v, want true, nil", consumed, err)
 	}
 }

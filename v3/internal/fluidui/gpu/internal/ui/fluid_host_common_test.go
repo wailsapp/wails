@@ -139,3 +139,33 @@ func TestHostedClickPrecedesTextForItsNewTarget(t *testing.T) {
 		t.Fatal("text following the click was lost")
 	}
 }
+
+func TestHostedPlainKeysKeepOrderAndSeparateUpdates(t *testing.T) {
+	consumed := func(in ...HostInput) int {
+		b := &hostBackend{UserInterface: &UserInterface{}}
+		b.queuedInput = in
+		b.consumeInput()
+		return len(in) - len(b.queuedInput)
+	}
+	key := func(k Key, down bool) HostInput { return HostInput{Kind: "key", Key: int(k), Down: down} }
+	text := func(s string) HostInput { return HostInput{Kind: "text", Text: s} }
+
+	// Two plain presses with their text and releases: first update takes S down + "s" only,
+	// so S release is in a later update and A cannot overtake S.
+	if got := consumed(key(KeyS, true), text("s"), key(KeyS, false), key(KeyA, true), text("a"), key(KeyA, false)); got != 2 {
+		t.Fatalf("two plain presses consumed %d inputs in one update, want 2 (S down + text)", got)
+	}
+	// Two taps of the same key: first update takes only the first press, so release follows press
+	// and the second tap is not merged.
+	if got := consumed(key(KeyA, true), key(KeyA, false), key(KeyA, true), key(KeyA, false)); got != 1 {
+		t.Fatalf("two taps of same key consumed %d inputs in one update, want 1", got)
+	}
+	// Earlier text followed by a plain key press: earlier text stays in its own update.
+	if got := consumed(text("x"), key(KeyA, true), text("a")); got != 1 {
+		t.Fatalf("earlier text + plain press consumed %d inputs in one update, want 1", got)
+	}
+	// Earlier text followed by a shortcut: shortcut waits for its own update.
+	if got := consumed(text("x"), key(KeyControlLeft, true), key(KeyA, true)); got != 1 {
+		t.Fatalf("earlier text + shortcut consumed %d inputs in one update, want 1", got)
+	}
+}
