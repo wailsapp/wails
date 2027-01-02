@@ -17,7 +17,6 @@ extern bool processWindowKeyEquivalent(unsigned int, const char*);
 extern bool hasListeners(unsigned int);
 extern int resolveMediaCapturePermission(unsigned int, bool, bool);
 extern bool windowShouldUnconditionallyClose(unsigned int);
-extern bool windowIsHidden(unsigned int);
 
 @interface WebviewWindow ()
 
@@ -492,7 +491,7 @@ BOOL dispatchKeyEquivalent(NSEvent* event, NSWindow* window) {
     // This fixes issue #4389 where hiding the last window with
     // ApplicationShouldTerminateAfterLastWindowClosed=true would incorrectly
     // trigger the close event sequence and destroy the window.
-    if (windowIsHidden(delegate.windowId)) {
+    if (windowIgnoresCloseRequest(sender)) {
         return false;
     }
     // For user-initiated closes, emit WindowClosing event and let the application decide
