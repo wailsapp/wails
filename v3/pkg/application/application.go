@@ -448,7 +448,7 @@ type App struct {
 	SystemTray     *SystemTrayManager
 	Autostart      *AutostartManager
 	GlobalShortcut *GlobalShortcutManager
-	updaterState
+	Updater        updaterField
 
 	// Windows
 	windows     map[uint]Window

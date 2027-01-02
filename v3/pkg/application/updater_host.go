@@ -6,9 +6,7 @@ import (
 	"github.com/wailsapp/wails/v3/pkg/updater"
 )
 
-type updaterState struct {
-	Updater *updater.Updater
-}
+type updaterField = *updater.Updater
 
 func handleUpdaterHelperMode() {
 	updater.HandleHelperMode()

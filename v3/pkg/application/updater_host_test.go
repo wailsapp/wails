@@ -1,4 +1,4 @@
-//go:build !wails_no_updater
+//go:build !wails_no_updater && !ios && !android
 
 package application
 

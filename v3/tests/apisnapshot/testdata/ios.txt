@@ -19,7 +19,7 @@ github.com/wailsapp/wails/v3/pkg/application: App field Logger *slog.Logger
 github.com/wailsapp/wails/v3/pkg/application: App field Menu *MenuManager
 github.com/wailsapp/wails/v3/pkg/application: App field Screen *ScreenManager
 github.com/wailsapp/wails/v3/pkg/application: App field SystemTray *SystemTrayManager
-github.com/wailsapp/wails/v3/pkg/application: App field Updater *updater.Updater
+github.com/wailsapp/wails/v3/pkg/application: App field Updater updaterField
 github.com/wailsapp/wails/v3/pkg/application: App field Window *WindowManager
 github.com/wailsapp/wails/v3/pkg/application: ApplicationEvent field Id uint
 github.com/wailsapp/wails/v3/pkg/application: AssetOptions field DisableLogging bool
@@ -1582,6 +1582,7 @@ github.com/wailsapp/wails/v3/pkg/application: type iosManager struct
 github.com/wailsapp/wails/v3/pkg/application: type modifier int
 github.com/wailsapp/wails/v3/pkg/application: type platformSignalHandler struct
 github.com/wailsapp/wails/v3/pkg/application: type systemManager struct
+github.com/wailsapp/wails/v3/pkg/application: type updaterField = *updater.Updater
 github.com/wailsapp/wails/v3/pkg/application: var AlphaAssets = AssetOptions{…}
 github.com/wailsapp/wails/v3/pkg/application: var BuildInfo *debug.BuildInfo
 github.com/wailsapp/wails/v3/pkg/application: var BuildSettings map[string]string
