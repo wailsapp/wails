@@ -962,6 +962,17 @@ func TestClockKeepsTheHostAwake(t *testing.T) {
 	}
 }
 
+// A view hears every event in its window, and a scroll changes nothing it shows.
+func TestATouchpadScrollKeepsAViewsLayout(t *testing.T) {
+	h := mountNodes(t, NewBindings(), `{"id": "s", "type": "scroll", "style": {"height": "100px"}, "children": [{"id": "tall", "type": "column", "style": {"height": "900px"}}]}`)
+	area, _ := h.native.UI.Bounds(viewdoc.WidgetID("s"))
+	in := fluidui.ScrollInput{X: area.X + 1, Y: area.Y + 1, DeltaY: 10, Precise: true}
+	h.native.UI.HostWheel(uihost.Key{}, in)
+	if !h.native.UI.HostWheel(uihost.Key{}, in) {
+		t.Fatal("the scroll needed a layout")
+	}
+}
+
 func TestTextBindsOnEveryComponentThatShowsText(t *testing.T) {
 	for _, typeName := range []string{"heading", "text", "label", "link", "code", "badge", "output"} {
 		t.Run(typeName, func(t *testing.T) {

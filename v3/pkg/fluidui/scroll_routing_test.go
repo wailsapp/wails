@@ -4,6 +4,8 @@ import (
 	"fmt"
 	"strings"
 	"testing"
+
+	"github.com/wailsapp/wails/v3/internal/fluidui/uihost"
 )
 
 func wheelRoutingFixture(t *testing.T, requireFocus bool) (*UI, *Widget) {
@@ -422,5 +424,95 @@ func TestWheelBurstSurvivesPointerCatchupInSameFrame(t *testing.T) {
 	u.Wheel(20, 20, 0, 10)
 	if outer.ScrollY != 50 || inner.ScrollY != 0 {
 		t.Fatalf("pointer catchup released new wheel owner: page=%g child=%g", outer.ScrollY, inner.ScrollY)
+	}
+}
+
+// A touchpad moves the content with every event, which needs no layout. What the
+// application hears of it does, as it may change any control.
+func TestATouchpadScrollKeepsTheLayout(t *testing.T) {
+	fixed := &FlexStyle{Width: Percent(100), Height: Px(100), NoShrink: true}
+	area := func(children ...Element) Element {
+		return idScrollArea("area", idFlexColumn("content", append(children, idFlexColumn("tall").Height(Px(900)).NoShrink())...).Width(Percent(100))).Size(400, 200)
+	}
+	messages := func(changed func(MessageScrollerState)) Element {
+		return idNewMessageScroller("chat", MessageScrollerOptions{Messages: []Element{scrollerItem("message", 900)}, OnChange: changed}).Size(400, 200)
+	}
+	list := func(hovered func(int)) Element {
+		return idNewVirtualList("list", VirtualListOptions{Flex: fixed, RowHeight: 20, Count: 5, Paint: func(*Renderer, int, Rect, VirtualRowState) {}, OnHover: hovered})
+	}
+	pixels := func() Element {
+		return idNewPixelGrid("pixels", PixelGridOptions{Flex: fixed, Rows: 5, Cols: 50, OnInspect: func(PixelGridPoint, PixelGridCell, bool) {}})
+	}
+	var terminal *Terminal
+	for _, test := range []struct {
+		name  string
+		page  Element
+		then  func(view *UI)
+		again func(in *ScrollInput) // how the second event differs from the first
+		keeps bool
+	}{
+		{name: "nobody hears", page: area(list(nil)), keeps: true},
+		{name: "something heard before", page: area(), then: func(view *UI) {
+			view.OnEvent = func(Event) {}
+			view.Dispatch(Event{})
+			view.OnEvent = nil
+			view.Dispatch(Event{})
+		}, keeps: true},
+		{name: "OnScroll", page: area().OnScroll(func(ScrollOffset) {})},
+		{name: "UI.OnEvent", page: area(), then: func(view *UI) { view.OnEvent = func(Event) {} }},
+		{name: "a binding that writes", page: area(), then: func(view *UI) {
+			if _, err := Bind(view, "area", Ref[bool](NewProperty(false)), Target[bool]{Name: "scrolled", Apply: func(*UI, *Widget, bool) error { return nil },
+				Read: func(_ *UI, _ *Widget, event Event) (bool, bool) { return true, event.Type == Scroll }}); err != nil {
+				t.Fatal(err)
+			}
+		}},
+		{name: "a binding that only shows", page: area().BindVisible(NewProperty(true)), keeps: true},
+		{name: "messages", page: messages(nil), keeps: true},
+		{name: "messages with OnChange", page: messages(func(MessageScrollerState) {})},
+		{name: "messages with a wrapped OnEvent", page: messages(nil), then: func(view *UI) {
+			viewport := view.byID["chat::viewport"]
+			inner := viewport.OnEvent
+			viewport.OnEvent = func(e Event) { inner(e) }
+		}},
+		{name: "a list of controls", page: idList("rows", NewProperty(someNotes(100)), noteRow).Key(noteKey).Size(400, 200)},
+		{name: "a list with OnHover", page: area(list(func(int) {}))},
+		{name: "a list with OnHover, on the same row", page: area(list(func(int) {})), then: func(view *UI) { view.PointerMove(20, 20) }, again: func(in *ScrollInput) { in.DeltaY = 5 }, keeps: true},
+		{name: "a grid with OnHover", page: area(idNewVirtualGrid("grid", VirtualGridOptions{Flex: fixed, ItemHeight: 80, Items: []GridItem{{ID: "card"}}, Paint: func(*Renderer, GridItem, int, Rect, GridItemState) {}, OnHover: func(string) {}}))},
+		{name: "pixels with OnInspect", page: area(pixels())},
+		{name: "pixels with OnInspect, left behind", page: area(pixels()), then: func(view *UI) { view.PointerMove(20, 20) }, again: func(in *ScrollInput) { in.DeltaY = 90 }},
+		{name: "a tree with RowTooltip", page: area(idNewTreeView("tree", TreeViewOptions{Flex: fixed, Nodes: []TreeNode{{ID: "a", Text: "A"}, {ID: "b", Text: "B"}}, RowTooltip: func(string) string { return "" }}))},
+		{name: "a surface with Pointer", page: area(idNewEmbeddedSurface("surface", EmbeddedSurfaceProps{Pointer: func(SurfacePointer) {}}).WithFlex(*fixed))},
+		{name: "a custom element", page: area(idNewCustomElement("custom", &hoverProbe{}, CustomElementOptions{}).WithFlex(*fixed))},
+		{name: "a terminal that follows the mouse", page: area(idFlexColumn("gap").Height(Px(25)).NoShrink(), idNewTerminal("terminal", TerminalOptions{OnInput: func(string) {}}).WithFlex(*fixed).Into(&terminal)), then: func(*UI) {
+			if _, err := terminal.Write([]byte("\x1b[?1003h")); err != nil {
+				t.Fatal(err)
+			}
+		}},
+		{name: "nothing to scroll", page: idFlexColumn("still")},
+		{name: "a control that takes the wheel", page: area(idNewPanZoom("surface", PanZoomOptions{}).WithFlex(*fixed))},
+		{name: "an area that hands over to the page", page: area(idScrollArea("inner", idFlexColumn("rows").Height(Px(105)).NoShrink()).WithBounds(Rect{W: 300, H: 100}))},
+		{name: "a pull", page: area(), then: func(view *UI) { view.byID["area"].ScrollArea = &ScrollAreaOptions{PullToRefresh: true} }, again: func(in *ScrollInput) { in.DeltaY = -20 }},
+		{name: "a moved pointer", page: area(), again: func(in *ScrollInput) { in.X++ }},
+		{name: "a gesture with phases", page: area(), again: func(in *ScrollInput) { in.Phase = ScrollUpdate }},
+		{name: "a wheel, whoever hears", page: area().OnScroll(func(ScrollOffset) {}), again: func(in *ScrollInput) { in.Precise = false }, keeps: true},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			view := listView(t, test.page)
+			if test.then != nil {
+				test.then(view)
+			}
+			in := ScrollInput{X: 20, Y: 20, DeltaY: 10, Precise: true}
+			if view.HostWheel(uihost.Key{}, in) {
+				t.Fatal("a new gesture skipped layout")
+			}
+			if test.again != nil {
+				test.again(&in)
+			}
+			keeps := view.HostWheel(uihost.Key{}, in)
+			view.PointerMove(in.X, in.Y) // as the host does next
+			if keeps = keeps && !view.HostScrollHeard(uihost.Key{}); keeps != test.keeps {
+				t.Fatalf("keeping the layout is %t", keeps)
+			}
+		})
 	}
 }

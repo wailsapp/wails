@@ -376,6 +376,7 @@ func idNewTerminal(id string, options TerminalOptions) Element {
 				return false
 			}
 			localX, localY := ui.inputPoint(t.root, x, y)
+			ui.scrollHeard = true
 			t.sendMouseReport(0, false, true, localX-t.root.Bounds.X, localY-t.root.Bounds.Y, Modifiers{})
 			return true
 		}

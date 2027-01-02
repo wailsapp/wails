@@ -185,6 +185,8 @@ func (e *RichTextEditor) buildVisibleLayout(ui *UI, width float64) {
 	e.layoutViewport = height
 }
 
+// Painting measures the paragraphs a scroll brings into view, which changes how far the
+// text scrolls.
 func (e *RichTextEditor) stepLayout(_ *UI, _ *Widget) bool {
-	return e.dirty || e.layout == nil || e.layoutCache == nil || e.layoutCache.textScale != e.ui.TextScale() || e.root.ScrollY != e.layoutScroll || e.root.Bounds.H != e.layoutViewport
+	return e.dirty || e.layout == nil || e.layoutCache == nil || e.layoutCache.textScale != e.ui.TextScale() || e.root.ScrollY != e.layoutScroll || e.root.Bounds.H != e.layoutViewport || e.layout.height != e.measuredHeight
 }

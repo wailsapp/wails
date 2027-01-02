@@ -4068,9 +4068,11 @@ pkg/fluidui func (*UI) HostCommitComposition(_ uihost.Key, id uint64) bool
 pkg/fluidui func (*UI) HostComposeText(_ uihost.Key, id uint64, text string, start, end int) bool
 pkg/fluidui func (*UI) HostEditsText(_ uihost.Key) bool
 pkg/fluidui func (*UI) HostMarkText(_ uihost.Key, id uint64, start, end int) bool
+pkg/fluidui func (*UI) HostOwnEvents(_ uihost.Key)
 pkg/fluidui func (*UI) HostPinchMove(_ uihost.Key, fromX, fromY, toX, toY, factor float64)
 pkg/fluidui func (*UI) HostPinchStart(_ uihost.Key, x, y float64) bool
 pkg/fluidui func (*UI) HostReplaceText(_ uihost.Key, id uint64, start, end int, text string) bool
+pkg/fluidui func (*UI) HostScrollHeard(_ uihost.Key) bool
 pkg/fluidui func (*UI) HostScrolled(_ uihost.Key) bool
 pkg/fluidui func (*UI) HostSelectText(_ uihost.Key, id uint64, anchor, caret int) bool
 pkg/fluidui func (*UI) HostTextEditor(_ uihost.Key) (uihost.TextEditor[Rect], bool)

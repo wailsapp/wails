@@ -198,6 +198,18 @@ func TestScrollSnapshotsCatchUpOnFirstStationaryUpdate(t *testing.T) {
 	update(100, 6)
 	bridge.actions = 1
 	update(120, 7)
+	// Between the events of a touchpad the scroll still goes on.
+	ui.HandleScroll(fluidui.ScrollInput{X: 10, Y: 10, DeltaY: 5, Precise: true})
+	game.Invalidate()
+	update(0, 7)
+	ui.StepScroll(1)
+	update(0, 8)
+	// A gesture with phases is kept after its end, and holds nothing back.
+	for i, phase := range []fluidui.ScrollPhase{fluidui.ScrollBegin, fluidui.ScrollEnd} {
+		ui.HandleScroll(fluidui.ScrollInput{X: 10, Y: 10, Precise: true, Phase: phase})
+		game.Invalidate()
+		update(0, 9+i)
+	}
 	host.scrollInterval = 0
-	update(140, 8)
+	update(140, 11)
 }

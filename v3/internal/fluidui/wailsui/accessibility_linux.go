@@ -7,6 +7,7 @@ import (
 	"github.com/wailsapp/wails/v3/internal/fluidui/gpu"
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
 	"log"
+	"time"
 )
 
 func attachAccessibility(game gpu.Game, provider fluidui.AccessibilityProvider, host *surface) (gpu.Game, func() error, error) {
@@ -30,7 +31,7 @@ func attachAccessibility(game gpu.Game, provider fluidui.AccessibilityProvider, 
 	// GTK window notifications also arrive while hidden or asleep. Publish native
 	// activation there instead of waiting for a GPU frame that may never run.
 	host.accessibilityActive = func(active bool) { _ = adapter.SetActive(active) }
-	wrapped := &accessibleGame{Game: game, bridge: adapter, provider: provider, dispatch: func(f func()) {
+	wrapped := &accessibleGame{Game: game, bridge: adapter, scrollInterval: time.Second / 15, provider: provider, dispatch: func(f func()) {
 		_ = adapter.SetGeometry(geometry())
 		_ = adapter.SetActive(host.window.IsFocused())
 		f()

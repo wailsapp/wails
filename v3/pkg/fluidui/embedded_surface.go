@@ -88,8 +88,9 @@ type embeddedSurface struct {
 	pressed, hovered bool
 }
 
-func (s *embeddedSurface) send(phase string, x, y float64) {
+func (s *embeddedSurface) send(u *UI, phase string, x, y float64) {
 	if s.props.Pointer != nil {
+		u.scrollHeard = true
 		s.props.Pointer(SurfacePointer{phase, x, y, s.pressed})
 	}
 }
@@ -102,7 +103,7 @@ func (s *embeddedSurface) pointer(u *UI, w *Widget, phase pointerPhase, x, y flo
 	if !inside && u.captured != w.ID {
 		if s.hovered {
 			s.hovered = false
-			s.send("leave", 0, 0)
+			s.send(u, "leave", 0, 0)
 		}
 		return false
 	}
@@ -115,7 +116,7 @@ func (s *embeddedSurface) pointer(u *UI, w *Widget, phase pointerPhase, x, y flo
 	} else if phase == pointerUp {
 		u.captured, s.pressed, name = "", false, "up"
 	}
-	s.send(name, x-b.X, y-b.Y)
+	s.send(u, name, x-b.X, y-b.Y)
 	u.repaint.surfaceHits++
 	return true
 }
@@ -131,14 +132,14 @@ func (s *embeddedSurface) step(u *UI, w *Widget) bool {
 	u.repaint.stepSurface = changed
 	if s.pressed && u.captured != w.ID {
 		s.pressed = false
-		s.send("cancel", 0, 0)
+		s.send(u, "cancel", 0, 0)
 		u.repaint.stepSurface = false
 		return true
 	}
 	// Another embedded control can consume the move before this one sees it.
 	if s.hovered && !s.pressed && u.hasPointer && u.hit(u.pointerX, u.pointerY) != w {
 		s.hovered = false
-		s.send("leave", 0, 0)
+		s.send(u, "leave", 0, 0)
 		u.repaint.stepSurface = false
 		return true
 	}

@@ -62,6 +62,7 @@ type RichTextEditor struct {
 	layout                       *richTextLayout
 	layoutCache                  *richTextLayoutCache
 	layoutScroll, layoutViewport float64
+	measuredHeight               float64
 	dirty                        bool
 
 	pressed, dragging bool
@@ -1074,6 +1075,7 @@ func (e *RichTextEditor) measure(ui *UI, _ *Widget, width, _ float64) (float64, 
 		e.buildLayout(ui, width)
 		e.dirty = false
 	}
+	e.measuredHeight = e.layout.height
 	return width, max(1, e.layout.height)
 }
 

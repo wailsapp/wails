@@ -106,11 +106,55 @@ func TestSmoothWheelRetargetKeepsLayout(t *testing.T) {
 	if area.ScrollY != 120 {
 		t.Fatalf("lost wheel steps: %g", area.ScrollY)
 	}
-	if !dispatch(wheel) || !dispatch(wheel, gpu.ScrollEvent{DeltaY: -10, Precise: true}) {
-		t.Fatal("a new gesture or mixed batch skipped layout")
+	area.OnEvent = func(fluidui.Event) {}
+	if !dispatch(wheel) || !dispatch(gpu.ScrollEvent{DeltaY: -10, Precise: true}, wheel) {
+		t.Fatal("a new gesture, or a batch the application hears, skipped layout")
 	}
-	view.ReducedMotion = true
+	area.OnEvent, view.ReducedMotion = nil, true
 	if !dispatch(wheel) {
 		t.Fatal("instant scroll skipped layout")
+	}
+	view.ReducedMotion = false
+	hear := func() {
+		view.OnEvent = func(fluidui.Event) {}
+		view.Dispatch(fluidui.Event{})
+		view.OnEvent = nil
+	}
+	now := time.Now()
+	for _, scroll := range []struct {
+		name  string
+		event gpu.ScrollEvent
+		over  int // the update, one a second, that finds it over
+	}{{"wheel", wheel, 2}, {"touchpad", gpu.ScrollEvent{DeltaY: -10, Precise: true}, 1}} {
+		g = &Stage{UI: view, Width: 300, Height: 200}
+		dispatch(scroll.event)
+		// What a scroll brings under the pointer can be news to the application, and takes
+		// a layout. An embedded surface has news after every layout, which must not.
+		for _, test := range []struct{ scrolls, hears, keeps bool }{{true, false, true}, {true, true, false}, {false, true, true}} {
+			g.layoutReady, g.pointerLayoutReady = true, false
+			if test.scrolls && dispatch(scroll.event) {
+				t.Fatalf("a %s scroll nobody hears took a layout", scroll.name)
+			}
+			if test.hears {
+				hear()
+			}
+			if g.updatePointer(50, 50); g.layoutReady != test.keeps {
+				t.Errorf("%s %+v: keeping the layout is %t", scroll.name, test, g.layoutReady)
+			}
+		}
+		// The end of the scroll makes up for the layouts it did without, once, and that can
+		// be news as well.
+		for i := range 4 {
+			view.Update(0)
+			if g.stepScroll(now.Add(time.Duration(i) * time.Second)); g.layoutReady == (i == scroll.over) {
+				t.Errorf("%s, update %d: keeping the layout is %t", scroll.name, i, g.layoutReady)
+			}
+			g.layoutReady, g.pointerLayoutReady = true, false
+			hear()
+			if g.updatePointer(50, 50); g.layoutReady == (i == scroll.over) {
+				t.Errorf("%s, update %d with news: keeping the layout is %t", scroll.name, i, g.layoutReady)
+			}
+			g.layoutReady = true
+		}
 	}
 }

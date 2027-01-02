@@ -941,6 +941,7 @@ func (v *View) mount() (*window.View, error) {
 		owner, _, _ := strings.Cut(event.ID, "::")
 		v.deliver(owner, event)
 	}
+	view.HostOwnEvents(uihost.Key{})
 	view.OnActionError = v.actionFailed
 	view.NameEvents(v.name, func(event fluidui.Event) (fluidui.EventName, bool) { return v.trace.describe(v, event) })
 	if err := v.populate(theme); err != nil {
