@@ -1,7 +1,9 @@
 package updater
 
 import (
+	"errors"
 	"fmt"
+	"io/fs"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -83,4 +85,22 @@ var waitForHelperReady = func(readyPath string, timeout time.Duration) error {
 		}
 		time.Sleep(25 * time.Millisecond)
 	}
+}
+
+// checkInstallDirWritable reports whether the helper will be able to swap
+// target, by creating and removing an entry in its directory: the helper's
+// backup and rename both need that. It returns an error wrapping
+// fs.ErrPermission only when the directory refuses the entry. Any other probe
+// failure returns nil, leaving the helper to attempt the swap as before.
+func checkInstallDirWritable(target string) error {
+	dir := filepath.Dir(target)
+	probe, err := os.MkdirTemp(dir, ".wails-update-probe-*")
+	if err != nil {
+		if errors.Is(err, fs.ErrPermission) {
+			return fmt.Errorf("updater: cannot apply the update: install directory %s is not writable: %w", dir, err)
+		}
+		return nil
+	}
+	_ = os.Remove(probe)
+	return nil
 }
