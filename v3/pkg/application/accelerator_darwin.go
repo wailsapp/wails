@@ -43,6 +43,11 @@ var macKeyNames = map[uint16]string{
 	29: "0", 18: "1", 19: "2", 20: "3", 21: "4",
 	23: "5", 22: "6", 26: "7", 28: "8", 25: "9",
 
+	// Keypad digits, named as the digits above, as keypad Enter is named
+	// enter: a binding written for Cmd+1 fires from either key.
+	82: "0", 83: "1", 84: "2", 85: "3", 86: "4",
+	87: "5", 88: "6", 89: "7", 91: "8", 92: "9",
+
 	// Editing and navigation
 	36: "enter", 76: "enter", 51: "delete", 117: "forward delete",
 	123: "left", 124: "right", 126: "up", 125: "down",
