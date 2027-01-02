@@ -33,8 +33,14 @@
     return [super performDragOperation: sender];
 
   // getting all NSURL types
+  //
+  // NSPasteboardURLReadingFileURLsOnlyKey is required, not optional: without
+  // it the pasteboard also yields non-file URLs -- a drag of an <img> inside
+  // the webview carries its `data:` or `http:` src -- and
+  // -fileSystemRepresentation returns NULL for those, which crashes the
+  // process on the next line.
   NSArray<Class> *url_class = @[[NSURL class]];
-  NSDictionary *options = @{};
+  NSDictionary *options = @{NSPasteboardURLReadingFileURLsOnlyKey: @YES};
   NSArray<NSURL*> *files = [pboard readObjectsForClasses:url_class options:options];
 
   // collecting all file paths
@@ -42,27 +48,31 @@
   for (NSURL *url in files)
   {
     const char *fs_path = [url fileSystemRepresentation];  //Will be UTF-8 encoded
+    if ( fs_path == NULL )  // defensive: -initWithCString: with NULL crashes
+      continue;
     NSString *fs_path_str = [[NSString alloc] initWithCString:fs_path encoding:NSUTF8StringEncoding];
     [files_strs addObject:fs_path_str];
 //     NSLog( @"performDragOperation: file path: %s", fs_path );
   }
 
-  NSString *joined=[files_strs componentsJoinedByString:@"\n"];
-  
-  // Release the array of file paths
-  [files_strs release];
+  if ( [files_strs count] > 0 ) {
+    NSString *joined=[files_strs componentsJoinedByString:@"\n"];
 
-  int	dragXLocation = [sender draggingLocation].x - [self frame].origin.x;
-  int	dragYLocation = [self frame].size.height - [sender draggingLocation].y; // Y coordinate is inverted, so we need to subtract from the height
+    int	dragXLocation = [sender draggingLocation].x - [self frame].origin.x;
+    int	dragYLocation = [self frame].size.height - [sender draggingLocation].y; // Y coordinate is inverted, so we need to subtract from the height
 
 //   NSLog( @"draggingUpdated: X coord: %d", dragXLocation );
 //   NSLog( @"draggingUpdated: Y coord: %d", dragYLocation );
 
-  NSString *message = [NSString stringWithFormat:@"DD:%d:%d:%@", dragXLocation, dragYLocation, joined];
+    NSString *message = [NSString stringWithFormat:@"DD:%d:%d:%@", dragXLocation, dragYLocation, joined];
 
-  const char* res = message.UTF8String;
+    const char* res = message.UTF8String;
 
-  processMessage(res);
+    processMessage(res);
+  }
+
+  // Release the array of file paths
+  [files_strs release];
 
   if ( disableWebViewDragAndDrop ) {
     return YES;
